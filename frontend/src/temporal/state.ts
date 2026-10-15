@@ -18,6 +18,8 @@ export const initialTemporalState = (): TemporalState => ({
 });
 export type TemporalAction =
   | { type: 'select'; entry: TimelineEntry }
+  | { type: 'inspect-excluded-scene'; entry: Extract<TimelineEntry, { kind: 'scene' }> }
+  | { type: 'cover' }
   | { type: 'camera'; transform: Transform; mode: 'guided' | 'free' }
   | { type: 'current-reference'; enabled: boolean }
   | { type: 'champions'; enabled: boolean }
@@ -25,11 +27,15 @@ export type TemporalAction =
   | { type: 'unit'; id: string | null };
 export function temporalReducer(state: TemporalState, action: TemporalAction): TemporalState {
   switch (action.type) {
+    case 'cover': return { ...state, selection: null, selectedUnitId: null, revision: state.revision + 1 };
+    case 'inspect-excluded-scene':
+      // Sólo se solicita desde la guarda de compilación de revisión. Conserva la exclusión.
+      return { ...state, selection: action.entry, lastSceneId: action.entry.sceneId, selectedUnitId: null, revision: state.revision + 1 };
     case 'select':
       if (action.entry.publication.status === 'excluded') return state;
       if (action.entry.kind === 'cultural' && !state.champions.enabled) return state;
       return { ...state, selection: action.entry, revision: state.revision + 1,
-        lastSceneId: action.entry.kind === 'scene' ? action.entry.sceneId : state.lastSceneId,
+        lastSceneId: action.entry.kind === 'scene' ? action.entry.sceneId : action.entry.kind === 'event' && action.entry.sceneId ? action.entry.sceneId : state.lastSceneId,
         selectedUnitId: state.selection?.id === action.entry.id ? state.selectedUnitId : null };
     case 'camera':
       if (!Object.values(action.transform).every(Number.isFinite) || action.transform.k <= 0) throw new Error('Cámara inválida');

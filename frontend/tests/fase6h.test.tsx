@@ -6,7 +6,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen, within, waitFor, act } from '@testing-library/react';
+import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -294,12 +294,11 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     expect(screen.queryByTestId('legend-provinces')).toBeNull();
   });
 
-  it('donde se cuenta el paso de territorios a provincias (cap. 6) los límites actuales vienen encendidos y rotulados con su nombre actual', async () => {
-    const { container } = renderApp('#h=s16');
-    await waitReady(container);
-    await waitFor(() => expect(screen.getByTestId('story-province-labels')).toBeInTheDocument());
-    expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('story-province-labels')).toHaveTextContent(/Buenos Aires|Córdoba|Chubut/);
+  it('también en el capítulo 6 la referencia actual requiere elección explícita', async () => {
+    const user=userEvent.setup(); const {container}=renderApp('#h=s16'); await waitReady(container);
+    expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked','false');
+    await user.click(screen.getByTestId('toggle-limites'));
+    expect(await screen.findByTestId('story-province-labels')).toHaveTextContent(/Buenos Aires|Córdoba|Chubut/);
   });
 
   it('en la apertura precolonial los límites actuales están ocultos; la elección de la persona se conserva entre escenas', async () => {
@@ -327,17 +326,14 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     expect(container.querySelector('[data-layer-category], [data-layer-id], .marker, .shape--census')).toBeNull();
   });
 
-  it('la sección censal dibuja la línea provincial por encima y las divisiones internas quedan finas y en gris claro', async () => {
-    const { container } = renderApp('#p=corte-1895');
-    await waitFor(() => expect(container.querySelectorAll('.shape--census').length).toBeGreaterThan(100), { timeout: 8000 });
-    const prov = await screen.findByTestId('census-provinces');
-    expect(prov.getAttribute('d')!.length).toBeGreaterThan(300);
-    expect(screen.getByTestId('census-province-chip')).toHaveTextContent(/provincias actuales \(referencia\)/i);
-    expect(screen.getByTestId('census-province-chip')).toHaveTextContent(/líneas finas grises/i);
-    // el trazo provincial se dibuja después (encima) de las unidades
-    const world = screen.getByTestId('map-world');
-    const kids = [...world.children];
-    expect(kids.indexOf(prov)).toBeGreaterThan(kids.findIndex((k) => k.getAttribute('data-layer-id')));
+  it('la referencia actual optativa se dibuja sobre las unidades del mismo SVG', async () => {
+    const user=userEvent.setup(); const {container}=renderApp('#p=corte-1895');
+    await waitFor(()=>expect(container.querySelectorAll('.shape--census').length).toBe(424));
+    expect(screen.queryByTestId('census-provinces')).toBeNull();
+    await waitFor(()=>expect(screen.getByTestId('toggle-limites')).toBeEnabled()); await user.click(screen.getByTestId('toggle-limites'));
+    const prov=await screen.findByTestId('census-provinces'); const kids=[...screen.getByTestId('story-world').children];
+    expect(kids.indexOf(prov)).toBeGreaterThan(kids.findIndex((k)=>k.getAttribute('data-layer-id')));
+    expect(screen.getByTestId('legend-provinces')).toHaveTextContent(/referencia/);
   });
 
   it('contrato visual del CSS: provincial grueso y oscuro; unidad interna más fina y gris clara; sin competir', () => {
@@ -372,20 +368,13 @@ describe('portada y recorrido guiado', () => {
     expect(window.location.hash).toBe('');
   });
 
-  it('«Siguiente» recorre las 30 escenas en orden; al final se deshabilita; el hash acompaña', async () => {
-    const user = userEvent.setup();
-    renderApp('#h=s01');
-    await screen.findByTestId('hud');
-    expect(screen.getByTestId('nav-prev')).toBeDisabled();
-    const seen: string[] = [];
-    for (let i = 0; i < 30; i++) {
-      seen.push(sceneId()!);
-      if (i < 29) await next(user);
-    }
-    expect(seen).toEqual(scenes.map((s) => s.id));
-    expect(screen.getByTestId('nav-next')).toBeDisabled();
-    expect(window.location.hash).toBe('#h=malvinas-10');
-  }, 40000);
+  it('Siguiente recorre las 40 estaciones sin perder ninguna escena ni censo', async () => {
+    const user=userEvent.setup(); renderApp('#h=s01'); await screen.findByTestId('hud');
+    const ids=[...screen.getByTestId('rail').querySelectorAll('.sx-tick')].map((e)=>e.getAttribute('data-testid')!.replace('rail-',''));
+    const seen:string[]=[];
+    for(let i=0;i<40;i++) { seen.push(location.hash.replace(/^#(?:h|p)=/,'')); if(i<39) await next(user); }
+    expect(seen).toEqual(ids); expect(screen.getByTestId('nav-next')).toBeDisabled();
+  },40000);
 
   it('cada escena muestra capítulo, posición, fecha, título, síntesis de 6G y la etiqueta de revisión', async () => {
     const user = userEvent.setup();
@@ -407,8 +396,8 @@ describe('portada y recorrido guiado', () => {
     const user = userEvent.setup();
     renderApp('#h=s01');
     const rail = await screen.findByTestId('rail');
-    expect(rail.querySelectorAll('.sx-seg')).toHaveLength(7);
-    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(30);
+    expect(new Set([...rail.querySelectorAll('.sx-seg')].map((s)=>s.getAttribute('data-chapter'))).size).toBe(8);
+    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(40);
     expect(rail.querySelectorAll('.sx-tick[data-nested="true"]')).toHaveLength(10);
     expect(screen.getByTestId('story')).toHaveAttribute('data-tone', '1');
     await user.click(screen.getByTestId('rail-cap-5'));
@@ -465,7 +454,7 @@ describe('Malvinas', () => {
     expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/Malvinas, Georgias del Sur y Sandwich del Sur requieren referencias geográficas diferenciadas/);
     await user.click(screen.getByTestId('rail-malvinas-05'));
     await waitFor(() => expect(map().dataset.frame).toBe('overview')); // pausa documental
-    await next(user);
+    await user.click(screen.getByTestId('rail-malvinas-06'));
     expect(sceneId()).toBe('malvinas-06');
     expect(screen.getByTestId('hud-gate')).toHaveTextContent(/entra en el tiempo de una guerra/i);
     await user.click(screen.getByTestId('gate-skip'));
@@ -643,43 +632,24 @@ describe('datos y accesibilidad', () => {
 /* ───────────────────────── Censos: guiado principal, libre secundaria ───────────────────────── */
 
 describe('divisiones censales: recorrido guiado como modo principal', () => {
-  const stateText = () => screen.getByTestId('mode-state');
-  it('abre guiado; el estado dorado lo anuncia y «libre» es solo un enlace discreto', async () => {
-    const { container } = renderApp('#p=corte-1869');
-    await waitFor(() => expect(container.querySelectorAll('.shape--census').length).toBeGreaterThan(100), { timeout: 8000 });
-    expect(container.querySelector('.atlas')).toHaveAttribute('data-guided', 'true');
-    expect(stateText()).toHaveTextContent(/Recorrido guiado.*el texto guía el mapa/);
-    const free = screen.getByTestId('mode-free');
-    expect(free).toHaveTextContent(/explorar sin texto/i);
-    expect(free.className).toMatch(/modebar__free/);
-    expect(screen.queryByTestId('mode-guided')).toBeNull();
-    expect(screen.queryByRole('button', { name: /^exploración libre$/i })).toBeNull(); // ya no hay un interruptor de dos segmentos
+  it('la estación censal abre con lectura guiada y un único control explícito de exploración', async () => {
+    const {container}=renderApp('#p=corte-1869'); await waitFor(()=>expect(container.querySelectorAll('.shape--census').length).toBe(291));
+    expect(screen.getByTestId('story')).toHaveAttribute('data-guided','true');
+    expect(screen.getByTestId('guided-toggle')).toHaveAttribute('aria-pressed','true');
+    expect(screen.getAllByTestId('guided-toggle')).toHaveLength(1);
   });
-
-  it('la diferencia es perceptible: en libre cambia el estado, el recorrido se retira y aparece el botón principal para volver', async () => {
-    const user = userEvent.setup();
-    const { container } = renderApp('#p=corte-1869');
-    await waitFor(() => expect(container.querySelectorAll('.shape--census').length).toBeGreaterThan(100), { timeout: 8000 });
-    await user.click(screen.getByTestId('mode-free'));
-    expect(container.querySelector('.atlas')).toHaveAttribute('data-guided', 'false');
-    expect(container.querySelector('[data-testid=modebar]')).toHaveAttribute('data-guided', 'false');
-    expect(stateText()).toHaveTextContent(/Exploración libre.*mapa a pantalla completa, sin texto/);
-    expect(container.querySelector('.atlas')).toHaveAttribute('data-hero', 'false');
-    expect(screen.queryByTestId('mode-free')).toBeNull();
-    expect(screen.getByTestId('mode-guided')).toHaveTextContent(/volver al recorrido guiado/i);
-    await user.click(screen.getByTestId('mode-guided'));
-    expect(container.querySelector('.atlas')).toHaveAttribute('data-guided', 'true');
-    expect(stateText()).toHaveTextContent(/Recorrido guiado/);
+  it('exploración libre conserva su elección al cambiar de corte y permite volver a leerlo', async () => {
+    const user=userEvent.setup(); renderApp('#p=corte-1869'); await screen.findByTestId('census-hud');
+    await user.click(screen.getByTestId('guided-toggle')); await user.click(screen.getByTestId('rail-corte-1914'));
+    expect(screen.getByTestId('story')).toHaveAttribute('data-guided','false');
+    await user.click(screen.getByTestId('guided-toggle')); expect(screen.getByTestId('story')).toHaveAttribute('data-guided','true');
+    expect(screen.getByTestId('census-hud')).toHaveTextContent('1914');
   });
-
-  it('elegir una unidad pasa a libre (el recorrido deja de mandar) y se vuelve con un botón', async () => {
-    const user = userEvent.setup();
-    const { container } = renderApp('#p=corte-1869');
-    await waitFor(() => expect(container.querySelectorAll('.shape--census').length).toBeGreaterThan(100), { timeout: 8000 });
-    act(() => { (container.querySelector('[data-unit-id]') as SVGElement).dispatchEvent(new MouseEvent('click', { bubbles: true })); });
-    await waitFor(() => expect(container.querySelector('.atlas')).toHaveAttribute('data-guided', 'false'));
-    await user.click(screen.getByTestId('mode-guided'));
-    expect(container.querySelector('.atlas')).toHaveAttribute('data-guided', 'true');
+  it('seleccionar una unidad no permite que el texto cambie el censo elegido', async () => {
+    const {container}=renderApp('#p=corte-1869'); await waitFor(()=>expect(container.querySelectorAll('.shape--census').length).toBe(291));
+    const svg=screen.getByTestId('story-svg');
+    (container.querySelector('[data-unit-id]') as SVGElement).dispatchEvent(new MouseEvent('click',{bubbles:true}));
+    await screen.findByTestId('selected-shape'); expect(location.hash).toBe('#p=corte-1869'); expect(screen.getByTestId('story-svg')).toBe(svg);
   });
 
   it('el CSS retira el recorrido en libre y destaca el estado guiado', () => {

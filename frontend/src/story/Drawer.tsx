@@ -14,9 +14,10 @@ import { ResourcesView } from './Resources';
 import { useBuildKind } from './buildMode';
 import type { Champion } from './champions';
 
-export type DrawerTab = 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
+export type DrawerTab = 'censo' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
 
 interface Props {
+  censusMode?: boolean;
   open: boolean;
   data: AtlasData;
   scene: Scene;
@@ -44,8 +45,8 @@ interface Props {
   reducedMotion: boolean;
 }
 
-export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: boolean; resources?: boolean; period?: boolean; cultural: boolean; cover: boolean }): Array<{ id: DrawerTab; label: string }> =>
-  o.cover
+export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: boolean; resources?: boolean; period?: boolean; cultural: boolean; cover: boolean; census?: boolean }): Array<{ id: DrawerTab; label: string }> =>
+  o.census ? [{ id: 'censo', label: 'Censo' }, ...(o.cultural ? [{ id: 'campeones' as const, label: 'Campeones' }] : [])] : o.cover
     ? [{ id: 'mapa', label: 'Mapa y límites' }, ...(o.cultural ? [{ id: 'campeones' as const, label: 'Campeones' }] : [])]
     : [
         { id: 'escena', label: 'Escena' },
@@ -258,7 +259,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo }: { data: AtlasData;
       <p className="notice notice--warn" data-testid="completeness-note">{data.manifest.statement}</p>
       <p className="muted">
         Tipografía: Cormorant Garamond (SIL Open Font License 1.1). El mapa no se generó con inteligencia artificial: es la geometría del paquete de datos. Las divisiones censales
-        1869–2010 son otra experiencia, complementaria, y no son las provincias ni las jurisdicciones de cada época.
+        1869–2010 se exploran en este mismo mapa y no son las provincias ni las jurisdicciones de cada época.
       </p>
     </section>
   );
@@ -300,13 +301,13 @@ function sceneSourceRefs(scene: Scene): EventSourceRef[] {
 }
 
 export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
-  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, champions, championIdx, onChampionIdx, championRequest, reducedMotion },
+  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, champions, championIdx, onChampionIdx, championRequest, reducedMotion, censusMode },
   ref,
 ) {
   const ed = data.editorial!;
   const review = useBuildKind() === 'review';
   const evPkg = data.narrativeEvents;
-  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: scene.symbols && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover });
+  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: scene.symbols && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover, census: censusMode });
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const idx = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const periodStop: HistoryStop = { id: scene.periodId, kind: 'period', grandId: scene.periodId, label: '', title: '', year: null };

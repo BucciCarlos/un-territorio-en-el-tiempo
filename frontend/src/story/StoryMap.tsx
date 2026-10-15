@@ -3,6 +3,7 @@ import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { geoPath } from 'd3-geo';
 import type { Feature } from 'geojson';
+import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
 import { graticulePaths, makeProjection, unionBounds, type Bounds } from '../map/projection';
@@ -24,6 +25,9 @@ export interface ProvinceReference {
 export type CameraState = 'idle' | 'flying' | 'framed' | 'free';
 
 export interface StoryMapProps {
+  census?: CensusMapView;
+  freeExploration?: boolean;
+  onToggleGuided?: () => void;
   /** Unidades de la capa de REFERENCIA (contorno actual, base censal de 1869). `null` mientras no hay geometría. */
   features: Feature[] | null;
   loadState: 'loading' | 'ready' | 'error';
@@ -78,7 +82,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, onToggleAreas, settlements } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, onToggleAreas, settlements } = props;
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -246,9 +250,10 @@ export function StoryMap(props: StoryMapProps) {
     placed.current = { key: sceneKey, ready };
     if (!ready) return;
     const firstWithGeometry = !prev || !prev.ready;
+    if ((census || freeExploration) && !firstWithGeometry) { cancelFlight(); setCamera('free'); return; }
     flyTo(targetRef.current, { instant: firstWithGeometry, finish: 'framed' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sceneKey, ready]);
+  }, [sceneKey, ready, !!census, freeExploration]);
 
   /* Si cambian los márgenes (cajón, tamaño de ventana) y la cámara no fue movida a mano, se recompone. */
   const insetKey = `${insets.top}|${insets.right}|${insets.bottom}|${insets.left}|${width}|${height}`;
@@ -256,10 +261,21 @@ export function StoryMap(props: StoryMapProps) {
   useEffect(() => {
     if (lastInset.current === insetKey) return;
     lastInset.current = insetKey;
-    if (!ready || cameraRef.current === 'free') return;
+    if (!ready || census || freeExploration || cameraRef.current === 'free') return;
     flyTo(targetRef.current, { finish: 'framed', quick: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [insetKey]);
+
+  const lastCensusFocus = useRef(0);
+  useEffect(() => {
+    const req = census?.focusRequest;
+    if (!req || req.nonce === lastCensusFocus.current || !census?.fc) return;
+    lastCensusFocus.current = req.nonce;
+    const path = geoPath(projection);
+    const selected = req.id ? census.fc.features.filter((f) => f.properties?.id === req.id) : census.fc.features;
+    const bounds = unionBounds(selected.map((f) => path.bounds(f) as Bounds));
+    if (bounds) flyTo(fitBounds(bounds, width, height, insets, 0.85, 60), { finish: 'free' });
+  }, [census?.focusRequest, census?.fc, flyTo, projection, width, height, insets]);
 
   /* Controles */
   const zoomBy = (f: number) => {
@@ -282,6 +298,7 @@ export function StoryMap(props: StoryMapProps) {
     const step = 70;
     const map: Record<string, () => void> = {
       ArrowLeft: () => panBy(step, 0), ArrowRight: () => panBy(-step, 0), ArrowUp: () => panBy(0, step), ArrowDown: () => panBy(0, -step),
+      Escape: () => census?.onSelect(null),
       '+': () => zoomBy(1.5), '=': () => zoomBy(1.5), '-': () => zoomBy(1 / 1.5), '0': toScene,
     };
     const fn = map[e.key];
@@ -372,13 +389,15 @@ export function StoryMap(props: StoryMapProps) {
                   ))}
                 </g>
               )}
-              {showProvinces && provPath && (
+              {!census && showProvinces && provPath && (
                 <path d={provPath} className="sx-prov" data-tone={refTone} vectorEffect="non-scaling-stroke" data-ref="provincias" data-testid="story-provinces" />
               )}
               {highlightMalvinas && shapes.malvinas && (
                 <path d={shapes.malvinas} className="sx-malvinas" vectorEffect="non-scaling-stroke" data-testid="story-malvinas" />
               )}
             </g>
+            {census?.fc && <CensusLayer key={census.layerId} view={census} projection={projection} />}
+            {census && showProvinces && provPath && <path d={provPath} className="sx-prov" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
           </g>
 
           <g className="sx-seas" aria-hidden="true" style={{ opacity: seaOpacity }}>
@@ -464,6 +483,8 @@ export function StoryMap(props: StoryMapProps) {
         </svg>
       </div>
 
+      {census?.status === 'loading' && <p className="sx-map__status" role="status" data-testid="map-loading">Cargando divisiones censales…</p>}
+      {census?.status === 'error' && <p className="sx-map__status" role="alert" data-testid="map-error">{census.error} <button type="button" className="sx-link" onClick={census.onRetry}>Reintentar</button></p>}
       {loadState === 'loading' && (
         <p className="sx-map__status" role="status" data-testid="story-map-loading">Cargando el contorno de referencia…</p>
       )}
@@ -474,6 +495,11 @@ export function StoryMap(props: StoryMapProps) {
         </p>
       )}
 
+      {census?.selectedId && <div className="sx-census-selection" data-testid="map-unit-selected">
+        <span>{census.fc?.features.find((f) => f.properties?.id === census.selectedId)?.properties?.nombre}</span>{' '}
+        <button type="button" className="sx-link" onClick={census.onOpen}>Ver ficha de la unidad</button>{' '}
+        <button type="button" className="sx-link" onClick={() => census.onSelect(null)}>Quitar selección</button>
+      </div>}
       <div className="sx-map__controls" role="group" aria-label="Cámara del mapa" data-testid="story-controls">
         <button type="button" className="sx-ctl" onClick={() => zoomBy(1.5)} aria-label="Acercar"><span aria-hidden="true">+</span></button>
         <button type="button" className="sx-ctl" onClick={() => zoomBy(1 / 1.5)} aria-label="Alejar"><span aria-hidden="true">−</span></button>
@@ -519,6 +545,7 @@ export function StoryMap(props: StoryMapProps) {
         >
           Volver al encuadre
         </button>
+        {onToggleGuided && <button type="button" className="sx-ctl sx-ctl--text" onClick={onToggleGuided} data-testid="guided-toggle" aria-pressed={!freeExploration} aria-label={freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}><span className="sx-long">{freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}</span><span className="sx-short">{freeExploration ? 'Leer' : 'Explorar'}</span></button>}
       </div>
       <p className="sr-only">
         Con el mapa enfocado: flechas para desplazar, más y menos para acercar o alejar, cero para volver al encuadre de la escena.

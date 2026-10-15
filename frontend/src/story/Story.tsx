@@ -1,10 +1,17 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import type { AtlasData } from '../domain/types';
 import type { FetchLike } from '../data/loader';
 import { REFERENCE_LAYER_ID } from '../history/model';
+import { buildUnifiedTimeline, entryHash, focusEntry, resolveTemporalHash } from '../temporal/navigation';
+import { initialTemporalState, temporalReducer } from '../temporal/state';
+import type { TimelineEntry } from '../temporal/model';
+import { CensusHud, CensusPanel } from './CensusView';
+import type { CensusIndicator } from '../map/censusStyle';
+import type { CensusMapView } from '../map/CensusLayer';
+import { censusUnitRows } from '../state/selectors';
 import { censusByLayer } from '../state/selectors';
 import { useLayerGeometries, useMediaQuery, useReducedMotion } from '../state/hooks';
-import { buildScenes, resolveSceneId, type Scene } from './scenes';
+import { buildScenes, resolveSceneId } from './scenes';
 import type { FrameSpec } from './frames';
 import { StoryMap, type ProvinceReference } from './StoryMap';
 import { Hud } from './Hud';
@@ -24,20 +31,9 @@ interface Props {
   data: AtlasData;
   dataBase: string;
   fetchImpl?: FetchLike;
-  onOpenCensos: () => void;
 }
-
-/** Un acontecimiento de la escena por su clave (`6C:cordoba-1573`) o por su id (`pacto-pilar-1820`, enlaces de versiones anteriores). */
-const findEvent = (scene: Scene, ref: string | null) => (ref ? scene.events.find((e) => !e.retained && (e.key === ref || e.id === ref)) : undefined);
 
 const sameInsets = (a: Insets, b: Insets) => a.top === b.top && a.right === b.right && a.bottom === b.bottom && a.left === b.left;
-
-/** `#h=<escena>[&e=<hito 5D>]`. También acepta un hito 5D (`#h=pacto-pilar-1820`) o un gran período (`#h=gp-3`) de versiones anteriores. */
-function readHash(): { id: string | null; event: string | null } {
-  const h = /[#&]h=([^&]+)/.exec(window.location.hash);
-  const e = /[#&]e=([^&]+)/.exec(window.location.hash);
-  return { id: h?.[1] ? decodeURIComponent(h[1]) : null, event: e?.[1] ? decodeURIComponent(e[1]) : null };
-}
 
 /** Referencia provincial ACTUAL: se descarga aparte (70 KiB) y su ausencia no impide leer la historia. */
 function useProvinceReference(dataBase: string, fetchImpl?: FetchLike, file: string | null = PROVINCES_FILE): ProvinceReference | null {
@@ -63,114 +59,140 @@ function useProvinceReference(dataBase: string, fetchImpl?: FetchLike, file: str
  * Experiencia inmersiva (Fases 6A y 6H): el mapa ocupa la escena y las escenas de 6G son el eje de navegación.
  * Escena −1 = portada. El recorrido es GUIADO (se avanza a mano, escena por escena); no hay reproducción automática.
  */
-export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
-  const ed = data.editorial!;
-  const narrative = data.narrative!;
+export function Story({ data, dataBase, fetchImpl }: Props) {
+  const ed = data.editorial;
+  const narrative = data.narrative;
   const reduced = useReducedMotion();
   const wide = useMediaQuery(WIDE_QUERY);
-  const scenes = useMemo(() => buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources), [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources]);
-  const total = scenes.length;
-
-  const initial = useMemo(() => {
-    const { id, event } = readHash();
-    const r = id ? resolveSceneId(scenes, id) : null;
-    if (!r) return { index: -1, event: null as string | null };
-    const ev = event ?? r.eventId;
-    return { index: r.index, event: findEvent(scenes[r.index]!, ev)?.key ?? null };
+  const scenes = useMemo(() => ed && narrative ? buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources) : [], [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources]);
+  const entries = useMemo(() => buildUnifiedTimeline(scenes, data), [scenes, data]);
+  const total = entries.length;
+  const [temporal, dispatch] = useReducer(temporalReducer, undefined, () => {
+    const base = initialTemporalState();
+    const entry = resolveTemporalHash(window.location.hash, entries, scenes) ?? (!scenes.length ? entries[0] : null);
+    if (!entry) return base;
+    return entry.publication.status === 'excluded' && entry.kind === 'scene' && __BUILD_MODE__ !== 'public'
+      ? temporalReducer(base, { type: 'inspect-excluded-scene', entry }) : temporalReducer(base, { type: 'select', entry });
+  });
+  const selection = temporal.selection;
+  useEffect(() => {
+    // Canonicaliza también enlaces antiguos o un corte inexistente al cargar/recargar.
+    const canonical = entryHash(temporal.selection);
+    if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical || window.location.pathname + window.location.search);
+    // Sólo inicial: los cambios posteriores pertenecen a navigate/popstate.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const [index, setIndex] = useState(initial.index);
-  const [focusKey, setFocusKey] = useState<string | null>(initial.event);
+
+  const censusEntry = selection?.kind === 'census' ? selection : null;
+  const selectedSceneId = selection?.kind === 'scene' ? selection.sceneId : selection?.kind === 'event' ? selection.sceneId : null;
+  const scene = scenes.find((s) => s.id === selectedSceneId) ?? null;
+  const index = scene?.index ?? -1;
+  const activeIndex = entries.findIndex((e) => e.id === selection?.id || (e.kind === 'scene' && e.sceneId === selectedSceneId));
+  const focusKey = selection?.kind === 'event' ? selection.eventId : null;
+  const navigate = useCallback((entry: TimelineEntry | null, push = true) => {
+    if (entry?.publication.status === 'excluded' && entry.kind === 'scene') {
+      if (__BUILD_MODE__ === 'public') return;
+      dispatch({ type: 'inspect-excluded-scene', entry });
+    } else dispatch(entry ? { type: 'select', entry } : { type: 'cover' });
+    const want = entryHash(entry);
+    if (window.location.hash !== want) window.history[push ? 'pushState' : 'replaceState'](null, '', want || window.location.pathname + window.location.search);
+  }, []);
+  const setFocusKey = useCallback((key: string | null) => {
+    if (!scene) return;
+    navigate(key ? focusEntry(scene, key) : entries.find((e) => e.kind === 'scene' && e.sceneId === scene.id) ?? null);
+  }, [scene, entries, navigate]);
+  const [guided, setGuided] = useState(true);
+  const [indicator, setIndicator] = useState<CensusIndicator>('division');
+  const [censusVisible, setCensusVisible] = useState(true);
+  const [unitFocus, setUnitFocus] = useState<{ id: string | null; nonce: number } | null>(null);
+  const focusNonce = useRef(0);
   const [fichaKey, setFichaKey] = useState<string | null>(null);
   // «Campeones del mundo»: capa opcional, apagada por defecto. Un SOLO estado de lectura (`championIdx`, −1 = antes del primer título) lo
   // comparten el desplazamiento del panel, la selección manual de años y las estrellas. Es independiente del año y la escena del recorrido.
-  const [championsOn, setChampionsOn] = useState(false);
-  const [championIdx, setChampionIdx] = useState(-1);
+  const championsOn = temporal.champions.enabled;
+  const championIdx = temporal.champions.readingIndex;
+  const setChampionIdx = useCallback((index: number) => dispatch({ type: 'champion-reading', index }), []);
   const [championRequest, setChampionRequest] = useState<{ i: number; n: number } | null>(null);
   const champions = useMemo(() => championsFrom(data.narrativeEvents), [data.narrativeEvents]);
   const [drawer, setDrawer] = useState(false);
   const [tab, setTab] = useState<DrawerTab>('escena');
-  const [provincesUser, setProvincesUser] = useState<boolean | null>(null);
   const [announce, setAnnounce] = useState('');
-  const cover = index < 0;
-  const scene = cover ? null : scenes[index]!;
+  const cover = !selection;
   const drawerScene = scene ?? scenes[0]!;
+  const malvinasSteps = scenes.filter((s) => s.kind === 'nested' && s.chapterId === 'cap-7');
+  const threadIndex = malvinasSteps.findIndex((s) => s.id === scene?.id);
   // Vista local de revisión (contenido provisional con sus rótulos) o compilación pública (solo lo aprobado, sin la maquinaria de revisión)
   const buildKind = data.manifest.build ?? 'review';
   const review = buildKind === 'review';
   const provincesFile = data.manifest.files.provincialReference ?? (review ? PROVINCES_FILE : null);
   const provinces = useProvinceReference(dataBase, fetchImpl, provincesFile);
   // Los límites actuales y la presencia indígena son capas INDEPENDIENTES: cada interruptor solo gobierna la suya, y la elección
-  // de la persona se conserva al pasar de una escena a otra (sin elección, cada escena trae su valor por defecto).
-  const showProvinces = provincesUser ?? scene?.provinces ?? false;
+  // de la persona se conserva al pasar de una escena a otra. Las líneas actuales comienzan apagadas.
+  const showProvinces = temporal.currentReferenceEnabled;
   // El prototipo de manchas es solo de la vista local de revisión: la compilación pública no lo incluye (ni los datos ni este camino).
   const areasPkg = __BUILD_MODE__ === 'public' ? undefined : data.narrativeAreas;
   const areas = useMemo(() => areasView(scene, areasPkg), [scene, areasPkg]);
   const [areasUser, setAreasUser] = useState<boolean | null>(null);
   const areasOn = areas.available && (areasUser ?? areas.defaultOn);
-  const settlements = useMemo(() => settlementsFor(scenes, index), [scenes, index]);
+  const settlements = useMemo(() => censusEntry ? [] : settlementsFor(scenes, index), [scenes, index, censusEntry]);
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
   const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
   /* ── Geometría de REFERENCIA (única capa histórica-neutral que se dibuja) ── */
   const refLayer = useMemo(() => data.layers.find((l) => l.id === REFERENCE_LAYER_ID && l.geometry), [data.layers]);
-  const refLayers = useMemo(() => (refLayer ? [refLayer] : []), [refLayer]);
+  const selectedCut = data.census?.cortes.find((c) => c.layerId === censusEntry?.layerId) ?? null;
+  const censusLayer = censusVisible ? data.layers.find((l) => l.id === selectedCut?.layerId) : undefined;
+  const refLayers = useMemo(() => [...new Map([refLayer, censusLayer].filter((l): l is NonNullable<typeof l> => !!l).map((l) => [l.id, l])).values()], [refLayer, censusLayer]);
   const { geometries, retry } = useLayerGeometries(dataBase, refLayers, data, fetchImpl);
   const g = refLayer ? geometries[refLayer.id] : undefined;
   const features = g?.status === 'ready' ? g.fc.features : null;
   const loadState = !refLayer ? 'error' : g?.status === 'ready' ? 'ready' : g?.status === 'error' ? 'error' : 'loading';
-  const cut = censusByLayer(data)[REFERENCE_LAYER_ID];
+  const cut = selectedCut ?? censusByLayer(data)[REFERENCE_LAYER_ID];
+  const censusGeometry = censusLayer ? geometries[censusLayer.id] : undefined;
+  const censusFC = censusGeometry?.status === 'ready' ? censusGeometry.fc : null;
+  const unitRows = useMemo(() => censusFC ? censusUnitRows(censusFC) : [], [censusFC]);
+  const selectUnit = useCallback((id: string | null, focus = false) => {
+    dispatch({ type: 'unit', id });
+    if (focus) setUnitFocus({ id, nonce: ++focusNonce.current });
+  }, []);
+  const censusView: CensusMapView | undefined = selectedCut ? {
+    hidden: !censusVisible, layerId: selectedCut.layerId, fc: censusFC, status: !censusVisible ? 'ready' : censusGeometry?.status ?? 'loading',
+    error: censusGeometry?.status === 'error' ? censusGeometry.message : undefined,
+    selectedId: temporal.selectedUnitId, indicator, focusRequest: unitFocus,
+    onSelect: (id) => selectUnit(id), onOpen: () => { setDrawer(true); setTab('censo'); }, onRetry: () => retry(selectedCut.layerId),
+  } : undefined;
+  const onOpenCensos = () => navigate(entries.find((e) => e.kind === 'census') ?? null);
 
   /* ── Navegación ── */
-  const goTo = useCallback((i: number) => {
-    setIndex(Math.min(total - 1, Math.max(-1, i)));
-    setFocusKey(null);
-  }, [total]);
+  const goTo = useCallback((i: number) => navigate(i < 0 ? null : entries[Math.min(total - 1, i)] ?? null), [entries, total, navigate]);
   const goId = useCallback((id: string) => {
     const r = resolveSceneId(scenes, id);
-    if (!r) return;
-    setIndex(r.index);
-    setFocusKey(null);
-  }, [scenes]);
-  const prev = useCallback(() => goTo(Math.max(0, index - 1)), [goTo, index]);
-  const next = useCallback(() => goTo(Math.min(total - 1, index + 1)), [goTo, index, total]);
+    if (r) navigate(entries.find((e) => e.kind === 'scene' && e.sceneId === scenes[r.index]!.id) ?? null);
+  }, [scenes, entries, navigate]);
+  const prev = useCallback(() => goTo(Math.max(0, activeIndex - 1)), [goTo, activeIndex]);
+  const next = useCallback(() => goTo(Math.min(total - 1, activeIndex + 1)), [goTo, activeIndex, total]);
 
   const focusEvent = scene && focusKey ? (scene.events.find((e) => e.key === focusKey) ?? null) : null;
   const ficha = scene && (focusKey ?? fichaKey) ? (scene.events.find((e) => e.key === (focusKey ?? fichaKey)) ?? null) : null;
   const evPkg = data.narrativeEvents;
-  const tabs = drawerTabs({ fichaOpen: !!ficha, symbols: !!scene?.symbols && !!evPkg, readings: !!scene && scene.readings.length > 0 && !!evPkg, resources: !!scene && scene.resources.length > 0 && !!data.resources, period: !scene || ed.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover });
+  const tabs = drawerTabs({ fichaOpen: !!ficha, symbols: !!scene?.symbols && !!evPkg, readings: !!scene && scene.readings.length > 0 && !!evPkg, resources: !!scene && scene.resources.length > 0 && !!data.resources, period: !scene || !!ed?.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover, census: !!censusEntry });
   const activeTab: DrawerTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]!.id;
   // La cámara sigue al acontecimiento en foco si tiene destino 6I; si no, se queda donde está la escena.
   const eventFrame = focusEvent?.frame ?? null;
   const frame: FrameSpec = eventFrame ?? scene?.frame ?? { kind: 'overview' };
-  const sceneKey = scene ? (eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
+  const sceneKey = censusEntry ? censusEntry.id : scene ? (eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
 
-  // Estado ↔ hash (enlaces compartibles). La portada no lleva hash.
   useEffect(() => {
-    const want = scene ? `#h=${encodeURIComponent(scene.id)}${focusKey ? `&e=${encodeURIComponent(focusKey)}` : ''}` : '';
-    if (window.location.hash === want || (!want && window.location.hash === '')) return;
-    window.history.replaceState(null, '', want || window.location.pathname + window.location.search);
-  }, [scene, focusKey]);
+    const on = () => navigate(resolveTemporalHash(window.location.hash, entries, scenes), false);
+    window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
+    return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
+  }, [entries, scenes, navigate]);
   useEffect(() => {
-    const on = () => {
-      const { id, event } = readHash();
-      const r = id ? resolveSceneId(scenes, id) : null;
-      if (!r) return;
-      setIndex(r.index);
-      const ev = event ?? r.eventId;
-      setFocusKey(findEvent(scenes[r.index]!, ev)?.key ?? null);
-    };
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
-  }, [scenes]);
-
-  // Título del documento y anuncio para lectores de pantalla.
-  useEffect(() => {
-    document.title = scene ? `${scene.display} · ${scene.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
-    if (scene) setAnnounce(`${scene.position}. Capítulo ${scene.chapterOrder} de ${scene.chapterCount}: ${scene.chapterTitle}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}`);
-    else setAnnounce('');
-  }, [scene]);
+    document.title = selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
+    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : scene ? `${scene.position}. Capítulo ${scene.chapterOrder} de ${scene.chapterCount}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}` : '');
+  }, [selection, scene, selectedCut, review]);
+  useEffect(() => { setFichaKey(null); setUnitFocus(null); }, [selectedSceneId, censusEntry?.id]);
 
   /* ── Foco y teclado ── */
   const hudRef = useRef<HTMLElement>(null);
@@ -180,7 +202,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
   const drawerRef = useRef<HTMLElement>(null);
   const wasOpen = useRef(false);
   const toggleDrawer = useCallback(() => setDrawer((o) => !o), []);
-  const toggleChampions = useCallback(() => setChampionsOn((on) => !on), []);
+  const toggleChampions = useCallback(() => dispatch({ type: 'champions', enabled: !championsOn }), [championsOn]);
   // Estrella elegida a mano: actualiza el estado único y pide al panel (si está abierto) que se desplace a ese campeonato
   const pickChampion = useCallback((i: number) => {
     setChampionIdx(i);
@@ -250,7 +272,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
     const top = topRef.current?.getBoundingClientRect().bottom ?? 0;
     const rail = railRef.current?.getBoundingClientRect();
     const railTop = rail && rail.height > 0 ? rail.top : vh - 110;
-    const text = (cover ? coverRef.current : hudRef.current)?.getBoundingClientRect();
+    const text = (!guided ? null : cover ? coverRef.current : hudRef.current)?.getBoundingClientRect();
     // offsetWidth/offsetHeight no dependen de la transformación de entrada del cajón: sirven aunque aún esté deslizándose
     const drawerW = drawerRef.current?.offsetWidth ?? 0;
     const sheetH = drawerRef.current?.offsetHeight ?? 0;
@@ -280,7 +302,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
     if (rail && rail.height > 0) setRailH((cur) => (Math.round(rail.height) === cur ? cur : Math.round(rail.height)));
     const lg = legendRef.current?.getBoundingClientRect();
     if (lg) setLegendH((cur) => (Math.round(lg.height) === cur ? cur : Math.round(lg.height)));
-  }, [wide, drawer, cover]);
+  }, [wide, drawer, cover, guided]);
   useLayoutEffect(() => {
     measure();
   }, [measure, index, scene?.id, championsOn]);
@@ -295,7 +317,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
     };
   }, [measure, cover, scene?.id, championsOn]);
 
-  const description = scene
+  const description = selectedCut ? `${selectedCut.tituloVisible}. ${selectedCut.etiquetaCorta}. ${unitRows.length} unidades cargadas. Sin fronteras políticas históricas.` : scene
     ? `Mapa de referencia con el contorno actual del país${showProvinces && provinces ? ' y las divisiones provinciales actuales' : ''}${__BUILD_MODE__ !== 'public' && areasOn ? ', y un prototipo interno de diseño (manchas sin respaldo documental, que no representan a ningún pueblo)' : ''}${settlements.length > 0 ? `, con ${settlements.length} ${settlements.length === 1 ? 'ciudad' : 'ciudades'} de referencia` : ''}. No muestra fronteras ni jurisdicciones de la época. ${scene.title}. ${
         scene.place.framed ? `La cámara encuadra de forma aproximada: ${scene.place.label}.` : 'Sin cartografía verificada para esta escena; vista general.'
       }`
@@ -304,10 +326,13 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
 
   return (
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-drawer={drawer} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" style={railH || legendH ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
+          census={censusView}
+          freeExploration={!guided}
+          onToggleGuided={() => setGuided((value) => !value)}
           features={features}
           loadState={loadState}
           errorMessage={g?.status === 'error' ? g.message : undefined}
@@ -322,7 +347,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
           provinces={provinces}
           provincesOffered={!!provincesFile}
           showProvinces={showProvinces}
-          onToggleProvinces={() => setProvincesUser(!showProvinces)}
+          onToggleProvinces={() => dispatch({ type: 'current-reference', enabled: !showProvinces })}
           refTone={refTone}
           areas={areas}
           areasOn={areasOn}
@@ -362,19 +387,23 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
           <Cover
             review={review}
             ref={coverRef}
-            chapters={narrative.counts.chapters}
-            scenes={narrative.counts.masterScenes}
-            steps={narrative.counts.nestedScenes}
+            chapters={narrative?.counts.chapters ?? 0}
+            scenes={narrative?.counts.masterScenes ?? 0}
+            steps={narrative?.counts.nestedScenes ?? 0}
             onStart={() => goTo(0)}
             onMalvinas={() => goId('malvinas-01')}
             onCensos={onOpenCensos}
           />
-        ) : (
+        ) : selectedCut ? (
+          <CensusHud ref={hudRef} cut={selectedCut} indicator={indicator} onIndicator={setIndicator} visible={censusVisible} onVisible={(visible) => { setCensusVisible(visible); dispatch({ type: 'unit', id: null }); }} count={unitRows.length}
+            first={activeIndex === 0} last={activeIndex === total - 1} onPrev={prev} onNext={next} onOpen={() => { setTab('censo'); setDrawer(true); }}
+            onViewAll={() => setUnitFocus({ id: null, nonce: ++focusNonce.current })} />
+        ) : scene ? (
           <>
             <h1 className="sr-only">Un territorio en el tiempo: cómo se formó la Argentina</h1>
             <Hud
               ref={hudRef}
-              scene={scene!}
+              scene={{ ...scene, index: activeIndex }}
               total={total}
               focusEvent={focusEvent}
               reducedMotion={reduced}
@@ -382,16 +411,18 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
               onPrev={prev}
               onNext={next}
               onGo={goId}
+              threadPrev={threadIndex > 0 ? malvinasSteps[threadIndex - 1]?.id : undefined}
+              threadNext={threadIndex >= 0 ? malvinasSteps[threadIndex + 1]?.id : undefined}
               onFocusEvent={setFocusKey}
               onOpenFicha={openFicha}
               onOpenTab={openTab}
               onToggleDrawer={toggleDrawer}
             />
           </>
-        )}
+        ) : null}
 
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas">
-          <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></p>
+          {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></p>}
           {__BUILD_MODE__ !== 'public' && areasOn && (
             <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-long">(manchas sin respaldo documental: no son evidencia)</span><span className="sx-short">sin respaldo documental</span></span></p>
           )}
@@ -401,7 +432,8 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
           {showProvinces && provinces && (
             <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></p>
           )}
-          <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-long">sin geometría verificada; no se dibujan</span><span className="sx-short">sin geometría verificada</span></span></p>
+          {!selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-long">sin geometría verificada; no se dibujan</span><span className="sx-short">sin geometría verificada</span></span></p>}
+          {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{censusFC ? selectedCut.etiquetaCorta : censusVisible ? 'Sin divisiones cargadas' : 'Divisiones censales ocultas'}</p>}
         </div>
 
         {championsOn && champions.length > 0 && (
@@ -416,19 +448,21 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
           />
         )}
 
-        <Rail ref={railRef} scenes={scenes} activeIndex={index} onGo={goTo} />
+
+        <Rail ref={railRef} scenes={scenes} entries={entries} activeIndex={activeIndex} onGo={goTo} />
 
         <p className="sx-attr" data-testid="map-attribution">
           {cut && (
             <>
               <span>{cut.fuente.autor} · {cut.licencia.nombre} · geometrías simplificadas, fundidas y derivadas para la web · </span>
               {usesPoints && <span data-testid="attr-places">lugares de referencia: Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL) · </span>}
-              <button type="button" className="sx-link" onClick={() => openTab('mapa')} data-testid="attr-more">atribución completa y cambios</button>
+              <button type="button" className="sx-link" onClick={() => openTab(selectedCut ? 'censo' : 'mapa')} data-testid="attr-more">atribución completa y cambios</button>
             </>
           )}
         </p>
 
-        <Drawer
+        {selectedCut && activeTab !== 'campeones' ? <CensusPanel ref={drawerRef} open={drawer} data={data} cut={selectedCut} view={censusView!}
+          rows={unitRows} onSelect={selectUnit} indicator={indicator} onIndicator={setIndicator} onClose={() => setDrawer(false)} onCultural={championsOn ? () => setTab('campeones') : undefined} /> : drawerScene && <Drawer
           ref={drawerRef}
           open={drawer}
           data={data}
@@ -450,7 +484,8 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
           dataBase={dataBase}
           cover={cover}
           showProvinces={showProvinces}
-        />
+          censusMode={!!censusEntry}
+        />}
         <div className="sr-only" role="status" aria-live="polite" data-testid="announcer">{announce}</div>
       </main>
     </div>

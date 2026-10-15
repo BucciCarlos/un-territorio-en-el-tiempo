@@ -508,14 +508,14 @@ describe('la aplicación muestra la compilación pública: solo lo aprobado, sin
     const { container } = renderPublic('#h=s02');
     await waitReady(container);
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's02');
-    expect(screen.getByTestId('rail').querySelectorAll('.sx-tick')).toHaveLength(2);
+    expect(screen.getByTestId('rail').querySelectorAll('.sx-tick[data-entry-kind=scene]')).toHaveLength(2);
     await user.click(screen.getByTestId('nav-next'));
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's11');
-    expect(screen.getByTestId('nav-next')).toBeDisabled(); // no hay más escenas aprobadas
+    expect(document.querySelectorAll('.sx-tick[data-entry-kind=census]')).toHaveLength(10); // sólo censos del componente aprobado además de las dos escenas
     // un enlace a una escena no aprobada cae en la portada
     window.history.replaceState(null, '', '#h=s05');
     window.dispatchEvent(new HashChangeEvent('hashchange'));
-    expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's11'); // sin efecto: la escena no existe en la compilación
+    expect(screen.queryByTestId('rail-s05')).toBeNull(); // la escena no existe en la compilación
     expect(document.body.textContent).not.toMatch(inv.byId.get('scene:s05')!.title);
   });
 

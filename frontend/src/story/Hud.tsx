@@ -53,6 +53,8 @@ interface HudProps {
   onPrev: () => void;
   onNext: () => void;
   onGo: (id: string) => void;
+  threadPrev?: string;
+  threadNext?: string;
   onFocusEvent: (key: string | null) => void;
   onOpenFicha: (key: string) => void;
   onOpenTab: (tab: DrawerTab) => void;
@@ -66,7 +68,7 @@ const MAX_CHIPS = 6;
  * revisión, límites del mapa) vive en el cajón, para no saturar la escena.
  */
 export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
-  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
+  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
   ref,
 ) {
   const review = useBuildKind() === 'review';
@@ -114,6 +116,10 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           </p>
         )}
 
+        {(threadPrev || threadNext) && <p className="sx-hud__thread" aria-label="Recorrer el hilo Malvinas">
+          {threadPrev && <button type="button" className="sx-link" onClick={() => onGo(threadPrev)}>Paso anterior de Malvinas</button>}{' '}
+          {threadNext && <button type="button" className="sx-link" onClick={() => onGo(threadNext)} data-testid="malvinas-next">Siguiente paso de Malvinas</button>}
+        </p>}
         {scene.gate && (
           <div className="sx-hud__gate" role="note" data-testid="hud-gate">
             <p><strong>Este paso entra en el tiempo de una guerra.</strong> Podés seguir con el recorrido o saltar a lo que vino después de las armas: el diálogo posterior.</p>

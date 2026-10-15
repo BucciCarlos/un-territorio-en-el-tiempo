@@ -466,7 +466,7 @@ describe('correcciones de 6L integradas en textos y chips (nada aprobado)', () =
     expect(screen.queryByTestId('hud-events')).toBeNull();
     expect(screen.getByTestId('rail-s13')).toHaveAttribute('data-pending', 'C');
     await user.click(screen.getByTestId('nav-next'));
-    expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's14');
+    expect(screen.getByTestId('census-hud')).toHaveTextContent('1869');
     await user.click(screen.getByTestId('nav-prev'));
     await user.click(screen.getByTestId('open-context'));
     const tab = await screen.findByTestId('scene-tab');
@@ -491,19 +491,12 @@ describe('correcciones de 6L integradas en textos y chips (nada aprobado)', () =
 /* ───────────────────────── Guiado vs libre, censos, accesos ───────────────────────── */
 
 describe('guiado como modo principal; libre retira el texto; la historia pesa más que los censos', () => {
-  it('en libre el recorrido de los censos se retira por completo (no solo se atenúa) y el único retorno es el botón principal', async () => {
-    const user = userEvent.setup();
-    renderApp('#p=corte-1895');
-    await waitFor(() => expect(screen.getByTestId('mode-free')).toBeInTheDocument(), { timeout: 8000 });
-    expect(screen.getByTestId('mode-free')).toHaveTextContent(/explorar sin texto/i);
-    await user.click(screen.getByTestId('mode-free'));
-    expect(document.querySelector('.atlas')).toHaveAttribute('data-guided', 'false');
-    expect(document.querySelector('.atlas')).toHaveAttribute('data-hero', 'false');
-    expect(screen.getByTestId('mode-state')).toHaveTextContent(/mapa a pantalla completa, sin texto/);
-    expect(screen.getByTestId('mode-guided')).toBeInTheDocument();
-    expect(screen.queryByTestId('mode-free')).toBeNull();
-    const css = readFileSync(resolve(ROOT, 'src/styles/stage.css'), 'utf8');
-    expect(css).toMatch(/\.atlas\[data-guided="false"\] \.narrative \{ display: none; \}/);
+  it('en libre se retira el HUD censal y se conserva el mapa, sin desconectar la cronología', async () => {
+    const user=userEvent.setup(); renderApp('#p=corte-1895'); await screen.findByTestId('census-hud');
+    const svg=screen.getByTestId('story-svg'); await user.click(screen.getByTestId('guided-toggle'));
+    expect(screen.getByTestId('story')).toHaveAttribute('data-exploring','true');
+    expect(screen.getByTestId('guided-toggle')).toHaveTextContent(/Volver al recorrido guiado/);
+    expect(screen.getByTestId('story-svg')).toBe(svg);
   });
 
   it('jerarquía gráfica censal: provincias gruesas y oscuras; unidades finas y grises claras; la entrada a los censos es un acceso secundario', () => {

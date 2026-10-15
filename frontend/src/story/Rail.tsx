@@ -1,99 +1,44 @@
 import { forwardRef, useEffect, useMemo, useRef } from 'react';
 import { shortYear, type Scene } from './scenes';
-
-interface Props {
-  scenes: Scene[];
-  activeIndex: number;
-  onGo: (index: number) => void;
-}
-
-interface Segment {
-  chapterId: string;
-  head: Scene;
-  items: Scene[];
-}
-
-/**
- * Línea de tiempo integrada a la escena: siete segmentos (capítulos 6G) con sus escenas como rombos; los pasos de Malvinas son
- * rombos menores. El espaciado NO representa duración: cada capítulo crece con la cantidad de escenas que cuenta.
- */
-export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, activeIndex, onGo }, ref) {
+import type { TimelineEntry } from '../temporal/model';
+interface Props { scenes: Scene[]; entries?: TimelineEntry[]; activeIndex: number; onGo: (index: number) => void }
+/** Una sola secuencia temporal. Los intervalos de escena pueden superponerse; el espaciado no mide duración. */
+export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entries, activeIndex, onGo }, ref) {
+  const items = useMemo(() => entries ? entries.map((entry, index) => {
+    const scene = entry.kind === 'scene' ? scenes.find((s) => s.id === entry.sceneId) : undefined;
+    return scene ? { ...scene, index, entryKind: 'scene' } : {
+      id: entry.kind === 'census' ? entry.periodId : entry.id, index, chapterId: 'censos', chapterTitle: 'Censos nacionales', chapterShort: 'Censos', chapterOrder: 0, chapterCount: 7,
+      roman: '◷', tone: 6, title: entry.title, position: 'Estación censal', dateLine: entry.anchor.label, kind: 'master', correction: null, entryKind: 'census',
+    };
+  }) : scenes.map((s) => ({ ...s, entryKind: 'scene' })), [scenes, entries]);
+  const activeTick = useRef<HTMLButtonElement | null>(null);
+  useEffect(() => { activeTick.current?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }, [activeIndex]);
   const segments = useMemo(() => {
-    const out: Segment[] = [];
-    for (const s of scenes) {
-      const last = out[out.length - 1];
-      if (last && last.chapterId === s.chapterId) last.items.push(s);
-      else out.push({ chapterId: s.chapterId, head: s, items: [s] });
+    const out: Array<{ key: string; items: typeof items; first: boolean }> = [];
+    const seen = new Set<string>();
+    for (const item of items) {
+      const last = out.at(-1);
+      if (last?.items[0]?.chapterId === item.chapterId) last.items.push(item);
+      else { out.push({ key: item.chapterId + ':' + item.id, items: [item], first: !seen.has(item.chapterId) }); seen.add(item.chapterId); }
     }
     return out;
-  }, [scenes]);
-  const active = scenes[activeIndex];
-  const activeTick = useRef<HTMLButtonElement | null>(null);
-  useEffect(() => {
-    activeTick.current?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
-  }, [activeIndex]);
-
-  return (
-    <nav className="sx-rail" id="timeline" ref={ref} aria-label="Línea de tiempo de la historia" data-testid="rail">
-      <ol className="sx-rail__list">
-        {segments.map((seg) => {
-          const isActiveSeg = !!active && active.chapterId === seg.chapterId;
-          const firstIdx = seg.items[0]!.index;
-          const lastIdx = seg.items.at(-1)!.index;
-          const passed = activeIndex > lastIdx;
-          // Avance dentro del capítulo: 0 al abrirlo, 1 en su última escena (no es una escala de tiempo).
-          const fill = passed ? 1 : isActiveSeg ? Math.max(0.05, (activeIndex - firstIdx + 1) / seg.items.length) : 0;
-          const weight = 1.5 + seg.items.length * 0.8;
-          return (
-            <li
-              key={seg.chapterId}
-              className="sx-seg"
-              data-active={isActiveSeg}
-              data-passed={passed}
-              data-chapter={seg.chapterId}
-              data-tone={seg.head.tone}
-              style={{ flexGrow: weight, ['--fill' as string]: fill }}
-            >
-              <button
-                type="button"
-                className="sx-seg__head"
-                onClick={() => onGo(firstIdx)}
-                data-testid={`rail-${seg.chapterId}`}
-                title={seg.head.chapterTitle}
-              >
-                <span className="sx-seg__num" aria-hidden="true">{seg.head.roman}</span>
-                <span className="sx-seg__label">{seg.head.chapterShort}</span>
-                <span className="sx-sr">Capítulo {seg.head.chapterOrder} de {seg.head.chapterCount}: {seg.head.chapterTitle}</span>
-              </button>
-              <ol className="sx-seg__ticks">
-                {seg.items.map((it) => {
-                  const isActive = active?.id === it.id;
-                  return (
-                    <li key={it.id}>
-                      <button
-                        type="button"
-                        className="sx-tick"
-                        ref={isActive ? activeTick : undefined}
-                        onClick={() => onGo(it.index)}
-                        aria-current={isActive ? 'step' : undefined}
-                        data-testid={`rail-${it.id}`}
-                        data-active={isActive}
-                        data-nested={it.kind === 'nested'}
-                        data-pending={it.correction && it.correction.grupo !== 'A' ? it.correction.grupo : undefined}
-                        title={`${it.position} · ${it.title}${it.correction?.grupo === 'B' ? ' (pendiente de revisión)' : it.correction?.grupo === 'C' ? ' (excluida de la propuesta)' : ''}`}
-                      >
-                        <i className="sx-tick__mark" aria-hidden="true" />
-                        <span className="sx-tick__year" aria-hidden="true">{shortYear(it.dateLine)}</span>
-                        <span className="sx-sr">{it.position}: {it.title}{it.correction?.grupo === 'B' ? '. Pendiente de revisión especializada' : it.correction?.grupo === 'C' ? '. Excluida de la propuesta' : ''}</span>
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </li>
-          );
-        })}
-      </ol>
-    </nav>
-  );
+  }, [items]);
+  return <nav className="sx-rail" id="timeline" ref={ref} aria-label="Línea de tiempo histórica y censal" data-testid="rail"><div role="radiogroup" aria-label="Períodos históricos y cortes censales"><ol className="sx-rail__list">
+    {segments.map((segment) => { const head = segment.items[0]!; const last = segment.items.at(-1)!; const active = activeIndex >= head.index && activeIndex <= last.index;
+      return <li className="sx-seg" key={segment.key} data-active={active} data-passed={activeIndex > last.index} data-chapter={head.chapterId} data-tone={head.tone}
+        style={{ minWidth: Math.max(68, segment.items.length * 44), flexGrow: 1.5 + segment.items.length * 0.8, ['--fill' as string]: activeIndex > last.index ? 1 : active ? (activeIndex - head.index + 1) / segment.items.length : 0 }}>
+        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
+        <ol className="sx-seg__ticks">{segment.items.map((item) => <li key={item.id}><button type="button" className="sx-tick" ref={item.index === activeIndex ? activeTick : undefined}
+          onClick={() => onGo(item.index)} role="radio" tabIndex={item.index === activeIndex ? 0 : -1} aria-checked={item.index === activeIndex} aria-label={item.entryKind === 'census' ? `Corte censal ${item.dateLine}: división estadística reconstruida` : `${item.dateLine}: ${item.title}`} onKeyDown={(e) => {
+            const radios = Array.from(e.currentTarget.closest('[role="radiogroup"]')!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+            const at = radios.indexOf(e.currentTarget);
+            const next = e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : e.key === 'ArrowRight' ? Math.min(radios.length - 1, at + 1) : e.key === 'ArrowLeft' ? Math.max(0, at - 1) : -1;
+            if (next >= 0) { e.preventDefault(); e.stopPropagation(); radios[next]!.click(); radios[next]!.focus(); }
+          }} aria-current={item.index === activeIndex ? 'step' : undefined} data-testid={`rail-${item.id}`} data-active={item.index === activeIndex} data-nested={item.kind === 'nested'} data-entry-kind={item.entryKind}
+          data-pending={item.correction && item.correction.grupo !== 'A' ? item.correction.grupo : undefined} title={`${item.position} · ${item.title}`}>
+          <i className="sx-tick__mark" aria-hidden="true" /><span className="sx-tick__year" aria-hidden="true">{shortYear(item.dateLine)}</span><span className="sx-sr">{item.dateLine}: {item.title}</span>
+        </button></li>)}</ol>
+      </li>;
+    })}
+  </ol></div></nav>;
 });

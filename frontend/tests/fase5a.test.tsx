@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { layoutRuler } from '../src/components/Timeline';
@@ -111,13 +111,11 @@ describe('recorrido narrativo', () => {
 });
 
 describe('página única con el recorrido', () => {
-  it('divisiones censales: el recorrido complementario explica los cortes y no incluye la historia como si fuera cartografía', async () => {
-    window.history.replaceState(null, '', '#p=corte-1869');
-    render(<App dataBase="http://test.local/data/" fetchImpl={diskFetch() as any} />);
-    await screen.findAllByRole('heading', { level: 1 });
-    const nav = screen.getByRole('region', { name: /recorrido por la evidencia cartográfica/i });
-    expect(within(nav).getByRole('heading', { level: 2, name: /cómo leer este mapa/i })).toBeInTheDocument();
-    expect(within(nav).queryByRole('heading', { level: 2, name: /lo que todavía no tiene mapa/i })).toBeNull();
-    expect(within(nav).getByText(/Nada está validado todavía/)).toBeInTheDocument();
+  it('el censo explica su naturaleza dentro de la misma cronología histórica', async () => {
+    window.history.replaceState(null,'','#p=corte-1869'); render(<App dataBase="http://test.local/data/" fetchImpl={diskFetch()} />);
+    const hud=await screen.findByTestId('census-hud'); expect(hud).toHaveTextContent(/División estadística reconstruida.*no es control ni jurisdicción/);
+    expect(screen.getByTestId('rail').querySelectorAll('[data-entry-kind=scene]')).toHaveLength(30);
+    expect(document.querySelectorAll('[aria-roledescription="mapa interactivo"]')).toHaveLength(1);
   });
+
 });

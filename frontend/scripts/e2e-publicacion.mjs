@@ -132,7 +132,7 @@ const click = (page, sel) => page.$eval(sel, (e) => e.click());
 
 let page = await open(PUB + '#h=s02');
 const pub = await page.evaluate(() => ({
-  scene: document.querySelector('[data-testid=hud]')?.dataset.sceneId, ticks: document.querySelectorAll('.sx-tick').length,
+  scene: document.querySelector('[data-testid=hud]')?.dataset.sceneId, ticks: document.querySelectorAll('.sx-tick[data-entry-kind=scene]').length,
   status: !!document.querySelector('[data-testid=build-status]'), badge: !!document.querySelector('[data-testid=hud-badge]'), proto: !!document.querySelector('[data-testid=toggle-pueblos]'),
   limits: !!document.querySelector('[data-testid=toggle-limites]'), champions: !!document.querySelector('[data-testid=champions-toggle]'), build: undefined,
   text: document.body.innerText,
@@ -144,7 +144,7 @@ await shot(page, '01-publica-escena-aprobada');
 await click(page, '[data-testid=nav-next]');
 await sleep(1500);
 const s11 = await page.evaluate(() => ({ scene: document.querySelector('[data-testid=hud]').dataset.sceneId, next: document.querySelector('[data-testid=nav-next]').disabled, chips: [...document.querySelectorAll('[data-testid^=chip-]')].map((c) => c.dataset.testid), docs: !!document.querySelector('[data-testid=open-resources]') }));
-ok('B: la segunda escena aprobada es la última (no hay más), con sus 2 acontecimientos aprobados y su documento de época', s11.scene === 's11' && s11.next && s11.chips.join() === 'chip-5D:acuerdo-san-nicolas-1852,chip-5D:constitucion-1853' && s11.docs, JSON.stringify(s11));
+ok('B: la segunda escena conserva sólo sus 2 acontecimientos aprobados y documento; siguen los censos del componente aprobado', s11.scene === 's11' && !s11.next && s11.chips.join() === 'chip-5D:acuerdo-san-nicolas-1852,chip-5D:constitucion-1853' && s11.docs, JSON.stringify(s11));
 await click(page, '[data-testid=open-resources]');
 await sleep(1200);
 const docPub = await page.evaluate(() => ({ img: document.querySelector('[data-testid=doc-image]')?.naturalWidth, text: document.querySelector('[data-testid=resources-view]')?.innerText, badges: !!document.querySelector('[data-testid=resource-colton-1855] .badge') }));

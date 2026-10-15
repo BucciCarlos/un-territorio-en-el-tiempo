@@ -155,7 +155,7 @@ let resumed = 0;
 for (let i = 0; i < 20 && resumed < 2; i++) { await wheelPanel(page, 90); resumed = (await stars(page)).n; }
 ok('al volver a desplazar con la rueda, el desplazamiento retoma el control (llega a 2 al alcanzar 1986)', resumed >= 2, JSON.stringify(await stars(page)));
 const sMid = await story(page);
-ok('el recorrido histórico principal no cambió en toda la lectura (escena, hash, año grande, cámara y línea de tiempo)', sMid.scene === s0.scene && sMid.hash === s0.hash && sMid.display === s0.display && sMid.cam === s0.cam && sMid.ticks === 30 && sMid.pageY === 0, JSON.stringify({ s0, sMid }));
+ok('el recorrido histórico principal no cambió en toda la lectura (escena, hash, año grande, cámara y línea de tiempo)', sMid.scene === s0.scene && sMid.hash === s0.hash && sMid.display === s0.display && sMid.cam === s0.cam && sMid.ticks === 40 && sMid.pageY === 0, JSON.stringify({ s0, sMid }));
 // desactivar y reactivar
 await click(page, '[data-testid=champions-toggle]');
 await sleep(500);

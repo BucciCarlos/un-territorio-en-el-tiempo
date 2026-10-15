@@ -409,12 +409,12 @@ describe('la capa no altera el recorrido histórico principal', () => {
     expect(count()).toBe(1);
     await user.click(screen.getByTestId('close-context'));
     for (const id of ['s11', 's12', 's13']) {
-      await user.click(screen.getByTestId('nav-next'));
+      await user.click(screen.getByTestId('rail-' + id));
       expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', id);
       expect(window.location.hash).toBe(`#h=${id}`);
       expect(count()).toBe(1);
     }
-    expect(screen.getByTestId('rail').querySelectorAll('.sx-tick')).toHaveLength(30);
+    expect(screen.getByTestId('rail').querySelectorAll('.sx-tick[data-entry-kind=scene]')).toHaveLength(30);
   });
 
   it('el contenido cultural no entra en las escenas ni en los acontecimientos del recorrido', () => {

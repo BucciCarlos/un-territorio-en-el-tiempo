@@ -156,7 +156,7 @@ export type TimelineEntry = {
   publication: PublicationState;
 } & (
   | { kind: 'scene'; sceneId: string; frame: FrameSpec; thread: 'main' | 'malvinas' }
-  | { kind: 'event'; eventId: string; thread: 'main' | 'malvinas' }
+  | { kind: 'event'; eventId: string; sceneId?: string; thread: 'main' | 'malvinas' }
   | { kind: 'census'; periodId: string; layerId: string; referenceYear: number }
   | { kind: 'cultural'; eventId: string; optional: true }
 );

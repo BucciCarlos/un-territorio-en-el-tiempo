@@ -563,3 +563,29 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 .doc-viewer__frame:focus-visible { outline-offset: 2px; }
 .doc-viewer__frame img { display: block; max-width: none; height: auto; }
 .doc-viewer__cap { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+
+/* 6Q-B: adaptación funcional del censo al mismo escenario, sin rediseño de controles. */
+.sx-rail__list { min-width: 2200px; }
+.sx[data-exploring="true"] .sx-hud, .sx[data-exploring="true"] .sx-cover { display: none; }
+.sx-census-indicator { display: grid; gap: 6px; margin-top: 12px; font-size: .9rem; }
+.sx-census-indicator select { width: 100%; background: #11232c; color: #f4ecd9; border: 1px solid #8d9c9e; padding: 8px; border-radius: 4px; }
+.sx-census-swatch { display: inline-block; width: 16px; height: 12px; border: 1px solid #d9d1ba; }
+.sx-census-selection { position: absolute; z-index: 8; top: 120px; right: 20px; max-width: 280px; background: #102733; border: 1px solid #8d9c9e; padding: 12px; }
+.sx .shape-selected { fill: none; stroke: #ffdf93; stroke-width: 2; }
+.sx .units-filter input, .sx .units-filter select { color: #f4ecd9; background: #122630; }
+.sx .unit-list { padding: 0; list-style: none; }
+.sx .unit-list__item { color: #f4ecd9; background: #122630; }
+@media(max-width: 899px) { .sx-census-selection { top: 108px; right: 8px; max-width: 220px; font-size: .8rem; } }
+
+.sx-seg__ticks { overflow: visible; }
+.sx .unit-list__item .muted { color: #c2ceca; }
+
+.sx[data-wide="false"] .sx-seg .sx-seg__ticks { display: flex; }
+
+.sx-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+.sx[data-wide="false"] .sx-ctl--text[data-testid="guided-toggle"] { display: inline-flex; }
+.sx[data-wide="false"] .sx-map__controls { flex-wrap: wrap; }
+
+/* La regla larga se desplaza dentro de su propio contenedor, nunca bajo el recorte del escenario. */
+.sx-rail { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+.sx[data-wide="false"] .sx-seg:not([data-active="true"]) .sx-seg__ticks { display: flex; }

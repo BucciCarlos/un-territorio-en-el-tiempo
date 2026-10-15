@@ -382,7 +382,7 @@ describe('Malvinas, provincias y capas fuera de producción', () => {
     expect(JSON.stringify(scenes.map((s) => s.map))).not.toMatch(/trayectoria dibujada/i);
   });
 
-  it('los límites actuales están ocultos por defecto en las escenas históricas (y encendidos en el capítulo 6); la capa de 1884 no está en producción', async () => {
+  it('los límites actuales están ocultos por defecto en las escenas históricas (también en el capítulo 6); la capa de 1884 no está en producción', async () => {
     const user = userEvent.setup();
     const { unmount } = renderApp('#h=s02');
     await screen.findByTestId('hud');
@@ -393,7 +393,8 @@ describe('Malvinas, provincias y capas fuera de producción', () => {
     unmount();
     renderApp('#h=s16');
     await screen.findByTestId('hud');
-    await waitFor(() => expect(screen.queryByTestId('story-provinces')).not.toBeNull(), { timeout: 8000 });
+    await waitFor(() => expect(screen.getByTestId('toggle-limites')).toBeEnabled());
+    expect(screen.queryByTestId('story-provinces')).toBeNull();
     expect(data.layers.some((l) => /1884|gobernaci/i.test(l.id + l.title))).toBe(false);
     expect(scene('s14').frame.kind).toBe('overview');
   });
