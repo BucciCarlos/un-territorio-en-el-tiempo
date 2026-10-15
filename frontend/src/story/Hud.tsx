@@ -1,5 +1,5 @@
 import { Transformation } from './HistoricalEvidence';
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { Scene, SceneEvent } from './scenes';
 import { STATE_SHORT } from './EventViews';
 import type { DrawerTab } from './Drawer';
@@ -56,20 +56,23 @@ interface HudProps {
   onGo: (id: string) => void;
   threadPrev?: string;
   threadNext?: string;
+  /** Hilo de Malvinas: pasos en orden y posición del actual (solo en sus subescenas). */
+  thread?: { index: number; steps: Array<{ id: string; title: string; date: string }> };
   onFocusEvent: (key: string | null) => void;
   onOpenFicha: (key: string) => void;
   onOpenTab: (tab: DrawerTab) => void;
   onToggleDrawer: () => void;
 }
 
-const MAX_CHIPS = 6;
+/** Un acontecimiento principal y dos más a la vista; el resto se abre con «más». Evita una fila de botones compitiendo entre sí. */
+const MAX_CHIPS = 3;
 
 /**
  * Lo que se lee de inmediato: fecha, escena y síntesis breve. La ampliación (qué comprender, fichas, fuentes, estado de
  * revisión, límites del mapa) vive en el cajón, para no saturar la escena.
  */
 export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
-  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
+  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, thread, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
   ref,
 ) {
   const review = useBuildKind() === 'review';
@@ -102,11 +105,13 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
       </p>
       <BigDisplay scene={scene} reducedMotion={reducedMotion} />
       <div
-        key={scene.id}
+        key={scene.continuitySteps ? `seq:${scene.chapterId}` : scene.id}
         ref={textRef}
-        className="sx-hud__text sx-enter"
+        className={`sx-hud__text${scene.continuitySteps ? '' : ' sx-enter'}`}
         {...(scrollable ? { tabIndex: 0, role: 'region', 'aria-label': 'Texto de la escena (se desplaza)' } : {})}
       >
+        {scene.continuitySteps && <ProcessSteps steps={scene.continuitySteps} currentId={scene.id} onGo={onGo} />}
+        <div key={scene.id} className={scene.continuitySteps ? 'sx-enter' : undefined}>
         {scene.dateLine !== scene.display && <p className="sx-hud__dateline" data-testid="hud-dateline">{scene.dateLine}</p>}
         <h2 className="sx-hud__title" id="sx-scene-title" data-testid="hud-title">{scene.title}</h2>
         <p className="sx-hud__synth" data-testid="hud-synthesis">{scene.synthesis}</p>
@@ -118,11 +123,8 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           </p>
         )}
 
-        {scene.continuitySteps && <nav className="sx-continuity" aria-label="Secuencia de asientos del Barco y Santiago" data-testid="barco-sequence">
-          <ol>{scene.continuitySteps.map(step => <li key={step.sceneId}><button type="button" className="sx-link" aria-current={step.sceneId === scene.id ? 'step' : undefined} onClick={() => onGo(step.sceneId)} data-state-order={step.order} aria-label={`${step.date} ${step.title}`}><strong>{step.date}</strong> {step.shortTitle}</button></li>)}</ol>
-          <p className="muted">Estados documentales vinculados al mapa. Sitios puntuales e itinerario desconocidos.</p>
-        </nav>}
-        {scene.events[0]?.record.history && <Transformation record={(focusEvent ?? scene.events[0]).record} />}
+        {scene.events[0]?.record.history && <Transformation compact record={(focusEvent ?? scene.events[0]).record} />}
+        {thread && thread.steps.length > 1 && <ThreadSteps steps={thread.steps} index={thread.index} onGo={onGo} />}
         {(threadPrev || threadNext) && <p className="sx-hud__thread" aria-label="Recorrer el hilo Malvinas">
           {threadPrev && <button type="button" className="sx-link" onClick={() => onGo(threadPrev)}>Paso anterior de Malvinas</button>}{' '}
           {threadNext && <button type="button" className="sx-link" onClick={() => onGo(threadNext)} data-testid="malvinas-next">Siguiente paso de Malvinas</button>}
@@ -136,9 +138,9 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
 
         {events.length > 0 && (
           <div className="sx-hud__hitos" data-testid="hud-events">
-            <span className="sx-hud__hitos-label">Acontecimientos de esta escena · elegí uno para explorar su evidencia</span>
+            <span className="sx-hud__hitos-label">{events.length === 1 ? 'Acontecimiento principal' : 'Acontecimiento principal y otros'}</span>
             <ul>
-              {visible.map((e) => (
+              {visible.map((e, i) => (
                 <li key={e.key}>
                   <button
                     type="button"
@@ -149,6 +151,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
                     data-testid={`chip-${e.key}`}
                     data-state={e.state}
                     data-located={!!e.frame}
+                    data-principal={i === 0 && events.length > 1 ? 'true' : undefined}
                   >
                     <strong>{e.year}</strong>
                     <span>{e.title.length > 30 ? `${e.title.slice(0, 29).trim()}…` : e.title}</span>
@@ -207,6 +210,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           {scene.readings.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('lectura')} data-testid="open-readings">Lectura ampliada</button>}
           {scene.resources.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('documentos')} data-testid="open-resources">Documentos y evidencias</button>}
         </p>
+        </div>
       </div>
 
       <div className="sx-hud__nav" role="group" aria-label="Navegación de la historia">
@@ -217,10 +221,53 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           <span>Siguiente</span> <span aria-hidden="true">→</span>
         </button>
         <button type="button" className="sx-btn sx-btn--quiet" onClick={onToggleDrawer} aria-expanded={drawerOpen} aria-controls="sx-drawer" data-testid="open-context">
-          {drawerOpen ? 'Cerrar contexto' : (<><span className="sx-long">Contexto, fuentes y límites</span><span className="sx-short">Contexto</span></>)}
+          {drawerOpen ? 'Cerrar contexto' : (<><span className="sx-long">Fuentes y reservas</span><span className="sx-short">Contexto</span></>)}
         </button>
         {review && scene.badge && <p className="sx-hud__badge" data-testid="hud-badge"><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction?.grupo === 'B' ? 'Pendiente · no aprobada' : scene.correction?.grupo === 'C' ? 'Excluida · no aprobada' : 'En revisión · no aprobada'}</span></p>}
       </div>
     </section>
   );
 });
+
+/**
+ * Un proceso documental en varios estados sucesivos (p. ej. Ciudad del Barco I, II, III y Santiago del Estero). Es una relación TIPOGRÁFICA:
+ * fechas, orden y estado actual. No dibuja trayectorias ni sitios: la línea une los estados en el texto, nunca puntos del mapa.
+ * El componente permanece montado entre estados, de modo que el avance se anima con una transición suave.
+ */
+function ProcessSteps({ steps, currentId, onGo }: { steps: NonNullable<Scene['continuitySteps']>; currentId: string; onGo: (id: string) => void }) {
+  const at = Math.max(0, steps.findIndex((st) => st.sceneId === currentId));
+  return (
+    <nav className="sx-continuity" aria-label="Secuencia de asientos del Barco y Santiago" data-testid="barco-sequence" style={{ '--step': at, '--steps': steps.length } as CSSProperties}>
+      <p className="sx-continuity__label"><span><span className="sx-long">Un mismo proceso en {steps.length} estados</span><span className="sx-short">{steps.length} estados</span></span> <strong>Estado {at + 1} de {steps.length}</strong></p>
+      <ol>
+        {steps.map((step, i) => (
+          <li key={step.sceneId} data-done={i < at ? 'true' : undefined} data-current={i === at ? 'true' : undefined}>
+            <button type="button" aria-current={step.sceneId === currentId ? 'step' : undefined} onClick={() => onGo(step.sceneId)} data-state-order={step.order} aria-label={`${step.date} ${step.title}`}>
+              <i className="sx-continuity__dot" aria-hidden="true" />
+              <strong>{step.date}</strong>
+              <span>{step.shortTitle}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="muted">Estados documentales vinculados al mapa. Sitios puntuales e itinerario desconocidos.</p>
+    </nav>
+  );
+}
+
+/** Posición dentro de los diez pasos de Malvinas: puntos discretos, con el paso actual nombrado. Solo organiza la lectura. */
+function ThreadSteps({ steps, index, onGo }: { steps: Array<{ id: string; title: string; date: string }>; index: number; onGo: (id: string) => void }) {
+  const cur = steps[index];
+  return (
+    <nav className="sx-thread" aria-label="Pasos del hilo de Malvinas" data-testid="malvinas-steps">
+      <p className="sx-thread__label"><strong>Paso {index + 1} de {steps.length}</strong>{cur && <span> · {cur.date}</span>}</p>
+      <ol>
+        {steps.map((st, i) => (
+          <li key={st.id} data-done={i < index ? 'true' : undefined}>
+            <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => onGo(st.id)} aria-label={`Paso ${i + 1}: ${st.date}. ${st.title}`} title={`${st.date} · ${st.title}`}><i aria-hidden="true" /></button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}

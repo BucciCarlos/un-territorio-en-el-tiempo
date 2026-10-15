@@ -20,6 +20,7 @@ import { Cover } from './Cover';
 import { Drawer, drawerTabs, type DrawerTab } from './Drawer';
 import { areasView, settlementsFor } from './layers';
 import { ChampionStars } from './Champions';
+import { IndigenousDock, evidenceCardsFor } from './IndigenousInfo';
 import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
 import type { Insets } from './camera';
@@ -115,6 +116,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const [championRequest, setChampionRequest] = useState<{ i: number; n: number } | null>(null);
   const champions = useMemo(() => championsFrom(data.narrativeEvents), [data.narrativeEvents]);
   const [drawer, setDrawer] = useState(false);
+  const [legendOpen, setLegendOpen] = useState(false);
   const [tab, setTab] = useState<DrawerTab>('escena');
   const [announce, setAnnounce] = useState('');
   const cover = !selection;
@@ -129,11 +131,14 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   // Los límites actuales y la presencia indígena son capas INDEPENDIENTES: cada interruptor solo gobierna la suya, y la elección
   // de la persona se conserva al pasar de una escena a otra. Las líneas actuales comienzan apagadas.
   const showProvinces = temporal.currentReferenceEnabled;
-  // El prototipo de manchas es solo de la vista local de revisión: la compilación pública no lo incluye (ni los datos ni este camino).
+  // El esquema provisional de manchas es solo de la vista local de revisión: la compilación pública no lo incluye (ni los datos ni este camino).
+  // En esa vista aparece solo en la escena que tiene régimen documentado (la anterior a la colonización) y se retira al salir de ella;
+  // no se enciende a mano ni se reactiva sobre escenas posteriores.
   const areasPkg = __BUILD_MODE__ === 'public' ? undefined : data.narrativeAreas;
   const areas = useMemo(() => areasView(scene, areasPkg), [scene, areasPkg]);
-  const [areasUser, setAreasUser] = useState<boolean | null>(null);
-  const areasOn = areas.available && (areasUser ?? areas.defaultOn);
+  const areasOn = areas.available && areas.defaultOn;
+  // Fichas de evidencia indígena documentada: solo en la vista de revisión y sin ubicación en el mapa (no se promueven a publicables).
+  const evidenceCards = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : []), [review, censusEntry, scene, data.narrativeEvents, data.resources]);
   const settlements = useMemo(() => censusEntry ? [] : settlementsFor(scenes, index), [scenes, index, censusEntry]);
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
   const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
@@ -266,6 +271,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const [legendH, setLegendH] = useState(0);
   const champRef = useRef<HTMLDivElement>(null);
   const [champBox, setChampBox] = useState({ top: 56, left: 40, right: 72 });
+  const [obstacles, setObstacles] = useState<Array<[number, number, number, number]>>([]);
   const measure = useCallback(() => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -276,16 +282,18 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
     // offsetWidth/offsetHeight no dependen de la transformación de entrada del cajón: sirven aunque aún esté deslizándose
     const drawerW = drawerRef.current?.offsetWidth ?? 0;
     const sheetH = drawerRef.current?.offsetHeight ?? 0;
+    const ctlW = document.querySelector<HTMLElement>('[data-testid="story-controls"]')?.offsetWidth ?? 0;
     const ins: Insets = wide
       ? {
           top: top + 8,
           bottom: Math.max(0, vh - railTop + 12),
           left: text && text.width > 0 ? Math.min(vw * 0.6, text.right + 16) : 40,
-          right: drawer ? Math.min(vw * 0.5, drawerW + 16) : 72,
+          // la columna de controles queda a la derecha del mapa: la cámara compone a su izquierda
+          right: Math.min(vw * 0.5, (drawer ? drawerW + 20 : Math.min(64, Math.max(20, vw * 0.034))) + ctlW + 14),
         }
       : {
           // la fila de controles del mapa queda arriba: la cámara compone por debajo
-          top: Math.max(top + 4, (document.querySelector('[data-testid="story-controls"]')?.getBoundingClientRect().bottom ?? 0) + 6),
+          top: Math.max(top + 4, (document.querySelector('[data-testid="story-controls"]')?.getBoundingClientRect().bottom ?? 0) + 6, (document.querySelector('[data-testid="indigenous-dock"]')?.getBoundingClientRect().bottom ?? 0) + 6),
           left: 8,
           right: 8,
           bottom: drawer ? Math.round((rail?.height ?? 0) + sheetH + 8) : text && text.height > 0 ? Math.max(0, vh - text.top + 4) : Math.max(0, vh - railTop + 8),
@@ -296,6 +304,13 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
       const nb = { top: Math.round(ins.top), left: Math.round(ins.left), right: Math.round(ins.right) };
       return cur.top === nb.top && cur.left === nb.left && cur.right === nb.right ? cur : nb;
     });
+    // Lo que la interfaz superpone al mapa (controles, evidencia y leyenda): ni marcadores ni rótulos se dibujan debajo
+    const covers: Array<[number, number, number, number]> = [];
+    for (const id of ['story-controls', 'indigenous-dock', 'map-reference-note']) {
+      const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect();
+      if (r && r.width > 0 && r.height > 0) covers.push([Math.round(r.left) - 8, Math.round(r.top) - 8, Math.round(r.right) + 8, Math.round(r.bottom) + 8]);
+    }
+    setObstacles((cur) => (cur.length === covers.length && cur.every((c, i) => c.every((v, j) => v === covers[i]![j])) ? cur : covers));
     if (champH > 0) ins.top += champH + 6;
     const r: Insets = { top: Math.round(ins.top), right: Math.round(ins.right), bottom: Math.round(ins.bottom), left: Math.round(ins.left) };
     setInsets((cur) => (sameInsets(cur, r) ? cur : r));
@@ -306,11 +321,16 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   useLayoutEffect(() => {
     measure();
   }, [measure, index, scene?.id, championsOn]);
+  // La columna de controles, la leyenda y la evidencia se desplazan con el cajón: se vuelve a medir cuando termina de deslizarse.
+  useEffect(() => {
+    const id = window.setTimeout(measure, 650);
+    return () => window.clearTimeout(id);
+  }, [measure, drawer]);
   useEffect(() => {
     window.addEventListener('resize', measure);
     if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const ro = new ResizeObserver(measure);
-    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, champRef.current]) if (el) ro.observe(el);
+    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, champRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
     return () => {
       window.removeEventListener('resize', measure);
       ro.disconnect();
@@ -323,6 +343,15 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
       }`
     : 'Mapa de referencia con el contorno actual de la Argentina, solo para orientarse; no muestra fronteras de ninguna época.';
   const tone = scene?.tone ?? 3;
+
+  // «Campeones del mundo»: interruptor discreto. En escritorio encabeza la columna de controles del mapa; en pantallas angostas queda en la barra superior.
+  const championsSwitch = champions.length > 0 ? (
+    <label className="sx-switch sx-top__champions" data-on={championsOn} title="Capa opcional, apagada por defecto: tres estrellas que se encienden al leer los campeonatos. No cambia la historia territorial.">
+      <input type="checkbox" role="switch" checked={championsOn} onChange={toggleChampions} data-testid="champions-toggle" />
+      <span className="sx-switch__track" aria-hidden="true" />
+      <span className="sx-switch__label"><span className="sx-long">Campeones del mundo</span><span className="sx-short">Campeones</span></span>
+    </label>
+  ) : null;
 
   return (
     <BuildKindContext.Provider value={buildKind}>
@@ -351,8 +380,9 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           refTone={refTone}
           areas={areas}
           areasOn={areasOn}
-          onToggleAreas={() => setAreasUser(!areasOn)}
+          controlsExtra={wide ? championsSwitch : undefined}
           settlements={settlements}
+          obstacles={obstacles}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -370,13 +400,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           <button type="button" className="sx-btn sx-btn--ghost sx-top__malvinas" onClick={() => goId('malvinas-01')} data-testid="malvinas-access">
             Malvinas
           </button>
-          {champions.length > 0 && (
-            <label className="sx-switch sx-top__champions" data-on={championsOn} title="Capa opcional, apagada por defecto: tres estrellas que se encienden al leer los campeonatos. No cambia la historia territorial.">
-              <input type="checkbox" role="switch" checked={championsOn} onChange={toggleChampions} data-testid="champions-toggle" />
-              <span className="sx-switch__track" aria-hidden="true" />
-              <span className="sx-switch__label"><span className="sx-long">Campeones del mundo</span><span className="sx-short">Campeones</span></span>
-            </label>
-          )}
+          {!wide && championsSwitch}
           <button type="button" className="sx-btn sx-btn--ghost sx-top__census" onClick={onOpenCensos} data-testid="census-switch">
             <span className="sx-long">Explorar divisiones censales</span>
             <span className="sx-short">Censos</span>
@@ -413,6 +437,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
               onGo={goId}
               threadPrev={threadIndex > 0 ? malvinasSteps[threadIndex - 1]?.id : undefined}
               threadNext={threadIndex >= 0 ? malvinasSteps[threadIndex + 1]?.id : undefined}
+              thread={threadIndex >= 0 ? { index: threadIndex, steps: malvinasSteps.map((st) => ({ id: st.id, title: st.title, date: st.dateLine })) } : undefined}
               onFocusEvent={setFocusKey}
               onOpenFicha={openFicha}
               onOpenTab={openTab}
@@ -421,19 +446,27 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           </>
         ) : null}
 
-        <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas">
-          {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></p>}
-          {__BUILD_MODE__ !== 'public' && areasOn && (
-            <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-long">(manchas sin respaldo documental: no son evidencia)</span><span className="sx-short">sin respaldo documental</span></span></p>
-          )}
-          {settlements.length > 0 && (
-            <p className="sx-legend__row" data-testid="legend-cities"><i className="sx-sw sx-sw--city" aria-hidden="true" /> <span><strong>Ciudades</strong> (ubicación actual, no el sitio histórico)</span></p>
-          )}
-          {showProvinces && provinces && (
-            <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></p>
-          )}
-          {!selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-long">sin geometría verificada; no se dibujan</span><span className="sx-short">sin geometría verificada</span></span></p>}
-          {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{censusFC ? selectedCut.etiquetaCorta : censusVisible ? 'Sin divisiones cargadas' : 'Divisiones censales ocultas'}</p>}
+        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn} cards={evidenceCards} />}
+
+        {/* Leyenda compacta: lo imprescindible en una línea; «Leyenda» despliega la explicación completa. Las atribuciones están abajo. */}
+        <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
+          <div className="sx-legend__rows" id="sx-legend-rows">
+            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
+            {__BUILD_MODE__ !== 'public' && areasOn ? (
+              <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-legend__desc"><span className="sx-long">(manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)</span><span className="sx-short">sin respaldo documental</span></span></span></p>
+            ) : !selectedCut && (
+              <p className="sx-legend__row" data-testid="legend-indigenous"><i className="sx-sw sx-sw--ind" aria-hidden="true" /> <span><strong>Presencia indígena:</strong> <span className="sx-legend__brief">sin áreas validadas</span><span className="sx-legend__desc"> No se dibuja ninguna; su ausencia en el mapa no significa que no existiera ni que desapareciera con las ciudades o jurisdicciones coloniales.</span></span></p>
+            )}
+            {settlements.length > 0 && (
+              <p className="sx-legend__row" data-testid="legend-cities"><i className="sx-sw sx-sw--city" aria-hidden="true" /> <span><strong>Ciudades</strong> <span className="sx-legend__desc">(ubicación actual, no el sitio histórico){settlements.some((c) => c.clase === 'emplazamiento_comprobado') ? '; el rombo marca un emplazamiento histórico identificado' : ''}</span></span></p>
+            )}
+            {showProvinces && provinces && (
+              <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
+            )}
+            {!selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{censusFC ? selectedCut.etiquetaCorta : censusVisible ? 'Sin divisiones cargadas' : 'Divisiones censales ocultas'}</p>}
+          </div>
+          <button type="button" className="sx-legend__more" aria-expanded={legendOpen} aria-controls="sx-legend-rows" onClick={() => setLegendOpen((o) => !o)} data-testid="legend-toggle">{legendOpen ? 'Menos' : 'Leyenda completa'}</button>
         </div>
 
         {championsOn && champions.length > 0 && (

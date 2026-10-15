@@ -51,6 +51,11 @@ const waitReady = async (c: HTMLElement) => {
   await waitFor(() => expect(map().dataset.camera).toBe('framed'), { timeout: 8000 });
 };
 const chip = (key: string) => screen.getByTestId(`chip-${key}`);
+/** 6Q-D: la escena muestra un acontecimiento principal y dos más; el resto se abre con «+N más». */
+const expandChips = async (user: ReturnType<typeof userEvent.setup>) => {
+  const more = screen.queryByTestId('chips-more');
+  if (more && more.getAttribute('aria-expanded') !== 'true') await user.click(more);
+};
 
 /* ───────────────────────── Paquete de acontecimientos ───────────────────────── */
 
@@ -286,7 +291,7 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
     await screen.findByTestId('hud');
     const n = scene('s18').events.length;
     const list = screen.getByTestId('hud-events');
-    expect(within(list).getAllByRole('button').filter((b) => b.getAttribute('data-testid')?.startsWith('chip-'))).toHaveLength(6);
+    expect(within(list).getAllByRole('button').filter((b) => b.getAttribute('data-testid')?.startsWith('chip-'))).toHaveLength(3); // 6Q-D: un acontecimiento principal y dos más a la vista
     await user.click(screen.getByTestId('chips-more'));
     expect(within(list).getAllByRole('button').filter((b) => b.getAttribute('data-testid')?.startsWith('chip-'))).toHaveLength(n);
     expect(screen.getByTestId('chips-more')).toHaveAttribute('aria-expanded', 'true');
@@ -427,6 +432,7 @@ describe('accesibilidad de la nueva interfaz', () => {
     const user = userEvent.setup();
     const { container, unmount } = renderApp('#h=s07');
     await screen.findByTestId('hud');
+    await expandChips(user);
     await user.click(chip('6F:bandera-belgrano-rosario-1812'));
     expect(await run(container)).toEqual([]);
     await user.click(screen.getByTestId('focus-ficha'));
@@ -442,6 +448,7 @@ describe('accesibilidad de la nueva interfaz', () => {
     mockMedia({ wide: false });
     const narrow = renderApp('#h=s04');
     await screen.findByTestId('hud');
+    await expandChips(user);
     await user.click(chip('6C:mendoza-1561'));
     expect(await run(narrow.container)).toEqual([]);
   }, 40000);

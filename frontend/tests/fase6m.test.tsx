@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { render, screen, within, waitFor } from '@testing-library/react';
+import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -122,10 +122,11 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     }
   });
 
-  it('ninguna escena retira ni atenúa una zona por la presencia colonial; solo s01 lo ofrece y apagado por defecto', () => {
+  it('ninguna escena retira ni atenúa una zona por la presencia colonial; solo s01 tiene régimen y el régimen documentado lo activa automáticamente (6Q-D)', () => {
     for (const [id, r] of Object.entries(areas.regimes)) {
       expect(Object.values(r.states).every((v) => v === 'full'), id).toBe(true);
-      expect(r.defaultOn, id).toBe(false);
+      expect(r.defaultOn, id).toBe(true);
+      expect(r.note, id).toMatch(/automáticamente.*sin interruptor.*no se reactiva sobre escenas posteriores/);
       expect(r.note).toMatch(/no se retira ni se atenúa por la aparición de ciudades o jurisdicciones coloniales/);
     }
     expect(Object.keys(areas.regimes)).toEqual(['s01']);
@@ -133,31 +134,40 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     for (const s of scenes.filter((x) => x.id !== 's01')) expect(areasView(s, areas).available, s.id).toBe(false);
   });
 
-  it('en s01 el prototipo arranca APAGADO; al pedirlo se dibujan manchas (elipses, no trazados) rotuladas como prototipo sin respaldo', async () => {
+  it('6Q-D: en s01 las manchas aparecen solas (sin interruptor), son elipses suaves, sin nombres ni rótulos de región y rotuladas como esquema provisional', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await waitReady(container);
-    const sw = screen.getByTestId('toggle-pueblos');
-    expect(sw).toHaveAttribute('role', 'switch');
-    expect(sw).toHaveAttribute('aria-checked', 'false');
-    expect(sw).toHaveAccessibleName(/prototipo interno.*sin respaldo documental/i);
-    expect(lobes(container).every((l) => l.getAttribute('data-state') === 'hidden')).toBe(true);
-    expect(screen.queryByTestId('legend-areas')).toBeNull();
-    await user.click(sw);
-    expect(sw).toHaveAttribute('aria-checked', 'true');
+    expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
+    expect(screen.queryByRole('switch', { name: /prototipo|manchas/i })).toBeNull();
     const ls = lobes(container);
     expect(ls.length).toBe(areas.groups.reduce((n, g) => n + g.lobes.length, 0));
     for (const l of ls) {
       expect(l.tagName.toLowerCase()).toBe('ellipse');
       expect(l.getAttribute('fill')).toMatch(/^url\(#sx-blob-\d\)$/);
       expect(l.getAttribute('data-state')).toBe('full');
+      expect(l.hasAttribute('data-region')).toBe(false); // ninguna mancha se asocia a una región o pueblo
+      expect((l as SVGElement).style.opacity).toBe('1'); // la intensidad no codifica ningún dato: es uniforme
     }
     expect(screen.getByTestId('story-indigenous').querySelector('path, polygon, polyline')).toBeNull();
+    expect(screen.getByTestId('story-indigenous')).toHaveAttribute('mask', 'url(#sx-areas-mask)'); // recurso de composición, documentado en el código
+    expect(container.querySelector('#sx-areas-mask')).not.toBeNull();
     expect(screen.getByTestId('legend-areas')).toHaveTextContent(/prototipo interno de diseño.*sin respaldo documental.*no son evidencia/i);
-    expect(screen.getByTestId('area-label-patagonia')).toBeInTheDocument();
-    await user.click(sw);
-    for (const l of lobes(container)) expect(l.getAttribute('data-state')).toBe('hidden');
-    expect(container.querySelector('[data-ref="land"]')).not.toBeNull();
+    expect(screen.queryByTestId('story-indigenous-labels')).toBeNull(); // sin nombres de región sobre las manchas
+    expect(container.querySelector('[data-testid^="area-label-"]')).toBeNull();
+    // la insignia accesible ofrece la explicación general (sin nombres ni ubicaciones)
+    const badge = screen.getByTestId('provisional-badge');
+    expect(badge).toHaveAttribute('aria-expanded', 'false');
+    await user.click(badge);
+    expect(badge).toHaveAttribute('aria-expanded', 'true');
+    const card = screen.getByTestId('provisional-card');
+    expect(card).toHaveTextContent(/esquema visual provisional.*sin validación territorial/is);
+    expect(card).toHaveTextContent(/no indican qué pueblo vivió en cada lugar/i);
+    expect(card).toHaveTextContent(/no mide población ni influencia/);
+    expect(card.textContent).not.toMatch(/diaguita|calchaqu|guaran|tehuelche|mapuche|wich|qom|mocov|huarpe|selk|yag[aá]n|querand|charr[uú]a/i);
+    // pasar el cursor por una mancha muestra la misma explicación general
+    fireEvent.pointerEnter(lobes(container)[0]!, { pointerType: 'mouse', clientX: 10, clientY: 10 });
+    expect(await screen.findByTestId('areas-tip')).toHaveTextContent(/esquema visual provisional/i);
   });
 
   it('desde s02 el prototipo no se ofrece ni se dibuja: las ciudades fundadas no ocultan ninguna zona ni «reemplazan» a nadie', async () => {
@@ -169,15 +179,25 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     expect(container.querySelectorAll('.sx-city').length).toBe(3);
   });
 
-  it('la elección de la persona sobre el prototipo se conserva al volver a s01', async () => {
+  it('6Q-D: las manchas se retiran al salir de s01, no se reactivan sobre escenas posteriores y vuelven solas al regresar a s01', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await waitReady(container);
-    await user.click(screen.getByTestId('toggle-pueblos'));
+    expect(lobes(container).every((l) => l.getAttribute('data-state') === 'full')).toBe(true);
     await user.click(screen.getByTestId('nav-next'));
-    expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
-    await user.click(screen.getByTestId('nav-prev'));
-    expect(screen.getByTestId('toggle-pueblos')).toHaveAttribute('aria-checked', 'true');
+    expect(lobes(container).length).toBe(0);
+    expect(screen.queryByTestId('provisional-badge')).toBeNull();
+    expect(screen.queryByTestId('legend-areas')).toBeNull();
+    // La ausencia en el mapa se declara como ausencia de datos, no de pueblos
+    expect(screen.getByTestId('legend-indigenous')).toHaveTextContent(/presencia indígena.*sin áreas validadas.*no significa que no existiera ni que desapareciera/is);
+    for (const id of ['s03', 's05', 's10']) {
+      await user.click(screen.getByTestId('rail-' + id));
+      expect(lobes(container).length, id).toBe(0);
+    }
+    await user.click(screen.getByTestId('wordmark'));
+    await user.click(screen.getByTestId('rail-s01'));
+    expect(lobes(container).every((l) => l.getAttribute('data-state') === 'full')).toBe(true);
+    expect(lobes(container).length).toBeGreaterThan(0);
   });
 });
 
@@ -201,6 +221,7 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
     expect(css).toMatch(/\.sx-ctl \{\s*min-width: 44px; min-height: 44px;/);
     expect(css).toMatch(/\.sx-ctl--toggle\[aria-checked="true"\]/);
+    expect(css).toMatch(/\.sx-tog, \.sx-map__controls \.sx-switch \{[^}]*min-height: 40px/);
   });
 
   it('muestra solo líneas finas y tenues rotuladas «divisiones actuales», nunca las de la época', async () => {
@@ -215,15 +236,14 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     expect(css).toMatch(/\.sx-prov\[data-tone="faint"\] \{[^}]*stroke-width: 0\.8/);
   });
 
-  it('es INDEPENDIENTE de las capas históricas: encender o apagar los límites actuales no toca el prototipo ni las ciudades; y viceversa', async () => {
+  it('es INDEPENDIENTE de las capas históricas: encender o apagar los límites actuales no toca las manchas ni las ciudades', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await waitReady(container);
-    await user.click(screen.getByTestId('toggle-pueblos'));
     const snapshot = () => ({
-      lobes: lobes(container).map((l) => `${l.getAttribute('data-region')}:${l.getAttribute('data-state')}:${(l as SVGElement).style.opacity}`).join('|'),
+      lobes: lobes(container).map((l) => `${l.getAttribute('data-state')}:${(l as SVGElement).style.opacity}`).join('|'),
       legendHist: screen.getByTestId('legend-historical').textContent,
-      areasOn: screen.getByTestId('toggle-pueblos').getAttribute('aria-checked'),
+      areasLegend: screen.getByTestId('legend-areas').textContent,
     });
     const base = snapshot();
     await user.click(screen.getByTestId('toggle-limites'));
@@ -232,13 +252,6 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     await user.click(screen.getByTestId('toggle-limites'));
     expect(screen.queryByTestId('story-provinces')).toBeNull();
     expect(snapshot()).toEqual(base); // y al apagarlo se conserva TODO lo histórico
-    // ahora al revés: apagar el prototipo no toca los límites actuales
-    await user.click(screen.getByTestId('toggle-limites'));
-    await user.click(screen.getByTestId('toggle-pueblos'));
-    expect(screen.getByTestId('story-provinces')).toBeInTheDocument();
-    expect(lobes(container).every((l) => l.getAttribute('data-state') === 'hidden')).toBe(true);
-    expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('toggle-limites')).not.toBe(screen.getByTestId('toggle-pueblos'));
   });
 
   it('las ciudades no dependen de los límites actuales: se ven con y sin ellos', async () => {
@@ -343,8 +356,9 @@ describe('historia temprana: más visual, menos referencia actual', () => {
     const legend = screen.getByTestId('map-reference-note');
     expect(legend).toHaveTextContent(/contorno actual \(referencia\)/i);
     expect(legend).toHaveTextContent(/ciudades \(ubicación actual/i);
-    expect(legend).toHaveTextContent(/jurisdicciones de época: sin geometría verificada; no se dibujan/i);
-    expect(legend).not.toHaveTextContent(/presencia indígena/i);
+    expect(legend).toHaveTextContent(/jurisdicciones de época:.*sin geometría verificada; no se dibujan/i);
+    expect(legend).toHaveTextContent(/presencia indígena:.*sin áreas validadas/i); // 6Q-D: lo que no se dibuja se declara; no implica ausencia
+    expect(screen.getByTestId('legend-toggle')).toHaveAttribute('aria-expanded', 'false');
     await user.click(screen.getByTestId('attr-more'));
     const notes = await screen.findByTestId('map-notes');
     for (const t of [/Referencia actual\./, /Jurisdicción colonial o división de época\./, /Ciudades\./, /Prototipo interno de diseño \(manchas\)\./]) expect(notes).toHaveTextContent(t);
@@ -538,9 +552,9 @@ describe('Malvinas conserva su bloque prudente; móvil y accesibilidad', () => {
   it('móvil: los interruptores caben en la fila de controles con etiqueta corta y nombre accesible completo; la cámara compone bajo ellos', () => {
     const story = readFileSync(resolve(ROOT, 'src/story/StoryMap.tsx'), 'utf8');
     expect(story).toMatch(/aria-label="Mostrar límites actuales"/);
-    expect(story).toMatch(/<span className="sx-short" aria-hidden="true">Límites actuales<\/span>/);
+    expect(story).toMatch(/<span className="sx-short" aria-hidden="true">Límites<\/span>/);
     const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
-    expect(css).toMatch(/\.sx\[data-wide="false"\] \.sx-map__controls \{ flex-wrap: nowrap;/);
+    expect(css).toMatch(/\.sx\[data-wide="false"\] \.sx-map__controls \{[^}]*flex-direction: row; flex-wrap: nowrap;/);
     expect(readFileSync(resolve(ROOT, 'src/story/Story.tsx'), 'utf8')).toMatch(/story-controls/); // insets de móvil bajo la fila de controles
   });
 
@@ -550,7 +564,8 @@ describe('Malvinas conserva su bloque prudente; móvil y accesibilidad', () => {
     const { container } = renderApp('#h=s01');
     await waitReady(container);
     expect(screen.getByTestId('toggle-limites')).toBeInTheDocument();
-    expect(screen.getByTestId('toggle-pueblos')).toBeInTheDocument();
+    expect(screen.queryByTestId('toggle-pueblos')).toBeNull(); // 6Q-D: las manchas de s01 no se encienden a mano
+    expect(lobes(container).length).toBeGreaterThan(0);
     await user.click(screen.getByTestId('toggle-limites'));
     expect(await screen.findByTestId('story-provinces')).toBeInTheDocument();
   });

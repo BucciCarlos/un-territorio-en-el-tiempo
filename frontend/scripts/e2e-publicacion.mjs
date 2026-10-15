@@ -95,7 +95,7 @@ for (const f of allFiles) {
     if (t.length >= 18 && txt.includes(t)) leaks.push(`${relative(out, f)}: «${t.slice(0, 50)}» (${u.id})`);
   }
   // En el CÓDIGO (js/css/html) solo importan el prototipo y las rutas de revisión; las constantes de los validadores («propuesta_en_revision…») son código, no contenido
-  const needles = f.endsWith('.json') ? ['areas-originarias', 'Prototipo interno', '"publicable": false', 'propuesta_en_revision', 'candidato_en_revision'] : ['areas-originarias', 'Prototipo interno', 'manchas de pueblos', 'narrative/correcciones'];
+  const needles = f.endsWith('.json') ? ['areas-originarias', 'Prototipo interno', '"publicable": false', 'propuesta_en_revision', 'candidato_en_revision'] : ['areas-originarias', 'Prototipo interno', 'manchas de pueblos', 'narrative/correcciones', 'Esquema visual provisional', 'Sin validación territorial', 'no es un área del mapa'];
   for (const needle of needles) if (txt.includes(needle)) leaks.push(`${relative(out, f)}: «${needle}»`);
 }
 ok('B: ningún título de escena, acontecimiento, símbolo o recurso no aprobado, ni marcador de revisión, en ningún archivo del bundle (datos, JS, CSS, HTML)', leaks.length === 0, leaks.slice(0, 5).join(' | '));
@@ -220,18 +220,15 @@ ok('C: Aguadita es una ficha de evidencia SIN ubicación en el mapa (la fuente n
 await shot(page, '04-revision-aguadita-sin-ubicacion');
 await click(page, '[data-testid=close-context]');
 await sleep(500);
-const proto0 = await page.evaluate(() => ({ checked: document.querySelector('[data-testid=toggle-pueblos]')?.getAttribute('aria-checked'), label: document.querySelector('[data-testid=toggle-pueblos]')?.getAttribute('aria-label'), lobes: [...document.querySelectorAll('.sx-area')].filter((l) => l.dataset.state !== 'hidden').length }));
-ok('C: el prototipo de manchas arranca APAGADO, rotulado «prototipo interno… sin respaldo documental»', proto0.checked === 'false' && /prototipo interno.*sin respaldo documental/i.test(proto0.label) && proto0.lobes === 0, JSON.stringify(proto0));
-await click(page, '[data-testid=toggle-pueblos]');
-await sleep(500);
-const proto1 = await page.evaluate(() => ({ n: [...document.querySelectorAll('.sx-area')].filter((l) => l.dataset.state === 'full').length, legend: document.querySelector('[data-testid=legend-areas]')?.innerText }));
-ok('C: al pedirlo se dibujan manchas y la leyenda dice «prototipo interno de diseño… no son evidencia»', proto1.n >= 15 && /prototipo interno de diseño/i.test(proto1.legend) && /no son evidencia/i.test(proto1.legend), proto1.legend);
+const proto0 = await page.evaluate(() => ({ ctl: !!document.querySelector('[data-testid=toggle-pueblos]'), text: /Prototipo: manchas/i.test(document.body.textContent), lobes: [...document.querySelectorAll('.sx-area')].filter((l) => l.dataset.state === 'full').length, legend: document.querySelector('[data-testid=legend-areas]')?.textContent ?? '', badge: !!document.querySelector('[data-testid=provisional-badge]') }));
+ok('C (6Q-D): en la revisión las manchas aparecen solas en s01 y no existe el interruptor «Prototipo: manchas»', !proto0.ctl && !proto0.text && proto0.lobes >= 15, JSON.stringify(proto0));
+ok('C (6Q-D): la leyenda y la insignia dicen «prototipo interno de diseño… sin respaldo documental… no son evidencia»', /prototipo interno de diseño/i.test(proto0.legend) && /sin respaldo documental/i.test(proto0.legend) && /no son evidencia/i.test(proto0.legend) && proto0.badge, proto0.legend);
 await shot(page, '05-revision-prototipo-manchas');
 await click(page, '[data-testid=rail-s02]');
 await sleep(1500);
 const proto2 = await page.evaluate(() => ({ ctl: !!document.querySelector('[data-testid=toggle-pueblos]'), lobes: document.querySelectorAll('.sx-area').length, legend: !!document.querySelector('[data-testid=legend-areas]') }));
 const mapCities = await page.evaluate(() => document.querySelectorAll('.sx-city').length);
-ok('C: desde s02 el prototipo no se ofrece ni se dibuja, y las ciudades aparecen sin ocultar ninguna zona (la presencia colonial no «reemplaza» a nadie)', !proto2.ctl && proto2.lobes === 0 && !proto2.legend && mapCities >= 1, JSON.stringify({ ...proto2, mapCities }));
+ok('C: desde s02 el prototipo no se activa ni se dibuja, y las ciudades aparecen sin ocultar ninguna zona (la presencia colonial no «reemplaza» a nadie)', !proto2.ctl && proto2.lobes === 0 && !proto2.legend && mapCities >= 1, JSON.stringify({ ...proto2, mapCities }));
 await page.close();
 await browser.close();
 

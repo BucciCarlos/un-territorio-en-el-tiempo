@@ -519,6 +519,21 @@ describe('la aplicación muestra la compilación pública: solo lo aprobado, sin
     expect(document.body.textContent).not.toMatch(inv.byId.get('scene:s05')!.title);
   });
 
+  it('6Q-D: la compilación pública no dibuja manchas, ni franja de evidencia indígena, ni esquema provisional; declara «presencia indígena sin áreas validadas»', async () => {
+    const { container } = renderPublic('#h=s02');
+    await waitReady(container);
+    expect(container.querySelectorAll('.sx-area')).toHaveLength(0);
+    expect(container.querySelector('[data-testid=story-indigenous]')).toBeNull();
+    expect(screen.queryByTestId('indigenous-dock')).toBeNull();
+    expect(screen.queryByTestId('provisional-badge')).toBeNull();
+    expect(screen.queryByTestId('legend-areas')).toBeNull();
+    expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
+    expect(container.querySelector('#sx-areas-mask')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/esquema visual provisional|sin validación territorial|prototipo interno/i);
+    // presentación documentada sin geometrías especulativas: la leyenda lo dice y no afirma desaparición
+    expect(screen.getByTestId('legend-indigenous')).toHaveTextContent(/presencia indígena:.*sin áreas validadas.*no significa que no existiera ni que desapareciera/is);
+  });
+
   it('no aparece NINGÚN rótulo ni control de revisión: sin «en revisión», sin insignias, sin estados de revisión, sin prototipo de manchas', async () => {
     const user = userEvent.setup();
     const { container } = renderPublic('#h=s11');
@@ -637,8 +652,13 @@ describe('separación revisión / pública en el código', () => {
   it('el prototipo de manchas y sus textos solo están tras la guarda de compilación (se eliminan del código público)', () => {
     const story = readFileSync(join(ROOT, 'src/story/Story.tsx'), 'utf8');
     expect(story).toMatch(/__BUILD_MODE__ === 'public' \? undefined : data\.narrativeAreas/);
+    // 6Q-D: las manchas se activan solas en revisión, pero cada pieza visible (tarjeta, franja de evidencia, fila de leyenda) sigue tras la guarda estática
+    expect(story).toMatch(/__BUILD_MODE__ !== 'public' && <IndigenousDock/);
+    expect(story).toMatch(/__BUILD_MODE__ !== 'public' && areasOn \?/);
+    expect(story).toMatch(/__BUILD_MODE__ !== 'public' && review && !censusEntry/);
     const map = readFileSync(join(ROOT, 'src/story/StoryMap.tsx'), 'utf8');
-    expect(map).toMatch(/__BUILD_MODE__ !== 'public' && areas\.available/);
+    expect(map).toMatch(/__BUILD_MODE__ !== 'public' && areaTip && areasOn/);
+    expect(map).not.toMatch(/toggle-pueblos|onToggleAreas/); // ya no existe un interruptor del prototipo
     expect(readFileSync(join(ROOT, 'src/story/Drawer.tsx'), 'utf8')).toMatch(/__BUILD_MODE__ !== 'public'/);
   });
 

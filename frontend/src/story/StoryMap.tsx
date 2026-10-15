@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { geoPath } from 'd3-geo';
@@ -14,6 +14,8 @@ import {
 } from './camera';
 import { focusTransform, resolveFocus, type FrameSpec } from './frames';
 import type { AreasView, Settlement } from './layers';
+import { ProvisionalCard } from './IndigenousInfo';
+import { BLOB_STOPS, renderAreasImage } from './areasRaster';
 
 /** Límites provinciales ACTUALES de referencia (derivados de la base censal de 2010; ver scripts/build-provincial-reference.mjs). */
 export interface ProvinceReference {
@@ -51,12 +53,15 @@ export interface StoryMapProps {
   onToggleProvinces: () => void;
   /** Contorno actual: `faint` en las escenas históricas (no debe dominar), `normal` en las modernas. */
   refTone: 'faint' | 'normal';
-  /** Prototipo interno (manchas difusas sin respaldo; solo vista local de revisión): régimen de la escena y si está encendido. */
+  /** Prototipo interno (manchas difusas sin respaldo; solo vista local de revisión): régimen de la escena y si está activo en ella. */
   areas: AreasView;
   areasOn: boolean;
-  onToggleAreas: () => void;
+  /** Interruptores propios de la aplicación (p. ej. «Campeones del mundo»), que se ordenan al comienzo de la columna de controles. */
+  controlsExtra?: ReactNode;
   /** Ciudades de referencia (ubicación ACTUAL de la ciudad, no el sitio histórico). */
   settlements: Settlement[];
+  /** Rectángulos de pantalla que la interfaz tapa (controles, leyenda, evidencia): ni marcadores ni rótulos se dibujan debajo. */
+  obstacles?: Array<[number, number, number, number]>;
 }
 
 const SEA_LABELS = [
@@ -66,10 +71,10 @@ const SEA_LABELS = [
 /** Nomenclatura física actual para orientarse; no es dato histórico. */
 const GEO_LABELS = [{ text: 'Río de la Plata', at: [-57.2, -34.9] as [number, number], rot: -12, minK: 2.2 }];
 
-/** Tonos de las manchas: distinguen zonas entre sí; no codifican ningún dato. */
-const AREA_TINTS = ['#e0a85a', '#d98a55', '#cdb865'];
-/** El semi-eje de los datos es el del núcleo; el halo difuso se extiende más allá, sin borde. */
-const BLOB_SPREAD = 1.7;
+/** Tonos sobrios de las manchas: distinguen zonas entre sí; no codifican ningún dato (ni población, ni influencia, ni época). */
+const AREA_TINTS = ['#c2a56f', '#b58a74', '#88a68f', '#8199ad'];
+/** El semi-eje de los datos es el del núcleo; el halo se extiende poco más allá y llega a cero sin borde. */
+const BLOB_SPREAD = 1.2;
 
 const FREE_TIP = 'Movés el mapa a mano: «Volver al encuadre» devuelve la cámara a lo que cuenta esta escena.';
 
@@ -82,7 +87,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, onToggleAreas, settlements } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [] } = props;
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -149,17 +154,17 @@ export function StoryMap(props: StoryMapProps) {
           const ex = projection([l.lon + l.rx, l.lat]);
           const ny = projection([l.lon, l.lat + l.ry]);
           if (!c || !ex || !ny) return [];
-          return [{ key: `${group.id}-${li}`, region: group.region, gi, state, cx: c[0], cy: c[1], rx: Math.abs(ex[0] - c[0]) * BLOB_SPREAD, ry: Math.abs(ny[1] - c[1]) * BLOB_SPREAD, rot: l.rot, w: l.w }];
+          return [{ key: `${group.id}-${li}`, region: group.region, gi, state, cx: c[0], cy: c[1], rx: Math.abs(ex[0] - c[0]) * BLOB_SPREAD, ry: Math.abs(ny[1] - c[1]) * BLOB_SPREAD, rot: l.rot }];
         }),
       ),
     [areas.groups, projection],
   );
-  const areaLabels = useMemo(
-    () =>
-      areas.groups.map(({ group, state }) => ({ id: group.id, label: group.label, state, lonlat: [group.lobes[0]!.lon, group.lobes[0]!.lat] as [number, number] })),
-    [areas.groups],
+  const blurStd = Math.max(5, Math.min(width, height) * 0.014);
+  // Imagen precalculada del esquema (núcleos suaves con borde difuminado): el zoom solo la transforma. Sin canvas, se dibuja en vectorial.
+  const areasImage = useMemo(
+    () => renderAreasImage(lobes.map((l) => ({ cx: l.cx, cy: l.cy, rx: l.rx, ry: l.ry, rot: l.rot, tint: l.gi })), shapes.land, width, height, blurStd, AREA_TINTS),
+    [lobes, shapes.land, width, height, blurStd],
   );
-
   const focus = useMemo(() => resolveFocus(frame), [frame]);
   const ready = loadState === 'ready' && !!features && !!shapes.bounds;
 
@@ -309,6 +314,31 @@ export function StoryMap(props: StoryMapProps) {
     }
   };
 
+  /* Tarjeta del esquema provisional: al pasar el cursor, al tocar (se fija) o desde el botón accesible de la leyenda. Es siempre el mismo
+     texto general: ninguna mancha está asociada a un pueblo, una región ni una época. */
+  const [areaTip, setAreaTip] = useState<{ x: number; y: number; pinned: boolean } | null>(null);
+  const tipPoint = (e: ReactPointerEvent<SVGElement> | React.MouseEvent<SVGElement>) => {
+    const r = rootRef.current?.getBoundingClientRect();
+    return r ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
+  };
+  const areaTipOn = (e: ReactPointerEvent<SVGElement>) => {
+    if (e.pointerType === 'touch') return; // en pantallas táctiles se abre al tocar
+    const pt = tipPoint(e);
+    if (pt) setAreaTip((cur) => (cur?.pinned ? cur : { ...pt, pinned: false }));
+  };
+  const areaTipOff = () => setAreaTip((cur) => (cur?.pinned ? cur : null));
+  const areaTipPin = (e: React.MouseEvent<SVGElement>) => {
+    const pt = tipPoint(e);
+    if (pt) setAreaTip((cur) => (cur?.pinned ? null : { ...pt, pinned: true }));
+  };
+  useEffect(() => { if (!areasOn) setAreaTip(null); }, [areasOn, sceneKey]);
+  useEffect(() => {
+    if (!areaTip?.pinned) return;
+    const off = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') setAreaTip(null); };
+    document.addEventListener('keydown', off);
+    return () => document.removeEventListener('keydown', off);
+  }, [areaTip?.pinned]);
+
   /* Posición en pantalla de lo anclado al mapa */
   const at = (lonlat: [number, number]) => {
     const p = projection(lonlat);
@@ -337,7 +367,7 @@ export function StoryMap(props: StoryMapProps) {
           aria-label={description}
           tabIndex={0}
           onKeyDown={onKey}
-          onPointerDown={() => { pointerFocus.current = true; }}
+          onPointerDown={(e) => { pointerFocus.current = true; if (!(e.target as Element).classList?.contains('sx-area')) setAreaTip((cur) => (cur?.pinned ? null : cur)); }}
           onBlur={() => { pointerFocus.current = false; }}
           data-testid="story-svg"
         >
@@ -346,15 +376,22 @@ export function StoryMap(props: StoryMapProps) {
             <pattern id="sx-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform={`scale(${1 / t.k}) rotate(38)`}>
               <line x1="0" y1="0" x2="0" y2="6" stroke="rgb(236 225 196 / 0.09)" strokeWidth="1" />
             </pattern>
-            {/* Mancha difusa: núcleo más intenso y borde que se desvanece; el color solo distingue zonas, no es un dato */}
+            {/* Mancha difusa: núcleo suave y caída progresiva hasta cero (sin borde). El color solo distingue zonas; no es un dato */}
             {AREA_TINTS.map((c, i) => (
               <radialGradient key={i} id={`sx-blob-${i}`} cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor={c} stopOpacity="0.6" />
-                <stop offset="30%" stopColor={c} stopOpacity="0.42" />
-                <stop offset="62%" stopColor={c} stopOpacity="0.15" />
-                <stop offset="100%" stopColor={c} stopOpacity="0" />
+                {BLOB_STOPS.map(([o, a]) => <stop key={o} offset={`${o * 100}%`} stopColor={c} stopOpacity={a} />)}
               </radialGradient>
             ))}
+            {/* Respaldo vectorial (sin canvas): el degradado se difumina hacia el contorno actual con una máscara. Es un recurso de COMPOSICIÓN,
+                no una afirmación histórica: no significa que la presencia indígena terminara en las fronteras actuales. */}
+            {lobes.length > 0 && !areasImage && (
+              <>
+                <filter id="sx-areas-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={blurStd} /></filter>
+                <mask id="sx-areas-mask" maskUnits="userSpaceOnUse" x={-width} y={-height} width={width * 3} height={height * 3}>
+                  <g filter="url(#sx-areas-soft)"><path d={shapes.land} fill="#fff" fillRule="evenodd" /></g>
+                </mask>
+              </>
+            )}
           </defs>
           <g transform={t.toString()} data-testid="story-world">
             <g className="sx-grat" style={{ opacity: gratOpacity }} aria-hidden="true">
@@ -371,20 +408,24 @@ export function StoryMap(props: StoryMapProps) {
               {refTone === 'normal' && <path d={shapes.island} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
               {/* Presencia indígena: ilustración aproximada. Categoría propia: no es jurisdicción, ni frontera, ni referencia actual. */}
               {lobes.length > 0 && (
-                <g className="sx-areas" data-testid="story-indigenous" data-on={areasOn} aria-hidden="true">
+                <g className="sx-areas" data-testid="story-indigenous" data-on={areasOn} data-kind="esquema-provisional" data-render={areasImage ? 'imagen' : 'vectorial'} mask={areasImage ? undefined : 'url(#sx-areas-mask)'} aria-hidden="true">
+                  {areasImage && <image className="sx-areas__img" href={areasImage} x={0} y={0} width={width} height={height} preserveAspectRatio="none" style={{ opacity: areasOn ? 1 : 0 }} />}
                   {lobes.map((l) => (
                     <ellipse
                       key={l.key}
                       className="sx-area"
-                      data-region={l.region}
-                      data-state={areasOn ? l.state : 'hidden'}
+                      data-state={areasOn ? 'full' : 'hidden'}
                       cx={l.cx}
                       cy={l.cy}
                       rx={l.rx}
                       ry={l.ry}
                       transform={`rotate(${l.rot} ${l.cx} ${l.cy})`}
-                      fill={`url(#sx-blob-${l.gi % AREA_TINTS.length})`}
-                      style={{ opacity: areasOn ? (l.state === 'full' ? l.w : l.state === 'dim' ? l.w * 0.42 : 0) : 0 }}
+                      fill={areasImage ? 'transparent' : `url(#sx-blob-${l.gi % AREA_TINTS.length})`}
+                      style={{ opacity: areasOn ? 1 : 0, pointerEvents: areasOn ? 'all' : 'none' }}
+                      onPointerEnter={areaTipOn}
+                      onPointerMove={areaTipOn}
+                      onPointerLeave={areaTipOff}
+                      onClick={areaTipPin}
                     />
                   ))}
                 </g>
@@ -397,7 +438,10 @@ export function StoryMap(props: StoryMapProps) {
               )}
             </g>
             {census?.fc && <CensusLayer key={census.layerId} view={census} projection={projection} />}
-            {census && showProvinces && provPath && <path d={provPath} className="sx-prov" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
+            {/* Jerarquía del corte censal: 1) contorno de referencia del país, 2) límites provinciales ACTUALES (opcionales), 3) unidades estadísticas
+                en trazo fino y tenue. Ninguna línea de este grupo es una frontera política de la época. */}
+            {census?.fc && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
+            {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
           </g>
 
           <g className="sx-seas" aria-hidden="true" style={{ opacity: seaOpacity }}>
@@ -407,7 +451,7 @@ export function StoryMap(props: StoryMapProps) {
                 return p ? <text key={l.text} x={p[0]} y={p[1]} transform={`rotate(${l.rot} ${p[0]} ${p[1]})`} textAnchor="middle">{l.text}</text> : null;
               })}
           </g>
-          {showProvinces && t.k < 6 && settlements.length < 3 && !(areasOn && areaLabels.some((l) => l.state !== 'hidden')) && (
+          {showProvinces && t.k < 6 && settlements.length < 3 && !areasOn && (
             <g className="sx-provlabels" aria-hidden="true" data-testid="story-province-labels">
               {provBoxes.map((b) => {
                 if (b.size * t.k < (compact ? 80 : 64)) return null;
@@ -424,45 +468,50 @@ export function StoryMap(props: StoryMapProps) {
             })}
           </g>
 
-          {areaLabels.length > 0 && (
-            <g className="sx-arealabels" aria-hidden="true" data-testid="story-indigenous-labels">
-              {(() => {
-                const placed: Array<[number, number]> = [];
-                return areaLabels.flatMap((l) => {
-                  const p = at(l.lonlat);
-                  if (!p || !areasOn || l.state === 'hidden') return [];
-                  if (p[0] < insets.left - 20 || p[0] > width - insets.right + 20 || p[1] < insets.top || p[1] > height - insets.bottom) return [];
-                  if (placed.some(([x, y]) => Math.abs(x - p[0]) < 120 && Math.abs(y - p[1]) < 16)) return [];
-                  placed.push(p);
-                  return [<text key={l.id} x={p[0]} y={p[1]} textAnchor="middle" data-state={l.state} data-testid={`area-label-${l.id}`}>{l.label}</text>];
-                });
-              })()}
-            </g>
-          )}
-
           {settlements.length > 0 && (
             <g className="sx-settlements" data-testid="story-settlements" aria-hidden="true">
               {(() => {
-                const placed: Array<[number, number]> = [];
-                const drawn = settlements.flatMap((c) => {
+                // Las de la escena se resuelven primero (tienen prioridad para su rótulo) y se dibujan encima. Cada rótulo prueba cuatro
+                // posiciones alrededor de su marcador y se omite si todas pisan a otro rótulo o a otro marcador.
+                const boxes: Array<[number, number, number, number]> = [...obstacles];
+                const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+                const inView = (x: number, y: number, m = 10) => x >= insets.left - m && x <= width - insets.right + m && y >= insets.top - m && y <= height - insets.bottom + m;
+                const covered = (x: number, y: number) => obstacles.some((o) => x >= o[0] && x <= o[2] && y >= o[1] && y <= o[3]);
+                const placed = settlements.flatMap((c) => {
                   const p = at([c.lon, c.lat]);
-                  if (!p || p[0] < insets.left - 10 || p[0] > width - insets.right + 10 || p[1] < insets.top - 10 || p[1] > height - insets.bottom + 10) return [];
-                  const isFocus = focus?.spec.pointId === c.pointId && focus.ring;
-                  // Etiqueta solo si no pisa a otra ya puesta (las de la escena tienen prioridad por ir primero)
-                  const clash = placed.some(([x, y]) => Math.abs(x - p[0]) < 74 && Math.abs(y - p[1]) < 14);
-                  const showLabel = !isFocus && !clash;
-                  if (showLabel) placed.push([p[0], p[1]]);
-                  return [{ c, p, showLabel }];
+                  return p && inView(p[0], p[1]) && !covered(p[0], p[1]) ? [{ c, p }] : [];
                 });
-                // las de la escena se dibujan encima
-                return [...drawn].sort((a, b) => Number(a.c.kind === 'scene') - Number(b.c.kind === 'scene')).map(({ c, p, showLabel }) => (
-                  <g key={c.pointId} className="sx-city" data-kind={c.kind} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
-                    <circle r={c.kind === 'scene' ? 4.2 : 3} />
-                    {showLabel && (p[0] > width - insets.right - 150
-                      ? <text x={-8} y={4} textAnchor="end">{c.year ? `${c.name} · ${c.year}` : c.name}</text>
-                      : <text x={8} y={4}>{c.year ? `${c.name} · ${c.year}` : c.name}</text>)}
-                  </g>
-                ));
+                placed.forEach(({ p }) => boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]));
+                const ordered = [...placed].sort((a, b) => Number(b.c.kind === 'scene') - Number(a.c.kind === 'scene'));
+                const labelled = new Map<string, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }>();
+                for (const { c, p } of ordered) {
+                  if (focus?.spec.pointId === c.pointId && focus.ring) continue;
+                  const w = (c.name.length + (c.year ? c.year.length + 3 : 0)) * 6.5 + 6;
+                  const tries: Array<{ dx: number; dy: number; anchor: 'start' | 'end' | 'middle'; box: [number, number, number, number] }> = [
+                    { dx: 9, dy: 4, anchor: 'start', box: [p[0] + 8, p[1] - 9, p[0] + 9 + w, p[1] + 8] },
+                    { dx: -9, dy: 4, anchor: 'end', box: [p[0] - 9 - w, p[1] - 9, p[0] - 8, p[1] + 8] },
+                    { dx: 0, dy: -11, anchor: 'middle', box: [p[0] - w / 2, p[1] - 24, p[0] + w / 2, p[1] - 8] },
+                    { dx: 0, dy: 20, anchor: 'middle', box: [p[0] - w / 2, p[1] + 8, p[0] + w / 2, p[1] + 24] },
+                  ];
+                  const ok = tries.find((tr) => tr.box[0] >= 4 && tr.box[2] <= width - 4 && !hit(tr.box));
+                  if (!ok) continue;
+                  boxes.push(ok.box);
+                  labelled.set(c.pointId, { dx: ok.dx, dy: ok.dy, anchor: ok.anchor });
+                }
+                return [...placed].sort((a, b) => Number(a.c.kind === 'scene') - Number(b.c.kind === 'scene')).map(({ c, p }) => {
+                  const lab = labelled.get(c.pointId);
+                  const site = c.clase === 'emplazamiento_comprobado';
+                  return (
+                    <g key={c.pointId} className="sx-city" data-kind={c.kind} data-class={site ? 'emplazamiento' : 'referencia'} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
+                      {site ? <rect className="sx-city__dot" x={-4} y={-4} width={8} height={8} transform="rotate(45)" /> : <circle className="sx-city__dot" r={c.kind === 'scene' ? 4.2 : 3} />}
+                      {lab && (
+                        <text x={lab.dx} y={lab.dy} textAnchor={lab.anchor}>
+                          {c.name}{c.year && <><tspan className="sx-city__sep">{' · '}</tspan><tspan className="sx-city__year">{c.year}</tspan></>}
+                        </text>
+                      )}
+                    </g>
+                  );
+                });
               })()}
             </g>
           )}
@@ -500,52 +549,52 @@ export function StoryMap(props: StoryMapProps) {
         <button type="button" className="sx-link" onClick={census.onOpen}>Ver ficha de la unidad</button>{' '}
         <button type="button" className="sx-link" onClick={() => census.onSelect(null)}>Quitar selección</button>
       </div>}
-      <div className="sx-map__controls" role="group" aria-label="Cámara del mapa" data-testid="story-controls">
-        <button type="button" className="sx-ctl" onClick={() => zoomBy(1.5)} aria-label="Acercar"><span aria-hidden="true">+</span></button>
-        <button type="button" className="sx-ctl" onClick={() => zoomBy(1 / 1.5)} aria-label="Alejar"><span aria-hidden="true">−</span></button>
-        {__BUILD_MODE__ !== 'public' && areas.available && (
-          <button
-            type="button"
-            role="switch"
-            aria-checked={areasOn}
-            className="sx-ctl sx-ctl--text sx-ctl--toggle sx-ctl--areas"
-            onClick={onToggleAreas}
-            aria-label="Prototipo interno: manchas de pueblos (sin respaldo documental)" data-testid="toggle-pueblos"
-            title="Prototipo interno de diseño, sin respaldo documental: manchas difusas que NO son evidencia ni representan a ningún pueblo en ninguna fecha. Solo en la vista local de revisión."
-          >
-            <span className="sx-ctl__mark" aria-hidden="true" />
-            <span className="sx-long">Prototipo: manchas de pueblos</span><span className="sx-short" aria-hidden="true">Prototipo</span>
-          </button>
-        )}
+      {__BUILD_MODE__ !== 'public' && areaTip && areasOn && (
+        <div className="sx-areatip" data-pinned={areaTip.pinned} style={{ left: Math.max(10, Math.min(areaTip.x + 14, width - Math.min(320, width - 20) - 10)), top: Math.max(8, areaTip.y - 8) }} role="tooltip" data-testid="areas-tip">
+          <ProvisionalCard />
+          {areaTip.pinned && <button type="button" className="sx-link" onClick={() => setAreaTip(null)}>Cerrar</button>}
+        </div>
+      )}
+      {/* Columna compacta de controles junto al borde derecho: primero las capas opcionales, después la cámara. Sin recuadro común. */}
+      <div className="sx-map__controls" role="group" aria-label="Controles del mapa" data-testid="story-controls">
+        {controlsExtra}
         {provincesOffered && (
           <button
             type="button"
             role="switch"
             aria-checked={showProvinces}
-            className="sx-ctl sx-ctl--text sx-ctl--toggle"
+            className="sx-tog sx-ctl--toggle"
             onClick={onToggleProvinces}
             disabled={!provinces}
             aria-label="Mostrar límites actuales" data-testid="toggle-limites"
             title="Divisiones provinciales de HOY, solo de referencia: nunca son fronteras de la época. No afecta a las capas históricas."
           >
+            <span className="sx-tog__icon" aria-hidden="true"><Icon><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2zM9 4v14M15 6v14" /></Icon></span>
+            <span className="sx-tog__label"><span className="sx-long">Mostrar límites actuales</span><span className="sx-short" aria-hidden="true">Límites</span></span>
             <span className="sx-ctl__mark" aria-hidden="true" />
-            <span className="sx-long">Mostrar límites actuales</span><span className="sx-short" aria-hidden="true">Límites actuales</span>
           </button>
         )}
-        <button type="button" className="sx-ctl sx-ctl--text" onClick={toOverview} data-testid="cam-overview" disabled={!ready}>
-          Vista general
-        </button>
-        <button
-          type="button"
-          className="sx-ctl sx-ctl--text"
-          onClick={toScene}
-          data-testid="cam-scene"
-          disabled={!ready || camera === 'framed'}
-          title={camera === 'free' ? FREE_TIP : undefined}
-        >
-          Volver al encuadre
-        </button>
-        {onToggleGuided && <button type="button" className="sx-ctl sx-ctl--text" onClick={onToggleGuided} data-testid="guided-toggle" aria-pressed={!freeExploration} aria-label={freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}><span className="sx-long">{freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}</span><span className="sx-short">{freeExploration ? 'Leer' : 'Explorar'}</span></button>}
+        <div className="sx-map__nav" role="group" aria-label="Cámara del mapa">
+          <button type="button" className="sx-ctl" onClick={() => zoomBy(1.5)} aria-label="Acercar" data-tip="Acercar"><Icon><path d="M12 5v14M5 12h14" /></Icon></button>
+          <button type="button" className="sx-ctl" onClick={() => zoomBy(1 / 1.5)} aria-label="Alejar" data-tip="Alejar"><Icon><path d="M5 12h14" /></Icon></button>
+          <button type="button" className="sx-ctl" onClick={toOverview} data-testid="cam-overview" disabled={!ready} aria-label="Vista general" data-tip="Vista general"><Icon><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></Icon></button>
+          <button
+            type="button"
+            className="sx-ctl"
+            onClick={toScene}
+            data-testid="cam-scene"
+            disabled={!ready || camera === 'framed'}
+            aria-label="Volver al encuadre"
+            data-tip={camera === 'free' ? 'Volver al encuadre de la escena' : 'Volver al encuadre'}
+            title={camera === 'free' ? FREE_TIP : undefined}
+          ><Icon><circle cx="12" cy="12" r="4" /><path d="M12 3v4M12 17v4M3 12h4M17 12h4" /></Icon></button>
+        </div>
+        {onToggleGuided && (
+          <button type="button" className="sx-ctl--read" onClick={onToggleGuided} data-testid="guided-toggle" aria-pressed={!freeExploration} aria-label={freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'} data-tip={freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}>
+            <span className="sx-read__icon" aria-hidden="true">{freeExploration ? <Icon><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z" /></Icon> : <Icon><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></Icon>}</span>
+            <span className="sx-read__label">{freeExploration ? 'Volver al recorrido guiado' : 'Explorar sin narración'}</span>
+          </button>
+        )}
       </div>
       <p className="sr-only">
         Con el mapa enfocado: flechas para desplazar, más y menos para acercar o alejar, cero para volver al encuadre de la escena.
@@ -553,6 +602,11 @@ export function StoryMap(props: StoryMapProps) {
       </p>
     </div>
   );
+}
+
+/** Iconos de trazo de los controles de cámara: decorativos; cada botón conserva su nombre accesible. */
+function Icon({ children }: { children: ReactNode }) {
+  return <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{children}</svg>;
 }
 
 export const MemoStoryMap = memo(StoryMap);

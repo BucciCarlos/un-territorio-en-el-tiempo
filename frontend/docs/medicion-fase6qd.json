@@ -1,0 +1,706 @@
+{
+  "total": 140,
+  "failed": 0,
+  "results": [
+    {
+      "name": "s01 (revisión): no existe el interruptor «Prototipo: manchas»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: las manchas aparecen automáticamente (grupo activo, elipses visibles, sin polígonos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: ninguna mancha está asociada a una región o a un pueblo (sin rótulos ni atributos de región)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: el degradado se contiene con un recurso de composición (imagen precalculada con borde suave o máscara vectorial), sin polígonos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: ninguna mancha sale del océano: el borde del degradado queda dentro del contorno ampliado del mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: la leyenda dice «esquema/prototipo sin respaldo» y no es evidencia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s01: hay una mancha alcanzable con el puntero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover en una mancha: explicación general del esquema provisional, sin pueblo ni región",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "al salir del puntero la tarjeta se cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: se llega a la insignia del esquema provisional con Tab",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: al enfocar la insignia se muestra la explicación (aria-expanded) y Escape la cierra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Escape cierra la explicación del esquema",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: se llega a la ficha de evidencia documentada (Aguadita) y se abre al enfocar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ficha de evidencia: nombre, región, período, precisión, descripción, reserva y fuente enlazada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ficha de evidencia: declara que no se ubica en el mapa y no inventa pueblo ni coordenadas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover en la ficha de evidencia la muestra",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "al abandonar s01 se retiran las manchas, la insignia y su fila de leyenda",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "en escenas posteriores la leyenda declara «presencia indígena sin áreas validadas» sin afirmar desaparición",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escena s03: no se reactivan manchas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escena s05: no se reactivan manchas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escena s10: no se reactivan manchas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escena s20: no se reactivan manchas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "al volver a s01 las manchas reaparecen solas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "el mismo SVG sobrevive entre escenas (una sola instancia cartográfica)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-san-julian: ficha de evidencia «Aónikenk», sin esquema de manchas",
+      "pass": true,
+      "detail": "{\"chips\":[\"Aónikenk\"],\"lobes\":0,\"prov\":false}"
+    },
+    {
+      "name": "ficha Aónikenk: región textual, período que no define inicio ni fin, precisión regional, reserva y fuente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ficha Aónikenk: ninguna coordenada ni marcador sobre el mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: orden vertical: Campeones, límites actuales, +, −, vista general, volver al encuadre",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: la columna está junto al borde derecho",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: sin controles superpuestos entre sí",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: botones de cámara de al menos 44 px y interruptores de al menos 40 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: la columna ya no es un recuadro grande (sin fondo ni borde comunes) y ocupa poca superficie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: todos los controles tienen nombre accesible y el campeón sigue siendo casilla/interruptor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: la columna no tapa la historia (HUD, estrellas ni leyenda)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cajón abierto: la columna queda a la izquierda del cajón, sin taparlo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "zoom + acerca y habilita «Volver al encuadre»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "vista general y volver al encuadre siguen funcionando",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "«Mostrar límites actuales» sigue activando sólo la referencia actual",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Campeones: tres estrellas apagadas, sin superponerse a la columna",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: orden vertical: Campeones, límites actuales, +, −, vista general, volver al encuadre",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: la columna está junto al borde derecho",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: sin controles superpuestos entre sí",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: botones de cámara de al menos 44 px y interruptores de al menos 40 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: la columna ya no es un recuadro grande (sin fondo ni borde comunes) y ocupa poca superficie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: todos los controles tienen nombre accesible y el campeón sigue siendo casilla/interruptor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1280×720: la columna no tapa la historia (HUD, estrellas ni leyenda)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: orden vertical: Campeones, límites actuales, +, −, vista general, volver al encuadre",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: la columna está junto al borde derecho",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: sin controles superpuestos entre sí",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: botones de cámara de al menos 44 px y interruptores de al menos 40 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: la columna ya no es un recuadro grande (sin fondo ni borde comunes) y ocupa poca superficie",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: todos los controles tienen nombre accesible y el campeón sigue siendo casilla/interruptor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: la columna no tapa la historia (HUD, estrellas ni leyenda)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "leyenda compacta: dos líneas como máximo con las categorías imprescindibles",
+      "pass": true,
+      "detail": "alto 42px"
+    },
+    {
+      "name": "leyenda compacta: sigue declarando contorno de referencia, ciudades, jurisdicciones no dibujadas y presencia indígena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "las atribuciones obligatorias permanecen visibles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "«Leyenda completa» despliega la explicación completa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ningún marcador de escena ni anillo de enfoque queda bajo controles, leyenda, evidencia o texto (todas las escenas, 1440×900)",
+      "pass": true,
+      "detail": "marcadores revisados: 48; solapados: "
+    },
+    {
+      "name": "rótulos de ciudades sin superponerse entre sí (s05)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "marcadores: círculo = ciudad actual de referencia; rombo = emplazamiento histórico identificado; fechas legibles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco estado 1: fecha, URL, indicador discreto «Estado 1 de 4» y progreso",
+      "pass": true,
+      "detail": "{\"same\":true,\"svg\":true,\"current\":1,\"label\":\"Estado 1 de 4\",\"step\":\"0\",\"dates\":\"1550,1551,1552,1553\",\"hash\":\"#h=s03\",\"display\":\"1550\",\"done\":0,\"routes\":0,\"cities\":1,\"labels\":\"Gaboto · 1527\",\"ring\":false}"
+    },
+    {
+      "name": "Barco estado 1: el indicador permanece montado (transición suave) y el mapa es el mismo SVG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco estado 1: sin rutas, flechas, pines ni polígonos nuevos de asentamiento",
+      "pass": true,
+      "detail": "ciudades 1; Gaboto · 1527"
+    },
+    {
+      "name": "Barco estado 2: fecha, URL, indicador discreto «Estado 2 de 4» y progreso",
+      "pass": true,
+      "detail": "{\"same\":true,\"svg\":true,\"current\":1,\"label\":\"Estado 2 de 4\",\"step\":\"1\",\"dates\":\"1550,1551,1552,1553\",\"hash\":\"#h=qc-barco-ii\",\"display\":\"1551\",\"done\":1,\"routes\":0,\"cities\":1,\"labels\":\"Gaboto · 1527\",\"ring\":false}"
+    },
+    {
+      "name": "Barco estado 2: el indicador permanece montado (transición suave) y el mapa es el mismo SVG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco estado 2: sin rutas, flechas, pines ni polígonos nuevos de asentamiento",
+      "pass": true,
+      "detail": "ciudades 1; Gaboto · 1527"
+    },
+    {
+      "name": "Barco estado 3: fecha, URL, indicador discreto «Estado 3 de 4» y progreso",
+      "pass": true,
+      "detail": "{\"same\":true,\"svg\":true,\"current\":1,\"label\":\"Estado 3 de 4\",\"step\":\"2\",\"dates\":\"1550,1551,1552,1553\",\"hash\":\"#h=qc-barco-iii\",\"display\":\"1552\",\"done\":2,\"routes\":0,\"cities\":1,\"labels\":\"Gaboto · 1527\",\"ring\":false}"
+    },
+    {
+      "name": "Barco estado 3: el indicador permanece montado (transición suave) y el mapa es el mismo SVG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco estado 3: sin rutas, flechas, pines ni polígonos nuevos de asentamiento",
+      "pass": true,
+      "detail": "ciudades 1; Gaboto · 1527"
+    },
+    {
+      "name": "Barco estado 4: fecha, URL, indicador discreto «Estado 4 de 4» y progreso",
+      "pass": true,
+      "detail": "{\"same\":true,\"svg\":true,\"current\":1,\"label\":\"Estado 4 de 4\",\"step\":\"3\",\"dates\":\"1550,1551,1552,1553\",\"hash\":\"#h=qc-santiago\",\"display\":\"1553\",\"done\":3,\"routes\":0,\"cities\":1,\"labels\":\"Gaboto · 1527\",\"ring\":false}"
+    },
+    {
+      "name": "Barco estado 4: el indicador permanece montado (transición suave) y el mapa es el mismo SVG",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco estado 4: sin rutas, flechas, pines ni polígonos nuevos de asentamiento",
+      "pass": true,
+      "detail": "ciudades 1; Gaboto · 1527"
+    },
+    {
+      "name": "Barco: las cuatro fechas y títulos cortos están accesibles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco: la relación entre estados (de → a) y sus reservas se ven sin saturar la escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe Barco",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: diez pasos, el actual identificado y nombrado",
+      "pass": true,
+      "detail": "{\"steps\":10,\"cur\":\"Paso 3: 1811–1829. Revolución y nueva autoridad\",\"label\":\"Paso 3 de 10 · 1811–1829\"}"
+    },
+    {
+      "name": "Malvinas: «siguiente paso» y el indicador avanzan juntos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: al llegar a un paso de guerra por el indicador se conserva el aviso y la opción de saltar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: sin efectos decorativos (el resaltado no cambia ni hay animaciones permanentes)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe Malvinas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jerarquía: fecha, título, idea dominante y como máximo tres acontecimientos a la vista (uno principal)",
+      "pass": true,
+      "detail": "{\"chips\":3,\"principal\":1,\"more\":true,\"nav\":\"Fuentes y reservasContexto\",\"title\":true,\"synth\":true,\"date\":\"1764–1831\"}"
+    },
+    {
+      "name": "jerarquía: fuentes y reservas accesibles al final del relato",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jerarquía: el resto de acontecimientos se abre por divulgación progresiva",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "jerarquía: el texto del HUD cabe en pantalla en 1440×900 o se desplaza con foco por teclado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "transformación administrativa: de → a visible y precisiones plegadas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censo: jerarquía de líneas — contorno de referencia más marcado que las unidades; unidades tenues",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censo: los límites actuales opcionales se distinguen de las unidades (más gruesos) y siguen etiquetados como referencia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censo: sigue siendo el mismo SVG y conserva las 291 unidades",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "los diez censos siguen en la cronología",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "la leyenda censal no atribuye función política a las unidades",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844 #h=s01: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 390 / 390"
+    },
+    {
+      "name": "móvil 390×844 #h=s01: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":81.390625,\"t\":60,\"r\":382,\"b\":100},\"hud\":{\"l\":0,\"t\":341.53125,\"r\":390,\"b\":696}}"
+    },
+    {
+      "name": "móvil 390×844 #h=s01: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[80.609375,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 390×844 #h=s01: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844 #h=s01: franja de evidencia sin tapar controles ni texto",
+      "pass": true,
+      "detail": "{\"l\":10,\"t\":106,\"r\":267.359375,\"b\":142}"
+    },
+    {
+      "name": "móvil 390×844 #h=s03: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 390 / 390"
+    },
+    {
+      "name": "móvil 390×844 #h=s03: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":81.390625,\"t\":60,\"r\":382,\"b\":100},\"hud\":{\"l\":0,\"t\":223.375,\"r\":390,\"b\":696}}"
+    },
+    {
+      "name": "móvil 390×844 #h=s03: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[80.609375,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 390×844 #h=s03: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844 #h=malvinas-03: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 390 / 390"
+    },
+    {
+      "name": "móvil 390×844 #h=malvinas-03: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":81.390625,\"t\":60,\"r\":382,\"b\":100},\"hud\":{\"l\":0,\"t\":341.53125,\"r\":390,\"b\":696}}"
+    },
+    {
+      "name": "móvil 390×844 #h=malvinas-03: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[80.609375,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 390×844 #h=malvinas-03: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844 #p=corte-1869: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 390 / 390"
+    },
+    {
+      "name": "móvil 390×844 #p=corte-1869: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":81.390625,\"t\":60,\"r\":382,\"b\":100},\"hud\":{\"l\":0,\"t\":347.234375,\"r\":390,\"b\":696}}"
+    },
+    {
+      "name": "móvil 390×844 #p=corte-1869: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[80.609375,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 390×844 #p=corte-1869: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640 #h=s01: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 320 / 320"
+    },
+    {
+      "name": "móvil 320×640 #h=s01: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":28.4375,\"t\":60,\"r\":312,\"b\":100},\"hud\":{\"l\":0,\"t\":223.203125,\"r\":320,\"b\":492}}"
+    },
+    {
+      "name": "móvil 320×640 #h=s01: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[68.5625,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 320×640 #h=s01: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640 #h=s01: franja de evidencia sin tapar controles ni texto",
+      "pass": true,
+      "detail": "{\"l\":10,\"t\":106,\"r\":267.359375,\"b\":142}"
+    },
+    {
+      "name": "móvil 320×640 #h=s03: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 320 / 320"
+    },
+    {
+      "name": "móvil 320×640 #h=s03: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":28.4375,\"t\":60,\"r\":312,\"b\":100},\"hud\":{\"l\":0,\"t\":133.609375,\"r\":320,\"b\":492}}"
+    },
+    {
+      "name": "móvil 320×640 #h=s03: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[68.5625,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 320×640 #h=s03: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640 #h=malvinas-03: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 320 / 320"
+    },
+    {
+      "name": "móvil 320×640 #h=malvinas-03: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":28.4375,\"t\":60,\"r\":312,\"b\":100},\"hud\":{\"l\":0,\"t\":223.203125,\"r\":320,\"b\":492}}"
+    },
+    {
+      "name": "móvil 320×640 #h=malvinas-03: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[68.5625,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 320×640 #h=malvinas-03: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640 #p=corte-1869: sin scroll horizontal accidental",
+      "pass": true,
+      "detail": "scrollWidth 320 / 320"
+    },
+    {
+      "name": "móvil 320×640 #p=corte-1869: controles dentro de la pantalla, en una fila compacta y sin tapar el texto",
+      "pass": true,
+      "detail": "{\"ctl\":{\"l\":28.4375,\"t\":60,\"r\":312,\"b\":100},\"hud\":{\"l\":0,\"t\":223.203125,\"r\":320,\"b\":492}}"
+    },
+    {
+      "name": "móvil 320×640 #p=corte-1869: botones táctiles de al menos 40 px",
+      "pass": true,
+      "detail": "[[68.5625,40],[40,40],[40,40],[40,40],[40,40],[40,40]]"
+    },
+    {
+      "name": "móvil 320×640 #p=corte-1869: «Campeones» sigue en la barra superior y no se superpone con los controles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: al tocar una mancha se muestra (y fija) la explicación general; no hay hover necesario",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: al tocar la ficha de evidencia se abre con fuente y reserva; el panel narrativo no cambia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe móvil s01 con ficha",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024 #h=s01: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":768,\"vw\":768,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":false,\"dockLeg\":false,\"dockHud\":false,\"wide\":\"false\"}"
+    },
+    {
+      "name": "768×1024 #h=s05: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":768,\"vw\":768,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"false\"}"
+    },
+    {
+      "name": "768×1024 #h=qc-barco-ii: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":768,\"vw\":768,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"false\"}"
+    },
+    {
+      "name": "900×600 #h=s01: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":900,\"vw\":900,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":false,\"dockLeg\":false,\"dockHud\":false,\"wide\":\"true\"}"
+    },
+    {
+      "name": "900×600 #h=s05: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":900,\"vw\":900,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "900×600 #h=qc-barco-ii: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":900,\"vw\":900,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1100×700 #h=s01: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1100,\"vw\":1100,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":false,\"dockLeg\":false,\"dockHud\":false,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1100×700 #h=s05: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1100,\"vw\":1100,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1100×700 #h=qc-barco-ii: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1100,\"vw\":1100,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1366×768 #h=s01: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1366,\"vw\":1366,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":false,\"dockLeg\":false,\"dockHud\":false,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1366×768 #h=s05: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1366,\"vw\":1366,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "1366×768 #h=qc-barco-ii: sin scroll horizontal, controles dentro de la pantalla y sin tapar texto, leyenda ni evidencia",
+      "pass": true,
+      "detail": "{\"sw\":1366,\"vw\":1366,\"inside\":true,\"ctlHud\":false,\"ctlLeg\":false,\"dockCtl\":null,\"dockLeg\":null,\"dockHud\":null,\"wide\":\"true\"}"
+    },
+    {
+      "name": "movimiento reducido: sin animaciones en marcadores ni transiciones en controles",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

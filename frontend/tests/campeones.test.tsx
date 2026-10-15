@@ -208,7 +208,7 @@ describe('interruptor «Campeones del mundo»', () => {
     expect(lit()).toEqual([true, true, false]);
   });
 
-  it('se opera con el teclado (Espacio) y es independiente de «Mostrar límites actuales» y del prototipo de manchas', async () => {
+  it('se opera con el teclado (Espacio) y es independiente de «Mostrar límites actuales» y del esquema provisional de manchas', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await waitReady(container);
@@ -216,7 +216,7 @@ describe('interruptor «Campeones del mundo»', () => {
     sw.focus();
     await user.keyboard(' ');
     expect(sw).toBeChecked();
-    const layers = () => ({ lim: screen.getByTestId('toggle-limites').getAttribute('aria-checked'), pue: screen.getByTestId('toggle-pueblos').getAttribute('aria-checked'), line: !!screen.queryByTestId('story-provinces') });
+    const layers = () => ({ lim: screen.getByTestId('toggle-limites').getAttribute('aria-checked'), manchas: container.querySelectorAll('.sx-area[data-state="full"]').length, line: !!screen.queryByTestId('story-provinces') });
     const before = layers();
     await user.click(screen.getByTestId('toggle-limites'));
     expect(count()).toBe(0);

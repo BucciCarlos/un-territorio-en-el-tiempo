@@ -24,17 +24,25 @@ function precisionLabel(value: string) {
 const locationLabels: Record<string, string> = { B: 'Referencia regional, sin sitio puntual verificado', C: 'Referencia contextual, sin emplazamiento histórico verificado', D: 'Información documental sin localización verificada' };
 const locationLabel = (value: string) => locationLabels[value] ?? value;
 
-/** Relaciones tipográficas, sin traducción espacial. Todo el contenido procede de la unidad de acontecimiento. */
-export function Transformation({ record }: { record: EventRecord }) {
+/**
+ * Relaciones tipográficas, sin traducción espacial. Todo el contenido procede de la unidad de acontecimiento.
+ * En la escena (`compact`) se ve qué cambió —fecha, tipo y de → a— y las precisiones (continuidad, tipo de relación, reservas) quedan en un
+ * desplegable; en la pestaña de evidencia se muestra completa.
+ */
+export function Transformation({ record, compact = false }: { record: EventRecord; compact?: boolean }) {
   const h = record.history;
   if (!h) return null;
+  const rel = h.relations[0];
+  const detail = rel ? `${rel.date} · ${rel.type}. ${rel.originContinues ? 'La entidad de origen conserva continuidad.' : 'Cambia una etapa o relación institucional.'}` : null;
   return <div className="sx-transformation" data-testid="historical-transformation">
     <p><strong>{h.start}</strong> · {kindLabel[h.kind] ?? h.kind.replaceAll('_', ' ')}</p>
-    {h.relations.slice(0, 1).map(r => <div key={r.id} className="sx-transformation__relation" data-relation-id={r.id}>
-      <p>{r.from.map(e => e.label).join(' · ')} <span aria-label="se relaciona con">→</span> {r.to.map(e => e.label).join(' · ')}</p>
-      <p className="muted">{r.date} · {r.type}. {r.originContinues ? 'La entidad de origen conserva continuidad.' : 'Cambia una etapa o relación institucional.'}</p>
-    </div>)}
-    <p className="muted">{h.representation.reason}</p>
+    {rel && <div key={rel.id} className="sx-transformation__relation" data-relation-id={rel.id}>
+      <p>{rel.from.map(e => e.label).join(' · ')} <span aria-label="se relaciona con">→</span> {rel.to.map(e => e.label).join(' · ')}</p>
+      {!compact && <p className="muted">{detail}</p>}
+    </div>}
+    {compact
+      ? <details className="sx-transformation__more"><summary>Continuidad y reservas</summary>{detail && <p className="muted">{detail}</p>}<p className="muted">{h.representation.reason}</p></details>
+      : <p className="muted">{h.representation.reason}</p>}
   </div>;
 }
 

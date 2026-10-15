@@ -1,0 +1,178 @@
+{
+  "fecha": "2026-10-15T20:21:51.220Z",
+  "base": "http://localhost:4394/",
+  "total": 34,
+  "fallos": 0,
+  "resultados": [
+    {
+      "name": "desactivada por defecto: casilla sin marcar, sin estrellas ni pestaña, y la interfaz no usa el nombre «Hitos culturales»",
+      "pass": true,
+      "detail": "{\"checked\":false,\"stars\":false,\"tab\":false,\"hitos\":false,\"label\":\"Campeones del mundo\",\"fs\":11.84,\"swH\":40,\"mvFs\":13.6,\"mvH\":46,\"swBorder\":\"0px\",\"swBg\":\"rgba(5, 11, 21, 0.5)\",\"swW\":191,\"mvW\":101}"
+    },
+    {
+      "name": "interruptor discreto: texto más chico y sin recuadro, con menos jerarquía que «Malvinas»",
+      "pass": true,
+      "detail": "{\"fs\":11.84,\"mvFs\":13.6,\"swW\":191,\"mvW\":101}"
+    },
+    {
+      "name": "teclado: Espacio sobre la casilla enfocada activa la capa (con foco visible) sin abrir nada",
+      "pass": true,
+      "detail": "{\"checked\":true,\"outline\":\"solid\",\"drawer\":\"false\"}"
+    },
+    {
+      "name": "al activar: tres estrellas apagadas (contorno), «0 de 3 títulos» y nombre accesible",
+      "pass": true,
+      "detail": "{\"n\":0,\"lit\":[\"false\",\"false\",\"false\"],\"text\":\"0 de 3 títulos\"}"
+    },
+    {
+      "name": "las estrellas no tapan título, fechas, botones ni leyenda y quedan dentro de la pantalla, centradas en la zona libre del mapa",
+      "pass": true,
+      "detail": "{\"champ\":{\"left\":744.890625,\"right\":1158.09375,\"top\":136,\"bottom\":190},\"hudRight\":550.390625}"
+    },
+    {
+      "name": "estrella apagada = contorno tenue con relleno oscuro; el grupo se anuncia con su estado",
+      "pass": true,
+      "detail": "{\"fill\":\"rgba(10, 20, 32, 0.5)\",\"stroke\":\"rgba(236, 225, 196, 0.55)\",\"group\":\"Campeones del mundo: 0 de 3 títulos\"}"
+    },
+    {
+      "name": "el panel abre con las estrellas aún apagadas (antes del primer campeonato) y su cabecera muestra «0 de 3 títulos»",
+      "pass": true,
+      "detail": "{\"top\":0,\"max\":1703,\"h\":594}"
+    },
+    {
+      "name": "rueda hacia abajo: 0 → 1 (1978) → 2 (1986) → 3 (2022), una por vez, sin retrocesos ni saltos dobles",
+      "pass": true,
+      "detail": "[\"90:0\",\"180:1\",\"270:1\",\"360:1\",\"450:1\",\"540:1\",\"630:1\",\"720:1\",\"810:1\",\"900:1\",\"990:2\",\"1080:2\",\"1170:2\",\"1260:2\",\"1350:2\",\"1440:2\",\"1530:3\",\"1620:3\",\"1703:3\"]"
+    },
+    {
+      "name": "con las tres encendidas: relleno dorado con degradado, brillo, contorno claro y «3 de 3 títulos»",
+      "pass": true,
+      "detail": "{\"n\":3,\"lit\":[\"true\",\"true\",\"true\"],\"text\":\"3 de 3 títulos\"}"
+    },
+    {
+      "name": "animación breve y discreta al encender: pulsación de escala y transición de relleno de ~0,6 s",
+      "pass": true,
+      "detail": "{\"name\":\"starOn\",\"trans\":\"0.6s, 0.6s, 0.6s\"}"
+    },
+    {
+      "name": "rueda hacia arriba: 3 → 2 → 1 → 0 en orden inverso, una por vez",
+      "pass": true,
+      "detail": "[\"1613:3\",\"1523:3\",\"1433:2\",\"1343:2\",\"1253:2\",\"1163:2\",\"1073:2\",\"983:2\",\"893:1\",\"803:1\",\"713:1\",\"623:1\",\"533:1\",\"443:1\",\"353:1\",\"263:1\",\"173:1\",\"83:0\",\"0:0\"]"
+    },
+    {
+      "name": "temblor mínimo del desplazamiento en el cruce de 1978: se enciende una vez y no parpadea (histéresis)",
+      "pass": true,
+      "detail": "[\"1\"]"
+    },
+    {
+      "name": "clic en la estrella 2022: enciende las tres y desplaza el panel hasta su sección; el desplazamiento programático no lo contradice",
+      "pass": true,
+      "detail": "{\"top\":1597,\"max\":1703,\"h\":594}"
+    },
+    {
+      "name": "clic en el año 1978 del panel: queda una estrella, la sección elegida se identifica (año activo y marca lateral) y el panel está en su sección",
+      "pass": true,
+      "detail": "{\"pm\":{\"top\":225,\"max\":1703,\"h\":594},\"afterChip\":{\"n\":1,\"lit\":[\"true\",\"false\",\"false\"],\"text\":\"1 de 3 títulos\"}}"
+    },
+    {
+      "name": "al volver a desplazar con la rueda, el desplazamiento retoma el control (llega a 2 al alcanzar 1986)",
+      "pass": true,
+      "detail": "{\"n\":2,\"lit\":[\"true\",\"true\",\"false\"],\"text\":\"2 de 3 títulos\"}"
+    },
+    {
+      "name": "el recorrido histórico principal no cambió en toda la lectura (escena, hash, año grande, cámara y línea de tiempo)",
+      "pass": true,
+      "detail": "{\"s0\":{\"scene\":\"s10\",\"hash\":\"#h=s10\",\"display\":\"1820–1825\",\"cam\":\"s10\",\"ticks\":64,\"pageY\":0},\"sMid\":{\"scene\":\"s10\",\"hash\":\"#h=s10\",\"display\":\"1820–1825\",\"cam\":\"s10\",\"ticks\":64,\"pageY\":0}}"
+    },
+    {
+      "name": "desactivar: desaparecen estrellas, pestaña y contenido, sin alterar el recorrido",
+      "pass": true,
+      "detail": "{\"off\":{\"stars\":false,\"view\":false,\"tab\":false,\"open\":\"true\"},\"sOff\":{\"scene\":\"s10\",\"hash\":\"#h=s10\",\"display\":\"1820–1825\",\"cam\":\"s10\",\"ticks\":64,\"pageY\":0}}"
+    },
+    {
+      "name": "reactivar: vuelve el estado de lectura que se había alcanzado (no se reinicia)",
+      "pass": true,
+      "detail": "{\"n\":2,\"lit\":[\"true\",\"true\",\"false\"],\"text\":\"2 de 3 títulos\"}"
+    },
+    {
+      "name": "independiente de «Mostrar límites actuales»: encender y apagar esos límites no cambia las estrellas (y viceversa)",
+      "pass": true,
+      "detail": "{\"before\":{\"n\":2,\"lit\":[\"true\",\"true\",\"false\"],\"text\":\"2 de 3 títulos\"},\"afterLim\":{\"n\":2,\"lit\":[\"true\",\"true\",\"false\"],\"text\":\"2 de 3 títulos\"}}"
+    },
+    {
+      "name": "cada campeonato: año y título → relato → fuentes y notas al final; el bloque de fuentes es chico y agrupado (no intercalado)",
+      "pass": true,
+      "detail": "[{\"y\":\"1978\",\"fs\":12.48,\"bodyFs\":16,\"noteH\":337,\"articleH\":844},{\"y\":\"1986\",\"fs\":12.48,\"bodyFs\":16,\"noteH\":165,\"articleH\":528},{\"y\":\"2022\",\"fs\":12.48,\"bodyFs\":16,\"noteH\":187,\"articleH\":574}]"
+    },
+    {
+      "name": "fuentes verificables: enlaces con URL y texto descriptivo",
+      "pass": true,
+      "detail": "[4,1,2]"
+    },
+    {
+      "name": "enlaces de fuentes alcanzables por teclado con foco visible",
+      "pass": true,
+      "detail": "{\"tag\":\"A\",\"outline\":\"solid\"}"
+    },
+    {
+      "name": "axe con contraste (escritorio, estrellas y panel de lectura): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "panel general de acontecimientos: mismo orden (relato → contexto/reservas → fuentes al final, compactas)",
+      "pass": true,
+      "detail": "{\"last\":\"FOOTER\",\"refs\":true,\"order\":true}"
+    },
+    {
+      "name": "prefers-reduced-motion: sin animaciones ni transiciones en las estrellas y el panel salta de inmediato a la sección elegida",
+      "pass": true,
+      "detail": "{\"rm\":{\"reduced\":\"true\",\"name\":\"none\",\"trans\":\"0s\"},\"instant\":{\"top\":1069,\"max\":1703,\"h\":594},\"target\":1174}"
+    },
+    {
+      "name": "móvil: el interruptor se ve con la etiqueta corta «Campeones» y no desborda la barra",
+      "pass": true,
+      "detail": "{\"label\":\"Campeones\",\"vis\":\"inline\",\"h\":44,\"ovf\":0,\"wm\":44}"
+    },
+    {
+      "name": "móvil: las estrellas se ven completas, bajo la barra y los controles, sin tapar el encabezado, el texto ni los botones",
+      "pass": true,
+      "detail": "{\"champ\":{\"left\":63.578125,\"right\":326.421875,\"top\":157,\"bottom\":202.1875,\"w\":262.84375,\"h\":45.1875},\"hud\":{\"left\":0,\"right\":390,\"top\":379.875,\"bottom\":696,\"w\":390,\"h\":316.125},\"top\":{\"left\":0,\"right\":390,\"top\":0,\"bottom\":54,\"w\":390,\"h\":54},\"controls\":{\"left\":81.390625,\"right\":382,\"top\":60,\"bottom\":100,\"w\":300.609375,\"h\":40},\"vw\":390,\"small\":[40,40,40,40]}"
+    },
+    {
+      "name": "móvil: el panel es una hoja inferior y las estrellas siguen visibles encima mientras se lee",
+      "pass": true,
+      "detail": "{\"sheetTop\":236,\"bodyH\":381,\"champBottom\":151}"
+    },
+    {
+      "name": "móvil, desplazamiento táctil del panel: se encienden 1, 2 y 3 en orden",
+      "pass": true,
+      "detail": "[0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3]"
+    },
+    {
+      "name": "móvil: el desplazamiento del panel no mueve la página principal",
+      "pass": true,
+      "detail": "{\"y\":0,\"ovf\":0}"
+    },
+    {
+      "name": "móvil, hacia arriba por tacto: se apagan en orden inverso hasta 0",
+      "pass": true,
+      "detail": "[3,3,3,3,2,2,2,2,2,1,1,1,1,1,1,1,1,1,0,0,0]"
+    },
+    {
+      "name": "móvil: tocar una estrella la selecciona (tres encendidas) y lleva el panel a esa sección",
+      "pass": true,
+      "detail": "{\"s\":{\"n\":3,\"lit\":[\"true\",\"true\",\"true\"],\"text\":\"3 de 3 títulos\"},\"p\":{\"top\":1597,\"max\":1957,\"h\":381}}"
+    },
+    {
+      "name": "axe con contraste (móvil 390, estrellas y panel): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: sin errores de consola ni de página",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

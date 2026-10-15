@@ -67,7 +67,7 @@ const base = await page.evaluate(() => ({
   swW: Math.round(document.querySelector('.sx-top__champions').getBoundingClientRect().width), mvW: Math.round(document.querySelector('[data-testid=malvinas-access]').getBoundingClientRect().width),
 }));
 ok('desactivada por defecto: casilla sin marcar, sin estrellas ni pestaña, y la interfaz no usa el nombre «Hitos culturales»', !base.checked && !base.stars && !base.tab && !base.hitos && /Campeones del mundo/.test(base.label), JSON.stringify(base));
-ok('interruptor discreto: texto más chico y sin recuadro, con menos jerarquía que «Malvinas»', base.fs < base.mvFs && base.swBorder === '0px' && base.swBg === 'rgba(0, 0, 0, 0)' && base.swW <= base.mvW + 90, JSON.stringify({ fs: base.fs, mvFs: base.mvFs, swW: base.swW, mvW: base.mvW }));
+ok('interruptor discreto: texto más chico y sin recuadro, con menos jerarquía que «Malvinas»', base.fs < base.mvFs && base.swBorder === '0px' && /rgba\(5, 11, 21, 0\.[0-6]/.test(base.swBg) && base.swH <= 44 && base.swW <= 230 /* 6Q-D: en la columna de controles, sin borde y con un fondo pequeño solo para legibilidad */, JSON.stringify({ fs: base.fs, mvFs: base.mvFs, swW: base.swW, mvW: base.mvW }));
 const s0 = await story(page);
 await page.focus('[data-testid=champions-toggle]');
 await page.keyboard.press('Space');
@@ -81,7 +81,7 @@ const geo = await page.evaluate(() => {
   const poly = getComputedStyle(document.querySelector('[data-testid=star-1978] polygon'));
   return { champ: r('.sx-champ__bar'), hud: r('[data-testid=hud]'), top: r('.sx-top'), controls: r('[data-testid=story-controls]'), legend: r('[data-testid=map-reference-note]'), rail: r('[data-testid=rail]'), vw: innerWidth, fill: poly.fill, stroke: poly.stroke, group: document.querySelector('[data-testid=champions] [role=group]')?.getAttribute('aria-label') };
 });
-ok('las estrellas no tapan título, fechas, botones ni leyenda y quedan dentro de la pantalla, centradas en la zona libre del mapa', geo.champ && !['hud', 'top', 'controls', 'legend', 'rail'].some((k) => rectsOverlap(geo.champ, geo[k])) && geo.champ.left >= 0 && geo.champ.right <= geo.vw && Math.abs((geo.champ.left + geo.champ.right) / 2 - (geo.hud.right + 16 + (geo.vw - 72)) / 2) < 40, JSON.stringify({ champ: geo.champ, hudRight: geo.hud.right }));
+ok('las estrellas no tapan título, fechas, botones ni leyenda y quedan dentro de la pantalla, centradas en la zona libre del mapa', geo.champ && !['hud', 'top', 'controls', 'legend', 'rail'].some((k) => rectsOverlap(geo.champ, geo[k])) && geo.champ.left >= 0 && geo.champ.right <= geo.vw && Math.abs((geo.champ.left + geo.champ.right) / 2 - (geo.hud.right + 16 + (geo.controls.left - 14)) / 2) < 40, JSON.stringify({ champ: geo.champ, hudRight: geo.hud.right }));
 ok('estrella apagada = contorno tenue con relleno oscuro; el grupo se anuncia con su estado', /rgba?\(10, 20, 32/.test(geo.fill) && /rgba?\(236, 225, 196/.test(geo.stroke) && /Campeones del mundo: 0 de 3 títulos/.test(geo.group), JSON.stringify({ fill: geo.fill, stroke: geo.stroke, group: geo.group }));
 await shot(page, '01-campeones-activado-apagadas');
 // Abrir el panel

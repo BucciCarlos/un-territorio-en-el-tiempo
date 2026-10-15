@@ -261,7 +261,7 @@
   ],
   "regimes": {
     "s01": {
-      "defaultOn": false,
+      "defaultOn": true,
       "states": {
         "noa": "full",
         "santiago": "full",
@@ -273,7 +273,7 @@
         "patagonia": "full",
         "tdf": "full"
       },
-      "note": "Prototipo interno de diseño: se muestra solo en la escena de apertura y solo si se lo pide. No tiene fecha propia, no representa presencia en ningún intervalo y no se retira ni se atenúa por la aparición de ciudades o jurisdicciones coloniales."
+      "note": "Prototipo interno de diseño: se muestra automáticamente en la escena de apertura de la vista local de revisión (sin interruptor) y se retira al salir de ella; no se reactiva sobre escenas posteriores. No tiene fecha propia, no representa presencia en ningún intervalo y no se retira ni se atenúa por la aparición de ciudades o jurisdicciones coloniales."
     }
   },
   "role": "prototipo_interno_de_diseno",

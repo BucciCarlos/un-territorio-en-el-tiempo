@@ -58,7 +58,7 @@ else {
 // 3) El código no arrastra el prototipo de manchas ni rutas a paquetes de revisión
 for (const f of files.filter((x) => /^assets\/.*\.js$/.test(x))) {
   const js = readFileSync(join(DIST, f), 'utf8');
-  for (const needle of ['areas-originarias', 'Prototipo interno', 'manchas de pueblos', 'narrative/correcciones']) if (js.includes(needle)) bad(`${f}: el código público contiene «${needle}»`);
+  for (const needle of ['areas-originarias', 'Prototipo interno', 'manchas de pueblos', 'narrative/correcciones', 'Esquema visual provisional', 'Sin validación territorial', 'no es un área del mapa']) if (js.includes(needle)) bad(`${f}: el código público contiene «${needle}»`);
 }
 
 console.log(`Contenido de ${relative(ROOT, DIST) || DIST}: ${files.length} archivos, ${files.filter((f) => f.startsWith('data/')).length} de datos.`);

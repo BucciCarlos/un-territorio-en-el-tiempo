@@ -16,7 +16,7 @@ export function CensusLayer({ view, projection }: { view: CensusMapView; project
   const selected = shapes.find((s) => s.id === view.selectedId);
   return <g data-testid="census-layer" data-layer-id={view.layerId} data-category="census_division_reconstruction" data-indicator={view.indicator} onPointerLeave={() => setHover(null)}>
     {shapes.map((s) => <path key={s.id} d={s.d} className="shape shape--census" data-unit-id={s.id} data-feature-id={s.id} data-marco={s.props.marco} data-approx={s.props.flags.includes('poligono_aproximado_segun_autor') || undefined}
-      style={{ fill: censusClass(s.props, view.indicator).color, stroke: s.id === hover ? '#f4d58a' : '#686b69', strokeWidth: s.id === hover ? 1.4 : 0.3 }} vectorEffect="non-scaling-stroke"
+      style={{ fill: censusClass(s.props, view.indicator).color, stroke: s.id === hover ? '#f4d58a' : 'rgb(74 84 88 / 0.5)', strokeWidth: s.id === hover ? 1.4 : 0.3 }} vectorEffect="non-scaling-stroke"
       onPointerMove={() => setHover(s.id)} onClick={() => view.onSelect(view.selectedId === s.id ? null : s.id)}>
       <title>{s.props.nombre} · {s.props.anio} · {censusClass(s.props, view.indicator).label}. Unidad estadística, no frontera política.</title>
     </path>)}
