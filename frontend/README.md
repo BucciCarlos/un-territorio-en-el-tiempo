@@ -2,8 +2,8 @@
 
 Atlas histórico interactivo: un mapa que cambia al recorrer una línea de tiempo, con panel contextual, capas separadas por naturaleza histórica y procedencia consultable de cada dato.
 
-> **Estado: Fase 4A — diez cortes censales integrados (1869–2010), pendientes de revisión histórica humana.**
-> **No es un atlas históricamente completo.** Los cortes son reconstrucciones censales retrospectivas, simplificadas para la web; no son fronteras de época, no prueban control efectivo y no representan territorios indígenas. No hay acontecimientos (Fase 4C) ni cartografía de períodos anteriores a 1869: esos períodos siguen siendo narrativos y muestran «Cartografía pendiente de validación». Nada está marcado como «validado».
+> **Estado: en desarrollo.** Los cortes censales 1869–2010 están integrados en su versión derivada y simplificada (paquete 3B), pendientes de revisión histórica humana. Hay una vista local de revisión (`npm run build`) y una compilación pública (`npm run build:public`) que permanece **bloqueada** hasta que el autor apruebe unidades en `content/aprobaciones.json`. Todo el contenido es provisional y `publicable=false`.
+> **No es un atlas históricamente completo.** Los cortes son reconstrucciones censales retrospectivas, simplificadas para la web; no son fronteras de época, no prueban control efectivo y no representan territorios indígenas. No hay cartografía de períodos anteriores a 1869: esos períodos muestran «Cartografía pendiente de validación». Nada está marcado como «validado».
 
 ## Comandos
 
@@ -58,7 +58,7 @@ public/data/           datos estáticos publicados (GENERADOS por sync, salvo ev
   events.json          acontecimientos            ← vacío a propósito (Fase 4C)
   regions.json         unidades territoriales      ← vacío (las unidades viven en las propiedades del GeoJSON)
   sources.json         fuentes, evidencia y licencias
-  geo/censos/          los 10 GeoJSON (copia byte a byte de data/layers)
+  geo/censos/          los 10 GeoJSON: versión derivada y simplificada del paquete 3B (no es copia de data/layers; ver «Estado de las capas»)
   census/              viewer-metadata.json (advertencias), integrity.json y SYNC.json (trazabilidad)
 src/domain/
   types.ts              contratos TypeScript
@@ -142,9 +142,16 @@ Origen: paquete `../data` (Fase 3B): `layers/{año}.geojson`, `layers.json`, `pe
 
 ```bash
 npm run sync          # verifica sha256, tamaños y conteos contra integrity.json / viewer-metadata.json,
-                      # copia los GeoJSON byte a byte y regenera periods/layers/sources/manifest
+                      # copia los GeoJSON del paquete sin reescribirlos y regenera periods/layers/sources/manifest
 npm run sync:check    # lo mismo sin escribir; falla ante cualquier diferencia
 ```
+
+**Estado de las capas publicadas (comprobado con hashes y conteos):**
+
+- `public/data/geo/censos/*.geojson` **no son copias de `../data/layers/`**. Coinciden con el paquete 3B registrado en `census/integrity.json`. Por ejemplo, 1869: 699 502 bytes, SHA-256 `0a2ac3ca…`, 124 272 vértices.
+- `../data/layers/` contiene el candidato 5B.1 (1869: 3 362 932 bytes, SHA-256 `89bca263…`, 551 372 vértices). `data/FASE5B.md` indica que todavía no debe sincronizarse.
+- El 3B aplicó simplificación topológica con mapshaper a 500 m (`data/FASE3B.md`). La diferencia de vértices es coherente con eso, aunque no se midió la causa exacta.
+- `npm run sync:check` falla hoy al validar el paquete `../data`: `sources.json` contiene un marcador de material restringido y las capas tienen una categoría de origen no esperada. Es un fallo preexistente; no se corrigió en esta revisión.
 
 Transformaciones (registradas en `public/data/census/SYNC.json`): la categoría de las capas pasa de `administrative_jurisdiction` a `census_division_reconstruction`; los períodos se fusionan por `id` con la narrativa 3A (`content/*.base.json`); `conicet-deptos-censales` pasa de «candidata» a «incorporada». `validation`/`dataStatus` se conservan (`in_review` / `pending_validation`); el script **rechaza** un paquete que llegue marcado «validado».
 
