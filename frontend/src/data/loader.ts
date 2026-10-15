@@ -1,3 +1,5 @@
+import { adaptResearchCatalog } from '../temporal/research';
+import { validateTemporalCatalog } from '../temporal/validate';
 import type { FeatureCollection } from 'geojson';
 import type { CensusViewerMetadata } from '../domain/census';
 import type { EditorialData, EditorialEvent, ExcludedPackage, GrandPeriod, ThreadPackage } from '../domain/editorial';
@@ -151,6 +153,7 @@ export async function loadAtlasData(
     ...(narrative ? validateNarrative(narrative, editorial) : []),
     ...(narrativeGeo ? validateNarrativeGeo(narrativeGeo, narrative) : []),
     ...(narrativeEvents ? validateNarrativeEvents(narrativeEvents, narrative, narrativeGeo, editorial) : []),
+    ...(narrativeEvents ? validateTemporalCatalog(adaptResearchCatalog(narrativeEvents)).map(message => ({ severity: 'error' as const, code: 'research-temporal', where: 'historia', message })) : []),
     ...(narrativeAreas ? validateNarrativeAreas(narrativeAreas, narrative) : []),
     ...(narrativeCorrections ? validateNarrativeCorrections(narrativeCorrections, narrative, narrativeEvents) : []),
     ...(resources ? validateResources(resources, narrative) : []),

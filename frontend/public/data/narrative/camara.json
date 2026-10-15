@@ -12,8 +12,8 @@
     "scenesByClass": {
       "region_aproximada": 8,
       "referencia_contextual": 17,
-      "emplazamiento_comprobado": 2,
-      "sin_respaldo": 3
+      "sin_respaldo": 4,
+      "emplazamiento_comprobado": 1
     }
   },
   "inputsSha256": {
@@ -602,25 +602,18 @@
       "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
     },
     "s03": {
-      "clase": "emplazamiento_comprobado",
-      "modo": "volar",
-      "center": [
-        -60.1583161,
-        -31.2131147
-      ],
+      "clase": "sin_respaldo",
+      "modo": "pausa_documental",
+      "center": null,
       "zoom": 12,
-      "principal": "santa-fe-vieja",
-      "candidatos": [
-        "santa-fe-vieja",
-        "santa-fe",
-        "santiago"
-      ],
+      "principal": null,
+      "candidatos": [],
       "conjunto": [],
-      "motivoSinAncla": null,
+      "motivoSinAncla": "Barco I no tiene sitio puntual verificado; no se hereda el ancla de Santa Fe.",
       "eventosSinCoordenada": [
         "6C:el-barco-1550"
       ],
-      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+      "instruccion": "Secuencia documental, sin pines ni trayectorias."
     },
     "s04": {
       "clase": "referencia_contextual",

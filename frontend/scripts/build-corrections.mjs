@@ -13,6 +13,7 @@
  *   · Se cotejan las 16 intervenciones de chips de 6L con los acontecimientos publicados en eventos.json.
  * Determinista. `--check` verifica que lo publicado coincide con lo que se generaría.
  */
+import { integrateHistoryCorrections } from './lib/history.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -92,6 +93,8 @@ const out = {
   chips: chipOut,
 };
 if (JSON.stringify(out).includes('"coordinates"')) fail('Las correcciones no traen coordenadas.');
+
+integrateHistoryCorrections(out);
 
 if (CHECK) {
   const p = join(OUT, 'correcciones.json');

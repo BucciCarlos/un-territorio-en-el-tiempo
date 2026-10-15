@@ -1,3 +1,4 @@
+import type { ResearchDetail } from './historicalResearch';
 /**
  * Acontecimientos de las investigaciones 6C–6F (Fase 6J), PROVISIONALES: candidatos en revisión, `publicable=false`.
  * «Corroborado» o «documentado con reservas» NO es aprobación. La localización de cámara sale de 6I (ver `narrativeGeo.ts`).
@@ -54,6 +55,7 @@ export interface EventRecord {
   /** Evento de Malvinas que 6G no asignó y se agregó a la subescena que contiene su fecha. */
   agregadoPorFecha?: boolean;
   cobertura?: EventCoverage | null;
+  history?: ResearchDetail;
   review: Record<string, string>;
 }
 

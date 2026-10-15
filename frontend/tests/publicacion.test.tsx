@@ -126,10 +126,10 @@ describe('registro real de aprobaciones del autor: vacío → la compilación p�
 /* ───────────────────────── Inventario ───────────────────────── */
 
 describe('inventario de unidades aprobables (con el hash de su contenido efectivo)', () => {
-  it('30 escenas, 106 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 2 componentes', () => {
+  it('54 escenas, 144 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 2 componentes', () => {
     const n = (k: string) => inv.units.filter((u) => u.kind === k).length;
-    expect(n('scene')).toBe(30);
-    expect(n('event')).toBe(106);
+    expect(n('scene')).toBe(54);
+    expect(n('event')).toBe(144);
     expect(n('child')).toBe(7);
     expect(n('symbol')).toBe(3);
     expect(n('cultural')).toBe(3);
@@ -153,7 +153,7 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
 
   it('el contenido efectivo de una escena es el texto de 6G con las correcciones de 6L ya aplicadas', () => {
     const c = inv.byId.get('scene:s04')!.content;
-    expect(c.text.date.display).toBe('1561–1593');
+    expect(c.text.date.display).toBe('1561–1562');
     expect(c.text.lead).toBe(review.corrections.scenes.s04.propuesto.lead);
     expect(inv.byId.get('scene:s05')!.content.correccion6L).toMatchObject({ grupo: 'B' });
   });

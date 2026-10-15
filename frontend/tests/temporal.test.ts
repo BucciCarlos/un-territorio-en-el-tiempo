@@ -99,8 +99,8 @@ describe('Adaptadores del paquete existente', () => {
     const before = JSON.stringify(real); adaptCensuses(real); scenes.map((s) => adaptScene(s));
     expect(JSON.stringify(real)).toBe(before);
   });
-  it('conserva las 30 escenas y sus exclusiones sin geocodificar sus títulos', () => {
-    const entries = scenes.map((s) => adaptScene(s)); expect(entries).toHaveLength(30);
+  it('conserva las 54 escenas y sus exclusiones sin geocodificar sus títulos', () => {
+    const entries = scenes.map((s) => adaptScene(s)); expect(entries).toHaveLength(54);
     expect(entries.every((e) => e.anchor.precision === 'unknown' && !e.publication.publicable)).toBe(true);
     expect(entries.find((e) => e.id === 'scene:s13')!.publication.status).toBe('excluded');
     expect(entries.filter((e) => e.kind === 'scene' && e.thread === 'malvinas')).toHaveLength(13); // 3 maestras + 10 pasos hijos

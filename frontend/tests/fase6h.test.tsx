@@ -61,10 +61,10 @@ const next = (u: User) => u.click(screen.getByTestId('nav-next'));
 /* ───────────────────────── Paquete narrativo 6G ───────────────────────── */
 
 describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
-  it('7 capítulos, 20 escenas maestras y 10 pasos de Malvinas, en el orden de lectura de 6G', () => {
-    expect(narrative.counts).toMatchObject({ chapters: 7, masterScenes: 20, nestedScenes: 10 });
-    expect(scenes).toHaveLength(30);
-    expect(scenes.filter((s) => s.kind === 'master')).toHaveLength(20);
+  it('7 capítulos, 44 escenas maestras y 10 pasos de Malvinas, en el orden de lectura de 6G', () => {
+    expect(narrative.counts).toMatchObject({ chapters: 7, masterScenes: 44, nestedScenes: 10 });
+    expect(scenes).toHaveLength(54);
+    expect(scenes.filter((s) => s.kind === 'master')).toHaveLength(44);
     expect(scenes.filter((s) => s.kind === 'nested')).toHaveLength(10);
     expect(scenes[0]!.id).toBe('s01');
     const ids = scenes.map((s) => s.id);
@@ -133,7 +133,8 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
     const cor = data.narrativeCorrections!;
     for (const s of scenes) {
       const raw = narrative.scenes.find((r) => r.id === s.id)!;
-      const c = cor.scenes[s.id]!;
+      const c = cor.scenes[s.id];
+      if (!c) { expect(s.title).toBe(raw.title); expect(s.synthesis).toBe(raw.lead); expect(s.review.publication).toBe('not_approved'); continue; }
       if (c.grupo === 'C') {
         expect(s.excluded).toBe(true);
         expect(s.title).toBe(raw.title);
@@ -146,10 +147,10 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
       expect(s.comprehension).toBe(c.propuesto!.comprehension);
     }
     const byClass = (c: string) => scenes.filter((s) => s.geo?.clase === c).map((s) => s.id);
-    expect(byClass('emplazamiento_comprobado')).toEqual(['s03', 's08']);
+    expect(byClass('emplazamiento_comprobado')).toEqual(['s08']);
     expect(byClass('referencia_contextual')).toHaveLength(17);
     expect(byClass('region_aproximada')).toHaveLength(8);
-    expect(byClass('sin_respaldo')).toEqual(['s09', 'malvinas-05', 'malvinas-09']);
+    expect(byClass('sin_respaldo')).toEqual(['s03', 's09', 'malvinas-05', 'malvinas-09']);
     for (const id of byClass('sin_respaldo')) {
       const s = scenes.find((x) => x.id === id)!;
       expect(s.frame.kind).toBe('overview'); // sin destino: vista general, sin inventar coordenadas
@@ -162,9 +163,9 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
   it('los destinos de cámara respetan la clase: referencia actual ≠ emplazamiento histórico; región ≠ territorio', () => {
     const note = (id: string) => scenes.find((s) => s.id === id)!.place.note;
     expect(note('s02')).toMatch(/^Referencia actual: Gaboto.*no es el emplazamiento histórico/);
-    // s03 se encuadra como CONJUNTO de ciudades (6M); el sitio comprobado de Santa Fe la Vieja se ve al enfocar su acontecimiento
-    expect(note('s03')).toMatch(/^Vista de conjunto de 3 ciudades de referencia actual/);
-    const santaFe = scenes.find((s) => s.id === 's03')!.events.find((e) => e.key === '6C:santa-fe-1573')!;
+    // s03 queda documental; Santa Fe la Vieja conserva su sitio patrimonial en la estación de 1573.
+    expect(note('s03')).toMatch(/^Pausa documental/);
+    const santaFe = scenes.find((s) => s.id === 'qc-cordoba')!.events.find((e) => e.key === '6C:santa-fe-1573')!;
     expect(santaFe.place.note).toMatch(/^Sitio histórico comprobado \(punto representativo de un edificio o parque actual\).*no señala el acto exacto/);
     expect((santaFe.frame as any).sub).toBe('sitio comprobado');
     expect(note('s13')).toMatch(/^Región aproximada: .*Sin límites, ocupación ni posiciones dibujadas/);
@@ -173,7 +174,7 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
     expect(f.ring).toBe(true);
     expect(f.sub).toBe('referencia actual');
     expect((scenes.find((s) => s.id === 's13')!.frame as any).ring).toBe(false); // una región no lleva anillo de lugar
-    expect((scenes.find((s) => s.id === 's03')!.frame as any).sub).toBe('vista de conjunto');
+    expect(scenes.find((s) => s.id === 's03')!.frame).toEqual({kind:'overview'});
     expect((scenes.find((s) => s.id === 'malvinas-10')!.frame as any).sub).toBe('vista regional'); // sin puntos sueltos en mar abierto
   });
 
@@ -193,8 +194,9 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
         const p = geo.points[f.pointId]!;
         expect(f.center).toEqual([p.lon, p.lat]);
         expect(f.radiusDeg).toBeGreaterThanOrEqual(1.2);
-        expect(f.radiusDeg).toBeLessThanOrEqual(14);
-        expect(f.basis).toMatch(/Precisión:/);
+        const context = narrative.scenes.find(x=>x.id===s.id)?.cameraContext;
+        if (context) { expect(f.radiusDeg).toBe(27); expect(f.ring).toBe(false); expect(f.basis).toBe(context.note); }
+        else { expect(f.radiusDeg).toBeLessThanOrEqual(14); expect(f.basis).toMatch(/Precisión:/); }
       }
       for (const e of s.events) if (e.frame) expect(geo.points[(e.frame as any).pointId]).toBeDefined();
     }
@@ -360,7 +362,7 @@ describe('portada y recorrido guiado', () => {
     renderApp('');
     expect(await screen.findByRole('heading', { level: 1, name: /un territorio en el tiempo/i })).toBeInTheDocument();
     expect(screen.getByTestId('cover-start')).toHaveTextContent(/comenzar el recorrido guiado/i);
-    expect(screen.getByTestId('cover')).toHaveTextContent(/7 capítulos · 20 escenas · 10 pasos sobre Malvinas/);
+    expect(screen.getByTestId('cover')).toHaveTextContent(/7 capítulos · 44 escenas · 10 pasos sobre Malvinas/);
     expect(screen.getByTestId('cover')).toHaveTextContent(/nada está aprobado para publicar/i);
     expect(screen.queryByTestId('hud')).toBeNull();
     expect(screen.getByTestId('malvinas-access')).toBeInTheDocument();
@@ -368,11 +370,11 @@ describe('portada y recorrido guiado', () => {
     expect(window.location.hash).toBe('');
   });
 
-  it('Siguiente recorre las 40 estaciones sin perder ninguna escena ni censo', async () => {
+  it('Siguiente recorre las 64 estaciones sin perder ninguna escena ni censo', async () => {
     const user=userEvent.setup(); renderApp('#h=s01'); await screen.findByTestId('hud');
     const ids=[...screen.getByTestId('rail').querySelectorAll('.sx-tick')].map((e)=>e.getAttribute('data-testid')!.replace('rail-',''));
     const seen:string[]=[];
-    for(let i=0;i<40;i++) { seen.push(location.hash.replace(/^#(?:h|p)=/,'')); if(i<39) await next(user); }
+    for(let i=0;i<64;i++) { seen.push(location.hash.replace(/^#(?:h|p)=/,'')); if(i<63) await next(user); }
     expect(seen).toEqual(ids); expect(screen.getByTestId('nav-next')).toBeDisabled();
   },40000);
 
@@ -380,7 +382,7 @@ describe('portada y recorrido guiado', () => {
     const user = userEvent.setup();
     renderApp('#h=s10');
     await screen.findByTestId('hud');
-    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 7.*Provincias, pactos y dos organizaciones.*Escena 10 de 20/);
+    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 7.*Provincias, pactos y dos organizaciones.*Escena 29 de 44/);
     expect(screen.getByTestId('hud-display')).toHaveTextContent('1820–1825');
     expect(screen.getByTestId('hud-title')).toHaveTextContent('Después de 1820, las provincias negocian');
     expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/Tras la crisis de 1820, las provincias concertaron pactos/);
@@ -392,18 +394,18 @@ describe('portada y recorrido guiado', () => {
     expect(screen.getByTestId('hud-display')).toHaveTextContent('1776–1784');
   });
 
-  it('la línea de tiempo integra los 7 capítulos y las 30 escenas; elegir un capítulo cambia atmósfera y marca', async () => {
+  it('la línea de tiempo integra los 7 capítulos y las 54 escenas; elegir un capítulo cambia atmósfera y marca', async () => {
     const user = userEvent.setup();
     renderApp('#h=s01');
     const rail = await screen.findByTestId('rail');
     expect(new Set([...rail.querySelectorAll('.sx-seg')].map((s)=>s.getAttribute('data-chapter'))).size).toBe(8);
-    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(40);
+    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(64);
     expect(rail.querySelectorAll('.sx-tick[data-nested="true"]')).toHaveLength(10);
     expect(screen.getByTestId('story')).toHaveAttribute('data-tone', '1');
     await user.click(screen.getByTestId('rail-cap-5'));
-    expect(sceneId()).toBe('s13');
+    expect(sceneId()).toBe('qc-estados');
     expect(screen.getByTestId('story')).toHaveAttribute('data-tone', '5');
-    expect(screen.getByTestId('rail-s13')).toHaveAttribute('aria-current', 'step');
+    expect(screen.getByTestId('rail-qc-estados')).toHaveAttribute('aria-current', 'step');
     expect(rail.querySelector('.sx-seg[data-chapter="cap-4"]')).toHaveAttribute('data-passed', 'true');
     await user.click(screen.getByTestId('rail-malvinas-07'));
     expect(sceneId()).toBe('malvinas-07');
@@ -415,12 +417,12 @@ describe('portada y recorrido guiado', () => {
     const { container } = renderApp('#h=s02');
     await waitReady(container);
     await user.keyboard('{ArrowRight}');
-    expect(sceneId()).toBe('s03');
+    expect(sceneId()).toBe('qc-concesiones');
     await user.keyboard('{End}');
     expect(sceneId()).toBe('malvinas-10');
     await user.keyboard('{Home}');
     expect(sceneId()).toBe('s01');
-    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 20.*Capítulo 1 de 7/));
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 44.*Capítulo 1 de 7/));
     screen.getByTestId('story-svg').focus();
     await user.keyboard('{ArrowRight}');
     expect(sceneId()).toBe('s01');

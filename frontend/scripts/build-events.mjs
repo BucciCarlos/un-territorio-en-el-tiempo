@@ -17,6 +17,7 @@
  *   · No hay imágenes ni material gráfico.
  * Determinista. `--check` verifica que lo publicado coincide con lo que se generaría.
  */
+import { integrateHistoryEvents } from './lib/history.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -287,6 +288,8 @@ const out = {
   fuentes,
 };
 if (JSON.stringify(out).includes('"coordinates"')) fail('Los acontecimientos no traen coordenadas (la cámara usa 6I).');
+
+integrateHistoryEvents(out);
 
 if (CHECK) {
   const p = join(OUT, 'eventos.json');

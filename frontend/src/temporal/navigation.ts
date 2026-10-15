@@ -45,7 +45,7 @@ export function buildUnifiedTimeline(scenes: Scene[], data: AtlasData): Timeline
   });
 }
 export function focusEntry(scene: Scene, key: string): TimelineEntry | null {
-  const event = scene.events.find((e) => !e.retained && (e.key === key || e.id === key));
+  const event = scene.events.find((e) => !e.retained && (e.key === key || e.id === key || e.record.history?.aliases?.includes(key)));
   if (!event) return null;
   const entry = adaptEvent({ ...event.record, date: event.date }, scene.chapterId === 'cap-7' ? 'malvinas' : 'main');
   if (entry.publication.status === 'excluded') return null;
@@ -67,5 +67,12 @@ export function resolveTemporalHash(hash: string, entries: TimelineEntry[], scen
   const scene = resolved ? scenes[resolved.index] : undefined;
   if (!scene) return null;
   const event = params.get('e') ?? resolved?.eventId;
-  return (event ? focusEntry(scene, event) : null) ?? entries.find((e) => e.kind === 'scene' && e.sceneId === scene.id) ?? null;
+  // Un acontecimiento reorganizado conserva el enlace antiguo y canonicaliza a su escena disponible.
+  // Solo se busca en el paquete recibido; nunca se recuperan unidades excluidas o ausentes.
+  const direct = event ? focusEntry(scene, event) : null;
+  const relocated = event && !direct && !scene.excluded ? scenes.flatMap(s => {
+    const entry = !s.excluded ? focusEntry(s, event) : null;
+    return entry ? [entry] : [];
+  })[0] : null;
+  return direct ?? relocated ?? entries.find((e) => e.kind === 'scene' && e.sceneId === scene.id) ?? null;
 }

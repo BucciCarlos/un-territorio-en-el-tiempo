@@ -79,6 +79,15 @@ export function validateNarrativeEvents(
     if (e.editorialId && ed && !ed.events.some((x) => x.id === e.editorialId)) err('evt-5d', w, `Ficha 5D inexistente: ${e.editorialId}.`);
     for (const lid of e.cobertura?.localizaciones ?? []) if (g && !g.points[lid]) err('evt-point', w, `Punto 6I inexistente: ${lid}.`);
     for (const s of e.sources ?? []) if (!ev.fuentes[s.ref]) err('evt-source', w, `Fuente sin entrada: ${s.ref}.`);
+    if (e.history) {
+      const h = e.history;
+      if (h.representation.kind !== 'none' || h.entities.some(x => x.representation.kind !== 'none') || h.relations.some(r => r.spatialOperation !== 'none') || h.expeditions.some(x => x.route !== 'none')) err('research-geometry', w, '6R/6S no entregan geometrías aptas: solo documentación.');
+      if (!h.fromResearch.length || !h.representation.reason || !e.sources?.length) err('research-evidence', w, 'Falta procedencia o evidencia documental.');
+      const cited = new Set(e.sources?.map(s => s.ref));
+      for (const ref of [...h.entities.flatMap(x => x.sourceIds), ...h.relations.flatMap(x => x.sourceIds), ...h.expeditions.flatMap(x => x.sourceIds), ...(h.presence ?? []).flatMap(x => x.sourceIds), ...(h.connections ?? []).flatMap(x => x.sourceIds)]) if (!ev.fuentes[ref] || !cited.has(ref)) err('research-source', w, 'Referencia documental ausente de la unidad: ' + ref);
+      if (h.continuity && e.cobertura?.localizaciones.length) err('research-pin', w, 'Los asientos del Barco/Santiago no tienen pines verificados.');
+      if (h.connections?.some(x => x.direct || x.expeditionOrigin !== null)) err('research-origin', w, 'Las conexiones integradas no acreditan origen expedicionario directo.');
+    }
   }
   for (const [sid, keys] of Object.entries(ev.sceneEvents)) {
     if (n && !n.scenes.some((s) => s.id === sid)) err('evt-scene', `scene:${sid}`, 'Escena inexistente.');

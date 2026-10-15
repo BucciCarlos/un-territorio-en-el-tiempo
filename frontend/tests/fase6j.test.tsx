@@ -69,7 +69,7 @@ describe('acontecimientos 6C–6F integrados (candidatos en revisión)', () => {
 
   it('integra lo que 6G cita, los eventos de Malvinas por fecha y las ampliaciones de batalla; no todo el catálogo', () => {
     const c = evp.counts as any;
-    expect(c.fromPackage).toEqual({ '5D': 10, '6C': 16, '6D': 21, '6E': 51, '6F': 5, ret: 3 });
+    expect(c.fromPackage).toEqual({ '5D':10, '5H':2, '6C':16, '6D':22, '6E':51, '6F':5, '6R':11, '6S':27 });
     expect(c.battleExpansions).toBe(7);
     expect(c.malvinasAgregados).toBe(10);
     expect(Object.keys(evp.events).filter((k) => k.startsWith('6E:'))).toHaveLength(51); // Malvinas completa: las 10 subescenas con más contenido
@@ -161,7 +161,7 @@ describe('cámara por acontecimiento (6I es la fuente de verdad)', () => {
     expect((mendoza.frame as any).center).toEqual([p.lon, p.lat]);
     expect(mendoza.place.clase).toBe('referencia_contextual');
     expect(mendoza.place.note).toMatch(/Referencia actual: Mendoza.*no es el emplazamiento histórico/);
-    const ibatin = scene('s04').events.find((e) => e.key === '6C:tucuman-ibatín-1565')!;
+    const ibatin = scene('qc-ibatin').events.find((e) => e.key === '6C:tucuman-ibatín-1565')!;
     expect(ibatin.frame).toBeNull(); // 6I no asigna punto a Ibatín: no se inventa uno
     expect(ibatin.place.clase).toBe('pendiente');
     expect(ibatin.place.note).toMatch(/Localización pendiente de investigación/);
@@ -204,7 +204,7 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
     const { container } = renderApp('#h=s04');
     await waitReady(container);
     const k0 = zoomOf();
-    expect(within(screen.getByTestId('hud-events')).getAllByRole('button')).toHaveLength(7);
+    expect(within(screen.getByTestId('hud-events')).getAllByRole('button')).toHaveLength(2);
     await user.click(chip('6C:mendoza-1561'));
     const focus = screen.getByTestId('hud-focus');
     expect(focus).toHaveTextContent(/2 de marzo de 1561/);
@@ -219,14 +219,14 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
     await user.click(screen.getByTestId('focus-clear'));
     await waitFor(() => expect(map().dataset.scene).toBe('s04'));
     expect(zoomOf()).toBeCloseTo(k0, 1);
-    await user.click(chip('6C:salta-1582'));
+    await user.click(chip('6C:san-juan-1562'));
     await user.click(screen.getByTestId('nav-next')); // cambiar de escena suelta el acontecimiento
     expect(screen.queryByTestId('hud-focus')).toBeNull();
   });
 
   it('un acontecimiento sin destino no mueve la cámara y lo dice sin inventar un lugar', async () => {
     const user = userEvent.setup();
-    const { container } = renderApp('#h=s04');
+    const { container } = renderApp('#h=qc-ibatin');
     await waitReady(container);
     const before = map().dataset.scene;
     await user.click(chip('6C:tucuman-ibatín-1565'));
@@ -299,7 +299,7 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
     await user.click(screen.getByTestId('open-context'));
     await user.click(screen.getByRole('tab', { name: 'Fuentes' }));
     const list = await screen.findByTestId('scene-sources');
-    expect(list.querySelectorAll('[data-source-ref]').length).toBeGreaterThan(3);
+    expect(list.querySelectorAll('[data-source-ref]').length).toBe(3);
     expect(list.textContent).toMatch(/Lectura:/);
   });
 
@@ -448,7 +448,7 @@ describe('accesibilidad de la nueva interfaz', () => {
 
   it('teclado: los acontecimientos son botones con estado (aria-pressed) y Escape cierra el cajón devolviendo el foco', async () => {
     const user = userEvent.setup();
-    renderApp('#h=s04');
+    renderApp('#h=qc-cordoba');
     await screen.findByTestId('hud');
     const c = chip('6C:cordoba-1573');
     c.focus();

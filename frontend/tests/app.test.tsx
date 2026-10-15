@@ -24,7 +24,7 @@ describe('una sola aplicación, mapa y cronología', () => {
   });
   it('incorpora diez censos y treinta escenas a una única cronología', async () => {
     renderReal(); await ready(); const rail = screen.getByRole('radiogroup');
-    expect(within(rail).getAllByRole('radio')).toHaveLength(40);
+    expect(within(rail).getAllByRole('radio')).toHaveLength(64);
     expect(rail.querySelectorAll('[data-entry-kind=census]')).toHaveLength(10);
     expect(document.querySelectorAll('[aria-roledescription="mapa interactivo"]')).toHaveLength(1);
   });

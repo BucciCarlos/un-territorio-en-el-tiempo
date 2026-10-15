@@ -174,6 +174,7 @@ export function buildInventory(review) {
       symbols: ['s07', 's08', 's09'].includes(s.id),
       resources: (resources?.recursos ?? []).filter((r) => r.escenas.includes(s.id)).map((r) => r.id),
       principalPoint: camera?.scenes?.[s.id]?.principal ?? null,
+      cameraContext: s.cameraContext ?? null,
       correccion6L: grupo ? { grupo, status: cor.status } : null,
     };
     const u = unit(`scene:${s.id}`, 'scene', t?.title ?? s.title, content, { sceneId: s.id, chapterId: s.chapterId });
@@ -387,6 +388,7 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
       expand: u.text.expand,
       protagonists: u.text.protagonists,
       map: u.text.map,
+      ...(u.cameraContext && pointIds.has(u.cameraContext.pointId) ? { cameraContext: clone(u.cameraContext) } : {}),
       rights: '', // la nota de derechos de 6G es una observación interna de revisión: no se publica (los derechos viajan en fuentes, recursos y atribuciones)
       review: { ...APPROVED_REVIEW },
       hechos: [],

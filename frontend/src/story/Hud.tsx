@@ -1,3 +1,4 @@
+import { Transformation } from './HistoricalEvidence';
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import type { Scene, SceneEvent } from './scenes';
 import { STATE_SHORT } from './EventViews';
@@ -90,10 +91,11 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
   const first = scene.index === 0;
   const last = scene.index === total - 1;
   const events = scene.events;
-  const many = events.length > MAX_CHIPS + 1;
-  const visible = many && !showAll ? events.slice(0, MAX_CHIPS) : events;
+  const limit = (scene.continuitySteps || scene.id.startsWith('qc-')) ? 1 : MAX_CHIPS;
+  const many = events.length > limit;
+  const visible = many && !showAll ? events.slice(0, limit) : events;
   return (
-    <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="hud" data-kind={scene.kind} data-scene-id={scene.id} data-chapter={scene.chapterId} data-focus={focusEvent ? 'event' : 'scene'}>
+    <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="hud" data-kind={scene.kind} data-scene-id={scene.id} data-chapter={scene.chapterId} data-focus={focusEvent ? 'event' : 'scene'} data-continuity={scene.continuitySteps ? 'true' : undefined}>
       <p className="sx-hud__kicker" data-testid="hud-kicker">
         <span className="sx-long">{scene.kicker}</span>
         <span className="sx-short">{scene.kickerShort}</span>
@@ -116,6 +118,11 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           </p>
         )}
 
+        {scene.continuitySteps && <nav className="sx-continuity" aria-label="Secuencia de asientos del Barco y Santiago" data-testid="barco-sequence">
+          <ol>{scene.continuitySteps.map(step => <li key={step.sceneId}><button type="button" className="sx-link" aria-current={step.sceneId === scene.id ? 'step' : undefined} onClick={() => onGo(step.sceneId)} data-state-order={step.order} aria-label={`${step.date} ${step.title}`}><strong>{step.date}</strong> {step.shortTitle}</button></li>)}</ol>
+          <p className="muted">Estados documentales vinculados al mapa. Sitios puntuales e itinerario desconocidos.</p>
+        </nav>}
+        {scene.events[0]?.record.history && <Transformation record={(focusEvent ?? scene.events[0]).record} />}
         {(threadPrev || threadNext) && <p className="sx-hud__thread" aria-label="Recorrer el hilo Malvinas">
           {threadPrev && <button type="button" className="sx-link" onClick={() => onGo(threadPrev)}>Paso anterior de Malvinas</button>}{' '}
           {threadNext && <button type="button" className="sx-link" onClick={() => onGo(threadNext)} data-testid="malvinas-next">Siguiente paso de Malvinas</button>}
@@ -129,7 +136,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
 
         {events.length > 0 && (
           <div className="sx-hud__hitos" data-testid="hud-events">
-            <span className="sx-hud__hitos-label">Acontecimientos de esta escena · elegí uno para verlo en el mapa</span>
+            <span className="sx-hud__hitos-label">Acontecimientos de esta escena · elegí uno para explorar su evidencia</span>
             <ul>
               {visible.map((e) => (
                 <li key={e.key}>
@@ -152,7 +159,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
               {many && (
                 <li>
                   <button type="button" className="sx-chip sx-chip--more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} data-testid="chips-more">
-                    {showAll ? 'Ver menos' : `+${events.length - MAX_CHIPS} más`}
+                    {showAll ? 'Ver menos' : `+${events.length - limit} más`}
                   </button>
                 </li>
               )}

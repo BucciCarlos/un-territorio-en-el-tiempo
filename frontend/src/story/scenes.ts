@@ -100,6 +100,8 @@ export interface Scene {
   correction: SceneCorrectionInfo | null;
   /** Escena excluida de la propuesta pública por 6L: no se muestra su desarrollo ni sus acontecimientos. */
   excluded: boolean;
+  /** Secuencia documental construida solo con las unidades disponibles en este paquete. */
+  continuitySteps?: Array<{ sceneId: string; title: string; shortTitle: string; date: string; order: number }>;
 }
 
 export interface SceneCorrectionInfo {
@@ -275,6 +277,7 @@ const SET_FRAME_CHAPTER = 'cap-2';
 function withSettlementFrames(scenes: Scene[]): Scene[] {
   return scenes.map((sc) => {
     if (sc.chapterId !== SET_FRAME_CHAPTER || sc.excluded) return sc;
+    if (sc.events.some(e => e.record.history?.entities.length || e.record.history?.continuity) || (sc.frame.kind === 'point' && sc.frame.sub === 'contexto regional')) return sc;
     const cities = settlementsFor(scenes, sc.index);
     if (cities.length < 3) return sc;
     const lons = cities.map((c) => c.lon);
@@ -302,7 +305,14 @@ function withSettlementFrames(scenes: Scene[]): Scene[] {
 }
 
 export function buildScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?: NarrativeGeoPackage, evPkg?: NarrativeEventsPackage, corr?: NarrativeCorrectionsPackage, resPkg?: ResourcesPackage): Scene[] {
-  return withSettlementFrames(buildBaseScenes(ed, narrative, geoPkg, evPkg, corr, resPkg));
+  const scenes = withSettlementFrames(buildBaseScenes(ed, narrative, geoPkg, evPkg, corr, resPkg));
+  for (const scene of scenes) {
+    const group = scene.events.find(e => e.record.history?.continuity)?.record.history?.continuity?.group;
+    if (!group) continue;
+    scene.continuitySteps = scenes.flatMap(s => s.events.filter(e => e.record.history?.continuity?.group === group).map(e => ({ sceneId: s.id, title: e.title, shortTitle: e.record.history!.continuity!.label, date: e.date, order: e.record.history!.continuity!.order })))
+      .filter((s, i, all) => all.findIndex(t => t.order === s.order) === i).sort((a,b) => a.order-b.order);
+  }
+  return scenes;
 }
 
 function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?: NarrativeGeoPackage, evPkg?: NarrativeEventsPackage, corr?: NarrativeCorrectionsPackage, resPkg?: ResourcesPackage): Scene[] {
@@ -312,7 +322,9 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
 
   return narrative.scenes.map((s, index): Scene => {
     const ch = chapterOf.get(s.chapterId)!;
-    const g6i = geoFor(s.id, geoPkg);
+    const ctx = s.cameraContext;
+    const cp = ctx && geoPkg?.points[ctx.pointId];
+    const g6i = cp && ctx ? { info: null, frame: { ...pointFrame(cp, ctx.radiusDeg), ring: false, placeLabel: ctx.label, sub: 'contexto regional', basis: ctx.note }, place: { label: ctx.label, note: ctx.note, noteShort: ctx.note, framed: true } } : geoFor(s.id, geoPkg);
     const sc = corr?.scenes[s.id];
     const excluded = sc?.grupo === 'C';
     // 6L: los chips del grupo C (y los de una escena excluida) quedan fuera; el resto lleva su corrección propuesta.
@@ -370,8 +382,8 @@ export const sceneIndex = (scenes: Scene[], id: string | null | undefined) => sc
 export function resolveSceneId(scenes: Scene[], id: string): { index: number; eventId: string | null } | null {
   const direct = sceneIndex(scenes, id);
   if (direct >= 0) return { index: direct, eventId: null };
-  const byEvent = scenes.findIndex((s) => s.events.some((e) => e.id === id && !e.retained));
-  if (byEvent >= 0) return { index: byEvent, eventId: scenes[byEvent]!.events.find((e) => e.id === id)!.key };
+  const byEvent = scenes.findIndex((s) => s.events.some((e) => (e.id === id || e.record.history?.aliases?.includes(id)) && !e.retained));
+  if (byEvent >= 0) return { index: byEvent, eventId: scenes[byEvent]!.events.find((e) => e.id === id || e.record.history?.aliases?.includes(id))!.key };
   if (id === 'malvinas') return { index: Math.max(0, sceneIndex(scenes, 'malvinas-01')), eventId: null };
   const byPeriod = scenes.findIndex((s) => s.periodId === id);
   return byPeriod >= 0 ? { index: byPeriod, eventId: null } : null;

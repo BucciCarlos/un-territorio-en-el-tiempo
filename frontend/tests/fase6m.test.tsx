@@ -166,7 +166,7 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
     expect(lobes(container).length).toBe(0);
     expect(screen.queryByTestId('legend-areas')).toBeNull();
-    expect(container.querySelectorAll('.sx-city').length).toBeGreaterThan(5);
+    expect(container.querySelectorAll('.sx-city').length).toBe(3);
   });
 
   it('la elección de la persona sobre el prototipo se conserva al volver a s01', async () => {
@@ -247,7 +247,7 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     await waitReady(container);
     const cities = () => [...container.querySelectorAll('.sx-city')].map((c) => c.getAttribute('data-testid')).join('|');
     const base = cities();
-    expect(base.split('|').length).toBeGreaterThan(5);
+    expect(base.split('|').length).toBe(3);
     await user.click(screen.getByTestId('toggle-limites'));
     expect(cities()).toBe(base);
     await user.click(screen.getByTestId('toggle-limites'));
@@ -259,8 +259,8 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const { container } = renderApp('#h=s01');
     await waitReady(container);
     await user.click(screen.getByTestId('toggle-limites')); // encender límites
-    for (const id of ['s02', 's03', 's04']) {
-      await user.click(screen.getByTestId('nav-next'));
+    for (const id of ['qc-solis', 's02', 'qc-barco-ii', 's04']) {
+      await user.click(screen.getByTestId('rail-'+id));
       expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', id);
       expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked', 'true');
       expect(screen.getByTestId('story-provinces')).toBeInTheDocument();
@@ -285,7 +285,7 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const { container } = renderApp('#h=s04', f.fn);
     await waitReady(container);
     expect(screen.getByTestId('toggle-limites')).toBeDisabled();
-    expect(container.querySelectorAll('.sx-city').length).toBeGreaterThan(5);
+    expect(container.querySelectorAll('.sx-city').length).toBe(3);
   });
 });
 
@@ -308,8 +308,8 @@ describe('historia temprana: más visual, menos referencia actual', () => {
   it('las ciudades de las fundaciones se acumulan (avance de la organización) y salen solo de destinos 6I de acontecimientos', () => {
     const names = (id: string) => settlementsFor(scenes, scene(id).index).map((c) => c.pointId);
     expect(names('s02')).toEqual(['gaboto']);
-    expect(names('s03')).toEqual(expect.arrayContaining(['gaboto', 'santiago', 'santa-fe-vieja']));
-    expect(names('s04')).toEqual(expect.arrayContaining(['gaboto', 'santiago', 'santa-fe-vieja', 'mendoza', 'san-juan', 'cordoba', 'salta', 'corrientes', 'jujuy']));
+    expect(names('s03')).toEqual(['gaboto']);
+    expect(names('s04')).toEqual(expect.arrayContaining(['gaboto', 'mendoza', 'san-juan']));
     expect(names('s04').length).toBeGreaterThan(names('s03').length);
     expect(names('s01')).toEqual([]);
     for (const s of scenes) for (const c of settlementsFor(scenes, s.index)) {
@@ -321,8 +321,8 @@ describe('historia temprana: más visual, menos referencia actual', () => {
     expect(settlementsFor(scenes, scene('s04').index).find((c) => c.pointId === 'mendoza')!.year).toBe('1561');
   });
 
-  it('las fundaciones se encuadran como conjunto (s03–s05) sin dibujar un territorio: la vista de conjunto no lleva anillo', async () => {
-    for (const id of ['s03', 's04', 's05']) {
+  it('las fundaciones con puntos de referencia se encuadran como conjunto sin dibujar un territorio: la vista de conjunto no lleva anillo', async () => {
+    for (const id of ['s04']) {
       const f = scene(id).frame as any;
       expect(f.kind).toBe('point');
       expect(f.sub).toBe('vista de conjunto');
@@ -414,8 +414,8 @@ describe('correcciones de 6L integradas en textos y chips (nada aprobado)', () =
       expect(s.correction!.grupo).toBe(c.grupo);
       expect(s.review.publication).toBe('not_approved');
     }
-    expect(scene('s04').dateLine).toBe('1561–1593'); // corrección de intervalo de 6L (antes 1561–1594)
-    expect(scene('s04').display).toBe('1561–1593');
+    expect(scene('s04').dateLine).toBe('1561–1562'); // 6Q-C separa las fundaciones posteriores para no adelantarlas a Cuyo.
+    expect(scene('s04').display).toBe('1561–1562');
     expect(scene('s05').badge).toMatch(/borrador pendiente · no aprobada/i);
     expect(scene('s13').badge).toMatch(/excluida de la propuesta · no aprobada/i);
     expect(scene('s02').badge).toMatch(/propuesta en revisión · no aprobada/i);

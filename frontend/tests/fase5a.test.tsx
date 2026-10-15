@@ -114,7 +114,7 @@ describe('página única con el recorrido', () => {
   it('el censo explica su naturaleza dentro de la misma cronología histórica', async () => {
     window.history.replaceState(null,'','#p=corte-1869'); render(<App dataBase="http://test.local/data/" fetchImpl={diskFetch()} />);
     const hud=await screen.findByTestId('census-hud'); expect(hud).toHaveTextContent(/División estadística reconstruida.*no es control ni jurisdicción/);
-    expect(screen.getByTestId('rail').querySelectorAll('[data-entry-kind=scene]')).toHaveLength(30);
+    expect(screen.getByTestId('rail').querySelectorAll('[data-entry-kind=scene]')).toHaveLength(54);
     expect(document.querySelectorAll('[aria-roledescription="mapa interactivo"]')).toHaveLength(1);
   });
 

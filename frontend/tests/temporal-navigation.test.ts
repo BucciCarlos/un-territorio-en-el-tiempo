@@ -8,9 +8,9 @@ const data=loadRealData();
 const scenes=buildScenes(data.editorial!,data.narrative!,data.narrativeGeo,data.narrativeEvents,data.narrativeCorrections,data.resources);
 const entries=buildUnifiedTimeline(scenes,data);
 describe('contrato de navegación temporal unificada',()=>{
-  it('conserva 30 escenas y diez censos, sin incorporar investigación 6R/6S ni cultura al eje principal',()=>{
-    expect(entries).toHaveLength(40); expect(new Set(entries.map((e)=>e.id)).size).toBe(40);
-    expect(entries.filter((e)=>e.kind==='scene')).toHaveLength(30);
+  it('conserva 54 escenas y diez censos, con 6R/6S y sin cultura al eje principal',()=>{
+    expect(entries).toHaveLength(64); expect(new Set(entries.map((e)=>e.id)).size).toBe(64);
+    expect(entries.filter((e)=>e.kind==='scene')).toHaveLength(54);
     expect(entries.some((e)=>e.kind==='cultural'||/6[RS]:/.test(e.id))).toBe(false);
     expect(entries.every((e)=>e.publication.publicable===false)).toBe(true);
   });

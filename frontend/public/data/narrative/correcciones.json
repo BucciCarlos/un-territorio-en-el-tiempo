@@ -7,7 +7,17 @@
   "source": "research/ampliacion-concurso/6L-correcciones-publicacion",
   "inputsSha256": {
     "textos-corregidos.json": "2b2fbbb6d5f23aa749b5f2fc63a95c441d6fd717ccce53dc0bf445b99c545e70",
-    "correcciones-chips.json": "ee1b0cca85be6e6df5f2690a52b70ec5db390436d14025483cd247957cf870a7"
+    "correcciones-chips.json": "ee1b0cca85be6e6df5f2690a52b70ec5db390436d14025483cd247957cf870a7",
+    "6R-fundaciones-traslados/cronologia-fundaciones.csv": "81e2b468c052419462b1091fb9653251cdfe65f137d6a1b5e5b8de8d22a795f1",
+    "6R-fundaciones-traslados/emplazamientos-historicos.csv": "ad9731b53a0829fb23a64b70951e868cf8da159f8dc2b0e89a044a8697c1611b",
+    "6R-fundaciones-traslados/relaciones-y-traslados.csv": "b339dba5d9be3aae34329218056c2bd495eeca45b154565853729f4671e5f671",
+    "6R-fundaciones-traslados/expediciones-documentadas.csv": "057571fff0ea0a584811be237fcad51c8637aadc7c43445a02a5b679987a5069",
+    "6R-fundaciones-traslados/fuentes-bibliograficas.csv": "1bd3f5806751a364d6347bb6c4f48bb6636eaf3140156edcf6f252a8d36ddb8d",
+    "6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv": "315c53c9109b4925f2a978e9961ae869f58885dc4d2ff92a107c06198efb24d5",
+    "6S-jurisdicciones-historicas/entidades-historicas.csv": "23e632952a6f27955eed4d9153a73e0dbb6bb7241d347314db7e1ea541c538aa",
+    "6S-jurisdicciones-historicas/transformaciones-territoriales.csv": "83c5e44b30cf7f1ae72fb9484fc08a85ff73867475433974a25d639da6f4e227",
+    "6S-jurisdicciones-historicas/fuentes-y-documentos.csv": "65601a2661184660821e019db5048f317190069e230adb39f510d3e5939d6e59",
+    "historia-6qc.json": "bff2ea7ede167fce623a0a160188a8d3258ad3807bdd5e215860689fd87954a4"
   },
   "counts": {
     "scenes": 30,
@@ -70,23 +80,23 @@
       "grupo": "A",
       "status": "propuesta_completa",
       "completa": true,
-      "problema": "El Barco I–III carece de coordenadas suficientemente respaldadas. Santa Fe la Vieja sí tiene sitio patrimonial; traslado gradual 1651–1660, con hitos intermedios que no equivalen a una mudanza instantánea.",
+      "problema": "Reorganización 6Q-C a partir de 6R. Sitios y continuidad jurídica pendientes de revisión humana.",
       "propuesto": {
-        "title": "La ciudad también se mueve",
+        "title": "Ciudad del Barco I: un primer asiento",
         "date": {
-          "display": "1550–1660; fechas y secuencias con reservas",
-          "precision": "interval"
+          "display": "1550",
+          "precision": "year"
         },
-        "lead": "Santa Fe fue fundada en 1573 en el sitio conocido como Santa Fe la Vieja. Su traslado al emplazamiento actual fue un proceso desarrollado durante la década de 1650 y completado hacia 1660.",
-        "expand": "El sitio arqueológico de Santa Fe la Vieja corresponde al primer emplazamiento. La secuencia de El Barco y su relación con Santiago del Estero requieren distinguir establecimientos y traslados; no se sitúan aquí en un punto exacto.",
-        "comprehension": "Fundación y traslado son procesos; la continuidad institucional y la fecha conmemorativa no siempre coinciden.",
+        "lead": "Núñez del Prado, enviado desde Potosí, estableció el primer asiento en la región del Aconquija y la cuenca alta del Dulce. Su ubicación puntual sigue sin identificarse.",
+        "expand": "Carmignani sitúa el asentamiento en el piedemonte oriental del Aconquija; Rossi y Banzato lo describen cerca de Monteros. Ninguna referencia permite fijar el sitio exacto. El título de Núñez procedía de La Gasca y Lima; su relación con Valdivia cambió durante la disputa. La ocupación dependió de relaciones conflictivas con sociedades indígenas y de autoridades imperiales superpuestas.",
+        "comprehension": "Este es el primer estado de una secuencia de cuatro asientos, no una coordenada que se desplaza.",
         "protagonists": [
           "Fundadores y pobladores de la secuencia de Santiago del Estero y Santa Fe (nombres sujetos a la ficha fuente)"
         ],
         "map": {
-          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
-          "precision": "emplazamiento_comprobado; clase principal no cubre todos los episodios",
-          "camera": "Cortes entre áreas nombradas; ninguna línea de traslado salvo que cada tramo sea documentado."
+          "evidence": "Carmignani pp. 22–27; Rossi y Banzato pp. 44–45.",
+          "precision": "Localización regional textual; sin pin ni ruta.",
+          "camera": "Vista general; sin ancla heredada de Santa Fe."
         }
       }
     },
@@ -96,13 +106,13 @@
       "completa": true,
       "problema": "El intervalo termina en 1594 pero el último acontecimiento seleccionado es Jujuy 1593. 6C:S06 tiene columnas desplazadas y 6I hereda «Revista TEFROS» como URL. Córdoba distingue fundación y traza; Ibatín no es San Miguel actual.",
       "propuesto": {
-        "title": "Una red de ciudades en expansión",
+        "title": "Cuyo: fundaciones vinculadas a Chile",
         "date": {
-          "display": "1561–1593",
-          "precision": "year-or-day-varies"
+          "display": "1561–1562",
+          "precision": "interval"
         },
-        "lead": "Entre 1561 y 1593 se fundaron las ciudades de esta selección. Sus referencias urbanas actuales no demuestran dónde se realizaron los actos fundacionales.",
-        "expand": "Las fundaciones de Mendoza, San Juan, San Miguel en Ibatín, Córdoba, Salta, Corrientes y Jujuy tuvieron contextos y trayectorias diferentes. Ibatín no es el emplazamiento actual de San Miguel de Tucumán; el acto y la traza de Córdoba también deben distinguirse.",
+        "lead": "Mendoza y San Juan se establecieron en Cuyo dentro del proceso colonial vinculado a Chile. No eran provincias argentinas ni territorios sin población previa.",
+        "expand": "Las relaciones de Cuyo con Chile y su transferencia al orden rioplatense cambiaron con el tiempo. Los puntos urbanos actuales sirven solo como referencia; no identifican automáticamente los emplazamientos fundacionales.",
         "comprehension": "La fundación urbana organizó corredores y jurisdicciones coloniales; la red no equivale a control uniforme del espacio intermedio.",
         "protagonists": [
           "Fundadores y cabildos de ciudades nombrados en los registros 6C"

@@ -18,7 +18,7 @@ async function axe(p,label){await p.addScriptTag({path:new URL('../node_modules/
 try {
  const p=await open('#h=s08');
  await p.evaluate(()=>{window.savedMap=document.querySelector('[data-testid=story-svg]');window.savedWorld=document.querySelector('[data-testid=story-world]').getAttribute('transform');});
- ok('una cronología: 30 escenas, diez censos y diez subescenas Malvinas',await p.evaluate(()=>document.querySelectorAll('[data-entry-kind=scene]').length===30&&document.querySelectorAll('[data-entry-kind=census]').length===10&&document.querySelectorAll('[data-nested=true]').length===10));
+ ok('una cronología: 54 escenas, diez censos y diez subescenas Malvinas',await p.evaluate(()=>document.querySelectorAll('[data-entry-kind=scene]').length===54&&document.querySelectorAll('[data-entry-kind=census]').length===10&&document.querySelectorAll('[data-nested=true]').length===10));
  ok('1816 sin polígonos censales ni fronteras políticas inventadas',await p.evaluate(()=>!document.querySelector('.shape--census')&&!document.querySelector('[data-category=administrative_jurisdiction]')));
  await p.focus('[data-testid=rail-s08]'); await p.keyboard.press('ArrowRight');
  ok('teclado de la regla actualiza estación y URL',await p.evaluate(()=>location.hash==='#h=s09'&&document.activeElement?.getAttribute('data-testid')==='rail-s09'));
@@ -58,7 +58,7 @@ try {
  await p.goForward();await p.waitForSelector('[data-testid=hud]');ok('Adelante recupera historia',await p.evaluate(()=>location.hash==='#h=s11'));
  const ids=await p.$$eval('[data-entry-kind=scene]',es=>es.map(e=>e.dataset.testid.replace('rail-','')));
  for(const id of ids){await click(p,'rail-'+id);await p.waitForFunction(id=>document.querySelector('[data-testid=hud]')?.dataset.sceneId===id,{},id);}
- ok('30 escenas históricas siguen accesibles con el mismo mapa',await p.evaluate(()=>window.savedMap===document.querySelector('[data-testid=story-svg]')));
+ ok('54 escenas históricas siguen accesibles con el mismo mapa',await p.evaluate(()=>window.savedMap===document.querySelector('[data-testid=story-svg]')));
  await click(p,'rail-s13');ok('exclusión editorial intacta',await p.$eval('[data-testid=hud-pending]',e=>e.dataset.grupo==='C')&&!await p.$('[data-testid=hud-events]'));
  await click(p,'malvinas-access'); await click(p,'malvinas-next');
  ok('acceso Malvinas conserva su recorrido contextual de diez pasos',await p.$eval('[data-testid=hud]',e=>e.dataset.sceneId==='malvinas-02'));

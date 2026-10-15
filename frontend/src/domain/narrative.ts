@@ -36,6 +36,8 @@ export interface NarrativeScene {
   parentSceneId?: string;
   stepNumber?: number;
   sourceScene?: string;
+  /** Encuadre de orientación: usa un punto 6I, nunca una geometría de jurisdicción. */
+  cameraContext?: { pointId: string; radiusDeg: number; label: string; note: string };
 }
 
 export interface NarrativeChapter {

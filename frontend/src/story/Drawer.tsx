@@ -1,3 +1,4 @@
+import { HistoricalEvidence } from './HistoricalEvidence';
 import { forwardRef, useRef, type KeyboardEvent } from 'react';
 import type { AtlasData } from '../domain/types';
 import type { PanelTab } from '../state/atlasReducer';
@@ -357,7 +358,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
       </div>
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
-        {tab === 'ficha' && activeEvent && (eventStop ? (<>{activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
+        {tab === 'ficha' && activeEvent && (eventStop ? (<>{activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
         {tab === 'simbolos' && evPkg && <SymbolsView symbols={evPkg.simbolos} catalog={evPkg.fuentes} highlight={activeEvent?.id.includes('himno') ? 'himno-nacional' : activeEvent?.id.includes('sello') ? 'escudo-nacional' : 'bandera-nacional'} />}
         {tab === 'lectura' && evPkg && (
           <section data-testid="readings-view">

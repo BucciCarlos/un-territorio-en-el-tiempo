@@ -77,7 +77,7 @@ if (files.includes('data/narrative/story.json')) {
   if (n.publicationApproved !== false || n.publicationEligible !== false) bad('narrativa: declara publicación aprobada/elegible');
   if (n.scenes.some((sc) => Object.entries(sc.review).some(([k, v]) => (k === 'publication' ? v !== 'not_approved' : v === 'approved')))) bad('narrativa: una escena tiene un gate aprobado');
   if (/"coordinates"|"latitude"|"longitude"/.test(raw)) bad('narrativa: trae coordenadas');
-  if (n.chapters.length !== 7 || n.scenes.length !== 30) bad(`narrativa: se esperaban 7 capítulos y 30 escenas (hay ${n.chapters.length} y ${n.scenes.length})`);
+  if (n.chapters.length !== 7 || n.scenes.length !== 54) bad(`narrativa: se esperaban 7 capítulos y 54 escenas (hay ${n.chapters.length} y ${n.scenes.length})`);
 }
 // Los destinos de cámara 6I son candidatos: nada publicable, sin marcadores exactos, sin rutas, sin decisiones resueltas.
 if (files.includes('data/narrative/camara.json')) {

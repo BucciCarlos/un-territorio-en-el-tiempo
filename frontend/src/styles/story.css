@@ -589,3 +589,20 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 /* La regla larga se desplaza dentro de su propio contenedor, nunca bajo el recorte del escenario. */
 .sx-rail { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
 .sx[data-wide="false"] .sx-seg:not([data-active="true"]) .sx-seg__ticks { display: flex; }
+
+/* 6Q-C: estados y relaciones documentales, sin trayectorias sobre el mapa. */
+.sx-continuity { border-block: 1px solid var(--line, #62615b); padding-block: .6rem; margin-block: .7rem; }
+.sx-continuity ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; padding: 0; list-style: none; }
+.sx-continuity button { text-align: left; font-size: .86rem; }
+.sx-continuity [aria-current="step"] { font-weight: 700; text-decoration: underline; }
+.sx-transformation { border-left: 2px solid currentColor; padding-left: .75rem; margin-block: .7rem; font-size: .9rem; }
+.sx-transformation p { margin-block: .35rem; }
+.sx-transformation__relation { margin-block: .5rem; }
+
+.sx[data-wide="false"] .sx-hud[data-continuity="true"] { max-height: 56dvh; }
+.sx[data-wide="false"] .sx-hud[data-continuity="true"] .sx-hud__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sx[data-wide="false"] .sx-hud[data-continuity="true"] .sx-hud__nav .sx-btn { min-width: 0; min-height: 44px; padding-inline: .3rem; font-size: .73rem; }
+.sx[data-wide="false"] .sx-continuity { padding-block: .35rem; margin-block: .4rem; }
+.sx[data-wide="false"] .sx-continuity ol { gap: .25rem; margin-block: .3rem; }
+.sx[data-wide="false"] .sx-continuity button { min-height: 36px; font-size: .78rem; }
+.sx[data-wide="false"] .sx-continuity p { font-size: .72rem; margin-block: .3rem; }

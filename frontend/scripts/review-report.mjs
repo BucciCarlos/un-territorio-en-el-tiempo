@@ -3,7 +3,7 @@
  * Informe de REVISIÓN HUMANA (Fase 6P) → docs/revision/{index.html, unidades.csv, unidades.json}
  *
  * Reúne en una vista clara, para que el AUTOR revise y decida, todo lo que hoy está en la vista local de revisión:
- *   las 30 escenas · los textos corregidos por 6L (antes y después) · las fuentes y sus alcances · las localizaciones y su precisión ·
+ *   las escenas disponibles · los textos corregidos por 6L (antes y después) · las fuentes y sus alcances · las localizaciones y su precisión ·
  *   los acontecimientos secundarios · los recursos cartográficos y sus derechos · las exclusiones y los problemas pendientes.
  *
  * NO convierte ninguna decisión técnica en una aprobación histórica, editorial o jurídica: el informe solo muestra el estado técnico
@@ -100,7 +100,8 @@ const sceneRows = byKind('scene').map((u) => {
   <p class="muted">Capítulo: ${esc(u.content.chapter.title)} · ${u.content.eventKeys.length} acontecimientos · lecturas: ${u.content.readings.length} · recursos: ${u.content.resources.join(', ') || '—'} · hash ${hash(u)}</p>
   ${u.denied ? `<p class="warn"><strong>Excluida:</strong> ${esc(u.denied)}</p>` : ''}
   ${c?.problema ? `<p class="warn"><strong>Problema señalado por 6L/6K:</strong> ${esc(c.problema)}</p>` : ''}
-  <h4>Texto efectivo (6G con las correcciones de 6L)</h4>
+  ${u.content.cameraContext ? `<p class="muted"><strong>Encuadre contextual incluido en el hash:</strong> ${esc(JSON.stringify(u.content.cameraContext))}. El punto necesita aprobación independiente.</p>` : ''}
+  <h4>Texto efectivo (6G/6L y ampliación 6Q-C)</h4>
   ${t ? `<p><strong>Lead.</strong> ${esc(t.lead)}</p><p><strong>Qué comprender.</strong> ${esc(t.comprehension)}</p><p><strong>Ampliación.</strong> ${esc(t.expand)}</p>${ul(t.protagonists)}<p class="muted"><strong>Mapa — evidencia:</strong> ${esc(t.map.evidence)} · <strong>precisión:</strong> ${esc(t.map.precision)} · <strong>cámara:</strong> ${esc(t.map.camera)}</p>` : '<p class="warn">Sin texto: 6L no redactó una sustitución para esta escena.</p>'}
   ${changed.length ? `<h4>Qué cambió 6L (${changed.join(', ')})</h4><table class="t"><tr><th>Campo</th><th>6G (antes)</th><th>6L (propuesto)</th></tr>${changed.map((k) => `<tr><td>${k}</td><td>${esc(k === 'date' ? o.date.display : o[k])}</td><td>${esc(k === 'date' ? c.propuesto.date.display : c.propuesto[k])}</td></tr>`).join('')}</table>` : '<p class="muted">6L no cambió el texto de esta escena.</p>'}
   <h4>Localización</h4>
@@ -177,13 +178,16 @@ nav a{margin-right:.8rem}.muted{color:var(--soft);font-size:.9rem}.warn{color:va
 <div class="wrap"><table class="t"><tr><th>Tipo</th><th>Total</th><th>Aprobables</th><th>Con problemas</th><th>Excluidas</th></tr>
 ${['scene', 'event', 'child', 'symbol', 'cultural', 'paragraph', 'point', 'resource', 'component'].map((k) => `<tr><td>${k}</td><td>${byKind(k).length}</td><td>${byKind(k).filter((u) => !u.denied && !u.problems.length).length}</td><td>${byKind(k).filter((u) => u.problems.length).length}</td><td>${byKind(k).filter((u) => u.denied).length}</td></tr>`).join('')}</table></div>
 
-<h2 id="escenas">Las 30 escenas (texto efectivo y qué cambió 6L)</h2>
+<h2 id="escenas">Las ${byKind('scene').length} escenas (texto efectivo y revisiones)</h2>
 <div class="tools"><input type="search" id="q" placeholder="Filtrar escenas por id o título…" aria-label="Filtrar escenas"></div>
 <div id="scenes">${sceneRows}</div>
 
-<h2 id="eventos">Acontecimientos secundarios (106) y episodios hijos (7)</h2>
+<h2 id="eventos">Acontecimientos (${byKind('event').length}) y episodios hijos (${byKind('child').length})</h2>
 <p class="muted">«estado» es el estado de certeza de la investigación de origen: <em>no es una aprobación</em>. Los acontecimientos con una ficha de fuente desalineada no se pueden aprobar hasta resolverla.</p>
 <div class="wrap"><table class="t"><tr><th>Clave</th><th>Título</th><th>Fecha</th><th>Estado</th><th>Escenas</th><th>Localización (6I)</th><th>Fuentes</th><th>Estado técnico</th><th>Hash</th></tr>${eventRows}</table></div>
+<h3>Detalle documental 6R/6S incluido en los hashes</h3>
+<p>Entidades, relaciones, expediciones, precisiones y reservas pertenecen a la unidad del acontecimiento. La aprobación de una escena no los aprueba. El inventario conserva cero decisiones humanas concedidas por esta integración.</p>
+${byKind('event').filter(u => u.content.record.history).map(u => `<details class="card"><summary>${esc(u.id)} · ${esc(u.title)} ${badge(u)}</summary><pre>${esc(JSON.stringify(u.content, null, 2))}</pre></details>`).join('')}
 <h3>Episodios hijos</h3><div class="wrap"><table class="t"><tr><th>Id</th><th>Título</th><th>Fecha</th><th>Estado</th><th>Estado técnico</th><th>Hash</th></tr>${childRows}</table></div>
 <h3>Símbolos, campeones y párrafos de lectura</h3><div class="wrap"><table class="t"><tr><th>Id</th><th>Título</th><th>Estado técnico</th><th>Hash</th></tr>${otherRows}</table></div>
 
@@ -221,6 +225,6 @@ const q=document.getElementById('q');q&&q.addEventListener('input',()=>{const t=
 </script>
 </body></html>
 `;
-writeFileSync(join(OUT, 'index.html'), html);
+writeFileSync(join(OUT, 'index.html'), html.replace(/[ \t]+$/gm, ''));
 console.log(`✓ Informe de revisión en docs/revision/: index.html (${(html.length / 1024).toFixed(0)} KiB), unidades.csv y unidades.json — ${inv.units.length} unidades; aprobadas por el autor: ${ev.approved.size}; compilación pública ${ev.ok ? 'habilitada' : 'BLOQUEADA'}.`);
 if (!existsSync(join(OUT, 'index.html'))) process.exit(1);

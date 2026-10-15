@@ -1,3 +1,4 @@
+import { HistoricalEvidence } from './HistoricalEvidence';
 import type { ChipCorrection } from '../domain/narrativeCorrections';
 import { useBuildKind } from './buildMode';
 import type { EventRecord, EventSourceRef, EventState, NarrativeEventsPackage, SourceEntry, SymbolRecord } from '../domain/narrativeEvents';
@@ -156,6 +157,7 @@ export function EventCard({ rec, pkg, placeNote, correction }: { rec: EventRecor
         {rec.hilo && <> <span className="badge badge--neutral" data-testid="record-hilo">Plano: {rec.hilo === 'guerra1982' ? 'guerra de 1982' : rec.hilo}</span></>}
       </p>
       <EventBody rec={rec} placeNote={placeNote} correction={correction} />
+      <HistoricalEvidence rec={rec} pkg={pkg} />
       <EventNotes rec={rec} pkg={pkg} />
     </article>
   );

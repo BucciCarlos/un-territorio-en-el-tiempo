@@ -14,6 +14,7 @@
  *   · Un acontecimiento que 5D retiene como «condicionado» se marca `retained`: se nombra, no se presenta como hecho.
  * Determinista. `--check` verifica que el archivo publicado coincide con lo que se generaría.
  */
+import { integrateHistoryStory } from './lib/history.mjs';
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -204,6 +205,10 @@ const camara = {
   })),
 };
 if (camara.decisiones.some((d) => d.estado !== 'pendiente')) fail('6I: una decisión humana figura resuelta; esta integración no resuelve nada por suposición.');
+
+integrateHistoryStory(story);
+camara.scenes.s03 = { ...camara.scenes.s03, clase: 'sin_respaldo', modo: 'pausa_documental', center: null, principal: null, candidatos: [], conjunto: [], motivoSinAncla: 'Barco I no tiene sitio puntual verificado; no se hereda el ancla de Santa Fe.', instruccion: 'Secuencia documental, sin pines ni trayectorias.' };
+camara.counts.scenesByClass = Object.fromEntries([...new Set(Object.values(camara.scenes).map(s=>s.clase))].map(c=>[c,Object.values(camara.scenes).filter(s=>s.clase===c).length]));
 
 if (CHECK) {
   const drift = [];

@@ -227,7 +227,7 @@ await sleep(500);
 const proto1 = await page.evaluate(() => ({ n: [...document.querySelectorAll('.sx-area')].filter((l) => l.dataset.state === 'full').length, legend: document.querySelector('[data-testid=legend-areas]')?.innerText }));
 ok('C: al pedirlo se dibujan manchas y la leyenda dice «prototipo interno de diseño… no son evidencia»', proto1.n >= 15 && /prototipo interno de diseño/i.test(proto1.legend) && /no son evidencia/i.test(proto1.legend), proto1.legend);
 await shot(page, '05-revision-prototipo-manchas');
-await click(page, '[data-testid=nav-next]');
+await click(page, '[data-testid=rail-s02]');
 await sleep(1500);
 const proto2 = await page.evaluate(() => ({ ctl: !!document.querySelector('[data-testid=toggle-pueblos]'), lobes: document.querySelectorAll('.sx-area').length, legend: !!document.querySelector('[data-testid=legend-areas]') }));
 const mapCities = await page.evaluate(() => document.querySelectorAll('.sx-city').length);

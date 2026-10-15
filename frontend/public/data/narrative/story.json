@@ -4,17 +4,27 @@
   "publicationApproved": false,
   "publicationEligible": false,
   "asOf": "2026-10-15",
-  "note": "Generado por scripts/build-narrative.mjs desde research/ampliacion-concurso/6G-direccion-narrativa (Fase 6G). No editar a mano. Toda escena es una propuesta en revisión: ningún gate de revisión está aprobado y nada está listo para publicar.",
+  "note": "Generado por scripts/build-narrative.mjs desde research/ampliacion-concurso/6G-direccion-narrativa (Fase 6G). No editar a mano. Toda escena es una propuesta en revisión: ningún gate de revisión está aprobado y nada está listo para publicar. Ampliación documental 6Q-C desde 6R/6S; ninguna aprobación nueva.",
   "source": "research/ampliacion-concurso/6G-direccion-narrativa",
   "counts": {
     "chapters": 7,
-    "masterScenes": 20,
+    "masterScenes": 44,
     "nestedScenes": 10,
     "hechosReferidos": 124
   },
   "inputsSha256": {
     "cronologia-maestra.json": "1210317ee813a5632d93e5c6ff3fe5ce8103b082cab558dc3cfa9c90bab320cf",
-    "matriz-consolidacion.csv": "fb9944ae28e93d23f416c3aa89b6e89445296f91ca514e87dd7449deb57944da"
+    "matriz-consolidacion.csv": "fb9944ae28e93d23f416c3aa89b6e89445296f91ca514e87dd7449deb57944da",
+    "6R-fundaciones-traslados/cronologia-fundaciones.csv": "81e2b468c052419462b1091fb9653251cdfe65f137d6a1b5e5b8de8d22a795f1",
+    "6R-fundaciones-traslados/emplazamientos-historicos.csv": "ad9731b53a0829fb23a64b70951e868cf8da159f8dc2b0e89a044a8697c1611b",
+    "6R-fundaciones-traslados/relaciones-y-traslados.csv": "b339dba5d9be3aae34329218056c2bd495eeca45b154565853729f4671e5f671",
+    "6R-fundaciones-traslados/expediciones-documentadas.csv": "057571fff0ea0a584811be237fcad51c8637aadc7c43445a02a5b679987a5069",
+    "6R-fundaciones-traslados/fuentes-bibliograficas.csv": "1bd3f5806751a364d6347bb6c4f48bb6636eaf3140156edcf6f252a8d36ddb8d",
+    "6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv": "315c53c9109b4925f2a978e9961ae869f58885dc4d2ff92a107c06198efb24d5",
+    "6S-jurisdicciones-historicas/entidades-historicas.csv": "23e632952a6f27955eed4d9153a73e0dbb6bb7241d347314db7e1ea541c538aa",
+    "6S-jurisdicciones-historicas/transformaciones-territoriales.csv": "83c5e44b30cf7f1ae72fb9484fc08a85ff73867475433974a25d639da6f4e227",
+    "6S-jurisdicciones-historicas/fuentes-y-documentos.csv": "65601a2661184660821e019db5048f317190069e230adb39f510d3e5939d6e59",
+    "historia-6qc.json": "bff2ea7ede167fce623a0a160188a8d3258ad3807bdd5e215860689fd87954a4"
   },
   "design": {
     "mapRule": "Solo encuadres basados en lugares documentados; sin geometría histórica inferida ni coordenadas nuevas.",
@@ -58,10 +68,28 @@
       "title": "Fundar, trasladar, organizar",
       "period": "colonial",
       "sceneIds": [
+        "qc-solis",
+        "qc-san-julian",
+        "qc-caboto",
         "s02",
+        "qc-concesiones",
+        "qc-peru",
+        "qc-entradas",
         "s03",
+        "qc-barco-ii",
+        "qc-barco-iii",
+        "qc-santiago",
         "s04",
-        "s05"
+        "qc-tucuman",
+        "qc-ibatin",
+        "qc-cordoba",
+        "qc-red-norte",
+        "qc-gobernaciones",
+        "qc-santa-fe-traslado",
+        "qc-ibatin-traslado",
+        "s05",
+        "qc-intendencias",
+        "qc-reforma-intendencias"
       ]
     },
     {
@@ -72,6 +100,7 @@
       "sceneIds": [
         "s06",
         "s07",
+        "qc-provincias-revolucion",
         "s08",
         "s09"
       ]
@@ -83,7 +112,9 @@
       "period": "guerras-civiles-organizacion",
       "sceneIds": [
         "s10",
+        "qc-autonomias",
         "s11",
+        "qc-jujuy",
         "s12"
       ]
     },
@@ -93,6 +124,9 @@
       "title": "El Estado extiende su jurisdicción",
       "period": "consolidacion-siglo-xix",
       "sceneIds": [
+        "qc-estados",
+        "qc-reforma-1860",
+        "qc-antes-censo",
         "s13",
         "s14",
         "s15"
@@ -132,17 +166,41 @@
   ],
   "sequence": [
     "s01",
+    "qc-solis",
+    "qc-san-julian",
+    "qc-caboto",
     "s02",
+    "qc-concesiones",
+    "qc-peru",
+    "qc-entradas",
     "s03",
+    "qc-barco-ii",
+    "qc-barco-iii",
+    "qc-santiago",
     "s04",
+    "qc-tucuman",
+    "qc-ibatin",
+    "qc-cordoba",
+    "qc-red-norte",
+    "qc-gobernaciones",
+    "qc-santa-fe-traslado",
+    "qc-ibatin-traslado",
     "s05",
+    "qc-intendencias",
+    "qc-reforma-intendencias",
     "s06",
     "s07",
+    "qc-provincias-revolucion",
     "s08",
     "s09",
     "s10",
+    "qc-autonomias",
     "s11",
+    "qc-jujuy",
     "s12",
+    "qc-estados",
+    "qc-reforma-1860",
+    "qc-antes-censo",
     "s13",
     "s14",
     "s15",
@@ -208,6 +266,96 @@
       ]
     },
     {
+      "id": "qc-solis",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Explorar no es fundar",
+      "date": {
+        "display": "1516",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La expedición de Solís recorrió el estuario del Río de la Plata. El contacto europeo se produjo en regiones habitadas: una exploración no creó una ciudad ni aseguró el dominio del territorio.",
+      "comprehension": "La expedición de Solís recorrió el estuario del Río de la Plata. El contacto europeo se produjo en regiones habitadas: una exploración no creó una ciudad ni aseguró el dominio del territorio.",
+      "expand": "La llegada europea no tiene una fecha que explique por sí sola toda la colonización. Exploraciones, contactos, instalaciones efímeras y ocupaciones duraderas fueron procesos diferentes.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-san-julian",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Una escala en San Julián",
+      "date": {
+        "display": "1520",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La estancia de Magallanes fue una escala marítima temporal. La síntesis consultada registra contacto con población Aónikenk; no una fundación urbana.",
+      "comprehension": "La estancia de Magallanes fue una escala marítima temporal. La síntesis consultada registra contacto con población Aónikenk; no una fundación urbana.",
+      "expand": "La presencia indígena tiene una historia anterior y posterior a esta escala. El relato institucional no proporciona aquí un sitio preciso del encuentro.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-caboto",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Entrar por los ríos",
+      "date": {
+        "display": "1526–1530",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Caboto y García de Moguer exploraron el estuario y los ríos con mandatos distintos. Sus expediciones se relacionan con el establecimiento temporal de Sancti Spíritu.",
+      "comprehension": "Caboto y García de Moguer exploraron el estuario y los ríos con mandatos distintos. Sus expediciones se relacionan con el establecimiento temporal de Sancti Spíritu.",
+      "expand": "El desplazamiento de expedicionarios no equivale al control continuo de las riberas. Los relatos conservados ofrecen una mirada colonial parcial; no contamos con itinerarios cartográficos verificados.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
       "id": "s02",
       "kind": "master",
       "chapterId": "cap-2",
@@ -259,6 +407,102 @@
           "date": "1536 (fecha exacta incierta)"
         }
       ]
+    },
+    {
+      "id": "qc-concesiones",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Conceder una jurisdicción no es ocuparla",
+      "date": {
+        "display": "1534–1536",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Las concesiones de la monarquía a Mendoza y Alcazaba formularon pretensiones de autoridad. El paso de Almagro hacia Chile fue otra clase de acontecimiento: una entrada terrestre.",
+      "comprehension": "Las concesiones de la monarquía a Mendoza y Alcazaba formularon pretensiones de autoridad. El paso de Almagro hacia Chile fue otra clase de acontecimiento: una entrada terrestre.",
+      "expand": "Una capitulación, una expedición y un establecimiento urbano no tienen el mismo alcance. Las fuentes de Almagro tampoco permiten extender su paso a todo el Tucumán.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "cameraContext": {
+        "pointId": "bolivia",
+        "radiusDeg": 27,
+        "label": "Contexto sudamericano",
+        "note": "Ventana regional de orientación; sin extensión jurisdiccional representada."
+      },
+      "id": "qc-peru",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Autoridades que miraban al Pacífico",
+      "date": {
+        "display": "1542–1548",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La creación del Virreinato del Perú en 1542 organizó dependencias de la monarquía en Sudamérica. La instalación del virrey en 1544 fue un momento distinto del acto de creación.",
+      "comprehension": "La creación del Virreinato del Perú en 1542 organizó dependencias de la monarquía en Sudamérica. La instalación del virrey en 1544 fue un momento distinto del acto de creación.",
+      "expand": "Chile tuvo instalación, confirmación y delimitación en momentos diferentes. Estos nombres designan relaciones imperiales: no anticipan las fronteras de los países actuales ni demuestran control de todas las regiones reclamadas.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Contexto sudamericano documental; no representa extensión jurisdiccional."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-entradas",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Entradas, información y resistencia",
+      "date": {
+        "display": "1543–1546",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La hueste de Rojas, Gutiérrez y Heredia recorrió regiones de la Puna y los valles. La entrada de reconocimiento y conquista no dejó una ciudad persistente.",
+      "comprehension": "La hueste de Rojas, Gutiérrez y Heredia recorrió regiones de la Puna y los valles. La entrada de reconocimiento y conquista no dejó una ciudad persistente.",
+      "expand": "Los documentos españoles transformaron información indígena en categorías coloniales. No se puede reconstruir un recorrido preciso a partir de una enumeración de regiones.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s03",
@@ -324,6 +568,96 @@
           "date": "15 de noviembre de 1573; traslado gradual entre 1651 y 1660 (fecha exacta debatida)"
         }
       ]
+    },
+    {
+      "id": "qc-barco-ii",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Ciudad del Barco II: cambiar de asiento",
+      "date": {
+        "display": "1551",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Núñez del Prado trasladó el asentamiento al valle Calchaquí o Quiriquiri. Abastecimiento, violencia y disputas de autoridad intervienen en las explicaciones del cambio.",
+      "comprehension": "Núñez del Prado trasladó el asentamiento al valle Calchaquí o Quiriquiri. Abastecimiento, violencia y disputas de autoridad intervienen en las explicaciones del cambio.",
+      "expand": "Carmignani ubica este segundo asiento regionalmente al norte del paralelo 27. No identifica una coordenada defendible. Las causas del traslado requieren distinguir lo dicho por los actores de las interpretaciones posteriores.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-barco-iii",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Ciudad del Barco III: volver hacia el Dulce",
+      "date": {
+        "display": "1552",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "El nuevo asiento pasó del valle a los llanos del río Dulce. Las explicaciones sobre una orden peruana y la resistencia calchaquí siguen en discusión.",
+      "comprehension": "El nuevo asiento pasó del valle a los llanos del río Dulce. Las explicaciones sobre una orden peruana y la resistencia calchaquí siguen en discusión.",
+      "expand": "Carmignani no localizó la orden peruana citada por la tradición. Otras lecturas destacan una expulsión por resistencia indígena. Las explicaciones pueden concurrir; no se presenta una causa única ni una ruta reconstruida.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-santiago",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Santiago del Estero: continuidad y disputa",
+      "date": {
+        "display": "1553",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Francisco de Aguirre detuvo a Núñez del Prado, cambió autoridades y trasladó o refundó el asentamiento como Santiago del Estero. El cuarto estado conserva una continuidad histórica discutida con los anteriores.",
+      "comprehension": "Francisco de Aguirre detuvo a Núñez del Prado, cambió autoridades y trasladó o refundó el asentamiento como Santiago del Estero. El cuarto estado conserva una continuidad histórica discutida con los anteriores.",
+      "expand": "Carmignani indica marzo de 1553; Rossi y Banzato dan una fecha anual imprecisa. El 25 de julio es la fecha tradicional y no queda corroborado aquí como día del traslado. La distancia relativa de 1,5 km no permite calcular los sitios de origen y destino.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s04",
@@ -436,6 +770,222 @@
       ]
     },
     {
+      "id": "qc-tucuman",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Tucumán cambia de dependencia",
+      "date": {
+        "display": "1563",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La Gobernación del Tucumán fue separada de Chile y vinculada a Charcas dentro del orden peruano. La disposición del 29 de agosto de 1563 es un cambio administrativo.",
+      "comprehension": "La Gobernación del Tucumán fue separada de Chile y vinculada a Charcas dentro del orden peruano. La disposición del 29 de agosto de 1563 es un cambio administrativo.",
+      "expand": "Santiago y las ciudades posteriores participaron de una organización colonial que convivió con sociedades indígenas, alianzas y resistencias. La jurisdicción declarada no proporciona un perímetro ni prueba control homogéneo.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-ibatin",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "San Miguel estuvo en Ibatín",
+      "date": {
+        "display": "1565",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "San Miguel de Tucumán se estableció primero en Ibatín. Su sitio arqueológico y la ciudad actual corresponden a emplazamientos diferentes.",
+      "comprehension": "San Miguel de Tucumán se estableció primero en Ibatín. Su sitio arqueológico y la ciudad actual corresponden a emplazamientos diferentes.",
+      "expand": "La investigación identifica el parque arqueológico, pero no proporciona una coordenada apta para un pin histórico. El traslado a La Toma se cuenta como otro estado, en 1685. No se afirma un origen expedicionario directo en Santiago sin fuente específica.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-cordoba",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Fundar y trazar Córdoba",
+      "date": {
+        "display": "1573",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "El acto del 6 de julio y la traza del 28 de agosto de 1573 son acciones diferentes. La ciudad colonial formó parte del sistema del Tucumán.",
+      "comprehension": "El acto del 6 de julio y la traza del 28 de agosto de 1573 son acciones diferentes. La ciudad colonial formó parte del sistema del Tucumán.",
+      "expand": "La investigación atribuye la fundación a Jerónimo Luis de Cabrera y distingue dos emplazamientos en la ribera del Suquía. Su relación con Santiago es aquí institucional y regional; el origen preciso de la expedición no queda acreditado por estas fichas.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-red-norte",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Ciudades conectadas, orígenes diferentes",
+      "date": {
+        "display": "1580–1593",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Salta, La Rioja y Jujuy ampliaron la red colonial del Tucumán. Compartir esa organización no significa que todas fueran fundadas por una expedición salida de Santiago.",
+      "comprehension": "Salta, La Rioja y Jujuy ampliaron la red colonial del Tucumán. Compartir esa organización no significa que todas fueran fundadas por una expedición salida de Santiago.",
+      "expand": "Las fichas conservan actores, fechas y reservas de cada fundación. La Rioja y Jujuy mantienen precisión anual. Los intentos anteriores de Jujuy y la alternativa bibliográfica de Salta exigen revisar cada caso. Las sociedades indígenas no desaparecieron con la creación de las ciudades. Buenos Aires fue restablecida por una expedición desde Asunción, según las fichas consultadas: es una procedencia distinta de Santiago.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "cameraContext": {
+        "pointId": "bolivia",
+        "radiusDeg": 27,
+        "label": "Contexto sudamericano",
+        "note": "Ventana regional de orientación; sin extensión jurisdiccional representada."
+      },
+      "id": "qc-gobernaciones",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Río de la Plata y Paraguay",
+      "date": {
+        "display": "1617",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La división de la gobernación rioplatense-paraguaya estableció nuevas dependencias administrativas. La separación no equivale a los límites de Argentina y Paraguay actuales.",
+      "comprehension": "La división de la gobernación rioplatense-paraguaya estableció nuevas dependencias administrativas. La separación no equivale a los límites de Argentina y Paraguay actuales.",
+      "expand": "La cédula original y su aplicación requieren cotejo. Las entidades se vinculan como antecedentes y sucesoras institucionales, sin repartir la superficie del mapa.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Contexto sudamericano documental; no representa extensión jurisdiccional."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-santa-fe-traslado",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Santa Fe también se trasladó",
+      "date": {
+        "display": "1651–1660",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Santa Fe la Vieja, en Cayastá, y la ciudad posterior son dos estados de una historia urbana. La mudanza fue gradual; no se fija un día único.",
+      "comprehension": "Santa Fe la Vieja, en Cayastá, y la ciudad posterior son dos estados de una historia urbana. La mudanza fue gradual; no se fija un día único.",
+      "expand": "La investigación conserva el intervalo 1651–1660 con reservas. Sin coordenadas documentadas de ambos extremos no se dibuja una línea de traslado.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-ibatin-traslado",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "De Ibatín a La Toma",
+      "date": {
+        "display": "1685",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "El traslado de San Miguel de Tucumán a La Toma cambió su emplazamiento. El nombre de la ciudad enlaza dos sitios que no deben confundirse.",
+      "comprehension": "El traslado de San Miguel de Tucumán a La Toma cambió su emplazamiento. El nombre de la ciudad enlaza dos sitios que no deben confundirse.",
+      "expand": "La identificación institucional de Ibatín y la fecha del traslado no autorizan a convertir el centro de la ciudad actual en la ubicación del asentamiento de 1565.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
       "id": "s05",
       "kind": "master",
       "chapterId": "cap-2",
@@ -506,6 +1056,78 @@
           "editorialId": "ordenanza-intendentes-1782"
         }
       ]
+    },
+    {
+      "cameraContext": {
+        "pointId": "bolivia",
+        "radiusDeg": 27,
+        "label": "Contexto sudamericano",
+        "note": "Ventana regional de orientación; sin extensión jurisdiccional representada."
+      },
+      "id": "qc-intendencias",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Un plan de intendencias",
+      "date": {
+        "display": "1782",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La ordenanza diseñó una reorganización administrativa. Las intendencias previstas en 1782 no coinciden por completo con la configuración revisada al año siguiente.",
+      "comprehension": "La ordenanza diseñó una reorganización administrativa. Las intendencias previstas en 1782 no coinciden por completo con la configuración revisada al año siguiente.",
+      "expand": "El plan incluía alternativas para Mendoza, Tucumán y Santa Cruz. La fecha de una norma no prueba la instalación simultánea de todas las autoridades ni una jerarquía idéntica para justicia, guerra y hacienda.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Contexto sudamericano documental; no representa extensión jurisdiccional."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "cameraContext": {
+        "pointId": "bolivia",
+        "radiusDeg": 27,
+        "label": "Contexto sudamericano",
+        "note": "Ventana regional de orientación; sin extensión jurisdiccional representada."
+      },
+      "id": "qc-reforma-intendencias",
+      "kind": "master",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "principal",
+      "title": "Revisar el plan, instalar autoridades",
+      "date": {
+        "display": "1783–1784",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La revisión de agosto de 1783 sustituyó alternativas del plan por Córdoba del Tucumán, Salta del Tucumán y Cochabamba. La instalación local debe distinguirse de la norma.",
+      "comprehension": "La revisión de agosto de 1783 sustituyó alternativas del plan por Córdoba del Tucumán, Salta del Tucumán y Cochabamba. La instalación local debe distinguirse de la norma.",
+      "expand": "Buenos Aires, Paraguay, Potosí, La Paz y Charcas forman parte del contexto de ocho intendencias revisadas, junto con gobiernos especiales. Cuyo cambió de dependencia; no cambió de lugar. No hay polígonos históricos verificados para esta reorganización.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Contexto sudamericano documental; no representa extensión jurisdiccional."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s06",
@@ -701,6 +1323,36 @@
           "date": "1813-05-11"
         }
       ]
+    },
+    {
+      "id": "qc-provincias-revolucion",
+      "kind": "master",
+      "chapterId": "cap-3",
+      "periodId": "gp-3",
+      "tier": "principal",
+      "title": "La Revolución reorganiza jurisdicciones",
+      "date": {
+        "display": "1813–1815",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Cuyo se separó de Córdoba en 1813. En 1814 se dispusieron Entre Ríos y Corrientes, y se reorganizaron Salta y Tucumán. Santa Fe atravesó un proceso de autonomía en 1815.",
+      "comprehension": "Cuyo se separó de Córdoba en 1813. En 1814 se dispusieron Entre Ríos y Corrientes, y se reorganizaron Salta y Tucumán. Santa Fe atravesó un proceso de autonomía en 1815.",
+      "expand": "Las disposiciones conservaron referencias a jurisdicciones heredadas. La inclusión legal de Tarija, Santa María o pueblos de Misiones no equivale al control efectivo ni permite usar límites actuales. Las fichas explican las discrepancias de fecha y los documentos pendientes.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s08",
@@ -918,6 +1570,36 @@
       ]
     },
     {
+      "id": "qc-autonomias",
+      "kind": "master",
+      "chapterId": "cap-4",
+      "periodId": "gp-3",
+      "tier": "principal",
+      "title": "Autonomías con tiempos propios",
+      "date": {
+        "display": "1820–1821",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "Buenos Aires, Córdoba, las provincias de Cuyo, La Rioja, Santiago y Catamarca se organizaron mediante procesos y actos diferentes. No aparecieron simultáneamente con sus límites actuales.",
+      "comprehension": "Buenos Aires, Córdoba, las provincias de Cuyo, La Rioja, Santiago y Catamarca se organizaron mediante procesos y actos diferentes. No aparecieron simultáneamente con sus límites actuales.",
+      "expand": "En Santiago el 27 de abril es una fecha convencional inferida; el acta descrita por Gargaro no inscribe ese día. En San Luis, movimiento y acta son momentos distintos. Las repúblicas de Entre Ríos y Tucumán siguen condicionadas por el cotejo de sus documentos.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
       "id": "s11",
       "kind": "master",
       "chapterId": "cap-4",
@@ -992,6 +1674,36 @@
           "editorialId": "constitucion-1853"
         }
       ]
+    },
+    {
+      "id": "qc-jujuy",
+      "kind": "master",
+      "chapterId": "cap-4",
+      "periodId": "gp-3",
+      "tier": "principal",
+      "title": "Jujuy se separa de Salta",
+      "date": {
+        "display": "1834",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La autonomía jujeña transformó la relación con Salta. La fecha del 18 de noviembre de 1834 no resuelve por sí sola reconocimientos, disputas o límites.",
+      "comprehension": "La autonomía jujeña transformó la relación con Salta. La fecha del 18 de noviembre de 1834 no resuelve por sí sola reconocimientos, disputas o límites.",
+      "expand": "Una entidad provincial puede surgir de otra jurisdicción sin que podamos dibujar su perímetro. El reconocimiento de Salta y la evolución de los litigios requieren documentación adicional.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s12",
@@ -1073,6 +1785,96 @@
           "date": "1865"
         }
       ]
+    },
+    {
+      "id": "qc-estados",
+      "kind": "master",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "principal",
+      "title": "Dos organizaciones, varias jurisdicciones",
+      "date": {
+        "display": "1854–1858",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La Constitución del Estado de Buenos Aires declaró un ámbito territorial distinto de lo efectivamente administrado. En la Confederación, la federalización de Entre Ríos fue una fase institucional.",
+      "comprehension": "La Constitución del Estado de Buenos Aires declaró un ámbito territorial distinto de lo efectivamente administrado. En la Confederación, la federalización de Entre Ríos fue una fase institucional.",
+      "expand": "Entre Ríos no desapareció como provincia. Su desfederalización de 1858 y la situación posterior del distrito de Paraná requieren distinguir identidad provincial y régimen de capital. Colton 1855 se conserva como documento de época, sin convertirlo en frontera.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-reforma-1860",
+      "kind": "master",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "principal",
+      "title": "La reincorporación fue un proceso",
+      "date": {
+        "display": "1860",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La reforma constitucional y la reincorporación pactada de Buenos Aires modificaron la organización política. Los conflictos de 1861 y la organización ejecutiva de 1862 fueron momentos posteriores.",
+      "comprehension": "La reforma constitucional y la reincorporación pactada de Buenos Aires modificaron la organización política. Los conflictos de 1861 y la organización ejecutiva de 1862 fueron momentos posteriores.",
+      "expand": "La continuidad de Buenos Aires como provincia no implica continuidad de una misma relación institucional. Un acuerdo constitucional no demuestra una transformación instantánea del control territorial.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
+    },
+    {
+      "id": "qc-antes-censo",
+      "kind": "master",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "principal",
+      "title": "Organizar, reclamar y contar",
+      "date": {
+        "display": "1862–1869",
+        "precision": "intervalo narrativo documentado"
+      },
+      "lead": "La Ley 28 distinguió territorios nacionales sin entregar una malla completa de límites. La Ley 215 dispuso una ocupación futura. El proyecto de Oroño de 1869 fue una propuesta, no una división vigente.",
+      "comprehension": "La Ley 28 distinguió territorios nacionales sin entregar una malla completa de límites. La Ley 215 dispuso una ocupación futura. El proyecto de Oroño de 1869 fue una propuesta, no una división vigente.",
+      "expand": "En 1869 comienza la secuencia censal del atlas. Sus divisiones estadísticas reconstruidas aportan otra forma de observar el territorio: no resuelven los límites jurídicos ni prueban la ejecución de ocupaciones previstas. Las sociedades indígenas y sus territorios no se extinguen por una declaración legal.",
+      "protagonists": [],
+      "map": {
+        "evidence": "Hechos y relaciones documentales; sin geometría histórica nueva.",
+        "precision": "Sin sitio puntual ni fronteras verificadas.",
+        "camera": "Vista general; sin pin de acontecimiento."
+      },
+      "rights": "Síntesis propia; fuentes en las fichas; ninguna imagen nueva.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "hechos": [],
+      "sourceScene": "6Q-C"
     },
     {
       "id": "s13",
