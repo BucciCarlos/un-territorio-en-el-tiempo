@@ -1,0 +1,52 @@
+{
+  "resultado": "OK",
+  "errores": [],
+  "registros": {
+    "sources": 63,
+    "entities": 48,
+    "events": 37,
+    "relations": 31,
+    "candidates": 15,
+    "layers": 15
+  },
+  "clases": {
+    "B": 6,
+    "C": 7,
+    "D": 2
+  },
+  "geometria_verificada": 0,
+  "pruebas_negativas": {
+    "referencia_rota": true,
+    "aprobacion": true,
+    "fecha": true,
+    "geometria": true
+  },
+  "consultas": {
+    "1500-01-01": [
+      "M01"
+    ],
+    "1563-08-29": [
+      "M03"
+    ],
+    "1782-06-01": [
+      "M06"
+    ],
+    "1783-08-05": [
+      "M07"
+    ],
+    "1814-10-08": [
+      "M08"
+    ],
+    "1820-03-01": [
+      "M10"
+    ],
+    "1858-10-01": [
+      "M13"
+    ],
+    "1869-09-15": [
+      "M15"
+    ]
+  },
+  "archivos_evidencia": 38,
+  "alcance": "Coherencia estructural local; no valida historia ni concede derechos. Disponibilidad remota según estados de consulta, no monitor continuo."
+}
