@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "name": "georreferenciacion-validada-6R",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "sancti-spiritu-1527",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.8070333,
+          -32.4421639
+        ]
+      },
+      "properties": {
+        "event_id": "sancti-spiritu-1527",
+        "historical_name": "Sancti Spiritus / Fuerte Sancti Spiritus",
+        "georef_class": "A",
+        "precision": "coordenada publicada para el área arqueológica, no perímetro ni edificio",
+        "source_ids": [
+          "R4"
+        ],
+        "source_coordinate": "32°26′31.79″ S, 60°48′25.32″ W",
+        "source_datum": "no especificado en artículo consultado",
+        "coordinate_note": "RFC 7946 longitude/latitude; decimal conversion from published DMS",
+        "human_review": "pending",
+        "publicable": false,
+        "warning": "No derivar polígonos ni rutas."
+      }
+    }
+  ]
+}

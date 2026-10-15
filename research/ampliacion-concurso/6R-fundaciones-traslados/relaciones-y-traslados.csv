@@ -1,0 +1,6 @@
+relation_id,origin_id,destination_id,kind,date,evidence,itinerary_documented,map_representation,source_ids,uncertainty,human_review,publicable
+barco-i-to-ii,el-barco-1550,barco-ii-1551,traslado,1551,Carmignani registra paso al valle Calchaquí/Quiriquiri,false,"Secuencia temporal, sin línea",R1,Sitios puntuales desconocidos,pending,false
+barco-ii-to-iii,barco-ii-1551,barco-iii-1552,traslado,1552,Paso del valle a llanos/río Dulce; explicaciones en disputa,false,Escena sucesiva; itinerario desconocido,R1,Orden de Lima no localizada por autora,pending,false
+barco-iii-to-santiago,barco-iii-1552,santiago-del-estero-1553,traslado/refundación,1553,Aguirre muda/refunda; número de asientos varía entre síntesis,false,"Cambio narrativo, sin vector",R1|R2,1.5 km al NO sin puntos fuente,pending,false
+ibatín-to-la-toma-1685,san-miguel-ibatín-1565,tucuman-ibatín-1565,traslado,1685,Turismo oficial identifica Ibatín y traslado a La Toma,false,Dos estados cuando destino se localice,R5,Punto destino pendiente,pending,false
+santa-fe-old-to-current,santa-fe-la-vieja-1573,santa-fe-1573,traslado gradual,1651-1660,Fuente oficial identifica Cayastá y traslado posterior,false,Comparar sitios sin ruta,R7,Intervalo gradual por revisar,pending,false
