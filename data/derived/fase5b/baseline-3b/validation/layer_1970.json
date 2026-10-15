@@ -1,0 +1,4826 @@
+{
+  "year": 1970,
+  "parametros": {
+    "mapshaper": "-i data/derived/_work/inter/orig_1970.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1970.geojson format=geojson precision=0.0001",
+    "intervalo_m": 500,
+    "min_restaurar_km2": 1.0,
+    "degenerada_km2": 0.1,
+    "precision_decimales": 4,
+    "orientacion_exterior": "horaria (d3-geo / shapefile)",
+    "mapshaper_stderr": "[i] Snapped 24787 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1970.geojson"
+  },
+  "entidades_original": 508,
+  "entidades_capa": 508,
+  "entidades_excluidas": 0,
+  "componentes_original": 756,
+  "componentes_capa": 689,
+  "componentes_restaurados": [
+    {
+      "id": "1970-06134",
+      "area_km2": 1.46,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 3.11,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.7,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.42,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.39,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.84,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.55,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.51,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.17,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-06150",
+      "area_km2": 1.48,
+      "recortado_contra_vecinos": false
+    },
+    {
+      "id": "1970-94612",
+      "area_km2": 1.48,
+      "recortado_contra_vecinos": false
+    }
+  ],
+  "componentes_perdidos_menores": {
+    "n": 68,
+    "area_total_km2": 18.678,
+    "mayor_km2": 0.9632
+  },
+  "vertices_capa": 49736,
+  "area_total_original_km2": 3669525.6,
+  "area_total_capa_km2": 3669388.2,
+  "dif_area_total_pct": -0.00374,
+  "unidades_con_dif_area_mayor_5pct": [
+    {
+      "id": "1970-02002",
+      "idx_original": 2,
+      "area_original_km2": 6.527,
+      "area_capa_km2": 6.895,
+      "dif_pct": 5.635,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02004",
+      "idx_original": 4,
+      "area_original_km2": 9.872,
+      "area_capa_km2": 9.156,
+      "dif_pct": -7.249,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02017",
+      "idx_original": 17,
+      "area_original_km2": 9.21,
+      "area_capa_km2": 8.22,
+      "dif_pct": -10.75,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02021",
+      "idx_original": 21,
+      "area_original_km2": 0.728,
+      "area_capa_km2": 0.064,
+      "dif_pct": -91.227,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    }
+  ],
+  "diez_mayores_dif_area_pct": [
+    {
+      "id": "1970-02021",
+      "idx_original": 21,
+      "area_original_km2": 0.728,
+      "area_capa_km2": 0.064,
+      "dif_pct": -91.227,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02017",
+      "idx_original": 17,
+      "area_original_km2": 9.21,
+      "area_capa_km2": 8.22,
+      "dif_pct": -10.75,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02004",
+      "idx_original": 4,
+      "area_original_km2": 9.872,
+      "area_capa_km2": 9.156,
+      "dif_pct": -7.249,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02002",
+      "idx_original": 2,
+      "area_original_km2": 6.527,
+      "area_capa_km2": 6.895,
+      "dif_pct": 5.635,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02012",
+      "idx_original": 12,
+      "area_original_km2": 6.362,
+      "area_capa_km2": 6.061,
+      "dif_pct": -4.741,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02005",
+      "idx_original": 5,
+      "area_original_km2": 11.407,
+      "area_capa_km2": 11.893,
+      "dif_pct": 4.257,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02003",
+      "idx_original": 3,
+      "area_original_km2": 4.924,
+      "area_capa_km2": 4.722,
+      "dif_pct": -4.111,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02008",
+      "idx_original": 8,
+      "area_original_km2": 6.309,
+      "area_capa_km2": 6.561,
+      "dif_pct": 3.995,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02001",
+      "idx_original": 1,
+      "area_original_km2": 14.462,
+      "area_capa_km2": 14.993,
+      "dif_pct": 3.667,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02007",
+      "idx_original": 7,
+      "area_original_km2": 7.246,
+      "area_capa_km2": 7.442,
+      "dif_pct": 2.701,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    }
+  ],
+  "solape_entre_unidades_original": {
+    "area_km2": 0.0,
+    "pares": 0
+  },
+  "solape_entre_unidades_capa": {
+    "area_km2": 0.014,
+    "pares": 1
+  },
+  "geometrias_invalidas_en_capa": [],
+  "bytes_capa": 1131388,
+  "incidencias": [
+    {
+      "tipo": "geometria_reparada_con_make_valid",
+      "id": "1970-06150",
+      "motivo": "tras redondear a 4 decimales: Ring Self-intersection[-62.2628 -38.916]",
+      "area_antes_km2": 10630.299,
+      "area_despues_km2": 10630.299,
+      "tipo_resultado": "GeometryCollection",
+      "detalle": "La geometría de salida era inválida; se reparó explícitamente. El original no se modifica."
+    },
+    {
+      "tipo": "geometria_reparada_con_make_valid",
+      "id": "1970-22252",
+      "motivo": "Self-intersection[-59.1719760766999 -27.1545213612777]",
+      "area_antes_km2": 1039.657,
+      "area_despues_km2": 1039.659,
+      "tipo_resultado": "MultiPolygon",
+      "detalle": "La geometría de salida era inválida; se reparó explícitamente. El original no se modifica."
+    },
+    {
+      "tipo": "geometria_reparada_con_make_valid",
+      "id": "1970-22252",
+      "motivo": "tras redondear a 4 decimales: Too few points in geometry component[-59.1696 -27.1524]",
+      "area_antes_km2": 1039.673,
+      "area_despues_km2": 1039.673,
+      "tipo_resultado": "GeometryCollection",
+      "detalle": "La geometría de salida era inválida; se reparó explícitamente. El original no se modifica."
+    }
+  ],
+  "unidades": [
+    {
+      "id": "1970-94613",
+      "idx_original": 0,
+      "area_original_km2": 888708.243,
+      "area_capa_km2": 888582.842,
+      "dif_pct": -0.014,
+      "componentes_original": 134,
+      "componentes_capa": 134
+    },
+    {
+      "id": "1970-02001",
+      "idx_original": 1,
+      "area_original_km2": 14.462,
+      "area_capa_km2": 14.993,
+      "dif_pct": 3.667,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02002",
+      "idx_original": 2,
+      "area_original_km2": 6.527,
+      "area_capa_km2": 6.895,
+      "dif_pct": 5.635,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02003",
+      "idx_original": 3,
+      "area_original_km2": 4.924,
+      "area_capa_km2": 4.722,
+      "dif_pct": -4.111,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02004",
+      "idx_original": 4,
+      "area_original_km2": 9.872,
+      "area_capa_km2": 9.156,
+      "dif_pct": -7.249,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02005",
+      "idx_original": 5,
+      "area_original_km2": 11.407,
+      "area_capa_km2": 11.893,
+      "dif_pct": 4.257,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02006",
+      "idx_original": 6,
+      "area_original_km2": 5.994,
+      "area_capa_km2": 6.027,
+      "dif_pct": 0.558,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02007",
+      "idx_original": 7,
+      "area_original_km2": 7.246,
+      "area_capa_km2": 7.442,
+      "dif_pct": 2.701,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02008",
+      "idx_original": 8,
+      "area_original_km2": 6.309,
+      "area_capa_km2": 6.561,
+      "dif_pct": 3.995,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02009",
+      "idx_original": 9,
+      "area_original_km2": 17.445,
+      "area_capa_km2": 17.34,
+      "dif_pct": -0.603,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02010",
+      "idx_original": 10,
+      "area_original_km2": 14.033,
+      "area_capa_km2": 13.751,
+      "dif_pct": -2.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02011",
+      "idx_original": 11,
+      "area_original_km2": 7.115,
+      "area_capa_km2": 7.065,
+      "dif_pct": -0.713,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02012",
+      "idx_original": 12,
+      "area_original_km2": 6.362,
+      "area_capa_km2": 6.061,
+      "dif_pct": -4.741,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02013",
+      "idx_original": 13,
+      "area_original_km2": 10.532,
+      "area_capa_km2": 10.637,
+      "dif_pct": 0.999,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02014",
+      "idx_original": 14,
+      "area_original_km2": 10.213,
+      "area_capa_km2": 10.279,
+      "dif_pct": 0.639,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02015",
+      "idx_original": 15,
+      "area_original_km2": 8.242,
+      "area_capa_km2": 8.213,
+      "dif_pct": -0.355,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02016",
+      "idx_original": 16,
+      "area_original_km2": 7.683,
+      "area_capa_km2": 7.573,
+      "dif_pct": -1.432,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02017",
+      "idx_original": 17,
+      "area_original_km2": 9.21,
+      "area_capa_km2": 8.22,
+      "dif_pct": -10.75,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02018",
+      "idx_original": 18,
+      "area_original_km2": 8.776,
+      "area_capa_km2": 8.904,
+      "dif_pct": 1.456,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02019",
+      "idx_original": 19,
+      "area_original_km2": 23.22,
+      "area_capa_km2": 23.352,
+      "dif_pct": 0.571,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02020",
+      "idx_original": 20,
+      "area_original_km2": 8.99,
+      "area_capa_km2": 8.931,
+      "dif_pct": -0.661,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-02021",
+      "idx_original": 21,
+      "area_original_km2": 0.728,
+      "area_capa_km2": 0.064,
+      "dif_pct": -91.227,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06031",
+      "idx_original": 22,
+      "area_original_km2": 5881.538,
+      "area_capa_km2": 5881.876,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06032",
+      "idx_original": 23,
+      "area_original_km2": 1120.824,
+      "area_capa_km2": 1121.89,
+      "dif_pct": 0.095,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06033",
+      "idx_original": 24,
+      "area_original_km2": 129.098,
+      "area_capa_km2": 129.326,
+      "dif_pct": 0.176,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06034",
+      "idx_original": 25,
+      "area_original_km2": 57.205,
+      "area_capa_km2": 57.221,
+      "dif_pct": 0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06035",
+      "idx_original": 26,
+      "area_original_km2": 6752.814,
+      "area_capa_km2": 6756.129,
+      "dif_pct": 0.049,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06036",
+      "idx_original": 27,
+      "area_original_km2": 6531.589,
+      "area_capa_km2": 6532.291,
+      "dif_pct": 0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06037",
+      "idx_original": 28,
+      "area_original_km2": 2282.786,
+      "area_capa_km2": 2285.642,
+      "dif_pct": 0.125,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06038",
+      "idx_original": 29,
+      "area_original_km2": 4124.247,
+      "area_capa_km2": 4125.964,
+      "dif_pct": 0.042,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06039",
+      "idx_original": 30,
+      "area_original_km2": 1528.32,
+      "area_capa_km2": 1531.09,
+      "dif_pct": 0.181,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06040",
+      "idx_original": 31,
+      "area_original_km2": 1241.302,
+      "area_capa_km2": 1240.77,
+      "dif_pct": -0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06041",
+      "idx_original": 32,
+      "area_original_km2": 220.221,
+      "area_capa_km2": 219.466,
+      "dif_pct": -0.343,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06042",
+      "idx_original": 33,
+      "area_original_km2": 145.461,
+      "area_capa_km2": 145.025,
+      "dif_pct": -0.299,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06043",
+      "idx_original": 34,
+      "area_original_km2": 4932.418,
+      "area_capa_km2": 4932.65,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06044",
+      "idx_original": 35,
+      "area_original_km2": 2199.253,
+      "area_capa_km2": 2197.601,
+      "dif_pct": -0.075,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06045",
+      "idx_original": 36,
+      "area_original_km2": 1119.205,
+      "area_capa_km2": 1120.293,
+      "dif_pct": 0.097,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06046",
+      "idx_original": 37,
+      "area_original_km2": 989.479,
+      "area_capa_km2": 991.971,
+      "dif_pct": 0.252,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06047",
+      "idx_original": 38,
+      "area_original_km2": 1185.478,
+      "area_capa_km2": 1186.292,
+      "dif_pct": 0.069,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06048",
+      "idx_original": 39,
+      "area_original_km2": 548.256,
+      "area_capa_km2": 547.308,
+      "dif_pct": -0.173,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06049",
+      "idx_original": 40,
+      "area_original_km2": 2522.349,
+      "area_capa_km2": 2522.067,
+      "dif_pct": -0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06050",
+      "idx_original": 41,
+      "area_original_km2": 3913.676,
+      "area_capa_km2": 3912.462,
+      "dif_pct": -0.031,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06051",
+      "idx_original": 42,
+      "area_original_km2": 1061.922,
+      "area_capa_km2": 1060.95,
+      "dif_pct": -0.092,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06052",
+      "idx_original": 43,
+      "area_original_km2": 3821.268,
+      "area_capa_km2": 3821.955,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06053",
+      "idx_original": 44,
+      "area_original_km2": 2110.668,
+      "area_capa_km2": 2105.444,
+      "dif_pct": -0.248,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06054",
+      "idx_original": 45,
+      "area_original_km2": 994.573,
+      "area_capa_km2": 994.879,
+      "dif_pct": 0.031,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06055",
+      "idx_original": 46,
+      "area_original_km2": 6052.891,
+      "area_capa_km2": 6053.857,
+      "dif_pct": 0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06056",
+      "idx_original": 47,
+      "area_original_km2": 5258.118,
+      "area_capa_km2": 5256.663,
+      "dif_pct": -0.028,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06057",
+      "idx_original": 48,
+      "area_original_km2": 1283.298,
+      "area_capa_km2": 1282.283,
+      "dif_pct": -0.079,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06058",
+      "idx_original": 49,
+      "area_original_km2": 5990.149,
+      "area_capa_km2": 5991.053,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06059",
+      "idx_original": 50,
+      "area_original_km2": 2293.311,
+      "area_capa_km2": 2296.036,
+      "dif_pct": 0.119,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06060",
+      "idx_original": 51,
+      "area_original_km2": 4209.944,
+      "area_capa_km2": 4211.646,
+      "dif_pct": 0.04,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06061",
+      "idx_original": 52,
+      "area_original_km2": 2058.374,
+      "area_capa_km2": 2057.998,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06062",
+      "idx_original": 53,
+      "area_original_km2": 1973.434,
+      "area_capa_km2": 1974.38,
+      "dif_pct": 0.048,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06063",
+      "idx_original": 54,
+      "area_original_km2": 113.198,
+      "area_capa_km2": 112.695,
+      "dif_pct": -0.444,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06064",
+      "idx_original": 55,
+      "area_original_km2": 302.011,
+      "area_capa_km2": 300.7,
+      "dif_pct": -0.434,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06065",
+      "idx_original": 56,
+      "area_original_km2": 383.388,
+      "area_capa_km2": 384.528,
+      "dif_pct": 0.297,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06066",
+      "idx_original": 57,
+      "area_original_km2": 635.009,
+      "area_capa_km2": 635.469,
+      "dif_pct": 0.072,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06067",
+      "idx_original": 58,
+      "area_original_km2": 189.8,
+      "area_capa_km2": 190.787,
+      "dif_pct": 0.52,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06068",
+      "idx_original": 59,
+      "area_original_km2": 1629.45,
+      "area_capa_km2": 1628.784,
+      "dif_pct": -0.041,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06069",
+      "idx_original": 60,
+      "area_original_km2": 3371.837,
+      "area_capa_km2": 3370.741,
+      "dif_pct": -0.033,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06070",
+      "idx_original": 61,
+      "area_original_km2": 1482.244,
+      "area_capa_km2": 1482.299,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06071",
+      "idx_original": 62,
+      "area_original_km2": 1860.649,
+      "area_capa_km2": 1863.138,
+      "dif_pct": 0.134,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06072",
+      "idx_original": 63,
+      "area_original_km2": 2326.613,
+      "area_capa_km2": 2325.729,
+      "dif_pct": -0.038,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06073",
+      "idx_original": 64,
+      "area_original_km2": 4813.245,
+      "area_capa_km2": 4812.633,
+      "dif_pct": -0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06074",
+      "idx_original": 65,
+      "area_original_km2": 746.622,
+      "area_capa_km2": 747.955,
+      "dif_pct": 0.179,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06075",
+      "idx_original": 66,
+      "area_original_km2": 2947.496,
+      "area_capa_km2": 2947.191,
+      "dif_pct": -0.01,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06076",
+      "idx_original": 67,
+      "area_original_km2": 3208.347,
+      "area_capa_km2": 3210.108,
+      "dif_pct": 0.055,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06077",
+      "idx_original": 68,
+      "area_original_km2": 1198.472,
+      "area_capa_km2": 1198.229,
+      "dif_pct": -0.02,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06078",
+      "idx_original": 69,
+      "area_original_km2": 4352.636,
+      "area_capa_km2": 4352.444,
+      "dif_pct": -0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06079",
+      "idx_original": 70,
+      "area_original_km2": 1457.776,
+      "area_capa_km2": 1456.76,
+      "dif_pct": -0.07,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06080",
+      "idx_original": 71,
+      "area_original_km2": 367.357,
+      "area_capa_km2": 367.65,
+      "dif_pct": 0.08,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06081",
+      "idx_original": 72,
+      "area_original_km2": 56.294,
+      "area_capa_km2": 57.03,
+      "dif_pct": 1.307,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06082",
+      "idx_original": 73,
+      "area_original_km2": 208.252,
+      "area_capa_km2": 209.807,
+      "dif_pct": 0.747,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06083",
+      "idx_original": 74,
+      "area_original_km2": 2144.33,
+      "area_capa_km2": 2145.104,
+      "dif_pct": 0.036,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06084",
+      "idx_original": 75,
+      "area_original_km2": 7254.431,
+      "area_capa_km2": 7253.827,
+      "dif_pct": -0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06085",
+      "idx_original": 76,
+      "area_original_km2": 3787.31,
+      "area_capa_km2": 3787.349,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06086",
+      "idx_original": 77,
+      "area_original_km2": 4829.562,
+      "area_capa_km2": 4830.307,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06087",
+      "idx_original": 78,
+      "area_original_km2": 1645.958,
+      "area_capa_km2": 1645.183,
+      "dif_pct": -0.047,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06088",
+      "idx_original": 79,
+      "area_original_km2": 5350.307,
+      "area_capa_km2": 5350.843,
+      "dif_pct": 0.01,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06089",
+      "idx_original": 80,
+      "area_original_km2": 2249.509,
+      "area_capa_km2": 2250.392,
+      "dif_pct": 0.039,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06090",
+      "idx_original": 81,
+      "area_original_km2": 50.383,
+      "area_capa_km2": 51.122,
+      "dif_pct": 1.466,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06091",
+      "idx_original": 82,
+      "area_original_km2": 895.186,
+      "area_capa_km2": 895.053,
+      "dif_pct": -0.015,
+      "componentes_original": 2,
+      "componentes_capa": 2
+    },
+    {
+      "id": "1970-06092",
+      "idx_original": 83,
+      "area_original_km2": 3450.63,
+      "area_capa_km2": 3450.105,
+      "dif_pct": -0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06093",
+      "idx_original": 84,
+      "area_original_km2": 3343.383,
+      "area_capa_km2": 3342.856,
+      "dif_pct": -0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06094",
+      "idx_original": 85,
+      "area_original_km2": 1603.795,
+      "area_capa_km2": 1603.47,
+      "dif_pct": -0.02,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06095",
+      "idx_original": 86,
+      "area_original_km2": 5782.546,
+      "area_capa_km2": 5783.258,
+      "dif_pct": 0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06096",
+      "idx_original": 87,
+      "area_original_km2": 4719.962,
+      "area_capa_km2": 4718.505,
+      "dif_pct": -0.031,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06097",
+      "idx_original": 88,
+      "area_original_km2": 1726.783,
+      "area_capa_km2": 1728.052,
+      "dif_pct": 0.073,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06098",
+      "idx_original": 89,
+      "area_original_km2": 88.672,
+      "area_capa_km2": 88.875,
+      "dif_pct": 0.229,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06099",
+      "idx_original": 90,
+      "area_original_km2": 769.077,
+      "area_capa_km2": 768.813,
+      "dif_pct": -0.034,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06100",
+      "idx_original": 91,
+      "area_original_km2": 3458.233,
+      "area_capa_km2": 3457.448,
+      "dif_pct": -0.023,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06101",
+      "idx_original": 92,
+      "area_original_km2": 2601.008,
+      "area_capa_km2": 2600.542,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06102",
+      "idx_original": 93,
+      "area_original_km2": 3087.837,
+      "area_capa_km2": 3089.382,
+      "dif_pct": 0.05,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06103",
+      "idx_original": 94,
+      "area_original_km2": 425.873,
+      "area_capa_km2": 425.154,
+      "dif_pct": -0.169,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06104",
+      "idx_original": 95,
+      "area_original_km2": 328.025,
+      "area_capa_km2": 327.14,
+      "dif_pct": -0.27,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06105",
+      "idx_original": 96,
+      "area_original_km2": 1049.121,
+      "area_capa_km2": 1048.948,
+      "dif_pct": -0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06106",
+      "idx_original": 97,
+      "area_original_km2": 174.56,
+      "area_capa_km2": 175.485,
+      "dif_pct": 0.53,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06107",
+      "idx_original": 98,
+      "area_original_km2": 1870.709,
+      "area_capa_km2": 1867.776,
+      "dif_pct": -0.157,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06108",
+      "idx_original": 99,
+      "area_original_km2": 185.499,
+      "area_capa_km2": 185.779,
+      "dif_pct": 0.151,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06109",
+      "idx_original": 100,
+      "area_original_km2": 128.255,
+      "area_capa_km2": 127.359,
+      "dif_pct": -0.699,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06110",
+      "idx_original": 101,
+      "area_original_km2": 1618.526,
+      "area_capa_km2": 1615.831,
+      "dif_pct": -0.167,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06111",
+      "idx_original": 102,
+      "area_original_km2": 4559.083,
+      "area_capa_km2": 4561.294,
+      "dif_pct": 0.049,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06112",
+      "idx_original": 103,
+      "area_original_km2": 4287.189,
+      "area_capa_km2": 4287.248,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06113",
+      "idx_original": 104,
+      "area_original_km2": 7654.472,
+      "area_capa_km2": 7654.444,
+      "dif_pct": -0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06114",
+      "idx_original": 105,
+      "area_original_km2": 13653.322,
+      "area_capa_km2": 13652.355,
+      "dif_pct": -0.007,
+      "componentes_original": 13,
+      "componentes_capa": 12
+    },
+    {
+      "id": "1970-06115",
+      "idx_original": 106,
+      "area_original_km2": 4523.903,
+      "area_capa_km2": 4524.496,
+      "dif_pct": 0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06116",
+      "idx_original": 107,
+      "area_original_km2": 3081.15,
+      "area_capa_km2": 3081.277,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06117",
+      "idx_original": 108,
+      "area_original_km2": 3006.0,
+      "area_capa_km2": 3003.689,
+      "dif_pct": -0.077,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06118",
+      "idx_original": 109,
+      "area_original_km2": 3454.872,
+      "area_capa_km2": 3458.055,
+      "dif_pct": 0.092,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06119",
+      "idx_original": 110,
+      "area_original_km2": 374.035,
+      "area_capa_km2": 372.16,
+      "dif_pct": -0.501,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06120",
+      "idx_original": 111,
+      "area_original_km2": 6370.737,
+      "area_capa_km2": 6371.662,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06121",
+      "idx_original": 112,
+      "area_original_km2": 92.004,
+      "area_capa_km2": 91.695,
+      "dif_pct": -0.337,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06122",
+      "idx_original": 113,
+      "area_original_km2": 1053.994,
+      "area_capa_km2": 1052.566,
+      "dif_pct": -0.135,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06123",
+      "idx_original": 114,
+      "area_original_km2": 4312.734,
+      "area_capa_km2": 4310.887,
+      "dif_pct": -0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06124",
+      "idx_original": 115,
+      "area_original_km2": 3968.046,
+      "area_capa_km2": 3967.287,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06125",
+      "idx_original": 116,
+      "area_original_km2": 2059.71,
+      "area_capa_km2": 2059.639,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06126",
+      "idx_original": 117,
+      "area_original_km2": 1554.428,
+      "area_capa_km2": 1554.514,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06127",
+      "idx_original": 118,
+      "area_original_km2": 3539.168,
+      "area_capa_km2": 3537.546,
+      "dif_pct": -0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06128",
+      "idx_original": 119,
+      "area_original_km2": 2710.958,
+      "area_capa_km2": 2709.959,
+      "dif_pct": -0.037,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06129",
+      "idx_original": 120,
+      "area_original_km2": 1612.371,
+      "area_capa_km2": 1612.858,
+      "dif_pct": 0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06130",
+      "idx_original": 121,
+      "area_original_km2": 797.318,
+      "area_capa_km2": 798.122,
+      "dif_pct": 0.101,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06131",
+      "idx_original": 122,
+      "area_original_km2": 1127.699,
+      "area_capa_km2": 1127.004,
+      "dif_pct": -0.062,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06132",
+      "idx_original": 123,
+      "area_original_km2": 863.39,
+      "area_capa_km2": 863.248,
+      "dif_pct": -0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06133",
+      "idx_original": 124,
+      "area_original_km2": 3003.656,
+      "area_capa_km2": 3002.563,
+      "dif_pct": -0.036,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06134",
+      "idx_original": 125,
+      "area_original_km2": 1000.028,
+      "area_capa_km2": 987.379,
+      "dif_pct": -1.265,
+      "componentes_original": 25,
+      "componentes_capa": 8
+    },
+    {
+      "id": "1970-06135",
+      "idx_original": 126,
+      "area_original_km2": 52.244,
+      "area_capa_km2": 51.864,
+      "dif_pct": -0.728,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06136",
+      "idx_original": 127,
+      "area_original_km2": 674.182,
+      "area_capa_km2": 673.305,
+      "dif_pct": -0.13,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06137",
+      "idx_original": 128,
+      "area_original_km2": 1358.075,
+      "area_capa_km2": 1358.119,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06138",
+      "idx_original": 129,
+      "area_original_km2": 754.681,
+      "area_capa_km2": 751.96,
+      "dif_pct": -0.361,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06139",
+      "idx_original": 130,
+      "area_original_km2": 942.048,
+      "area_capa_km2": 941.585,
+      "dif_pct": -0.049,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06140",
+      "idx_original": 131,
+      "area_original_km2": 4853.365,
+      "area_capa_km2": 4850.027,
+      "dif_pct": -0.069,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06141",
+      "idx_original": 132,
+      "area_original_km2": 4164.529,
+      "area_capa_km2": 4165.293,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06142",
+      "idx_original": 133,
+      "area_original_km2": 396.275,
+      "area_capa_km2": 393.051,
+      "dif_pct": -0.814,
+      "componentes_original": 9,
+      "componentes_capa": 2
+    },
+    {
+      "id": "1970-06143",
+      "idx_original": 134,
+      "area_original_km2": 1333.148,
+      "area_capa_km2": 1332.715,
+      "dif_pct": -0.033,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06144",
+      "idx_original": 135,
+      "area_original_km2": 4154.84,
+      "area_capa_km2": 4151.893,
+      "dif_pct": -0.071,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06145",
+      "idx_original": 136,
+      "area_original_km2": 5503.116,
+      "area_capa_km2": 5504.092,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06146",
+      "idx_original": 137,
+      "area_original_km2": 5924.487,
+      "area_capa_km2": 5926.903,
+      "dif_pct": 0.041,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06147",
+      "idx_original": 138,
+      "area_original_km2": 45.407,
+      "area_capa_km2": 45.224,
+      "dif_pct": -0.403,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06148",
+      "idx_original": 139,
+      "area_original_km2": 4779.783,
+      "area_capa_km2": 4781.203,
+      "dif_pct": 0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06149",
+      "idx_original": 140,
+      "area_original_km2": 34.481,
+      "area_capa_km2": 34.688,
+      "dif_pct": 0.601,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-06150",
+      "idx_original": 141,
+      "area_original_km2": 10645.405,
+      "area_capa_km2": 10630.299,
+      "dif_pct": -0.142,
+      "componentes_original": 37,
+      "componentes_capa": 26
+    },
+    {
+      "id": "1970-06151",
+      "idx_original": 142,
+      "area_original_km2": 1185.619,
+      "area_capa_km2": 1184.968,
+      "dif_pct": -0.055,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10161",
+      "idx_original": 143,
+      "area_original_km2": 1819.645,
+      "area_capa_km2": 1824.226,
+      "dif_pct": 0.252,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10162",
+      "idx_original": 144,
+      "area_original_km2": 1972.89,
+      "area_capa_km2": 1974.804,
+      "dif_pct": 0.097,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10163",
+      "idx_original": 145,
+      "area_original_km2": 5468.051,
+      "area_capa_km2": 5466.632,
+      "dif_pct": -0.026,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10164",
+      "idx_original": 146,
+      "area_original_km2": 28106.846,
+      "area_capa_km2": 28107.692,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10165",
+      "idx_original": 147,
+      "area_original_km2": 12565.774,
+      "area_capa_km2": 12571.517,
+      "dif_pct": 0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10166",
+      "idx_original": 148,
+      "area_original_km2": 4313.948,
+      "area_capa_km2": 4315.407,
+      "dif_pct": 0.034,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10167",
+      "idx_original": 149,
+      "area_original_km2": 399.636,
+      "area_capa_km2": 397.844,
+      "dif_pct": -0.448,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10168",
+      "idx_original": 150,
+      "area_original_km2": 1911.347,
+      "area_capa_km2": 1912.248,
+      "dif_pct": 0.047,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10169",
+      "idx_original": 151,
+      "area_original_km2": 185.612,
+      "area_capa_km2": 183.951,
+      "dif_pct": -0.895,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10170",
+      "idx_original": 152,
+      "area_original_km2": 9226.553,
+      "area_capa_km2": 9225.318,
+      "dif_pct": -0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10171",
+      "idx_original": 153,
+      "area_original_km2": 983.402,
+      "area_capa_km2": 982.792,
+      "dif_pct": -0.062,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10172",
+      "idx_original": 154,
+      "area_original_km2": 4999.838,
+      "area_capa_km2": 4998.249,
+      "dif_pct": -0.032,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10173",
+      "idx_original": 155,
+      "area_original_km2": 5495.067,
+      "area_capa_km2": 5494.572,
+      "dif_pct": -0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10174",
+      "idx_original": 156,
+      "area_original_km2": 1591.219,
+      "area_capa_km2": 1590.226,
+      "dif_pct": -0.062,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10175",
+      "idx_original": 157,
+      "area_original_km2": 22771.174,
+      "area_capa_km2": 22767.044,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-10176",
+      "idx_original": 158,
+      "area_original_km2": 612.598,
+      "area_capa_km2": 612.933,
+      "dif_pct": 0.055,
+      "componentes_original": 2,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14181",
+      "idx_original": 159,
+      "area_original_km2": 4672.343,
+      "area_capa_km2": 4671.468,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14182",
+      "idx_original": 160,
+      "area_original_km2": 573.041,
+      "area_capa_km2": 574.671,
+      "dif_pct": 0.284,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14183",
+      "idx_original": 161,
+      "area_original_km2": 2347.168,
+      "area_capa_km2": 2348.648,
+      "dif_pct": 0.063,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14184",
+      "idx_original": 162,
+      "area_original_km2": 6839.125,
+      "area_capa_km2": 6838.689,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14185",
+      "idx_original": 163,
+      "area_original_km2": 12629.75,
+      "area_capa_km2": 12633.508,
+      "dif_pct": 0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14186",
+      "idx_original": 164,
+      "area_original_km2": 4990.456,
+      "area_capa_km2": 4990.193,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14187",
+      "idx_original": 165,
+      "area_original_km2": 5059.727,
+      "area_capa_km2": 5060.242,
+      "dif_pct": 0.01,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14188",
+      "idx_original": 166,
+      "area_original_km2": 7927.867,
+      "area_capa_km2": 7926.396,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14189",
+      "idx_original": 167,
+      "area_original_km2": 9185.922,
+      "area_capa_km2": 9189.099,
+      "dif_pct": 0.035,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14190",
+      "idx_original": 168,
+      "area_original_km2": 3574.646,
+      "area_capa_km2": 3573.985,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14191",
+      "idx_original": 169,
+      "area_original_km2": 3045.03,
+      "area_capa_km2": 3044.436,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14192",
+      "idx_original": 170,
+      "area_original_km2": 8240.817,
+      "area_capa_km2": 8239.755,
+      "dif_pct": -0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14193",
+      "idx_original": 171,
+      "area_original_km2": 2469.692,
+      "area_capa_km2": 2467.658,
+      "dif_pct": -0.082,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14194",
+      "idx_original": 172,
+      "area_original_km2": 18569.522,
+      "area_capa_km2": 18570.651,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14195",
+      "idx_original": 173,
+      "area_original_km2": 6756.087,
+      "area_capa_km2": 6756.295,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14196",
+      "idx_original": 174,
+      "area_original_km2": 6857.018,
+      "area_capa_km2": 6856.246,
+      "dif_pct": -0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14197",
+      "idx_original": 175,
+      "area_original_km2": 5159.755,
+      "area_capa_km2": 5155.392,
+      "dif_pct": -0.085,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14198",
+      "idx_original": 176,
+      "area_original_km2": 3391.712,
+      "area_capa_km2": 3394.713,
+      "dif_pct": 0.088,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14199",
+      "idx_original": 177,
+      "area_original_km2": 1547.198,
+      "area_capa_km2": 1545.123,
+      "dif_pct": -0.134,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14200",
+      "idx_original": 178,
+      "area_original_km2": 15573.339,
+      "area_capa_km2": 15572.688,
+      "dif_pct": -0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14201",
+      "idx_original": 179,
+      "area_original_km2": 3241.025,
+      "area_capa_km2": 3241.209,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14202",
+      "idx_original": 180,
+      "area_original_km2": 3273.36,
+      "area_capa_km2": 3273.365,
+      "dif_pct": 0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14203",
+      "idx_original": 181,
+      "area_original_km2": 5141.564,
+      "area_capa_km2": 5145.335,
+      "dif_pct": 0.073,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14204",
+      "idx_original": 182,
+      "area_original_km2": 3048.57,
+      "area_capa_km2": 3048.01,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14205",
+      "idx_original": 183,
+      "area_original_km2": 9713.705,
+      "area_capa_km2": 9714.322,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-14206",
+      "idx_original": 184,
+      "area_original_km2": 10900.366,
+      "area_capa_km2": 10900.998,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18211",
+      "idx_original": 185,
+      "area_original_km2": 1752.462,
+      "area_capa_km2": 1753.509,
+      "dif_pct": 0.06,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18212",
+      "idx_original": 186,
+      "area_original_km2": 891.752,
+      "area_capa_km2": 889.617,
+      "dif_pct": -0.239,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18213",
+      "idx_original": 187,
+      "area_original_km2": 556.551,
+      "area_capa_km2": 556.651,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18214",
+      "idx_original": 188,
+      "area_original_km2": 5281.599,
+      "area_capa_km2": 5280.174,
+      "dif_pct": -0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18215",
+      "idx_original": 189,
+      "area_original_km2": 8317.931,
+      "area_capa_km2": 8317.174,
+      "dif_pct": -0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18216",
+      "idx_original": 190,
+      "area_original_km2": 1960.528,
+      "area_capa_km2": 1954.675,
+      "dif_pct": -0.299,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18217",
+      "idx_original": 191,
+      "area_original_km2": 3893.278,
+      "area_capa_km2": 3892.164,
+      "dif_pct": -0.029,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18218",
+      "idx_original": 192,
+      "area_original_km2": 1940.139,
+      "area_capa_km2": 1938.806,
+      "dif_pct": -0.069,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18219",
+      "idx_original": 193,
+      "area_original_km2": 2601.131,
+      "area_capa_km2": 2602.629,
+      "dif_pct": 0.058,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18220",
+      "idx_original": 194,
+      "area_original_km2": 4792.712,
+      "area_capa_km2": 4797.03,
+      "dif_pct": 0.09,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18221",
+      "idx_original": 195,
+      "area_original_km2": 876.121,
+      "area_capa_km2": 875.315,
+      "dif_pct": -0.092,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18222",
+      "idx_original": 196,
+      "area_original_km2": 9775.163,
+      "area_capa_km2": 9772.671,
+      "dif_pct": -0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18223",
+      "idx_original": 197,
+      "area_original_km2": 1530.734,
+      "area_capa_km2": 1527.695,
+      "dif_pct": -0.199,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18224",
+      "idx_original": 198,
+      "area_original_km2": 998.564,
+      "area_capa_km2": 1000.361,
+      "dif_pct": 0.18,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18225",
+      "idx_original": 199,
+      "area_original_km2": 9744.497,
+      "area_capa_km2": 9748.147,
+      "dif_pct": 0.037,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18226",
+      "idx_original": 200,
+      "area_original_km2": 2710.518,
+      "area_capa_km2": 2709.844,
+      "dif_pct": -0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18227",
+      "idx_original": 201,
+      "area_original_km2": 4896.257,
+      "area_capa_km2": 4898.384,
+      "dif_pct": 0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18228",
+      "idx_original": 202,
+      "area_original_km2": 1919.591,
+      "area_capa_km2": 1923.637,
+      "dif_pct": 0.211,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18229",
+      "idx_original": 203,
+      "area_original_km2": 610.438,
+      "area_capa_km2": 610.63,
+      "dif_pct": 0.032,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18230",
+      "idx_original": 204,
+      "area_original_km2": 2578.576,
+      "area_capa_km2": 2580.597,
+      "dif_pct": 0.078,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18231",
+      "idx_original": 205,
+      "area_original_km2": 6650.348,
+      "area_capa_km2": 6650.821,
+      "dif_pct": 0.007,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18232",
+      "idx_original": 206,
+      "area_original_km2": 3063.725,
+      "area_capa_km2": 3063.034,
+      "dif_pct": -0.023,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18233",
+      "idx_original": 207,
+      "area_original_km2": 2427.646,
+      "area_capa_km2": 2425.054,
+      "dif_pct": -0.107,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18234",
+      "idx_original": 208,
+      "area_original_km2": 7003.805,
+      "area_capa_km2": 7003.679,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-18235",
+      "idx_original": 209,
+      "area_original_km2": 2491.695,
+      "area_capa_km2": 2494.6,
+      "dif_pct": 0.117,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22241",
+      "idx_original": 210,
+      "area_original_km2": 17668.0,
+      "area_capa_km2": 17667.357,
+      "dif_pct": -0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22242",
+      "idx_original": 211,
+      "area_original_km2": 2558.792,
+      "area_capa_km2": 2557.641,
+      "dif_pct": -0.045,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22243",
+      "idx_original": 212,
+      "area_original_km2": 1569.943,
+      "area_capa_km2": 1570.621,
+      "dif_pct": 0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22244",
+      "idx_original": 213,
+      "area_original_km2": 1504.661,
+      "area_capa_km2": 1505.295,
+      "dif_pct": 0.042,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22245",
+      "idx_original": 214,
+      "area_original_km2": 1527.551,
+      "area_capa_km2": 1528.591,
+      "dif_pct": 0.068,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22246",
+      "idx_original": 215,
+      "area_original_km2": 3689.378,
+      "area_capa_km2": 3687.664,
+      "dif_pct": -0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22247",
+      "idx_original": 216,
+      "area_original_km2": 2862.562,
+      "area_capa_km2": 2862.679,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22248",
+      "idx_original": 217,
+      "area_original_km2": 1303.157,
+      "area_capa_km2": 1302.435,
+      "dif_pct": -0.055,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22249",
+      "idx_original": 218,
+      "area_original_km2": 1527.757,
+      "area_capa_km2": 1527.818,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22250",
+      "idx_original": 219,
+      "area_original_km2": 25826.47,
+      "area_capa_km2": 25828.489,
+      "dif_pct": 0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22251",
+      "idx_original": 220,
+      "area_original_km2": 1922.511,
+      "area_capa_km2": 1922.154,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22252",
+      "idx_original": 221,
+      "area_original_km2": 1039.488,
+      "area_capa_km2": 1039.673,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22253",
+      "idx_original": 222,
+      "area_original_km2": 7222.884,
+      "area_capa_km2": 7226.87,
+      "dif_pct": 0.055,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22254",
+      "idx_original": 223,
+      "area_original_km2": 2915.625,
+      "area_capa_km2": 2915.995,
+      "dif_pct": 0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22255",
+      "idx_original": 224,
+      "area_original_km2": 3705.358,
+      "area_capa_km2": 3703.947,
+      "dif_pct": -0.038,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22256",
+      "idx_original": 225,
+      "area_original_km2": 2153.489,
+      "area_capa_km2": 2153.557,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22257",
+      "idx_original": 226,
+      "area_original_km2": 2250.572,
+      "area_capa_km2": 2251.245,
+      "dif_pct": 0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22258",
+      "idx_original": 227,
+      "area_original_km2": 1276.469,
+      "area_capa_km2": 1274.111,
+      "dif_pct": -0.185,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22259",
+      "idx_original": 228,
+      "area_original_km2": 1563.948,
+      "area_capa_km2": 1564.473,
+      "dif_pct": 0.034,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22260",
+      "idx_original": 229,
+      "area_original_km2": 3542.617,
+      "area_capa_km2": 3543.701,
+      "dif_pct": 0.031,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22261",
+      "idx_original": 230,
+      "area_original_km2": 2144.419,
+      "area_capa_km2": 2144.184,
+      "dif_pct": -0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22262",
+      "idx_original": 231,
+      "area_original_km2": 1647.907,
+      "area_capa_km2": 1647.665,
+      "dif_pct": -0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22263",
+      "idx_original": 232,
+      "area_original_km2": 5992.974,
+      "area_capa_km2": 5993.299,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-22264",
+      "idx_original": 233,
+      "area_original_km2": 2372.051,
+      "area_capa_km2": 2371.71,
+      "dif_pct": -0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26271",
+      "idx_original": 234,
+      "area_original_km2": 12838.587,
+      "area_capa_km2": 12845.495,
+      "dif_pct": 0.054,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26272",
+      "idx_original": 235,
+      "area_original_km2": 16296.258,
+      "area_capa_km2": 16296.385,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26273",
+      "idx_original": 236,
+      "area_original_km2": 14289.484,
+      "area_capa_km2": 14295.214,
+      "dif_pct": 0.04,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26274",
+      "idx_original": 237,
+      "area_original_km2": 15877.968,
+      "area_capa_km2": 15885.181,
+      "dif_pct": 0.045,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26275",
+      "idx_original": 238,
+      "area_original_km2": 9205.226,
+      "area_capa_km2": 9202.813,
+      "dif_pct": -0.026,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26276",
+      "idx_original": 239,
+      "area_original_km2": 11609.256,
+      "area_capa_km2": 11608.853,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26277",
+      "idx_original": 240,
+      "area_original_km2": 15949.938,
+      "area_capa_km2": 15949.993,
+      "dif_pct": 0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26278",
+      "idx_original": 241,
+      "area_original_km2": 14784.093,
+      "area_capa_km2": 14786.924,
+      "dif_pct": 0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26279",
+      "idx_original": 242,
+      "area_original_km2": 15625.998,
+      "area_capa_km2": 15625.238,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26280",
+      "idx_original": 243,
+      "area_original_km2": 22184.616,
+      "area_capa_km2": 22184.154,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26281",
+      "idx_original": 244,
+      "area_original_km2": 4160.71,
+      "area_capa_km2": 4163.45,
+      "dif_pct": 0.066,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26282",
+      "idx_original": 245,
+      "area_original_km2": 22878.267,
+      "area_capa_km2": 22878.772,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26283",
+      "idx_original": 246,
+      "area_original_km2": 14615.944,
+      "area_capa_km2": 14617.98,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26284",
+      "idx_original": 247,
+      "area_original_km2": 14570.417,
+      "area_capa_km2": 14568.234,
+      "dif_pct": -0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-26285",
+      "idx_original": 248,
+      "area_original_km2": 19274.681,
+      "area_capa_km2": 19274.321,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30291",
+      "idx_original": 249,
+      "area_original_km2": 3406.468,
+      "area_capa_km2": 3403.969,
+      "dif_pct": -0.073,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30292",
+      "idx_original": 250,
+      "area_original_km2": 5153.084,
+      "area_capa_km2": 5154.5,
+      "dif_pct": 0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30293",
+      "idx_original": 251,
+      "area_original_km2": 8797.452,
+      "area_capa_km2": 8797.4,
+      "dif_pct": -0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30294",
+      "idx_original": 252,
+      "area_original_km2": 2676.406,
+      "area_capa_km2": 2678.522,
+      "dif_pct": 0.079,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30295",
+      "idx_original": 253,
+      "area_original_km2": 3729.285,
+      "area_capa_km2": 3732.267,
+      "dif_pct": 0.08,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30296",
+      "idx_original": 254,
+      "area_original_km2": 3178.023,
+      "area_capa_km2": 3179.26,
+      "dif_pct": 0.039,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30297",
+      "idx_original": 255,
+      "area_original_km2": 6579.288,
+      "area_capa_km2": 6574.075,
+      "dif_pct": -0.079,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30298",
+      "idx_original": 256,
+      "area_original_km2": 12501.707,
+      "area_capa_km2": 12500.013,
+      "dif_pct": -0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30299",
+      "idx_original": 257,
+      "area_original_km2": 6665.305,
+      "area_capa_km2": 6662.0,
+      "dif_pct": -0.05,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30300",
+      "idx_original": 258,
+      "area_original_km2": 4375.904,
+      "area_capa_km2": 4377.918,
+      "dif_pct": 0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30301",
+      "idx_original": 259,
+      "area_original_km2": 5097.827,
+      "area_capa_km2": 5098.559,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30302",
+      "idx_original": 260,
+      "area_original_km2": 2643.89,
+      "area_capa_km2": 2641.954,
+      "dif_pct": -0.073,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30303",
+      "idx_original": 261,
+      "area_original_km2": 6647.912,
+      "area_capa_km2": 6649.643,
+      "dif_pct": 0.026,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-30304",
+      "idx_original": 262,
+      "area_original_km2": 6962.268,
+      "area_capa_km2": 6962.632,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34311",
+      "idx_original": 263,
+      "area_original_km2": 13908.32,
+      "area_capa_km2": 13910.003,
+      "dif_pct": 0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34312",
+      "idx_original": 264,
+      "area_original_km2": 6507.98,
+      "area_capa_km2": 6508.968,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34313",
+      "idx_original": 265,
+      "area_original_km2": 3526.776,
+      "area_capa_km2": 3532.022,
+      "dif_pct": 0.149,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34314",
+      "idx_original": 266,
+      "area_original_km2": 4065.928,
+      "area_capa_km2": 4066.099,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34315",
+      "idx_original": 267,
+      "area_original_km2": 26227.486,
+      "area_capa_km2": 26220.036,
+      "dif_pct": -0.028,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34316",
+      "idx_original": 268,
+      "area_original_km2": 3427.674,
+      "area_capa_km2": 3429.714,
+      "dif_pct": 0.06,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34317",
+      "idx_original": 269,
+      "area_original_km2": 5325.284,
+      "area_capa_km2": 5321.424,
+      "dif_pct": -0.072,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34318",
+      "idx_original": 270,
+      "area_original_km2": 8613.045,
+      "area_capa_km2": 8608.885,
+      "dif_pct": -0.048,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-34319",
+      "idx_original": 271,
+      "area_original_km2": 3886.424,
+      "area_capa_km2": 3889.062,
+      "dif_pct": 0.068,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38321",
+      "idx_original": 272,
+      "area_original_km2": 2606.628,
+      "area_capa_km2": 2606.015,
+      "dif_pct": -0.024,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38322",
+      "idx_original": 273,
+      "area_original_km2": 7187.803,
+      "area_capa_km2": 7184.281,
+      "dif_pct": -0.049,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38323",
+      "idx_original": 274,
+      "area_original_km2": 909.413,
+      "area_capa_km2": 908.35,
+      "dif_pct": -0.117,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38324",
+      "idx_original": 275,
+      "area_original_km2": 3531.195,
+      "area_capa_km2": 3531.699,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38325",
+      "idx_original": 276,
+      "area_original_km2": 2892.7,
+      "area_capa_km2": 2892.832,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38326",
+      "idx_original": 277,
+      "area_original_km2": 6173.223,
+      "area_capa_km2": 6173.787,
+      "dif_pct": 0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38327",
+      "idx_original": 278,
+      "area_original_km2": 691.752,
+      "area_capa_km2": 695.57,
+      "dif_pct": 0.552,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38328",
+      "idx_original": 279,
+      "area_original_km2": 2047.501,
+      "area_capa_km2": 2045.047,
+      "dif_pct": -0.12,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38329",
+      "idx_original": 280,
+      "area_original_km2": 4420.472,
+      "area_capa_km2": 4424.143,
+      "dif_pct": 0.083,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38330",
+      "idx_original": 281,
+      "area_original_km2": 2946.02,
+      "area_capa_km2": 2943.554,
+      "dif_pct": -0.084,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38331",
+      "idx_original": 282,
+      "area_original_km2": 10210.131,
+      "area_capa_km2": 10212.349,
+      "dif_pct": 0.022,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38332",
+      "idx_original": 283,
+      "area_original_km2": 2120.125,
+      "area_capa_km2": 2121.018,
+      "dif_pct": 0.042,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38333",
+      "idx_original": 284,
+      "area_original_km2": 3336.285,
+      "area_capa_km2": 3339.161,
+      "dif_pct": 0.086,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38334",
+      "idx_original": 285,
+      "area_original_km2": 1213.386,
+      "area_capa_km2": 1211.965,
+      "dif_pct": -0.117,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-38335",
+      "idx_original": 286,
+      "area_original_km2": 3021.915,
+      "area_capa_km2": 3022.353,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42341",
+      "idx_original": 287,
+      "area_original_km2": 3509.547,
+      "area_capa_km2": 3509.586,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42342",
+      "idx_original": 288,
+      "area_original_km2": 9110.956,
+      "area_capa_km2": 9110.507,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42343",
+      "idx_original": 289,
+      "area_original_km2": 2553.542,
+      "area_capa_km2": 2552.845,
+      "dif_pct": -0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42344",
+      "idx_original": 290,
+      "area_original_km2": 2480.975,
+      "area_capa_km2": 2480.798,
+      "dif_pct": -0.007,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42345",
+      "idx_original": 291,
+      "area_original_km2": 5214.52,
+      "area_capa_km2": 5214.713,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42346",
+      "idx_original": 292,
+      "area_original_km2": 13494.218,
+      "area_capa_km2": 13495.321,
+      "dif_pct": 0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42347",
+      "idx_original": 293,
+      "area_original_km2": 8634.144,
+      "area_capa_km2": 8634.571,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42348",
+      "idx_original": 294,
+      "area_original_km2": 2502.265,
+      "area_capa_km2": 2502.258,
+      "dif_pct": -0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42349",
+      "idx_original": 295,
+      "area_original_km2": 9094.982,
+      "area_capa_km2": 9094.458,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42350",
+      "idx_original": 296,
+      "area_original_km2": 3541.752,
+      "area_capa_km2": 3541.586,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42351",
+      "idx_original": 297,
+      "area_original_km2": 5972.433,
+      "area_capa_km2": 5973.067,
+      "dif_pct": 0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42352",
+      "idx_original": 298,
+      "area_original_km2": 9163.379,
+      "area_capa_km2": 9163.893,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42353",
+      "idx_original": 299,
+      "area_original_km2": 12409.853,
+      "area_capa_km2": 12410.067,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42354",
+      "idx_original": 300,
+      "area_original_km2": 9924.641,
+      "area_capa_km2": 9924.669,
+      "dif_pct": 0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42355",
+      "idx_original": 301,
+      "area_original_km2": 2503.294,
+      "area_capa_km2": 2503.416,
+      "dif_pct": 0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42356",
+      "idx_original": 302,
+      "area_original_km2": 12985.354,
+      "area_capa_km2": 12984.918,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42357",
+      "idx_original": 303,
+      "area_original_km2": 2480.341,
+      "area_capa_km2": 2480.14,
+      "dif_pct": -0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42358",
+      "idx_original": 304,
+      "area_original_km2": 5117.363,
+      "area_capa_km2": 5116.076,
+      "dif_pct": -0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42359",
+      "idx_original": 305,
+      "area_original_km2": 2479.624,
+      "area_capa_km2": 2479.638,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42360",
+      "idx_original": 306,
+      "area_original_km2": 5155.796,
+      "area_capa_km2": 5155.267,
+      "dif_pct": -0.01,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42361",
+      "idx_original": 307,
+      "area_original_km2": 2000.907,
+      "area_capa_km2": 2001.676,
+      "dif_pct": 0.038,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-42362",
+      "idx_original": 308,
+      "area_original_km2": 12974.814,
+      "area_capa_km2": 12975.391,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46371",
+      "idx_original": 309,
+      "area_original_km2": 2527.028,
+      "area_capa_km2": 2525.337,
+      "dif_pct": -0.067,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46372",
+      "idx_original": 310,
+      "area_original_km2": 13462.247,
+      "area_capa_km2": 13463.413,
+      "dif_pct": 0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46373",
+      "idx_original": 311,
+      "area_original_km2": 1530.056,
+      "area_capa_km2": 1528.285,
+      "dif_pct": -0.116,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46374",
+      "idx_original": 312,
+      "area_original_km2": 5204.017,
+      "area_capa_km2": 5204.499,
+      "dif_pct": 0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46375",
+      "idx_original": 313,
+      "area_original_km2": 4168.787,
+      "area_capa_km2": 4170.702,
+      "dif_pct": 0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46376",
+      "idx_original": 314,
+      "area_original_km2": 2821.263,
+      "area_capa_km2": 2820.987,
+      "dif_pct": -0.01,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46377",
+      "idx_original": 315,
+      "area_original_km2": 6073.076,
+      "area_capa_km2": 6073.946,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46378",
+      "idx_original": 316,
+      "area_original_km2": 8206.432,
+      "area_capa_km2": 8207.64,
+      "dif_pct": 0.015,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46379",
+      "idx_original": 317,
+      "area_original_km2": 3714.245,
+      "area_capa_km2": 3714.952,
+      "dif_pct": 0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46380",
+      "idx_original": 318,
+      "area_original_km2": 4516.452,
+      "area_capa_km2": 4514.437,
+      "dif_pct": -0.045,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46381",
+      "idx_original": 319,
+      "area_original_km2": 11318.435,
+      "area_capa_km2": 11317.746,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46382",
+      "idx_original": 320,
+      "area_original_km2": 5521.688,
+      "area_capa_km2": 5522.112,
+      "dif_pct": 0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46383",
+      "idx_original": 321,
+      "area_original_km2": 7035.026,
+      "area_capa_km2": 7035.01,
+      "dif_pct": -0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46384",
+      "idx_original": 322,
+      "area_original_km2": 4306.42,
+      "area_capa_km2": 4308.113,
+      "dif_pct": 0.039,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46385",
+      "idx_original": 323,
+      "area_original_km2": 4971.416,
+      "area_capa_km2": 4971.49,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46386",
+      "idx_original": 324,
+      "area_original_km2": 1304.796,
+      "area_capa_km2": 1304.133,
+      "dif_pct": -0.051,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46387",
+      "idx_original": 325,
+      "area_original_km2": 1438.864,
+      "area_capa_km2": 1439.367,
+      "dif_pct": 0.035,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-46388",
+      "idx_original": 326,
+      "area_original_km2": 3126.816,
+      "area_capa_km2": 3125.213,
+      "dif_pct": -0.051,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50391",
+      "idx_original": 327,
+      "area_original_km2": 47.511,
+      "area_capa_km2": 47.981,
+      "dif_pct": 0.989,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50392",
+      "idx_original": 328,
+      "area_original_km2": 14483.137,
+      "area_capa_km2": 14483.497,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50393",
+      "idx_original": 329,
+      "area_original_km2": 77.87,
+      "area_capa_km2": 78.351,
+      "dif_pct": 0.618,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50394",
+      "idx_original": 330,
+      "area_original_km2": 160.06,
+      "area_capa_km2": 161.36,
+      "dif_pct": 0.812,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50395",
+      "idx_original": 331,
+      "area_original_km2": 277.669,
+      "area_capa_km2": 276.82,
+      "dif_pct": -0.306,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50396",
+      "idx_original": 332,
+      "area_original_km2": 7556.599,
+      "area_capa_km2": 7556.745,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50397",
+      "idx_original": 333,
+      "area_original_km2": 8941.151,
+      "area_capa_km2": 8947.371,
+      "dif_pct": 0.07,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50398",
+      "idx_original": 334,
+      "area_original_km2": 10093.899,
+      "area_capa_km2": 10096.41,
+      "dif_pct": 0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50399",
+      "idx_original": 335,
+      "area_original_km2": 4820.696,
+      "area_capa_km2": 4813.892,
+      "dif_pct": -0.141,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50400",
+      "idx_original": 336,
+      "area_original_km2": 631.1,
+      "area_capa_km2": 627.681,
+      "dif_pct": -0.542,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50401",
+      "idx_original": 337,
+      "area_original_km2": 40648.205,
+      "area_capa_km2": 40649.978,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50402",
+      "idx_original": 338,
+      "area_original_km2": 2109.317,
+      "area_capa_km2": 2110.475,
+      "dif_pct": 0.055,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50403",
+      "idx_original": 339,
+      "area_original_km2": 11595.884,
+      "area_capa_km2": 11599.322,
+      "dif_pct": 0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50404",
+      "idx_original": 340,
+      "area_original_km2": 1506.021,
+      "area_capa_km2": 1508.077,
+      "dif_pct": 0.137,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50405",
+      "idx_original": 341,
+      "area_original_km2": 31844.419,
+      "area_capa_km2": 31841.067,
+      "dif_pct": -0.011,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50406",
+      "idx_original": 342,
+      "area_original_km2": 8797.188,
+      "area_capa_km2": 8795.524,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50407",
+      "idx_original": 343,
+      "area_original_km2": 3374.365,
+      "area_capa_km2": 3373.36,
+      "dif_pct": -0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-50408",
+      "idx_original": 344,
+      "area_original_km2": 2441.611,
+      "area_capa_km2": 2443.532,
+      "dif_pct": 0.079,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54411",
+      "idx_original": 345,
+      "area_original_km2": 1021.23,
+      "area_capa_km2": 1019.963,
+      "dif_pct": -0.124,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54412",
+      "idx_original": 346,
+      "area_original_km2": 1554.166,
+      "area_capa_km2": 1552.504,
+      "dif_pct": -0.107,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54413",
+      "idx_original": 347,
+      "area_original_km2": 931.759,
+      "area_capa_km2": 931.747,
+      "dif_pct": -0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54414",
+      "idx_original": 348,
+      "area_original_km2": 974.706,
+      "area_capa_km2": 975.301,
+      "dif_pct": 0.061,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54415",
+      "idx_original": 349,
+      "area_original_km2": 760.344,
+      "area_capa_km2": 761.817,
+      "dif_pct": 0.194,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54416",
+      "idx_original": 350,
+      "area_original_km2": 1710.596,
+      "area_capa_km2": 1709.502,
+      "dif_pct": -0.064,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54417",
+      "idx_original": 351,
+      "area_original_km2": 2997.34,
+      "area_capa_km2": 3000.173,
+      "dif_pct": 0.094,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54418",
+      "idx_original": 352,
+      "area_original_km2": 3245.029,
+      "area_capa_km2": 3249.656,
+      "dif_pct": 0.143,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54419",
+      "idx_original": 353,
+      "area_original_km2": 2728.958,
+      "area_capa_km2": 2730.213,
+      "dif_pct": 0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54420",
+      "idx_original": 354,
+      "area_original_km2": 1072.871,
+      "area_capa_km2": 1073.74,
+      "dif_pct": 0.081,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54421",
+      "idx_original": 355,
+      "area_original_km2": 1451.775,
+      "area_capa_km2": 1451.911,
+      "dif_pct": 0.009,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54422",
+      "idx_original": 356,
+      "area_original_km2": 1771.034,
+      "area_capa_km2": 1772.153,
+      "dif_pct": 0.063,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54423",
+      "idx_original": 357,
+      "area_original_km2": 1556.079,
+      "area_capa_km2": 1553.142,
+      "dif_pct": -0.189,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54424",
+      "idx_original": 358,
+      "area_original_km2": 1662.851,
+      "area_capa_km2": 1662.443,
+      "dif_pct": -0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54425",
+      "idx_original": 359,
+      "area_original_km2": 626.813,
+      "area_capa_km2": 627.064,
+      "dif_pct": 0.04,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54426",
+      "idx_original": 360,
+      "area_original_km2": 4043.227,
+      "area_capa_km2": 4040.054,
+      "dif_pct": -0.078,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-54427",
+      "idx_original": 361,
+      "area_original_km2": 1631.156,
+      "area_capa_km2": 1635.339,
+      "dif_pct": 0.256,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58431",
+      "idx_original": 362,
+      "area_original_km2": 4733.835,
+      "area_capa_km2": 4734.925,
+      "dif_pct": 0.023,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58432",
+      "idx_original": 363,
+      "area_original_km2": 11981.805,
+      "area_capa_km2": 11983.736,
+      "dif_pct": 0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58433",
+      "idx_original": 364,
+      "area_original_km2": 5505.585,
+      "area_capa_km2": 5507.786,
+      "dif_pct": 0.04,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58434",
+      "idx_original": 365,
+      "area_original_km2": 5762.428,
+      "area_capa_km2": 5763.427,
+      "dif_pct": 0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58435",
+      "idx_original": 366,
+      "area_original_km2": 7209.019,
+      "area_capa_km2": 7206.368,
+      "dif_pct": -0.037,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58436",
+      "idx_original": 367,
+      "area_original_km2": 4569.638,
+      "area_capa_km2": 4563.476,
+      "dif_pct": -0.135,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58437",
+      "idx_original": 368,
+      "area_original_km2": 4034.281,
+      "area_capa_km2": 4030.407,
+      "dif_pct": -0.096,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58438",
+      "idx_original": 369,
+      "area_original_km2": 4973.705,
+      "area_capa_km2": 4973.855,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58439",
+      "idx_original": 370,
+      "area_original_km2": 5498.31,
+      "area_capa_km2": 5500.851,
+      "dif_pct": 0.046,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58440",
+      "idx_original": 371,
+      "area_original_km2": 4186.487,
+      "area_capa_km2": 4184.686,
+      "dif_pct": -0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58441",
+      "idx_original": 372,
+      "area_original_km2": 6050.134,
+      "area_capa_km2": 6047.994,
+      "dif_pct": -0.035,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58442",
+      "idx_original": 373,
+      "area_original_km2": 5556.905,
+      "area_capa_km2": 5558.529,
+      "dif_pct": 0.029,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58443",
+      "idx_original": 374,
+      "area_original_km2": 8337.373,
+      "area_capa_km2": 8338.896,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58444",
+      "idx_original": 375,
+      "area_original_km2": 6047.233,
+      "area_capa_km2": 6048.073,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58445",
+      "idx_original": 376,
+      "area_original_km2": 4587.678,
+      "area_capa_km2": 4586.883,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-58446",
+      "idx_original": 377,
+      "area_original_km2": 5220.675,
+      "area_capa_km2": 5217.67,
+      "dif_pct": -0.058,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62451",
+      "idx_original": 378,
+      "area_original_km2": 8947.495,
+      "area_capa_km2": 8942.767,
+      "dif_pct": -0.053,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62452",
+      "idx_original": 379,
+      "area_original_km2": 19864.977,
+      "area_capa_km2": 19864.055,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62453",
+      "idx_original": 380,
+      "area_original_km2": 5449.663,
+      "area_capa_km2": 5450.575,
+      "dif_pct": 0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62454",
+      "idx_original": 381,
+      "area_original_km2": 21475.203,
+      "area_capa_km2": 21478.567,
+      "dif_pct": 0.016,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62455",
+      "idx_original": 382,
+      "area_original_km2": 9776.067,
+      "area_capa_km2": 9775.449,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62456",
+      "idx_original": 383,
+      "area_original_km2": 14709.088,
+      "area_capa_km2": 14709.467,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62457",
+      "idx_original": 384,
+      "area_original_km2": 24028.487,
+      "area_capa_km2": 24027.667,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62458",
+      "idx_original": 385,
+      "area_original_km2": 8253.23,
+      "area_capa_km2": 8252.943,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62459",
+      "idx_original": 386,
+      "area_original_km2": 15783.025,
+      "area_capa_km2": 15783.029,
+      "dif_pct": 0.0,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62460",
+      "idx_original": 387,
+      "area_original_km2": 10974.335,
+      "area_capa_km2": 10972.349,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62461",
+      "idx_original": 388,
+      "area_original_km2": 14353.7,
+      "area_capa_km2": 14350.574,
+      "dif_pct": -0.022,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62462",
+      "idx_original": 389,
+      "area_original_km2": 21288.292,
+      "area_capa_km2": 21288.839,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-62463",
+      "idx_original": 390,
+      "area_original_km2": 27875.726,
+      "area_capa_km2": 27875.918,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66471",
+      "idx_original": 391,
+      "area_original_km2": 22464.635,
+      "area_capa_km2": 22465.315,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66472",
+      "idx_original": 392,
+      "area_original_km2": 2848.594,
+      "area_capa_km2": 2848.46,
+      "dif_pct": -0.005,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66473",
+      "idx_original": 393,
+      "area_original_km2": 1570.131,
+      "area_capa_km2": 1571.832,
+      "dif_pct": 0.108,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66474",
+      "idx_original": 394,
+      "area_original_km2": 1728.861,
+      "area_capa_km2": 1732.171,
+      "dif_pct": 0.191,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66475",
+      "idx_original": 395,
+      "area_original_km2": 540.948,
+      "area_capa_km2": 541.055,
+      "dif_pct": 0.02,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66476",
+      "idx_original": 396,
+      "area_original_km2": 1060.979,
+      "area_capa_km2": 1062.54,
+      "dif_pct": 0.147,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66477",
+      "idx_original": 397,
+      "area_original_km2": 16112.695,
+      "area_capa_km2": 16110.769,
+      "dif_pct": -0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66478",
+      "idx_original": 398,
+      "area_original_km2": 2217.34,
+      "area_capa_km2": 2216.077,
+      "dif_pct": -0.057,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66479",
+      "idx_original": 399,
+      "area_original_km2": 2819.131,
+      "area_capa_km2": 2818.246,
+      "dif_pct": -0.031,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66480",
+      "idx_original": 400,
+      "area_original_km2": 3561.022,
+      "area_capa_km2": 3559.564,
+      "dif_pct": -0.041,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66481",
+      "idx_original": 401,
+      "area_original_km2": 1086.444,
+      "area_capa_km2": 1082.618,
+      "dif_pct": -0.352,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66482",
+      "idx_original": 402,
+      "area_original_km2": 1340.789,
+      "area_capa_km2": 1342.015,
+      "dif_pct": 0.091,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66483",
+      "idx_original": 403,
+      "area_original_km2": 3990.719,
+      "area_capa_km2": 3987.242,
+      "dif_pct": -0.087,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66484",
+      "idx_original": 404,
+      "area_original_km2": 1991.516,
+      "area_capa_km2": 1988.584,
+      "dif_pct": -0.147,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66485",
+      "idx_original": 405,
+      "area_original_km2": 25189.175,
+      "area_capa_km2": 25192.25,
+      "dif_pct": 0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66486",
+      "idx_original": 406,
+      "area_original_km2": 5261.81,
+      "area_capa_km2": 5261.721,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66487",
+      "idx_original": 407,
+      "area_original_km2": 3705.769,
+      "area_capa_km2": 3704.451,
+      "dif_pct": -0.036,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66488",
+      "idx_original": 408,
+      "area_original_km2": 11608.109,
+      "area_capa_km2": 11608.462,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66489",
+      "idx_original": 409,
+      "area_original_km2": 26120.369,
+      "area_capa_km2": 26117.158,
+      "dif_pct": -0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66490",
+      "idx_original": 410,
+      "area_original_km2": 5398.202,
+      "area_capa_km2": 5395.367,
+      "dif_pct": -0.053,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66491",
+      "idx_original": 411,
+      "area_original_km2": 5144.014,
+      "area_capa_km2": 5143.344,
+      "dif_pct": -0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66492",
+      "idx_original": 412,
+      "area_original_km2": 5511.329,
+      "area_capa_km2": 5510.62,
+      "dif_pct": -0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-66493",
+      "idx_original": 413,
+      "area_original_km2": 4037.977,
+      "area_capa_km2": 4038.555,
+      "dif_pct": 0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70501",
+      "idx_original": 414,
+      "area_original_km2": 1014.209,
+      "area_capa_km2": 1012.953,
+      "dif_pct": -0.124,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70502",
+      "idx_original": 415,
+      "area_original_km2": 2548.301,
+      "area_capa_km2": 2549.487,
+      "dif_pct": 0.047,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70503",
+      "idx_original": 416,
+      "area_original_km2": 22572.391,
+      "area_capa_km2": 22573.887,
+      "dif_pct": 0.007,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70504",
+      "idx_original": 417,
+      "area_original_km2": 26.701,
+      "area_capa_km2": 26.3,
+      "dif_pct": -1.503,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70505",
+      "idx_original": 418,
+      "area_original_km2": 7581.091,
+      "area_capa_km2": 7581.265,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70506",
+      "idx_original": 419,
+      "area_original_km2": 63.396,
+      "area_capa_km2": 63.899,
+      "dif_pct": 0.795,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70507",
+      "idx_original": 420,
+      "area_original_km2": 19261.682,
+      "area_capa_km2": 19262.846,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70508",
+      "idx_original": 421,
+      "area_original_km2": 14347.337,
+      "area_capa_km2": 14352.949,
+      "dif_pct": 0.039,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70509",
+      "idx_original": 422,
+      "area_original_km2": 150.018,
+      "area_capa_km2": 151.474,
+      "dif_pct": 0.971,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70510",
+      "idx_original": 423,
+      "area_original_km2": 569.218,
+      "area_capa_km2": 569.607,
+      "dif_pct": 0.068,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70511",
+      "idx_original": 424,
+      "area_original_km2": 288.855,
+      "area_capa_km2": 290.252,
+      "dif_pct": 0.483,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70512",
+      "idx_original": 425,
+      "area_original_km2": 118.457,
+      "area_capa_km2": 118.501,
+      "dif_pct": 0.037,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70513",
+      "idx_original": 426,
+      "area_original_km2": 551.423,
+      "area_capa_km2": 550.942,
+      "dif_pct": -0.087,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70514",
+      "idx_original": 427,
+      "area_original_km2": 54.2,
+      "area_capa_km2": 53.103,
+      "dif_pct": -2.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70515",
+      "idx_original": 428,
+      "area_original_km2": 2830.693,
+      "area_capa_km2": 2830.658,
+      "dif_pct": -0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70516",
+      "idx_original": 429,
+      "area_original_km2": 4494.289,
+      "area_capa_km2": 4493.339,
+      "dif_pct": -0.021,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70517",
+      "idx_original": 430,
+      "area_original_km2": 5302.469,
+      "area_capa_km2": 5297.036,
+      "dif_pct": -0.102,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70518",
+      "idx_original": 431,
+      "area_original_km2": 4201.497,
+      "area_capa_km2": 4199.974,
+      "dif_pct": -0.036,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-70519",
+      "idx_original": 432,
+      "area_original_km2": 2506.54,
+      "area_capa_km2": 2504.664,
+      "dif_pct": -0.075,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74521",
+      "idx_original": 433,
+      "area_original_km2": 8154.412,
+      "area_capa_km2": 8154.087,
+      "dif_pct": -0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74522",
+      "idx_original": 434,
+      "area_original_km2": 8078.532,
+      "area_capa_km2": 8075.939,
+      "dif_pct": -0.032,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74523",
+      "idx_original": 435,
+      "area_original_km2": 2410.103,
+      "area_capa_km2": 2409.695,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74524",
+      "idx_original": 436,
+      "area_original_km2": 14693.084,
+      "area_capa_km2": 14693.374,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74525",
+      "idx_original": 437,
+      "area_original_km2": 19198.092,
+      "area_capa_km2": 19198.917,
+      "dif_pct": 0.004,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74526",
+      "idx_original": 438,
+      "area_original_km2": 2649.1,
+      "area_capa_km2": 2649.125,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74527",
+      "idx_original": 439,
+      "area_original_km2": 12705.815,
+      "area_capa_km2": 12703.229,
+      "dif_pct": -0.02,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74528",
+      "idx_original": 440,
+      "area_original_km2": 3870.14,
+      "area_capa_km2": 3873.755,
+      "dif_pct": 0.093,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-74529",
+      "idx_original": 441,
+      "area_original_km2": 3459.762,
+      "area_capa_km2": 3457.895,
+      "dif_pct": -0.054,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78531",
+      "idx_original": 442,
+      "area_original_km2": 26257.365,
+      "area_capa_km2": 26257.662,
+      "dif_pct": 0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78532",
+      "idx_original": 443,
+      "area_original_km2": 63006.211,
+      "area_capa_km2": 63017.952,
+      "dif_pct": 0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78533",
+      "idx_original": 444,
+      "area_original_km2": 33621.052,
+      "area_capa_km2": 33616.494,
+      "dif_pct": -0.014,
+      "componentes_original": 3,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78534",
+      "idx_original": 445,
+      "area_original_km2": 38707.705,
+      "area_capa_km2": 38705.457,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78535",
+      "idx_original": 446,
+      "area_original_km2": 28557.006,
+      "area_capa_km2": 28555.265,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78536",
+      "idx_original": 447,
+      "area_original_km2": 20349.877,
+      "area_capa_km2": 20355.36,
+      "dif_pct": 0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-78537",
+      "idx_original": 448,
+      "area_original_km2": 33979.458,
+      "area_capa_km2": 33978.47,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82541",
+      "idx_original": 449,
+      "area_original_km2": 2449.373,
+      "area_capa_km2": 2448.944,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82542",
+      "idx_original": 450,
+      "area_original_km2": 3474.556,
+      "area_capa_km2": 3473.626,
+      "dif_pct": -0.027,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82543",
+      "idx_original": 451,
+      "area_original_km2": 6726.218,
+      "area_capa_km2": 6727.674,
+      "dif_pct": 0.022,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82544",
+      "idx_original": 452,
+      "area_original_km2": 3157.981,
+      "area_capa_km2": 3157.712,
+      "dif_pct": -0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82545",
+      "idx_original": 453,
+      "area_original_km2": 4063.57,
+      "area_capa_km2": 4061.66,
+      "dif_pct": -0.047,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82546",
+      "idx_original": 454,
+      "area_original_km2": 11596.979,
+      "area_capa_km2": 11595.641,
+      "dif_pct": -0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82547",
+      "idx_original": 455,
+      "area_original_km2": 11090.936,
+      "area_capa_km2": 11095.68,
+      "dif_pct": 0.043,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82548",
+      "idx_original": 456,
+      "area_original_km2": 3220.006,
+      "area_capa_km2": 3220.765,
+      "dif_pct": 0.024,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82549",
+      "idx_original": 457,
+      "area_original_km2": 2978.98,
+      "area_capa_km2": 2976.456,
+      "dif_pct": -0.085,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82550",
+      "idx_original": 458,
+      "area_original_km2": 6301.327,
+      "area_capa_km2": 6308.294,
+      "dif_pct": 0.111,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82551",
+      "idx_original": 459,
+      "area_original_km2": 17331.94,
+      "area_capa_km2": 17334.12,
+      "dif_pct": 0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82552",
+      "idx_original": 460,
+      "area_original_km2": 1838.636,
+      "area_capa_km2": 1840.85,
+      "dif_pct": 0.12,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82553",
+      "idx_original": 461,
+      "area_original_km2": 14668.369,
+      "area_capa_km2": 14668.103,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82554",
+      "idx_original": 462,
+      "area_original_km2": 6716.449,
+      "area_capa_km2": 6715.249,
+      "dif_pct": -0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82555",
+      "idx_original": 463,
+      "area_original_km2": 4434.996,
+      "area_capa_km2": 4431.898,
+      "dif_pct": -0.07,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82556",
+      "idx_original": 464,
+      "area_original_km2": 5612.482,
+      "area_capa_km2": 5609.432,
+      "dif_pct": -0.054,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82557",
+      "idx_original": 465,
+      "area_original_km2": 2003.481,
+      "area_capa_km2": 2003.144,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82558",
+      "idx_original": 466,
+      "area_original_km2": 4929.81,
+      "area_capa_km2": 4928.888,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-82559",
+      "idx_original": 467,
+      "area_original_km2": 20701.293,
+      "area_capa_km2": 20698.488,
+      "dif_pct": -0.014,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86561",
+      "idx_original": 468,
+      "area_original_km2": 4118.779,
+      "area_capa_km2": 4117.536,
+      "dif_pct": -0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86562",
+      "idx_original": 469,
+      "area_original_km2": 12989.312,
+      "area_capa_km2": 12989.15,
+      "dif_pct": -0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86563",
+      "idx_original": 470,
+      "area_original_km2": 2408.676,
+      "area_capa_km2": 2405.22,
+      "dif_pct": -0.144,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86564",
+      "idx_original": 471,
+      "area_original_km2": 3766.531,
+      "area_capa_km2": 3769.069,
+      "dif_pct": 0.067,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86565",
+      "idx_original": 472,
+      "area_original_km2": 3467.705,
+      "area_capa_km2": 3469.122,
+      "dif_pct": 0.041,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86566",
+      "idx_original": 473,
+      "area_original_km2": 3250.105,
+      "area_capa_km2": 3250.161,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86567",
+      "idx_original": 474,
+      "area_original_km2": 2115.841,
+      "area_capa_km2": 2116.369,
+      "dif_pct": 0.025,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86568",
+      "idx_original": 475,
+      "area_original_km2": 13064.726,
+      "area_capa_km2": 13064.97,
+      "dif_pct": 0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86569",
+      "idx_original": 476,
+      "area_original_km2": 5464.957,
+      "area_capa_km2": 5465.928,
+      "dif_pct": 0.018,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86570",
+      "idx_original": 477,
+      "area_original_km2": 7117.82,
+      "area_capa_km2": 7118.248,
+      "dif_pct": 0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86571",
+      "idx_original": 478,
+      "area_original_km2": 6199.767,
+      "area_capa_km2": 6198.693,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86572",
+      "idx_original": 479,
+      "area_original_km2": 2666.269,
+      "area_capa_km2": 2665.48,
+      "dif_pct": -0.03,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86573",
+      "idx_original": 480,
+      "area_original_km2": 5496.114,
+      "area_capa_km2": 5497.281,
+      "dif_pct": 0.021,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86574",
+      "idx_original": 481,
+      "area_original_km2": 3068.123,
+      "area_capa_km2": 3066.826,
+      "dif_pct": -0.042,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86575",
+      "idx_original": 482,
+      "area_original_km2": 9204.911,
+      "area_capa_km2": 9206.071,
+      "dif_pct": 0.013,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86576",
+      "idx_original": 483,
+      "area_original_km2": 3229.583,
+      "area_capa_km2": 3227.768,
+      "dif_pct": -0.056,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86577",
+      "idx_original": 484,
+      "area_original_km2": 16447.1,
+      "area_capa_km2": 16446.097,
+      "dif_pct": -0.006,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86578",
+      "idx_original": 485,
+      "area_original_km2": 6205.842,
+      "area_capa_km2": 6205.715,
+      "dif_pct": -0.002,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86579",
+      "idx_original": 486,
+      "area_original_km2": 6929.418,
+      "area_capa_km2": 6929.658,
+      "dif_pct": 0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86580",
+      "idx_original": 487,
+      "area_original_km2": 3982.568,
+      "area_capa_km2": 3987.412,
+      "dif_pct": 0.122,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86581",
+      "idx_original": 488,
+      "area_original_km2": 2037.402,
+      "area_capa_km2": 2037.006,
+      "dif_pct": -0.019,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86582",
+      "idx_original": 489,
+      "area_original_km2": 3513.413,
+      "area_capa_km2": 3513.362,
+      "dif_pct": -0.001,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86583",
+      "idx_original": 490,
+      "area_original_km2": 1354.968,
+      "area_capa_km2": 1354.926,
+      "dif_pct": -0.003,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86584",
+      "idx_original": 491,
+      "area_original_km2": 3157.292,
+      "area_capa_km2": 3156.2,
+      "dif_pct": -0.035,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86585",
+      "idx_original": 492,
+      "area_original_km2": 1804.587,
+      "area_capa_km2": 1805.672,
+      "dif_pct": 0.06,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86586",
+      "idx_original": 493,
+      "area_original_km2": 1686.698,
+      "area_capa_km2": 1687.521,
+      "dif_pct": 0.049,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-86587",
+      "idx_original": 494,
+      "area_original_km2": 1223.851,
+      "area_capa_km2": 1223.644,
+      "dif_pct": -0.017,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90591",
+      "idx_original": 495,
+      "area_original_km2": 3605.4,
+      "area_capa_km2": 3605.699,
+      "dif_pct": 0.008,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90592",
+      "idx_original": 496,
+      "area_original_km2": 1216.951,
+      "area_capa_km2": 1217.092,
+      "dif_pct": 0.012,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90593",
+      "idx_original": 497,
+      "area_original_km2": 2029.023,
+      "area_capa_km2": 2030.4,
+      "dif_pct": 0.068,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90594",
+      "idx_original": 498,
+      "area_original_km2": 926.628,
+      "area_capa_km2": 925.817,
+      "dif_pct": -0.088,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90595",
+      "idx_original": 499,
+      "area_original_km2": 2648.319,
+      "area_capa_km2": 2644.296,
+      "dif_pct": -0.152,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90598",
+      "idx_original": 500,
+      "area_original_km2": 2004.299,
+      "area_capa_km2": 2006.969,
+      "dif_pct": 0.133,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90600",
+      "idx_original": 501,
+      "area_original_km2": 1485.153,
+      "area_capa_km2": 1481.172,
+      "dif_pct": -0.268,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90601",
+      "idx_original": 502,
+      "area_original_km2": 1655.146,
+      "area_capa_km2": 1656.722,
+      "dif_pct": 0.095,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90602",
+      "idx_original": 503,
+      "area_original_km2": 313.571,
+      "area_capa_km2": 312.138,
+      "dif_pct": -0.457,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90605",
+      "idx_original": 504,
+      "area_original_km2": 3637.515,
+      "area_capa_km2": 3640.527,
+      "dif_pct": 0.083,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-90606",
+      "idx_original": 505,
+      "area_original_km2": 3089.774,
+      "area_capa_km2": 3088.463,
+      "dif_pct": -0.042,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-94611",
+      "idx_original": 506,
+      "area_original_km2": 11767.997,
+      "area_capa_km2": 11774.392,
+      "dif_pct": 0.054,
+      "componentes_original": 1,
+      "componentes_capa": 1
+    },
+    {
+      "id": "1970-94612",
+      "idx_original": 507,
+      "area_original_km2": 8898.719,
+      "area_capa_km2": 8894.56,
+      "dif_pct": -0.047,
+      "componentes_original": 32,
+      "componentes_capa": 4
+    }
+  ]
+}

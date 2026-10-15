@@ -1,0 +1,78 @@
+{
+  "alcance": "Artefactos 6K, excluidos este manifiesto y la salida del validador. Integridad no implica aprobación.",
+  "publicable": false,
+  "archivos": [
+    {
+      "ruta": "INFORME-6K.md",
+      "sha256": "ea0302739258612a33e2180a1a06e9d23955575094c7a57774f89da650e2e31b"
+    },
+    {
+      "ruta": "auditoria-escenas.csv",
+      "sha256": "509738955347bbec98a41657297bd971a48e2919211038d8be6dfcc7d81e9db5"
+    },
+    {
+      "ruta": "correcciones-documentadas.md",
+      "sha256": "e54ecce17c96be3adfb837bc2ec8f8ff3897091e3bc75fd52acf4427bfbdee06"
+    },
+    {
+      "ruta": "decisiones-prioritarias.md",
+      "sha256": "1fb8daca3e3e03788386f45d7ef1dabc07173be8be3808b9714a9865dc7202de"
+    },
+    {
+      "ruta": "fuentes-6C-reconstruidas.propuesta.csv",
+      "sha256": "c0a5974c3a302bdebb9344b0bb1390a8ba401518061acb0d3ba2c352c6534b0d"
+    },
+    {
+      "ruta": "incidencias-bibliograficas.json",
+      "sha256": "2714c52bce56baa0dd3352571835585fdc2e3de85f23b99479ac1d9b47dc603d"
+    },
+    {
+      "ruta": "insumos.sha256.json",
+      "sha256": "077e7e36c490856b9eb8f0a9b81de9ac33b663a540405cbae1346d7020c86f9a"
+    },
+    {
+      "ruta": "registro-cotejos-6K.json",
+      "sha256": "a8e256e205b1b7e3ae86905819bb1755ba233a67666b4fcd1a985efa59da2567"
+    },
+    {
+      "ruta": "resumen-auditoria.json",
+      "sha256": "43b976b1b46bc25aee7df9a7dd4bd921b91175416efe42b5266ad687d380b811"
+    },
+    {
+      "ruta": "riesgos-publicacion.md",
+      "sha256": "8f9c0010f12a1998f8fd5a2976e3dc490a97d1636aeca4fcc9828faffffc17ce"
+    },
+    {
+      "ruta": "scripts/construir_auditoria.py",
+      "sha256": "6424449a181b5e26efcd9e04df95a06b4105fe9143c7b1342b38c10cd5a21395"
+    },
+    {
+      "ruta": "scripts/probar_rechazos.py",
+      "sha256": "a39da4e986b836432493ad0ff450a166eeefc7ff02cc3823ea236753ad1e5492"
+    },
+    {
+      "ruta": "scripts/redactar_informes.py",
+      "sha256": "06ef19ed9fdce26bc56e4ec97d4a05e195d5eff011d809de6d14290b4b136caf"
+    },
+    {
+      "ruta": "scripts/sellar_entrega.py",
+      "sha256": "47ce24c6142bc1ca3be297bc0ccdcde1b20b30849aef17069af71ddeea0ae2e0"
+    },
+    {
+      "ruta": "scripts/validar_6k.py",
+      "sha256": "7466ec643e069b7c325c02dfb8561826fe0d0b8b1e48837386cdd681f6fb00ae"
+    },
+    {
+      "ruta": "trazabilidad-eventos.json",
+      "sha256": "c47b2204fd04dfeb596b9670dd380da884e324d182f2fa2a9f27c0311095983b"
+    },
+    {
+      "ruta": "trazabilidad-fuentes.json",
+      "sha256": "d688526e3b6c8bdf29695e01debec949d506556871a9fb1088a03dff1ad84e77"
+    },
+    {
+      "ruta": "validaciones.md",
+      "sha256": "2f62a5d80cd5bf64d6057fa78cff446476edfd744c6753b485418006e6ecb24c"
+    }
+  ]
+}

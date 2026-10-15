@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "estado": "sin_aprobaciones",
+  "nota": "Registro de aprobaciones del AUTOR para la compilación pública. Lo escribe una persona; ninguna herramienta lo completa ni aprueba por inferencia. Cada entrada nombra una unidad («scene:s02», «event:6C:mendoza-1561», «point:gaboto», «resource:colton-1855», «component:censos»…) con el SHA-256 de su contenido ACTUAL (se lee en docs/revision/unidades.csv o con «npm run review:report») y los alcances que da. Si el contenido cambia, el hash cambia y la aprobación deja de valer. Ver FRONTEND-FASE6P.md.",
+  "declaracionPublica": "",
+  "aprobaciones": []
+}

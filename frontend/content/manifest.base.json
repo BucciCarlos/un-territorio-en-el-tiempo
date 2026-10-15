@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "completeness": "partial",
+  "statement": "Esta versión integra diez cortes censales (1869–2010) como reconstrucciones retrospectivas del autor de la base, procesadas y verificadas técnicamente, un conjunto provisional de diez acontecimientos documentados (Fase 4C), una propuesta narrativa de siete capítulos y 20 escenas (Fase 6G) con destinos de cámara candidatos (Fase 6I), acontecimientos secundarios de las investigaciones 6C–6F y las correcciones editoriales propuestas por 6L (25 escenas con versión textual acotada, 4 pendientes y una excluida) y dos recursos de 6O (un facsímil de época de 1855 y una ficha de evidencia arqueológica sin ubicación), todo en revisión; falta la revisión histórica humana de todo ello y ninguna escena está aprobada. No incorpora cartografía verificada de períodos anteriores a 1869 ni de jurisdicciones de época, ni límites o territorios de pueblos indígenas: el único dibujo de manchas de pueblos es un prototipo interno de diseño, sin respaldo documental, que solo existe en la vista local de revisión y queda excluido de toda compilación pública. No incorpora los acontecimientos condicionados o excluidos. Las geometrías no son fronteras de época ni prueban control efectivo. No es un atlas históricamente completo.",
+  "generatedOn": "2026-10-14",
+  "files": {
+    "periods": "periods.json",
+    "layers": "layers.json",
+    "events": "events.json",
+    "regions": "regions.json",
+    "sources": "sources.json",
+    "census": {
+      "viewerMetadata": "census/viewer-metadata.json",
+      "integrity": "census/integrity.json",
+      "sync": "census/SYNC.json"
+    },
+    "editorial": {
+      "events": "editorial/events.json",
+      "periods": "editorial/periods.json",
+      "sources": "editorial/sources.json",
+      "excluded": "editorial/excluded.json",
+      "threads": "editorial/threads.json"
+    },
+    "narrative": "narrative/story.json",
+    "narrativeCamera": "narrative/camara.json",
+    "narrativeEvents": "narrative/eventos.json",
+    "narrativeAreas": "narrative/areas-originarias.json",
+    "narrativeCorrections": "narrative/correcciones.json",
+    "resources": "recursos/catalogo.json",
+    "provincialReference": "geo/referencia/limites-provinciales-actuales.json"
+  },
+  "build": "review"
+}

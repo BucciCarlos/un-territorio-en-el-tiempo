@@ -1,0 +1,41 @@
+[
+  {
+    "year": 1869,
+    "source_row": 104,
+    "source_name": "Piedra Blanca",
+    "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+    "operation": "GEOS make_valid",
+    "input_type": "Polygon",
+    "output_type": "Polygon",
+    "original_planar_area_degree2": 0.18962374914538513,
+    "repaired_planar_area_degree2": 0.1896237491453855,
+    "projected_area_delta_m2_epsg6933": 5.7220458984375e-06,
+    "review_status": "technical_only; historical_review_pending"
+  },
+  {
+    "year": 1895,
+    "source_row": 141,
+    "source_name": "Piedra Blanca",
+    "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+    "operation": "GEOS make_valid",
+    "input_type": "Polygon",
+    "output_type": "Polygon",
+    "original_planar_area_degree2": 0.04199961247447291,
+    "repaired_planar_area_degree2": 0.041999612474472925,
+    "projected_area_delta_m2_epsg6933": 0.0,
+    "review_status": "technical_only; historical_review_pending"
+  },
+  {
+    "year": 1914,
+    "source_row": 143,
+    "source_name": "Piedra Blanca",
+    "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+    "operation": "GEOS make_valid",
+    "input_type": "Polygon",
+    "output_type": "Polygon",
+    "original_planar_area_degree2": 0.04199961247447291,
+    "repaired_planar_area_degree2": 0.041999612474472925,
+    "projected_area_delta_m2_epsg6933": 0.0,
+    "review_status": "technical_only; historical_review_pending"
+  }
+]

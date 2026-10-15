@@ -1,0 +1,31 @@
+{
+  "packageVersion": "5B.1",
+  "before": {
+    "capas": 10,
+    "bytes_capas": 10408286,
+    "gzip_bytes_capas": 2603513,
+    "entidades_total": 4770,
+    "vertices": 455670
+  },
+  "after": {
+    "capas": 10,
+    "bytes_capas": 47884512,
+    "gzip_bytes_capas": 14471429,
+    "entidades_total": 4770,
+    "vertices": 1955142
+  },
+  "source_components": 6905,
+  "final_components": 6905,
+  "max_abs_area_change_pct": 0.4122610491186849,
+  "max_symmetric_difference_pct": 1.8900761085788422,
+  "max_small_boundary_m": 0.07040209043100754,
+  "max_sampled_boundary_m": 499.3678683250109,
+  "former_55_max_abs_area_change_pct": 0.0024101500054398545,
+  "checks": {
+    "verification": true,
+    "regressions": true,
+    "reproducibility": true
+  },
+  "publication_approved": false,
+  "human_historical_review_approved": false
+}

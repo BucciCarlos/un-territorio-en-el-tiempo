@@ -1,0 +1,287 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-10-15T10:56:56Z",
+    "copyright": "The data included in this document is from www.openhistoricalmap.org. The data is made available under CC0."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 2147680482,
+  "lat": -27.7800836,
+  "lon": -64.2621897,
+  "tags": {
+    "end_date": "1993",
+    "name": "Santiago del Estero",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1891",
+    "train": "yes",
+    "wikidata": "Q5844902",
+    "wikipedia": "es:Estación Santiago del Estero"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680483,
+  "lat": -27.7796311,
+  "lon": -64.2630630,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Forum",
+    "operator": "Gobierno de la Provincia de Santiago del Estero",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-09-19",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680484,
+  "lat": -27.7676473,
+  "lon": -64.2696337,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Botánico",
+    "operator": "Gobierno de la Provincia de Santiago del Estero",
+    "platforms": "1",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-09-19",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680494,
+  "lat": -27.7571946,
+  "lon": -64.2613803,
+  "tags": {
+    "light_rail": "yes",
+    "name": "Nodo Tecnológico",
+    "operator": "Gobierno de la Provincia de Santiago del Estero",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2016-09-19",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680495,
+  "lat": -27.7325198,
+  "lon": -64.2403097,
+  "tags": {
+    "name": "La Banda",
+    "operator": "Gobierno de la Provincia de Santiago del Estero",
+    "platforms": "1",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "2018-08-07",
+    "station": "light_rail"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680496,
+  "lat": -27.7924767,
+  "lon": -64.2675955,
+  "tags": {
+    "end_date": "1978",
+    "name": "Santiago del Estero",
+    "network": "Belgrano",
+    "network:wikidata": "Q2962336",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1884-07-15",
+    "train": "yes",
+    "wikidata": "Q5844899",
+    "wikipedia": "es:Estación Santiago CC"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680497,
+  "lat": -27.7809514,
+  "lon": -64.2688461,
+  "tags": {
+    "end_date": "1978",
+    "name": "Santiago del Estero",
+    "network": "Belgrano",
+    "network:wikidata": "Q2962336",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1906",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680498,
+  "lat": -27.7797190,
+  "lon": -64.2759648,
+  "tags": {
+    "end_date": "1978",
+    "name": "Antonio E. Talbot",
+    "public_transport": "station",
+    "railway": "halt",
+    "start_date": "1906",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680499,
+  "lat": -27.7328419,
+  "lon": -64.2396468,
+  "tags": {
+    "ele": "192",
+    "name": "La Banda",
+    "network": "Mitre",
+    "network:wikidata": "Q3239158",
+    "operator": "Trenes Argentinos Operadora Ferroviaria",
+    "operator:wikidata": "Q6116255",
+    "platforms": "2",
+    "public_transport": "station",
+    "railway": "station",
+    "railway:position": "1007.2",
+    "start_date": "1887",
+    "train": "yes",
+    "wikidata": "Q5843007",
+    "wikipedia": "es:Estación La Banda"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680524,
+  "lat": -27.7262078,
+  "lon": -64.2474321,
+  "tags": {
+    "end_date": "1978",
+    "name": "La Banda",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1906",
+    "train": "yes",
+    "wikidata": "Q97172907",
+    "wikipedia": "es:Estación La Banda (Belgrano)"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680568,
+  "lat": -27.7136249,
+  "lon": -64.2410372,
+  "tags": {
+    "end_date": "1978",
+    "name": "Los Narajos",
+    "public_transport": "station",
+    "railway": "station",
+    "start_date": "1906",
+    "train": "yes",
+    "wikidata": "Q97172917",
+    "wikipedia": "es:Estación Los Naranjos"
+  }
+},
+{
+  "type": "node",
+  "id": 2147680570,
+  "lat": -27.7226759,
+  "lon": -64.2530993,
+  "tags": {
+    "end_date": "1978",
+    "name": "KM 659",
+    "public_transport": "station",
+    "railway": "halt",
+    "start_date": "1906",
+    "train": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2159384549,
+  "lat": -27.7874734,
+  "lon": -64.2598613,
+  "tags": {
+    "name": "Santiago del Estero",
+    "place": "city",
+    "start_date": "1553-07-25"
+  }
+},
+{
+  "type": "way",
+  "id": 204406134,
+  "center": {
+    "lat": -27.9420658,
+    "lon": -64.2306031
+  },
+  "tags": {
+    "highway": "primary",
+    "lanes": "2",
+    "name": "Ruta Nacional 9",
+    "oneway": "no",
+    "ref": "RN 9",
+    "start_date": "1935-09-03"
+  }
+},
+{
+  "type": "way",
+  "id": 204406282,
+  "center": {
+    "lat": -27.6544941,
+    "lon": -64.5477648
+  },
+  "tags": {
+    "end_date": "1960",
+    "highway": "primary",
+    "name": "Ruta Nacional 9",
+    "oneway": "no",
+    "ref": "RN 9",
+    "start_date": "1935-09-03"
+  }
+},
+{
+  "type": "relation",
+  "id": 2943794,
+  "center": {
+    "lat": -30.6201778,
+    "lon": -62.0622108
+  },
+  "tags": {
+    "end_date": "1939",
+    "name": "Ruta Nacional 9",
+    "network": "AR:national",
+    "note": "Creacion de la Ruta Nacional 9",
+    "ref": "9",
+    "route": "road",
+    "source:url": "https://es.wikipedia.org/wiki/Ruta_Nacional_9_(Argentina)",
+    "start_date": "1935-12-03",
+    "type": "route"
+  }
+},
+{
+  "type": "relation",
+  "id": 2943795,
+  "center": {
+    "lat": -30.6848860,
+    "lon": -61.8684413
+  },
+  "tags": {
+    "end_date": "1943",
+    "name": "Ruta Nacional 9",
+    "network": "AR:national",
+    "note": "Extensión entre Pilar y Buenos Aires",
+    "ref": "9",
+    "route": "road",
+    "source:url": "https://es.wikipedia.org/wiki/Ruta_Nacional_9_(Argentina)",
+    "start_date": "1939",
+    "type": "route"
+  }
+}
+
+  ]
+}

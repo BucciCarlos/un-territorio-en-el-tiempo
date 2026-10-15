@@ -1,0 +1,145 @@
+{
+  "publicable": false,
+  "nota": "Solo metadatos/avisos. No se capturan límites ni imágenes ANIDA. Los binarios no se relicencian.",
+  "archivos": [
+    {
+      "archivo": "recursos/anida-servicio.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "resultado": "no_capturado",
+      "error": "URLError: <urlopen error _ssl.c:983: The handshake operation timed out>"
+    },
+    {
+      "archivo": "recursos/anida-capa18-metadatos.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/18?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/18?f=pjson",
+      "bytes": 11113,
+      "sha256": "81fee3146617925a7d8cf8b963300e61709df0830ea3e603f21f9392bc055d41",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/anida-metadata.xml",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/info/metadata",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/info/metadata",
+      "bytes": 6830,
+      "sha256": "5df87445e39aab2954334640fa65e6ed81cf65fa6dbc6f1a23b36eb92f7c4d2f",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/mapjournal-item.json",
+      "url": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/317955464b3b4b228fec815faeba7908?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/317955464b3b4b228fec815faeba7908?f=pjson",
+      "bytes": 1520,
+      "sha256": "b2fd0aa8bcc0f73c3ea9ccf61cd8e1e52fac6cb988471341b95cd0d7004ed899",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/mapjournal-data.json",
+      "url": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/317955464b3b4b228fec815faeba7908/data?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/317955464b3b4b228fec815faeba7908/data?f=pjson",
+      "bytes": 59085,
+      "sha256": "f39c59befa5739b298baafedd54522f44c11ce0849c8e1cc47ece65f6ec8e82b",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/anida-footer.html",
+      "url": "https://anida.ign.gob.ar/components/footer.html",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://anida.ign.gob.ar/components/footer.html",
+      "bytes": 3770,
+      "sha256": "5425ff174b9d68edeae647063cf2328000de575a7ac7114248831cc97f8c15d4",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/hgis-provinces.json",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/RV4LTY",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/RV4LTY",
+      "bytes": 6005,
+      "sha256": "0fbf043065c6cb43bbe3ca616f4f2365feb95314be6a827cf1c1b0741c20b3ac",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/hgis-basemaps.json",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/HZJGKA",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/HZJGKA",
+      "bytes": 8836,
+      "sha256": "f581af710cca08dc608672e1b5613fe58d5b082c94f3597749ece5f25528ae32",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/hgis-treatylines.json",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/CN5MBG",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/CN5MBG",
+      "bytes": 4965,
+      "sha256": "bbba825db6aea6bfcc619c3342d7bdf169f07fcbd84317d4cea82a1de5462c7b",
+      "resultado": "capturado"
+    },
+    {
+      "archivo": "recursos/serie-colonial.json",
+      "url": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/5393bd3b9ed24669942f16754406b453/data?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Configuración de visor, sin consulta de features",
+      "status": 200,
+      "resultado": "capturado",
+      "bytes": 4819,
+      "sha256": "199144a6936df4da7c1c7613486a72436e97f784c42c87455c381b1922fb654b"
+    },
+    {
+      "archivo": "recursos/serie-independencia.json",
+      "url": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/109b905477bd48c59494e8a05a5a7734/data?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Configuración de visor, sin consulta de features",
+      "status": 200,
+      "resultado": "capturado",
+      "bytes": 4471,
+      "sha256": "2230f1c2e77bbd28af49b77fb6ddf967652997f4c7c1997838335b8d12aaba16"
+    },
+    {
+      "archivo": "recursos/anida-webmap.json",
+      "url": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/d4f99d2cf482492da17d5746bf966eaa/data?f=pjson",
+      "fechaConsulta": "2026-10-15",
+      "publicable": false,
+      "alcance": "Metadatos para auditoría; no licencia de redistribución asumida.",
+      "status": 200,
+      "urlFinal": "https://ide.ign.gob.ar/portal/sharing/rest/content/items/d4f99d2cf482492da17d5746bf966eaa/data?f=pjson",
+      "bytes": 37257,
+      "sha256": "b6903f0b84b760e6fb14aefda28bcb5e4bb98633d10df87adbbcd48f10ebbe58",
+      "resultado": "capturado"
+    }
+  ]
+}

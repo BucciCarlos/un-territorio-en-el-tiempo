@@ -1,0 +1,68 @@
+[
+  {
+    "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867?show=full",
+    "final_url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867?show=full",
+    "status": 200,
+    "headers": {
+      "Date": "Wed, 14 Oct 2026 17:38:12 GMT",
+      "Server": "Apache",
+      "Strict-Transport-Security": "max-age=15768000; includeSubDomains; preload",
+      "X-Cocoon-Version": "2.2.0",
+      "Content-Type": "text/html;charset=utf-8",
+      "Content-Language": "es-AR",
+      "Content-Length": "58834",
+      "Set-Cookie": "JSESSIONID=CDF01CEF9CB0BDDE1152BC8069661389; Path=/; HttpOnly",
+      "Vary": "Accept-Encoding",
+      "Connection": "close"
+    },
+    "file": "conicet-ficha-actual.html",
+    "sha256": "02e325cfbeb7c9e0f9536eed28719767f8e1fffaca9fa349a5f236a03ca2c3ce",
+    "retrieved_at": "2026-10-14T17:38:13.429504+00:00"
+  },
+  {
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/legalcode",
+    "final_url": "https://creativecommons.org/licenses/by/2.5/ar/legalcode",
+    "status": 200,
+    "headers": {
+      "Date": "Wed, 14 Oct 2026 17:38:13 GMT",
+      "Content-Type": "text/html",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "Server": "cloudflare",
+      "Last-Modified": "Thu, 01 Oct 2026 17:09:56 GMT",
+      "cf-cache-status": "HIT",
+      "Age": "2767",
+      "Vary": "Accept-Encoding",
+      "Access-Control-Allow-Origin": "*",
+      "CF-RAY": "a4a85b42585d0c2c-EZE"
+    },
+    "file": "cc-by-2.5-ar.html",
+    "sha256": "649a44a99c2e071d033242f2333e643f864c12d59a17f98a0365dd2a966d02fe",
+    "retrieved_at": "2026-10-14T17:38:13.510833+00:00"
+  },
+  {
+    "url": "https://geonode.indec.gob.ar/layers/geonode_data:geonode:departamentos",
+    "final_url": "https://geonode.indec.gob.ar/layers/geonode_data:geonode:departamentos",
+    "status": 200,
+    "headers": {
+      "Server": "XXXXXXXXXXXXX",
+      "Date": "Wed, 14 Oct 2026 17:38:14 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "113967",
+      "Connection": "close",
+      "Vary": "Accept-Encoding",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "1; mode=block",
+      "X-Frame-Options": "SAMEORIGIN",
+      "Content-Language": "en",
+      "Set-Cookie": "csrftoken=EMz0uAVr0TGTicHNuWz7tWLFPZ8POHto9Xax6tLjOEEplUPBBtupN6Hz8lyBzhjk; expires=Wed, 13 Oct 2027 17:38:14 GMT; Max-Age=31449600; Path=/; SameSite=Lax",
+      "Access-Control-Allow-Origin": "https://portalgeoestadistico.indec.gob.ar",
+      "Access-Control-Allow-Credentials": "false",
+      "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Origin, User-Agent",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, OPTIONS"
+    },
+    "file": "indec-departamentos.html",
+    "sha256": "043e8605161c824547ddc9c26ddba29dc06bae763bfdeb677dbe015ae60f2d21",
+    "retrieved_at": "2026-10-14T17:38:14.690287+00:00"
+  }
+]

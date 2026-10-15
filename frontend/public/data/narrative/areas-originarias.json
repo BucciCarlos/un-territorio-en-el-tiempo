@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "status": "ilustracion_aproximada_en_revision",
+  "publicable": false,
+  "publicationApproved": false,
+  "kind": "illustrative_diffuse_areas",
+  "note": "PROTOTIPO INTERNO DE DISEÑO (Fase 6M, reclasificado en 6P). Son manchas difusas dibujadas por el frontend como ilustración sin localización documental verificada: NO son evidencia, NO provienen de una fuente cartográfica y NO representan la presencia de ningún pueblo en ninguna fecha. Se conservan solo para que el autor evalúe el diseño en la vista local de revisión; quedan excluidas de toda compilación pública hasta contar con datos históricos, metodología y revisiones suficientes (arqueológica, histórica y de las comunidades pertinentes). No usan una fecha ni se retiran por la aparición de jurisdicciones coloniales: la presencia colonial no es prueba de la desaparición de ningún pueblo. Los nombres colectivos son orientativos, no autodenominaciones.",
+  "basis": "No hay base cartográfica: 6C advierte que no hay mapa de pueblos ni consulta indígena y 6O (fuentes alternativas) no encontró un conjunto de datos nacional, precolonial, abierto y metodológicamente suficiente para áreas de pueblos originarios; el único dato localizado hallado (Aguadita) no trae coordenadas ni se amplía a una región. Los centros y tamaños de las manchas son una decisión de diseño sin evidencia; una versión con respaldo exigiría observaciones con lugar, intervalo y fuente, criterio de extensión con su incertidumbre y revisión especializada y de las comunidades pertinentes.",
+  "warning": "Prototipo interno de diseño, sin respaldo documental. No es cartografía, no es evidencia y no representa a ningún pueblo ni fecha.",
+  "review": {
+    "indigenousConsultation": "pending",
+    "historical": "pending",
+    "editorial": "pending",
+    "publication": "not_approved"
+  },
+  "minRadiusDeg": 0.8,
+  "regions": {
+    "noa": "Noroeste andino",
+    "santiago": "Llanura santiagueña",
+    "chaco": "Chaco",
+    "litoral": "Litoral y Paraná",
+    "sierras": "Sierras centrales",
+    "cuyo": "Cuyo",
+    "pampa": "Llanura pampeana",
+    "patagonia": "Patagonia",
+    "tdf": "Tierra del Fuego"
+  },
+  "groups": [
+    {
+      "id": "noa",
+      "region": "noa",
+      "label": "Noroeste andino",
+      "detail": "Pueblos de la Puna, la Quebrada y los valles (p. ej. diaguita-calchaquíes, omaguacas y otros)",
+      "lobes": [
+        {
+          "lon": -66.2,
+          "lat": -23.4,
+          "rx": 1.5,
+          "ry": 2.3,
+          "rot": 10,
+          "w": 1.0
+        },
+        {
+          "lon": -66.6,
+          "lat": -26.6,
+          "rx": 1.3,
+          "ry": 2.2,
+          "rot": -8,
+          "w": 0.9
+        },
+        {
+          "lon": -67.0,
+          "lat": -28.8,
+          "rx": 1.2,
+          "ry": 1.8,
+          "rot": 0,
+          "w": 0.6
+        }
+      ]
+    },
+    {
+      "id": "santiago",
+      "region": "santiago",
+      "label": "Llanura santiagueña",
+      "detail": "Pueblos de la llanura de Santiago del Estero (p. ej. tonocotés, lules y otros)",
+      "lobes": [
+        {
+          "lon": -63.8,
+          "lat": -28.0,
+          "rx": 1.8,
+          "ry": 1.9,
+          "rot": 0,
+          "w": 0.7
+        }
+      ]
+    },
+    {
+      "id": "chaco",
+      "region": "chaco",
+      "label": "Chaco",
+      "detail": "Pueblos del Gran Chaco (p. ej. guaycurúes, wichí y otros)",
+      "lobes": [
+        {
+          "lon": -61.0,
+          "lat": -25.6,
+          "rx": 2.6,
+          "ry": 2.2,
+          "rot": 0,
+          "w": 0.9
+        },
+        {
+          "lon": -60.9,
+          "lat": -27.4,
+          "rx": 1.6,
+          "ry": 1.5,
+          "rot": 0,
+          "w": 0.6
+        },
+        {
+          "lon": -63.0,
+          "lat": -23.3,
+          "rx": 1.8,
+          "ry": 1.2,
+          "rot": 0,
+          "w": 0.8
+        }
+      ]
+    },
+    {
+      "id": "litoral",
+      "region": "litoral",
+      "label": "Litoral y Paraná",
+      "detail": "Pueblos de los ríos y el litoral (p. ej. guaraníes, chaná-timbú, charrúas y otros)",
+      "lobes": [
+        {
+          "lon": -59.9,
+          "lat": -31.6,
+          "rx": 1.4,
+          "ry": 2.2,
+          "rot": 15,
+          "w": 0.8
+        },
+        {
+          "lon": -58.3,
+          "lat": -31.8,
+          "rx": 1.3,
+          "ry": 1.8,
+          "rot": 0,
+          "w": 0.6
+        },
+        {
+          "lon": -54.8,
+          "lat": -27.0,
+          "rx": 1.3,
+          "ry": 2.0,
+          "rot": 20,
+          "w": 0.9
+        }
+      ]
+    },
+    {
+      "id": "sierras",
+      "region": "sierras",
+      "label": "Sierras centrales",
+      "detail": "Pueblos de las sierras de Córdoba y San Luis (p. ej. comechingones, sanavirones y otros)",
+      "lobes": [
+        {
+          "lon": -64.6,
+          "lat": -31.4,
+          "rx": 0.9,
+          "ry": 1.9,
+          "rot": 5,
+          "w": 0.9
+        }
+      ]
+    },
+    {
+      "id": "cuyo",
+      "region": "cuyo",
+      "label": "Cuyo",
+      "detail": "Pueblos de Cuyo (p. ej. huarpes y otros)",
+      "lobes": [
+        {
+          "lon": -68.0,
+          "lat": -32.6,
+          "rx": 1.0,
+          "ry": 2.1,
+          "rot": 0,
+          "w": 0.8
+        },
+        {
+          "lon": -66.3,
+          "lat": -33.2,
+          "rx": 1.0,
+          "ry": 1.0,
+          "rot": 0,
+          "w": 0.5
+        }
+      ]
+    },
+    {
+      "id": "pampa",
+      "region": "pampa",
+      "label": "Llanura pampeana",
+      "detail": "Pueblos de la llanura (p. ej. querandíes, pampas y otros)",
+      "lobes": [
+        {
+          "lon": -63.0,
+          "lat": -36.5,
+          "rx": 2.7,
+          "ry": 2.3,
+          "rot": 0,
+          "w": 0.7
+        },
+        {
+          "lon": -60.0,
+          "lat": -37.0,
+          "rx": 1.7,
+          "ry": 1.5,
+          "rot": 0,
+          "w": 0.5
+        }
+      ]
+    },
+    {
+      "id": "patagonia",
+      "region": "patagonia",
+      "label": "Patagonia",
+      "detail": "Pueblos de la Patagonia (p. ej. tehuelches y otros)",
+      "lobes": [
+        {
+          "lon": -69.5,
+          "lat": -41.5,
+          "rx": 1.8,
+          "ry": 3.0,
+          "rot": 0,
+          "w": 0.7
+        },
+        {
+          "lon": -69.2,
+          "lat": -46.5,
+          "rx": 2.4,
+          "ry": 3.2,
+          "rot": 0,
+          "w": 0.8
+        },
+        {
+          "lon": -70.0,
+          "lat": -50.5,
+          "rx": 1.8,
+          "ry": 2.2,
+          "rot": 0,
+          "w": 0.7
+        }
+      ]
+    },
+    {
+      "id": "tdf",
+      "region": "tdf",
+      "label": "Tierra del Fuego",
+      "detail": "Pueblos de Tierra del Fuego y los canales (p. ej. selk'nam, yagán y otros)",
+      "lobes": [
+        {
+          "lon": -68.2,
+          "lat": -53.9,
+          "rx": 1.2,
+          "ry": 0.8,
+          "rot": 0,
+          "w": 0.8
+        },
+        {
+          "lon": -67.5,
+          "lat": -54.9,
+          "rx": 1.0,
+          "ry": 0.8,
+          "rot": 0,
+          "w": 0.8
+        }
+      ]
+    }
+  ],
+  "regimes": {
+    "s01": {
+      "defaultOn": false,
+      "states": {
+        "noa": "full",
+        "santiago": "full",
+        "chaco": "full",
+        "litoral": "full",
+        "sierras": "full",
+        "cuyo": "full",
+        "pampa": "full",
+        "patagonia": "full",
+        "tdf": "full"
+      },
+      "note": "Prototipo interno de diseño: se muestra solo en la escena de apertura y solo si se lo pide. No tiene fecha propia, no representa presencia en ningún intervalo y no se retira ni se atenúa por la aparición de ciudades o jurisdicciones coloniales."
+    }
+  },
+  "role": "prototipo_interno_de_diseno",
+  "publicacion": "excluida_de_toda_compilacion_publica"
+}

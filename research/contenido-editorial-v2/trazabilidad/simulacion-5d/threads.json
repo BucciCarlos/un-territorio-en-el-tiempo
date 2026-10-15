@@ -1,0 +1,73 @@
+[
+  {
+    "id": "malvinas",
+    "title": "Islas Malvinas",
+    "status": "pendiente_de_fuentes",
+    "scope": "Hilo en preparación sobre las Islas Malvinas dentro del relato territorial argentino. La investigación todavía no tiene fuentes verificadas para ningún hecho de este hilo, por eso no se muestra ninguna fecha ni afirmación histórica.",
+    "fromPackage": {
+      "catalogCode": "INSULAR_Y_ANTARTICO",
+      "note": "Lo único que el paquete de datos dice: el autor de la base censal incluye las Islas Malvinas desde 1869 («reclamadas por la Argentina»). Es un criterio del autor de la base, no un reconocimiento internacional ni una conclusión de este atlas."
+    },
+    "planes": [
+      {
+        "id": "posicion-argentina",
+        "title": "Posición argentina",
+        "needs": "Documentos oficiales argentinos (cancillería, normas y declaraciones), citados textualmente."
+      },
+      {
+        "id": "administracion-efectiva",
+        "title": "Administración efectiva",
+        "needs": "Fuentes de la administración local y del Reino Unido sobre quién administra las islas y desde cuándo."
+      },
+      {
+        "id": "antecedentes-diplomaticos",
+        "title": "Antecedentes diplomáticos",
+        "needs": "Textos de organismos internacionales y tratados, con fecha y localizador."
+      }
+    ],
+    "steps": [
+      {
+        "id": "antecedentes",
+        "title": "Antecedentes históricos y administración de las islas",
+        "needs": "Bibliografía académica y fuentes primarias sobre los antecedentes y la administración, con lectura completa."
+      },
+      {
+        "id": "disputa",
+        "title": "Disputa de soberanía entre la Argentina y el Reino Unido",
+        "needs": "Documentos de ambas partes y de organismos internacionales, presentados como posiciones y no como consensos."
+      },
+      {
+        "id": "diplomacia",
+        "title": "Acontecimientos diplomáticos relevantes",
+        "needs": "Textos y fechas verificados de los hechos diplomáticos que se decida incluir."
+      },
+      {
+        "id": "guerra-1982",
+        "title": "Guerra de 1982",
+        "needs": "Cronología militar y política de fuentes académicas e institucionales verificadas."
+      },
+      {
+        "id": "fin-operaciones",
+        "title": "Finalización de las operaciones militares",
+        "needs": "Documentos y fechas verificados."
+      },
+      {
+        "id": "situacion-contemporanea",
+        "title": "Situación contemporánea",
+        "needs": "Fuentes actuales sobre administración, reclamos y posiciones, con revisión jurídica."
+      }
+    ],
+    "cartography": {
+      "status": "sin_geometria_asociada_a_hitos",
+      "note": "Los hitos de este hilo no se asocian a ninguna geometría mientras la relación no esté documentada. En el mapa solo se destaca, como referencia, la unidad «Islas Malvinas» de la base censal de 1869, con su procedencia."
+    },
+    "pending": [
+      "Fuentes verificadas para cada hito",
+      "Revisión jurídica y editorial de la formulación",
+      "Decisión sobre la representación cartográfica y su rótulo"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  }
+]

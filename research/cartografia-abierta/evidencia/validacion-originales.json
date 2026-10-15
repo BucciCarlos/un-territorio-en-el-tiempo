@@ -1,0 +1,1083 @@
+[
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1869.shp",
+    "records": 291,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -73.57080410499995,
+      -55.05562025999996,
+      -53.63719804699997,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 284,
+      "MultiPolygon": 7
+    },
+    "vertices": 617305,
+    "invalid": [
+      {
+        "row": 104,
+        "source_id": "10901",
+        "name": "Piedra Blanca",
+        "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]"
+      }
+    ],
+    "invalid_count": 1,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {
+      "LINK_": 1
+    },
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "202166486e534518da0c1b15669a3f2fafdf7af6d3ba2a0d1663c7a12feff6d6",
+      "shx": "35ec2dd6cf320952ee5c3f1372dd52996f231bd940ac01ffb8f1f84b79beb77a",
+      "dbf": "e2c2bb5493bcca6f8af2a102b6280568c2a3acc1d6c5d9dbf63022b65e25a365",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1895.shp",
+    "records": 424,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -73.57080410499995,
+      -55.055620259999955,
+      -53.63719804699997,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 417,
+      "MultiPolygon": 7
+    },
+    "vertices": 719599,
+    "invalid": [
+      {
+        "row": 141,
+        "source_id": "10901",
+        "name": "Piedra Blanca",
+        "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]"
+      }
+    ],
+    "invalid_count": 1,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {
+      "LINK_": 1
+    },
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "SECCION 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "36d083b9183b2790f5f9eba94503fd91571b6a5d5e62a23e5bad0fb2ab541483",
+      "shx": "2280608b0611750a0eb4577fa9ff3d84914e8df635ee7525f60a95ed1094f0a3",
+      "dbf": "a11b1db948e9aff560d6d674511f6f3314eb6b22a880e9107e58235922a3171b",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1914.shp",
+    "records": 454,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -73.57080410499998,
+      -55.055620259999955,
+      -53.63719804699997,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 445,
+      "MultiPolygon": 9
+    },
+    "vertices": 743150,
+    "invalid": [
+      {
+        "row": 143,
+        "source_id": "10901",
+        "name": "Piedra Blanca",
+        "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]"
+      }
+    ],
+    "invalid_count": 1,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Circ. 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Circ. 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Circ. 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "d8fcb9c09aafc8fe21006a40b80db984a22e3a17a254b877358f17c88aec6b40",
+      "shx": "9e6a209add9676b99fbe78ef76b63cbecc38f67c8a24af9a51e460a7320de3a7",
+      "dbf": "48546fe3abf7314c6d0e713f8929c6cf626ddc634c4f0591878162907cb0382a",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1947_2026v2.shp",
+    "records": 483,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ],
+      [
+        "TERR1947",
+        "C",
+        2,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 472,
+      "MultiPolygon": 11
+    },
+    "vertices": 931777,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {
+      "54422": 2,
+      "06142": 2
+    },
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Sección 01",
+        "LINK_": "02001",
+        "TERR1947": "02"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Sección 02",
+        "LINK_": "02002",
+        "TERR1947": "02"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Sección 03",
+        "LINK_": "02003",
+        "TERR1947": "02"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "6c0e0a06c1d17c68840d12df6ff1b54496322e3c86f9b0667e123a43db045e3d",
+      "shx": "92a48b4b5c7cf09d5924828f80e6ffd5d1ff3ff7b204da0e0be4bf14ce879b2c",
+      "dbf": "11cd7816dbb8a17e46b3660c27be35a7ee75bc0635dcc4fe68c86b894e95088f",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1960_2026v2.shp",
+    "records": 508,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 500,
+      "MultiPolygon": 8
+    },
+    "vertices": 946759,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "06",
+        "DEPTO": "Adolfo Alsina",
+        "LINK_": "06031"
+      },
+      {
+        "PROV_COD": "06",
+        "DEPTO": "Alberti",
+        "LINK_": "06032"
+      },
+      {
+        "PROV_COD": "06",
+        "DEPTO": "Almirante Brown",
+        "LINK_": "06033"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "c6485ecb1f886ab6d2dba365d7df776a51fedcc1408edf53c04977fc0b19dfbf",
+      "shx": "daa3a632f8751b470e12a4dce470b858db8725e80929e8770c58a3beb12eaa98",
+      "dbf": "5a85d093ab902deb26ec349ec87da2168b79b468ab70dc44cf55c1e50e6bd172",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.shp",
+    "records": 20,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -58.53151659599996,
+      -34.70528882199994,
+      -58.34609639399997,
+      -34.52754914099995
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 19,
+      "MultiPolygon": 1
+    },
+    "vertices": 6830,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Seccion 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Seccion 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Seccion 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "006e5f28f923a66f500ead3971708053d0755f42569e8c8ba085df82f7d14d71",
+      "shx": "2588cbd86cda454ba8f9ca6b756aa5453422b6e3292104a0ef43ac33a8d561f9",
+      "dbf": "e6e6ef4f79744b468601267b0b001f0f871823a78e714a550657577fd55a32b6",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1970.shp",
+    "records": 508,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000199992,
+      -89.99999999999989,
+      -24.999999995999815,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "MultiPolygon": 9,
+      "Polygon": 499
+    },
+    "vertices": 947758,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "94",
+        "DEPTO": "Sector Antartico e Islas del Atlantico Sur",
+        "LINK_": "94613"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 02",
+        "LINK_": "02002"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "190d60902a313be2362082e980cda1f4de4006af1025d188d2a7137cf3890cbc",
+      "shx": "cdf5e9f94da5cd2e61f1e5c26543c74520f0fa99c20d49f70ae969d02c8cd9a9",
+      "dbf": "3deecc6f3de0c61f9a0b6517c274159f612c1539106cba3c2e5f198ff6794f71",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1970_IPUMS.shp",
+    "records": 341,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "MultiPolygon": 8,
+      "Polygon": 333
+    },
+    "vertices": 852651,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {
+      "LINK_": 1
+    },
+    "examples": [
+      {
+        "PROV_COD": "94",
+        "DEPTO": "Sector Antartico e Islas del Atlantico Sur",
+        "LINK_": ""
+      },
+      {
+        "PROV_COD": "06",
+        "DEPTO": "Mar Chiquita",
+        "LINK_": "1001"
+      },
+      {
+        "PROV_COD": "06",
+        "DEPTO": "Carlos Casares",
+        "LINK_": "1002"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "152234be5b21e369164d8d190d67ec6d524ca1d8b27d1f982a32caf199cf9971",
+      "shx": "480d6b526211eddc1335c72d5c319f9278bc9a48076a7c0d0ba74d22e736f59b",
+      "dbf": "12f66ed7ceec259595ab7cc4a9cdd847050cff8f3b7988e0ab25056c615e2c32",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1980.shp",
+    "records": 519,
+    "fields": [
+      [
+        "LINK",
+        "C",
+        7,
+        0
+      ],
+      [
+        "FIRST_PROV",
+        "C",
+        2,
+        0
+      ],
+      [
+        "FIRST_DEPT",
+        "C",
+        50,
+        0
+      ],
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 508,
+      "MultiPolygon": 11
+    },
+    "vertices": 958552,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "LINK": "02001",
+        "FIRST_PROV": "02",
+        "FIRST_DEPT": "D.E. 01",
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 01",
+        "LINK_": "02001"
+      },
+      {
+        "LINK": "02002",
+        "FIRST_PROV": "02",
+        "FIRST_DEPT": "D.E. 02",
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 02",
+        "LINK_": "02002"
+      },
+      {
+        "LINK": "02003",
+        "FIRST_PROV": "02",
+        "FIRST_DEPT": "D.E. 03",
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "ddff7f8b9f320f1698aafca0fac61d4cb3048615cc784c743ac940e105df2146",
+      "shx": "a75aeabac132e9d8aa425576593a0e0aedbd126176361ffdbc5d30475187f111",
+      "dbf": "47d2b9bd60b83fa4fa17f1208a3b496a55a3679dae725a0620fbdbae0bbe0ad2",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1980_IPUMS.shp",
+    "records": 347,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "MultiPolygon": 9,
+      "Polygon": 338
+    },
+    "vertices": 863526,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "94",
+        "DEPTO": "Sector Antartico e Islas del Atlantico Sur",
+        "LINK_": "0"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Capital Federal District I",
+        "LINK_": "2001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Capital Federal District II",
+        "LINK_": "2002"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "3f67ea3e3d6b0d22097b46994a76ad1f1e215153493872b54c10496d1435254d",
+      "shx": "31d4fcb7640a2b670ad22b03d047aa69d31b1e2012e6ba0ddfce6b2d77907b56",
+      "dbf": "a44a3ec3bb8cd1c42b6167941c957a3196efbfae91d65cb8033eb8963cd0d0ca",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_1991.shp",
+    "records": 524,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 514,
+      "MultiPolygon": 10
+    },
+    "vertices": 963248,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "c4501194e8501ac94f07e6d4728c9a7c58479d73a6b7ea6b726aedb88dc38328",
+      "shx": "f469a229a537bd06f6034b7ecd55db204761ed98267370b235f5cf4e0de7f21c",
+      "dbf": "7e23ff0fd7e48dfd880e146686de7898ae8da074910b043a420756c1ded053e9",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_2001.shp",
+    "records": 533,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 522,
+      "MultiPolygon": 11
+    },
+    "vertices": 967104,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "D.E. 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "95fedaf0110299bc69e8e489f20c284dbee538621f66eec452f6812225cdb03e",
+      "shx": "83b840ee1a1ad51d5903099f13de065352d2f66a0d80bb76b28b5422facea597",
+      "dbf": "087b5dc75a1c91bf1261e837dbd512a4e8cf127e80d08ea2e86b8811472299f5",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_2010.shp",
+    "records": 527,
+    "fields": [
+      [
+        "PROV_COD",
+        "C",
+        2,
+        0
+      ],
+      [
+        "DEPTO",
+        "C",
+        250,
+        0
+      ],
+      [
+        "LINK_",
+        "C",
+        7,
+        0
+      ]
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "bbox": [
+      -74.00000000200001,
+      -89.9999999999999,
+      -24.999999995999893,
+      -21.780777633999946
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 515,
+      "MultiPolygon": 12
+    },
+    "vertices": 967110,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Comuna 01",
+        "LINK_": "02001"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Comuna 02",
+        "LINK_": "02002"
+      },
+      {
+        "PROV_COD": "02",
+        "DEPTO": "Comuna 03",
+        "LINK_": "02003"
+      }
+    ],
+    "dbf_encoding": "utf-8",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "ac2d7c5b147c7eaf8384a07ecb10d9756621cb33c444f1e4f12935bd556e9b69",
+      "shx": "7bc54089a30be1c1ab0011e5f596c85edc6b1366589a4ef0d5493d95b658e015",
+      "dbf": "814781eb5739d6361d02b83a6a1203b8dfdfa276bcf745b6daaa160055a23100",
+      "prj": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c"
+    }
+  },
+  {
+    "member": "Base deptos 1869-2022/Departamentos_2022_INDEC.shp",
+    "records": 529,
+    "fields": [
+      [
+        "fid",
+        "N",
+        9,
+        0
+      ],
+      [
+        "id",
+        "N",
+        19,
+        0
+      ],
+      [
+        "cpr",
+        "C",
+        254,
+        0
+      ],
+      [
+        "jur",
+        "C",
+        254,
+        0
+      ],
+      [
+        "cde",
+        "C",
+        254,
+        0
+      ],
+      [
+        "fna",
+        "C",
+        254,
+        0
+      ],
+      [
+        "gna",
+        "C",
+        254,
+        0
+      ],
+      [
+        "nam",
+        "C",
+        254,
+        0
+      ],
+      [
+        "fdc",
+        "C",
+        254,
+        0
+      ],
+      [
+        "sag",
+        "C",
+        254,
+        0
+      ]
+    ],
+    "crs": "GEOGCS[\"WGS 84\", DATUM[\"World Geodetic System 1984\", SPHEROID[\"WGS 84\", 6378137.0, 298.257223563, AUTHORITY[\"EPSG\",\"7030\"]], AUTHORITY[\"EPSG\",\"6326\"]], PRIMEM[\"Greenwich\", 0.0, AUTHORITY[\"EPSG\",\"8901\"]], UNIT[\"degree\", 0.017453292519943295], AXIS[\"Geodetic longitude\", EAST], AXIS[\"Geodetic latitude\", NORTH], AUTHORITY[\"EPSG\",\"4326\"]]",
+    "epsg": null,
+    "bbox": [
+      -73.9999999999996,
+      -89.69035289386144,
+      -25.000000000000483,
+      -21.78085593181454
+    ],
+    "shape_type": "POLYGON",
+    "geometry_types": {
+      "Polygon": 513,
+      "MultiPolygon": 16
+    },
+    "vertices": 1504847,
+    "invalid": [],
+    "invalid_count": 0,
+    "empty": [],
+    "duplicate_source_ids": {},
+    "null_attributes": {},
+    "examples": [
+      {
+        "fid": 1,
+        "id": 1243,
+        "cpr": "02",
+        "jur": "Ciudad Autónoma de Buenos Aires",
+        "cde": "02014",
+        "fna": "Comuna 2",
+        "gna": "Comuna",
+        "nam": "Comuna 2",
+        "fdc": "Dirección general de estadística y censos del gobierno de la Ciudad de Buenos Aires",
+        "sag": "INDEC"
+      },
+      {
+        "fid": 11,
+        "id": 1094,
+        "cpr": "66",
+        "jur": "Salta",
+        "cde": "66042",
+        "fna": "Departamento Chicoana",
+        "gna": "Departamento",
+        "nam": "Chicoana",
+        "fdc": "Dirección general de estadísticas de la provincia de Salta",
+        "sag": "INDEC"
+      },
+      {
+        "fid": 12,
+        "id": 1215,
+        "cpr": "42",
+        "jur": "La Pampa",
+        "cde": "42133",
+        "fna": "Departamento Realicó",
+        "gna": "Departamento",
+        "nam": "Realicó",
+        "fdc": "Dirección general de estadística y censos de la provincia de La Pampa",
+        "sag": "INDEC"
+      }
+    ],
+    "dbf_encoding": "cp1252",
+    "dbf_ldid": 0,
+    "members_sha256": {
+      "shp": "d03117057de2f24856b672873ec3bba8d6aaeb12d3ea1d1287942b6df2a04fd4",
+      "shx": "61a43619a7f30d112b3633ae034a5aa74ff5da6511e8d60ce7c27d651d8149f3",
+      "dbf": "c869b91a000f771dc3addf7b1f673157b7c320a5e4397c9cb4b2847556e2e1be",
+      "prj": "de5c1395a1ffc517ee2112b217c89595d01a7944eb65374c06547d4771b29167"
+    }
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "fecha": "2026-10-15",
+  "recursos": [
+    {
+      "archivo": "georef-localidades.json",
+      "fuenteId": "GEOREF",
+      "url": "https://apis.datos.gob.ar/georef/api/localidades?max=5000",
+      "licencia": "CC BY 4.0",
+      "sha256": "f38fb970bf2bde443798d88057d64acff9e08a084d5db41b456829b9b0c8b0c9",
+      "bytes": 1393316,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "georef-provincias.json",
+      "fuenteId": "GEOREF-PROV",
+      "url": "https://apis.datos.gob.ar/georef/api/provincias?max=30",
+      "licencia": "CC BY 4.0",
+      "sha256": "309e83bc0fd332d769354dd90296f77292d7088b749c46997255e9e74614d610",
+      "bytes": 2411,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "geonames-readme.txt",
+      "fuenteId": "GN-LIC",
+      "url": "https://download.geonames.org/export/dump/readme.txt",
+      "licencia": "CC BY 4.0",
+      "sha256": "b1957379b6c1242c700c98ac9a8aa0a09f56c3c0a50ee72175527005f48ef2c5",
+      "bytes": 8843,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "osm-casa-tucuman.xml",
+      "fuenteId": "OSM-CASA",
+      "url": "https://api.openstreetmap.org/api/0.6/way/87896967/full",
+      "licencia": "ODbL 1.0",
+      "sha256": "2c7ae688c7bcafce9d9e8b78207e9f33db7063e37631dd52efade16e99cfaebd",
+      "bytes": 4976,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "osm-santa-fe-vieja.json",
+      "fuenteId": "OSM-SFV",
+      "url": "https://nominatim.openstreetmap.org/search?q=Parque+Arqueol%C3%B3gico+Santa+Fe+la+Vieja%2C+Cayast%C3%A1%2C+Argentina&format=jsonv2&limit=3",
+      "licencia": "ODbL 1.0",
+      "sha256": "82b43ce01ab44d02f589a2a21baef5e2ea887e31f397b2f3b2bb225c0df4a4a8",
+      "bytes": 550,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "osm-santa-fe-vieja.xml",
+      "fuenteId": "OSM-SFV",
+      "url": "https://api.openstreetmap.org/api/0.6/relation/8319271",
+      "licencia": "ODbL 1.0",
+      "sha256": "127b75a068ddd6acda4c8f11eb7e20e82a53fa2c52602c2b15995370fef82d42",
+      "bytes": 1454,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "osm-ibatin.json",
+      "fuenteId": "OSM-IBATIN",
+      "url": "https://nominatim.openstreetmap.org/search?q=Ibat%C3%ADn%2C+Tucum%C3%A1n%2C+Argentina&format=jsonv2&limit=3",
+      "licencia": "ODbL 1.0",
+      "sha256": "33d887aa60d6af7be77a05d78fe14a3af73af4df1aa2ec157f151c4d254351ce",
+      "bytes": 1542,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "geonames-AR.zip",
+      "fuenteId": "GN-AR",
+      "url": "https://download.geonames.org/export/dump/AR.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "63a59932e91bbfb4a32a574122795bf5e5711ff4fe979d65e6fea7dde5ab8552",
+      "bytes": 1908277,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "geonames-CL.zip",
+      "fuenteId": "GN-CL",
+      "url": "https://download.geonames.org/export/dump/CL.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "6a13017969f7451920f0eabf0c71eb5ce58e5a5fd036931aa0a02ecc978cbff7",
+      "bytes": 1421424,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "geonames-FK.zip",
+      "fuenteId": "GN-FK",
+      "url": "https://download.geonames.org/export/dump/FK.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "de5b0adb87629773b1cc43bbe9eda867c525605cd05b5855654023a38b05de27",
+      "bytes": 39573,
+      "origenLocal": "6E, copia exacta"
+    },
+    {
+      "archivo": "geonames-GS.zip",
+      "fuenteId": "GN-GS",
+      "url": "https://download.geonames.org/export/dump/GS.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "2fcbb197f53fefe5139fa4ae4970ec70e12c356543a46909e9c4c61236d59fc8",
+      "bytes": 36519,
+      "origenLocal": "6E, copia exacta"
+    },
+    {
+      "archivo": "geonames-BO.zip",
+      "fuenteId": "GN-BO",
+      "url": "https://download.geonames.org/export/dump/BO.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "b5ea105473bd506e26aa25a6579f1ac5ac01afa8b865c2dcf4487a12097d7e5e",
+      "bytes": 1073557,
+      "origenLocal": "descarga directa 6I"
+    },
+    {
+      "archivo": "geonames-PY.zip",
+      "fuenteId": "GN-PY",
+      "url": "https://download.geonames.org/export/dump/PY.zip",
+      "licencia": "CC BY 4.0",
+      "sha256": "85f7d696d9191682d8d6fe5d2dab650dea2a6213a97aa543745cf3c602428aeb",
+      "bytes": 551327,
+      "origenLocal": "descarga directa 6I"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+
+Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2010
+Notas a la versión 2026v2
+Mayo de 2026
+La presente versión de la base cartográfica de departamentos para georreferenciación de datos censales de la República Argentina contiene una serie de ajustes y correcciones, a partir de nueva información disponible y algunos errores detectados por usuarios de la primera versión.
+Censo 1947
+Se corrigieron nombres y límites de departamentos de las provincias de Misiones y San Luis.
+Se asignó el correspondiente polígono al partido de Tigre, provincia de Buenos Aires, anteriormente ausente por un error de edición.
+Censo de 1960
+En Capital Federal, la primer versión presentaba la subdivisión de la jurisdicción en 20 secciones electorales, consistentes con los tabulados en las publicaciones del Censo. Sin embargo, los microdatos recientemente liberados del censo permiten también procesar información por Distritos Escolares, que ya existían por aquella época. Dado que los DE son mayormente consistentes con la agregación espacial empleada en los censos posteriores de 1970 a 2001 (hasta 2010, cuando la Comunas reemplazaron a los Distritos Escolares a fines estadísticos) hemos reemplazado las Secciones por DE en el shape principal, mientras que los polígonos de secciones se presentan en un shape ad hoc.
+Se subdividió el Distrito Escolar 6 de la Capital Federal, delimitando la porción correspondiente al entonces Distrito Escolar 21. Es el mismo DE 21 de 1970, que para 1980 se combinaría con el mencionado DE 6. Es un  DE extinto, y no es el mismo DE 21 que surge posteriormente en 1991.
+Se asignó un polígono a la denominada Zona Nacional Puerto La Plata en la provincia de Buenos Aires. Abarcaba una pequeña porción de los actuales partidos de Berisso y Ensenada en torno al canal Santiago, y para aquel censo fue considerada un “partido” aparte. El polígono es aproximado pues no se pudo hallar documentación sobre cuáles fueron sus límites precisos.
+El conjunto de datos incluye ahora división departamental oficial del censo 2022, tal como ha sido publicada por el INDEC
+Próxima versión
+El progreso científico y tecnológico mejora año a año la calidad de los productos cartográficos, entre ellos, la cartografía estadística. Hasta la presente versión, hemos tomado como referencia la cartografía de departamentos oficial del INDEC del censo de 2010 (entonces la más reciente) y sobre esta hemos aplicado el método de “adelante hacia atrás” para la delimitación de departamentos de los censos anteriores. A partir del censo 2022 existe una versión actualizada de la cartografía departamental de todo el país, que mayormente (aunque no siempre) supera en calidad a la de 2010. Una próxima versión de esta base cartográfica deberá incluir -allí donde corresponda- un ajuste y armonización de los límites departamentales de los censos anteriores a la del último censo 2022.
+Autor y contacto: Gonzalo Martín Rodríguez
+Gonzalo.ceur@gmail.com
+gonzalor@conicet.gov.ar
+Tel. 116 301 2461
+

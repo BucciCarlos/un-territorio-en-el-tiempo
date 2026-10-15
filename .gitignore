@@ -1,0 +1,82 @@
+# ════════════════════════════════════════════════════════════════════════════
+# Un territorio en el tiempo — qué NO se versiona
+# (Criterio: se versiona todo lo necesario para reconstruir el proyecto — fuentes, scripts, datos propios, pruebas, informes —;
+#  no se versiona lo que se regenera, lo que es privado ni lo descargado de terceros con condiciones de reutilización
+#  no homogéneas, que se recupera con la URL y el SHA-256 de sus manifiestos.)
+# ════════════════════════════════════════════════════════════════════════════
+
+# ── Dependencias y entornos (se reinstalan: npm ci / pip install -r requirements.txt) ──
+node_modules/
+.venv/
+venv/
+.deps/
+__pycache__/
+*.pyc
+.matplotlib/
+.pytest_cache/
+
+# ── Compilaciones y artefactos generados ──
+dist/
+dist-public/
+build/
+.vite/
+coverage/
+
+# ── Cachés, temporales y archivos locales ──
+.cache/
+tmp/
+*.tmp
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*.local
+.shots
+
+# ── Secretos y configuración privada ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+.netrc
+.npmrc
+credentials*.json
+secrets*.json
+
+# ── Resultados temporales de pruebas (se regeneran con SHOTS_DIR=… en los scripts e2e) ──
+# Las mediciones (frontend/docs/medicion-*.json) y el informe de revisión (frontend/docs/revision/) sí se versionan.
+frontend/docs/capturas*/
+
+# ── Trabajo intermedio y reproducciones regenerables (scripts en data/scripts y research/*/scripts) ──
+data/derived/_work/
+data/derived/fase5b/reproduction/work/
+data/derived/fase5b/cause-*/input.geojson
+research/auditoria-censal/reproduccion-3b/work/
+research/auditoria-censal/experimentos/*.geojson
+research/cartografia-abierta/datos/frontend/*.gz
+
+# ── Descargas de terceros: condiciones de reutilización no homogéneas (p. ej. el ZIP de CONICET mezcla archivos IPUMS/INDEC sin
+#    redistribución acreditada; el vector provincial del IGN es de licencia restringida). Se conservan sus manifiestos, hashes, URL y
+#    fichas de derechos; los archivos se recuperan con data/original/MANIFEST.json, descargas-reproducibles.json y los scripts de descarga. ──
+data/original/conicet/
+data/original/_cache/
+research/cartografia-abierta/originales/
+research/cartografia-abierta/datos/originales/
+# Imágenes y escaneos de terceros de las muestras de investigación (IGN, Cámara de Diputados): derechos no acreditados
+research/cartografia-ign/muestras/img_ign/
+research/revision-editorial/muestras/hcdn_*_img-*.png
+*.zip
+*.jp2
+*.pdf
+*.docx
+*.xlsx
+# …salvo documentos públicos pequeños y de condiciones claras que el proyecto cita como insumo:
+!research/muestras/bases/bases2026.pdf
+!research/ampliacion-concurso/6I-georreferenciacion/recursos/geonames-*.zip
+!research/ampliacion-concurso/6E-malvinas/recursos/geonames-*.zip

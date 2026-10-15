@@ -1,0 +1,2145 @@
+{
+  "source_sha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594",
+  "method": "GEOS individual validity; pairwise positive-area overlaps, coordinate degrees squared (diagnostic, not land km2); no repairs",
+  "versions": {
+    "shapely": "2.1.2",
+    "GEOS": "3.13.1",
+    "pyproj": "3.7.2",
+    "pyshp": "2.3.1"
+  },
+  "layers": [
+    {
+      "name": "Departamentos_1869",
+      "shp_sha256": "202166486e534518da0c1b15669a3f2fafdf7af6d3ba2a0d1663c7a12feff6d6",
+      "count": 291,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -73.57080410499995,
+        -55.05562025999996,
+        -53.63719804699997,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [
+        {
+          "source_row": 104,
+          "attributes": {
+            "PROV_COD": "10",
+            "DEPTO": "Piedra Blanca",
+            "LINK_": "10901"
+          },
+          "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+          "make_valid_type": "Polygon"
+        }
+      ],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 284,
+        "MultiPolygon": 7
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [
+            290
+          ],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            118,
+            265
+          ],
+          "degree2": 9.62904273675284e-09
+        },
+        {
+          "rows": [
+            197,
+            238
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            207,
+            220
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            245,
+            251
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            265,
+            268
+          ],
+          "degree2": 4.1726906904493736e-07
+        },
+        {
+          "rows": [
+            281,
+            284
+          ],
+          "degree2": 5.345159783369353e-09
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 1
+      }
+    },
+    {
+      "name": "Departamentos_1895",
+      "shp_sha256": "36d083b9183b2790f5f9eba94503fd91571b6a5d5e62a23e5bad0fb2ab541483",
+      "count": 424,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -73.57080410499995,
+        -55.055620259999955,
+        -53.63719804699997,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [
+        {
+          "source_row": 141,
+          "attributes": {
+            "PROV_COD": "10",
+            "DEPTO": "Piedra Blanca",
+            "LINK_": "10901"
+          },
+          "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+          "make_valid_type": "Polygon"
+        }
+      ],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 417,
+        "MultiPolygon": 7
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [
+            423
+          ],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            156,
+            383
+          ],
+          "degree2": 9.62904273675284e-09
+        },
+        {
+          "rows": [
+            271,
+            340
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            308,
+            321
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            348,
+            354
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            387,
+            391
+          ],
+          "degree2": 4.1726906904493736e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 1
+      }
+    },
+    {
+      "name": "Departamentos_1914",
+      "shp_sha256": "d8fcb9c09aafc8fe21006a40b80db984a22e3a17a254b877358f17c88aec6b40",
+      "count": 454,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -73.57080410499998,
+        -55.055620259999955,
+        -53.63719804699997,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [
+        {
+          "source_row": 143,
+          "attributes": {
+            "PROV_COD": "10",
+            "DEPTO": "Piedra Blanca",
+            "LINK_": "10901"
+          },
+          "reason": "Ring Self-intersection[-65.6651688759999 -28.417782894]",
+          "make_valid_type": "Polygon"
+        }
+      ],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 445,
+        "MultiPolygon": 9
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            284,
+            364
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            327,
+            341
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            370,
+            376
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            421,
+            439
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            423,
+            426
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1947_2026v2",
+      "shp_sha256": "6c0e0a06c1d17c68840d12df6ff1b54496322e3c86f9b0667e123a43db045e3d",
+      "count": 483,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ],
+        [
+          "TERR1947",
+          "C",
+          2,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 472,
+        "MultiPolygon": 11
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {
+            "54422": 2,
+            "06142": 2
+          }
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            267,
+            345
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            309,
+            393
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            321,
+            327
+          ],
+          "degree2": 2.462130280137501e-10
+        },
+        {
+          "rows": [
+            357,
+            371
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            398,
+            404
+          ],
+          "degree2": 2.7101849307645073e-09
+        },
+        {
+          "rows": [
+            410,
+            413
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            456,
+            468
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            458,
+            461
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0,
+        "TERR1947": 0
+      }
+    },
+    {
+      "name": "Departamentos_1960_2026v2",
+      "shp_sha256": "c6485ecb1f886ab6d2dba365d7df776a51fedcc1408edf53c04977fc0b19dfbf",
+      "count": 508,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 500,
+        "MultiPolygon": 8
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            266,
+            353
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            308,
+            402
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            328,
+            333
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            365,
+            380
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            407,
+            414
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            416,
+            419
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            462,
+            474
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            464,
+            467
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1960_secc CF_2026v2",
+      "shp_sha256": "006e5f28f923a66f500ead3971708053d0755f42569e8c8ba085df82f7d14d71",
+      "count": 20,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -58.53151659599996,
+        -34.70528882199994,
+        -58.34609639399997,
+        -34.52754914099995
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 19,
+        "MultiPolygon": 1
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1970",
+      "shp_sha256": "190d60902a313be2362082e980cda1f4de4006af1025d188d2a7137cf3890cbc",
+      "count": 508,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000199992,
+        -89.99999999999989,
+        -24.999999995999815,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "MultiPolygon": 9,
+        "Polygon": 499
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            292,
+            379
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            334,
+            428
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            354,
+            359
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            391,
+            406
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            433,
+            440
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            442,
+            445
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            488,
+            500
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            490,
+            493
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1970_IPUMS",
+      "shp_sha256": "152234be5b21e369164d8d190d67ec6d524ca1d8b27d1f982a32caf199cf9971",
+      "count": 341,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "MultiPolygon": 8,
+        "Polygon": 333
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [
+            0
+          ],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            186,
+            236
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            203,
+            263
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            221,
+            224
+          ],
+          "degree2": 8.806895175366348e-09
+        },
+        {
+          "rows": [
+            247,
+            249
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            295,
+            307
+          ],
+          "degree2": 4.1726906904493736e-07
+        },
+        {
+          "rows": [
+            297,
+            313
+          ],
+          "degree2": 8.095290215947109e-08
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 1
+      }
+    },
+    {
+      "name": "Departamentos_1980",
+      "shp_sha256": "ddff7f8b9f320f1698aafca0fac61d4cb3048615cc784c743ac940e105df2146",
+      "count": 519,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "LINK",
+          "C",
+          7,
+          0
+        ],
+        [
+          "FIRST_PROV",
+          "C",
+          2,
+          0
+        ],
+        [
+          "FIRST_DEPT",
+          "C",
+          50,
+          0
+        ],
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 508,
+        "MultiPolygon": 11
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        },
+        "LINK": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            295,
+            382
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            337,
+            431
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            357,
+            362
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            394,
+            409
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            436,
+            443
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            445,
+            448
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            491,
+            505
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            493,
+            496
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "LINK": 0,
+        "FIRST_PROV": 0,
+        "FIRST_DEPT": 0,
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1980_IPUMS",
+      "shp_sha256": "3f67ea3e3d6b0d22097b46994a76ad1f1e215153493872b54c10496d1435254d",
+      "count": 347,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "MultiPolygon": 9,
+        "Polygon": 338
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            207,
+            258
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            224,
+            285
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            269,
+            271
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            317,
+            329
+          ],
+          "degree2": 4.1726906904493736e-07
+        },
+        {
+          "rows": [
+            319,
+            337
+          ],
+          "degree2": 8.095290215947109e-08
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_1991",
+      "shp_sha256": "c4501194e8501ac94f07e6d4728c9a7c58479d73a6b7ea6b726aedb88dc38328",
+      "count": 524,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 514,
+        "MultiPolygon": 10
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            300,
+            387
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            342,
+            436
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            362,
+            367
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            399,
+            414
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            441,
+            443
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            450,
+            453
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            496,
+            510
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            498,
+            501
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_2001",
+      "shp_sha256": "95fedaf0110299bc69e8e489f20c284dbee538621f66eec452f6812225cdb03e",
+      "count": 533,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 522,
+        "MultiPolygon": 11
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            309,
+            396
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            351,
+            445
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            371,
+            376
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            408,
+            423
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            450,
+            452
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            459,
+            462
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            505,
+            519
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            507,
+            510
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_2010",
+      "shp_sha256": "ac2d7c5b147c7eaf8384a07ecb10d9756621cb33c444f1e4f12935bd556e9b69",
+      "count": 527,
+      "shape_type": 5,
+      "encoding": "utf-8",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1,ID[\"EPSG\",9001]]]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433]],CS[ellipsoidal,2],AXIS[\"longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "EPSG",
+        "4326"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -74.00000000200001,
+        -89.9999999999999,
+        -24.999999995999893,
+        -21.780777633999946
+      ],
+      "fields": [
+        [
+          "PROV_COD",
+          "C",
+          2,
+          0
+        ],
+        [
+          "DEPTO",
+          "C",
+          250,
+          0
+        ],
+        [
+          "LINK_",
+          "C",
+          7,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 515,
+        "MultiPolygon": 12
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "LINK_": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [
+        {
+          "rows": [
+            303,
+            390
+          ],
+          "degree2": 4.4397610298987694e-08
+        },
+        {
+          "rows": [
+            345,
+            439
+          ],
+          "degree2": 3.633989009995692e-08
+        },
+        {
+          "rows": [
+            365,
+            370
+          ],
+          "degree2": 2.4621302860737307e-10
+        },
+        {
+          "rows": [
+            402,
+            417
+          ],
+          "degree2": 1.0890731344600227e-08
+        },
+        {
+          "rows": [
+            444,
+            446
+          ],
+          "degree2": 2.7101849177819485e-09
+        },
+        {
+          "rows": [
+            453,
+            456
+          ],
+          "degree2": 1.6956706546690605e-08
+        },
+        {
+          "rows": [
+            499,
+            513
+          ],
+          "degree2": 8.095290215947109e-08
+        },
+        {
+          "rows": [
+            501,
+            504
+          ],
+          "degree2": 4.172690690449535e-07
+        }
+      ],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "PROV_COD": 0,
+        "DEPTO": 0,
+        "LINK_": 0
+      }
+    },
+    {
+      "name": "Departamentos_2022_INDEC",
+      "shp_sha256": "d03117057de2f24856b672873ec3bba8d6aaeb12d3ea1d1287942b6df2a04fd4",
+      "count": 529,
+      "shape_type": 5,
+      "encoding": "cp1252",
+      "encoding_declared": false,
+      "crs_wkt": "GEOGCRS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",ELLIPSOID[\"WGS 84\",6378137,298.257223563,LENGTHUNIT[\"metre\",1]],ID[\"EPSG\",6326]],PRIMEM[\"Greenwich\",0,ANGLEUNIT[\"degree\",0.0174532925199433],ID[\"EPSG\",8901]],CS[ellipsoidal,2],AXIS[\"geodetic longitude\",east,ORDER[1],ANGLEUNIT[\"degree\",0.0174532925199433]],AXIS[\"geodetic latitude\",north,ORDER[2],ANGLEUNIT[\"degree\",0.0174532925199433]]]",
+      "crs_authority": [
+        "OGC",
+        "CRS84"
+      ],
+      "crs_equivalent_4326_ignore_axis_order": true,
+      "bbox": [
+        -73.9999999999996,
+        -89.69035289386144,
+        -25.000000000000483,
+        -21.78085593181454
+      ],
+      "fields": [
+        [
+          "fid",
+          "N",
+          9,
+          0
+        ],
+        [
+          "id",
+          "N",
+          19,
+          0
+        ],
+        [
+          "cpr",
+          "C",
+          254,
+          0
+        ],
+        [
+          "jur",
+          "C",
+          254,
+          0
+        ],
+        [
+          "cde",
+          "C",
+          254,
+          0
+        ],
+        [
+          "fna",
+          "C",
+          254,
+          0
+        ],
+        [
+          "gna",
+          "C",
+          254,
+          0
+        ],
+        [
+          "nam",
+          "C",
+          254,
+          0
+        ],
+        [
+          "fdc",
+          "C",
+          254,
+          0
+        ],
+        [
+          "sag",
+          "C",
+          254,
+          0
+        ]
+      ],
+      "invalid": [],
+      "empty": [],
+      "geometry_types": {
+        "Polygon": 513,
+        "MultiPolygon": 16
+      },
+      "nonfinite_or_out_of_range": [],
+      "identifier_checks": {
+        "id": {
+          "missing_rows": [],
+          "duplicates": {}
+        },
+        "cde": {
+          "missing_rows": [],
+          "duplicates": {}
+        }
+      },
+      "overlaps": [],
+      "overlap_area_threshold_degree2": 1e-12,
+      "null_attributes": {
+        "fid": 0,
+        "id": 0,
+        "cpr": 0,
+        "jur": 0,
+        "cde": 0,
+        "fna": 0,
+        "gna": 0,
+        "nam": 0,
+        "fdc": 0,
+        "sag": 0
+      }
+    }
+  ],
+  "zip_entries": [
+    {
+      "path": "Base deptos 1869-2022/",
+      "bytes": 0,
+      "crc32": "00000000"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.dbf",
+      "bytes": 75790,
+      "crc32": "3c09aa35"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.sbn",
+      "bytes": 3020,
+      "crc32": "ee8af2c1"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.sbx",
+      "bytes": 284,
+      "crc32": "55cabfbf"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.shp",
+      "bytes": 9893808,
+      "crc32": "0f444c21"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.shp.xml",
+      "bytes": 7567,
+      "crc32": "5ca30598"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1869.shx",
+      "bytes": 2428,
+      "crc32": "b3ce9d6e"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.dbf",
+      "bytes": 110370,
+      "crc32": "8062b9c2"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.sbn",
+      "bytes": 4180,
+      "crc32": "3d4eb2b3"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.sbx",
+      "bytes": 356,
+      "crc32": "1805a0bb"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.shp",
+      "bytes": 11537956,
+      "crc32": "663ee327"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.shp.xml",
+      "bytes": 7567,
+      "crc32": "a0bf4775"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1895.shx",
+      "bytes": 3492,
+      "crc32": "5401659a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.dbf",
+      "bytes": 118170,
+      "crc32": "eac1781d"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.sbn",
+      "bytes": 4420,
+      "crc32": "12d3001b"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.sbx",
+      "bytes": 356,
+      "crc32": "e6fe1286"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.shp",
+      "bytes": 11916460,
+      "crc32": "392ca991"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.shp.xml",
+      "bytes": 7790,
+      "crc32": "d9e25914"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1914.shx",
+      "bytes": 3732,
+      "crc32": "f97d7603"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.dbf",
+      "bytes": 126708,
+      "crc32": "f081151c"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.sbn",
+      "bytes": 4532,
+      "crc32": "a592cbc0"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.sbx",
+      "bytes": 228,
+      "crc32": "0663acc7"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.shp",
+      "bytes": 14936576,
+      "crc32": "c01b8ea9"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.shp.xml",
+      "bytes": 8455,
+      "crc32": "60091706"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_2026v2.shx",
+      "bytes": 3964,
+      "crc32": "8a64e80d"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1947_v2026_2.zip",
+      "bytes": 11188259,
+      "crc32": "3835025a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.dbf",
+      "bytes": 132210,
+      "crc32": "cfc36a61"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.sbn",
+      "bytes": 5228,
+      "crc32": "f7c9b470"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.sbx",
+      "bytes": 276,
+      "crc32": "060bd3f7"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.shp",
+      "bytes": 15177680,
+      "crc32": "75f0ad90"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.shp.xml",
+      "bytes": 7537,
+      "crc32": "f5a5d91a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_2026v2.shx",
+      "bytes": 4164,
+      "crc32": "f66609ee"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.dbf",
+      "bytes": 5330,
+      "crc32": "0cfb0e79"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.sbn",
+      "bytes": 316,
+      "crc32": "4df4b547"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.sbx",
+      "bytes": 132,
+      "crc32": "6e787c98"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.shp",
+      "bytes": 110504,
+      "crc32": "7f20c6b3"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.shp.xml",
+      "bytes": 7567,
+      "crc32": "925226fe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1960_secc CF_2026v2.shx",
+      "bytes": 260,
+      "crc32": "e1611e80"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.dbf",
+      "bytes": 132210,
+      "crc32": "1cf53d3e"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.sbn",
+      "bytes": 5228,
+      "crc32": "adee9f02"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.sbx",
+      "bytes": 276,
+      "crc32": "ac14abc4"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.shp",
+      "bytes": 15193668,
+      "crc32": "50daa383"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.shp.xml",
+      "bytes": 8060,
+      "crc32": "9f47ca55"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970.shx",
+      "bytes": 4164,
+      "crc32": "6bba9f5a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.dbf",
+      "bytes": 88790,
+      "crc32": "1b3b175d"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.sbn",
+      "bytes": 3388,
+      "crc32": "e05eb73f"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.sbx",
+      "bytes": 220,
+      "crc32": "1bae0ad1"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.shp",
+      "bytes": 13662600,
+      "crc32": "7b711196"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.shp.xml",
+      "bytes": 7595,
+      "crc32": "941961a1"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1970_IPUMS.shx",
+      "bytes": 2828,
+      "crc32": "e0fa1648"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.dbf",
+      "bytes": 165787,
+      "crc32": "963781ad"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.sbn",
+      "bytes": 5324,
+      "crc32": "60aa5d5d"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.sbx",
+      "bytes": 284,
+      "crc32": "0e5e70d7"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.shp",
+      "bytes": 15366988,
+      "crc32": "9c99e9b5"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.shp.xml",
+      "bytes": 7567,
+      "crc32": "4c2dc35f"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980.shx",
+      "bytes": 4252,
+      "crc32": "395468b3"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.dbf",
+      "bytes": 90350,
+      "crc32": "c955a6ea"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.sbn",
+      "bytes": 3436,
+      "crc32": "916c9677"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.sbx",
+      "bytes": 220,
+      "crc32": "83091401"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.shp",
+      "bytes": 13836940,
+      "crc32": "09d7bcc9"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.shp.xml",
+      "bytes": 7860,
+      "crc32": "33fa8e0c"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1980_IPUMS.shx",
+      "bytes": 2876,
+      "crc32": "a1da4348"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.dbf",
+      "bytes": 136370,
+      "crc32": "65601e3c"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.sbn",
+      "bytes": 5364,
+      "crc32": "54cfa24a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.sbx",
+      "bytes": 284,
+      "crc32": "55ad6b72"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.shp",
+      "bytes": 15442400,
+      "crc32": "3691e1f7"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.shp.xml",
+      "bytes": 7567,
+      "crc32": "7f9cfff1"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_1991.shx",
+      "bytes": 4292,
+      "crc32": "d9ee595f"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.dbf",
+      "bytes": 138710,
+      "crc32": "352a8847"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.sbn",
+      "bytes": 5436,
+      "crc32": "67f61a15"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.sbx",
+      "bytes": 284,
+      "crc32": "402cb9f9"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.shp",
+      "bytes": 15504608,
+      "crc32": "18420399"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.shp.xml",
+      "bytes": 7567,
+      "crc32": "954641bb"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2001.shx",
+      "bytes": 4364,
+      "crc32": "11298d8a"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.CPG",
+      "bytes": 5,
+      "crc32": "0e813c50"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.dbf",
+      "bytes": 137150,
+      "crc32": "afad980f"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.prj",
+      "bytes": 153,
+      "crc32": "f26daabe"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.sbn",
+      "bytes": 5388,
+      "crc32": "47b98590"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.sbx",
+      "bytes": 284,
+      "crc32": "7aecab66"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.shp",
+      "bytes": 15504372,
+      "crc32": "540a9568"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.shp.xml",
+      "bytes": 7567,
+      "crc32": "fb4ffd7f"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2010.shx",
+      "bytes": 4316,
+      "crc32": "eb29dcb5"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.dbf",
+      "bytes": 1090622,
+      "crc32": "086a5f86"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.prj",
+      "bytes": 335,
+      "crc32": "66cbaee2"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.sbn",
+      "bytes": 5404,
+      "crc32": "1c22d738"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.sbx",
+      "bytes": 284,
+      "crc32": "77bc39c8"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.shp",
+      "bytes": 24113360,
+      "crc32": "c18b5430"
+    },
+    {
+      "path": "Base deptos 1869-2022/Departamentos_2022_INDEC.shx",
+      "bytes": 4332,
+      "crc32": "d16098f8"
+    },
+    {
+      "path": "Base deptos 1869-2022/Notas a la versión 2022v1.docx",
+      "bytes": 30865,
+      "crc32": "ea794084"
+    },
+    {
+      "path": "Base deptos 1869-2022/Notas a la versión 2026v2.docx",
+      "bytes": 17836,
+      "crc32": "05071571"
+    }
+  ],
+  "zip_crc_error": null
+}

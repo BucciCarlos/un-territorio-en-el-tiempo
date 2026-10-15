@@ -1,0 +1,95 @@
+{
+  "estado": "PASS",
+  "escenas": 30,
+  "resumen": {
+    "maestra": {
+      "region_aproximada": 6,
+      "referencia_contextual": 11,
+      "emplazamiento_comprobado": 2,
+      "sin_respaldo": 1
+    },
+    "subescena_malvinas": {
+      "region_aproximada": 2,
+      "referencia_contextual": 6,
+      "sin_respaldo": 2
+    }
+  },
+  "eventosUnicos": 97,
+  "clasesEventos": {
+    "sin_respaldo": 41,
+    "referencia_contextual": 47,
+    "region_aproximada": 5,
+    "emplazamiento_comprobado": 4
+  },
+  "necesidadGeograficaEventos": {
+    "sin_vuelo_documental": 32,
+    "localizacion_pendiente": 9,
+    "ancla_disponible": 56
+  },
+  "puntos": 36,
+  "fuentes": 138,
+  "decisiones": 36,
+  "recursos": 13,
+  "insumosConHuella": 18,
+  "publicables": 0,
+  "negativas": [
+    {
+      "caso": "publicación de escena",
+      "rechazado": true
+    },
+    {
+      "caso": "aprobación inventada",
+      "rechazado": true
+    },
+    {
+      "caso": "geometría de ruta",
+      "rechazado": true
+    },
+    {
+      "caso": "centroide histórico falso",
+      "rechazado": true
+    },
+    {
+      "caso": "coordenada alterada",
+      "rechazado": true
+    },
+    {
+      "caso": "evento añadido",
+      "rechazado": true
+    },
+    {
+      "caso": "texto 6G alterado",
+      "rechazado": true
+    },
+    {
+      "caso": "atribución ausente",
+      "rechazado": true
+    },
+    {
+      "caso": "hash falso",
+      "rechazado": true
+    },
+    {
+      "caso": "decisión humana inventada",
+      "rechazado": true
+    },
+    {
+      "caso": "vuelo sin respaldo",
+      "rechazado": true
+    },
+    {
+      "caso": "pérdida de ODbL",
+      "rechazado": true
+    },
+    {
+      "caso": "punto de pecio inventado",
+      "rechazado": true
+    },
+    {
+      "caso": "marcador exacto habilitado",
+      "rechazado": true
+    }
+  ],
+  "errores": [],
+  "limite": "Validación técnica y de procedencia; no revisión histórica, geodésica, jurídica o humana."
+}

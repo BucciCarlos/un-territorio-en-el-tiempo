@@ -1,0 +1,150 @@
+{
+  "status": "primer diagnóstico conservado; clasificación de hueco heredado por revisar",
+  "cause": "Se contaba cualquier parte de un hueco final situada sobre cobertura fuente como hueco nuevo; no se identificaba el hueco fuente homólogo.",
+  "evidence": {
+    "1947": {
+      "failed_checks": [
+        {
+          "name": "1947: no nuevos huecos cerrados >1m2",
+          "ok": false,
+          "detail": [
+            {
+              "area_km2": 0.0010527892038219547,
+              "bbox": [
+                -69.604247,
+                -50.765121,
+                -69.140473,
+                -50.758822
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "year": 1947,
+          "sha256": "355023b45e5d69bc6dfe6dd6e6492b6ffe1be03c18be62a5c0e9dc3ed01134e9",
+          "overlaps": [
+            {
+              "a": "1947-54413",
+              "b": "1947-54425",
+              "area_km2": 2.2609119867587834e-06,
+              "area_m2": 2.2609119867587832,
+              "bbox": [
+                -55.357505,
+                -27.785757,
+                -55.098012,
+                -27.484301
+              ],
+              "point": [
+                -55.3574895,
+                -27.778345
+              ],
+              "source_pair_km2": 2.6892076278092306e-06,
+              "introduced_footprint_km2": 1.527286734568277e-07,
+              "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+            }
+          ],
+          "new_holes_over_1m2": [
+            {
+              "area_km2": 0.0010527892038219547,
+              "bbox": [
+                -69.604247,
+                -50.765121,
+                -69.140473,
+                -50.758822
+              ]
+            }
+          ],
+          "source_holes_over_0_01km2": [
+            {
+              "area_km2": 0.38385222316299067,
+              "filled_km2": 0.0011446646876119488,
+              "bbox": [
+                -69.60424685199999,
+                -50.765120510999964,
+                -69.14047334099996,
+                -50.758821856999994
+              ]
+            }
+          ],
+          "coverage_loss_km2": 192.72451191521142,
+          "coverage_gain_km2": 197.54987930441038,
+          "elapsed_seconds": 92.42856024000503
+        }
+      ]
+    },
+    "1960": {
+      "failed_checks": [
+        {
+          "name": "1960: no nuevos huecos cerrados >1m2",
+          "ok": false,
+          "detail": [
+            {
+              "area_km2": 0.0010527892038219547,
+              "bbox": [
+                -69.604247,
+                -50.765121,
+                -69.140473,
+                -50.758822
+              ]
+            }
+          ]
+        }
+      ],
+      "summary": [
+        {
+          "year": 1960,
+          "sha256": "f1ffb9ca9670dae75fcb3feb27959234d8f172f178c3209b1bae4c006e1f352e",
+          "overlaps": [
+            {
+              "a": "1960-54420",
+              "b": "1960-54425",
+              "area_km2": 2.2609119867587834e-06,
+              "area_m2": 2.2609119867587832,
+              "bbox": [
+                -55.357505,
+                -27.785757,
+                -55.165253,
+                -27.625195
+              ],
+              "point": [
+                -55.3574895,
+                -27.778345
+              ],
+              "source_pair_km2": 2.689207634016855e-06,
+              "introduced_footprint_km2": 1.5272868902918706e-07,
+              "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+            }
+          ],
+          "new_holes_over_1m2": [
+            {
+              "area_km2": 0.0010527892038219547,
+              "bbox": [
+                -69.604247,
+                -50.765121,
+                -69.140473,
+                -50.758822
+              ]
+            }
+          ],
+          "source_holes_over_0_01km2": [
+            {
+              "area_km2": 0.38385222316299067,
+              "filled_km2": 0.0011446646876119488,
+              "bbox": [
+                -69.60424685199999,
+                -50.765120510999964,
+                -69.14047334099996,
+                -50.758821856999994
+              ]
+            }
+          ],
+          "coverage_loss_km2": 183.31434779152312,
+          "coverage_gain_km2": 187.3031457277584,
+          "elapsed_seconds": 91.9694574860041
+        }
+      ]
+    }
+  }
+}

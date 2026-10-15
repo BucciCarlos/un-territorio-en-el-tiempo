@@ -1,0 +1,58 @@
+
+Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2010
+Autor: Gonzalo Martín Rodríguez
+Centro de Estudios Urbanos y Regionales (CEUR-CONICET)
+gonzalor@conicet.gov.ar
+En caso de utilizar estas bases cartográficas para publicaciones u otras formas de difusión, se deberá citar como “Rodríguez, G. M. (2022) Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2010”
+Links de descarga
+
+Objetivos:
+Recuperación y puesta en valor del patrimonio estadístico argentino, como insumo para el desarrollo de estudios sobre tendencias, patrones y cambios en la distribución de la población y sus atributos en el territorio argentino.
+Georreferenciación de datos espaciales de censos históricos con el máximo nivel de desagregación posible al día de hoy: departamentos (divisiones político administrativas de segundo orden).
+Fomentar el trabajo colaborativo entre la comunidad usuaria de datos espaciales, especialmente por medio de la plataforma Poblaciones.org
+Contenido/ producto:
+7 archivos shapefile, para georreferenciar por departamentos información resumida en los tabulados publicados de 1869, 1895, 1914. 1947, 1960 y 1970, y en las frecuencias por radio censal de 1980.
+3 archivos shapefile, para georreferenciar por departamentos información de los censos de 1991, 2001 y 2010.
+2 archivos shapefile, para georreferenciar por departamentos datos de las muestras de 1869 y 1895 originalmente tomadas por Lattes y Somoza (1967), recuperadas por Quartulli (2014) y actualmente publicadas en la web el IIGG
+2 archivos shapefile, para georreferenciar por departamentos datos de las muestras de 1970 y 1980 publicadas por IPUMS.
+5 archivos shapefile con límites no oficiales de provincias y territorios nacionales correspondientes a cada censo nacional (1869, 1895, 1914, 1947 y 1960 a la actualidad)
+1 archivo Excel con: una hoja con tabla de conversión (aproximada) de departamentos; siete hojas para carga manual de datos de los tabulados publicados; 2 hojas para opcionalmente servir a la georreferenciación de datos de las muestras de 1869 y 1895.
+Archivos adicionales. Shapefiles de provincias y territorios nacionales. Set de archivos con frecuencias de datos por departamentos de 1980.
+Metodología: 
+Estrategia “de adelante hacia atrás” (Rodríguez, 2018). Sobre una copia del shapefile de departamentos de 2010 se delimitaron los departamentos de 1980; sobre una copia de los departamentos de 1980 se delimitaron los de 1970, los de 1960 a partir de los de 1970, y así sucesivamente hasta el primer censo de 1869.
+Fuentes. Shapefiles actuales del INDEC y el IGN, e históricos de IPUMS (70 y 80); mapas históricos disponibles online; publicaciones oficiales de censos históricos; muestras de las bases de datos publicadas por IPUMS y el IIGG; servicios de georreferenciación online como World Street Map y Google Earth. Otras fuentes documentales no cartográficas, mayormente disponibles en internet.
+Softwares utilizados. ArcGis de ESRI, QGis, Excel de Microsoft, SPSS de IBM, REDATAM.
+Criterio de comparabilidad retrospectiva (INDEC, 1979) y consistencia topológica. Consistió en mantener constantes todos aquellos bordes de departamentos que no se hubieren modificado entre censo y censo. Se procedió a la edición manual para recombinar departamentos subdivididos, dividir departamentos combinados, y editar bordes sólo en aquellos casos donde se pudiera constatar de manera fehaciente y significativa el avance de un departamento sobre otro vecino (se han descartado posibles cambios menores en cuanto a que no fuera factible su delimitación precisa o que presumiblemente no incluyeran población en localidades).
+Primera etapa. Transcripción manual (en Excel) de un listado o nómina de departamentos de cada censo, según su toponimia en las publicaciones oficiales.
+Segunda etapa. Construcción de la cartografía aproximada para cada registro de las nóminas censales (de acuerdo a la estrategia de adelante hacia atrás)
+Tercera etapa. Pruebas varias para revisión de consistencia topológica y corrección de errores.
+Advertencias:
+No es una cartografía oficial de departamentos, provincias y de su toponimia, ni contemporánea y mucho menos histórica. La utilización de esta cartografía para cualquier otro fin, o las respectivas interpretaciones a las que pudiera dar lugar, son de exclusiva responsabilidad del usuario.
+No se han incluido departamentos que no existieran en las publicaciones oficiales y muestras de las bases censales. A la inversa, sí se han delimitado artificialmente polígonos aproximados de departamentos, aun cuando estos no existieren en ninguna cartografía, y al sólo fin de no dejar datos sin cartografía (ejemplo, población en “Puerto” en 1895 y en “Fronteras” en 1869)
+En algunos censos, los tabulados publicados presentan información más desagregada que los departamentos (por ejemplo, secciones, cuarteles, distritos, e incluso localidades). No se ha trabajado por ahora en la producción de cartografía para estas subdivisiones (excepto Ciudad de Buenos Aires y, en algunos años, la provincia de Tucumán)
+En la base de departamentos correspondientes a los tabulados publicados, los códigos (LINK) para vincular con la cartografía comienzan con dos dígitos (código de provincia) seguidos por tres dígitos (número de departamento). Estos últimos tienden a coincidir con los códigos de departamento de 1980, pero no deben interpretarse como equivalentes. Es decir, dos departamentos pueden tener el mismo código en dos censos, pero no necesariamente corresponderán a la misma entidad.
+Puede haber diferencias entre nombres de departamentos en la base cartográfica y en las nóminas del Excel. En general, serán diferencias menores, como algún título o grado militar (por ejemplo, San Martín en una base, y Gnral. San Martín en otra) algún acento, o, en el caso de las muestras de 1869 y 1895, algún error de tipeo al cargarse en la base original.
+Los códigos de provincia en la cartografía refieren a las provincias actuales, vigentes desde por lo menos el censo de 1980, y los departamentos en todos los censos se encuentran asociados a estas provincias. Existen pocos casos de departamentos cuyos límites no se encontraban comprendidos dentro una provincia actual. 
+Al extraerse las muestras de 1869, 1970 y 1980 algunos departamentos fueron agrupados. En general, esto se encuentra explicitado en las etiquetas correspondientes (por ejemplo “Pocito, Guanacache, Cochagual”, significa que la muestra se unificó para esos tres departamentos). En otros, en cambio, no se explicita, pero se sobreentiende que se hizo (por ejemplo, que el departamento “Angaco” en la muestra, incluye los departamentos de “Angaco Norte” y “Angaco Sud”, ambos presentes en la nómina original). Hemos agrupado estos departamentos en la cartografía, a fin de que coincidan con sus respectivas entidades de la muestra.
+En esta cartografía nos ha importado especialmente incluir a los sectores Antártico e Islas del Atlántico Sur, ausentes hasta ahora en la cartografía censal oficial del INDEC. De 1869 a 1914 incluimos sólo las Islas Malvinas, que ya en aquellos años eran reclamadas por la Argentina. De 1947 en adelante, se incluyen también las demás islas del Atlántico Sur y el Sector Antártico. Los datos, sin embargo, son muy difusos. Recién a partir de 1970 aparecen datos referidos al Sector Antártico (incluyendo Islas Orcadas). Por lo demás, a quienes interese georreferenciar datos para estos territorios recomendamos combinar los datos publicados de censos argentinos con datos de censos históricos del Reino Unido, y otras fuentes específicas que pudieran existir.
+Los polígonos correspondientes a Isla de los Estados, Sector Antártico e Islas del Atlántico Sur han sido simplificados, debido a que por la gran cantidad de archipiélagos que contienen dificultaban las tareas de edición y revisión de topología. Así, se han eliminado todas aquellas porciones “multiparte” con menos de 1000 hectáreas, reduciéndolas de 1300 a 135.
+Instrucciones y recomendaciones:
+Para georreferenciar datos de publicaciones históricas oficiales (disponibles en la biblioteca digital del INDEC). El usuario debe tipear y cargar por sí mismo estos datos en la planilla Excel junto a su correspondiente entidad geográfica. Deberá tener en cuenta que el orden de los códigos en el Excel no se corresponde necesariamente con el orden en que aparecen en la publicación (ni provincias ni departamentos). El código del campo LINK permitirá luego vincular los datos de la tabla alfanumérica con los departamentos del shapefile. 
+Para georreferenciar datos de las muestras censales (censos de 1869, 1895, 1970 y 1980). Al ser bases de datos digitales, ya traen consigo un código numérico de departamento. De esta manera al extraer frecuencias por departamento desde el SPSS (u otro software) éstas podrán ser directamente vinculadas a su correspondiente entidad geográfica en el shapefile (sin necesidad de tipear nada o pasar por nuestra tabla). Para las muestras de 1869 y 1895, se debe vincular el campo LINK (en la cartografía) con el campo “department” en las bases de datos. Para las muestras IPUMS de 1970 y 1980, se debe vincular el campo LINK con los campos GEO2_AR1970 o GEO2_AR1980 en las muestras.
+Para georreferenciar datos de las frecuencias por radio de 1980. Estas tablas resumen información de todas las variables de población y vivienda de aquel censo. Para georreferenciarlas, se debe, primero, agrupar la información de radios en departamentos. Los códigos de la cartografía (campo LINK) coinciden con los de las frecuencias (código concatenado provincia + departamento) excepto que, en las frecuencias, existe el código de provincia 04 (“Conurbano” o “resto del GBA”). Para vincular con la cartografía, este código 04 debe cambiarse a 06 junto al resto de la provincia de Buenos Aires.
+Ante cualquier duda acerca del uso de estas bases cartográficas, invitamos al usuario a contactarse a fin de poder brindar mayores precisiones.
+
+Algunas de las fuentes utilizadas
+Las fuentes cartográficas y no cartográficas consultadas son miles, por lo que sería imposible (para el tipo de trabajo desarrollado) llevar un registro detallado de cada fuente y su respectiva contribución a cada mapa. Baste mencionar que, en virtud del período de pandemia en se que realizó el trabajo, la totalidad de las fuentes consultadas han sido de acceso online, principalmente los siguientes sitios:
+Atlas de cartografía Histórica del IGN. https://www.ign.gob.ar/cartografia-historica/
+Cartografía histórica de Argentina. https://www.argentina.gob.ar/interior/archivo-general/cartografia-historica
+David Rumsey Map Collection. https://www.davidrumsey.com/
+Viejos Mapas. https://viejosmapas.com/
+Wikipedia. https://www.wikipedia.org/
+
+REFERENCIAS
+INDEC (1979). Conceptos y recomendaciones básicas sobre cartografía estadística. Buenos Aires.
+Lattes, A. y Somoza, J. (1967). Muestras de los dos primeros censos nacionales de Población 1869 y 1895. http://censos1869-1895.sociales.uba.ar/wp-content/uploads/sites/58/2014/05/Muestras1.pdf
+McCaa, R. Jaspers-Faijer, D. (2001) The Standarized Census Sample Operation (OMUECE) 
+Quartulli, D. (2014). Historia y actualidad de dos muestras censales de población. Argentina, 1869 y 1895. http://censos1869-1895.sociales.uba.ar/wp-content/uploads/sites/58/2014/05/Digitalizaci%C3%B3n-2.3.pdf
+Rodríguez, G. M. (2018) Cartografía censal digitalizada del INDEC. Revisada y corregida, años 1991, 2001 y 2010. http://www.ceur-conicet.gov.ar/transferencia_y_vinculacion.php

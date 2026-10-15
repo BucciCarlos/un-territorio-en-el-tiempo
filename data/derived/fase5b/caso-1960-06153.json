@@ -1,0 +1,72 @@
+{
+  "id": "1960-06153",
+  "nombre": "Isla Martín García",
+  "before": {
+    "area_original_km2": 1.8163964403447779,
+    "area_capa_km2": 0.9248739285888672,
+    "dif_absoluta_km2": -0.8915225117559107,
+    "dif_pct": -49.081934535540434,
+    "lost_km2": 0.8914814330154257,
+    "added_km2": 2.9619512604041884e-07,
+    "symmetric_difference_pct": 49.07968795427314,
+    "source_coverage": 0.5092032835247089,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 1.816396489808845,
+        "coverage": 0.5092032835247089,
+        "bbox": [
+          -58.2596712389999,
+          -34.191355079999965,
+          -58.24226165799996,
+          -34.173552254
+        ],
+        "point": [
+          -58.25000908553468,
+          -34.18244631149995
+        ],
+        "status": "lost_or_deformed"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 407,
+    "vertices_capa": 4,
+    "boundary_hausdorff_local_m": 480.295074412429
+  },
+  "after": {
+    "area_original_km2": 1.8163964403447779,
+    "area_capa_km2": 1.8163905055360248,
+    "dif_absoluta_km2": -5.9348087531052585e-06,
+    "dif_pct": -0.0003267353217218785,
+    "lost_km2": 7.14208729101823e-05,
+    "added_km2": 6.548644247912839e-05,
+    "symmetric_difference_pct": 0.0075373034553550934,
+    "source_coverage": 0.9999606799102999,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 1.816396489808845,
+        "coverage": 0.9999606799102999,
+        "bbox": [
+          -58.2596712389999,
+          -34.191355079999965,
+          -58.24226165799996,
+          -34.173552254
+        ],
+        "point": [
+          -58.25000908553468,
+          -34.18244631149995
+        ],
+        "status": "retained"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 407,
+    "vertices_capa": 407,
+    "boundary_hausdorff_local_m": 0.06872830345001851
+  }
+}

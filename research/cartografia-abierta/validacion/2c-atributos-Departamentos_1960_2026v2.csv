@@ -1,0 +1,509 @@
+source_row,PROV_COD,DEPTO,LINK_
+0,06,Adolfo Alsina,06031
+1,06,Alberti,06032
+2,06,Almirante Brown,06033
+3,06,Avellaneda,06034
+4,06,Ayacucho,06035
+5,06,Azul,06036
+6,06,Bahia Blanca,06037
+7,06,Balcarce,06038
+8,06,Baradero,06039
+9,06,Bartolomé Mitre,06040
+10,06,Berisso,06042
+11,06,Bolivar,06043
+12,06,Bragado,06044
+13,06,Brandsen,06045
+14,06,Campana,06046
+15,06,Cañuelas,06047
+16,06,Carlos Casares,06049
+17,06,Carlos Tejedor,06050
+18,06,Carmen de Areco,06051
+19,06,Daireaux,06052
+20,06,Castelli,06053
+21,06,Colón,06054
+22,06,Crnel. Dorrego,06055
+23,06,Crnel.Pringles,06056
+24,06,Crnel de marina Leonardo Rosales,06057
+25,06,Crnel Suarez,06058
+26,06,Chacabuco,06059
+27,06,Chascomus,06060
+28,06,Chivilcoy,06061
+29,06,Dolores,06062
+30,06,Ensenada,06063
+31,06,Escobar,06064
+32,06,Esteban Echeverria,06065
+33,06,Exaltación de la Cruz,06066
+34,06,Florencio Varela,06067
+35,06,Gnral. Alvarado,06068
+36,06,Gnral. Alvear,06069
+37,06,Gnral.Arenales,06070
+38,06,Gnral.Belgrano,06071
+39,06,Gnral. Guido,06072
+40,06,Gnral.La Madrid,06073
+41,06,Gnral.Las Heras,06074
+42,06,Gnral.Lavalle,06075
+43,06,Gnral.Juan Madariaga,06076
+44,06,Gnral.Paz,06077
+45,06,Gnral. Pinto,06078
+46,06,Gnral.Pueyrredon,06079
+47,06,Gnral.Rodriguez,06080
+48,06,Gnral.San Martín,06081
+49,06,Gnral.Sarmiento,06082
+50,06,Gnral Viamonte,06083
+51,06,Gnral Villegas,06084
+52,06,Adolfo Gonzáles Chaves,06085
+53,06,Guamini,06086
+54,06,Hipólito Yrigoyen,06087
+55,06,Benito Juarez,06088
+56,06,Junín,06089
+57,06,Lanus,06090
+58,06,La Prida,06092
+59,06,Las Flores,06093
+60,06,Leandro N.Alem,06094
+61,06,Lincoln,06095
+62,06,Lobería,06096
+63,06,Lobos,06097
+64,06,Lomas de Zamora,06098
+65,06,Luján,06099
+66,06,Magdalena,06100
+67,06,Maipu,06101
+68,06,Mar Chiquita,06102
+69,06,Marcos Paz,06103
+70,06,La Matanza,06104
+71,06,Mercedes,06105
+72,06,Merlo,06106
+73,06,Monte,06107
+74,06,Moreno,06108
+75,06,Morón,06109
+76,06,Navarro,06110
+77,06,Necochea,06111
+78,06,Nueve de julio,06112
+79,06,Olavarría,06113
+80,06,Patagones,06114
+81,06,Pehuajo,06115
+82,06,Pellegrini,06116
+83,06,Pergamino,06117
+84,06,Pila,06118
+85,06,Pilar,06119
+86,06,Puan,06120
+87,06,Quilmes,06121
+88,06,Ramallo,06122
+89,06,Rauch,06123
+90,06,Rivadavia,06124
+91,06,Rojas,06125
+92,06,Roque Pérez,06126
+93,06,Saavedra,06127
+94,06,Saladillo,06128
+95,06,Salto,06129
+96,06,San Andrés de Giles,06131
+97,06,San Antonio de Areco,06132
+98,06,San Cayetano,06133
+99,06,San Fernando,06134
+100,06,San Isidro,06135
+101,06,San Nicolás,06136
+102,06,San Pedro,06137
+103,06,San Vicente,06138
+104,06,Suipacha,06139
+105,06,Tandil,06140
+106,06,Tapalque,06141
+107,06,Tigre,06142
+108,06,General Conesa,06143
+109,06,Tornquist,06144
+110,06,Trenquelauquén,06145
+111,06,Tres Arroyos,06146
+112,06,Tres de Febrero,06147
+113,06,25 de Mayo,06148
+114,06,Vicente López,06149
+115,06,Villarino,06150
+116,06,Zárate,06151
+117,10,Ambato,10161
+118,10,Ancasti,10162
+119,10,Andalgala,10163
+120,10,Antofagasta de la Sierra,10164
+121,10,Belén,10165
+122,10,Capayan,10166
+123,10,Capital,10167
+124,10,El Alto,10168
+125,10,Fray Mamerto Esquiu,10169
+126,10,La Paz,10170
+127,10,Paclin,10171
+128,10,Poman,10172
+129,10,Santa María,10173
+130,10,Santa Rosa,10174
+131,10,Tinogasta,10175
+132,10,Valle Viejo,10176
+133,14,Calamuchita,14181
+134,14,Capital,14182
+135,14,Colón,14183
+136,14,Cruz del Eje,14184
+137,14,General Roca,14185
+138,14,General San Martín,14186
+139,14,Ischilin,14187
+140,14,Juárez Célman,14188
+141,14,Marcos Juárez,14189
+142,14,Minas,14190
+143,14,Pocho,14191
+144,14,Pdte.Roque Saenz Peña,14192
+145,14,Punilla,14193
+146,14,Río Cuarto,14194
+147,14,Río Primero,14195
+148,14,Río Seco,14196
+149,14,Río Segundo,14197
+150,14,San Alberto,14198
+151,14,San Javier,14199
+152,14,San Justo,14200
+153,14,Santa María,14201
+154,14,Sobremonte,14202
+155,14,Tercero Arriba,14203
+156,14,Totoral,14204
+157,14,Tulumba,14205
+158,14,Unión,14206
+159,18,Bella Vista,18211
+160,18,Berón de Astrada,18212
+161,18,Capital,18213
+162,18,Concepción,18214
+163,18,Curuzu Cuatia,18215
+164,18,Empedrado,18216
+165,18,Esquina,18217
+166,18,General Alvear,18218
+167,18,General Paz,18219
+168,18,Goya,18220
+169,18,Itati,18221
+170,18,Ituzaingo,18222
+171,18,Lavalle,18223
+172,18,Mburucuya,18224
+173,18,Mercedes,18225
+174,18,Monte Caseros,18226
+175,18,Paso de los Libres,18227
+176,18,Saladas,18228
+177,18,San Cosme,18229
+178,18,San Luís del Palmar,18230
+179,18,San Martín,18231
+180,18,San Miguel,18232
+181,18,San Roque,18233
+182,18,Santo Tomé,18234
+183,18,Sauce,18235
+184,22,Almirante Brown,22241
+185,22,Bermejo,22242
+186,22,O´Higgins,22243
+187,22,Comandante Fernández,22244
+188,22,Chacabuco,22245
+189,22,12 de Octubre,22246
+190,22,Fray Justo Sta.Ma. De Oro,22247
+191,22,Gnral Belgrano,22248
+192,22,Gnral Donovan,22249
+193,22,Gnral Guemes,22250
+194,22,Independencia,22251
+195,22,Libertad,22252
+196,22,Libertador Gnral Sn Martín,22253
+197,22,Maipú,22254
+198,22,Mayor Luís J. Fontana,22255
+199,22,Nueve de Julio,22256
+200,22,Pdte. De la Plaza,22257
+201,22,1º de Mayo,22258
+202,22,Quitilipi,22259
+203,22,Sn. Fernando,22260
+204,22,Sn. Lorenzo,22261
+205,22,Sgto. Cabral,22262
+206,22,Tapenaga,22263
+207,22,25 de Mayo,22264
+208,26,Biedma,26271
+209,26,Cushamen,26272
+210,26,Escalante,26273
+211,26,Florentino Ameghino,26274
+212,26,Futaleufú,26275
+213,26,Gaiman,26276
+214,26,Gastre,26277
+215,26,Languiñeo,26278
+216,26,Mártires,26279
+217,26,Paso de Indios,26280
+218,26,Rawson,26281
+219,26,Río Senguer,26282
+220,26,Sarmiento,26283
+221,26,Tehuelches,26284
+222,26,Telsen,26285
+223,30,Colón,30291
+224,30,Uruguay,30292
+225,30,Concordia,30293
+226,30,Diamante,30294
+227,30,Federación,30295
+228,30,Feliciano,30296
+229,30,Gualeguay,30297
+230,30,Gualeguaychu,30298
+231,30,La Paz,30299
+232,30,Nogoya,30300
+233,30,Paraná,30301
+234,30,Tala,30302
+235,30,Victoria,30303
+236,30,Villaguay,30304
+237,34,Bermejo,34311
+238,34,Formosa,34312
+239,34,Laishi,34313
+240,34,Matacos,34314
+241,34,Patiño,34315
+242,34,Pilagas,34316
+243,34,Pilcomayo,34317
+244,34,Pirane,34318
+245,34,Ramón Lista,34319
+246,38,Capital,38321
+247,38,Cochinoca,38322
+248,38,El Carmen,38323
+249,38,Humahuaca,38324
+250,38,Ledesma,38325
+251,38,Rinconada,38326
+252,38,San Antonio,38327
+253,38,San pedro,38328
+254,38,Santa Bárbara,38329
+255,38,Santa Catalina,38330
+256,38,Susques,38331
+257,38,Tilcara,38332
+258,38,Tumbaya,38333
+259,38,Valle Grande,38334
+260,38,Yavi,38335
+261,42,Atreuco,42341
+262,42,Caleu Caleu,42342
+263,42,Capital,42343
+264,42,Catrilo,42344
+265,42,Conhelo,42345
+266,42,Curaco,42346
+267,42,Chalileo,42347
+268,42,Chapaleufú,42348
+269,42,Chicalco,42349
+270,42,Guatrache,42350
+271,42,Hucal,42351
+272,42,Loventue,42352
+273,42,Lihuel Calel,42353
+274,42,Limay mahuida,42354
+275,42,Maraco,42355
+276,42,Puelen,42356
+277,42,Quemu quemu,42357
+278,42,Rancul,42358
+279,42,Realico,42359
+280,42,Toay,42360
+281,42,Trenel,42361
+282,42,Utracan,42362
+283,46,Arauco,46371
+284,46,Capital,46372
+285,46,Castro Barros,46373
+286,46,Chilecito,46374
+287,46,Famatina,46375
+288,46,Gnral. Belgrano,46376
+289,46,Gnral.Lamadrid,46377
+290,46,General Lavalle,46378
+291,46,Gnral.Ocampo,46379
+292,46,Gnral.San Martín,46380
+293,46,General Sarmiento,46381
+294,46,Gobernador Gordillo,46382
+295,46,Independencia,46383
+296,46,Gnral.Juan F.Quiroga,46384
+297,46,General Roca,46385
+298,46,Sanagasta,46386
+299,46,San Blas de los Sauces,46387
+300,46,Velez Sarsfield,46388
+301,50,Capital,50391
+302,50,Gnral. Alvear,50392
+303,50,Godoy Cruz,50393
+304,50,Guaymallen,50394
+305,50,Junin,50395
+306,50,La Paz,50396
+307,50,Las Heras,50397
+308,50,Lavalle,50398
+309,50,Lujan de Cuyo,50399
+310,50,Maipú,50400
+311,50,Malargue,50401
+312,50,Rivadavia,50402
+313,50,San Carlos,50403
+314,50,San Martín,50404
+315,50,San Rafael,50405
+316,50,Santa Rosa,50406
+317,50,Tunuyan,50407
+318,50,Tupungato,50408
+319,54,Apóstoles,54411
+320,54,Cainguas,54412
+321,54,Candelaria,54413
+322,54,Capital,54414
+323,54,Concepción,54415
+324,54,El Dorado,54416
+325,54,Gnral.Manuel Belgrano,54417
+326,54,Guaraní,54418
+327,54,Iguazú,54419
+328,54,Leandro N. Alem,54420
+329,54,Gral.San martín,54421
+330,54,Montecarlo,54422
+331,54,Obera,54423
+332,54,San Ignacio,54424
+333,54,San javier,54425
+334,54,San Pedro,54426
+335,54,25 de Mayo,54427
+336,58,Alumine,58431
+337,58,Añelo,58432
+338,58,Catan Lil,58433
+339,58,Collon Cura,58434
+340,58,Confluencia,58435
+341,58,Chos Malal,58436
+342,58,Huiliches,58437
+343,58,Lacar,58438
+344,58,Loncopue,58439
+345,58,Los Lagos,58440
+346,58,Minas,58441
+347,58,Ñorquin,58442
+348,58,Pehuenches,58443
+349,58,Picunches,58444
+350,58,Picun Leufu,58445
+351,58,Zapala,58446
+352,62,Adolfo Alsina,62451
+353,62,Avellaneda,62452
+354,62,Bariloche,62453
+355,62,El Cuy,62454
+356,62,Conesa,62455
+357,62,General Roca,62456
+358,62,9 de Julio,62457
+359,62,Ñorquinco,62458
+360,62,Pichi Mahuida,62459
+361,62,Pilcaniyeu,62460
+362,62,San Antonio,62461
+363,62,Valcheta,62462
+364,62,25 de Mayo,62463
+365,66,Anta,66471
+366,66,Cachi,66472
+367,66,Cafayate,66473
+368,66,Capital,66474
+369,66,Cerrillos,66475
+370,66,Chicoana,66476
+371,66,Gnral.José San Martín,66477
+372,66,Gnral.Guemes,66478
+373,66,Guachipas,66479
+374,66,Iruya,66480
+375,66,La Caldera,66481
+376,66,La Candelaria,66482
+377,66,La Poma,66483
+378,66,La Viña,66484
+379,66,Los Andes,66485
+380,66,Metan,66486
+381,66,Molinos,66487
+382,66,Oran,66488
+383,66,Rivadavia,66489
+384,66,Rosario de la Frontera,66490
+385,66,Rosario de Lerma,66491
+386,66,San Carlos,66492
+387,66,Santa Victoria,66493
+388,70,Albardón,70501
+389,70,Angaco,70502
+390,70,Calingasta,70503
+391,70,Capital,70504
+392,70,Caucete,70505
+393,70,Chimbas,70506
+394,70,Iglesia,70507
+395,70,Jachal,70508
+396,70,9 de julio,70509
+397,70,Pocito,70510
+398,70,Rawson,70511
+399,70,Rivadavia,70512
+400,70,San Martín,70513
+401,70,Santa Lucía,70514
+402,70,Sarmiento,70515
+403,70,Ullum,70516
+404,70,Valle Fértil,70517
+405,70,25 de Mayo,70518
+406,70,Zonda,70519
+407,74,Ayacucho,74521
+408,74,Belgrano,74522
+409,74,Chacabuco,74523
+410,74,Gnral.Pedernera,74524
+411,74,Gobernador Dupuy,74525
+412,74,Junin,74526
+413,74,La Capital,74527
+414,74,Coronel pringles,74528
+415,74,Libertador Gral.Sn Martín,74529
+416,78,Corpen Aike,78531
+417,78,Deseado,78532
+418,78,Guer Aike,78533
+419,78,Lago Argentino,78534
+420,78,Lago Buenos Aires,78535
+421,78,Magallanes,78536
+422,78,Río Chico,78537
+423,82,Belgrano,82541
+424,82,Caseros,82542
+425,82,Castellanos,82543
+426,82,Constitución,82544
+427,82,Garay,82545
+428,82,General López,82546
+429,82,General Obligado,82547
+430,82,Iriondo,82548
+431,82,La Capital,82549
+432,82,Las Colonias,82550
+433,82,9 de Julio,82551
+434,82,Rosario,82552
+435,82,San Cristobal,82553
+436,82,San Javier,82554
+437,82,San Jerónimo,82555
+438,82,San Justo,82556
+439,82,San Lorenzo,82557
+440,82,San Martín,82558
+441,82,Vera,82559
+442,86,Aguirre,86561
+443,86,Alberdi,86562
+444,86,Atamisqui,86563
+445,86,Avellaneda,86564
+446,86,Banda,86565
+447,86,Belgrano,86566
+448,86,Capital,86567
+449,86,Copo,86568
+450,86,Choya,86569
+451,86,Figueroa,86570
+452,86,Gral.Taboada,86571
+453,86,Guasayan,86572
+454,86,Jimenez,86573
+455,86,Loreto,86574
+456,86,Juan F.Ibarra,86575
+457,86,Mitre,86576
+458,86,Moreno,86577
+459,86,Ojo de Agua,86578
+460,86,Pellegrini,86579
+461,86,Quebrachos,86580
+462,86,Río Hondo,86581
+463,86,Rivadavia,86582
+464,86,Robles,86583
+465,86,Salavina,86584
+466,86,San martín,86585
+467,86,Sarmiento,86586
+468,86,Silipica,86587
+469,90,Burruyacu,90591
+470,90,Cruz Alta,90592
+471,90,Chicligasta,90593
+472,90,Famailla,90594
+473,90,Graneros,90595
+474,90,Leales,90598
+475,90,Monteros,90600
+476,90,Rio Chico,90601
+477,90,Capital,90602
+478,90,Tafi Viejo,90605
+479,90,Trancas,90606
+480,94,Río Grande,94611
+481,94,Ushuaia,94612
+482,94,Sector Antartico e Islas del Atlantico Sur,94613
+483,94,Bahia Thetys,94615
+484,02,D.E. 01,02001
+485,02,D.E. 02,02002
+486,02,D.E. 03,02003
+487,02,D.E. 04,02004
+488,02,D.E. 05,02005
+489,02,D.E. 06,02006
+490,02,D.E. 07,02007
+491,02,D.E. 08,02008
+492,02,D.E. 09,02009
+493,02,D.E. 10,02010
+494,02,D.E. 11,02011
+495,02,D.E. 12,02012
+496,02,D.E. 13,02013
+497,02,D.E. 14,02014
+498,02,D.E. 15,02015
+499,02,D.E. 16,02016
+500,02,D.E. 17,02017
+501,02,D.E. 18,02018
+502,02,D.E. 19,02019
+503,02,D.E. 20,02020
+504,02,D.E. 21,02021
+505,06,La Plata,06091
+506,06,Isla Martín García,06153
+507,06,Zona Nacional Puerto La Plata,06152

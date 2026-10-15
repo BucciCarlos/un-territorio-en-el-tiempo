@@ -1,0 +1,89 @@
+[
+  {
+    "year": 1869,
+    "id": "1869-06150",
+    "callsite_line": 250,
+    "reason": "Ring Self-intersection[-62.2628 -38.916]",
+    "before_type": "MultiPolygon",
+    "after_type": "GeometryCollection",
+    "area_before_km2": 10630.318278996338,
+    "area_after_km2": 10630.318278996338,
+    "nonpolygon_components": [
+      {
+        "type": "MultiLineString",
+        "angular_length": 0.00019999999999953388
+      }
+    ],
+    "phase": "applied_output_candidate"
+  },
+  {
+    "year": 1960,
+    "id": null,
+    "callsite_line": 198,
+    "reason": "Self-intersection[-59.1719760766999 -27.1545213612777]",
+    "before_type": "Polygon",
+    "after_type": "MultiPolygon",
+    "area_before_km2": 1039.65746899995,
+    "area_after_km2": 1039.6591168712987,
+    "nonpolygon_components": [],
+    "phase": "measurement_only"
+  },
+  {
+    "year": 1960,
+    "id": "1960-06150",
+    "callsite_line": 250,
+    "reason": "Ring Self-intersection[-62.2628 -38.916]",
+    "before_type": "MultiPolygon",
+    "after_type": "GeometryCollection",
+    "area_before_km2": 10630.29891376688,
+    "area_after_km2": 10630.29891376688,
+    "nonpolygon_components": [
+      {
+        "type": "MultiLineString",
+        "angular_length": 0.00019999999999953388
+      }
+    ],
+    "phase": "applied_output_candidate"
+  },
+  {
+    "year": 1960,
+    "id": null,
+    "callsite_line": 208,
+    "reason": "Self-intersection[-59.1719760766999 -27.1545213612777]",
+    "before_type": "Polygon",
+    "after_type": "MultiPolygon",
+    "area_before_km2": 1039.65746899995,
+    "area_after_km2": 1039.6591168712987,
+    "nonpolygon_components": [],
+    "phase": "measurement_only"
+  },
+  {
+    "year": 1960,
+    "id": "1960-22252",
+    "callsite_line": 238,
+    "reason": "Self-intersection[-59.1719760766999 -27.1545213612777]",
+    "before_type": "Polygon",
+    "after_type": "MultiPolygon",
+    "area_before_km2": 1039.65746899995,
+    "area_after_km2": 1039.6591168712987,
+    "nonpolygon_components": [],
+    "phase": "applied_output_candidate"
+  },
+  {
+    "year": 1960,
+    "id": "1960-22252",
+    "callsite_line": 250,
+    "reason": "Too few points in geometry component[-59.1696 -27.1524]",
+    "before_type": "MultiPolygon",
+    "after_type": "GeometryCollection",
+    "area_before_km2": 1039.6726553512037,
+    "area_after_km2": 1039.6726553512037,
+    "nonpolygon_components": [
+      {
+        "type": "LineString",
+        "angular_length": 0.003189043743815302
+      }
+    ],
+    "phase": "applied_output_candidate"
+  }
+]

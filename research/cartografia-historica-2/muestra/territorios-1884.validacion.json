@@ -1,0 +1,213 @@
+[
+ {
+  "nombre": "Río Negro",
+  "relation": 2959384,
+  "version": 2,
+  "timestamp": "2026-09-16T05:09:51Z",
+  "anillos_cerrados": 1,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 6226,
+  "vertices_simplificados": 325,
+  "bbox": [
+   -71.909,
+   -42.0,
+   -62.79,
+   -37.575
+  ],
+  "checks": [
+   {
+    "regla": "S = paralelo 42°",
+    "bbox": -42.0,
+    "esperado": -42.0,
+    "tol": 0.05,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "nombre": "La Pampa",
+  "relation": 2959416,
+  "version": 2,
+  "timestamp": "2026-09-16T05:09:51Z",
+  "anillos_cerrados": 1,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 2069,
+  "vertices_simplificados": 149,
+  "bbox": [
+   -68.297,
+   -39.33,
+   -63.383,
+   -35.0
+  ],
+  "checks": [
+   {
+    "regla": "O ≈ meridiano 10° de B. Aires",
+    "bbox": -68.297,
+    "esperado": -68.37,
+    "tol": 0.1,
+    "ok": true
+   },
+   {
+    "regla": "E ≈ meridiano 5° de B. Aires",
+    "bbox": -63.383,
+    "esperado": -63.37,
+    "tol": 0.1,
+    "ok": true
+   },
+   {
+    "regla": "N = paralelo 35°",
+    "bbox": -35.0,
+    "esperado": -35.0,
+    "tol": 0.05,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "nombre": "Neuquén",
+  "relation": 2959417,
+  "version": 1,
+  "timestamp": "2026-09-16T07:00:08Z",
+  "anillos_cerrados": 1,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 5835,
+  "vertices_simplificados": 318,
+  "bbox": [
+   -71.967,
+   -41.099,
+   -67.998,
+   -36.052
+  ]
+ },
+ {
+  "nombre": "Chubut",
+  "relation": 2959522,
+  "version": 1,
+  "timestamp": "2026-09-17T07:01:45Z",
+  "anillos_cerrados": 87,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 10234,
+  "vertices_simplificados": 369,
+  "bbox": [
+   -72.188,
+   -46.0,
+   -63.583,
+   -42.0
+  ],
+  "checks": [
+   {
+    "regla": "S = paralelo 46° (art. dice 42°, error)",
+    "bbox": -46.0,
+    "esperado": -46.0,
+    "tol": 0.05,
+    "ok": true
+   },
+   {
+    "regla": "N = paralelo 42°",
+    "bbox": -42.0,
+    "esperado": -42.0,
+    "tol": 0.05,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "nombre": "Santa Cruz",
+  "relation": 2959523,
+  "version": 3,
+  "timestamp": "2026-10-07T23:40:13Z",
+  "anillos_cerrados": 28,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 6494,
+  "vertices_simplificados": 288,
+  "bbox": [
+   -73.573,
+   -52.397,
+   -65.71,
+   -46.0
+  ],
+  "checks": [
+   {
+    "regla": "N = paralelo 46°",
+    "bbox": -46.0,
+    "esperado": -46.0,
+    "tol": 0.05,
+    "ok": true
+   },
+   {
+    "regla": "S ≈ punta Dungeness (52°24')",
+    "bbox": -52.397,
+    "esperado": -52.4,
+    "tol": 0.15,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "nombre": "Chaco",
+  "relation": 2959820,
+  "version": 3,
+  "timestamp": "2026-09-25T17:29:58Z",
+  "anillos_cerrados": 1,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 3524,
+  "vertices_simplificados": 309,
+  "bbox": [
+   -63.422,
+   -29.232,
+   -58.378,
+   -24.079
+  ]
+ },
+ {
+  "nombre": "Formosa",
+  "relation": 2960403,
+  "version": 3,
+  "timestamp": "2026-09-25T17:29:58Z",
+  "anillos_cerrados": 1,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [
+   0.023
+  ],
+  "vertices_originales": 6535,
+  "vertices_simplificados": 363,
+  "bbox": [
+   -62.342,
+   -26.877,
+   -57.558,
+   -22.471
+  ],
+  "checks": [
+   {
+    "regla": "N ≈ Pilcomayo/Bolivia",
+    "bbox": -22.471,
+    "esperado": -22.5,
+    "tol": 0.3,
+    "ok": true
+   }
+  ]
+ },
+ {
+  "nombre": "Tierra del Fuego",
+  "relation": 2960816,
+  "version": 3,
+  "timestamp": "2026-09-30T17:49:13Z",
+  "anillos_cerrados": 129,
+  "anillos_abiertos": 0,
+  "cierres_automaticos_grados": [],
+  "vertices_originales": 10626,
+  "vertices_simplificados": 270,
+  "bbox": [
+   -68.568,
+   -55.061,
+   -63.796,
+   -52.703
+  ]
+ }
+]

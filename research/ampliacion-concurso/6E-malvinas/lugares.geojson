@@ -1,0 +1,358 @@
+{
+  "type": "FeatureCollection",
+  "name": "6E-lugares-candidatos",
+  "publicable": false,
+  "features": [
+    {
+      "type": "Feature",
+      "id": "puerto-soledad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.10896,
+          -51.52367
+        ]
+      },
+      "properties": {
+        "id": "puerto-soledad",
+        "nombre": "Puerto Soledad / Port Louis",
+        "nombreProveedor": "Port Louis Settlement",
+        "tipo": "localidad",
+        "geonameid": "3426791",
+        "codigoRasgo": "PPL",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "AR-HIST",
+        "localizador": "FK.txt: geonameid=3426791",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2012-01-18",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Establecimientos de los siglos XVIII–XIX; la localidad actual orienta, no georreferencia edificios históricos.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "h1764",
+          "h1767",
+          "h1811",
+          "h1820",
+          "h1829",
+          "h1831",
+          "h1833-02",
+          "h1833-03"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "puerto-egmont",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.05,
+          -51.35
+        ]
+      },
+      "properties": {
+        "id": "puerto-egmont",
+        "nombre": "Puerto Egmont / Port Egmont",
+        "nombreProveedor": "Port Egmont Settlement",
+        "tipo": "ruinas",
+        "geonameid": "3831829",
+        "codigoRasgo": "RUIN",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "AR-HIST",
+        "localizador": "FK.txt: geonameid=3831829",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2012-01-18",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Registro de ruinas; no confundir con el puerto homónimo 3427051 ni el relieve.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "h1766",
+          "h1770",
+          "h1771",
+          "h1774"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "puerto-argentino",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -57.85701,
+          -51.69382
+        ]
+      },
+      "properties": {
+        "id": "puerto-argentino",
+        "nombre": "Puerto Argentino / Stanley",
+        "nombreProveedor": "Stanley",
+        "tipo": "localidad",
+        "geonameid": "3426691",
+        "codigoRasgo": "PPLC",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "NAM",
+        "localizador": "FK.txt: geonameid=3426691",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2023-10-26",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Centro urbano orientativo; no posición del desembarco ni edificio de rendición.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "g0402",
+          "g0614"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-carlos",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.06486,
+          -51.54518
+        ]
+      },
+      "properties": {
+        "id": "san-carlos",
+        "nombre": "Bahía San Carlos / San Carlos Water",
+        "nombreProveedor": "San Carlos Water",
+        "tipo": "bahia",
+        "geonameid": "3426739",
+        "codigoRasgo": "INLT",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "NAM",
+        "localizador": "FK.txt: geonameid=3426739",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2012-02-02",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Punto representativo de entrada de agua; no playa, unidad o cabeza de desembarco.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "g0521"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "darwin",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.95961,
+          -51.80693
+        ]
+      },
+      "properties": {
+        "id": "darwin",
+        "nombre": "Darwin",
+        "nombreProveedor": "Darwin",
+        "tipo": "localidad",
+        "geonameid": "3427086",
+        "codigoRasgo": "PPL",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "NAM",
+        "localizador": "FK.txt: geonameid=3427086",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2025-07-14",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Localidad de referencia; no cementerio ni perímetro del combate.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "g0528"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pradera-del-ganso",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.97255,
+          -51.82774
+        ]
+      },
+      "properties": {
+        "id": "pradera-del-ganso",
+        "nombre": "Pradera del Ganso / Goose Green",
+        "nombreProveedor": "Goose Green Settlement",
+        "tipo": "localidad",
+        "geonameid": "3426996",
+        "codigoRasgo": "PPL",
+        "fuenteCoordenadas": "GN-FK",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "NAM",
+        "localizador": "FK.txt: geonameid=3426996",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2026-08-09",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Poblado; no el homónimo LCTY 3426997 ni posiciones militares.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "g0528"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "grytviken",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.5092,
+          -54.28111
+        ]
+      },
+      "properties": {
+        "id": "grytviken",
+        "nombre": "Grytviken",
+        "nombreProveedor": "Grytviken",
+        "tipo": "localidad",
+        "geonameid": "3426466",
+        "codigoRasgo": "PPLC",
+        "fuenteCoordenadas": "GN-GS",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "NAVAL-ABRIL",
+        "localizador": "GS.txt: geonameid=3426466",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2018-07-15",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Referencia de Georgias del Sur; no localización exacta del enfrentamiento.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [
+          "g0403-georgias"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "georgia-del-sur",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.75,
+          -54.25
+        ]
+      },
+      "properties": {
+        "id": "georgia-del-sur",
+        "nombre": "Isla Georgia del Sur / San Pedro",
+        "nombreProveedor": "South Georgia",
+        "tipo": "isla",
+        "geonameid": "3426223",
+        "codigoRasgo": "ISL",
+        "fuenteCoordenadas": "GN-GS",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "SGSSI",
+        "localizador": "GS.txt: geonameid=3426223",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2015-09-06",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Punto de isla del proveedor, no centroide calculado ni cobertura jurídica.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [],
+        "uso": "contexto_geografico_sin_evento"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sandwich-del-sur",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -26.5,
+          -57.75
+        ]
+      },
+      "properties": {
+        "id": "sandwich-del-sur",
+        "nombre": "Islas Sandwich del Sur",
+        "nombreProveedor": "South Sandwich Islands",
+        "tipo": "archipielago",
+        "geonameid": "3426222",
+        "codigoRasgo": "ISLS",
+        "fuenteCoordenadas": "GN-GS",
+        "fuenteLicencia": "GN-LIC",
+        "fuenteVinculoHistorico": "SGSSI",
+        "localizador": "GS.txt: geonameid=3426222",
+        "crs": "OGC:CRS84 (WGS84; longitud, latitud)",
+        "precision": "toponimica_aproximada",
+        "errorMetros": null,
+        "precisionNota": "Los decimales del proveedor no acreditan exactitud métrica. Sin levantamiento histórico ni margen certificado.",
+        "modificadoProveedor": "2012-01-18",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores, https://www.geonames.org/, CC BY 4.0; selección de registros y rótulos españoles por proyecto Contar con Datos.",
+        "reserva": "Punto de archipiélago del proveedor; no polígono ni ubicación de base militar.",
+        "soberania": "disputada_Argentina_Reino_Unido",
+        "administracionActual": "britanica",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "eventos": [],
+        "uso": "contexto_geografico_sin_evento"
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "publicable": false,
+  "fecha": "2026-10-15",
+  "metodo": "Lectura web pública puntual; no descarga de facsímiles originales ni nueva investigación general. No consulta integral de todos los documentos citados en las fases.",
+  "cotejos": [
+    {
+      "id": "K01",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-1532-48923",
+      "localizador": "Ficha normativa, campo Sanción",
+      "resultado": "1884-10-01; la ficha no fija vigencia",
+      "lectura": "ficha_oficial",
+      "publicable": false
+    },
+    {
+      "id": "K02",
+      "url": "https://backend.educ.ar/refactor_resource/get-attachment/22718",
+      "localizador": "Última página del PDF, etiquetas Sanción y Promulgación",
+      "resultado": "1 y 16 de octubre de 1884 respectivamente; no prueba el perímetro transcripto ni vigencia",
+      "lectura": "transcripcion_oficial_extracto",
+      "publicable": false
+    },
+    {
+      "id": "K03",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-197786/texto",
+      "localizador": "Cabecera Sanción, cierre de ley y BO",
+      "resultado": "Ficha 16-VI-1955 frente a cierre 15-VI-1955; BO 30-VI; discrepancia sin resolver",
+      "lectura": "texto_original_portal_extractos",
+      "publicable": false
+    },
+    {
+      "id": "K04",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto_ley-2191-1957-297138/actualizacion",
+      "localizador": "Cabecera, arts.1–4 y art.80",
+      "resultado": "Dictado 28-II-1957, vigencia 1-III-1957, BO 19-III-1957; versión actualizada",
+      "lectura": "texto_actualizado_extractos",
+      "publicable": false
+    },
+    {
+      "id": "K05",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26552-161401/texto",
+      "localizador": "Cabecera y arts.1–2",
+      "resultado": "Sanción 18-XI-2009, BO 11-XII-2009, incorporación de enumeración; vigencia específica no determinada",
+      "lectura": "texto_original_portal",
+      "publicable": false
+    }
+  ]
+}

@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es" xml:lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>
+		Modelización SIG de la movilidad colonial: el Camino Real al Perú por la quebrada de Abreu (Salta, Argentina)
+							| Arqueología
+			</title>
+
+	
+<meta name="generator" content="Open Journal Systems 3.4.0.9" />
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<meta name="DC.Creator.PersonalName" content="Pablo Mignone"/>
+<meta name="DC.Date.created" scheme="ISO8601" content="2026-02-16"/>
+<meta name="DC.Date.dateSubmitted" scheme="ISO8601" content="2025-02-03"/>
+<meta name="DC.Date.issued" scheme="ISO8601" content="2026-01-26"/>
+<meta name="DC.Date.modified" scheme="ISO8601" content="2026-02-16"/>
+<meta name="DC.Description" xml:lang="en" content="This study examines colonial roads in northwestern Argentina, focusing on the connection between the Lerma and Calchaquí valleys via the Camino al Peru through the Quebrada de Abreu. To evaluate circulation within this mountainous landscape, we used documentary sources from the Historical Archive of Salta, archaeological surveys, and GPS-tracked horseback transit records. A Geographic Information Systems (GIS) approach combined with multivariate statistics was used to model mobility costs, considering slope, vegetation, and transit logistics. The results demonstrate that traditional Least Cost Path (LCP) models based solely on slope do not adequately explain historical circulation. The probability distribution of slopes, together with the speeds observed in actual horseback travel, suggest that movement did not necessarily follow the least costly routes. Comparative analyses of different LCP models underscore the need to integrate alternative slope data distributions to improve the reconstruction of historical roads. The findings indicate that colonial roads reflect a complex interplay of environmental, economic, and social factors, with the use of horses playing a key role in shaping the landscape. Finally, this study highlights the importance of GIS in historical archaeology as an essential tool for understanding mobility during the colonial period.
+."/>
+<meta name="DC.Description" xml:lang="es" content="Este estudio analiza los caminos coloniales en el noroeste argentino, centrándose en la conexión entre los valles de Lerma y Calchaquí a través del Camino al Perú por la Quebrada de Abreu. Para evaluar la circulación en el paisaje montañoso, se emplean fuentes documentales del Archivo Histórico de Salta, prospecciones arqueológicas y registros de tránsito a caballo. Mediante un enfoque basado en Sistemas de Información Geográfica (SIG) y estadística multivariada, se modelan los costos de movilidad considerando pendiente, vegetación y logística de tránsito. Los resultados indican que los modelos tradicionales de caminos de menor costo (Least Cost Path, LCP) basados únicamente en la pendiente no explican completamente la circulación histórica. La distribución de probabilidades de la pendiente y la velocidad observadas en el tránsito real a caballo indica que éste no necesariamente sigue las rutas menos costosas. Se comparan diferentes modelos de LCP, destacando la necesidad de integrar otras distribuciones de datos de pendiente para mejorar la representación de los caminos históricos. Se concluye que los caminos coloniales reflejan una combinación compleja de factores ambientales, económicos y sociales, donde el uso del caballo desempeñó un papel clave en la configuración del paisaje. Se resalta la importancia del SIG en la arqueología histórica como herramienta esencial para comprender la movilidad en el período colonial."/>
+<meta name="DC.Format" scheme="IMT" content="application/pdf"/>
+<meta name="DC.Format" scheme="IMT" content="text/html"/>
+<meta name="DC.Identifier" content="16709"/>
+<meta name="DC.Identifier.pageNumber" content="16709"/>
+<meta name="DC.Identifier.DOI" content="10.34096/arqueologia.t32.n1.16709"/>
+<meta name="DC.Identifier.URI" content="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/view/16709"/>
+<meta name="DC.Language" scheme="ISO639-1" content="es"/>
+<meta name="DC.Rights" content="Derechos de autor 2026 Pablo Mignone"/>
+<meta name="DC.Rights" content="https://creativecommons.org/licenses/by-nc-sa/4.0"/>
+<meta name="DC.Source" content="Arqueología"/>
+<meta name="DC.Source.ISSN" content="1853-8126"/>
+<meta name="DC.Source.Issue" content="1"/>
+<meta name="DC.Source.Volume" content="32"/>
+<meta name="DC.Source.URI" content="https://revistascientificas.filo.uba.ar/index.php/Arqueologia"/>
+<meta name="DC.Subject" xml:lang="es" content="Análisis SIG"/>
+<meta name="DC.Subject" xml:lang="es" content="Caminos coloniales"/>
+<meta name="DC.Subject" xml:lang="es" content="Circulación ecuestre"/>
+<meta name="DC.Subject" xml:lang="es" content="Modelización espacial"/>
+<meta name="DC.Subject" xml:lang="en" content="Colonial roads"/>
+<meta name="DC.Subject" xml:lang="en" content="Spatial modeling"/>
+<meta name="DC.Subject" xml:lang="en" content="GIS analysis"/>
+<meta name="DC.Subject" xml:lang="en" content="Equestrian circulation"/>
+<meta name="DC.Title" content="Modelización SIG de la movilidad colonial: el Camino Real al Perú por la quebrada de Abreu (Salta, Argentina)"/>
+<meta name="DC.Title.Alternative" xml:lang="en" content="GIS Modeling of Colonial Mobility: The Royal Road to Peru through the Abreu Gorge (Salta, Argentina)"/>
+<meta name="DC.Type" content="Text.Serial.Journal"/>
+<meta name="DC.Type.articleType" content="Artículos"/>
+<meta name="gs_meta_revision" content="1.1"/>
+<meta name="citation_journal_title" content="Arqueología"/>
+<meta name="citation_journal_abbrev" content="Arq"/>
+<meta name="citation_issn" content="1853-8126"/> 
+<meta name="citation_author" content="Pablo Mignone"/>
+<meta name="citation_author_institution" content="Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET) / Instituto de Investigaciones en Ciencias Sociales y Humanidades, Facultad de Humanidades, Universidad Nacional de Salta (UNSa), Argentina. E-mail: pmignone@hotmail.com"/>
+<meta name="citation_title" content="Modelización SIG de la movilidad colonial: el Camino Real al Perú por la quebrada de Abreu (Salta, Argentina)"/>
+<meta name="citation_language" content="es"/>
+<meta name="citation_date" content="2026/02/16"/>
+<meta name="citation_volume" content="32"/>
+<meta name="citation_issue" content="1"/>
+<meta name="citation_firstpage" content="16709"/>
+<meta name="citation_lastpage" content="16709"/>
+<meta name="citation_doi" content="10.34096/arqueologia.t32.n1.16709"/>
+<meta name="citation_abstract_html_url" content="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/view/16709"/>
+<meta name="citation_abstract" xml:lang="es" content="Este estudio analiza los caminos coloniales en el noroeste argentino, centrándose en la conexión entre los valles de Lerma y Calchaquí a través del Camino al Perú por la Quebrada de Abreu. Para evaluar la circulación en el paisaje montañoso, se emplean fuentes documentales del Archivo Histórico de Salta, prospecciones arqueológicas y registros de tránsito a caballo. Mediante un enfoque basado en Sistemas de Información Geográfica (SIG) y estadística multivariada, se modelan los costos de movilidad considerando pendiente, vegetación y logística de tránsito. Los resultados indican que los modelos tradicionales de caminos de menor costo (Least Cost Path, LCP) basados únicamente en la pendiente no explican completamente la circulación histórica. La distribución de probabilidades de la pendiente y la velocidad observadas en el tránsito real a caballo indica que éste no necesariamente sigue las rutas menos costosas. Se comparan diferentes modelos de LCP, destacando la necesidad de integrar otras distribuciones de datos de pendiente para mejorar la representación de los caminos históricos. Se concluye que los caminos coloniales reflejan una combinación compleja de factores ambientales, económicos y sociales, donde el uso del caballo desempeñó un papel clave en la configuración del paisaje. Se resalta la importancia del SIG en la arqueología histórica como herramienta esencial para comprender la movilidad en el período colonial."/>
+<meta name="citation_keywords" xml:lang="en" content="Colonial roads"/>
+<meta name="citation_keywords" xml:lang="en" content="Spatial modeling"/>
+<meta name="citation_keywords" xml:lang="en" content="GIS analysis"/>
+<meta name="citation_keywords" xml:lang="en" content="Equestrian circulation"/>
+<meta name="citation_pdf_url" content="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/download/16709/15859"/>
+<meta name="citation_fulltext_html_url" content="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/view/16709/15860"/>
+<meta name="citation_reference" content="Anderson, D. G. (2012). Least Cost Pathway Analysis in Archaeological Research Approaches and Utility. En D. A. White y S. L. Surface-Evans (Eds.), Least Cost Analysis of Social Landscapes archaeological case studies (pp. 239-257). Utah: The University of Utah Press. https://doi.org/10.1353/book41407"/>
+<meta name="citation_reference" content="Ardissone, R. (1940). La instalación indígena en el valle Calchaquí, a propósito del Pucará de Palermo. Anales del Instituto de Etnografía Americana, 1, 169-89. https://bdigital.uncuyo.edu.ar/objetos_digitales/13228/anales08.pdf (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Barceló, J. A. y Pallares, M. (1996). A critique of GIS in Archaeology. From Visual seduction to Spatial Analysis. Archeologia e Calcolatori, 6, 313-326. https://www.archcalc.cnr.it/journal/articles/147 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Berberián, E. y Bixio, B. (2017). Crónicas y relaciones sobre el antiguo Tucumán del Siglo XVI: Córdoba, La Rioja, Santiago del Estero, Tucumán, Catamarca, Salta, Jujuy. Documentos y estudios críticos. Buenos Aires: Editorial Brujas."/>
+<meta name="citation_reference" content="Castro Olañeta, I. (2007). Indios encomendados, indios registrados, indios omitidos por el Visitador Luján de Vargas. Gobernación del Tucumán, siglo XVII. En XI Jornadas Interescuelas/Departamentos de Historia (pp. 1-25). San Miguel de Tucumán: Departamento de Historia, Facultad de Filosofía y Letras, Universidad de Tucumán. https://cdsa.aacademica.org/000-108."/>
+<meta name="citation_reference" content="Castro Olañeta, I. (2018). Las encomiendas de Salta (Gobernación del Tucumán, siglo XVII). Andes, 29(2). https://portalderevistas.unsa.edu.ar/index.php/Andes/article/view/693 (Acceso:3 de julio, 2025 , 2025)."/>
+<meta name="citation_reference" content="Cieza de León, P. ([1553]1994). Crónica del Perú. Cuarta parte. Las guerras civiles vol. III. Guerra de Quito. Lima: Fondo Editorial Pontificia Universidad Católica del Perú. https://doi.org/10.18800/9788489292611"/>
+<meta name="citation_reference" content="Cornejo, A. (2020). Contribución a la historia de la propiedad inmobiliaria en la provincia de Salta en la época virreinal. Salta: Virtudes."/>
+<meta name="citation_reference" content="Fernández, D. (1571). Primera y Segunda parte de la Historia del Perú que se mandó a escreuir á Diego Fernández vezino dela ciudad de Palencia. Sevilla: Casa de Hernando Díaz. https://archive.org/details/bub_gb_6if9F5fbJaoC (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Gentile Lafaille, M. (2012). Geografía y política. La gobernación de Tucumán en 1582, según la Relación de Pedro Sotelo Narváez. Anuario Jurídico y Económico Escurialense, XLV, 581-608. https://sedici.unlp.edu.ar/handle/10915/97624"/>
+<meta name="citation_reference" content="Giudicelli, C. (2013). Calibay o la tempestad. Debate en torno a un documento “indígena” de la Salta primitiva. Corpus. Archivos virtuales de la alteridad americana, 3(1). https://doi.org/10.4000/corpusarchivos.336"/>
+<meta name="citation_reference" content="Giudicelli, C. (2018). Disciplinar el espacio, territorializar la obediencia. Las políticas de reducción y desnaturalización de los diaguitas-calchaquíes (siglo XVII). Chungará. Revista de Antropología Chilena, 50(1), 133-144. http://dx.doi.org/10.4067/S0717-73562018005000201"/>
+<meta name="citation_reference" content="González, A. R. (1982). Las “provincias” Inca del Antiguo Tucumán. Revista del Museo Nacional, XLVI, 317-380. https://naturalis.fcnym.unlp.edu.ar/handle/628872547/39406"/>
+<meta name="citation_reference" content="González Rodríguez, A. L. (1982). Notas sobre el traslado de indígenas en la jurisdicción de Salta. Temas Americanistas, 1, 49-62. https://revistascientificas.us.es/index.php/Temas_Americanistas/article/view/14870/12996 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Gutiérrez de Santa Clara, P. ([1560]1905). Historia de las guerras civiles del Perú (1544-1548) y de otros sucesos de las Indias (Tomo III). Madrid: Librería General de Victoriano Suárez. https://www.larramendi.es/es/consulta/registro.do?id=29490"/>
+<meta name="citation_reference" content="Herzog, I. (2013). Least-cost networks. En G. Earl, T. Sly, A. Chrysanthi, P. Murrieta-Flores, C. Papadopoulos, I. Romanowska y D. Wheatley (Eds.), Archaeology in the Digital Era. Papers of the 40th Annual Conference of Computer Applications and Quantitative Methods in Archaeology (CAA) (pp. 237–248). Amsterdam: Amsterdam University Press. https://doi.org/10.2307/j.ctt6wp7kg.28"/>
+<meta name="citation_reference" content="Jaimes Freyre, R. (1915). El Tucumán Colonial (documentos y mapas del Archivo de Indias). Buenos Aires: Coni hermanos."/>
+<meta name="citation_reference" content="Jones, E. L., Treal Taylor, W. T., Belardi, J. B., Neme, G., Gil, A., Roberts, P., Thornhill, C., Hodgins, G. W. L. y Orlando, L. (2019). Caballos y humanos en el Nuevo Mundo: investigaciones arqueológicas en América del norte y perspectivas para Argentina. Anales de Arqueología y Etnología, 74(2), 247-268. http://hdl.handle.net/11336/163056"/>
+<meta name="citation_reference" content="Lima González Bonorino, J. F. (2012). Salta: documentos para su historia. Período colonial (Tomo II). Buenos Aires: Estudios Histórico-Sociales de Buenos Aires."/>
+<meta name="citation_reference" content="Llobera, M., Fábrega-Álvarez, P. y Parcero-Oubina, C. (2011). Order in movement: a GIS approach to accessibility. Journal of Archaeological Science, 38(4), 843-851. https://doi.org/10.1016/j.jas.2010.11.006"/>
+<meta name="citation_reference" content="Lorandi, A. M. y Boixadós, R. (1987-1988). Etnohistoria de los valles calchaquíes en los siglos XVI y XVII. Runa, XVII-XVIII, 263-419. http://revistascientificas.filo.uba.ar/index.php/runa/article/view/4326 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Lugo, I. y M. G. Alatriste‐Contreras. (2020). Horseback riding pathways and harbors at the beginning of the colonial era in Mexico. Scientific Reports, 10, 10466. https://doi.org/10.1038/s41598-020-67523-3"/>
+<meta name="citation_reference" content="Mata, S. (2005). Tierra y poder en Salta: el Noroeste Argentino en Vísperas de la Independencia. Salta: CEPIHA."/>
+<meta name="citation_reference" content="Mamaní, M. y Castellanos, M. C. (2020). Cerámica del Formativo del valle de Lerma. Las representaciones plásticas en el sitio Puesto de Sumalao, Salta (Argentina). Cuadernos del Instituto Nacional de Antropología y Pensamiento Latinoamericano - Series Especiales, 8(2), 90-106. https://ri.conicet.gov.ar/handle/11336/140913"/>
+<meta name="citation_reference" content="Mamaní, M. y Castellanos M. C. (2024). Cápsulas de otros tiempos. Análisis de contextos de entierro de adultos en el sector norte del valle de Lerma. Relaciones de la Sociedad Argentina de Antropología, 48(I), e053. https://doi.org/10.24215/18521479e053."/>
+<meta name="citation_reference" content="Mercuri, C. (2018). Nuevos datos en relación a la arqueología del valle de Lerma, provincia de Salta, Argentina. Comechingonia, 22(1), 249-269. https://doi.org/10.37603/2250.7728.v22.n1.26683"/>
+<meta name="citation_reference" content="Mignone, P. (2014). Arqueología espacial de sitios de altura en la Puna de Salta. Desde el Holoceno Temprano a la actualidad. Alemania: LAP LAMBERT Academic publishing."/>
+<meta name="citation_reference" content="Mignone, P. (2021). La materialidad de la dominación: mapas manuscritos, fuertes y reducciones indígenas en la Quebrada de Escoipe (siglos XV-XVIII), valle de Lerma, Salta-Argentina. Diálogo Andino, 64, 125-137. https://doi.org/10.4067/s0719-26812021000100125"/>
+<meta name="citation_reference" content="Mignone, P. (2022). Del Qhápaq Ñán al Camino del Pirú. Cambios, rupturas y continuidades en las redes de interacción socio-espaciales de Salta, Argentina, entre los siglos XV y XIX. Mundo de Antes, 16(2), 143-180. https://doi.org/10.59516/mda.v16.245"/>
+<meta name="citation_reference" content="Mignone, P. (2023). La traslación y reducción del valle de Chicoana a lo largo del Camino Real al Perú. Siglos XVI a XIX, Salta, Argentina. Revista Complutense de Historia de América, 49, 167-190. https://doi.org/10.5209/rcha.87986"/>
+<meta name="citation_reference" content="Mulvany, E. y Soria, S. (1998). Sitios y caminos incaicos en los bosques serranos de los bosques meridionales. Tawantinsuyu, 5, 120-126."/>
+<meta name="citation_reference" content="Navamuel, E. (1998-1999). La estancia de Urbina. Boletín del Instituto San Felipe y Santiago de Estudios Históricos de Salta, 43, 123-137."/>
+<meta name="citation_reference" content="Parcero-Oubiña, C., Güimil-Fariña, A., Fonte, J. y Costa-García, J. M. (2019). Footprints and Cartwheels on a Pixel Road: On the Applicability of GIS for the Modelling of Ancient (Roman) Routes. En P. Verhagen, J. J. Mark y R. Groenhuijzen (Eds.), Finding the Limits of the Limes Modelling Demography, Economy and Transport on the Edge of the Roman Empire (pp. 291-312). Suiza: Springer. https://doi.org/10.1007/978-3-030-04576-0"/>
+<meta name="citation_reference" content="Quintián, J. I. (2008). Articulación política y etnogénesis en los valles calchaquíes. Los pulares durante los siglos XVII y XVIII. Andes, 19, 299-325. https://www.redalyc.org/articulo.oa?id=12711815012 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Quiroga, L. (2010). En sus huaycos y quebradas: formas materiales de la resistencia en las tierras de malfín. Memoria Americana, 18(2), 185-209. http://revistascientificas.filo.uba.ar/index.php/MA/article/view/11958 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Restifo, F. J., Carbonelli J. P. y Agnolin, A. (2019). Puntas de proyectil de puna y valles mesotermales del noroeste argentino en perspectiva comparativa: los casos de la cuenca de Pastos Grandes (departamento de los Andes, Salta) y el valle de Santa María (Catamarca) como aporte para la arqueología de cazadores recolectores. Andes, 2(30), 1-28. http://hdl.handle.net/11336/154618"/>
+<meta name="citation_reference" content="Rueda, S. F. (2021). Conflictos en las encomiendas y reducciones de pulares y guachipas de la jurisdicción de Salta: la participación indígena en el sistema judicial (fines del siglo XVII). Diálogo Andino, 64, 73-82. http://dx.doi.org/10.4067/S0719-26812021000100073"/>
+<meta name="citation_reference" content="Serrano, A. (1963). Líneas fundamentales de la Arqueología Salteña. Salta: edición del autor."/>
+<meta name="citation_reference" content="Soria, S. S., Macoritto Torcivia, C. y López, F. V. (2020). Nuevos aportes a la alfarería de la cuenca del Toro durante los Desarrollos Regionales e Inca. Cuadernos de Humanidades, 32, 71-87. https://portalderevistas.unsa.edu.ar/index.php/cdh/article/view/1662 (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Sprovieri, M. (2010). El mundo en movimiento: circulación de bienes, recursos e ideas en el valle Calchaquí (Salta). Una visión desde La Paya [Tesis de Doctorado inédita]. Universidad de Buenos Aires, Argentina. http://repositorio.filo.uba.ar/handle/filodigital/1662"/>
+<meta name="citation_reference" content="Sunseri, J. U. (2015). A horse-travel approach to landscape archaeology. Historical Archaeology, 49(2): 72-91. https://doi.org/10.1007/BF03377140"/>
+<meta name="citation_reference" content="Tarragó, M. (1970). Panorama arqueológico del sector septentrional del valle Calchaquí. Salta. En Actas y Trabajos del 1° Congreso Nacional de Arqueología Argentina, (pp. 221-233). Santa Fe: Artes Gráficas."/>
+<meta name="citation_reference" content="Tobler, W. (1993). Three Presentations on Geographical Analysis and Modeling: Non-isotropic Geographic Modeling; Speculations on the Geometry of Geography; and Global Spatial Analysis. NCGIA Technical Report, 93-1. https://escholarship.org/content/qt05r820mz/qt05r820mz_noSplash_8f1f13a718ba4a0db0079773ffa4a7af.pdf (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Tomei, F. (2024). Least-cost Path Analysis for the Reconstruction of the Communication Networks Between Thasian Amphorae Workshops and Other Sites in the 4th-3rd Century BC. Archeologia e Calcolatori, 35(1): 269-284. https://doi.org/10.19282/ac.35.1.2024.18"/>
+<meta name="citation_reference" content="Tripcevich, N. (2008). Estimating Llama Caravan Travel Speeds: Ethno-archaeological fieldwork with a Peruvian salt caravan. UC Berkeley: Archaeological Research Facility. https://escholarship.org/uc/item/79q8q6sn (Acceso: 3 de julio, 2025)."/>
+<meta name="citation_reference" content="Verhagen, P. L. (2017). Spatial analysis in archaeology: Moving into New Territories. En C. Siart, M. Forbriger y O. Bubenzer (Eds.), Digital Geoarchaeology (pp. 11-25). Nueva York: Springer. https://doi.org/10.1007/978-3-319-25316-9"/>
+<meta name="citation_reference" content="Vitry, C. (2000). Aportes para el estudio de caminos incaicos. Tramo Morohuasi- Incahuasi. Salta-Argentina. Salta: GOFICA."/>
+<meta name="citation_reference" content="Williams, V. I., Villegas, M. P. y Arechaga, L. (2013). Paisajes de Tolombón ¿De poblado a capital de un wamani? En V. Williams y B. Cremonte (Eds.), Al borde del imperio. paisajes sociales, materialidad y memoria en áreas periféricas del noroeste argentino (pp. 143-176). Buenos Aires: Sociedad Argentina de Antropología."/>
+<meta name="citation_reference" content="Wynveldt, F., Ferrari, N. y López, L. (2017). El valle de Hualfín como paisaje de conflictos: un acercamiento desde el “Gran Alzamiento Diaguita”. Memoria Americana. Cuadernos de Etnohistoria, 25(1), 13-30. http://hdl.handle.net/11336/56999"/>
+<link rel="alternate" type="application/atom+xml" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/atom">
+<link rel="alternate" type="application/rdf+xml" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/rss">
+<link rel="alternate" type="application/rss+xml" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/rss2">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KE1HW9ZYE0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KE1HW9ZYE0');
+</script>
+	<link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/$$$call$$$/page/page/css?name=stylesheet" type="text/css" /><link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/$$$call$$$/page/page/css?name=font" type="text/css" /><link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/lib/pkp/styles/fontawesome/fontawesome.css?v=3.4.0.9" type="text/css" /><link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/public/journals/21/styleSheet.css?d=" type="text/css" /><link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/public/site/styleSheet.css?v=3.4.0.9" type="text/css" /><link rel="stylesheet" href="https://revistascientificas.filo.uba.ar/plugins/generic/citationStyleLanguage/css/citationStyleLanguagePlugin.css?v=3.4.0.9" type="text/css" />
+</head>
+<body class="pkp_page_article pkp_op_view" dir="ltr">
+
+	<div class="pkp_structure_page">
+
+				<header class="pkp_structure_head" id="headerNavigationContainer" role="banner">
+						
+ <nav class="cmp_skip_to_content" aria-label="Salta a los enlaces de contenido">
+	<a href="#pkp_content_main">Ir al contenido principal</a>
+	<a href="#siteNav">Ir al menú de navegación principal</a>
+		<a href="#pkp_content_footer">Ir al pie de página del sitio</a>
+</nav>
+
+			<div class="pkp_head_wrapper">
+
+				<div class="pkp_site_name_wrapper">
+					<button class="pkp_site_nav_toggle">
+						<span>Open Menu</span>
+					</button>
+										<div class="pkp_site_name">
+																<a href="						https://revistascientificas.filo.uba.ar/index.php/Arqueologia/index
+					" class="is_text">Arqueología</a>
+										</div>
+				</div>
+
+				
+				<nav class="pkp_site_nav_menu" aria-label="Navegación del sitio">
+					<a id="siteNav"></a>
+					<div class="pkp_navigation_primary_row">
+						<div class="pkp_navigation_primary_wrapper">
+																				<ul id="navigationPrimary" class="pkp_navigation_primary pkp_nav_list">
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/current">
+					Actual
+				</a>
+							</li>
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/archive">
+					Archivos
+				</a>
+							</li>
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about">
+					Acerca de
+				</a>
+									<ul>
+																					<li class="">
+									<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about">
+										Enfoque y alcance
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Convocatoria">
+										Convocatorias 
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/submissions">
+										Directrices para autores/as
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/ProcesoEditorial">
+										Proceso editorial
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Etica">
+										Código de ética y buenas prácticas
+									</a>
+								</li>
+																												<li class="">
+									<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/ia">
+										Política de uso de IA
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/OpenAccess">
+										Política de acceso abierto
+									</a>
+								</li>
+																												<li class="">
+									<a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Indizaciones">
+										Indización
+									</a>
+								</li>
+																												<li class="">
+									<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/editorialTeam">
+										Comité Editorial
+									</a>
+								</li>
+																												<li class="">
+									<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/contact">
+										Contacto
+									</a>
+								</li>
+																		</ul>
+							</li>
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/submissions">
+					Envío de manuscritos
+				</a>
+							</li>
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/ProximosContenidos">
+					Próximos contenidos
+				</a>
+							</li>
+								<li class="">
+				<a href="http://arqueologia.institutos.filo.uba.ar">
+					Instituto de Arqueología
+				</a>
+							</li>
+								<li class="">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/NOVEDADES">
+					NOVEDADES
+				</a>
+							</li>
+			</ul>
+
+				
+
+																						<div class="pkp_navigation_search_wrapper">
+									<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/search" class="pkp_search pkp_search_desktop">
+										<span class="fa fa-search" aria-hidden="true"></span>
+										Buscar
+									</a>
+								</div>
+													</div>
+					</div>
+					<div class="pkp_navigation_user_wrapper" id="navigationUserWrapper">
+							<ul id="navigationUser" class="pkp_navigation_user pkp_nav_list">
+								<li class="profile">
+				<a href="https://filo.ar/">
+					Acceso equipos editoriales
+				</a>
+							</li>
+								<li class="profile">
+				<a href="http://revistascientificas.filo.uba.ar">
+					Revistas Científicas
+				</a>
+							</li>
+								<li class="profile">
+				<a href="http://filo.uba.ar/">
+					Filo | UBA
+				</a>
+							</li>
+								<li class="profile">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/current">
+					e-ISSN 1853-8126
+				</a>
+							</li>
+								<li class="profile">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/user/register">
+					Registrarse
+				</a>
+							</li>
+								<li class="profile">
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/login">
+					Entrar
+				</a>
+							</li>
+										</ul>
+
+					</div>
+				</nav>
+			</div><!-- .pkp_head_wrapper -->
+		</header><!-- .pkp_structure_head -->
+
+						<div class="pkp_structure_content has_sidebar">
+			<div class="pkp_structure_main" role="main">
+				<a id="pkp_content_main"></a>
+
+<div class="page page_article">
+			<nav class="cmp_breadcrumbs" role="navigation" aria-label="Usted está aquí:">
+	<ol>
+		<li>
+			<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/index">
+				Inicio
+			</a>
+			<span class="separator">/</span>
+		</li>
+		<li>
+			<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/archive">
+				Archivos
+			</a>
+			<span class="separator">/</span>
+		</li>
+					<li>
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/view/1064">
+					Vol. 32 Núm. 1 (2026): enero - abril
+				</a>
+				<span class="separator">/</span>
+			</li>
+				<li class="current" aria-current="page">
+			<span aria-current="page">
+									Artículos
+							</span>
+		</li>
+	</ol>
+</nav>
+	
+		  	 <article class="obj_article_details">
+
+		
+	<h1 class="page_title">
+		Modelización SIG de la movilidad colonial: el Camino Real al Perú por la quebrada de Abreu (Salta, Argentina)
+	</h1>
+
+	
+	<div class="row">
+		<div class="main_entry">
+
+							<section class="item authors">
+					<h2 class="pkp_screen_reader">Autores/as</h2>
+					<ul class="authors">
+											<li>
+							<span class="name">
+								Pablo Mignone
+							</span>
+															<span class="affiliation">
+									Consejo Nacional de Investigaciones Científicas y Técnicas (CONICET) / Instituto de Investigaciones en Ciencias Sociales y Humanidades, Facultad de Humanidades, Universidad Nacional de Salta (UNSa), Argentina. E-mail: pmignone@hotmail.com
+																	</span>
+																																				<span class="orcid">
+																		<a href="https://orcid.org/0000-0002-8337-597X" target="_blank">
+										https://orcid.org/0000-0002-8337-597X
+									</a>
+								</span>
+													</li>
+										</ul>
+				</section>
+			
+																	<section class="item doi">
+					<h2 class="label">
+												DOI:
+					</h2>
+					<span class="value">
+						<a href="https://doi.org/10.34096/arqueologia.t32.n1.16709">
+							https://doi.org/10.34096/arqueologia.t32.n1.16709
+						</a>
+					</span>
+				</section>
+			
+
+									<section class="item keywords">
+				<h2 class="label">
+										Palabras clave:
+				</h2>
+				<span class="value">
+											Análisis SIG, 											Caminos coloniales, 											Circulación ecuestre, 											Modelización espacial									</span>
+			</section>
+			
+										<section class="item abstract">
+					<h2 class="label">Resumen</h2>
+					<p>Este estudio analiza los caminos coloniales en el noroeste argentino, centrándose en la conexión entre los valles de Lerma y Calchaquí a través del Camino al Perú por la Quebrada de Abreu. Para evaluar la circulación en el paisaje montañoso, se emplean fuentes documentales del Archivo Histórico de Salta, prospecciones arqueológicas y registros de tránsito a caballo. Mediante un enfoque basado en Sistemas de Información Geográfica (SIG) y estadística multivariada, se modelan los costos de movilidad considerando pendiente, vegetación y logística de tránsito. Los resultados indican que los modelos tradicionales de caminos de menor costo (Least Cost Path, LCP) basados únicamente en la pendiente no explican completamente la circulación histórica. La distribución de probabilidades de la pendiente y la velocidad observadas en el tránsito real a caballo indica que éste no necesariamente sigue las rutas menos costosas. Se comparan diferentes modelos de LCP, destacando la necesidad de integrar otras distribuciones de datos de pendiente para mejorar la representación de los caminos históricos. Se concluye que los caminos coloniales reflejan una combinación compleja de factores ambientales, económicos y sociales, donde el uso del caballo desempeñó un papel clave en la configuración del paisaje. Se resalta la importancia del SIG en la arqueología histórica como herramienta esencial para comprender la movilidad en el período colonial.</p>
+				</section>
+			
+			
+
+										
+				<section class="item downloads_chart">
+					<h2 class="label">
+						Descargas
+					</h2>
+					<div class="value">
+						<canvas class="usageStatsGraph" data-object-type="Submission" data-object-id="16709"></canvas>
+						<div class="usageStatsUnavailable" data-object-type="Submission" data-object-id="16709">
+							Los datos de descarga aún no están disponibles.
+						</div>
+					</div>
+				</section>
+			
+																			
+										<section class="item references">
+					<h2 class="label">
+						Referencias
+					</h2>
+					<div class="value">
+																					<p>Anderson, D. G. (2012). Least Cost Pathway Analysis in Archaeological Research Approaches and Utility. En D. A. White y S. L. Surface-Evans (Eds.), Least Cost Analysis of Social Landscapes archaeological case studies (pp. 239-257). Utah: The University of Utah Press. <a href="https://doi.org/10.1353/book41407">https://doi.org/10.1353/book41407</a> </p>
+															<p>Ardissone, R. (1940). La instalación indígena en el valle Calchaquí, a propósito del Pucará de Palermo. Anales del Instituto de Etnografía Americana, 1, 169-89. <a href="https://bdigital.uncuyo.edu.ar/objetos_digitales/13228/anales08.pdf">https://bdigital.uncuyo.edu.ar/objetos_digitales/13228/anales08.pdf</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Barceló, J. A. y Pallares, M. (1996). A critique of GIS in Archaeology. From Visual seduction to Spatial Analysis. Archeologia e Calcolatori, 6, 313-326. <a href="https://www.archcalc.cnr.it/journal/articles/147">https://www.archcalc.cnr.it/journal/articles/147</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Berberián, E. y Bixio, B. (2017). Crónicas y relaciones sobre el antiguo Tucumán del Siglo XVI: Córdoba, La Rioja, Santiago del Estero, Tucumán, Catamarca, Salta, Jujuy. Documentos y estudios críticos. Buenos Aires: Editorial Brujas. </p>
+															<p>Castro Olañeta, I. (2007). Indios encomendados, indios registrados, indios omitidos por el Visitador Luján de Vargas. Gobernación del Tucumán, siglo XVII. En XI Jornadas Interescuelas/Departamentos de Historia (pp. 1-25). San Miguel de Tucumán: Departamento de Historia, Facultad de Filosofía y Letras, Universidad de Tucumán. <a href="https://cdsa.aacademica.org/000-108">https://cdsa.aacademica.org/000-108</a>. </p>
+															<p>Castro Olañeta, I. (2018). Las encomiendas de Salta (Gobernación del Tucumán, siglo XVII). Andes, 29(2). <a href="https://portalderevistas.unsa.edu.ar/index.php/Andes/article/view/693">https://portalderevistas.unsa.edu.ar/index.php/Andes/article/view/693</a> (Acceso:3 de julio, 2025 , 2025). </p>
+															<p>Cieza de León, P. ([1553]1994). Crónica del Perú. Cuarta parte. Las guerras civiles vol. III. Guerra de Quito. Lima: Fondo Editorial Pontificia Universidad Católica del Perú. <a href="https://doi.org/10.18800/9788489292611">https://doi.org/10.18800/9788489292611</a> </p>
+															<p>Cornejo, A. (2020). Contribución a la historia de la propiedad inmobiliaria en la provincia de Salta en la época virreinal. Salta: Virtudes. </p>
+															<p>Fernández, D. (1571). Primera y Segunda parte de la Historia del Perú que se mandó a escreuir á Diego Fernández vezino dela ciudad de Palencia. Sevilla: Casa de Hernando Díaz. <a href="https://archive.org/details/bub_gb_6if9F5fbJaoC">https://archive.org/details/bub_gb_6if9F5fbJaoC</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Gentile Lafaille, M. (2012). Geografía y política. La gobernación de Tucumán en 1582, según la Relación de Pedro Sotelo Narváez. Anuario Jurídico y Económico Escurialense, XLV, 581-608. <a href="https://sedici.unlp.edu.ar/handle/10915/97624">https://sedici.unlp.edu.ar/handle/10915/97624</a> </p>
+															<p>Giudicelli, C. (2013). Calibay o la tempestad. Debate en torno a un documento “indígena” de la Salta primitiva. Corpus. Archivos virtuales de la alteridad americana, 3(1). <a href="https://doi.org/10.4000/corpusarchivos.336">https://doi.org/10.4000/corpusarchivos.336</a> </p>
+															<p>Giudicelli, C. (2018). Disciplinar el espacio, territorializar la obediencia. Las políticas de reducción y desnaturalización de los diaguitas-calchaquíes (siglo XVII). Chungará. Revista de Antropología Chilena, 50(1), 133-144. <a href="http://dx.doi.org/10.4067/S0717-73562018005000201">http://dx.doi.org/10.4067/S0717-73562018005000201</a> </p>
+															<p>González, A. R. (1982). Las “provincias” Inca del Antiguo Tucumán. Revista del Museo Nacional, XLVI, 317-380. <a href="https://naturalis.fcnym.unlp.edu.ar/handle/628872547/39406">https://naturalis.fcnym.unlp.edu.ar/handle/628872547/39406</a> </p>
+															<p>González Rodríguez, A. L. (1982). Notas sobre el traslado de indígenas en la jurisdicción de Salta. Temas Americanistas, 1, 49-62. <a href="https://revistascientificas.us.es/index.php/Temas_Americanistas/article/view/14870/12996">https://revistascientificas.us.es/index.php/Temas_Americanistas/article/view/14870/12996</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Gutiérrez de Santa Clara, P. ([1560]1905). Historia de las guerras civiles del Perú (1544-1548) y de otros sucesos de las Indias (Tomo III). Madrid: Librería General de Victoriano Suárez. <a href="https://www.larramendi.es/es/consulta/registro.do?id=29490">https://www.larramendi.es/es/consulta/registro.do?id=29490</a> </p>
+															<p>Herzog, I. (2013). Least-cost networks. En G. Earl, T. Sly, A. Chrysanthi, P. Murrieta-Flores, C. Papadopoulos, I. Romanowska y D. Wheatley (Eds.), Archaeology in the Digital Era. Papers of the 40th Annual Conference of Computer Applications and Quantitative Methods in Archaeology (CAA) (pp. 237–248). Amsterdam: Amsterdam University Press. <a href="https://doi.org/10.2307/j.ctt6wp7kg.28">https://doi.org/10.2307/j.ctt6wp7kg.28</a> </p>
+															<p>Jaimes Freyre, R. (1915). El Tucumán Colonial (documentos y mapas del Archivo de Indias). Buenos Aires: Coni hermanos. </p>
+															<p>Jones, E. L., Treal Taylor, W. T., Belardi, J. B., Neme, G., Gil, A., Roberts, P., Thornhill, C., Hodgins, G. W. L. y Orlando, L. (2019). Caballos y humanos en el Nuevo Mundo: investigaciones arqueológicas en América del norte y perspectivas para Argentina. Anales de Arqueología y Etnología, 74(2), 247-268. <a href="http://hdl.handle.net/11336/163056">http://hdl.handle.net/11336/163056</a> </p>
+															<p>Lima González Bonorino, J. F. (2012). Salta: documentos para su historia. Período colonial (Tomo II). Buenos Aires: Estudios Histórico-Sociales de Buenos Aires. </p>
+															<p>Llobera, M., Fábrega-Álvarez, P. y Parcero-Oubina, C. (2011). Order in movement: a GIS approach to accessibility. Journal of Archaeological Science, 38(4), 843-851. <a href="https://doi.org/10.1016/j.jas.2010.11.006">https://doi.org/10.1016/j.jas.2010.11.006</a> </p>
+															<p>Lorandi, A. M. y Boixadós, R. (1987-1988). Etnohistoria de los valles calchaquíes en los siglos XVI y XVII. Runa, XVII-XVIII, 263-419. <a href="http://revistascientificas.filo.uba.ar/index.php/runa/article/view/4326">http://revistascientificas.filo.uba.ar/index.php/runa/article/view/4326</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Lugo, I. y M. G. Alatriste‐Contreras. (2020). Horseback riding pathways and harbors at the beginning of the colonial era in Mexico. Scientific Reports, 10, 10466. <a href="https://doi.org/10.1038/s41598-020-67523-3">https://doi.org/10.1038/s41598-020-67523-3</a> </p>
+															<p>Mata, S. (2005). Tierra y poder en Salta: el Noroeste Argentino en Vísperas de la Independencia. Salta: CEPIHA. </p>
+															<p>Mamaní, M. y Castellanos, M. C. (2020). Cerámica del Formativo del valle de Lerma. Las representaciones plásticas en el sitio Puesto de Sumalao, Salta (Argentina). Cuadernos del Instituto Nacional de Antropología y Pensamiento Latinoamericano - Series Especiales, 8(2), 90-106. <a href="https://ri.conicet.gov.ar/handle/11336/140913">https://ri.conicet.gov.ar/handle/11336/140913</a> </p>
+															<p>Mamaní, M. y Castellanos M. C. (2024). Cápsulas de otros tiempos. Análisis de contextos de entierro de adultos en el sector norte del valle de Lerma. Relaciones de la Sociedad Argentina de Antropología, 48(I), e053. <a href="https://doi.org/10.24215/18521479e053">https://doi.org/10.24215/18521479e053</a>. </p>
+															<p>Mercuri, C. (2018). Nuevos datos en relación a la arqueología del valle de Lerma, provincia de Salta, Argentina. Comechingonia, 22(1), 249-269. <a href="https://doi.org/10.37603/2250.7728.v22.n1.26683">https://doi.org/10.37603/2250.7728.v22.n1.26683</a> </p>
+															<p>Mignone, P. (2014). Arqueología espacial de sitios de altura en la Puna de Salta. Desde el Holoceno Temprano a la actualidad. Alemania: LAP LAMBERT Academic publishing. </p>
+															<p>Mignone, P. (2021). La materialidad de la dominación: mapas manuscritos, fuertes y reducciones indígenas en la Quebrada de Escoipe (siglos XV-XVIII), valle de Lerma, Salta-Argentina. Diálogo Andino, 64, 125-137. <a href="https://doi.org/10.4067/s0719-26812021000100125">https://doi.org/10.4067/s0719-26812021000100125</a> </p>
+															<p>Mignone, P. (2022). Del Qhápaq Ñán al Camino del Pirú. Cambios, rupturas y continuidades en las redes de interacción socio-espaciales de Salta, Argentina, entre los siglos XV y XIX. Mundo de Antes, 16(2), 143-180. <a href="https://doi.org/10.59516/mda.v16.245">https://doi.org/10.59516/mda.v16.245</a> </p>
+															<p>Mignone, P. (2023). La traslación y reducción del valle de Chicoana a lo largo del Camino Real al Perú. Siglos XVI a XIX, Salta, Argentina. Revista Complutense de Historia de América, 49, 167-190. <a href="https://doi.org/10.5209/rcha.87986">https://doi.org/10.5209/rcha.87986</a> </p>
+															<p>Mulvany, E. y Soria, S. (1998). Sitios y caminos incaicos en los bosques serranos de los bosques meridionales. Tawantinsuyu, 5, 120-126. </p>
+															<p>Navamuel, E. (1998-1999). La estancia de Urbina. Boletín del Instituto San Felipe y Santiago de Estudios Históricos de Salta, 43, 123-137. </p>
+															<p>Parcero-Oubiña, C., Güimil-Fariña, A., Fonte, J. y Costa-García, J. M. (2019). Footprints and Cartwheels on a Pixel Road: On the Applicability of GIS for the Modelling of Ancient (Roman) Routes. En P. Verhagen, J. J. Mark y R. Groenhuijzen (Eds.), Finding the Limits of the Limes Modelling Demography, Economy and Transport on the Edge of the Roman Empire (pp. 291-312). Suiza: Springer. <a href="https://doi.org/10.1007/978-3-030-04576-0">https://doi.org/10.1007/978-3-030-04576-0</a> </p>
+															<p>Quintián, J. I. (2008). Articulación política y etnogénesis en los valles calchaquíes. Los pulares durante los siglos XVII y XVIII. Andes, 19, 299-325. <a href="https://www.redalyc.org/articulo.oa?id=12711815012">https://www.redalyc.org/articulo.oa?id=12711815012</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Quiroga, L. (2010). En sus huaycos y quebradas: formas materiales de la resistencia en las tierras de malfín. Memoria Americana, 18(2), 185-209. <a href="http://revistascientificas.filo.uba.ar/index.php/MA/article/view/11958">http://revistascientificas.filo.uba.ar/index.php/MA/article/view/11958</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Restifo, F. J., Carbonelli J. P. y Agnolin, A. (2019). Puntas de proyectil de puna y valles mesotermales del noroeste argentino en perspectiva comparativa: los casos de la cuenca de Pastos Grandes (departamento de los Andes, Salta) y el valle de Santa María (Catamarca) como aporte para la arqueología de cazadores recolectores. Andes, 2(30), 1-28. <a href="http://hdl.handle.net/11336/154618">http://hdl.handle.net/11336/154618</a> </p>
+															<p>Rueda, S. F. (2021). Conflictos en las encomiendas y reducciones de pulares y guachipas de la jurisdicción de Salta: la participación indígena en el sistema judicial (fines del siglo XVII). Diálogo Andino, 64, 73-82. <a href="http://dx.doi.org/10.4067/S0719-26812021000100073">http://dx.doi.org/10.4067/S0719-26812021000100073</a> </p>
+															<p>Serrano, A. (1963). Líneas fundamentales de la Arqueología Salteña. Salta: edición del autor. </p>
+															<p>Soria, S. S., Macoritto Torcivia, C. y López, F. V. (2020). Nuevos aportes a la alfarería de la cuenca del Toro durante los Desarrollos Regionales e Inca. Cuadernos de Humanidades, 32, 71-87. <a href="https://portalderevistas.unsa.edu.ar/index.php/cdh/article/view/1662">https://portalderevistas.unsa.edu.ar/index.php/cdh/article/view/1662</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Sprovieri, M. (2010). El mundo en movimiento: circulación de bienes, recursos e ideas en el valle Calchaquí (Salta). Una visión desde La Paya [Tesis de Doctorado inédita]. Universidad de Buenos Aires, Argentina. <a href="http://repositorio.filo.uba.ar/handle/filodigital/1662">http://repositorio.filo.uba.ar/handle/filodigital/1662</a> </p>
+															<p>Sunseri, J. U. (2015). A horse-travel approach to landscape archaeology. Historical Archaeology, 49(2): 72-91. <a href="https://doi.org/10.1007/BF03377140">https://doi.org/10.1007/BF03377140</a> </p>
+															<p>Tarragó, M. (1970). Panorama arqueológico del sector septentrional del valle Calchaquí. Salta. En Actas y Trabajos del 1° Congreso Nacional de Arqueología Argentina, (pp. 221-233). Santa Fe: Artes Gráficas. </p>
+															<p>Tobler, W. (1993). Three Presentations on Geographical Analysis and Modeling: Non-isotropic Geographic Modeling; Speculations on the Geometry of Geography; and Global Spatial Analysis. NCGIA Technical Report, 93-1. <a href="https://escholarship.org/content/qt05r820mz/qt05r820mz_noSplash_8f1f13a718ba4a0db0079773ffa4a7af.pdf">https://escholarship.org/content/qt05r820mz/qt05r820mz_noSplash_8f1f13a718ba4a0db0079773ffa4a7af.pdf</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Tomei, F. (2024). Least-cost Path Analysis for the Reconstruction of the Communication Networks Between Thasian Amphorae Workshops and Other Sites in the 4th-3rd Century BC. Archeologia e Calcolatori, 35(1): 269-284. <a href="https://doi.org/10.19282/ac.35.1.2024.18">https://doi.org/10.19282/ac.35.1.2024.18</a> </p>
+															<p>Tripcevich, N. (2008). Estimating Llama Caravan Travel Speeds: Ethno-archaeological fieldwork with a Peruvian salt caravan. UC Berkeley: Archaeological Research Facility. <a href="https://escholarship.org/uc/item/79q8q6sn">https://escholarship.org/uc/item/79q8q6sn</a> (Acceso: 3 de julio, 2025). </p>
+															<p>Verhagen, P. L. (2017). Spatial analysis in archaeology: Moving into New Territories. En C. Siart, M. Forbriger y O. Bubenzer (Eds.), Digital Geoarchaeology (pp. 11-25). Nueva York: Springer. <a href="https://doi.org/10.1007/978-3-319-25316-9">https://doi.org/10.1007/978-3-319-25316-9</a> </p>
+															<p>Vitry, C. (2000). Aportes para el estudio de caminos incaicos. Tramo Morohuasi- Incahuasi. Salta-Argentina. Salta: GOFICA. </p>
+															<p>Williams, V. I., Villegas, M. P. y Arechaga, L. (2013). Paisajes de Tolombón ¿De poblado a capital de un wamani? En V. Williams y B. Cremonte (Eds.), Al borde del imperio. paisajes sociales, materialidad y memoria en áreas periféricas del noroeste argentino (pp. 143-176). Buenos Aires: Sociedad Argentina de Antropología. </p>
+															<p>Wynveldt, F., Ferrari, N. y López, L. (2017). El valle de Hualfín como paisaje de conflictos: un acercamiento desde el “Gran Alzamiento Diaguita”. Memoria Americana. Cuadernos de Etnohistoria, 25(1), 13-30. <a href="http://hdl.handle.net/11336/56999">http://hdl.handle.net/11336/56999</a> </p>
+																		</div>
+				</section>
+			
+		</div><!-- .main_entry -->
+
+		<div class="entry_details">
+
+										<div class="item cover_image">
+					<div class="sub_item">
+													<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/view/1064">
+								<img src="https://revistascientificas.filo.uba.ar/public/journals/21/cover_issue_1064_es.jpg" alt="">
+							</a>
+											</div>
+				</div>
+			
+										<div class="item galleys">
+					<h2 class="pkp_screen_reader">
+						Descargas
+					</h2>
+					<ul class="value galleys_links">
+													<li>
+								
+	
+													
+
+<a class="obj_galley_link pdf" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/view/16709/15859">
+		
+	PDF
+
+	</a>
+							</li>
+													<li>
+								
+	
+													
+
+<a class="obj_galley_link file" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/article/view/16709/15860">
+		
+	HTML
+
+	</a>
+							</li>
+											</ul>
+				</div>
+						
+						<div class="item published">
+				<section class="sub_item">
+					<h2 class="label">
+						Publicado
+					</h2>
+					<div class="value">
+																			<span>2026-02-16</span>
+																	</div>
+				</section>
+							</div>
+			
+						
+										<div class="item issue">
+
+											<section class="sub_item">
+							<h2 class="label">
+								Número
+							</h2>
+							<div class="value">
+								<a class="title" href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/issue/view/1064">
+									Vol. 32 Núm. 1 (2026): enero - abril
+								</a>
+							</div>
+						</section>
+					
+											<section class="sub_item">
+							<h2 class="label">
+								Sección
+							</h2>
+							<div class="value">
+								Artículos
+							</div>
+						</section>
+					
+									</div>
+			
+						
+										<div class="item copyright">
+					<h2 class="label">
+						Licencia
+					</h2>
+																										<p>Derechos de autor 2026 Pablo Mignone</p>
+														<a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/"><img alt="Creative Commons License" src="//i.creativecommons.org/l/by-nc-sa/4.0/88x31.png" /></a><p>Esta obra está bajo una licencia internacional <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Atribución-NoComercial-CompartirIgual 4.0</a>.</p>
+																<p>Los autores/as que publiquen en esta revista aceptan las siguientes condiciones:&nbsp;</p>
+<ol>
+<li class="show">Los autores/as conservan los derechos de autor y ceden a la revista el derecho de la primera publicación, con el trabajo registrado mediante&nbsp;<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Licencia Creative Commons 4.0 Internacional (CC-BY-NC-SA),</a> que permite a terceros utilizar lo publicado siempre que mencionen la autoría del trabajo y a la primera publicación en esta revista.</li>
+<li class="show">Los autores/as pueden realizar otros acuerdos contractuales independientes y adicionales para la distribución no exclusiva de la versión del artículo publicado en esta revista (p.e. incluirlo en un repositorio institucional o publicarlo en un libro) siempre que indiquen claramente que el trabajo se publicó por primera vez en esta revista.</li>
+<li class="show">Se permite y recomienda a los autores/as a publicar su trabajo en Internet (p.e. en sus sitios web personales o en depósitos institucionales), tanto antes como después de su publicación en esta revista, siempre y cuando proporcionen información bibliográfica que acredite, si procede, su publicación en ella. De esta manera, pueden favorecerse intercambios productivos y a una mayor y más rápida difusión del trabajo publicado (vea <a href="http://opcit.eprints.org/oacitation-biblio.html">The Effect of Open Access</a>).</li>
+</ol>
+				</div>
+			
+				<div class="item citation">
+		<section class="sub_item citation_display">
+			<h2 class="label">
+				Cómo citar
+			</h2>
+			<div class="value">
+				<div id="citationOutput" role="region" aria-live="polite">
+					<div class="csl-bib-body">
+  <div class="csl-entry">Mignone, P. (2026). Modelización SIG de la movilidad colonial: el Camino Real al Perú por la quebrada de Abreu (Salta, Argentina). <i>Arqueología</i>, <i>32</i>(1), 16709. <a href="https://doi.org/10.34096/arqueologia.t32.n1.16709">https://doi.org/10.34096/arqueologia.t32.n1.16709</a></div>
+</div>
+				</div>
+				<div class="citation_formats">
+					<button class="citation_formats_button label" aria-controls="cslCitationFormats" aria-expanded="false" data-csl-dropdown="true">
+						Más formatos de cita
+					</button>
+					<div id="cslCitationFormats" class="citation_formats_list" aria-hidden="true">
+						<ul class="citation_formats_styles">
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/acm-sig-proceedings?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/acm-sig-proceedings?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										ACM
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/acs-nano?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/acs-nano?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										ACS
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/apa?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/apa?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										APA
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/associacao-brasileira-de-normas-tecnicas?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/associacao-brasileira-de-normas-tecnicas?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										ABNT
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/chicago-author-date?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/chicago-author-date?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										Chicago
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/harvard-cite-them-right?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/harvard-cite-them-right?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										Harvard
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/ieee?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/ieee?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										IEEE
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/modern-language-association?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/modern-language-association?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										MLA
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/turabian-fullnote-bibliography?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/turabian-fullnote-bibliography?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										Turabian
+									</a>
+								</li>
+															<li>
+									<a
+											rel="nofollow"
+											aria-controls="citationOutput"
+											href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/vancouver?submissionId=16709&amp;publicationId=14682&amp;issueId=1064"
+											data-load-citation
+											data-json-href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/get/vancouver?submissionId=16709&amp;publicationId=14682&amp;issueId=1064&amp;return=json"
+									>
+										Vancouver
+									</a>
+								</li>
+													</ul>
+													<div class="label">
+								Descargar cita
+							</div>
+							<ul class="citation_formats_styles">
+																	<li>
+										<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/download/ris?submissionId=16709&amp;publicationId=14682&amp;issueId=1064">
+											<span class="fa fa-download"></span>
+											Endnote/Zotero/Mendeley (RIS)
+										</a>
+									</li>
+																	<li>
+										<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/citationstylelanguage/download/bibtex?submissionId=16709&amp;publicationId=14682&amp;issueId=1064">
+											<span class="fa fa-download"></span>
+											BibTeX
+										</a>
+									</li>
+															</ul>
+											</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+
+		</div><!-- .entry_details -->
+	</div><!-- .row -->
+
+</article>
+
+	
+
+</div><!-- .page -->
+
+	</div><!-- pkp_structure_main -->
+
+									<div class="pkp_structure_sidebar left" role="complementary">
+				<div class="pkp_block block_language">
+	<h2 class="title">
+		Idioma
+	</h2>
+
+	<div class="content">
+		<ul>
+							<li class="locale_en" lang="en">
+					<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/user/setLocale/en?source=%2Findex.php%2FArqueologia%2Farticle%2Fview%2F16709">
+						English
+					</a>
+				</li>
+							<li class="locale_es current" lang="es">
+					<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/user/setLocale/es?source=%2Findex.php%2FArqueologia%2Farticle%2Fview%2F16709">
+						Español
+					</a>
+				</li>
+					</ul>
+	</div>
+</div><!-- .block_language -->
+<div class="pkp_block block_custom" id="customblock-logosindizadores">
+	<h2 class="title pkp_screen_reader">logosindizadores</h2>
+	<div class="content">
+		<p><strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Indizaciones">INDIZACIONES</a><br></strong></p>
+<p><img src="&lt;a href=&quot;https://www.scimagojr.com/journalsearch.php?q=21100200407&amp;amp;tip=sid&amp;amp;exact=no&quot; title=&quot;SCImago Journal &amp;amp; Country Rank&quot;&gt;&lt;img border=&quot;0&quot; src=&quot;https://www.scimagojr.com/journal_img.php?id=21100200407&quot; alt=&quot;SCImago Journal &amp;amp; Country Rank&quot;  /&gt;&lt;/a&gt;" alt="" width="5" height="5"><a href="https://www.scimagojr.com/journalsearch.php?q=21100200407&amp;tip=sid&amp;clean=0" target="_blank" rel="noopener"><img src="https://www.scimagojr.com/journal_img.php?id=21100200407" alt="SCImago Journal &amp; Country Rank" border="0"></a></p>
+<table style="height: 138px;" width="242">
+<tbody>
+<tr>
+<td width="189">
+<p><a title="Núcleo Básico de Revistas Científicas Argentinas" href="http://www.caicyt-conicet.gov.ar/sitio/arqueologia-en-linea/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/nucleoBasico224.png"></a></p>
+</td>
+<td width="189">
+<p><a title="Latindex Catálogo" href="https://www.latindex.org/latindex/ficha/19127" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/latindex3(1)(1)13.png"></a></p>
+</td>
+<td width="189">
+<p><a title="DOAJ" href="https://doaj.org/toc/1853-8126?source=%7B%22query%22%3A%7B%22filtered%22%3A%7B%22filter%22%3A%7B%22bool%22%3A%7B%22must%22%3A%5B%7B%22term%22%3A%7B%22index.issn.exact%22%3A%221853-8126%22%7D%7D%2C%7B%22term%22%3A%7B%22_type%22%3A%22article%22%7D%7D%2C%7B%22terms%22%3A%7B%22index.issn.exact%22%3A%5B%220327-5159%22%2C%221853-8126%22%5D%7D%7D%5D%7D%7D%2C%22query%22%3A%7B%22match_all%22%3A%7B%7D%7D%7D%7D%2C%22size%22%3A100%2C%22_source%22%3A%7B%7D%7D" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/DOAJ2.png"></a></p>
+</td>
+</tr>
+<tr>
+<td width="189">
+<p><a title="Scopus" href="https://www.scopus.com/sourceid/21100200407" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/1280px-Scopus_logo.svg_1_2_3.png"></a></p>
+</td>
+<td width="189">
+<p><a title="SJR" href="https://www.scimagojr.com/journalsearch.php?q=21100200407&amp;tip=sid&amp;clean=0" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/sjr34.jpg"></a></p>
+</td>
+<td width="189">
+<p><a title="Web of Science" href="https://mjl.clarivate.com/home" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/WoS22.png"></a></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>- - - - - - - - - - - - -</p>
+<p><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Indizaciones"><strong>ADHESIONES</strong></a></p>
+<table width="295">
+<tbody>
+<tr>
+<td width="96"><a title="Committee on Publication Ethics" href="https://publicationethics.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/cope1.jpg"></a></td>
+<td width="96"><a title="DORA" href="https://sfdora.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/dora2.png"></a></td>
+<td width="96"><a title="Helsinki Initiative" href="https://www.helsinki-initiative.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/helsinki_initiave_logo(1)1.jpg"></a></td>
+</tr>
+<tr>
+<td width="96">
+<p><a title="Adhesión Manifiesto" href="https://globaldiamantoa.org/manifiesto/#/mapa"><img src="/public/site/images/pfunes/images_(2)1.png" width="100" height="65"></a></p>
+</td>
+<td width="96">
+<p><a title="Declaración de Heredia" href="https://www.revistas.una.ac.cr/index.php/EDUCARE/article/view/20852" target="_blank" rel="noopener"><img src="https://revistascientificas.filo.uba.ar/public/site/images/mmorales/boton-dec-heredia-ia-2024-1.4-b5f05a397515677ab0c5967d0c440c69.png" alt="" width="100" height="100"></a></p>
+</td>
+<td width="96">
+<p>&nbsp;</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>- - - - - - - - - - - - -</p>
+<p><strong>RECURSOS</strong></p>
+<table style="height: 244px;" width="243">
+<tbody>
+<tr>
+<td width="189">
+<p><a title="Open Acess" href="https://www.budapestopenaccessinitiative.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/oalogo(1)1.jpg"></a></p>
+</td>
+<td width="189">
+<p><a title="Creative Commons" href="https://creativecommons.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/CClogo1.png"></a></p>
+</td>
+<td width="189">
+<p><a title="Dublin Core" href="https://dublincore.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/Dublin-Core1.png"></a></p>
+</td>
+</tr>
+<tr>
+<td width="189">
+<p><a title="PKP" href="https://pkp.sfu.ca/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/logoPKP(1)13.png"></a></p>
+</td>
+<td width="189">
+<p><a title="Crossref" href="https://www.crossref.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/logoCrossref(1)1.png"></a></p>
+</td>
+<td width="189">
+<p><a title="Lockss" href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/lockss" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/Lockss-logo-v211.png"></a></p>
+</td>
+</tr>
+<tr>
+<td width="189">
+<p><a title="DOI" href="https://www.doi.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/DOI_logo.svg__1.png"></a></p>
+</td>
+<td width="189">
+<p><a title="Orcid" href="https://orcid.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/orcid2(1)(1)1.png"></a></p>
+</td>
+<td width="189">
+<p>&nbsp;</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>&nbsp;</p>
+	</div>
+</div>
+<div class="pkp_block block_custom" id="customblock-menulateral">
+	<h2 class="title pkp_screen_reader">menulateral</h2>
+	<div class="content">
+		<p><strong><img src="/public/site/images/gspengler/acceso-diamante51.png">&nbsp;</strong><img src="/public/site/images/gspengler/nivel-131.png"></p>
+<p><strong> <a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Convocatoria">Convocatorias</a></strong></p>
+<p><strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/submissions">Directrices para autores/as</a></strong></p>
+<p><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Etica"><strong>Código de ética y buenas prácticas</strong></a></p>
+<p><strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/ProcesoEditorial">Proceso editorial</a> | </strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/OpenAccess"><strong>Acceso abierto</strong></a></p>
+<p><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/Indizaciones"><strong>Indización</strong></a> <strong>|</strong> <a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/ListadoEvaluadores"><strong>Evaluadores externos</strong></a></p>
+<p><strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/editorialTeam">Comité Editorial</a></strong> <strong>|</strong> <strong><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/contact">Contacto</a></strong></p>
+<p><a href="http://revistascientificas.filo.uba.ar/index.php/Arqueologia/estadisticas"><strong> Estadísticas</strong></a></p>
+	</div>
+</div>
+<div class="pkp_block block_web_feed">
+	<h2 class="title">Últimas publicaciones</h2>
+	<div class="content">
+		<ul>
+			<li>
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/atom">
+					<img src="https://revistascientificas.filo.uba.ar/lib/pkp/templates/images/atom.svg" alt="Logo Atom">
+				</a>
+			</li>
+			<li>
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/rss2">
+					<img src="https://revistascientificas.filo.uba.ar/lib/pkp/templates/images/rss20_logo.svg" alt="Logo RSS2">
+				</a>
+			</li>
+			<li>
+				<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/gateway/plugin/WebFeedGatewayPlugin/rss">
+					<img src="https://revistascientificas.filo.uba.ar/lib/pkp/templates/images/rss10_logo.svg" alt="Logo RSS1">
+				</a>
+			</li>
+		</ul>
+	</div>
+</div>
+<div class="pkp_block block_information">
+	<h2 class="title">Información</h2>
+	<div class="content">
+		<ul>
+							<li>
+					<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/information/readers">
+						Para lectores/as
+					</a>
+				</li>
+										<li>
+					<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/information/authors">
+						Para autores/as
+					</a>
+				</li>
+										<li>
+					<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/information/librarians">
+						Para bibliotecarios/as
+					</a>
+				</li>
+					</ul>
+	</div>
+</div>
+
+			</div><!-- pkp_sidebar.left -->
+			</div><!-- pkp_structure_content -->
+
+<div class="pkp_structure_footer_wrapper" role="contentinfo">
+	<a id="pkp_content_footer"></a>
+
+	<div class="pkp_structure_footer">
+
+					<div class="pkp_footer_content">
+				<p><strong><em>Arqueología</em> | ISSN 0327-5159 | eISSN 1853-8126 |&nbsp;<a title="Email" href="mailto:revistaarqueologia@gmail.com%20" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/GMAIL_final21.png"></a> |&nbsp;<a title="Facebook" href="https://www.facebook.com/RevistaArqueologia" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/FACE_final21.png"></a> |&nbsp;<a title="Instagram" href="https://www.instagram.com/arqueologiarevista" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/IG_final21.png"></a> | <a title="Academia" href="https://uba.academia.edu/RevistaARQUEOLOGIA" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/ACAD_final21.png"></a><br></strong></p>
+<p><strong>Instituto de Arqueología, Facultad de Filosofía y Letras, Universidad de Buenos Aires</strong></p>
+<p><strong>Obra registrada bajo Licencia Creative Commons 4.0 Internacional (CC-BY-NC-SA)</strong></p>
+<p><strong><a title="Creative Commons" href="https://creativecommons.org/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/CC2.png"></a>&nbsp;| <a title="CC.BY-NC-SA 4.0" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener"><img src="/public/site/images/gspengler/ccbyncsa3.png"></a><br></strong></p>
+			</div>
+		
+		<div class="pkp_brand_footer">
+			<a href="https://revistascientificas.filo.uba.ar/index.php/Arqueologia/about/aboutThisPublishingSystem">
+				<img alt="Más información acerca del sistema de publicación, de la plataforma y del flujo de trabajo de OJS/PKP." src="https://revistascientificas.filo.uba.ar/templates/images/ojs_brand.png">
+			</a>
+		</div>
+	</div>
+</div><!-- pkp_structure_footer_wrapper -->
+
+</div><!-- pkp_structure_page -->
+
+<script src="https://revistascientificas.filo.uba.ar/lib/pkp/lib/vendor/components/jquery/jquery.min.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/lib/pkp/lib/vendor/components/jqueryui/jquery-ui.min.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/plugins/themes/default/js/lib/popper/popper.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/plugins/themes/default/js/lib/bootstrap/util.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/plugins/themes/default/js/lib/bootstrap/dropdown.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/plugins/themes/default/js/main.js?v=3.4.0.9" type="text/javascript"></script><script src="https://revistascientificas.filo.uba.ar/plugins/generic/citationStyleLanguage/js/articleCitation.js?v=3.4.0.9" type="text/javascript"></script><script type="text/javascript">var pkpUsageStats = pkpUsageStats || {};pkpUsageStats.data = pkpUsageStats.data || {};pkpUsageStats.data.Submission = pkpUsageStats.data.Submission || {};pkpUsageStats.data.Submission[16709] = {"data":{"2026":{"2":"29","3":"20","4":"28","5":"49","6":"15","7":"12","8":"16","9":"18","10":"8"}},"label":"Todas las descargas","color":"79,181,217","total":195};</script><script src="https://revistascientificas.filo.uba.ar/lib/pkp/js/lib/Chart.min.js?v=3.4.0.9" type="text/javascript"></script><script type="text/javascript">var pkpUsageStats = pkpUsageStats || {};pkpUsageStats.locale = pkpUsageStats.locale || {};pkpUsageStats.locale.months = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];pkpUsageStats.config = pkpUsageStats.config || {};pkpUsageStats.config.chartType = "bar";</script><script src="https://revistascientificas.filo.uba.ar/lib/pkp/js/usage-stats-chart.js?v=3.4.0.9" type="text/javascript"></script><script type="text/javascript">
+(function (w, d, s, l, i) { w[l] = w[l] || []; var f = d.getElementsByTagName(s)[0],
+j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true;
+j.src = 'https://www.googletagmanager.com/gtag/js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+function gtag(){dataLayer.push(arguments)}; gtag('js', new Date()); gtag('config', i); })
+(window, document, 'script', 'dataLayer', 'UA-68660235-1');
+</script>
+
+
+</body>
+</html>

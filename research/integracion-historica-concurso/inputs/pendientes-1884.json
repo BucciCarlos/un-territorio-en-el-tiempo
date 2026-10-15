@@ -1,0 +1,26 @@
+{
+ "2959820": {
+  "nombre": "Chaco",
+  "motivo": "Chaco: la ley lo define por el paralelo 28°15' (OHM usa 28°00', 27,7 km al norte), por una línea desde San Miguel (Salado) por Otumpa y por otra desde Las Barrancas hasta la intersección de la línea Sur del Fuerte Belgrano con el Bermejo; faltan coordenadas históricas verificadas de esos puntos",
+  "segmentos_que_discrepan": [
+   {
+    "via": 205156182,
+    "tipo": "paralelo",
+    "valor": -28.00001,
+    "verificacion": "DISCREPA_DE_LA_LEY",
+    "respaldo": "el trazado está en 28.0000°S; el valor legal más próximo es 28.25°S",
+    "desviacion_m": 27749
+   },
+   {
+    "via": 205164155,
+    "tipo": "sin_clasificar",
+    "verificacion": "SIN_RESPALDO_IDENTIFICADO"
+   }
+  ]
+ },
+ "2960403": {
+  "nombre": "Formosa",
+  "motivo": "Formosa: la relación de OHM no cierra (hueco de 2,3 km en la desembocadura) y su límite occidental «por el Fuerte Belgrano» se dibuja como un meridiano moderno sin coordenada histórica verificada",
+  "segmentos_que_discrepan": []
+ }
+}

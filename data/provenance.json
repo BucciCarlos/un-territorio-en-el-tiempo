@@ -1,0 +1,1174 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-10-14",
+  "fuente": {
+    "registro": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+    "handle": "http://hdl.handle.net/11336/149867",
+    "zip": {
+      "name": "Base_deptos_1869-2022.zip",
+      "sha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594",
+      "bytes": 155302403,
+      "url": "https://datosdeinvestigacion.conicet.gov.ar/bitstream/handle/11336/149867/Base_deptos_1869-2022.zip?sequence=2&isAllowed=y"
+    },
+    "licencia": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación adaptativa, snap, redondeo, reparaciones y reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor",
+        "Declaración del productor verificada; cadena de derechos de insumos previos parcialmente documentada. No constituye autorización de publicación del proyecto"
+      ]
+    }
+  },
+  "archivos_no_usados_a_proposito": [
+    {
+      "file": "Departamentos_1869.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1869.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1895.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1895.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1914.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1914.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_2026v2.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_2026v2.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_v2026_2.zip",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_2026v2.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1960_2026v2.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1970.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1980.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1991.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1991.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2001.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2001.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2010.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2010.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.shx",
+      "reason": "restringido/otro paquete"
+    }
+  ],
+  "cortes": [
+    {
+      "year": 1869,
+      "archivo_original": "Departamentos_1869.shp",
+      "sha256_shp": "202166486e534518da0c1b15669a3f2fafdf7af6d3ba2a0d1663c7a12feff6d6",
+      "sha256_dbf": "e2c2bb5493bcca6f8af2a102b6280568c2a3acc1d6c5d9dbf63022b65e25a365",
+      "entidades_original": 291,
+      "entidades_capa": 291,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1869.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1869.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1869-06037",
+              "1869-06038",
+              "1869-06053",
+              "1869-06060",
+              "1869-06114",
+              "1869-06121",
+              "1869-18220",
+              "1869-18223",
+              "1869-30293",
+              "1869-30295",
+              "1869-30299",
+              "1869-30302",
+              "1869-38325",
+              "1869-38328",
+              "1869-50396",
+              "1869-66475",
+              "1869-66482",
+              "1869-70514",
+              "1869-70515",
+              "1869-74527",
+              "1869-86902",
+              "1869-86903",
+              "1869-90593",
+              "1869-90598",
+              "1869-90601",
+              "1869-99002",
+              "1869-94-islas-malvinas"
+            ],
+            "mapshaper_stderr": "[i] Snapped 31148 points\n[simplify] Repaired 15 intersections\n[o] Wrote data/derived/_work/inter/simp_1869.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [
+              "1869-94-islas-malvinas"
+            ],
+            "mapshaper_stderr": "[i] Snapped 31148 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1869.geojson"
+          },
+          {
+            "iteration": 2,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 31148 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1869.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 31148 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1869.geojson"
+      },
+      "sha256_capa": "89bca2631a3d6ca480825750d90c43613561a1ac21360891ae937024d25afa5d"
+    },
+    {
+      "year": 1895,
+      "archivo_original": "Departamentos_1895.shp",
+      "sha256_shp": "36d083b9183b2790f5f9eba94503fd91571b6a5d5e62a23e5bad0fb2ab541483",
+      "sha256_dbf": "a11b1db948e9aff560d6d674511f6f3314eb6b22a880e9107e58235922a3171b",
+      "entidades_original": 424,
+      "entidades_capa": 424,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1895.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1895.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1895-06037",
+              "1895-06053",
+              "1895-06060",
+              "1895-06079",
+              "1895-06100",
+              "1895-06114",
+              "1895-06121",
+              "1895-18223",
+              "1895-22915",
+              "1895-26291",
+              "1895-26292",
+              "1895-30293",
+              "1895-30295",
+              "1895-30299",
+              "1895-30302",
+              "1895-38325",
+              "1895-38328",
+              "1895-50396",
+              "1895-62451",
+              "1895-66475",
+              "1895-66482",
+              "1895-70514",
+              "1895-78901",
+              "1895-82541",
+              "1895-82548",
+              "1895-82551",
+              "1895-82553",
+              "1895-82556",
+              "1895-86901",
+              "1895-86902",
+              "1895-86903",
+              "1895-905922",
+              "1895-90593",
+              "1895-905982",
+              "1895-94611",
+              "1895-94612",
+              "1895-94615",
+              "1895-94901",
+              "1895-94-islas-malvinas"
+            ],
+            "mapshaper_stderr": "[i] Snapped 20555 points\n[simplify] Repaired 15 intersections\n[o] Wrote data/derived/_work/inter/simp_1895.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [
+              "1895-94-islas-malvinas"
+            ],
+            "mapshaper_stderr": "[i] Snapped 20555 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1895.geojson"
+          },
+          {
+            "iteration": 2,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 20555 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1895.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 20555 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1895.geojson"
+      },
+      "sha256_capa": "11cce2defb7e6476d052ee1368a4db4adc23f25c042fe1193f06fa8d9a556e5e"
+    },
+    {
+      "year": 1914,
+      "archivo_original": "Departamentos_1914.shp",
+      "sha256_shp": "d8fcb9c09aafc8fe21006a40b80db984a22e3a17a254b877358f17c88aec6b40",
+      "sha256_dbf": "48546fe3abf7314c6d0e713f8929c6cf626ddc634c4f0591878162907cb0382a",
+      "entidades_original": 454,
+      "entidades_capa": 454,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1914.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1914.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1914-02016",
+              "1914-06037",
+              "1914-06053",
+              "1914-06060",
+              "1914-06079",
+              "1914-06100",
+              "1914-06114",
+              "1914-06121",
+              "1914-18223",
+              "1914-22915",
+              "1914-26291",
+              "1914-30293",
+              "1914-30295",
+              "1914-30302",
+              "1914-38325",
+              "1914-38328",
+              "1914-50396",
+              "1914-62451",
+              "1914-66475",
+              "1914-66482",
+              "1914-70509",
+              "1914-70515",
+              "1914-78901",
+              "1914-82547",
+              "1914-82549",
+              "1914-82550",
+              "1914-82553",
+              "1914-82556",
+              "1914-86564",
+              "1914-86568",
+              "1914-86571",
+              "1914-86573",
+              "1914-86575",
+              "1914-86579",
+              "1914-86586",
+              "1914-905922",
+              "1914-90593",
+              "1914-905982",
+              "1914-94611",
+              "1914-94612",
+              "1914-94615",
+              "1914-94901",
+              "1914-94613"
+            ],
+            "mapshaper_stderr": "[i] Snapped 22866 points\n[simplify] Repaired 15 intersections\n[o] Wrote data/derived/_work/inter/simp_1914.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [
+              "1914-94613"
+            ],
+            "mapshaper_stderr": "[i] Snapped 22866 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1914.geojson"
+          },
+          {
+            "iteration": 2,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 22866 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1914.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 22866 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1914.geojson"
+      },
+      "sha256_capa": "0b7e0824a9c6be981665b646ccadcd909a60fae2511394c643e07317150b7e2c"
+    },
+    {
+      "year": 1947,
+      "archivo_original": "Departamentos_1947_2026v2.shp",
+      "sha256_shp": "6c0e0a06c1d17c68840d12df6ff1b54496322e3c86f9b0667e123a43db045e3d",
+      "sha256_dbf": "11cd7816dbb8a17e46b3660c27be35a7ee75bc0635dcc4fe68c86b894e95088f",
+      "entidades_original": 483,
+      "entidades_capa": 482,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1947.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1947.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1947-02016",
+              "1947-06053",
+              "1947-06057",
+              "1947-06060",
+              "1947-06079",
+              "1947-06100",
+              "1947-06114",
+              "1947-06121",
+              "1947-06134",
+              "1947-18223",
+              "1947-22902",
+              "1947-26903",
+              "1947-30293",
+              "1947-30295",
+              "1947-30302",
+              "1947-34312",
+              "1947-34317",
+              "1947-38325",
+              "1947-38328",
+              "1947-50396",
+              "1947-66475",
+              "1947-66482",
+              "1947-70504",
+              "1947-70509",
+              "1947-70515",
+              "1947-78906",
+              "1947-78907",
+              "1947-82547",
+              "1947-82549",
+              "1947-82550",
+              "1947-82553",
+              "1947-82556",
+              "1947-86562",
+              "1947-86564",
+              "1947-86571",
+              "1947-86573",
+              "1947-86575",
+              "1947-86579",
+              "1947-86586",
+              "1947-90592",
+              "1947-90593",
+              "1947-90598",
+              "1947-90601",
+              "1947-94611",
+              "1947-94612",
+              "1947-94615",
+              "1947-94613"
+            ],
+            "mapshaper_stderr": "[i] Snapped 31943 points\n[simplify] Repaired 15 intersections\n[o] Wrote data/derived/_work/inter/simp_1947.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 31943 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1947.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 31943 points\n[simplify] Repaired 3 intersections\n[o] Wrote data/derived/_work/inter/simp_1947.geojson"
+      },
+      "sha256_capa": "355023b45e5d69bc6dfe6dd6e6492b6ffe1be03c18be62a5c0e9dc3ed01134e9"
+    },
+    {
+      "year": 1960,
+      "archivo_original": "Departamentos_1960_2026v2.shp",
+      "sha256_shp": "c6485ecb1f886ab6d2dba365d7df776a51fedcc1408edf53c04977fc0b19dfbf",
+      "sha256_dbf": "5a85d093ab902deb26ec349ec87da2168b79b468ab70dc44cf55c1e50e6bd172",
+      "entidades_original": 508,
+      "entidades_capa": 508,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1960.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1960.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1960-06053",
+              "1960-06057",
+              "1960-06060",
+              "1960-06079",
+              "1960-06114",
+              "1960-06134",
+              "1960-18218",
+              "1960-18223",
+              "1960-26274",
+              "1960-30293",
+              "1960-30295",
+              "1960-30302",
+              "1960-34312",
+              "1960-34317",
+              "1960-38325",
+              "1960-38328",
+              "1960-50396",
+              "1960-50401",
+              "1960-50405",
+              "1960-66475",
+              "1960-66482",
+              "1960-70504",
+              "1960-70509",
+              "1960-70515",
+              "1960-74527",
+              "1960-78532",
+              "1960-78533",
+              "1960-82547",
+              "1960-82549",
+              "1960-82550",
+              "1960-82553",
+              "1960-82556",
+              "1960-86562",
+              "1960-86564",
+              "1960-86571",
+              "1960-86573",
+              "1960-86575",
+              "1960-86579",
+              "1960-86586",
+              "1960-90592",
+              "1960-90593",
+              "1960-90598",
+              "1960-90601",
+              "1960-94611",
+              "1960-94612",
+              "1960-94613",
+              "1960-94615"
+            ],
+            "mapshaper_stderr": "[i] Snapped 24684 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1960.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 24684 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1960.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24684 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1960.geojson"
+      },
+      "sha256_capa": "f1ffb9ca9670dae75fcb3feb27959234d8f172f178c3209b1bae4c006e1f352e"
+    },
+    {
+      "year": 1970,
+      "archivo_original": "Departamentos_1970.shp",
+      "sha256_shp": "190d60902a313be2362082e980cda1f4de4006af1025d188d2a7137cf3890cbc",
+      "sha256_dbf": "3deecc6f3de0c61f9a0b6517c274159f612c1539106cba3c2e5f198ff6794f71",
+      "entidades_original": 508,
+      "entidades_capa": 508,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1970.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1970.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1970-94613",
+              "1970-06053",
+              "1970-06057",
+              "1970-06060",
+              "1970-06079",
+              "1970-06114",
+              "1970-06134",
+              "1970-18218",
+              "1970-18223",
+              "1970-26274",
+              "1970-30293",
+              "1970-30295",
+              "1970-30302",
+              "1970-34312",
+              "1970-34317",
+              "1970-38325",
+              "1970-38328",
+              "1970-50396",
+              "1970-50401",
+              "1970-50405",
+              "1970-66475",
+              "1970-66482",
+              "1970-70504",
+              "1970-70509",
+              "1970-70515",
+              "1970-74527",
+              "1970-78532",
+              "1970-78533",
+              "1970-82547",
+              "1970-82549",
+              "1970-82550",
+              "1970-82553",
+              "1970-82556",
+              "1970-86562",
+              "1970-86564",
+              "1970-86571",
+              "1970-86573",
+              "1970-86575",
+              "1970-86579",
+              "1970-86586",
+              "1970-90592",
+              "1970-90593",
+              "1970-90598",
+              "1970-90601",
+              "1970-94611",
+              "1970-94612"
+            ],
+            "mapshaper_stderr": "[i] Snapped 24787 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1970.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 24787 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1970.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24787 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1970.geojson"
+      },
+      "sha256_capa": "00eefac06f91e68eec4e9df73b020e367d97309eb131eaec9df90a725c121792"
+    },
+    {
+      "year": 1980,
+      "archivo_original": "Departamentos_1980.shp",
+      "sha256_shp": "ddff7f8b9f320f1698aafca0fac61d4cb3048615cc784c743ac940e105df2146",
+      "sha256_dbf": "47d2b9bd60b83fa4fa17f1208a3b496a55a3679dae725a0620fbdbae0bbe0ad2",
+      "entidades_original": 519,
+      "entidades_capa": 519,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1980.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1980.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1980-06053",
+              "1980-06057",
+              "1980-06060",
+              "1980-06075",
+              "1980-06079",
+              "1980-06114",
+              "1980-06134",
+              "1980-06152",
+              "1980-18218",
+              "1980-18223",
+              "1980-26274",
+              "1980-30295",
+              "1980-30302",
+              "1980-34312",
+              "1980-34317",
+              "1980-38325",
+              "1980-38328",
+              "1980-50396",
+              "1980-50401",
+              "1980-50405",
+              "1980-66475",
+              "1980-66482",
+              "1980-70504",
+              "1980-70509",
+              "1980-70515",
+              "1980-74527",
+              "1980-78532",
+              "1980-78533",
+              "1980-82547",
+              "1980-82549",
+              "1980-82550",
+              "1980-82553",
+              "1980-82556",
+              "1980-86562",
+              "1980-86564",
+              "1980-86571",
+              "1980-86573",
+              "1980-86575",
+              "1980-86579",
+              "1980-86586",
+              "1980-90592",
+              "1980-90598",
+              "1980-90603",
+              "1980-94611",
+              "1980-94612",
+              "1980-94613",
+              "1980-94614"
+            ],
+            "mapshaper_stderr": "[i] Snapped 26207 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1980.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 26207 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1980.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 26207 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1980.geojson"
+      },
+      "sha256_capa": "25d9ec06b7efa4c4c0e4d11ade11526538acaa2828c303f4a03ccecaf0407ed1"
+    },
+    {
+      "year": 1991,
+      "archivo_original": "Departamentos_1991.shp",
+      "sha256_shp": "c4501194e8501ac94f07e6d4728c9a7c58479d73a6b7ea6b726aedb88dc38328",
+      "sha256_dbf": "7e23ff0fd7e48dfd880e146686de7898ae8da074910b043a420756c1ded053e9",
+      "entidades_original": 524,
+      "entidades_capa": 524,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1991.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_1991.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "1991-06168",
+              "1991-06182",
+              "1991-06217",
+              "1991-06336",
+              "1991-06357",
+              "1991-06420",
+              "1991-06602",
+              "1991-06749",
+              "1991-18056",
+              "1991-18091",
+              "1991-26028",
+              "1991-30028",
+              "1991-30091",
+              "1991-34014",
+              "1991-34049",
+              "1991-38035",
+              "1991-38063",
+              "1991-50042",
+              "1991-50105",
+              "1991-66035",
+              "1991-66084",
+              "1991-70028",
+              "1991-70063",
+              "1991-70105",
+              "1991-74056",
+              "1991-78014",
+              "1991-78021",
+              "1991-82049",
+              "1991-82063",
+              "1991-82070",
+              "1991-82091",
+              "1991-82112",
+              "1991-86014",
+              "1991-86028",
+              "1991-86077",
+              "1991-86091",
+              "1991-86098",
+              "1991-86133",
+              "1991-86182",
+              "1991-90014",
+              "1991-90056",
+              "1991-90091",
+              "1991-94007",
+              "1991-94014",
+              "1991-94021",
+              "1991-94028"
+            ],
+            "mapshaper_stderr": "[i] Snapped 24783 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1991.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 24783 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1991.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24783 points\n[simplify] Repaired 4 intersections\n[o] Wrote data/derived/_work/inter/simp_1991.geojson"
+      },
+      "sha256_capa": "af1982b7ba56c219e104abc3ccf0013f749be754b85f1baa56c0ad1d273ada5a"
+    },
+    {
+      "year": 2001,
+      "archivo_original": "Departamentos_2001.shp",
+      "sha256_shp": "95fedaf0110299bc69e8e489f20c284dbee538621f66eec452f6812225cdb03e",
+      "sha256_dbf": "087b5dc75a1c91bf1261e837dbd512a4e8cf127e80d08ea2e86b8811472299f5",
+      "entidades_original": 533,
+      "entidades_capa": 533,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_2001.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_2001.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "2001-06168",
+              "2001-06182",
+              "2001-06217",
+              "2001-06336",
+              "2001-06357",
+              "2001-06420",
+              "2001-06602",
+              "2001-06749",
+              "2001-18056",
+              "2001-18091",
+              "2001-26028",
+              "2001-30028",
+              "2001-30070",
+              "2001-30088",
+              "2001-30091",
+              "2001-34014",
+              "2001-34049",
+              "2001-38035",
+              "2001-38063",
+              "2001-50042",
+              "2001-50077",
+              "2001-50105",
+              "2001-66035",
+              "2001-66084",
+              "2001-70028",
+              "2001-70063",
+              "2001-70105",
+              "2001-74056",
+              "2001-78014",
+              "2001-78021",
+              "2001-82049",
+              "2001-82063",
+              "2001-82070",
+              "2001-82091",
+              "2001-82112",
+              "2001-86014",
+              "2001-86028",
+              "2001-86077",
+              "2001-86091",
+              "2001-86098",
+              "2001-86133",
+              "2001-86182",
+              "2001-90014",
+              "2001-90056",
+              "2001-90091",
+              "2001-94007",
+              "2001-94014",
+              "2001-94021",
+              "2001-94028"
+            ],
+            "mapshaper_stderr": "[i] Snapped 25768 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_2001.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 25768 points\n[simplify] Repaired 6 intersections\n[o] Wrote data/derived/_work/inter/simp_2001.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 25768 points\n[simplify] Repaired 6 intersections\n[o] Wrote data/derived/_work/inter/simp_2001.geojson"
+      },
+      "sha256_capa": "66bd0e86b9af30ffbbebf66115051f54316cf22d55a81737dee90075ae7375e2"
+    },
+    {
+      "year": 2010,
+      "archivo_original": "Departamentos_2010.shp",
+      "sha256_shp": "ac2d7c5b147c7eaf8384a07ecb10d9756621cb33c444f1e4f12935bd556e9b69",
+      "sha256_dbf": "814781eb5739d6361d02b83a6a1203b8dfdfa276bcf745b6daaa160055a23100",
+      "entidades_original": 527,
+      "entidades_capa": 527,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_2010.geojson snap -simplify visvalingam variable interval=_interval keep-shapes -o data/derived/_work/inter/simp_2010.geojson format=geojson precision=0.000001",
+        "intervalo_m": 200,
+        "restauracion_independiente": false,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 6,
+        "policy": {
+          "max_area_change_pct": 1.0,
+          "max_symmetric_difference_pct": 2.0,
+          "min_component_coverage": 0.98,
+          "component_noise_m2": 1.0,
+          "small_component_km2": 25.0,
+          "max_interval_m": 200,
+          "precision_decimals": 6,
+          "max_sampled_displacement_m": 500.0,
+          "max_small_boundary_m": 2.0,
+          "overlap_reporting_m2": 1.0
+        },
+        "area_method": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+        "adaptive_attempts": [
+          {
+            "iteration": 0,
+            "failed_ids": [
+              "2010-06168",
+              "2010-06182",
+              "2010-06217",
+              "2010-06336",
+              "2010-06357",
+              "2010-06420",
+              "2010-06602",
+              "2010-18056",
+              "2010-18091",
+              "2010-26028",
+              "2010-30028",
+              "2010-30070",
+              "2010-30088",
+              "2010-30091",
+              "2010-34014",
+              "2010-34049",
+              "2010-38035",
+              "2010-38063",
+              "2010-50042",
+              "2010-50077",
+              "2010-50105",
+              "2010-66035",
+              "2010-66084",
+              "2010-70028",
+              "2010-70063",
+              "2010-70105",
+              "2010-74056",
+              "2010-78014",
+              "2010-78021",
+              "2010-82049",
+              "2010-82063",
+              "2010-82070",
+              "2010-82091",
+              "2010-82112",
+              "2010-86014",
+              "2010-86028",
+              "2010-86077",
+              "2010-86091",
+              "2010-86098",
+              "2010-86133",
+              "2010-86182",
+              "2010-90014",
+              "2010-90056",
+              "2010-90091",
+              "2010-94007",
+              "2010-94014",
+              "2010-94021",
+              "2010-94028"
+            ],
+            "mapshaper_stderr": "[i] Snapped 26519 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_2010.geojson"
+          },
+          {
+            "iteration": 1,
+            "failed_ids": [],
+            "mapshaper_stderr": "[i] Snapped 26519 points\n[simplify] Repaired 6 intersections\n[o] Wrote data/derived/_work/inter/simp_2010.geojson"
+          }
+        ],
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 26519 points\n[simplify] Repaired 6 intersections\n[o] Wrote data/derived/_work/inter/simp_2010.geojson"
+      },
+      "sha256_capa": "b442816c9b378d3e795c8d10ef67413365ebc6768cda9fc163d81c07a636e2ea"
+    }
+  ],
+  "packageVersion": "5B.1",
+  "estado_publicacion": "condicionada; no autorizada en esta fase",
+  "derechos": {
+    "declaracion_productor": "CC BY 2.5 AR verificada en la ficha CONICET; no licencia autónoma por archivo",
+    "cadena_previa": "parcialmente documentada; permisos por borde/insumo no acreditados en su totalidad",
+    "decision_editorial": "pendiente",
+    "revision_historica_humana": "pendiente",
+    "evidencia": "research/auditoria-censal/licencias.md y evidencia/licencias-por-componente.json (lectura, sin modificación)"
+  },
+  "qualityPolicy": {
+    "max_area_change_pct": 1.0,
+    "max_symmetric_difference_pct": 2.0,
+    "min_component_coverage": 0.98,
+    "component_noise_m2": 1.0,
+    "small_component_km2": 25.0,
+    "max_interval_m": 200,
+    "precision_decimals": 6,
+    "max_sampled_displacement_m": 500.0,
+    "max_small_boundary_m": 2.0,
+    "overlap_reporting_m2": 1.0
+  },
+  "areaMethod": "GEOS segmentos lon/lat; densificación 0.001 grados; EPSG:6933; solo polígonos",
+  "transformaciones": [
+    "Lectura de diez shapefiles WGS84 UTF-8 autorizados por allowlist; originales intactos.",
+    "Exclusión nominal explícita de Montecarlo 1947, fila 478, casi colineal; no umbral genérico para otras unidades pequeñas.",
+    "Reparación make_valid de originales inválidos en memoria, registrada; desagregación por componente conservando su identificador original.",
+    "Snap automático mapshaper; Visvalingam variable: intervalo 0 para componentes <=25 km², máximo 200 m para otros; el arco compartido toma el mínimo de sus componentes.",
+    "Reducción adaptativa del intervalo por entidad cuando excede el presupuesto de área, diferencia simétrica o cobertura por componente; sin recortes contra vecinos ni reconstrucciones manuales.",
+    "Exportación mapshaper a seis decimales; reparaciones explícitas y reagrupación de componentes; orientación horaria exterior.",
+    "Identificadores y atributos del contrato conservados; flags de reparaciones recalculados para esta versión."
+  ],
+  "herramientas": {
+    "python": "3.12.3",
+    "shapely": "2.0.6",
+    "geos": "3.11.4",
+    "pyshp": "2.3.1",
+    "pyproj": "3.6.1",
+    "mapshaper": "0.6.104",
+    "node": "v18.19.1"
+  }
+}

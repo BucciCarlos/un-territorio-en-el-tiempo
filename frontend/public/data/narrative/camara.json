@@ -1,0 +1,1542 @@
+{
+  "schemaVersion": 1,
+  "status": "candidato_en_revision_humana",
+  "publicable": false,
+  "publicationApproved": false,
+  "note": "Generado por scripts/build-narrative.mjs desde research/ampliacion-concurso/6I-georreferenciacion (Fase 6I). No editar a mano. Los puntos orientan la cámara: NO son marcadores de acontecimientos ni emplazamientos históricos salvo los dos «comprobados», y aun así son puntos representativos de un edificio o parque actual.",
+  "source": "research/ampliacion-concurso/6I-georreferenciacion",
+  "counts": {
+    "scenes": 30,
+    "points": 36,
+    "decisionesPendientes": 36,
+    "scenesByClass": {
+      "region_aproximada": 8,
+      "referencia_contextual": 17,
+      "emplazamiento_comprobado": 2,
+      "sin_respaldo": 3
+    }
+  },
+  "inputsSha256": {
+    "escenas-geograficas.json": "927a3b469a8e810e002a685bf0717e26709d8453c8031d9e6a3e3df9a7679191",
+    "localizaciones-verificadas.geojson": "a0f4440bfe762ce72790f6b7405c370679432cc36512e7f69bbc54031dc7d90b",
+    "decisiones-humanas.csv": "543aa18f39c8ce8f216dade2b894c41dc4924b17053df0349d3b036d66f59ba4",
+    "insumos.sha256.json": "827cf2cb34f46eb7918d81edf79b2e2d4544d1addff8688d4644a8b4d6d17173"
+  },
+  "points": {
+    "gaboto": {
+      "id": "gaboto",
+      "name": "Gaboto — referencia actual",
+      "lon": -60.8178144085059,
+      "lat": -32.4325244270379,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "santiago": {
+      "id": "santiago",
+      "name": "Santiago del Estero — referencia actual",
+      "lon": -64.259668066644,
+      "lat": -27.787684474002,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "cordoba": {
+      "id": "cordoba",
+      "name": "Córdoba — referencia actual",
+      "lon": -64.1836065316143,
+      "lat": -31.416804474519,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "mendoza": {
+      "id": "mendoza",
+      "name": "Mendoza — referencia actual",
+      "lon": -68.8444442314254,
+      "lat": -32.8897325533642,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "san-juan": {
+      "id": "san-juan",
+      "name": "San Juan — referencia actual",
+      "lon": -68.5250172058885,
+      "lat": -31.5372590360945,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "salta": {
+      "id": "salta",
+      "name": "Salta — referencia actual",
+      "lon": -65.4102860355135,
+      "lat": -24.7892720320797,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "corrientes": {
+      "id": "corrientes",
+      "name": "Corrientes — referencia actual",
+      "lon": -58.8394728460849,
+      "lat": -27.4633450136008,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "jujuy": {
+      "id": "jujuy",
+      "name": "San Salvador de Jujuy — referencia actual",
+      "lon": -65.2994830799205,
+      "lat": -24.1858286711634,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "tucuman": {
+      "id": "tucuman",
+      "name": "San Miguel de Tucumán — referencia actual",
+      "lon": -65.2037797033494,
+      "lat": -26.8303887617109,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "rosario": {
+      "id": "rosario",
+      "name": "Rosario — referencia actual",
+      "lon": -60.6331755763544,
+      "lat": -32.9472133838031,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "san-lorenzo": {
+      "id": "san-lorenzo",
+      "name": "San Lorenzo — referencia actual",
+      "lon": -60.7356874598046,
+      "lat": -32.7472614035676,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "pilar": {
+      "id": "pilar",
+      "name": "Pilar — referencia actual",
+      "lon": -58.913967911731,
+      "lat": -34.4586965255936,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "santa-fe": {
+      "id": "santa-fe",
+      "name": "Santa Fe — referencia actual",
+      "lon": -60.7104784410123,
+      "lat": -31.6574749533861,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "san-nicolas": {
+      "id": "san-nicolas",
+      "name": "San Nicolás de los Arroyos — referencia actual",
+      "lon": -60.2170580452517,
+      "lat": -33.327581039333,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "buenos-aires": {
+      "id": "buenos-aires",
+      "name": "Ciudad de Buenos Aires — referencia actual",
+      "lon": -58.3721346807736,
+      "lat": -34.608416378045,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "flores": {
+      "id": "flores",
+      "name": "Flores — referencia actual",
+      "lon": -58.4636862466936,
+      "lat": -34.628534187205,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "ushuaia": {
+      "id": "ushuaia",
+      "name": "Ushuaia — referencia actual",
+      "lon": -68.3037571781958,
+      "lat": -54.8074039816905,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "rueda": {
+      "id": "rueda",
+      "name": "Rueda — referencia actual",
+      "lon": -60.4587807187351,
+      "lat": -33.335935157877,
+      "clase": "referencia_contextual",
+      "metodo": "centroide_oficial_actual_sin_transformar",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GEOREF",
+      "licencia": "CC BY 4.0",
+      "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+      "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+      "errorMetros": null
+    },
+    "argentina": {
+      "id": "argentina",
+      "name": "Referencia geográfica amplia del territorio argentino actual",
+      "lon": -64,
+      "lat": -34,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-AR",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "patagonia": {
+      "id": "patagonia",
+      "name": "Patagonia — referencia regional parcial, sin control histórico",
+      "lon": -68,
+      "lat": -44,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-AR",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "pampas": {
+      "id": "pampas",
+      "name": "Pampas — referencia regional, sin límites históricos",
+      "lon": -63,
+      "lat": -35,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-AR",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "bolivia": {
+      "id": "bolivia",
+      "name": "Bolivia actual — contexto del Alto Perú, sin límites históricos",
+      "lon": -65,
+      "lat": -17,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-BO",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "paraguay": {
+      "id": "paraguay",
+      "name": "Paraguay actual — referencia parcial del teatro regional",
+      "lon": -58,
+      "lat": -23.33333,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-PY",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "maipu-chile": {
+      "id": "maipu-chile",
+      "name": "Maipú (Chile) — ciudad actual, no campo de batalla",
+      "lon": -70.7651,
+      "lat": -33.51421,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-CL",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "malvinas": {
+      "id": "malvinas",
+      "name": "Malvinas — punto físico del archipiélago",
+      "lon": -59,
+      "lat": -51.75,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "puerto-soledad": {
+      "id": "puerto-soledad",
+      "name": "Puerto Soledad / Port Louis — topónimo actual",
+      "lon": -58.10896,
+      "lat": -51.52367,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "egmont": {
+      "id": "egmont",
+      "name": "Egmont — ruinas del gazetteer, precisión histórica pendiente",
+      "lon": -60.05,
+      "lat": -51.35,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "stanley": {
+      "id": "stanley",
+      "name": "Puerto Argentino / Stanley — localidad, no desembarco",
+      "lon": -57.85701,
+      "lat": -51.69382,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "san-carlos": {
+      "id": "san-carlos",
+      "name": "San Carlos Water — referencia de bahía",
+      "lon": -59.06486,
+      "lat": -51.54518,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "darwin": {
+      "id": "darwin",
+      "name": "Darwin — pueblo, NO cementerio",
+      "lon": -58.95961,
+      "lat": -51.80693,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "goose-green": {
+      "id": "goose-green",
+      "name": "Pradera del Ganso / Goose Green — pueblo",
+      "lon": -58.97255,
+      "lat": -51.82774,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-FK",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "grytviken": {
+      "id": "grytviken",
+      "name": "Grytviken — localidad",
+      "lon": -36.5092,
+      "lat": -54.28111,
+      "clase": "referencia_contextual",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "ciudad_o_toponimo_actual",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-GS",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "georgia": {
+      "id": "georgia",
+      "name": "Georgia del Sur — punto insular",
+      "lon": -36.75,
+      "lat": -54.25,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-GS",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "sandwich": {
+      "id": "sandwich",
+      "name": "Sandwich del Sur — punto del grupo",
+      "lon": -26.5,
+      "lat": -57.75,
+      "clase": "region_aproximada",
+      "metodo": "punto_de_gazetteer_no_reconstruccion",
+      "precision": "regional_no_delimita_extension",
+      "confianza": "media",
+      "fuenteCoordenadas": "GN-GS",
+      "licencia": "CC BY 4.0",
+      "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+      "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+      "errorMetros": null
+    },
+    "casa-tucuman": {
+      "id": "casa-tucuman",
+      "name": "Casa Histórica: sede documentada del Congreso",
+      "lon": -65.20445095,
+      "lat": -26.83302265,
+      "clase": "emplazamiento_comprobado",
+      "metodo": "centro_del_bbox_de_edificio_actual",
+      "precision": "escala_de_sitio_no_punto_del_acto",
+      "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+      "fuenteCoordenadas": "OSM-CASA",
+      "licencia": "ODbL 1.0",
+      "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto derivado ODbL 1.0.",
+      "justificacion": "CASA-HIST documenta que el salón del Congreso se conserva dentro de un edificio parcialmente reconstruido. Centro cartográfico del edificio, no lugar de una firma.",
+      "errorMetros": null
+    },
+    "santa-fe-vieja": {
+      "id": "santa-fe-vieja",
+      "name": "Santa Fe la Vieja: parque sobre el asiento histórico",
+      "lon": -60.1583161,
+      "lat": -31.2131147,
+      "clase": "emplazamiento_comprobado",
+      "metodo": "punto_representativo_del_parque_arqueologico",
+      "precision": "escala_de_sitio_no_punto_del_acto",
+      "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+      "fuenteCoordenadas": "OSM-SFV",
+      "licencia": "ODbL 1.0",
+      "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto representativo ODbL 1.0.",
+      "justificacion": "SF-PARQUE y SF-RUINAS identifican el asiento histórico; OSM identifica el mismo parque. No es un punto de plaza, acta ni edificio colonial particular.",
+      "errorMetros": null
+    }
+  },
+  "scenes": {
+    "s01": {
+      "clase": "region_aproximada",
+      "modo": "mantener",
+      "center": [
+        -64,
+        -34
+      ],
+      "zoom": 2.6,
+      "principal": "argentina",
+      "candidatos": [
+        "argentina"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s02": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -60.8178144085059,
+        -32.4325244270379
+      ],
+      "zoom": 10,
+      "principal": "gaboto",
+      "candidatos": [
+        "gaboto"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6C:buenos-aires-1536"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s03": {
+      "clase": "emplazamiento_comprobado",
+      "modo": "volar",
+      "center": [
+        -60.1583161,
+        -31.2131147
+      ],
+      "zoom": 12,
+      "principal": "santa-fe-vieja",
+      "candidatos": [
+        "santa-fe-vieja",
+        "santa-fe",
+        "santiago"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6C:el-barco-1550"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s04": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "zoom": 10,
+      "principal": "cordoba",
+      "candidatos": [
+        "cordoba",
+        "mendoza",
+        "san-juan",
+        "salta",
+        "corrientes",
+        "jujuy"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6C:tucuman-ibatín-1565"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s05": {
+      "clase": "region_aproximada",
+      "modo": "mantener",
+      "center": [
+        -64,
+        -34
+      ],
+      "zoom": 2.4,
+      "principal": "argentina",
+      "candidatos": [
+        "argentina"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "5H:ordenanza-intendentes-1782",
+        "6C:intendencias-1782-1784",
+        "6C:virreinato-1776"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s06": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.3721346807736,
+        -34.608416378045
+      ],
+      "zoom": 10,
+      "principal": "buenos-aires",
+      "candidatos": [
+        "buenos-aires"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s07": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "zoom": 9,
+      "principal": "jujuy",
+      "candidatos": [
+        "jujuy",
+        "tucuman",
+        "san-lorenzo",
+        "salta",
+        "rosario",
+        "bolivia"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6F:himno-asamblea-1813",
+        "6F:sello-asamblea-1813"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s08": {
+      "clase": "emplazamiento_comprobado",
+      "modo": "volar",
+      "center": [
+        -65.20445095,
+        -26.83302265
+      ],
+      "zoom": 14,
+      "principal": "casa-tucuman",
+      "candidatos": [
+        "casa-tucuman",
+        "mendoza",
+        "maipu-chile"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s09": {
+      "clase": "sin_respaldo",
+      "modo": "pausa_documental",
+      "center": null,
+      "zoom": null,
+      "principal": null,
+      "candidatos": [],
+      "conjunto": [],
+      "motivoSinAncla": "Escena documental: conservar cámara o panel sin inventar punto; no es un fallo del relato.",
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s10": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.913967911731,
+        -34.4586965255936
+      ],
+      "zoom": 10,
+      "principal": "pilar",
+      "candidatos": [
+        "pilar",
+        "santiago"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6D:h14-proyectos-federales",
+        "6D:ley-fundamental-1825",
+        "6D:tratado-cuadrilatero-1822"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s11": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -60.7104784410123,
+        -31.6574749533861
+      ],
+      "zoom": 10,
+      "principal": "santa-fe",
+      "candidatos": [
+        "santa-fe",
+        "san-nicolas",
+        "buenos-aires"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s12": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.4636862466936,
+        -34.628534187205
+      ],
+      "zoom": 10,
+      "principal": "flores",
+      "candidatos": [
+        "flores",
+        "rueda",
+        "paraguay"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6D:ley-28-1862"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s13": {
+      "clase": "region_aproximada",
+      "modo": "volar",
+      "center": [
+        -63,
+        -35
+      ],
+      "zoom": 3.5,
+      "principal": "pampas",
+      "candidatos": [
+        "pampas",
+        "patagonia"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6D:h34-chile",
+        "6D:ley-947-1878"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s14": {
+      "clase": "region_aproximada",
+      "modo": "mantener",
+      "center": [
+        -64,
+        -34
+      ],
+      "zoom": 2.6,
+      "principal": "argentina",
+      "candidatos": [
+        "argentina",
+        "buenos-aires"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "5H:ley-1532-1884",
+        "6D:ley-1532-1884"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s15": {
+      "clase": "region_aproximada",
+      "modo": "mantener",
+      "center": [
+        -68,
+        -44
+      ],
+      "zoom": 3.2,
+      "principal": "patagonia",
+      "candidatos": [
+        "patagonia"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6D:h34-chile",
+        "6D:ley-1532-1884"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s16": {
+      "clase": "region_aproximada",
+      "modo": "mantener",
+      "center": [
+        -64,
+        -34
+      ],
+      "zoom": 2.6,
+      "principal": "argentina",
+      "candidatos": [
+        "argentina"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "5H:ley-14037-1951",
+        "6F:ley-14408-provincializaciones-1955",
+        "6F:tierra-del-fuego-territorio-1957"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s17": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "zoom": 8,
+      "principal": "ushuaia",
+      "candidatos": [
+        "ushuaia"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "5H:ley-23775-1990",
+        "6E:p2009",
+        "6F:ley-14408-provincializaciones-1955"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s18": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.10896,
+        -51.52367
+      ],
+      "zoom": 10,
+      "principal": "puerto-soledad",
+      "candidatos": [
+        "puerto-soledad",
+        "egmont"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s19": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.10896,
+        -51.52367
+      ],
+      "zoom": 10,
+      "principal": "puerto-soledad",
+      "candidatos": [
+        "puerto-soledad"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "s20": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -57.85701,
+        -51.69382
+      ],
+      "zoom": 9,
+      "principal": "stanley",
+      "candidatos": [
+        "stanley"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:d1965",
+        "6E:g0502",
+        "6E:p1982",
+        "6E:p1989",
+        "6E:p2016",
+        "6E:p2021",
+        "6E:p2024"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-01": {
+      "clase": "region_aproximada",
+      "modo": "volar",
+      "center": [
+        -59,
+        -51.75
+      ],
+      "zoom": 5,
+      "principal": "malvinas",
+      "candidatos": [
+        "malvinas"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:p2009"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-02": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.10896,
+        -51.52367
+      ],
+      "zoom": 10,
+      "principal": "puerto-soledad",
+      "candidatos": [
+        "puerto-soledad",
+        "egmont"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-03": {
+      "clase": "referencia_contextual",
+      "modo": "mantener",
+      "center": [
+        -58.10896,
+        -51.52367
+      ],
+      "zoom": 10,
+      "principal": "puerto-soledad",
+      "candidatos": [
+        "puerto-soledad"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-04": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -58.10896,
+        -51.52367
+      ],
+      "zoom": 10,
+      "principal": "puerto-soledad",
+      "candidatos": [
+        "puerto-soledad"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-05": {
+      "clase": "sin_respaldo",
+      "modo": "pausa_documental",
+      "center": null,
+      "zoom": null,
+      "principal": null,
+      "candidatos": [],
+      "conjunto": [],
+      "motivoSinAncla": "Escena documental: conservar cámara o panel sin inventar punto; no es un fallo del relato.",
+      "eventosSinCoordenada": [
+        "6E:d1960",
+        "6E:d1965",
+        "6E:d1966",
+        "6E:d1971",
+        "6E:d1973",
+        "6E:d1976"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-06": {
+      "clase": "referencia_contextual",
+      "modo": "pausa_con_contexto",
+      "center": [
+        -57.85701,
+        -51.69382
+      ],
+      "zoom": 8,
+      "principal": "stanley",
+      "candidatos": [
+        "stanley"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:g0403-onu"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-07": {
+      "clase": "referencia_contextual",
+      "modo": "volar",
+      "center": [
+        -59.06486,
+        -51.54518
+      ],
+      "zoom": 9,
+      "principal": "san-carlos",
+      "candidatos": [
+        "grytviken",
+        "san-carlos",
+        "goose-green",
+        "darwin"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:g0502",
+        "6E:g0504",
+        "6E:g0608",
+        "6E:g0611"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-08": {
+      "clase": "referencia_contextual",
+      "modo": "pausa_tras_rendicion",
+      "center": [
+        -57.85701,
+        -51.69382
+      ],
+      "zoom": 9,
+      "principal": "stanley",
+      "candidatos": [
+        "stanley"
+      ],
+      "conjunto": [],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:p1982",
+        "6E:p2016",
+        "6E:p2021"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-09": {
+      "clase": "sin_respaldo",
+      "modo": "pausa_documental",
+      "center": null,
+      "zoom": null,
+      "principal": null,
+      "candidatos": [],
+      "conjunto": [],
+      "motivoSinAncla": "Escena documental: conservar cámara o panel sin inventar punto; no es un fallo del relato.",
+      "eventosSinCoordenada": [
+        "6E:p1989",
+        "6E:p1990",
+        "6E:p1999",
+        "6E:p2024"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    },
+    "malvinas-10": {
+      "clase": "region_aproximada",
+      "modo": "encuadre_conjunto",
+      "center": [
+        -59,
+        -51.75
+      ],
+      "zoom": 3.5,
+      "principal": "malvinas",
+      "candidatos": [
+        "malvinas",
+        "georgia",
+        "sandwich"
+      ],
+      "conjunto": [
+        "malvinas",
+        "georgia",
+        "sandwich"
+      ],
+      "motivoSinAncla": null,
+      "eventosSinCoordenada": [
+        "6E:p2026-ar",
+        "6E:p2026-uk"
+      ],
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+    }
+  },
+  "anomaliasCsv6C": [
+    "6C:S04",
+    "6C:S06",
+    "6C:S10",
+    "6C:S11",
+    "6C:S14",
+    "6C:S17",
+    "6C:S19",
+    "6C:S20",
+    "6C:S21",
+    "6C:S22"
+  ],
+  "decisiones": [
+    {
+      "id": "REV-s01",
+      "prioridad": "P0",
+      "escena": "s01",
+      "titulo": "Muchos territorios, muchas historias",
+      "hallazgo": "No hay coordenadas que representen sociedades indígenas ni sus límites. El punto de país actual es solo un encuadre.",
+      "decisionPropuesta": "Conservar vista amplia sin contorno étnico y explicitar referencia contemporánea; revisar agencia y atribuciones con especialistas y voces indígenas.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s02",
+      "prioridad": "P0",
+      "escena": "s02",
+      "titulo": "Un primer asentamiento en el Paraná",
+      "hallazgo": "6C dice 9 de mayo de 1527; SF-FECHA dice 9 de junio. El área arqueológica de la Ley 13.434 tiene coordenadas POSGAR94, distintas del centro de Gaboto.",
+      "decisionPropuesta": "Mostrar 1527 sin día hasta cotejo primario; permitir solo Gaboto contextual por ahora. Revisar transformación POSGAR94 antes de usar los vértices legales en un mapa WGS84.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s03",
+      "prioridad": "P0",
+      "escena": "s03",
+      "titulo": "La ciudad también se mueve",
+      "hallazgo": "Santa Fe la Vieja se identifica como sitio, pero su punto representa el parque, no el acta. El Barco I–III siguen sin individualizarse. La mudanza fue gradual.",
+      "decisionPropuesta": "Admitir el parque como ancla candidata del asiento de 1573 y Santa Fe actual como contexto posterior; mantener El Barco sin punto y traslado 1651–1660 sin día único.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s04",
+      "prioridad": "P0",
+      "escena": "s04",
+      "titulo": "Una red de ciudades en expansión",
+      "hallazgo": "La escena abarca 1561–1594 aunque el último evento seleccionado es 1593. Córdoba distingue acto de julio y traza de agosto. Ibatín no equivale a Tucumán actual; Salta conserva alternativa 1580/1582.",
+      "decisionPropuesta": "Ajustar intervalo a la selección o justificar 1594; usar ciudades actuales con rótulo contextual. Retener Ibatín sin punto, no asignarle el centro de Tucumán; revisar cronología fundacional por ciudad.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s05",
+      "prioridad": "P0",
+      "escena": "s05",
+      "titulo": "Gobernar desde una nueva capital virreinal",
+      "hallazgo": "La ficha 6C de intendencias comprime el paso de Cuyo desde Chile y su dependencia de Córdoba; 1776, 1782, 1783 y 1784 son planos temporales diferentes.",
+      "decisionPropuesta": "Revisar la cronología de dependencias con instrumentos; no presentar el paso desde Chile como efecto exclusivo de 1782–1784. Mantener documento y encuadre sin polígono virreinal.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s06",
+      "prioridad": "P1",
+      "escena": "s06",
+      "titulo": "La crisis abre una revolución",
+      "hallazgo": "Buenos Aires actual es una referencia, no localización de desembarcos de Quilmes o Ensenada ni de acciones urbanas particulares.",
+      "decisionPropuesta": "Mantener contexto urbano con rótulo y distinguir campañas de 1806/1807 de la Junta de 1810; sin rutas ni combate puntual.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s07",
+      "prioridad": "P0",
+      "escena": "s07",
+      "titulo": "La revolución se defiende y se representa",
+      "hallazgo": "Éxodo, batallas y actos simbólicos tienen escalas diferentes; Jujuy o Rosario actuales no son puntos de evacuación o baterías. Vilcapugio y Ayohuma están en la actual Bolivia.",
+      "decisionPropuesta": "Usar ciudades/contextos regionales separados; mantener sin itinerario el éxodo. No usar monumentos como posiciones de batalla ni bandera moderna como facsímil de 1812.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s08",
+      "prioridad": "P0",
+      "escena": "s08",
+      "titulo": "Declarar la independencia y abrir otro frente",
+      "hallazgo": "La Casa Histórica contiene el salón conservado, con reconstrucciones posteriores. El punto calculado es centro del edificio actual. Maipú se localiza como ciudad chilena contextual.",
+      "decisionPropuesta": "Aceptar el sitio como candidato para el Congreso sin afirmar que el punto es una firma o mueble de 1816; separar acto del 9 de julio y agregado del 19; no trazar cruce de los Andes.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s09",
+      "prioridad": "P0",
+      "escena": "s09",
+      "titulo": "La bandera se convierte en símbolo común",
+      "hallazgo": "Intervalo 1818–1944 no contiene su evento central de 1816 y la ampliación incorpora 1985 y 2010. Escena prevista sin movimiento geográfico.",
+      "decisionPropuesta": "Elegir un alcance cronológico consistente: incluir todos los actos citados o recortar ampliación; conservar pausa documental sin usar un lugar de bandera como punto de ley.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s10",
+      "prioridad": "P1",
+      "escena": "s10",
+      "titulo": "Después de 1820, las provincias negocian",
+      "hallazgo": "Capilla del Pilar en la fórmula del pacto no prueba identidad con un templo actual; el texto de Cuadrilátero en 6D no indica sede.",
+      "decisionPropuesta": "Usar Pilar actual como contexto y dejar Cuadrilátero sin punto hasta corroborar sede; no ubicar la firma dentro de la iglesia actual.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s11",
+      "prioridad": "P0",
+      "escena": "s11",
+      "titulo": "Una Confederación y Buenos Aires separado",
+      "hallazgo": "No hay geometría histórica aceptada de Confederación/Buenos Aires; las sedes no son superficies de control. El título dice Buenos Aires separado.",
+      "decisionPropuesta": "Conservar sedes contextuales, corregir redacción a Buenos Aires separada o separación de Buenos Aires; no colorear áreas actuales ni incluir Malvinas como control de Confederación.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s12",
+      "prioridad": "P0",
+      "escena": "s12",
+      "titulo": "Reunificar no fue cerrar el mapa",
+      "hallazgo": "Pacto de Flores conserva fechas 10/11 de noviembre. El campo de Pavón es próximo a Rueda, no un centro urbano de igual nombre. Paraguay actual no es todo el teatro de guerra.",
+      "decisionPropuesta": "Mostrar noviembre de 1859; usar Flores y Rueda solo contextualmente y Paraguay como referencia regional parcial. No convertir Ley 28 en un polígono.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s13",
+      "prioridad": "P0",
+      "escena": "s13",
+      "titulo": "Fronteras en construcción, pueblos desplazados",
+      "hallazgo": "Ley 947 conserva discrepancia 4/5 de octubre. La ficha de campañas no verifica un control uniforme de Patagonia/Chaco; consulta indígena y evidencia directa pendientes.",
+      "decisionPropuesta": "No mostrar día fijo ni avance territorial uniforme. Mantener encuadres parciales Pampas/Patagonia y revisar violencia, desposesión y agencia con fuentes atribuidas.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s14",
+      "prioridad": "P0",
+      "escena": "s14",
+      "titulo": "La capital y los territorios nacionales",
+      "hallazgo": "6D etiqueta Ley 1532 con 16/10 sin separar sanción 1/10 y promulgación 16/10. Seis geometrías candidatas no cubren las nueve gobernaciones de la norma; Chubut 42/46 sigue abierto.",
+      "decisionPropuesta": "Distinguir fechas de la norma, no activar la capa 1884 sin revisión, no completar las tres gobernaciones faltantes ni decidir Chubut desde el dibujo.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s15",
+      "prioridad": "P0",
+      "escena": "s15",
+      "titulo": "Delimitación y administración no son lo mismo",
+      "hallazgo": "La Ley 1116 de aprobación del tratado con Chile no permite reconstruir demarcación o resolver laudos posteriores.",
+      "decisionPropuesta": "Mantener documentos y referencia regional sin frontera; separar tratado, aprobación, ratificación y demarcación en cualquier ampliación.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s16",
+      "prioridad": "P0",
+      "escena": "s16",
+      "titulo": "De territorios a provincias, en etapas",
+      "hallazgo": "1951/1955/1957 no son una provincialización simultánea. Misiones 1953 aparece en ampliación sin registro seleccionado. La norma de 1957 restablece un territorio nacional.",
+      "decisionPropuesta": "Revisar actos/fechas por norma; no introducir un evento de Misiones fuera de la selección sin decisión autoral y ficha. Conservar comparación documental y sin nuevos límites.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s17",
+      "prioridad": "P0",
+      "escena": "s17",
+      "titulo": "La provincia y la cuestión territorial vigente",
+      "hallazgo": "La escena 1990–2009 incluye evento secundario de 1955. Ushuaia solo orienta sobre la parte administrada por Argentina; no equivale a toda la provincia nominal.",
+      "decisionPropuesta": "Tratar 1955 como antecedente explícito o quitarlo del intervalo activo; mantener observación parcial de 1990 y ley de 2009 separadas, con reclamo/administración/regímenes distintos.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s18",
+      "prioridad": "P0",
+      "escena": "s18",
+      "titulo": "Atlántico Sur: varios tiempos y administraciones",
+      "hallazgo": "Soledad y Egmont son topónimos actuales con precisión limitada. La reivindicación británica de 1765 se distingue de instalación de 1766.",
+      "decisionPropuesta": "Conservar puntos contextuales sin supuesto control insular homogéneo; atribuir argumentos oficiales y no dibujar cambio soberano por fundación.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s19",
+      "prioridad": "P0",
+      "escena": "s19",
+      "titulo": "1833: desplazamiento de autoridades y protesta",
+      "hallazgo": "Lista de pasajeros no es censo total. La lista de protagonistas de 6G incluye Vernet, que no debe presentarse como comandante presente en la acción de enero de 1833.",
+      "decisionPropuesta": "Individualizar el papel de Pinedo y Onslow con el documento, mantener a Vernet solo como antecedente cuando corresponda; separar intimación 2/1, acción 3/1 y fecha documental 16/1.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-s20",
+      "prioridad": "P0",
+      "escena": "s20",
+      "titulo": "Guerra, diplomacia y vidas después de 1982",
+      "hallazgo": "El lead dice que la guerra terminó las operaciones principales. El rótulo termina en 2024 y la subescena final contiene posiciones de 2026. La fuente del Belgrano no verifica un pecio.",
+      "decisionPropuesta": "Reescribir: Los principales combates en Malvinas terminaron en junio de 1982; sus consecuencias humanas y la controversia continuaron. Alinear alcance temporal de maestra/subescenas. Sin punto naval.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-01",
+      "prioridad": "P0",
+      "escena": "malvinas-01",
+      "titulo": "Mirar hacia el Atlántico",
+      "hallazgo": "La ley provincial de 2009 no demuestra administración argentina de los archipiélagos; el punto físico de Malvinas no es punto jurídico.",
+      "decisionPropuesta": "Mantener etiqueta de reclamo argentino y administración británica, encuadre físico sin frontera ni bandera que adjudique título.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-02",
+      "prioridad": "P1",
+      "escena": "malvinas-02",
+      "titulo": "Asentamientos distintos",
+      "hallazgo": "Las coordenadas no georreferencian edificios originales de los asentamientos del siglo XVIII.",
+      "decisionPropuesta": "Aprobar solo referencia toponímica para cámara, no marcador de construcción o acta ni extensión de control.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-03",
+      "prioridad": "P1",
+      "escena": "malvinas-03",
+      "titulo": "Revolución y nueva autoridad",
+      "hallazgo": "El decreto de 1829 se emitió en Buenos Aires y previó residencia en Soledad; un mismo punto no representa ambos actos.",
+      "decisionPropuesta": "Etiquetar Puerto Soledad como residencia prevista/contexto, no lugar de emisión; no inferir continuidad automática tras 1811.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-04",
+      "prioridad": "P0",
+      "escena": "malvinas-04",
+      "titulo": "Enero de 1833",
+      "hallazgo": "La secuencia documental de enero y el desplazamiento civil exigen conservar reservas de cada pieza.",
+      "decisionPropuesta": "Conservar Puerto Soledad contextual y cuatro tarjetas fechadas; no convertir lista de embarcados en salida de todos los habitantes ni en ausencia de desplazamiento civil.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-05",
+      "prioridad": "P0",
+      "escena": "malvinas-05",
+      "titulo": "La cuestión en Naciones Unidas",
+      "hallazgo": "No corresponde un marcador ONU sobre Malvinas. 3160 conserva lectura limitada; 2065 no adjudica soberanía.",
+      "decisionPropuesta": "Mantener pausa documental, intereses de la población según texto, sin promover originales no cotejados a lectura completa.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-06",
+      "prioridad": "P0",
+      "escena": "malvinas-06",
+      "titulo": "1982: entrar en otro tiempo",
+      "hallazgo": "El lead presenta una guerra seguida por un conflicto armado, una redundancia que confunde la secuencia.",
+      "decisionPropuesta": "Proponer: El desembarco ordenado por la dictadura argentina el 2 de abril de 1982 abrió una guerra con consecuencias humanas duraderas. Mantener 502 separada y contexto urbano sin desembarco exacto.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-07",
+      "prioridad": "P0",
+      "escena": "malvinas-07",
+      "titulo": "Lugares de la guerra",
+      "hallazgo": "Belgrano y Sheffield siguen sin punto. Fitzroy y las alturas no están georreferenciados por 6I. Darwin pueblo no representa campo o cementerio.",
+      "decisionPropuesta": "Usar solo Grytviken, San Carlos y los poblados como referencias; dejar episodios sin punto en cronología. No conectar con rutas de campaña ni suplir alturas con Stanley.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-08",
+      "prioridad": "P0",
+      "escena": "malvinas-08",
+      "titulo": "La rendición y las personas",
+      "hallazgo": "Cifras de fallecidos, rendición y resultados forenses tienen categorías y fechas distintas. No hay punto del cementerio en el paquete.",
+      "decisionPropuesta": "Tras la rendición, priorizar texto. No trasladar Darwin pueblo al cementerio, no sumar los 323 del Belgrano otra vez al balance y no presentar seis identificaciones de 2021 como total actual.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-09",
+      "prioridad": "P1",
+      "escena": "malvinas-09",
+      "titulo": "Volver a hablar",
+      "hallazgo": "Relaciones consulares de 1989 y diplomáticas de 1990 son etapas distintas. Anuncio de 2024 no prueba ejecución.",
+      "decisionPropuesta": "Mantener pausa documental; distinguir etapas, salvaguardia y anuncios de resultados. No simular vuelos reiniciados.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-malvinas-10",
+      "prioridad": "P0",
+      "escena": "malvinas-10",
+      "titulo": "Una controversia que continúa",
+      "hallazgo": "Las posiciones de 2026 son fuentes heredadas fechadas, no decisión de soberanía; los archipiélagos tienen configuraciones administrativas distintas.",
+      "decisionPropuesta": "Reverificar las fuentes a la publicación; conservar fecha, doble plano reclamo/administración y régimen antártico aparte. Sin color de pertenencia ni falsa cercanía de islas.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-csv6c",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Reparar catálogo bibliográfico 6C",
+      "hallazgo": "Diez filas contienen columnas desplazadas por comas no entrecomilladas: S04 S06 S10 S11 S14 S17 S19 S20 S21 S22.",
+      "decisionPropuesta": "Que el autor de 6C reconstruya y valide las filas desde fichas originales. 6I no modifica ese CSV ni inventa campos perdidos.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-licencias",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Derechos por componente",
+      "hallazgo": "Georef/GeoNames son CC BY 4.0; dos puntos son derivados ODbL. La licencia de la base compuesta y la cesión del concurso no están aprobadas.",
+      "decisionPropuesta": "Revisar atribución visible, enlace de licencia y obligaciones ODbL; mantener procedencia por punto. No declarar toda la colección CC BY ni cesión libre de condiciones.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-gates",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Separar validación de aprobación",
+      "hallazgo": "PASS técnico no constituye revisión histórica o humana. La forma 5D no conserva todos los campos de 6I.",
+      "decisionPropuesta": "Adaptador posterior a 6H debe preservar publicable=false, precisión, clase, reserva y fuente; no extraer solo coordenadas ni activar destinos automáticamente.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-cartografia",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Revisión jurídica y cartográfica",
+      "hallazgo": "No se aprueba mapa final, capas territoriales o lectura de soberanía por disponer de puntos abiertos.",
+      "decisionPropuesta": "Mantener gates de 6B y revisar el producto concreto con responsable jurídico/cartográfico antes de publicar. No iniciar gestiones externas desde esta fase.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-fuentes6d",
+      "prioridad": "P1",
+      "escena": "global",
+      "titulo": "Completar referencias heredadas de 6D",
+      "hallazgo": "Algunas referencias 6D derivadas de 5H/6B tienen localizador o lectura vacíos en su CSV.",
+      "decisionPropuesta": "Consultar ficha original 5H/6B por id antes de aprobar; no equiparar fuente localizada con leída íntegra.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-sinfuentecoordenada",
+      "prioridad": "P1",
+      "escena": "global",
+      "titulo": "No confundir falta de vuelo con hueco factual",
+      "hallazgo": "Hay actos normativos y diplomáticos que no requieren marcador; otros hechos sí conservan laguna espacial.",
+      "decisionPropuesta": "Usar necesidadGeografica por evento: sin_vuelo_documental o localizacion_pendiente; mantener reportes separados.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    }
+  ]
+}

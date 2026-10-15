@@ -1,0 +1,367 @@
+{
+  "ign_provincias_actuales": {
+    "features": 24,
+    "invalid_count": 0,
+    "invalid": [],
+    "geometry_types": {
+      "MultiPolygon": 24
+    },
+    "vertices": 4051161,
+    "out_of_range_count": 1,
+    "out_of_range_examples": [
+      {
+        "row": 15,
+        "id": "provincia.69",
+        "coordinate": [
+          -74.0,
+          -90.00000001
+        ]
+      }
+    ],
+    "duplicate_ids": {},
+    "bbox": [
+      -74.0,
+      -90.00000001,
+      -25.0,
+      -21.78085676
+    ],
+    "crs": {
+      "type": "name",
+      "properties": {
+        "name": "urn:ogc:def:crs:EPSG::4326"
+      }
+    },
+    "properties_sample": [
+      {
+        "gid": 54,
+        "entidad": 0,
+        "fna": "Ciudad Autónoma de Buenos Aires",
+        "gna": "Ciudad Autónoma",
+        "nam": "Ciudad Autónoma de Buenos Aires",
+        "in1": "02",
+        "fdc": "Geografía",
+        "sag": "IGN"
+      },
+      {
+        "gid": 55,
+        "entidad": 0,
+        "fna": "Provincia de San Luis",
+        "gna": "Provincia",
+        "nam": "San Luis",
+        "in1": "74",
+        "fdc": "Geografía",
+        "sag": "IGN"
+      },
+      {
+        "gid": 56,
+        "entidad": 0,
+        "fna": "Provincia de Santa Fe",
+        "gna": "Provincia",
+        "nam": "Santa Fe",
+        "in1": "82",
+        "fdc": "Geografía",
+        "sag": "IGN"
+      }
+    ],
+    "source_feature_ids": [
+      "provincia.54",
+      "provincia.55",
+      "provincia.56",
+      "provincia.57",
+      "provincia.58",
+      "provincia.59",
+      "provincia.60",
+      "provincia.61",
+      "provincia.62",
+      "provincia.63",
+      "provincia.64",
+      "provincia.65",
+      "provincia.66",
+      "provincia.67",
+      "provincia.68",
+      "provincia.69",
+      "provincia.70",
+      "provincia.71",
+      "provincia.72",
+      "provincia.73",
+      "provincia.74",
+      "provincia.75",
+      "provincia.76",
+      "provincia.77"
+    ],
+    "fields": [
+      "gid",
+      "entidad",
+      "fna",
+      "gna",
+      "nam",
+      "in1",
+      "fdc",
+      "sag"
+    ],
+    "sha256": "12fbcb54ff4f06a025d557683bac3415b8f5cfad8aba9939c3a820d3928acf7f"
+  },
+  "natural_earth_referencia": {
+    "features": 7,
+    "invalid_count": 0,
+    "invalid": [],
+    "geometry_types": {
+      "Polygon": 3,
+      "MultiPolygon": 4
+    },
+    "vertices": 5897,
+    "out_of_range_count": 0,
+    "out_of_range_examples": [],
+    "duplicate_ids": {},
+    "bbox": [
+      -109.434130859375,
+      -55.891699218750006,
+      -34.80546874999999,
+      5.257958984374994
+    ],
+    "crs": "EPSG:4326",
+    "epsg": 4326,
+    "archive_files": [
+      "ne_50m_admin_0_countries.README.html",
+      "ne_50m_admin_0_countries.VERSION.txt",
+      "ne_50m_admin_0_countries.cpg",
+      "ne_50m_admin_0_countries.dbf",
+      "ne_50m_admin_0_countries.prj",
+      "ne_50m_admin_0_countries.shp",
+      "ne_50m_admin_0_countries.shx"
+    ],
+    "version_files": {
+      "ne_50m_admin_0_countries.VERSION.txt": "5.1.1\r\n"
+    },
+    "output": {
+      "path": "datos/frontend/natural-earth-referencia-regional.geojson.gz",
+      "bytes": 59079,
+      "uncompressed_bytes": 226467,
+      "sha256": "478198ed465849d6b45bb8f78558f81f9beb4d9b099b0f014926102f642c3f1f",
+      "features": 7
+    }
+  },
+  "cliopatria_argentina": {
+    "features": 29,
+    "invalid_count": 0,
+    "invalid": [],
+    "geometry_types": {
+      "Polygon": 11,
+      "MultiPolygon": 18
+    },
+    "vertices": 5848,
+    "out_of_range_count": 0,
+    "out_of_range_examples": [],
+    "duplicate_ids": {},
+    "bbox": [
+      -73.57893371582031,
+      -55.096920013427734,
+      -53.237892150878906,
+      -21.82923126220703
+    ],
+    "crs": {
+      "type": "name",
+      "properties": {
+        "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+      }
+    },
+    "source_records": 14945,
+    "fields": [
+      "Name",
+      "FromYear",
+      "ToYear",
+      "Area",
+      "Type",
+      "Wikipedia",
+      "SeshatID",
+      "MemberOf",
+      "Components",
+      "source_row"
+    ],
+    "intervals": [
+      {
+        "id": "cliopatria-v0.0.1:r11729",
+        "name": "Río de la Plata",
+        "from": 1811,
+        "to": 1811
+      },
+      {
+        "id": "cliopatria-v0.0.1:r11740",
+        "name": "Río de la Plata",
+        "from": 1812,
+        "to": 1813
+      },
+      {
+        "id": "cliopatria-v0.0.1:r11773",
+        "name": "Río de la Plata",
+        "from": 1814,
+        "to": 1814
+      },
+      {
+        "id": "cliopatria-v0.0.1:r11857",
+        "name": "Río de la Plata",
+        "from": 1815,
+        "to": 1819
+      },
+      {
+        "id": "cliopatria-v0.0.1:r11923",
+        "name": "Río de la Plata",
+        "from": 1820,
+        "to": 1821
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12014",
+        "name": "Río de la Plata",
+        "from": 1822,
+        "to": 1827
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12104",
+        "name": "Río de la Plata",
+        "from": 1828,
+        "to": 1829
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12147",
+        "name": "Río de la Plata",
+        "from": 1830,
+        "to": 1833
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12174",
+        "name": "Argentine Confederation",
+        "from": 1834,
+        "to": 1835
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12205",
+        "name": "Argentine Confederation",
+        "from": 1836,
+        "to": 1839
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12268",
+        "name": "Argentine Confederation",
+        "from": 1840,
+        "to": 1845
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12357",
+        "name": "Argentine Confederation",
+        "from": 1846,
+        "to": 1852
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12456",
+        "name": "Argentine Confederation",
+        "from": 1853,
+        "to": 1856
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12492",
+        "name": "State of Buenos Aires",
+        "from": 1853,
+        "to": 1856
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12568",
+        "name": "State of Buenos Aires",
+        "from": 1857,
+        "to": 1859
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12569",
+        "name": "Argentine Confederation",
+        "from": 1857,
+        "to": 1860
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12645",
+        "name": "State of Buenos Aires",
+        "from": 1860,
+        "to": 1860
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12650",
+        "name": "Argentine Confederation",
+        "from": 1861,
+        "to": 1864
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12757",
+        "name": "Argentine Confederation",
+        "from": 1865,
+        "to": 1865
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12768",
+        "name": "Argentine Confederation",
+        "from": 1866,
+        "to": 1867
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12846",
+        "name": "Argentine Confederation",
+        "from": 1868,
+        "to": 1869
+      },
+      {
+        "id": "cliopatria-v0.0.1:r12882",
+        "name": "Argentine Confederation",
+        "from": 1870,
+        "to": 1879
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13027",
+        "name": "Argentine Confederation",
+        "from": 1880,
+        "to": 1884
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13032",
+        "name": "Argentine Confederation",
+        "from": 1885,
+        "to": 1904
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13277",
+        "name": "Argentine Confederation",
+        "from": 1905,
+        "to": 1928
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13833",
+        "name": "Argentine Confederation",
+        "from": 1929,
+        "to": 1929
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13840",
+        "name": "Argentine Republic",
+        "from": 1930,
+        "to": 1935
+      },
+      {
+        "id": "cliopatria-v0.0.1:r13900",
+        "name": "Argentine Republic",
+        "from": 1936,
+        "to": 2023
+      },
+      {
+        "id": "cliopatria-v0.0.1:r14918",
+        "name": "Argentine Republic",
+        "from": 2024,
+        "to": 2024
+      }
+    ],
+    "sha256": "8ecffea9a5fe4b52e497886f56eabe6188d91c7cd1cdf7dd01054762112337ef",
+    "output": {
+      "path": "datos/investigacion/cliopatria-argentina-v0.0.1.geojson.gz",
+      "bytes": 18550,
+      "uncompressed_bytes": 244987,
+      "sha256": "ecf96a235a40816daf6e37761dc6d3d94bd8c8503589342f9f41975df75fc317",
+      "features": 29
+    },
+    "publication_status": "blocked_pending_argentina_historical_review"
+  }
+}

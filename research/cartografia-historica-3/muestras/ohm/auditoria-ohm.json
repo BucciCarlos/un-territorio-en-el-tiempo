@@ -1,0 +1,3494 @@
+{
+ "sha256_relaciones": "914ab716cc511d6bce6a075c9fbbdea0a9a8458f9f2455bcb0ea60cb960a6ddf",
+ "sha256_vias": "25eb26841ba3317ffe6f2862259b87af22d32597824cc2c74bf85d905152debd",
+ "n_relaciones": 31,
+ "n_vias": 451,
+ "etiquetas_fuente_licencia_en_vias": [
+  {
+   "clave": "source",
+   "valor": "IBGE",
+   "vias": 33
+  },
+  {
+   "clave": "source",
+   "valor": "IBGE; Yahoo",
+   "vias": 23
+  },
+  {
+   "clave": "source",
+   "valor": "landsat",
+   "vias": 21
+  },
+  {
+   "clave": "source",
+   "valor": "Yahoo",
+   "vias": 10
+  },
+  {
+   "clave": "source:name",
+   "valor": "user-generated lines",
+   "vias": 4
+  },
+  {
+   "clave": "source",
+   "valor": "www.minam.gob.pe",
+   "vias": 3
+  },
+  {
+   "clave": "source",
+   "valor": "bing (low resolution)",
+   "vias": 3
+  },
+  {
+   "clave": "source:geometry",
+   "valor": "https://en.wikipedia.org/wiki/Misiones_Orientales#/media/File:MisionesOccidental",
+   "vias": 3
+  },
+  {
+   "clave": "source:geometry",
+   "valor": "https://commons.wikimedia.org/wiki/Category:Old_maps_of_the_Empire_of_Brazil#/me",
+   "vias": 2
+  },
+  {
+   "clave": "note",
+   "valor": "De facto approximated",
+   "vias": 2
+  },
+  {
+   "clave": "source:geometry",
+   "valor": "https://en.wikipedia.org/wiki/Macha%C3%ADn-Irigoyen_Treaty#/media/File:Map_of_th",
+   "vias": 2
+  },
+  {
+   "clave": "source:geometry",
+   "valor": "https://en.wikipedia.org/wiki/Governorate_of_Chilo%C3%A9",
+   "vias": 2
+  },
+  {
+   "clave": "source",
+   "valor": "SRTM",
+   "vias": 1
+  },
+  {
+   "clave": "source",
+   "valor": "bing",
+   "vias": 1
+  },
+  {
+   "clave": "source:geometry",
+   "valor": "https://en.wikipedia.org/wiki/Chaco_War#/media/File:Paraguay_1935.jpg",
+   "vias": 1
+  }
+ ],
+ "editores_de_vias": {
+  "CharliePlett": 221,
+  "jptolosa": 98,
+  " osmosis_user_0": 40,
+  "Mirko Drensek": 33,
+  "Gu55": 27,
+  "tren_sur": 17,
+  "sulriograndense": 10,
+  "jeffmeyer": 4,
+  "danvk": 1
+ },
+ "relaciones": [
+  {
+   "id": 2848637,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1810-05-25→1811-05-14",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1810-05-25",
+   "end_date": "1811-05-14",
+   "start_event": "Revolution",
+   "end_event": "Paraguay secedes",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 86,
+   "timestamp": "2026-10-10T14:46:59Z",
+   "editor": "CharliePlett",
+   "n_miembros": 216,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 216,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 4597003,
+   "vertices": 32432,
+   "bbox": [
+    -73.99,
+    -41.1,
+    -51.51,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202025951,
+     "km": 292,
+     "desde": [
+      -55.317,
+      -21.23
+     ],
+     "hasta": [
+      -57.858,
+      -19.97
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848639,
+   "periodo": "1810-1825",
+   "descripcion": "República de Entre Ríos 1820-02-23→1821-07-10",
+   "nombre": "Republica de Entre Ríos",
+   "start_date": "1820-02-23",
+   "end_date": "1821-07-10",
+   "start_event": "Created after teh fall of the League of the Free Peoples",
+   "end_event": "Ramirez assassinated",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q3267672",
+   "etiquetas_licencia_fuente": {
+    "source:url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Republic_of_Entre_R%C3%ADos.png"
+   },
+   "version": 9,
+   "timestamp": "2026-09-23T11:21:57Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 28,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 28,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 167825,
+   "vertices": 2005,
+   "bbox": [
+    -60.76,
+    -34.04,
+    -55.62,
+    -27.26
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2848673,
+   "periodo": "1776-1810",
+   "descripcion": "Virreinato del Río de la Plata (1776-08-01→1777-10-01)",
+   "nombre": "Virreinato del Río de la Plata",
+   "start_date": "1776-08-01",
+   "end_date": "1777-10-01",
+   "start_event": "Viceroyalty created",
+   "end_event": "First Treaty of San Ildefonso",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "viceroyalty",
+   "wikidata": "Q210551",
+   "etiquetas_licencia_fuente": {
+    "source:url": "https://en.wikipedia.org/w/index.php?title=Viceroyalty_of_the_R%C3%ADo_de_la_Plata&oldid=1263207731"
+   },
+   "version": 85,
+   "timestamp": "2026-10-10T14:46:59Z",
+   "editor": "CharliePlett",
+   "n_miembros": 173,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 173,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 4230528,
+   "vertices": 26063,
+   "bbox": [
+    -71.97,
+    -41.1,
+    -52.59,
+    -10.38
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 202025951,
+     "km": 292,
+     "desde": [
+      -55.317,
+      -21.23
+     ],
+     "hasta": [
+      -57.858,
+      -19.97
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848674,
+   "periodo": "1852-1861",
+   "descripcion": "Estado de Buenos Aires 1852-09-11→1861-12-12",
+   "nombre": "Estado de Buenos Aires",
+   "start_date": "1852-09-11",
+   "end_date": "1861-12-12",
+   "start_event": "Secession from Argentine Confederarion",
+   "end_event": "Joins the Argentine Republic upon creation",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q6553448",
+   "etiquetas_licencia_fuente": {},
+   "version": 16,
+   "timestamp": "2026-10-13T18:21:40Z",
+   "editor": "CharliePlett",
+   "n_miembros": 20,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 20,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 317953,
+   "vertices": 2490,
+   "bbox": [
+    -63.39,
+    -41.09,
+    -56.6,
+    -33.26
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 200816645,
+     "km": 493,
+     "desde": [
+      -63.383,
+      -39.329
+     ],
+     "hasta": [
+      -63.386,
+      -35.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996058,
+     "km": 155,
+     "desde": [
+      -63.382,
+      -40.703
+     ],
+     "hasta": [
+      -63.383,
+      -39.329
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996057,
+     "km": 148,
+     "desde": [
+      -63.39,
+      -34.383
+     ],
+     "hasta": [
+      -61.716,
+      -34.383
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 201996057,
+     "km": 104,
+     "desde": [
+      -61.716,
+      -34.383
+     ],
+     "hasta": [
+      -60.98,
+      -33.68
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848675,
+   "periodo": "1861-1880",
+   "descripcion": "Argentina 1861-12-12→1876-02-03",
+   "nombre": "Argentina",
+   "start_date": "1861-12-12",
+   "end_date": "1876-02-03",
+   "start_event": "Argentine Republic established",
+   "end_event": "Machaín-Irigoyen Treaty: Formosa ceded to Argentina",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q414",
+   "etiquetas_licencia_fuente": {},
+   "version": 81,
+   "timestamp": "2026-10-10T14:46:59Z",
+   "editor": "CharliePlett",
+   "n_miembros": 128,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 128,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 2161209,
+   "vertices": 23287,
+   "bbox": [
+    -71.97,
+    -52.97,
+    -53.64,
+    -21.95
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2848677,
+   "periodo": "1852-1861",
+   "descripcion": "Confederación Argentina 1852-09-11→1861-12-12",
+   "nombre": "Confederación Argentina",
+   "start_date": "1852-09-11",
+   "end_date": "1861-12-12",
+   "start_event": "State of Buenos Aires secedes",
+   "end_event": "Argentine Republic established",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q832554",
+   "etiquetas_licencia_fuente": {},
+   "version": 74,
+   "timestamp": "2026-10-10T14:47:00Z",
+   "editor": "CharliePlett",
+   "n_miembros": 133,
+   "roles": [
+    "",
+    "label",
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 132,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 1843256,
+   "vertices": 21137,
+   "bbox": [
+    -71.97,
+    -52.97,
+    -53.64,
+    -21.95
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 200816645,
+     "km": 493,
+     "desde": [
+      -63.383,
+      -39.329
+     ],
+     "hasta": [
+      -63.386,
+      -35.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996058,
+     "km": 155,
+     "desde": [
+      -63.382,
+      -40.703
+     ],
+     "hasta": [
+      -63.383,
+      -39.329
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996057,
+     "km": 148,
+     "desde": [
+      -63.39,
+      -34.383
+     ],
+     "hasta": [
+      -61.716,
+      -34.383
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 201996057,
+     "km": 104,
+     "desde": [
+      -61.716,
+      -34.383
+     ],
+     "hasta": [
+      -60.98,
+      -33.68
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848679,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1825-08-06→1825-11-25",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1825-08-06",
+   "end_date": "1825-11-25",
+   "start_event": "Bolivia secedes",
+   "end_event": "Disuelto tras el derrocamiento de López por Aráoz de Lamadrid de Republica de Tucuman",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 67,
+   "timestamp": "2026-10-10T14:47:00Z",
+   "editor": "CharliePlett",
+   "n_miembros": 106,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 106,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 1768298,
+   "vertices": 21958,
+   "bbox": [
+    -71.97,
+    -52.97,
+    -53.64,
+    -23.25
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202062943,
+     "km": 88,
+     "desde": [
+      -65.422,
+      -30.119
+     ],
+     "hasta": [
+      -65.726,
+      -29.403
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 85,
+     "desde": [
+      -62.131,
+      -30.482
+     ],
+     "hasta": [
+      -62.011,
+      -29.757
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848680,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1821-07-10→1821-08-29",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1821-07-10",
+   "end_date": "1821-08-29",
+   "start_event": "Entre Rios joins",
+   "end_event": "Tucuman disuelto por la Revolución de Abraham González",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 89,
+   "timestamp": "2026-10-10T14:47:00Z",
+   "editor": "CharliePlett",
+   "n_miembros": 203,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 203,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 3778064,
+   "vertices": 36281,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -53.64,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204808709,
+     "km": 196,
+     "desde": [
+      -68.507,
+      -25.169
+     ],
+     "hasta": [
+      -70.543,
+      -25.008
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    }
+   ]
+  },
+  {
+   "id": 2848681,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1820-02-23→1820-09-18",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1820-02-23",
+   "end_date": "1820-09-18",
+   "start_event": "Liga de los Pueblos Livres joins except for Entre Rios",
+   "end_event": "Tucuman declaración como república",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 87,
+   "timestamp": "2026-10-10T14:47:01Z",
+   "editor": "CharliePlett",
+   "n_miembros": 191,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 191,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 3861667,
+   "vertices": 28743,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -56.6,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848682,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1815-06-29→1820-02-23",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1815-06-29",
+   "end_date": "1820-02-23",
+   "start_event": "League of the Free Peoples separates",
+   "end_event": "Liga de los Pueblos Livres joins except for Entre Rios",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 84,
+   "timestamp": "2026-10-10T14:47:01Z",
+   "editor": "CharliePlett",
+   "n_miembros": 191,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 191,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 3794115,
+   "vertices": 28714,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -56.6,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 200816130,
+     "km": 163,
+     "desde": [
+      -60.645,
+      -29.114
+     ],
+     "hasta": [
+      -61.48,
+      -30.344
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848683,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1811-05-14→1815-06-29",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1811-05-14",
+   "end_date": "1815-06-29",
+   "start_event": "Paraguay secedes",
+   "end_event": "League of the Free Peoples separates",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 86,
+   "timestamp": "2026-10-10T14:47:01Z",
+   "editor": "CharliePlett",
+   "n_miembros": 246,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 246,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 4370532,
+   "vertices": 35690,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -51.51,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848685,
+   "periodo": "contexto",
+   "descripcion": "Bolivia 1825-08-06→1836-10-28 (contexto para la prueba 5)",
+   "nombre": "Bolivia",
+   "start_date": "1825-08-06",
+   "end_date": "1836-10-28",
+   "start_event": "Bolivian independence",
+   "end_event": "Confederation with Peru",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q5775324",
+   "etiquetas_licencia_fuente": {},
+   "version": 48,
+   "timestamp": "2026-09-22T13:17:46Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 128,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 128,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 1956311,
+   "vertices": 15959,
+   "bbox": [
+    -73.99,
+    -27.19,
+    -57.15,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2848697,
+   "periodo": "1852-1861",
+   "descripcion": "Chile-Argentine Patagonia Disputed Territory 1847→1881",
+   "nombre": "Chile-Argentine Patagonia Disputed Territory",
+   "start_date": "1847",
+   "end_date": "1881-07-23",
+   "start_event": "Argentina protesta inicio de ocupación chilena.",
+   "end_event": "Boundary Treaty of 1881",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": "AR;CL",
+   "place": null,
+   "wikidata": "Q940076",
+   "etiquetas_licencia_fuente": {},
+   "version": 47,
+   "timestamp": "2026-09-04T06:31:43Z",
+   "editor": "jptolosa",
+   "n_miembros": 48,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 48,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 11
+   },
+   "valida": true,
+   "area_km2": 1012607,
+   "vertices": 14127,
+   "bbox": [
+    -75.76,
+    -56.58,
+    -62.78,
+    -38.97
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2854261,
+   "periodo": "1861-1880",
+   "descripcion": "Buenos Aires (provincia) 1861-12-17→1880-09-20",
+   "nombre": "Buenos Aires",
+   "start_date": "1861-12-17",
+   "end_date": "1880-09-20",
+   "start_event": "State of Buenos Aires joins Argentina",
+   "end_event": "City separated",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "province",
+   "wikidata": "Q44754",
+   "etiquetas_licencia_fuente": {},
+   "version": 12,
+   "timestamp": "2026-05-14T01:46:52Z",
+   "editor": "CharliePlett",
+   "n_miembros": 21,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 21,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 317468,
+   "vertices": 2491,
+   "bbox": [
+    -63.39,
+    -41.09,
+    -56.6,
+    -33.26
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 200816645,
+     "km": 493,
+     "desde": [
+      -63.383,
+      -39.329
+     ],
+     "hasta": [
+      -63.386,
+      -35.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996058,
+     "km": 155,
+     "desde": [
+      -63.382,
+      -40.703
+     ],
+     "hasta": [
+      -63.383,
+      -39.329
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201996057,
+     "km": 148,
+     "desde": [
+      -63.39,
+      -34.383
+     ],
+     "hasta": [
+      -61.716,
+      -34.383
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 201996057,
+     "km": 104,
+     "desde": [
+      -61.716,
+      -34.383
+     ],
+     "hasta": [
+      -60.98,
+      -33.68
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2860699,
+   "periodo": "1810-1825",
+   "descripcion": "Liga Federal 1817-01-20→1820-02-23",
+   "nombre": "Liga Federal",
+   "start_date": "1817-01-20",
+   "end_date": "1820-02-23",
+   "start_event": "Portuguese conquer the Eastern Province",
+   "end_event": "Treaty of Pilar: Federal League rejoins the United Provinces",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q2625228",
+   "etiquetas_licencia_fuente": {
+    "source:geometry": "https://en.wikipedia.org/wiki/Federal_League_(1815%E2%80%931820)#/media/File:Argentina_durante_la_Primera_Guerra_Civil_Argentina.png"
+   },
+   "version": 7,
+   "timestamp": "2026-09-23T11:21:57Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 94,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 94,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 286678,
+   "vertices": 7207,
+   "bbox": [
+    -63.31,
+    -34.04,
+    -51.51,
+    -25.48
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 200816130,
+     "km": 163,
+     "desde": [
+      -60.645,
+      -29.114
+     ],
+     "hasta": [
+      -61.48,
+      -30.344
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 200816130,
+     "km": 92,
+     "desde": [
+      -63.314,
+      -31.504
+     ],
+     "hasta": [
+      -63.138,
+      -32.287
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2860700,
+   "periodo": "1810-1825",
+   "descripcion": "Liga Federal 1815-06-29→1817-01-20",
+   "nombre": "Liga Federal",
+   "start_date": "1815-06-29",
+   "end_date": "1817-01-20",
+   "start_event": "Congreso de Oriente: declares independence",
+   "end_event": "Portuguese conquer the Eastern Province",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q2625228",
+   "etiquetas_licencia_fuente": {
+    "source:geometry": "https://en.wikipedia.org/wiki/Federal_League_(1815%E2%80%931820)#/media/File:Argentina_durante_la_Primera_Guerra_Civil_Argentina.png"
+   },
+   "version": 8,
+   "timestamp": "2026-09-23T11:21:57Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 91,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 91,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 576417,
+   "vertices": 7706,
+   "bbox": [
+    -63.31,
+    -35.08,
+    -51.51,
+    -25.48
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 200816130,
+     "km": 163,
+     "desde": [
+      -60.645,
+      -29.114
+     ],
+     "hasta": [
+      -61.48,
+      -30.344
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 200816130,
+     "km": 92,
+     "desde": [
+      -63.314,
+      -31.504
+     ],
+     "hasta": [
+      -63.138,
+      -32.287
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2860720,
+   "periodo": "1776-1810",
+   "descripcion": "Virreinato del Río de la Plata (1777-10-01→1796-02-01)",
+   "nombre": "Virreinato del Río de la Plata",
+   "start_date": "1777-10-01",
+   "end_date": "1796-02-01",
+   "start_event": "First Treaty of San Ildefonso",
+   "end_event": "Puno transferred to Peru",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "viceroyalty",
+   "wikidata": "Q210551",
+   "etiquetas_licencia_fuente": {
+    "source:url": "https://en.wikipedia.org/w/index.php?title=Viceroyalty_of_the_R%C3%ADo_de_la_Plata&oldid=1263207731"
+   },
+   "version": 61,
+   "timestamp": "2026-10-10T14:47:05Z",
+   "editor": "CharliePlett",
+   "n_miembros": 189,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 189,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 4235966,
+   "vertices": 28652,
+   "bbox": [
+    -71.97,
+    -41.1,
+    -51.51,
+    -10.38
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 202025951,
+     "km": 292,
+     "desde": [
+      -55.317,
+      -21.23
+     ],
+     "hasta": [
+      -57.858,
+      -19.97
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2863118,
+   "periodo": "1861-1880",
+   "descripcion": "Chaco territorial dispute 1876→1938",
+   "nombre": "Chaco territorial dispute",
+   "start_date": "1876-02-03",
+   "end_date": "1938-07-31",
+   "start_event": "Machaín-Irigoyen Treaty: Formosa ceded to Argentina",
+   "end_event": "Chaco Treaty",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": null,
+   "etiquetas_licencia_fuente": {},
+   "version": 5,
+   "timestamp": "2026-09-22T13:17:46Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 48,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 48,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 327066,
+   "vertices": 3967,
+   "bbox": [
+    -64.16,
+    -25.37,
+    -57.15,
+    -17.86
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2863119,
+   "periodo": "1810-1825",
+   "descripcion": "Chaco territorial dispute 1810→1876",
+   "nombre": "Chaco territorial dispute",
+   "start_date": "1810",
+   "end_date": "1876-02-03",
+   "start_event": null,
+   "end_event": "Machaín-Irigoyen Treaty",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": null,
+   "etiquetas_licencia_fuente": {},
+   "version": 4,
+   "timestamp": "2026-09-22T13:17:46Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 34,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 34,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 268946,
+   "vertices": 3344,
+   "bbox": [
+    -64.16,
+    -23.36,
+    -57.66,
+    -17.86
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2863121,
+   "periodo": "1861-1880",
+   "descripcion": "Argentina 1876-02-03→1881-07-23",
+   "nombre": "Argentina",
+   "start_date": "1876-02-03",
+   "end_date": "1881-07-23",
+   "start_event": "Machaín-Irigoyen Treaty: Formosa ceded to Argentina",
+   "end_event": "Boundary Treaty with Chile",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q414",
+   "etiquetas_licencia_fuente": {},
+   "version": 47,
+   "timestamp": "2026-10-10T14:47:09Z",
+   "editor": "CharliePlett",
+   "n_miembros": 118,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 118,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 2103089,
+   "vertices": 22794,
+   "bbox": [
+    -71.97,
+    -52.97,
+    -53.64,
+    -21.95
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2863123,
+   "periodo": "1810-1825",
+   "descripcion": "Formosa territorial dispute 1810→1876",
+   "nombre": "Formosa territorial dispute",
+   "start_date": "1810",
+   "end_date": "1876-02-03",
+   "start_event": null,
+   "end_event": "Machaín-Irigoyen Treaty",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": "Argentina, Paraguay",
+   "place": null,
+   "wikidata": null,
+   "etiquetas_licencia_fuente": {},
+   "version": 5,
+   "timestamp": "2026-09-22T13:17:46Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 14,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 14,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 109094,
+   "vertices": 1305,
+   "bbox": [
+    -64.36,
+    -26.88,
+    -57.56,
+    -22.0
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2875952,
+   "periodo": "1776-1810",
+   "descripcion": "Virreinato del Río de la Plata (1796-02-01→1810-05-25)",
+   "nombre": "Virreinato del Río de la Plata",
+   "start_date": "1796-02-01",
+   "end_date": "1810-05-25",
+   "start_event": "Puno transferred to Peru",
+   "end_event": "United Provinces delcares independence",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "viceroyalty",
+   "wikidata": "Q210551",
+   "etiquetas_licencia_fuente": {
+    "source:url": "https://en.wikipedia.org/w/index.php?title=Viceroyalty_of_the_R%C3%ADo_de_la_Plata&oldid=1263207731"
+   },
+   "version": 51,
+   "timestamp": "2026-10-10T14:47:10Z",
+   "editor": "CharliePlett",
+   "n_miembros": 212,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 212,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 4153156,
+   "vertices": 32231,
+   "bbox": [
+    -71.97,
+    -41.1,
+    -51.51,
+    -10.38
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 202025951,
+     "km": 292,
+     "desde": [
+      -55.317,
+      -21.23
+     ],
+     "hasta": [
+      -57.858,
+      -19.97
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2877053,
+   "periodo": "1776-1810",
+   "descripcion": "Real Audiencia de Buenos Aires (judicial, 1778→1810)",
+   "nombre": "Real Audiencia de Buenos Aires",
+   "start_date": "1778-07-02",
+   "end_date": "1810",
+   "start_event": "Buenos Aires audiencia recreated",
+   "end_event": "Buenos Aires audiencia suspended",
+   "admin_level": null,
+   "boundary": "judicial",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q2134680",
+   "etiquetas_licencia_fuente": {},
+   "version": 36,
+   "timestamp": "2026-10-10T14:47:10Z",
+   "editor": "CharliePlett",
+   "n_miembros": 145,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 145,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 2140433,
+   "vertices": 15373,
+   "bbox": [
+    -70.58,
+    -38.24,
+    -51.51,
+    -19.97
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 201525996,
+     "km": 293,
+     "desde": [
+      -60.147,
+      -37.604
+     ],
+     "hasta": [
+      -60.416,
+      -35.054
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202025951,
+     "km": 292,
+     "desde": [
+      -55.317,
+      -21.23
+     ],
+     "hasta": [
+      -57.858,
+      -19.97
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201525992,
+     "km": 276,
+     "desde": [
+      -68.242,
+      -36.014
+     ],
+     "hasta": [
+      -65.083,
+      -35.978
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201525992,
+     "km": 235,
+     "desde": [
+      -65.083,
+      -35.978
+     ],
+     "hasta": [
+      -65.123,
+      -33.934
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201525992,
+     "km": 180,
+     "desde": [
+      -68.261,
+      -37.586
+     ],
+     "hasta": [
+      -68.242,
+      -36.014
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 201146459,
+     "km": 161,
+     "desde": [
+      -68.894,
+      -26.508
+     ],
+     "hasta": [
+      -68.507,
+      -25.169
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2907170,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1824-02-19→1825-08-06",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1824-02-19",
+   "end_date": "1825-08-06",
+   "start_event": "Retorno de la República de Tucuman por Javier López",
+   "end_event": "Bolivia secedes",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 40,
+   "timestamp": "2026-10-10T14:47:11Z",
+   "editor": "CharliePlett",
+   "n_miembros": 203,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 203,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 3778064,
+   "vertices": 36281,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -53.64,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204808709,
+     "km": 196,
+     "desde": [
+      -68.507,
+      -25.169
+     ],
+     "hasta": [
+      -70.543,
+      -25.008
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    }
+   ]
+  },
+  {
+   "id": 2907171,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1821-08-29→1824-02-19",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1821-08-29",
+   "end_date": "1824-02-19",
+   "start_event": "Tucuman disuelto por la Revolución de Abraham González",
+   "end_event": "Retorno de la República de Tucuman por Javier López",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 37,
+   "timestamp": "2026-10-10T14:47:11Z",
+   "editor": "CharliePlett",
+   "n_miembros": 198,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 198,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 4059401,
+   "vertices": 35945,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -53.64,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 199859666,
+     "km": 148,
+     "desde": [
+      -64.229,
+      -7.114
+     ],
+     "hasta": [
+      -62.879,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 200042848,
+     "km": 125,
+     "desde": [
+      -68.978,
+      -11.896
+     ],
+     "hasta": [
+      -69.572,
+      -10.946
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204408735,
+     "km": 108,
+     "desde": [
+      -69.535,
+      -21.668
+     ],
+     "hasta": [
+      -68.605,
+      -21.185
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202478236,
+     "km": 83,
+     "desde": [
+      -68.987,
+      -17.982
+     ],
+     "hasta": [
+      -69.458,
+      -17.4
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2907172,
+   "periodo": "1810-1825",
+   "descripcion": "Provincias Unidas 1820-09-18→1821-07-10",
+   "nombre": "Provincias Unidas del Río de la Plata",
+   "start_date": "1820-09-18",
+   "end_date": "1821-07-10",
+   "start_event": "Tucuman declaración como república",
+   "end_event": "Entre Rios joins",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": "country",
+   "wikidata": "Q738144",
+   "etiquetas_licencia_fuente": {},
+   "version": 41,
+   "timestamp": "2026-10-10T14:47:11Z",
+   "editor": "CharliePlett",
+   "n_miembros": 196,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 196,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 5
+   },
+   "valida": true,
+   "area_km2": 3580330,
+   "vertices": 29079,
+   "bbox": [
+    -73.99,
+    -52.97,
+    -56.6,
+    -7.11
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 199859666,
+     "km": 1002,
+     "desde": [
+      -73.799,
+      -7.114
+     ],
+     "hasta": [
+      -64.638,
+      -7.114
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 204808709,
+     "km": 196,
+     "desde": [
+      -68.507,
+      -25.169
+     ],
+     "hasta": [
+      -70.543,
+      -25.008
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202018556,
+     "km": 188,
+     "desde": [
+      -70.621,
+      -10.936
+     ],
+     "hasta": [
+      -72.385,
+      -10.947
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    }
+   ]
+  },
+  {
+   "id": 2907173,
+   "periodo": "1810-1825",
+   "descripcion": "Tucumán 1824-02-19→1825-11-25",
+   "nombre": "Tucumán",
+   "start_date": "1824-02-19",
+   "end_date": "1825-11-25",
+   "start_event": "Retorno de la República por Javier López",
+   "end_event": "Disuelto tras el derrocamiento de López por Aráoz de Lamadrid",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q7314521",
+   "etiquetas_licencia_fuente": {
+    "source": "https://es.wikipedia.org/wiki/Rep%C3%BAblica_de_Tucum%C3%A1n"
+   },
+   "version": 8,
+   "timestamp": "2026-09-19T16:29:56Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 12,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 12,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 266904,
+   "vertices": 429,
+   "bbox": [
+    -69.1,
+    -30.48,
+    -61.71,
+    -25.17
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 201146459,
+     "km": 161,
+     "desde": [
+      -68.894,
+      -26.508
+     ],
+     "hasta": [
+      -68.507,
+      -25.169
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062938,
+     "km": 94,
+     "desde": [
+      -66.881,
+      -25.242
+     ],
+     "hasta": [
+      -67.868,
+      -25.237
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202062943,
+     "km": 88,
+     "desde": [
+      -65.422,
+      -30.119
+     ],
+     "hasta": [
+      -65.726,
+      -29.403
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2907174,
+   "periodo": "1810-1825",
+   "descripcion": "Tucumán 1820-09-18→1821-08-29",
+   "nombre": "Tucumán",
+   "start_date": "1820-09-18",
+   "end_date": "1821-08-29",
+   "start_event": "Declaration as a republic",
+   "end_event": "Dissolved by the Revolution of Abraham Gonzalez",
+   "admin_level": "2",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q7314521",
+   "etiquetas_licencia_fuente": {
+    "source": "https://es.wikipedia.org/wiki/Rep%C3%BAblica_de_Tucum%C3%A1n"
+   },
+   "version": 8,
+   "timestamp": "2026-09-19T16:29:56Z",
+   "editor": "Mirko Drensek",
+   "n_miembros": 12,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 12,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 266904,
+   "vertices": 429,
+   "bbox": [
+    -69.1,
+    -30.48,
+    -61.71,
+    -25.17
+   ],
+   "aristas_rectas_largas": [
+    {
+     "via": 205156183,
+     "km": 274,
+     "desde": [
+      -61.712,
+      -28.0
+     ],
+     "hasta": [
+      -61.712,
+      -25.655
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062948,
+     "km": 207,
+     "desde": [
+      -62.011,
+      -29.757
+     ],
+     "hasta": [
+      -61.712,
+      -28.0
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 205156183,
+     "km": 163,
+     "desde": [
+      -61.712,
+      -25.655
+     ],
+     "hasta": [
+      -63.422,
+      -25.649
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 201146459,
+     "km": 161,
+     "desde": [
+      -68.894,
+      -26.508
+     ],
+     "hasta": [
+      -68.507,
+      -25.169
+     ],
+     "horizontal": false
+    },
+    {
+     "via": 202062938,
+     "km": 94,
+     "desde": [
+      -66.881,
+      -25.242
+     ],
+     "hasta": [
+      -67.868,
+      -25.237
+     ],
+     "horizontal": true
+    },
+    {
+     "via": 202062943,
+     "km": 88,
+     "desde": [
+      -65.422,
+      -30.119
+     ],
+     "hasta": [
+      -65.726,
+      -29.403
+     ],
+     "horizontal": false
+    }
+   ]
+  },
+  {
+   "id": 2940004,
+   "periodo": "1776-1810",
+   "descripcion": "Patagonia colonial inheritance (reclamo AR/CL, 1810→1842)",
+   "nombre": "Patagonia colonial inheritance",
+   "start_date": "1810-05-25",
+   "end_date": "1842",
+   "start_event": null,
+   "end_event": "Chile activa reclamación sobre la Patagonia.",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": "AR;CL",
+   "place": null,
+   "wikidata": "Q940076",
+   "etiquetas_licencia_fuente": {
+    "description": "Territorio de reclamación teórica heredada del periodo colonial por Chile y Argentina. Sin control efectivo ni disputa abierta."
+   },
+   "version": 19,
+   "timestamp": "2026-09-04T06:33:01Z",
+   "editor": "jptolosa",
+   "n_miembros": 48,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 48,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 11
+   },
+   "valida": true,
+   "area_km2": 1012607,
+   "vertices": 14127,
+   "bbox": [
+    -75.76,
+    -56.58,
+    -62.78,
+    -38.97
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2949578,
+   "periodo": "1852-1861",
+   "descripcion": "Territorio de Magallanes 1853→1877",
+   "nombre": "Territorio de Magallanes",
+   "start_date": "1853-07-08",
+   "end_date": "1877",
+   "start_event": null,
+   "end_event": "Chile expands towards Punta Dungeness",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q16639166",
+   "etiquetas_licencia_fuente": {},
+   "version": 2,
+   "timestamp": "2026-08-22T07:40:13Z",
+   "editor": "jptolosa",
+   "n_miembros": 4,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 4,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 1699,
+   "vertices": 71,
+   "bbox": [
+    -71.26,
+    -53.7,
+    -70.7,
+    -52.91
+   ],
+   "aristas_rectas_largas": []
+  },
+  {
+   "id": 2949579,
+   "periodo": "1861-1880",
+   "descripcion": "Territorio de Magallanes 1877→1881",
+   "nombre": "Territorio de Magallanes",
+   "start_date": "1877",
+   "end_date": "1881-07-23",
+   "start_event": null,
+   "end_event": "Boundary treaty with Argentina",
+   "admin_level": "4",
+   "boundary": "administrative",
+   "claimed_by": null,
+   "place": null,
+   "wikidata": "Q16639166",
+   "etiquetas_licencia_fuente": {},
+   "version": 2,
+   "timestamp": "2026-08-22T07:40:13Z",
+   "editor": "jptolosa",
+   "n_miembros": 8,
+   "roles": [
+    "outer"
+   ],
+   "diagnostico": {
+    "vias": 8,
+    "vias_duplicadas_descartadas": 0,
+    "poligonos": 1
+   },
+   "valida": true,
+   "area_km2": 9695,
+   "vertices": 417,
+   "bbox": [
+    -71.64,
+    -53.7,
+    -68.28,
+    -52.05
+   ],
+   "aristas_rectas_largas": []
+  }
+ ],
+ "pruebas": {
+  "virreinato_vs_atlas": [
+   {
+    "relacion": 2848673,
+    "descripcion": "Virreinato del Río de la Plata (1776-08-01→1777-10-01)",
+    "aciertos": 23,
+    "total": 27,
+    "fallos": [
+     {
+      "punto": "Puerto San José, Pen. Valdés (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Deseado (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "San Julián / Floridablanca (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Soledad, Malvinas (gobernación)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     }
+    ]
+   },
+   {
+    "relacion": 2860720,
+    "descripcion": "Virreinato del Río de la Plata (1777-10-01→1796-02-01)",
+    "aciertos": 23,
+    "total": 27,
+    "fallos": [
+     {
+      "punto": "Puerto San José, Pen. Valdés (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Deseado (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "San Julián / Floridablanca (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Soledad, Malvinas (gobernación)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     }
+    ]
+   },
+   {
+    "relacion": 2875952,
+    "descripcion": "Virreinato del Río de la Plata (1796-02-01→1810-05-25)",
+    "aciertos": 23,
+    "total": 27,
+    "fallos": [
+     {
+      "punto": "Puerto San José, Pen. Valdés (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Deseado (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "San Julián / Floridablanca (enclave)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     },
+     {
+      "punto": "Puerto Soledad, Malvinas (gobernación)",
+      "esperado_dentro": true,
+      "obtenido_dentro": false,
+      "coincide": false,
+      "fuente": "Atlas CONICET/UNCPBA, Rebagliati, pp. 24-25"
+     }
+    ]
+   }
+  ],
+  "1852_conf_vs_eba": {
+   "aciertos": 11,
+   "total": 11,
+   "detalle": [
+    {
+     "punto": "Paraná (capital de la Confederación)",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "Atlas, Kloster y Rayes / Quintián: «Confederación Argentina, con capital en Paraná»"
+    },
+    {
+     "punto": "Rosario (Santa Fe)",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "Atlas, Nanni: Santa Fe entre las 13 provincias de 1853"
+    },
+    {
+     "punto": "Córdoba",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Mendoza",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Salta",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Corrientes",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Concepción del Uruguay (Entre Ríos)",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Jujuy",
+     "esperado": "conf",
+     "obtenido": "conf",
+     "coincide": true,
+     "fuente": "ídem"
+    },
+    {
+     "punto": "Buenos Aires (ciudad)",
+     "esperado": "eba",
+     "obtenido": "eba",
+     "coincide": true,
+     "fuente": "Atlas: «Buenos Aires se separó del resto de las provincias» en 1852"
+    },
+    {
+     "punto": "Montevideo",
+     "esperado": "ninguno",
+     "obtenido": "ninguno",
+     "coincide": true,
+     "fuente": "Estado Oriental, fuera de ambos"
+    },
+    {
+     "punto": "Asunción",
+     "esperado": "ninguno",
+     "obtenido": "ninguno",
+     "coincide": true,
+     "fuente": "Paraguay, fuera de ambos"
+    }
+   ],
+   "solape_km2": 0
+  },
+  "solapes_entre_relaciones_simultaneas": [
+   {
+    "a": 2860720,
+    "b": 2877053,
+    "descripcion_a": "Virreinato del Río de la Plata (1777-10-01→1796-02-01)",
+    "descripcion_b": "Real Audiencia de Buenos Aires (judicial, 1778→1810)",
+    "solape_km2": 2140433
+   },
+   {
+    "a": 2875952,
+    "b": 2877053,
+    "descripcion_a": "Virreinato del Río de la Plata (1796-02-01→1810-05-25)",
+    "descripcion_b": "Real Audiencia de Buenos Aires (judicial, 1778→1810)",
+    "solape_km2": 2140433
+   },
+   {
+    "a": 2848637,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1810-05-25→1811-05-14",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2848637,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1810-05-25→1811-05-14",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2848683,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1811-05-14→1815-06-29",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2848683,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1811-05-14→1815-06-29",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2848682,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1815-06-29→1820-02-23",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2848682,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1815-06-29→1820-02-23",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2848681,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1820-02-23→1820-09-18",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2848681,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1820-02-23→1820-09-18",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2907172,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1820-09-18→1821-07-10",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2907172,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1820-09-18→1821-07-10",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2848680,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1821-07-10→1821-08-29",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2848680,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1821-07-10→1821-08-29",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2907171,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1821-08-29→1824-02-19",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2907171,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1821-08-29→1824-02-19",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2907170,
+    "b": 2863119,
+    "descripcion_a": "Provincias Unidas 1824-02-19→1825-08-06",
+    "descripcion_b": "Chaco territorial dispute 1810→1876",
+    "solape_km2": 268946
+   },
+   {
+    "a": 2907170,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1824-02-19→1825-08-06",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 109094
+   },
+   {
+    "a": 2848679,
+    "b": 2863123,
+    "descripcion_a": "Provincias Unidas 1825-08-06→1825-11-25",
+    "descripcion_b": "Formosa territorial dispute 1810→1876",
+    "solape_km2": 76993
+   },
+   {
+    "a": 2848697,
+    "b": 2949578,
+    "descripcion_a": "Chile-Argentine Patagonia Disputed Territory 1847→1881",
+    "descripcion_b": "Territorio de Magallanes 1853→1877",
+    "solape_km2": 1699
+   },
+   {
+    "a": 2848675,
+    "b": 2854261,
+    "descripcion_a": "Argentina 1861-12-12→1876-02-03",
+    "descripcion_b": "Buenos Aires (provincia) 1861-12-17→1880-09-20",
+    "solape_km2": 317468
+   },
+   {
+    "a": 2863121,
+    "b": 2854261,
+    "descripcion_a": "Argentina 1876-02-03→1881-07-23",
+    "descripcion_b": "Buenos Aires (provincia) 1861-12-17→1880-09-20",
+    "solape_km2": 317468
+   }
+  ],
+  "ohm_vs_cliopatria": [
+   {
+    "comparacion": "PUP 1815-1820",
+    "ohm_relacion": 2848682,
+    "clio": "Río de la Plata 1815-1819",
+    "area_ohm_km2": 3794115,
+    "area_clio_km2": 905953,
+    "area_clio_declarada_km2": 905805,
+    "iou": 0.234,
+    "solo_ohm_km2": 2902120,
+    "solo_clio_km2": 13969,
+    "bbox_solo_ohm": [
+     -73.99,
+     -52.97,
+     -56.6,
+     -7.11
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -35.52,
+     -58.55,
+     -27.19
+    ]
+   },
+   {
+    "comparacion": "PUP 1810-1811",
+    "ohm_relacion": 2848637,
+    "clio": "Río de la Plata 1811-1811",
+    "area_ohm_km2": 4597003,
+    "area_clio_km2": 1678748,
+    "area_clio_declarada_km2": 1678494,
+    "iou": 0.359,
+    "solo_ohm_km2": 2940225,
+    "solo_clio_km2": 21928,
+    "bbox_solo_ohm": [
+     -73.99,
+     -41.1,
+     -51.51,
+     -7.11
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -35.52,
+     -53.24,
+     -25.69
+    ]
+   },
+   {
+    "comparacion": "PUP 1820",
+    "ohm_relacion": 2848681,
+    "clio": "Río de la Plata 1820-1821",
+    "area_ohm_km2": 3861667,
+    "area_clio_km2": 1392109,
+    "area_clio_declarada_km2": 1391946,
+    "iou": 0.295,
+    "solo_ohm_km2": 2665308,
+    "solo_clio_km2": 195754,
+    "bbox_solo_ohm": [
+     -73.99,
+     -52.97,
+     -56.6,
+     -7.11
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -35.52,
+     -53.77,
+     -25.69
+    ]
+   },
+   {
+    "comparacion": "PUP 1821-24",
+    "ohm_relacion": 2907171,
+    "clio": "Río de la Plata 1822-1827",
+    "area_ohm_km2": 4059401,
+    "area_clio_km2": 1410861,
+    "area_clio_declarada_km2": 1410672,
+    "iou": 0.344,
+    "solo_ohm_km2": 2660525,
+    "solo_clio_km2": 11993,
+    "bbox_solo_ohm": [
+     -73.99,
+     -52.97,
+     -53.64,
+     -7.11
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -35.52,
+     -54.42,
+     -25.69
+    ]
+   },
+   {
+    "comparacion": "Estado de Buenos Aires",
+    "ohm_relacion": 2848674,
+    "clio": "State of Buenos Aires 1857-1859",
+    "area_ohm_km2": 317953,
+    "area_clio_km2": 242578,
+    "area_clio_declarada_km2": 242535,
+    "iou": 0.733,
+    "solo_ohm_km2": 80812,
+    "solo_clio_km2": 5388,
+    "bbox_solo_ohm": [
+     -63.39,
+     -41.09,
+     -56.6,
+     -33.26
+    ],
+    "bbox_solo_clio": [
+     -63.79,
+     -41.05,
+     -58.48,
+     -33.52
+    ]
+   },
+   {
+    "comparacion": "Confederación",
+    "ohm_relacion": 2848677,
+    "clio": "Argentine Confederation 1857-1860",
+    "area_ohm_km2": 1843256,
+    "area_clio_km2": 1356962,
+    "area_clio_declarada_km2": 1356920,
+    "iou": 0.655,
+    "solo_ohm_km2": 576520,
+    "solo_clio_km2": 90238,
+    "bbox_solo_ohm": [
+     -71.97,
+     -52.97,
+     -53.64,
+     -21.97
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -35.52,
+     -54.42,
+     -21.83
+    ]
+   },
+   {
+    "comparacion": "Liga Federal",
+    "ohm_relacion": 2860700,
+    "clio": "Federal League 1815-1819",
+    "area_ohm_km2": 576417,
+    "area_clio_km2": 604956,
+    "area_clio_declarada_km2": 604813,
+    "iou": 0.826,
+    "solo_ohm_km2": 42102,
+    "solo_clio_km2": 70593,
+    "bbox_solo_ohm": [
+     -60.61,
+     -35.08,
+     -51.51,
+     -25.48
+    ],
+    "bbox_solo_clio": [
+     -63.77,
+     -35.01,
+     -53.24,
+     -25.69
+    ]
+   },
+   {
+    "comparacion": "Argentina 1861-76",
+    "ohm_relacion": 2848675,
+    "clio": "Argentine Confederation 1870-1879",
+    "area_ohm_km2": 2161209,
+    "area_clio_km2": 1715223,
+    "area_clio_declarada_km2": 1715090,
+    "iou": 0.723,
+    "solo_ohm_km2": 534796,
+    "solo_clio_km2": 88771,
+    "bbox_solo_ohm": [
+     -71.97,
+     -52.97,
+     -53.64,
+     -21.97
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -43.68,
+     -54.42,
+     -21.83
+    ]
+   },
+   {
+    "comparacion": "Argentina 1876-81",
+    "ohm_relacion": 2863121,
+    "clio": "Argentine Confederation 1880-1884",
+    "area_ohm_km2": 2103089,
+    "area_clio_km2": 2005072,
+    "area_clio_declarada_km2": 2004977,
+    "iou": 0.874,
+    "solo_ohm_km2": 187647,
+    "solo_clio_km2": 89598,
+    "bbox_solo_ohm": [
+     -71.97,
+     -52.97,
+     -53.64,
+     -21.97
+    ],
+    "bbox_solo_clio": [
+     -70.74,
+     -43.68,
+     -54.42,
+     -21.83
+    ]
+   }
+  ],
+  "pup1810_exceso_vs_bolivia1825": {
+   "exceso_pup_sobre_virreinato_km2": 443847,
+   "bolivia1825_fuera_del_virreinato_km2": 443847,
+   "interseccion_km2": 443847,
+   "bbox_exceso": [
+    -73.99,
+    -12.5,
+    -62.87,
+    -7.11
+   ],
+   "virreinato_fuera_de_pup_km2": 0
+  },
+  "ohm_vs_contorno_actual": [
+   {
+    "comparacion": "Estado de Buenos Aires vs provincia de Buenos Aires actual",
+    "area_ohm_km2": 317953,
+    "area_actual_km2": 305888,
+    "solo_ohm_km2": 12144,
+    "solo_actual_km2": 80,
+    "iou": 0.962,
+    "mayores_partes_solo_ohm": [
+     [
+      11843,
+      [
+       -62.79,
+       -41.09,
+       -56.6,
+       -33.98
+      ]
+     ],
+     [
+      177,
+      [
+       -63.39,
+       -40.72,
+       -61.72,
+       -34.38
+      ]
+     ],
+     [
+      66,
+      [
+       -61.66,
+       -34.33,
+       -60.93,
+       -33.63
+      ]
+     ]
+    ],
+    "mayores_partes_solo_actual": [
+     [
+      34,
+      [
+       -60.42,
+       -33.54,
+       -60.25,
+       -33.26
+      ]
+     ],
+     [
+      9,
+      [
+       -59.56,
+       -33.67,
+       -59.49,
+       -33.63
+      ]
+     ],
+     [
+      4,
+      [
+       -59.17,
+       -33.85,
+       -59.05,
+       -33.81
+      ]
+     ]
+    ]
+   },
+   {
+    "comparacion": "Argentina 1861-76 vs contorno actual (sin Antártida ni islas)",
+    "area_ohm_km2": 2161209,
+    "area_actual_km2": 2780159,
+    "solo_ohm_km2": 97972,
+    "solo_actual_km2": 716925,
+    "iou": 0.717,
+    "mayores_partes_solo_ohm": [
+     [
+      58192,
+      [
+       -61.67,
+       -25.4,
+       -57.15,
+       -23.07
+      ]
+     ],
+     [
+      25182,
+      [
+       -61.54,
+       -52.45,
+       -57.61,
+       -50.94
+      ]
+     ],
+     [
+      11639,
+      [
+       -62.79,
+       -41.09,
+       -56.6,
+       -33.94
+      ]
+     ]
+    ],
+    "mayores_partes_solo_actual": [
+     [
+      627626,
+      [
+       -73.57,
+       -52.4,
+       -62.79,
+       -38.97
+      ]
+     ],
+     [
+      66866,
+      [
+       -68.59,
+       -26.91,
+       -66.11,
+       -22.09
+      ]
+     ],
+     [
+      20215,
+      [
+       -68.61,
+       -55.06,
+       -65.12,
+       -52.66
+      ]
+     ]
+    ]
+   },
+   {
+    "comparacion": "Argentina 1876-81 vs contorno actual (sin Antártida ni islas)",
+    "area_ohm_km2": 2103089,
+    "area_actual_km2": 2780159,
+    "solo_ohm_km2": 40014,
+    "solo_actual_km2": 717087,
+    "iou": 0.732,
+    "mayores_partes_solo_ohm": [
+     [
+      25182,
+      [
+       -61.54,
+       -52.45,
+       -57.61,
+       -50.94
+      ]
+     ],
+     [
+      11639,
+      [
+       -62.79,
+       -41.09,
+       -56.6,
+       -33.94
+      ]
+     ],
+     [
+      349,
+      [
+       -59.24,
+       -52.5,
+       -58.8,
+       -52.37
+      ]
+     ]
+    ],
+    "mayores_partes_solo_actual": [
+     [
+      627626,
+      [
+       -73.57,
+       -52.4,
+       -62.79,
+       -38.97
+      ]
+     ],
+     [
+      66866,
+      [
+       -68.59,
+       -26.91,
+       -66.11,
+       -22.09
+      ]
+     ],
+     [
+      20215,
+      [
+       -68.61,
+       -55.06,
+       -65.12,
+       -52.66
+      ]
+     ]
+    ]
+   },
+   {
+    "comparacion": "Confederación 1852-61 vs contorno actual (sin Antártida ni islas)",
+    "area_ohm_km2": 1843256,
+    "area_actual_km2": 2780159,
+    "solo_ohm_km2": 86242,
+    "solo_actual_km2": 1023147,
+    "iou": 0.613,
+    "mayores_partes_solo_ohm": [
+     [
+      58192,
+      [
+       -61.67,
+       -25.4,
+       -57.15,
+       -23.07
+      ]
+     ],
+     [
+      25182,
+      [
+       -61.54,
+       -52.45,
+       -57.61,
+       -50.94
+      ]
+     ],
+     [
+      349,
+      [
+       -59.24,
+       -52.5,
+       -58.8,
+       -52.37
+      ]
+     ]
+    ],
+    "mayores_partes_solo_actual": [
+     [
+      933481,
+      [
+       -73.57,
+       -52.4,
+       -56.67,
+       -33.27
+      ]
+     ],
+     [
+      66866,
+      [
+       -68.59,
+       -26.91,
+       -66.11,
+       -22.09
+      ]
+     ],
+     [
+      20215,
+      [
+       -68.61,
+       -55.06,
+       -65.12,
+       -52.66
+      ]
+     ]
+    ]
+   }
+  ],
+  "cliopatria_eba_vs_provincia_actual": {
+   "area_clio_km2": 242578,
+   "solo_clio_km2": 8269,
+   "solo_provincia_actual_km2": 71582,
+   "mayor_parte_solo_provincia_actual": [
+    62550,
+    [
+     -63.39,
+     -39.73,
+     -61.24,
+     -34.39
+    ]
+   ]
+  }
+ }
+}

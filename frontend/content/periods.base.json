@@ -1,0 +1,504 @@
+[
+  {
+    "id": "precolonial",
+    "title": "Antes de la colonización europea",
+    "kind": "span",
+    "shortLabel": "Antes del s. XVI",
+    "start": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Sin fecha de inicio establecida"
+    },
+    "end": {
+      "year": 1500,
+      "precision": "century",
+      "label": "Hasta el siglo XVI (aprox.)"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "No hay geometrías abiertas con rigor académico para este período. Se mostrará con texto y fuentes, no con polígonos, hasta contar con material verificado.",
+    "layerIds": [
+      "presencia-areas-culturales",
+      "control-territorial",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "cultural_presence",
+      "territorial_control"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period",
+        "approximate_boundary"
+      ],
+      "note": "Período sin límites temporales ni espaciales establecidos en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "colonizacion-temprana",
+    "title": "Colonización temprana",
+    "kind": "span",
+    "shortLabel": "Siglos XVI–XVIII",
+    "start": {
+      "year": 1500,
+      "precision": "century",
+      "label": "Siglo XVI (aprox.)"
+    },
+    "end": {
+      "year": 1800,
+      "precision": "century",
+      "label": "Siglo XVIII (aprox.)"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Sin vectores abiertos. Los acontecimientos puntuales (p. ej. fundaciones) solo se incorporarán si cada fecha y cada coordenada se verifican en fuente.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period"
+      ],
+      "note": "Límites del período provisorios; a definir con fuente académica."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "virreinato",
+    "title": "Virreinato del Río de la Plata",
+    "kind": "span",
+    "shortLabel": "1776–1810",
+    "start": {
+      "year": 1776,
+      "precision": "year",
+      "label": "1776"
+    },
+    "end": {
+      "year": 1810,
+      "precision": "year",
+      "label": "1810"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existen mapas de la época como imagen, sin digitalización documentada con licencia confirmada. No se dibujan jurisdicciones sin una fuente que lo respalde.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [
+        "imprecise_period"
+      ],
+      "note": "Fechas de referencia tomadas de los informes preliminares; pendientes de verificación con fuente académica."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "independencia",
+    "title": "Independencia y primeras organizaciones",
+    "kind": "span",
+    "shortLabel": "1810–1860",
+    "start": {
+      "year": 1810,
+      "precision": "year",
+      "label": "1810"
+    },
+    "end": {
+      "year": 1860,
+      "precision": "circa",
+      "label": "c. 1860"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Sin geometrías validadas. Hay mapas de época como imagen con derechos diversos. Los acontecimientos deberán distinguir la fecha del acto de la fecha de aplicación efectiva.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period"
+      ],
+      "note": "El cierre del período es provisorio y depende de la periodización que se adopte."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "corte-1869",
+    "title": "Corte censal 1869",
+    "kind": "snapshot",
+    "shortLabel": "1869",
+    "start": {
+      "year": 1869,
+      "precision": "year",
+      "label": "1869"
+    },
+    "end": {
+      "year": 1869,
+      "precision": "year",
+      "label": "1869"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existe una reconstrucción retrospectiva de divisiones censales (CEUR-CONICET, CC BY 2.5 AR) que se evalúa para este corte. Todavía no está incorporada y, cuando lo esté, se rotulará como división estadística reconstruida, no como jurisdicción ni control efectivo.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "Un corte censal es una fecha de relevamiento, no un cambio histórico en sí."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "corte-1895",
+    "title": "Corte censal 1895",
+    "kind": "snapshot",
+    "shortLabel": "1895",
+    "start": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "end": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existe una reconstrucción retrospectiva de divisiones censales (CEUR-CONICET, CC BY 2.5 AR) que se evalúa para este corte. Todavía no está incorporada y, cuando lo esté, se rotulará como división estadística reconstruida, no como jurisdicción ni control efectivo.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "Un corte censal es una fecha de relevamiento, no un cambio histórico en sí."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "corte-1914",
+    "title": "Corte censal 1914",
+    "kind": "snapshot",
+    "shortLabel": "1914",
+    "start": {
+      "year": 1914,
+      "precision": "year",
+      "label": "1914"
+    },
+    "end": {
+      "year": 1914,
+      "precision": "year",
+      "label": "1914"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existe una reconstrucción retrospectiva de divisiones censales (CEUR-CONICET, CC BY 2.5 AR) que se evalúa para este corte. Todavía no está incorporada y, cuando lo esté, se rotulará como división estadística reconstruida, no como jurisdicción ni control efectivo.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "Un corte censal es una fecha de relevamiento, no un cambio histórico en sí."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "corte-1947",
+    "title": "Corte censal 1947",
+    "kind": "snapshot",
+    "shortLabel": "1947",
+    "start": {
+      "year": 1947,
+      "precision": "year",
+      "label": "1947"
+    },
+    "end": {
+      "year": 1947,
+      "precision": "year",
+      "label": "1947"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existe una reconstrucción retrospectiva de divisiones censales (CEUR-CONICET, CC BY 2.5 AR) que se evalúa para este corte. Todavía no está incorporada y, cuando lo esté, se rotulará como división estadística reconstruida, no como jurisdicción ni control efectivo. Candidato secundario: aún se está validando la muestra.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "Un corte censal es una fecha de relevamiento, no un cambio histórico en sí."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "corte-1960",
+    "title": "Corte censal 1960",
+    "kind": "snapshot",
+    "shortLabel": "1960",
+    "start": {
+      "year": 1960,
+      "precision": "year",
+      "label": "1960"
+    },
+    "end": {
+      "year": 1960,
+      "precision": "year",
+      "label": "1960"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Existe una reconstrucción retrospectiva de divisiones censales (CEUR-CONICET, CC BY 2.5 AR) que se evalúa para este corte. Todavía no está incorporada y, cuando lo esté, se rotulará como división estadística reconstruida, no como jurisdicción ni control efectivo. Candidato secundario: aún se está validando la muestra.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "Un corte censal es una fecha de relevamiento, no un cambio histórico en sí."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "actualidad",
+    "title": "Organización contemporánea",
+    "kind": "present",
+    "shortLabel": "Hoy",
+    "start": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "end": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "La referencia contemporánea se tomaría de las capas oficiales del IGN, cuyos términos están verificados. El archivo todavía no está incorporado.",
+    "layerIds": [
+      "referencia-contemporanea",
+      "jurisdicciones-administrativas"
+    ],
+    "categories": [
+      "administrative_jurisdiction"
+    ],
+    "sourceIds": [
+      "informe-fase1-periodos",
+      "ign-capas-sig"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "low",
+      "kinds": []
+    },
+    "validation": {
+      "status": "pending"
+    }
+  }
+]

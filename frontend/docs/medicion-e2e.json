@@ -1,0 +1,313 @@
+{
+  "results": [
+    {
+      "name": "escritorio: sin errores de consola al cargar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: sin scroll horizontal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: corte 1869 → 291 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "1 ms"
+    },
+    {
+      "name": "escritorio: corte 1895 → 424 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "99 ms"
+    },
+    {
+      "name": "escritorio: corte 1914 → 454 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "93 ms"
+    },
+    {
+      "name": "escritorio: corte 1947 → 482 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "119 ms"
+    },
+    {
+      "name": "escritorio: corte 1960 → 508 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "123 ms"
+    },
+    {
+      "name": "escritorio: corte 1970 → 508 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "118 ms"
+    },
+    {
+      "name": "escritorio: corte 1980 → 519 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "126 ms"
+    },
+    {
+      "name": "escritorio: corte 1991 → 524 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "122 ms"
+    },
+    {
+      "name": "escritorio: corte 2001 → 533 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "120 ms"
+    },
+    {
+      "name": "escritorio: corte 2010 → 527 unidades, trazados válidos, una sola capa",
+      "pass": true,
+      "detail": "117 ms"
+    },
+    {
+      "name": "hit-test 2010 (cada unidad ampliada): ninguna devuelve otra unidad",
+      "pass": true,
+      "detail": "{\"total\":527,\"ok\":527,\"wrong\":[],\"covered\":0,\"noPoint\":0,\"subpixelAtInitialZoom\":30}"
+    },
+    {
+      "name": "hit-test 2010: ≥ 99 % de las unidades devuelven su propio trazado",
+      "pass": true,
+      "detail": "527/527 (sin punto: 0, tapadas por controles: 0; 30 unidades miden < 2 px al zoom inicial)"
+    },
+    {
+      "name": "clic real sobre el mapa selecciona la unidad pulsada",
+      "pass": true,
+      "detail": "Patagonia resto"
+    },
+    {
+      "name": "el resalte coincide con el área representada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: ArrowRight en la línea de tiempo cambia de período",
+      "pass": true,
+      "detail": "Corte censal 1895"
+    },
+    {
+      "name": "teclado: Inicio va al primer período general",
+      "pass": true,
+      "detail": "Antes de la colonización europea"
+    },
+    {
+      "name": "teclado: Fin va a «Organización contemporánea»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: buscar → Tab → Enter abre la ficha de «Islas Malvinas» con sus advertencias",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1947: el sector antártico fuera del encuadre se anuncia (no se oculta en silencio)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1947: el continente ocupa el mapa y cabe en el encuadre (no queda diminuto)",
+      "pass": true,
+      "detail": "{\"fillW\":0.25,\"fillH\":0.8,\"inside\":true}"
+    },
+    {
+      "name": "«Ver todo»: el sector antártico/insular queda completo dentro del mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: sin errores de consola tras toda la sesión",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cambio rápido 1895→1914→1947→1914 con 1895 retrasada: queda 1914 y solo 1914",
+      "pass": true,
+      "detail": "{\"n\":454,\"layers\":[\"division-censal-1914\"],\"title\":\"Corte censal 1914\"}"
+    },
+    {
+      "name": "cambio rápido: sin errores de consola",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fallo de red: se informa el error con «Reintentar» y no se dibuja nada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "reintento: el corte se carga tras restablecerse la red",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: sin errores de consola al cargar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: sin scroll horizontal",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "móvil: un toque sobre el mapa selecciona la unidad",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: «Ver atributos» abre la hoja con la ficha",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: con la hoja abierta el mapa conserva altura útil (≥ 150 px)",
+      "pass": true,
+      "detail": "226 px"
+    },
+    {
+      "name": "móvil: sin errores de consola en toda la sesión",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "carga_inicial_escritorio": {
+      "wallMs": 218,
+      "firstShapesMs": 213,
+      "heapMB": 14.8,
+      "nodes": 1042,
+      "listeners": 177
+    },
+    "tiempo_hasta_corte_ms": {
+      "1869": 1,
+      "1895": 99,
+      "1914": 93,
+      "1947": 119,
+      "1960": 123,
+      "1970": 118,
+      "1980": 126,
+      "1991": 122,
+      "2001": 120,
+      "2010": 117
+    },
+    "memoria_tras_los_diez_cortes": {
+      "heapMB": 111.7,
+      "nodes": 5777,
+      "listeners": 230
+    },
+    "memoria_tras_los_diez_cortes_y_gc": {
+      "heapMB": 28.6,
+      "nodes": 1473,
+      "listeners": 170
+    },
+    "red_geojson_por_corte": [
+      {
+        "f": "1869.geojson",
+        "enc": 175804,
+        "dec": 699502
+      },
+      {
+        "f": "1895.geojson",
+        "enc": 209274,
+        "dec": 859090
+      },
+      {
+        "f": "1914.geojson",
+        "enc": 216027,
+        "dec": 889685
+      },
+      {
+        "f": "1947.geojson",
+        "enc": 283049,
+        "dec": 1113274
+      },
+      {
+        "f": "1960.geojson",
+        "enc": 287163,
+        "dec": 1130293
+      },
+      {
+        "f": "1970.geojson",
+        "enc": 286987,
+        "dec": 1131388
+      },
+      {
+        "f": "1980.geojson",
+        "enc": 288887,
+        "dec": 1140084
+      },
+      {
+        "f": "1991.geojson",
+        "enc": 289963,
+        "dec": 1144194
+      },
+      {
+        "f": "2001.geojson",
+        "enc": 291581,
+        "dec": 1151460
+      },
+      {
+        "f": "2010.geojson",
+        "enc": 291497,
+        "dec": 1149316
+      }
+    ],
+    "hit_test_2010_ampliado": {
+      "total": 527,
+      "ok": 527,
+      "wrong": [],
+      "covered": 0,
+      "noPoint": 0,
+      "subpixelAtInitialZoom": 30
+    },
+    "fluidez_escritorio_2010": {
+      "frames": 191,
+      "meanMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "over50ms": 0,
+      "fps": 60,
+      "hiloPrincipalOcupado": "10 %",
+      "scriptS": 0.1,
+      "layoutS": 0.05,
+      "estiloS": 0.01,
+      "duracionS": 3.2
+    },
+    "carga_inicial_movil_cpu4x_red_lenta": {
+      "wallMs": 2618,
+      "firstShapesMs": 2616,
+      "heapMB": 14.3,
+      "nodes": 1034,
+      "listeners": 189
+    },
+    "tiempo_hasta_corte_movil_ms": {
+      "1895": 1406,
+      "1947": 1797,
+      "2010": 1814
+    },
+    "fluidez_movil_cpu4x_2010": {
+      "frames": 206,
+      "meanMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8,
+      "over50ms": 0,
+      "fps": 60,
+      "hiloPrincipalOcupado": "16 %",
+      "scriptS": 0.2,
+      "layoutS": 0.06,
+      "estiloS": 0.01,
+      "duracionS": 3.5
+    },
+    "memoria_movil": {
+      "heapMB": 57.4,
+      "nodes": 5429,
+      "listeners": 453
+    }
+  }
+}

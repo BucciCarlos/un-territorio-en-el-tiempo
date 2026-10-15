@@ -1,0 +1,744 @@
+{
+  "schemaVersion": "5F-review-1",
+  "generatedOn": "2026-10-14",
+  "provisional": true,
+  "reviewStatus": "en_revision",
+  "validation": {
+    "status": "pending"
+  },
+  "humanReview": {
+    "status": "no_realizada",
+    "approved": false
+  },
+  "contractNote": "Investigación compatible conceptualmente con HistoricalEvent y EditorialEvent 5D. Extensiones 5F explícitas; no es un paquete importable por el frontend. Los estados condicionada y pendiente exigen adaptación futura, no se convierten en solida para pasar un validador.",
+  "sourceCatalog": "timeline-ampliada.review.json#/sources",
+  "records": [
+    {
+      "id": "m01-colonial",
+      "title": "Establecimientos y reclamos coloniales",
+      "fecha": "1764/1811",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m01-colonial-claim",
+          "text": "Las historias oficiales registran establecimiento francés en 1764, presencia británica desde 1765 y establecimiento en 1766, transferencia francesa a España en 1767 y retiro británico de Port Egmont en 1774. La fuente argentina registra retirada de la guarnición española en 1811. Los efectos jurídicos y la continuidad de los títulos son discutidos.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-ar-historia",
+              "locator": "pasajes sobre 1764–1774, 1811, Jewett 1820, Comandancia 1829 y enero de 1833",
+              "soporta": "Las historias oficiales registran establecimiento francés en 1764, presencia británica desde 1765 y establecimiento en 1766, transferencia francesa a España en 1767 y retiro británico de Port Egmont en 1774. La fuente argentina registra retirada de la guarnición española en 1811. Los efectos jurídicos y la continuidad de los títulos son discutidos.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "malvinas-uk-historia",
+              "locator": "párrafos de posesión en 1765 y expulsión de guarnición en 1833",
+              "soporta": "Las historias oficiales registran establecimiento francés en 1764, presencia británica desde 1765 y establecimiento en 1766, transferencia francesa a España en 1767 y retiro británico de Port Egmont en 1774. La fuente argentina registra retirada de la guarnición española en 1811. Los efectos jurídicos y la continuidad de los títulos son discutidos.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "A",
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m02-interpretaciones",
+      "title": "No confundir un antecedente con un título aceptado",
+      "fecha": null,
+      "tipoAfirmacion": "posiciones_atribuidas",
+      "claims": [
+        {
+          "id": "m02-interpretaciones-claim",
+          "text": "Argentina fundamenta su posición en antecedentes españoles y sucesión de derechos. Reino Unido sostiene que la posesión británica del siglo XVIII no fue abandonada jurídicamente. Los relatos oficiales acreditan esas posiciones; no resuelven su validez frente a la otra parte.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-ar-historia",
+              "locator": "pasajes sobre 1764–1774, 1811, Jewett 1820, Comandancia 1829 y enero de 1833",
+              "soporta": "Argentina fundamenta su posición en antecedentes españoles y sucesión de derechos. Reino Unido sostiene que la posesión británica del siglo XVIII no fue abandonada jurídicamente. Los relatos oficiales acreditan esas posiciones; no resuelven su validez frente a la otra parte.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "malvinas-uk-historia",
+              "locator": "párrafos de posesión en 1765 y expulsión de guarnición en 1833",
+              "soporta": "Argentina fundamenta su posición en antecedentes españoles y sucesión de derechos. Reino Unido sostiene que la posesión británica del siglo XVIII no fue abandonada jurídicamente. Los relatos oficiales acreditan esas posiciones; no resuelven su validez frente a la otra parte.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m03-1820",
+      "title": "Jewett y las acciones rioplatenses",
+      "fecha": "1820",
+      "tipoAfirmacion": "posicion_argentina_sobre_hecho_historico",
+      "claims": [
+        {
+          "id": "m03-1820-claim",
+          "text": "La Cancillería argentina describe una toma de posesión de David Jewett en nombre de las Provincias Unidas en Puerto Soledad en 1820. Su alcance, recepción y consecuencias deben cotejarse con documentos de época y otras interpretaciones.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-ar-historia",
+              "locator": "pasajes sobre 1764–1774, 1811, Jewett 1820, Comandancia 1829 y enero de 1833",
+              "soporta": "La Cancillería argentina describe una toma de posesión de David Jewett en nombre de las Provincias Unidas en Puerto Soledad en 1820. Su alcance, recepción y consecuencias deben cotejarse con documentos de época y otras interpretaciones.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m04-vernet",
+      "title": "La Comandancia y Vernet",
+      "fecha": "1829-06-10",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m04-vernet-claim",
+          "text": "La descripción del fondo Luis Vernet del AGN sitúa la creación de la Comandancia Política y Militar el 10 de junio de 1829, encabezada por Vernet. Deben separarse jurisdicción del decreto, administración del asentamiento y reclamación británica.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "vernet",
+              "locator": "apartado Luis Vernet: creación de Comandancia el 10/6/1829",
+              "soporta": "La descripción del fondo Luis Vernet del AGN sitúa la creación de la Comandancia Política y Militar el 10 de junio de 1829, encabezada por Vernet. Deben separarse jurisdicción del decreto, administración del asentamiento y reclamación británica.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "malvinas-ar-historia",
+              "locator": "pasajes sobre 1764–1774, 1811, Jewett 1820, Comandancia 1829 y enero de 1833",
+              "soporta": "La descripción del fondo Luis Vernet del AGN sitúa la creación de la Comandancia Política y Militar el 10 de junio de 1829, encabezada por Vernet. Deben separarse jurisdicción del decreto, administración del asentamiento y reclamación británica.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "A",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m05-1833",
+      "title": "Desplazamiento de las autoridades",
+      "fecha": "1833-01-03",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m05-1833-claim",
+          "text": "Las dos posiciones oficiales reconocen que fuerzas británicas exigieron la salida de la guarnición rioplatense en 1833, aunque difieren en la legitimidad del acto. La formulación común de trabajo es desplazamiento de autoridades y guarnición; no expulsión de toda la población civil.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-ar-historia",
+              "locator": "pasajes sobre 1764–1774, 1811, Jewett 1820, Comandancia 1829 y enero de 1833",
+              "soporta": "Las dos posiciones oficiales reconocen que fuerzas británicas exigieron la salida de la guarnición rioplatense en 1833, aunque difieren en la legitimidad del acto. La formulación común de trabajo es desplazamiento de autoridades y guarnición; no expulsión de toda la población civil.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "malvinas-uk-historia",
+              "locator": "párrafos de posesión en 1765 y expulsión de guarnición en 1833",
+              "soporta": "Las dos posiciones oficiales reconocen que fuerzas británicas exigieron la salida de la guarnición rioplatense en 1833, aunque difieren en la legitimidad del acto. La formulación común de trabajo es desplazamiento de autoridades y guarnición; no expulsión de toda la población civil.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h26-malvinas-1833"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m06-poblacion",
+      "title": "Población de 1833: controversia pendiente",
+      "fecha": null,
+      "tipoAfirmacion": "controversia_documental",
+      "claims": [
+        {
+          "id": "m06-poblacion-claim",
+          "text": "Una declaración argentina de 2026 afirma desalojo de autoridades y población; el texto británico de 2012 niega expulsión de civiles. El estudio de Quisbert señala límites de acceso a documentación y una referencia al 2 de enero. Hay que distinguir llegada de buques, exigencia de retiro, salida y permanencia de habitantes, sin resolver por conteo de fuentes dependientes.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-ar-2026",
+              "locator": "primeros tres párrafos: mantenimiento del reclamo y posición sobre negociación",
+              "soporta": "Una declaración argentina de 2026 afirma desalojo de autoridades y población; el texto británico de 2012 niega expulsión de civiles. El estudio de Quisbert señala límites de acceso a documentación y una referencia al 2 de enero. Hay que distinguir llegada de buques, exigencia de retiro, salida y permanencia de habitantes, sin resolver por conteo de fuentes dependientes.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "malvinas-uk-historia",
+              "locator": "párrafos de posesión en 1765 y expulsión de guarnición en 1833",
+              "soporta": "Una declaración argentina de 2026 afirma desalojo de autoridades y población; el texto británico de 2012 niega expulsión de civiles. El estudio de Quisbert señala límites de acceso a documentación y una referencia al 2 de enero. Hay que distinguir llegada de buques, exigencia de retiro, salida y permanencia de habitantes, sin resolver por conteo de fuentes dependientes.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "malvinas-academia",
+              "locator": "pp. 200–201 y 212: nota de 14/6/1833 y retorno a negociaciones",
+              "soporta": "Una declaración argentina de 2026 afirma desalojo de autoridades y población; el texto británico de 2012 niega expulsión de civiles. El estudio de Quisbert señala límites de acceso a documentación y una referencia al 2 de enero. Hay que distinguir llegada de buques, exigencia de retiro, salida y permanencia de habitantes, sin resolver por conteo de fuentes dependientes.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h26-malvinas-1833"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m07-onu",
+      "title": "Una resolución reconoce la disputa",
+      "fecha": "1965-12-16",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m07-onu-claim",
+          "text": "La Resolución 2065 (XX) reconoce la existencia de una disputa, invita a negociar pacíficamente y manda considerar intereses de la población. No es una sentencia que adjudique las islas ni una modificación del control administrativo.",
+          "estado": "corroborado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-2065",
+              "locator": "preámbulo y párrafos operativos 1–2",
+              "soporta": "La Resolución 2065 (XX) reconoce la existencia de una disputa, invita a negociar pacíficamente y manda considerar intereses de la población. No es una sentencia que adjudique las islas ni una modificación del control administrativo.",
+              "lectura": "texto_completo"
+            },
+            {
+              "sourceId": "malvinas-2065-onu",
+              "locator": "número de resolución y fecha de votación 1965-12-16",
+              "soporta": "La Resolución 2065 (XX) reconoce la existencia de una disputa, invita a negociar pacíficamente y manda considerar intereses de la población. No es una sentencia que adjudique las islas ni una modificación del control administrativo.",
+              "lectura": "ficha"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h37-onu"
+      ],
+      "estado": "corroborado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D",
+          "C"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m08-comunicaciones",
+      "title": "Comunicaciones sin renuncia a posiciones",
+      "fecha": "1971",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m08-comunicaciones-claim",
+          "text": "La Declaración Conjunta del 1 de julio de 1971 y las notas de aprobación del 5 de agosto facilitaron comunicaciones y movimientos entre islas y continente bajo una reserva recíproca de posiciones soberanas. Esas actividades no deben convertirse en una transferencia de soberanía o control general.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-1971",
+              "locator": "Declaración Conjunta 1/7/1971 y notas de 5/8/1971, fórmula de reserva y medidas prácticas",
+              "soporta": "La Declaración Conjunta del 1 de julio de 1971 y las notas de aprobación del 5 de agosto facilitaron comunicaciones y movimientos entre islas y continente bajo una reserva recíproca de posiciones soberanas. Esas actividades no deben convertirse en una transferencia de soberanía o control general.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m09-inicio",
+      "title": "Comienza la guerra",
+      "fecha": "1982-04-02",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m09-inicio-claim",
+          "text": "Fuerzas argentinas ocuparon las islas por decisión de la dictadura. El gobierno británico organizó una fuerza expedicionaria. Debe distinguirse el régimen argentino, el gobierno británico, los mandos militares y las personas que combatieron o vivieron bajo ocupación.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "Fuerzas argentinas ocuparon las islas por decisión de la dictadura. El gobierno británico organizó una fuerza expedicionaria. Debe distinguirse el régimen argentino, el gobierno británico, los mandos militares y las personas que combatieron o vivieron bajo ocupación.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "galtieri",
+              "locator": "cargo de facto; mandato 22/12/1981–18/6/1982",
+              "soporta": "Fuerzas argentinas ocuparon las islas por decisión de la dictadura. El gobierno británico organizó una fuerza expedicionaria. Debe distinguirse el régimen argentino, el gobierno británico, los mandos militares y las personas que combatieron o vivieron bajo ocupación.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m10-502",
+      "title": "El Consejo de Seguridad exige cese y retirada",
+      "fecha": "1982-04-03",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m10-502-claim",
+          "text": "La Resolución 502 exige cesación inmediata de hostilidades y retirada de las fuerzas argentinas, y exhorta a una solución diplomática. No adjudica soberanía. Se leyó la transcripción completa de IRI; falta cotejo con el original ONU.",
+          "estado": "corroborado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-502",
+              "locator": "p. 1, preámbulo y párrafos operativos 1–3",
+              "soporta": "La Resolución 502 exige cesación inmediata de hostilidades y retirada de las fuerzas argentinas, y exhorta a una solución diplomática. No adjudica soberanía. Se leyó la transcripción completa de IRI; falta cotejo con el original ONU.",
+              "lectura": "texto_completo"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "estado": "corroborado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m11-mar",
+      "title": "La guerra naval y aérea",
+      "fecha": "1982-05",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m11-mar-claim",
+          "text": "El ARA General Belgrano se hundió el 2 de mayo tras ser atacado por el HMS Conqueror. El Sheffield recibió un ataque argentino el 4 de mayo. No se identifica automáticamente fecha del ataque con fecha del hundimiento de este último ni se deducen rutas de aproximación.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "armada-mayo",
+              "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+              "soporta": "El ARA General Belgrano se hundió el 2 de mayo tras ser atacado por el HMS Conqueror. El Sheffield recibió un ataque argentino el 4 de mayo. No se identifica automáticamente fecha del ataque con fecha del hundimiento de este último ni se deducen rutas de aproximación.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D",
+          "E"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m12-tierra",
+      "title": "Desembarco y combates terrestres",
+      "fecha": "1982-05/1982-06",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m12-tierra-claim",
+          "text": "El desembarco británico en San Carlos el 21 de mayo fue seguido por los combates de Darwin / Goose Green del 28–29 de mayo y por la presión sobre las posiciones próximas a la capital. Son episodios documentados en el relato del National Army Museum, que requiere contraste con documentación y testimonios argentinos.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "El desembarco británico en San Carlos el 21 de mayo fue seguido por los combates de Darwin / Goose Green del 28–29 de mayo y por la presión sobre las posiciones próximas a la capital. Son episodios documentados en el relato del National Army Museum, que requiere contraste con documentación y testimonios argentinos.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m13-rendicion",
+      "title": "Rendición en la capital de las islas",
+      "fecha": "1982-06-14",
+      "tipoAfirmacion": "hecho_documentado",
+      "claims": [
+        {
+          "id": "m13-rendicion-claim",
+          "text": "La rendición de Menéndez ante las fuerzas británicas en Puerto Argentino / Stanley terminó los combates principales en las islas el 14 de junio. La fecha no resuelve la soberanía ni debe convertirse en una paz diplomática formal o final universal de toda operación en el Atlántico Sur.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "La rendición de Menéndez ante las fuerzas británicas en Puerto Argentino / Stanley terminó los combates principales en las islas el 14 de junio. La fecha no resuelve la soberanía ni debe convertirse en una paz diplomática formal o final universal de toda operación en el Atlántico Sur.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m14-posguerra",
+      "title": "La controversia después de la guerra",
+      "fecha": "1982/1990",
+      "tipoAfirmacion": "linea_de_investigacion",
+      "claims": [
+        {
+          "id": "m14-posguerra-claim",
+          "text": "La investigación académica registra el regreso del problema a la negociación en resoluciones de posguerra. Se localizó la Declaración de Madrid de 1989, pero sus cláusulas y la restauración de relaciones de 1990 requieren lectura primaria antes de incorporarlas a una ficha cerrada.",
+          "estado": "pendiente",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-academia",
+              "locator": "pp. 200–201 y 212: nota de 14/6/1833 y retorno a negociaciones",
+              "soporta": "La investigación académica registra el regreso del problema a la negociación en resoluciones de posguerra. Se localizó la Declaración de Madrid de 1989, pero sus cláusulas y la restauración de relaciones de 1990 requieren lectura primaria antes de incorporarlas a una ficha cerrada.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "madrid-1989",
+              "locator": "cabecera y fecha",
+              "soporta": "La investigación académica registra el regreso del problema a la negociación en resoluciones de posguerra. Se localizó la Declaración de Madrid de 1989, pero sus cláusulas y la restauración de relaciones de 1990 requieren lectura primaria antes de incorporarlas a una ficha cerrada.",
+              "lectura": "ficha"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "pendiente",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    },
+    {
+      "id": "m15-actualidad",
+      "title": "Administración efectiva y posiciones contemporáneas",
+      "fecha": "2026-10-14",
+      "tipoAfirmacion": "estado_de_consulta",
+      "claims": [
+        {
+          "id": "m15-actualidad-claim",
+          "text": "El Reino Unido administra efectivamente las islas y sostiene su soberanía y la autodeterminación de los isleños. Argentina mantiene su reclamo y pide negociación bilateral. La ONU las incluye en la lista de Territorios No Autónomos con Reino Unido como potencia administradora. Estos tres planos se presentan separados; ninguna legislación interna prueba por sí sola aceptación internacional.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-uk-2026",
+              "locator": "The status of the Falkland Islands; fecha de consulta 14/10/2026",
+              "soporta": "El Reino Unido administra efectivamente las islas y sostiene su soberanía y la autodeterminación de los isleños. Argentina mantiene su reclamo y pide negociación bilateral. La ONU las incluye en la lista de Territorios No Autónomos con Reino Unido como potencia administradora. Estos tres planos se presentan separados; ninguna legislación interna prueba por sí sola aceptación internacional.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "malvinas-ar-2026",
+              "locator": "primeros tres párrafos: mantenimiento del reclamo y posición sobre negociación",
+              "soporta": "El Reino Unido administra efectivamente las islas y sostiene su soberanía y la autodeterminación de los isleños. Argentina mantiene su reclamo y pide negociación bilateral. La ONU las incluye en la lista de Territorios No Autónomos con Reino Unido como potencia administradora. Estos tres planos se presentan separados; ninguna legislación interna prueba por sí sola aceptación internacional.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "malvinas-onu-estatus",
+              "locator": "Incluido en la lista; Potencia administradora; Medida conexa",
+              "soporta": "El Reino Unido administra efectivamente las islas y sostiene su soberanía y la autodeterminación de los isleños. Argentina mantiene su reclamo y pide negociación bilateral. La ONU las incluye en la lista de Territorios No Autónomos con Reino Unido como potencia administradora. Estos tres planos se presentan separados; ninguna legislación interna prueba por sí sola aceptación internacional.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "eventIds": [],
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "location": {
+        "status": "unlocated",
+        "reason": "Lugar nombrado, sin punto ni superficie de control acreditados en esta investigación."
+      },
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      }
+    }
+  ],
+  "authorityIds": [
+    "a-vernet",
+    "a-balcarce-ba",
+    "a-junta-1982",
+    "a-galtieri",
+    "a-menendez",
+    "a-thatcher"
+  ],
+  "battleIds": [
+    "b-belgrano",
+    "b-san-carlos",
+    "b-darwin"
+  ],
+  "editorialPlanes": {
+    "argentina": "Reclamo, fundamentos y objetivo diplomático atribuidos a documentos argentinos.",
+    "reinoUnido": "Posición de soberanía y autodeterminación atribuida a su gobierno.",
+    "administracionEfectiva": "Administración británica actual; episodio de control argentino en 1982 separado de soberanía.",
+    "onu": "Marco de descolonización y negociación; no adjudicación de títulos.",
+    "habitantes": "Incluir experiencias y preferencias sin adjudicar automáticamente la disputa; faltan fuentes directas y diversidad de testimonios."
+  },
+  "pendientesDocumentales": [
+    "Expedientes coloniales de 1764–1774 y retiro de 1811",
+    "Jewett, decreto 1829 y reemplazos de Vernet",
+    "Registros de población y protestas 1833–1850",
+    "Resoluciones 3160 (XXVIII), 31/49 y 37/9: cotejar originales; transcripción IRI de 37/9 contiene errores en fechas de antecedentes, no adoptarla sin cotejo",
+    "Notas de 1971; Declaraciones de Madrid 1989–1990",
+    "Rattenbach, archivos operativos, rendición, testimonios de conscriptos, profesionales, mujeres y civiles",
+    "Administración local contemporánea y revisión a fecha de eventual publicación"
+  ],
+  "incidents": [
+    {
+      "id": "I-06",
+      "tipo": "controversia",
+      "sourceIds": [
+        "malvinas-ar-2026",
+        "malvinas-uk-historia",
+        "malvinas-academia"
+      ],
+      "problema": "Población civil y secuencia 2/3 de enero de 1833.",
+      "decision": "Distinguir posiciones y momentos; no afirmar expulsión total ni ausencia total de desplazamiento sin registros nominales y documentos contrastados."
+    },
+    {
+      "id": "I-07",
+      "tipo": "acceso_limitado",
+      "sourceIds": [
+        "malvinas-2065",
+        "malvinas-502",
+        "malvinas-onu-estatus"
+      ],
+      "problema": "Originales ONU devolvieron 403 y página de descolonización desafío JavaScript.",
+      "decision": "Textos primarios leídos en transcripción IRI; ficha/estatus indexados con lectura declarada. Cotejo final pendiente."
+    },
+    {
+      "id": "I-10",
+      "tipo": "posicion_no_equivale_a_trayectoria",
+      "sourceIds": [
+        "armada-mayo"
+      ],
+      "problema": "Efeméride no informa datum ni error del punto del Belgrano; comprime ataque y hundimiento del Sheffield.",
+      "decision": "Un candidato angular retenido, ninguna ubicación WGS84 documentada ni ruta militar. Solo ataque del Sheffield el 4/5."
+    }
+  ]
+}

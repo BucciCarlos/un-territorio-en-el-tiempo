@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contarcondatos2.invalid/editorial.v2.schema.json",
+  "title": "Contrato editorial v2 propuesto (Fase 5C) — forma estática de eventos, períodos, fuentes y paquete de exclusiones",
+  "description": "Equivalente en JSON Schema de editorial.v2.types.ts (las enumeraciones se comparan con scripts/verify_contract.py). Las reglas entre campos están en validateEditorialV2.ts. No forma parte del frontend.",
+  "$defs": {
+    "EstadoFecha": {"enum": ["verificada_primaria", "verificada_transcripcion", "verificada_academica", "verificada_institucional", "solo_secundaria", "discrepancia_entre_fuentes", "no_encontrada", "no_aplica"]},
+    "Lectura": {"enum": ["texto_completo", "parcial", "resumen", "resumen_herramienta", "solo_cita"]},
+    "RolFuente": {"enum": ["texto_primario", "apoyo_academico", "metadato_institucional", "contexto", "contraste", "autoria_indigena", "autoria_indigena_mediada"]},
+    "AutoriaFuente": {"enum": ["estado", "academica", "institucional", "autoria_indigena", "autoria_indigena_mediada", "mixta"]},
+    "TipoIncidencia": {"enum": ["discrepancia_de_fechas", "variante_de_texto", "denominacion", "alcance", "falta_de_fuente", "licencia", "sensibilidad"]},
+    "EstadoIncidencia": {"enum": ["aparente_resuelta", "real", "abierta"]},
+    "EstadoConsulta": {"enum": ["no_iniciada", "planificada", "en_curso", "realizada"]},
+    "Faceta": {"enum": ["acto", "promulgacion", "publicacion", "vigencia", "implementacion"]},
+    "FechaIso": {"type": ["string", "null"], "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?$"},
+    "AlternativaFecha": {
+      "type": "object", "additionalProperties": false, "required": ["fecha", "fuente", "base"],
+      "properties": {"fecha": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?(/[0-9]{4})?$"}, "fuente": {"type": "string", "minLength": 1}, "base": {"type": "string", "minLength": 5}}
+    },
+    "DateFacetV2": {
+      "type": "object", "additionalProperties": false, "required": ["fecha", "tipo", "estado"],
+      "properties": {
+        "fecha": {"$ref": "#/$defs/FechaIso"},
+        "tipo": {"type": "string", "minLength": 3},
+        "estado": {"$ref": "#/$defs/EstadoFecha"},
+        "fuente": {"type": "string", "minLength": 1},
+        "hito": {"type": "string", "minLength": 3},
+        "alternativas": {"type": "array", "items": {"$ref": "#/$defs/AlternativaFecha"}},
+        "extremos": {"enum": ["documentados", "convencion_bibliografica", "divergentes"]},
+        "nota": {"type": "string"}
+      }
+    },
+    "HitoFecha": {
+      "type": "object", "additionalProperties": false, "required": ["faceta", "fecha", "tipo", "estado"],
+      "properties": {
+        "faceta": {"$ref": "#/$defs/Faceta"},
+        "fecha": {"$ref": "#/$defs/FechaIso"}, "tipo": {"type": "string"}, "estado": {"$ref": "#/$defs/EstadoFecha"},
+        "fuente": {"type": "string"}, "hito": {"type": "string"}, "alternativas": {"type": "array", "items": {"$ref": "#/$defs/AlternativaFecha"}},
+        "extremos": {"enum": ["documentados", "convencion_bibliografica", "divergentes"]}, "nota": {"type": "string"}
+      }
+    },
+    "SourceLinkV2": {
+      "type": "object", "additionalProperties": false, "required": ["sourceId", "locator", "soporta", "lectura", "rol"],
+      "properties": {
+        "sourceId": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 3},
+        "soporta": {"type": "string", "minLength": 5},
+        "lectura": {"$ref": "#/$defs/Lectura"},
+        "rol": {"$ref": "#/$defs/RolFuente"}
+      }
+    },
+    "LicenseInfo": {
+      "type": "object", "required": ["name", "status"],
+      "properties": {"name": {"type": "string", "minLength": 1}, "status": {"enum": ["verified", "pending", "restricted"]}, "url": {"type": "string"}, "attribution": {"type": "string"}, "conditions": {"type": "array", "items": {"type": "string"}}}
+    },
+    "SourceEditorialV2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cita", "lectura", "lecturaDetalle", "autoria", "grupoIndependencia", "licenciaObra", "usoEnAtlas", "canalDeAcceso"],
+      "properties": {
+        "cita": {"type": "string", "minLength": 5},
+        "lectura": {"$ref": "#/$defs/Lectura"},
+        "lecturaDetalle": {"type": "string", "minLength": 5},
+        "autoria": {"$ref": "#/$defs/AutoriaFuente"},
+        "grupoIndependencia": {"type": "string", "minLength": 1},
+        "licenciaObra": {"$ref": "#/$defs/LicenseInfo"},
+        "usoEnAtlas": {"enum": ["solo_cita", "texto_reproducido", "datos_reutilizados"]},
+        "canalDeAcceso": {"enum": ["texto_local", "html_local", "resumen_herramienta", "solo_registro"]},
+        "usadaEnEjemplos": {"type": "boolean"}
+      }
+    },
+    "Corroboracion": {
+      "type": "object", "additionalProperties": false, "required": ["grado", "base", "reservas"],
+      "properties": {"grado": {"enum": ["corroborado", "condicionado"]}, "base": {"type": "string", "minLength": 20}, "reservas": {"type": "array", "items": {"type": "string", "minLength": 5}}}
+    },
+    "Incidencia": {
+      "type": "object", "additionalProperties": false, "required": ["id", "tipo", "estado", "resumen", "fuentes", "bloqueaCorroboracion"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}, "tipo": {"$ref": "#/$defs/TipoIncidencia"}, "estado": {"$ref": "#/$defs/EstadoIncidencia"},
+        "resumen": {"type": "string", "minLength": 10}, "fuentes": {"type": "array", "items": {"type": "string"}}, "bloqueaCorroboracion": {"type": "boolean"},
+        "decision": {"type": "string", "pattern": "^D-[0-9]{2}$"}
+      }
+    },
+    "Sensibilidad": {
+      "type": "object", "additionalProperties": false, "required": ["contenidoIndigena", "consulta", "notasTerminologia"],
+      "properties": {
+        "contenidoIndigena": {"type": "boolean"},
+        "consulta": {
+          "type": "object", "additionalProperties": false, "required": ["estado"],
+          "properties": {
+            "estado": {"$ref": "#/$defs/EstadoConsulta"},
+            "registro": {"type": "object", "additionalProperties": false, "required": ["quien", "cuando", "referencia"], "properties": {"quien": {"type": "string", "minLength": 3}, "cuando": {"type": "string", "minLength": 4}, "referencia": {"type": "string", "minLength": 3}}}
+          }
+        },
+        "notasTerminologia": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "LugarNombrado": {
+      "type": "object", "additionalProperties": false, "required": ["nombre", "funcion", "coordenadasPendientes", "requisitoParaUbicar"],
+      "properties": {
+        "nombre": {"type": "string", "minLength": 2},
+        "funcion": {"enum": ["firma", "sesion", "sitio_del_hecho", "region", "caso_de_estudio"]},
+        "coordenadasPendientes": {"const": true},
+        "requisitoParaUbicar": {"type": "string", "minLength": 10}
+      }
+    },
+    "UbicacionV2": {
+      "type": "object", "additionalProperties": false, "required": ["estado", "coordenadas"],
+      "properties": {
+        "estado": {"type": "string"}, "lugarDocumentado": {"type": "string"}, "coordenadas": {"type": "null"}, "requisitoParaUbicar": {"type": "string"},
+        "lugares": {"type": "array", "items": {"$ref": "#/$defs/LugarNombrado"}}
+      }
+    },
+    "DetalleIncertidumbre": {
+      "type": "object", "additionalProperties": false, "required": ["tipo", "nota"],
+      "properties": {"tipo": {"enum": ["lectura_limitada", "discrepancia_de_fechas", "fuente_indirecta"]}, "nota": {"type": "string", "minLength": 10}}
+    },
+    "EventEditorialV2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["estado", "motivoEstado", "categoriaHecho", "explicacionAmpliada", "actores", "fechas", "fuentePrincipal", "fuentes", "tipoEvidencia", "ubicacion", "asociacionConCapas", "queNoPermiteConcluir", "revisionHumana", "corroboracion", "incidencias", "sensibilidad", "detalleIncertidumbre"],
+      "properties": {
+        "estado": {"enum": ["solida", "condicionada"]},
+        "motivoEstado": {"type": "string", "minLength": 20},
+        "categoriaHecho": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9_]+$"}},
+        "explicacionAmpliada": {"type": "string", "minLength": 100},
+        "actores": {"type": "array", "items": {"type": "string", "minLength": 3}},
+        "fechas": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "#/$defs/DateFacetV2"}},
+        "hitos": {"type": "array", "items": {"$ref": "#/$defs/HitoFecha"}},
+        "fuentePrincipal": {"type": "object", "additionalProperties": false, "required": ["sourceId", "locator"], "properties": {"sourceId": {"type": "string"}, "locator": {"type": "string", "minLength": 3}}},
+        "fuentes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/SourceLinkV2"}},
+        "fuentesComplementarias": {"type": "array", "items": {"type": "object"}},
+        "tipoEvidencia": {"type": "object", "additionalProperties": false, "required": ["nivel", "lectura"], "properties": {"nivel": {"type": "string"}, "lectura": {"$ref": "#/$defs/Lectura"}}},
+        "ubicacion": {"$ref": "#/$defs/UbicacionV2"},
+        "asociacionConCapas": {"type": "string", "minLength": 20},
+        "queNoPermiteConcluir": {"type": "string", "minLength": 20},
+        "revisionHumana": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 5}},
+        "corroboracion": {"$ref": "#/$defs/Corroboracion"},
+        "incidencias": {"type": "array", "items": {"$ref": "#/$defs/Incidencia"}},
+        "sensibilidad": {"$ref": "#/$defs/Sensibilidad"},
+        "detalleIncertidumbre": {"type": "array", "items": {"$ref": "#/$defs/DetalleIncertidumbre"}}
+      }
+    },
+    "EventV2": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "title", "actDate", "nature", "periodIds", "category", "summary", "uncertainty", "location", "sourceIds", "license", "validation", "grandPeriodId", "provisional", "reviewStatus", "cartographicRelation", "editorial"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "title": {"type": "string", "minLength": 5},
+        "actDate": {"type": "object", "required": ["year", "precision", "label"], "properties": {"year": {"type": ["integer", "null"]}, "month": {"type": "integer"}, "day": {"type": "integer"}, "precision": {"enum": ["exact", "year", "decade", "century", "circa", "unknown"]}, "label": {"type": "string", "minLength": 4}}},
+        "effectDate": {"type": "object"},
+        "nature": {"enum": ["legal_act", "treaty", "foundation", "military", "political", "other"]},
+        "periodIds": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "category": {"const": "point_event"},
+        "summary": {"type": "string", "minLength": 40, "maxLength": 360},
+        "uncertainty": {"type": "object"},
+        "location": {"type": "object", "additionalProperties": false, "required": ["status", "reason"], "properties": {"status": {"const": "unlocated"}, "reason": {"type": "string", "minLength": 15}}},
+        "sourceIds": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "license": {"$ref": "#/$defs/LicenseInfo"},
+        "validation": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["pending", "in_review"]}}},
+        "grandPeriodId": {"type": "string", "pattern": "^gp-[1-7]$"},
+        "provisional": {"const": true},
+        "reviewStatus": {"const": "en_revision"},
+        "cartographicRelation": {"type": "object", "required": ["status", "reason"], "properties": {"status": {"const": "none"}, "reason": {"type": "string", "minLength": 20}}},
+        "editorial": {"$ref": "#/$defs/EventEditorialV2"}
+      }
+    },
+    "SeccionNarrativa": {
+      "type": "object", "additionalProperties": false, "required": ["parrafos", "fuentes", "estado"],
+      "properties": {"parrafos": {"type": "array", "items": {"type": "string", "minLength": 20}}, "fuentes": {"type": "array", "items": {"$ref": "#/$defs/SourceLinkV2"}}, "estado": {"enum": ["pending", "drafted", "validated"]}}
+    },
+    "PeriodExtrasV2": {
+      "type": "object", "required": ["narrative", "narrativa", "eventIds", "summary", "summaryStatus", "sourceIds", "validation"],
+      "properties": {
+        "narrative": {"type": "object", "additionalProperties": false, "required": ["contexto", "queMuestraLaFuente", "queNoPermiteConcluir"], "properties": {"contexto": {"type": ["string", "null"]}, "queMuestraLaFuente": {"type": "string", "minLength": 20}, "queNoPermiteConcluir": {"type": "string", "minLength": 20}}},
+        "narrativa": {
+          "type": "object", "additionalProperties": false, "required": ["contexto", "queMuestraLaFuente", "queNoPermiteConcluir"],
+          "properties": {"contexto": {"oneOf": [{"$ref": "#/$defs/SeccionNarrativa"}, {"type": "null"}]}, "queMuestraLaFuente": {"$ref": "#/$defs/SeccionNarrativa"}, "queNoPermiteConcluir": {"$ref": "#/$defs/SeccionNarrativa"}}
+        },
+        "eventIds": {"type": "array", "items": {"type": "string"}},
+        "summary": {"type": "string", "maxLength": 360},
+        "validation": {"type": "object", "properties": {"status": {"enum": ["pending", "in_review"]}}}
+      }
+    },
+    "ExcludedV2": {
+      "type": "object", "required": ["note", "conditioned", "excludedCandidates"],
+      "properties": {
+        "note": {"type": "string"},
+        "conditioned": {"type": "array", "items": {"type": "object", "required": ["id", "title", "date", "motivo"], "properties": {"faltante": {"type": "array", "items": {"type": "string"}}}}},
+        "excludedCandidates": {"type": "array", "items": {"type": "object", "required": ["title", "motivo"]}}
+      }
+    }
+  }
+}

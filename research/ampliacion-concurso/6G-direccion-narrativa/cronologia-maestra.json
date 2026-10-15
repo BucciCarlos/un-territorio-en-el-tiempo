@@ -1,0 +1,2289 @@
+{
+  "schemaVersion": "6G-master-1",
+  "project": "Un territorio en el tiempo: cómo se formó la Argentina",
+  "asOf": "2026-10-15",
+  "editorialStatus": "propuesta_en_revision_humana",
+  "publicationEligible": false,
+  "publicationApproved": false,
+  "design": {
+    "masterSceneCount": 20,
+    "malvinasNestedSceneCount": 10,
+    "culturalLayer": {
+      "id": "hitos-culturales",
+      "defaultEnabled": false,
+      "publicationEligible": false
+    },
+    "mapRule": "Solo encuadres basados en lugares documentados; sin geometría histórica inferida ni coordenadas nuevas.",
+    "contemporaryReferenceRule": "Todo contorno actual se rotula como referencia contemporánea y nunca como frontera histórica."
+  },
+  "chapters": [
+    {
+      "id": "cap-1",
+      "title": "Antes de una sola frontera",
+      "period": "precolombino",
+      "sceneIds": [
+        "s01"
+      ]
+    },
+    {
+      "id": "cap-2",
+      "title": "Fundar, trasladar, organizar",
+      "period": "colonial",
+      "sceneIds": [
+        "s02",
+        "s03",
+        "s04",
+        "s05"
+      ]
+    },
+    {
+      "id": "cap-3",
+      "title": "Una revolución sin mapa fijo",
+      "period": "revolucion-independencia",
+      "sceneIds": [
+        "s06",
+        "s07",
+        "s08",
+        "s09"
+      ]
+    },
+    {
+      "id": "cap-4",
+      "title": "Provincias, pactos y dos organizaciones",
+      "period": "guerras-civiles-organizacion",
+      "sceneIds": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "id": "cap-5",
+      "title": "El Estado extiende su jurisdicción",
+      "period": "consolidacion-siglo-xix",
+      "sceneIds": [
+        "s13",
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "id": "cap-6",
+      "title": "Territorios que cambian de estatuto",
+      "period": "siglo-xx-actualidad",
+      "sceneIds": [
+        "s16",
+        "s17"
+      ]
+    },
+    {
+      "id": "cap-7",
+      "title": "Malvinas: historia, territorio y soberanía",
+      "period": "malvinas",
+      "sceneIds": [
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "nestedSceneIds": [
+        "malvinas-01",
+        "malvinas-02",
+        "malvinas-03",
+        "malvinas-04",
+        "malvinas-05",
+        "malvinas-06",
+        "malvinas-07",
+        "malvinas-08",
+        "malvinas-09",
+        "malvinas-10"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s01",
+      "chapterId": "cap-1",
+      "periodId": "gp-1",
+      "tier": "central",
+      "title": "Muchos territorios, muchas historias",
+      "date": {
+        "display": "Antes de la colonización; intervalo amplio sin fecha única",
+        "precision": "broad-period"
+      },
+      "eventRefs": [
+        {
+          "package": "6C",
+          "id": "precolonial-diversity",
+          "sourceIds": [
+            "S01",
+            "S02",
+            "S03"
+          ],
+          "tier": "central"
+        }
+      ],
+      "comprehension": "El territorio no estaba vacío ni organizado como el Estado actual: existían sociedades diversas, con historias y formas propias. Una síntesis regional no representa límites étnicos cerrados.",
+      "map": {
+        "evidence": "Sin geometría histórica suficiente; la investigación excluye polígonos de pueblos y advierte falta de consulta indígena.",
+        "precision": "región solo cuando la fuente lo nombra; sin punto ni área dibujada",
+        "camera": "Plano general de referencia sin contorno político; transición sobria a los primeros asentamientos solo al avanzar."
+      },
+      "copy": {
+        "lead": "Antes de la colonización, el espacio que hoy llamamos Argentina reunía sociedades diversas y conectadas.",
+        "expand": "Atribuir cada afirmación a su fuente y mostrar límites de lectura. No completar con relato de presencia o agencia no revisado por especialistas y voces indígenas."
+      },
+      "rights": "Referencias y paráfrasis; licencias de obras no identificadas. No reproducir atlas, figuras ni mapas.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Sociedades indígenas diversas (nombres colectivos y voces sujetos a revisión)"
+      ]
+    },
+    {
+      "id": "s02",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "central",
+      "title": "Un primer asentamiento en el Paraná",
+      "date": {
+        "display": "1527; día tradicional por cotejar",
+        "precision": "year; day-reported"
+      },
+      "eventRefs": [
+        {
+          "package": "6C",
+          "id": "sancti-spiritu-1527",
+          "sourceIds": [
+            "S04"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6C",
+          "id": "buenos-aires-1536",
+          "sourceIds": [
+            "S04",
+            "S15"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Los primeros asentamientos españoles fueron frágiles y no equivalen a una ocupación continua del territorio.",
+      "map": {
+        "evidence": "GeoJSON 6C vacío; Sancti Spiritu se localiza solo a nivel regional/ribereño en esta entrega.",
+        "precision": "río Paraná / área de Puerto Gaboto según fuentes; sin punto exacto",
+        "camera": "Encuadre regional del Paraná; sin animar ruta ni colocar marcador exacto."
+      },
+      "copy": {
+        "lead": "La presencia española comenzó con enclaves y asentamientos cuya permanencia fue incierta.",
+        "expand": "La fecha de Sancti Spiritu es tradicional y requiere cotejo del acta; Buenos Aires 1536 conserva día incierto. Evitar sugerir continuidad entre ambos."
+      },
+      "rights": "Fuentes 6C S04/S15: derechos de reproducción no despejados; paráfrasis y cita bibliográfica sujetas a revisión.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Expedicionarios y autoridades de los asentamientos (nombres propios a confirmar en la fuente primaria)"
+      ]
+    },
+    {
+      "id": "s03",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "central",
+      "title": "La ciudad también se mueve",
+      "date": {
+        "display": "1550–1660; fechas y secuencias con reservas",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6C",
+          "id": "el-barco-1550",
+          "sourceIds": [
+            "S12",
+            "S04"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "santiago-del-estero-1553",
+          "sourceIds": [
+            "S12",
+            "S04"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "santa-fe-1573",
+          "sourceIds": [
+            "S04",
+            "S15"
+          ],
+          "tier": "central"
+        }
+      ],
+      "comprehension": "Fundación y traslado son procesos; la continuidad institucional y la fecha conmemorativa no siempre coinciden.",
+      "map": {
+        "evidence": "Cayastá y los emplazamientos de la secuencia El Barco/Santiago aparecen como localidades/regiones, sin geometría validada en los paquetes.",
+        "precision": "localidad/región; no punto exacto",
+        "camera": "Cortes entre áreas nombradas; ninguna línea de traslado salvo que cada tramo sea documentado."
+      },
+      "copy": {
+        "lead": "Algunas ciudades conservaron su historia atravesando más de un emplazamiento.",
+        "expand": "Distinguir El Barco de la fundación celebrada de Santiago del Estero; el traslado de Santa Fe fue gradual y su cierre exacto se debate."
+      },
+      "rights": "6C S04/S12/S15; no se autoriza reproducir mapas ni imágenes de fuentes.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Fundadores y pobladores de la secuencia de Santiago del Estero y Santa Fe (nombres sujetos a la ficha fuente)"
+      ]
+    },
+    {
+      "id": "s04",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "central",
+      "title": "Una red de ciudades en expansión",
+      "date": {
+        "display": "1561–1594; selección de fundaciones",
+        "precision": "year-or-day-varies"
+      },
+      "eventRefs": [
+        {
+          "package": "6C",
+          "id": "mendoza-1561",
+          "sourceIds": [
+            "S04",
+            "S06"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "san-juan-1562",
+          "sourceIds": [
+            "S04",
+            "S06",
+            "S15"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "tucuman-ibatín-1565",
+          "sourceIds": [
+            "S04",
+            "S16"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "cordoba-1573",
+          "sourceIds": [
+            "S05",
+            "S13"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6C",
+          "id": "salta-1582",
+          "sourceIds": [
+            "S04",
+            "S14"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "corrientes-1588",
+          "sourceIds": [
+            "S07",
+            "S09"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "jujuy-1593",
+          "sourceIds": [
+            "S04",
+            "S17"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La fundación urbana organizó corredores y jurisdicciones coloniales; la red no equivale a control uniforme del espacio intermedio.",
+      "map": {
+        "evidence": "6C GeoJSON vacío. Lugares conocidos a nivel de ciudad/región en fuentes; fechas exactas y traslados varían en precisión.",
+        "precision": "ciudad nombrada; sin coordenada añadida",
+        "camera": "Saltos entre ciudades mencionadas, mediante encuadres sin trazar caminos ni rutas."
+      },
+      "copy": {
+        "lead": "La expansión colonial se apoyó en ciudades, jurisdicciones y conexiones regionales.",
+        "expand": "Puntos secundarios: Mendoza, San Juan, Ibatín, Córdoba, Salta, Corrientes, Jujuy; cada fecha conserva su precisión individual. El Barco, Santiago y Santa Fe permanecen en la escena anterior para no repetir."
+      },
+      "rights": "Fuentes 6C S04–S17 según evento; las licencias de imágenes/planos no se presumen.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Fundadores y cabildos de ciudades nombrados en los registros 6C"
+      ]
+    },
+    {
+      "id": "s05",
+      "chapterId": "cap-2",
+      "periodId": "gp-2",
+      "tier": "central",
+      "title": "Gobernar desde una nueva capital virreinal",
+      "date": {
+        "display": "1776–1784; creación, confirmación y organización",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6C",
+          "id": "virreinato-1776",
+          "sourceIds": [
+            "S08",
+            "S18",
+            "S21",
+            "S22"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "intendencias-1782-1784",
+          "sourceIds": [
+            "S08",
+            "S09",
+            "S10",
+            "S11"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "5H",
+          "id": "ordenanza-intendentes-1782",
+          "sourceIds": [
+            "comadran-ruiz",
+            "salinas-de-vico-2006",
+            "ordenanza-intendentes-1782",
+            "ceriani-lavazza-2013"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "El virreinato y las intendencias reorganizaron jurisdicciones en distintos actos y fechas; no hay mapa licenciado/validado incorporado aquí.",
+      "map": {
+        "evidence": "5G no validó capas OHM anteriores a 1884; 6C no entrega geometría.",
+        "precision": "sin fronteras dibujadas; lugares documentados solo en texto",
+        "camera": "Mantener escala de referencia y abrir documentos; no colorear un polígono virreinal."
+      },
+      "copy": {
+        "lead": "La monarquía reorganizó su administración en varias etapas.",
+        "expand": "La fecha de 1776 conserva variantes y depende de documentos no cotejados íntegramente. Separar Ordenanza 1782, modificaciones de 1783 e implantación desde 1784."
+      },
+      "rights": "5H registra 53 fichas y restricciones A–E; textos/obras con derechos pendientes. Sin reutilizar mapas 5G no autorizados.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Monarquía hispánica y autoridades virreinales; individualización según cada norma"
+      ]
+    },
+    {
+      "id": "s06",
+      "chapterId": "cap-3",
+      "periodId": "gp-3",
+      "tier": "central",
+      "title": "La crisis abre una revolución",
+      "date": {
+        "display": "1806–1810",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "6d-invasiones-britanicas-1806",
+          "sourceIds": [
+            "web-invasiones-1806",
+            "web-agn-invasiones"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "6d-defensa-buenos-aires-1807",
+          "sourceIds": [
+            "web-defensa-1807",
+            "web-invasiones-1806"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h04-mayo",
+          "sourceIds": [
+            "mayo-miembros",
+            "agn-nacional"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6C",
+          "id": "mayo-1810-threshold",
+          "sourceIds": [
+            "S08",
+            "S19",
+            "S20",
+            "S21"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La ruptura de autoridad y la movilización local precedieron a la independencia; Mayo no fue una declaración de independencia.",
+      "map": {
+        "evidence": "Buenos Aires es el lugar nombrado para invasiones y Junta; no incorporar ubicación puntual de combate sin fuente geográfica adicional.",
+        "precision": "ciudad; no geometría de asedios",
+        "camera": "Encuadre de ciudad y río solo como contexto contemporáneo rotulado; sin recreación de movimientos militares."
+      },
+      "copy": {
+        "lead": "En Buenos Aires, dos invasiones y una crisis de autoridad cambiaron quién podía gobernar.",
+        "expand": "Mostrar intervalos 1806 y 1807; distinguir la rendición de 1806 de la defensa urbana de 1807. Las fuentes de 6D incluyen fuentes institucionales y pistas de archivo, no consulta de originales."
+      },
+      "rights": "Referencias de 6D; reproducción de obras y material de archivo pendiente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Milicias y autoridades de Buenos Aires; junta revolucionaria"
+      ]
+    },
+    {
+      "id": "s07",
+      "chapterId": "cap-3",
+      "periodId": "gp-3",
+      "tier": "central",
+      "title": "La revolución se defiende y se representa",
+      "date": {
+        "display": "1810–1815; bandera, himno y sello en su secuencia propia",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "h07-exodo",
+          "sourceIds": [
+            "exodo",
+            "mata-salta"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "h08-tucuman",
+          "sourceIds": [
+            "tucuman"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h10-san-lorenzo",
+          "sourceIds": [
+            "san-lorenzo"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h11-salta",
+          "sourceIds": [
+            "salta",
+            "mhn-catalogo"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h12-reveses",
+          "sourceIds": [
+            "belgrano-campanas"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6F",
+          "id": "bandera-belgrano-rosario-1812",
+          "sourceIds": [
+            "S01",
+            "S02"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6F",
+          "id": "sello-asamblea-1813",
+          "sourceIds": [
+            "S07",
+            "S08"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6F",
+          "id": "himno-asamblea-1813",
+          "sourceIds": [
+            "S05",
+            "S06"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La guerra tuvo avances, retrocesos y desplazamientos humanos. Los símbolos surgieron en momentos distintos y no son fronteras.",
+      "map": {
+        "evidence": "Rosario y lugares citados por fuentes, a nivel de ciudad/región; GeoJSON 6D vacío y 6F no asigna coordenadas.",
+        "precision": "ciudad nombrada; campos de batalla sin punto exacto",
+        "camera": "Transiciones entre regiones nombradas, sin líneas de campaña ni animación bélica."
+      },
+      "copy": {
+        "lead": "La revolución avanzó entre campañas, derrotas, evacuaciones y nuevas formas de representación.",
+        "expand": "Bandera: comunicación y enarbolamiento en Rosario (1812), sin reconstruir franjas/proporciones no descritas por la carta. Himno: aprobación de Marcha Patriótica (1813). Sello: orden de uso (1813). No reproducir partitura, letra completa ni facsímiles sin derechos verificados."
+      },
+      "rights": "6F permite referencia factual; fotos de objetos, música, ediciones y reproducciones requieren revisión de derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Manuel Belgrano; autoridades revolucionarias; Asamblea General Constituyente"
+      ]
+    },
+    {
+      "id": "s08",
+      "chapterId": "cap-3",
+      "periodId": "gp-3",
+      "tier": "central",
+      "title": "Declarar la independencia y abrir otro frente",
+      "date": {
+        "display": "1816–1818",
+        "precision": "year"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "h16-congreso",
+          "sourceIds": [
+            "bcn-actas",
+            "agn-nacional"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h17-independencia",
+          "sourceIds": [
+            "bcn-actas"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "h19-andes",
+          "sourceIds": [
+            "mhn-catalogo",
+            "chile-batallas"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h20-maipu",
+          "sourceIds": [
+            "chile-batallas"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6F",
+          "id": "bandera-1816-consagracion",
+          "sourceIds": [
+            "S03",
+            "S04"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La declaración ocurrió en 1816; las campañas cruzaron los Andes hacia Chile y Perú y no deben representarse como anexión territorial.",
+      "map": {
+        "evidence": "Sede del Congreso en Tucumán y ciudades/regiones de campaña documentadas, no ubicaciones exactas de itinerario. 6D rutas vacías.",
+        "precision": "ciudad/región; ruta no respaldada",
+        "camera": "Escala sudamericana entre regiones citadas, con cortes discretos y sin trazar marcha."
+      },
+      "copy": {
+        "lead": "En Tucumán se declaró la independencia; la guerra continuó más allá de las Provincias Unidas.",
+        "expand": "La bandera celeste y blanca fue consagrada en 1816; la incorporación del sol corresponde a 1818 y queda como punto secundario si se aprueba su ficha 6F. La forma exacta de 1812 no se reconstruye retrospectivamente."
+      },
+      "rights": "Actas y ediciones: comprobar derechos de transcripción y cita; no reutilizar imágenes sin permiso.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Diputados del Congreso de Tucumán; José de San Martín y fuerzas aliadas"
+      ]
+    },
+    {
+      "id": "s09",
+      "chapterId": "cap-3",
+      "periodId": "gp-3",
+      "tier": "central",
+      "title": "La bandera se convierte en símbolo común",
+      "date": {
+        "display": "1818–1944; incorporación y estandarización en actos diferentes",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6F",
+          "id": "bandera-1816-consagracion",
+          "sourceIds": [
+            "S03",
+            "S04"
+          ],
+          "tier": "central"
+        }
+      ],
+      "comprehension": "Creación, adopción, incorporación del sol, norma de uso y especificación técnica son momentos distintos.",
+      "map": {
+        "evidence": "Escena documental; el lugar de la bandera no cambia el mapa territorial.",
+        "precision": "sin geometría histórica",
+        "camera": "Sin movimiento geográfico; transición a documento/objeto solo con imagen autorizada."
+      },
+      "copy": {
+        "lead": "La bandera cambió de estatuto y de forma normativa a través del tiempo.",
+        "expand": "En 1818 se incorporó el sol; el Decreto 10.302/44 fijó patrones, y la Ley 23.208/85 amplió el uso. No presentar la norma de 1944 como origen de bandera, himno y escudo."
+      },
+      "rights": "No hay imagen aprobada. Una bandera vectorial contemporánea debe basarse en especificación oficial y etiquetarse como representación actual, no facsímil histórico.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Autoridades legislativas y ejecutivas que regularon la bandera"
+      ],
+      "periodIds": [
+        "gp-3",
+        "gp-6",
+        "gp-7"
+      ],
+      "documentRefs": [
+        {
+          "package": "6F",
+          "documentId": "bandera-nacional",
+          "sourceIds": [
+            "S16",
+            "S29",
+            "S17"
+          ],
+          "note": "Fuentes para sol de 1818, norma de 1944, Ley 23.208 de 1985 y especificación de 2010."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "chapterId": "cap-4",
+      "periodId": "gp-3",
+      "tier": "central",
+      "title": "Después de 1820, las provincias negocian",
+      "date": {
+        "display": "1820–1825",
+        "precision": "year"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "pacto-pilar-1820",
+          "sourceIds": [
+            "pacto-pilar-1820"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "h22-autonomias",
+          "sourceIds": [
+            "autonomia-santiago",
+            "mhn-catalogo"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "tratado-cuadrilatero-1822",
+          "sourceIds": [
+            "tratado-cuadrilatero-1822"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "ley-fundamental-1825",
+          "sourceIds": [
+            "ley-fundamental-1825"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h14-proyectos-federales",
+          "sourceIds": [
+            "confederacion-educar",
+            "mhn-catalogo"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La caída del gobierno central abrió autonomías y pactos; no surgió de inmediato un Estado nacional con fronteras estables.",
+      "map": {
+        "evidence": "Ciudades/provincias nombradas en instrumentos; no existe relación acto-geometría y el GeoJSON 6D está vacío.",
+        "precision": "ciudad o conjunto de firmantes; sin límites dibujados",
+        "camera": "Encuadres por sedes solo si se documentan; no pintar provincias como estados modernos."
+      },
+      "copy": {
+        "lead": "Los pactos fueron una forma de construir vínculos cuando no había un poder nacional estable.",
+        "expand": "Pilar y Cuadrilátero son actos distintos. Las autonomías provinciales tienen trayectorias propias; incluir a Artigas como proyecto político, no como frontera cartográfica."
+      },
+      "rights": "Fuentes normativas y académicas de 6D/5H; confirmar licencia de transcripciones antes de reproducir.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Gobiernos provinciales; José Gervasio Artigas como referente de proyectos de autogobierno"
+      ]
+    },
+    {
+      "id": "s11",
+      "chapterId": "cap-4",
+      "periodId": "gp-4",
+      "tier": "central",
+      "title": "Una Confederación y Buenos Aires separado",
+      "date": {
+        "display": "1831–1853",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "h25-pacto-federal",
+          "sourceIds": [
+            "pacto-federal",
+            "mhn-catalogo"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "acuerdo-san-nicolas-1852",
+          "sourceIds": [
+            "acuerdo-san-nicolas-1852"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h28-dos-organizaciones",
+          "sourceIds": [
+            "agn-ba",
+            "5c-constitucion"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "constitucion-1853",
+          "sourceIds": [
+            "constitucion-1853"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Los pactos federales, la separación de Buenos Aires y la Constitución expresan una organización disputada y temporalmente plural.",
+      "map": {
+        "evidence": "Sin capa de la Confederación aceptada; 5G rechazó geometrías OHM que mezclaban reclamo/control e incluían Malvinas.",
+        "precision": "sedes/entidades nombradas en texto; no polígonos",
+        "camera": "Comparar cronologías y sedes; no mostrar dos áreas coloreadas sin capa verificada."
+      },
+      "copy": {
+        "lead": "La organización constitucional avanzó mientras persistía una separación política entre Buenos Aires y la Confederación.",
+        "expand": "Conservar proceso y reservas; no ubicar actos constitucionales como cambio automático de fronteras. No mostrar Malvinas dentro de un polígono de Confederación."
+      },
+      "rights": "Eventos en revisión y derechos pendientes; cartografía de época no autorizada.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Autoridades de la Confederación y de Buenos Aires"
+      ]
+    },
+    {
+      "id": "s12",
+      "chapterId": "cap-4",
+      "periodId": "gp-5",
+      "tier": "central",
+      "title": "Reunificar no fue cerrar el mapa",
+      "date": {
+        "display": "1859–1865",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "pacto-flores-1859",
+          "sourceIds": [
+            "pacto-flores-1859",
+            "pacto-flores-1859-educar",
+            "moreno-2017"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "h30-pavon-mitre",
+          "sourceIds": [
+            "agn-ba",
+            "pavon",
+            "presidentes",
+            "derqui"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "ley-28-1862",
+          "sourceIds": [
+            "ley-28-1862",
+            "navarro-floria-1999"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h31-paraguay",
+          "sourceIds": [
+            "organizacion-estado",
+            "hayes"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Los acuerdos y conflictos reordenaron el poder; la Ley 28 definió territorios nacionales como categoría jurídica, no control efectivo.",
+      "map": {
+        "evidence": "Sin geometría 1862 validada. El Pacto de Flores conserva discrepancia de fecha 10/11; la Guerra del Paraguay tiene escala regional sudamericana.",
+        "precision": "fechas y lugares según registros individuales; sin límites",
+        "camera": "Escala nacional/regional a demanda, sin líneas militares ni frontera deducida de la Ley 28."
+      },
+      "copy": {
+        "lead": "Los pactos, la guerra y las normas construyeron un Estado en expansión desigual.",
+        "expand": "Mantener separado el territorio nacional jurídico de ocupación efectiva. No convertir el campo de Pavón ni el teatro de la guerra en puntos exactos sin evidencia."
+      },
+      "rights": "Fuentes 6D; reproducción y derechos de obra pendientes.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Justo José de Urquiza y Bartolomé Mitre, solo en la medida que documenten los registros; gobiernos signatarios"
+      ],
+      "periodIds": [
+        "gp-4",
+        "gp-5"
+      ]
+    },
+    {
+      "id": "s13",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "central",
+      "title": "Fronteras en construcción, pueblos desplazados",
+      "date": {
+        "display": "1867–1881; normas, guerras y desposesión",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "ley-947-1878",
+          "sourceIds": [
+            "ley-947-1878-rn",
+            "ley-947-1878",
+            "ley-215-1867-educar",
+            "navarro-floria-2002"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "h32-conquista",
+          "sourceIds": [
+            "pehuenches-conicet",
+            "5c-calfucura"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "h34-chile",
+          "sourceIds": [
+            "ley-chile"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La expansión estatal afectó pueblos indígenas y coexistió con disputas y procesos distintos; financiar una línea no prueba ocupación ni una frontera única.",
+      "map": {
+        "evidence": "GeoJSON 6D vacío. Sin rutas de campaña ni polígono de ocupación. La Ley 947 conserva diferencia de fecha 4/5 de octubre.",
+        "precision": "ríos/regiones nombrados en norma; sin línea exacta",
+        "camera": "Aproximación a regiones nombradas sin flechas de avance. Priorizar documentos y pluralidad de voces."
+      },
+      "copy": {
+        "lead": "En el siglo XIX el Estado extendió su jurisdicción mediante leyes, conflictos y desposesiones.",
+        "expand": "La narrativa de campañas y sus consecuencias queda condicionada a verificación historiográfica y consulta indígena. No usar ‘desierto’ como descripción neutral."
+      },
+      "rights": "6D cita fuentes académicas e informes previos; derechos y uso de testimonios no despejados. Revisión indígena indispensable.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Autoridades estatales; pueblos indígenas afectados, con voces y nombres por verificar"
+      ]
+    },
+    {
+      "id": "s14",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "central",
+      "title": "La capital y los territorios nacionales",
+      "date": {
+        "display": "1880–1884",
+        "precision": "year"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "h33-capital",
+          "sourceIds": [
+            "ley-capital"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6D",
+          "id": "ley-1532-1884",
+          "sourceIds": [
+            "ley-1532-1884",
+            "ceriani-lavazza-2013"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "5H",
+          "id": "ley-1532-1884",
+          "sourceIds": [
+            "ley-1532-1884",
+            "ceriani-lavazza-2013"
+          ],
+          "tier": "central"
+        }
+      ],
+      "comprehension": "La Ley 1532 organizó nueve territorios nacionales; la capa candidata 5G/6B solo incluye seis geometrías aproximadas y no representa control efectivo.",
+      "map": {
+        "evidence": "5G entrega candidato 1884 seis de nueve; solo para revisión, escala nacional, perímetros en buena parte con referencias actuales y procedencia incompleta.",
+        "precision": "no activar como capa pública; si se aprueba en futuro, jurisdicción nominal aproximada, no control",
+        "camera": "Vista nacional estática; ninguna animación de expansión. Solo mostrar la capa tras decisión humana explícita y con advertencia persistente."
+      },
+      "copy": {
+        "lead": "La capital federal y los territorios nacionales reorganizaron la administración del espacio.",
+        "expand": "No corregir la discrepancia Chubut 42°/46° sin escaneo del Registro Nacional. No proyectar seis geometrías sobre nueve categorías legales."
+      },
+      "rights": "Capa con procedencia parcial pendiente; no usar públicamente hasta limpiar licencias/procedencia y revisar cartografía.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Gobierno nacional y autoridades de Buenos Aires"
+      ]
+    },
+    {
+      "id": "s15",
+      "chapterId": "cap-5",
+      "periodId": "gp-5",
+      "tier": "central",
+      "title": "Delimitación y administración no son lo mismo",
+      "date": {
+        "display": "1881–1884 y después",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6D",
+          "id": "h34-chile",
+          "sourceIds": [
+            "ley-chile"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6D",
+          "id": "ley-1532-1884",
+          "sourceIds": [
+            "ley-1532-1884",
+            "ceriani-lavazza-2013"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Los acuerdos limítrofes, la jurisdicción legal y el control efectivo requieren capas y evidencias distintas.",
+      "map": {
+        "evidence": "5G señala tramos 1884 aproximados y sin validación completa; capas anteriores a 1884 no aptas. Sin frontera dibujada en este storyboard.",
+        "precision": "áreas y líneas sin geometría publicable",
+        "camera": "Mantener alejamiento que permita leer la advertencia; desplazar solo entre sitios con soporte."
+      },
+      "copy": {
+        "lead": "Una línea legal, una administración y una presencia efectiva pueden describir realidades distintas.",
+        "expand": "Esta distinción gobierna toda la cartografía posterior: tipo de relación, fecha, método, fuente e incertidumbre deben acompañar cada geometría."
+      },
+      "rights": "Capas 5G pendientes de decisión y atribución; derechos de recursos no resueltos.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Autoridades firmantes y legisladores; evitar asignar control territorial sin evidencia"
+      ]
+    },
+    {
+      "id": "s16",
+      "chapterId": "cap-6",
+      "periodId": "gp-6",
+      "tier": "central",
+      "title": "De territorios a provincias, en etapas",
+      "date": {
+        "display": "1951–1957; actos separados y procesos interrumpidos",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "5H",
+          "id": "ley-14037-1951",
+          "sourceIds": [
+            "ley-14037-1951",
+            "leoni-1996",
+            "zink-2007",
+            "ruffini-2012",
+            "hcdn-proyecto-3198-2021",
+            "ceriani-lavazza-2013"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6F",
+          "id": "ley-14408-provincializaciones-1955",
+          "sourceIds": [
+            "S22",
+            "S27",
+            "S28"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6F",
+          "id": "tierra-del-fuego-territorio-1957",
+          "sourceIds": [
+            "S28"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Provincializar fue un proceso legal e institucional irregular, no una transición simultánea ni una simple línea nueva en el mapa.",
+      "map": {
+        "evidence": "Cortes censales y candidata 1884 no son una secuencia provincial histórica; no hay polígonos fechados para cada etapa.",
+        "precision": "actos legales; sin nuevos límites inferidos",
+        "camera": "Comparación documental; capas temporales solo si las fechas y geometrías se validan por separado."
+      },
+      "copy": {
+        "lead": "Durante el siglo XX, territorios nacionales pasaron a provincias mediante actos distintos y etapas interrumpidas.",
+        "expand": "1951 declara Chaco y La Pampa; Misiones (1953) requiere candidato/registro separado; 1955 contiene diferencias entre sanción y promulgación y el curso fue interrumpido. El acto de 1957 restablece Tierra del Fuego como territorio nacional. No narrar un avance lineal."
+      },
+      "rights": "5H/6F fuentes oficiales y académicas; uso de obras y cualquier capa pendiente. Los eventos mantienen false/pending.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Legisladores y autoridades de los territorios según normas, sin homogeneizar los procesos"
+      ]
+    },
+    {
+      "id": "s17",
+      "chapterId": "cap-6",
+      "periodId": "gp-7",
+      "tier": "central",
+      "title": "La provincia y la cuestión territorial vigente",
+      "date": {
+        "display": "1990–2009; normas con alcance diferenciado",
+        "precision": "year"
+      },
+      "eventRefs": [
+        {
+          "package": "5H",
+          "id": "ley-23775-1990",
+          "sourceIds": [
+            "ley-23775-1990-actualizada",
+            "decreto-905-1990",
+            "legislatura-tdf-2021",
+            "constitucion-tdf-1991"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6F",
+          "id": "ley-14408-provincializaciones-1955",
+          "sourceIds": [
+            "S22",
+            "S27",
+            "S28"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p2009",
+          "sourceIds": [
+            "LEY-26552"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La provincia fue creada con observación parcial de su artículo de límites; la reforma de 2009 modificó el alcance legal. Ninguna norma doméstica resuelve una controversia internacional.",
+      "map": {
+        "evidence": "Georef es referencia contemporánea CC BY 4.0 y exige atribución/modificaciones; partes insulares/antárticas requieren revisión de clasificación y leyenda.",
+        "precision": "límites contemporáneos solo con fuente autorizada y etiqueta de hoy; no asociar a años anteriores",
+        "camera": "Vista contemporánea con leyenda y procedencia si se integra; geografía insular solo tras decisión jurídica/editorial."
+      },
+      "copy": {
+        "lead": "Las normas de 1990 y 2009 definen competencias internas y deben leerse con sus observaciones y alcance.",
+        "expand": "Separar la condición provincial, la formulación legal, la administración efectiva y la soberanía reclamada. No convertir la cartografía de la provincia en decisión sobre la controversia."
+      },
+      "rights": "Georef CC BY 4.0 (atribución y aviso de modificaciones); integrar solo con atribución exacta y aprobación; demás obras requieren permisos.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Legisladores y autoridades nacionales/provinciales que figuran en las normas"
+      ]
+    },
+    {
+      "id": "s18",
+      "chapterId": "cap-7",
+      "periodId": "gp-7",
+      "tier": "central",
+      "title": "Atlántico Sur: varios tiempos y administraciones",
+      "date": {
+        "display": "1764–1831",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "h1764",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6E",
+          "id": "h1765",
+          "sourceIds": [
+            "UK-HIST",
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1766",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1767",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1770",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1771",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1774",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1811",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1820",
+          "sourceIds": [
+            "AGN-INTRO"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1829",
+          "sourceIds": [
+            "AGN"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1831",
+          "sourceIds": [
+            "AGN-INTRO"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "Enclaves, asentamientos, actos de autoridad y reclamos no constituyen una misma historia de administración efectiva ni adjudican el título sobre todo el archipiélago.",
+      "map": {
+        "evidence": "6E places.geojson contiene topónimos candidatos de GeoNames con límites de licencia/precisión; no convertirlos automáticamente en marcadores. No hay geometría soberana histórica aprobada.",
+        "precision": "topónimo/localidad insular; punto candidato sujeto a validación y derechos",
+        "camera": "Desde el sur continental, abrir el encuadre al Atlántico Sur y acercar sin trayectoria ni cambio de color soberano."
+      },
+      "copy": {
+        "lead": "El Atlántico Sur concentra asentamientos y administraciones que deben distinguirse en tiempo y escala.",
+        "expand": "Heredar el guion 6E escenas 1–3. Presentar la posición argentina y la británica con atribución explícita; las fuentes oficiales de cada parte son posiciones, no consenso."
+      },
+      "rights": "Fuentes 6E con licencias de reproducción no verificadas; GeoNames requiere cumplir términos y revisar procedencia. Sin fotos ni mapas copiados.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Autoridades francesas, españolas y británicas según fuentes atribuidas; población isleña no reducir a administración"
+      ]
+    },
+    {
+      "id": "s19",
+      "chapterId": "cap-7",
+      "periodId": "gp-7",
+      "tier": "central",
+      "title": "1833: desplazamiento de autoridades y protesta",
+      "date": {
+        "display": "2–22 de enero de 1833; secuencia documentada",
+        "precision": "day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "h1833-02",
+          "sourceIds": [
+            "AGN"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1833-03",
+          "sourceIds": [
+            "AGN",
+            "UK-HIST"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6E",
+          "id": "h1833-16",
+          "sourceIds": [
+            "AGN"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "h1833-protesta",
+          "sourceIds": [
+            "AR-HIST"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La fuerza británica desplazó a autoridades argentinas; los documentos listan personas embarcadas, pero no prueban que toda la población abandonara las islas.",
+      "map": {
+        "evidence": "Puerto Soledad es un lugar nombrado en documentos; no mostrar una frontera insular ni inferir el estado de cada asentamiento.",
+        "precision": "puerto/localidad; sin punto exacto añadido",
+        "camera": "Encuadre sobrio sobre el topónimo, con ficha documental; sin animación de desembarco."
+      },
+      "copy": {
+        "lead": "Los documentos permiten reconstruir la intimación, el desplazamiento y la protesta, sin convertir una lista en censo total.",
+        "expand": "Heredar escena 4 del guion 6E y su reserva sobre personas. Mostrar reclamo, administración y hecho histórico en campos separados."
+      },
+      "rights": "AGN: reproducción no verificada; referencia/paráfrasis únicamente hasta permiso. UK-HIST y AR-HIST son posiciones oficiales.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Luis Vernet, John James Onslow y autoridades rioplatenses, según los documentos citados"
+      ]
+    },
+    {
+      "id": "s20",
+      "chapterId": "cap-7",
+      "periodId": "gp-7",
+      "tier": "central",
+      "title": "Guerra, diplomacia y vidas después de 1982",
+      "date": {
+        "display": "1960–2024; cronología con selección documental",
+        "precision": "interval"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "d1965",
+          "sourceIds": [
+            "UN-2065"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "g0402",
+          "sourceIds": [
+            "AR-ROSARIO",
+            "NAM",
+            "UN-502"
+          ],
+          "tier": "central"
+        },
+        {
+          "package": "6E",
+          "id": "g0502",
+          "sourceIds": [
+            "ARMADA"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "g0614",
+          "sourceIds": [
+            "ACTAS-1982",
+            "NAM"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p1982",
+          "sourceIds": [
+            "NAM"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p1989",
+          "sourceIds": [
+            "AR-MADRID",
+            "UK-2024"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p2016",
+          "sourceIds": [
+            "CICR-2017"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p2021",
+          "sourceIds": [
+            "CICR-2021"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p2024",
+          "sourceIds": [
+            "UK-2024"
+          ],
+          "tier": "secondary"
+        }
+      ],
+      "comprehension": "La resolución 2065 reconoce la existencia de una disputa e invita a negociar; no adjudica soberanía. La guerra tuvo consecuencias humanas y la diplomacia posterior no cerró la controversia.",
+      "map": {
+        "evidence": "6E tiene lugares candidatos; puntos de batalla solo si el lugar está ligado al registro y se aprueba fuente/precisión. Belgrano conserva dato naval angular fuera de location; no se dibuja como coordenada/ruta.",
+        "precision": "lugares distintos y precisión por evento; algunos episodios quedan como cronología sin mapa",
+        "camera": "Abrir Atlántico Sur y mostrar lugares verificados uno por vez; 1982 entra mediante acceso voluntario, sin trayectorias de ataque. Cierre en vista conjunta sin bandera vencedora."
+      },
+      "copy": {
+        "lead": "La disputa sigue abierta; la guerra terminó las operaciones principales, pero sus efectos humanos continuaron.",
+        "expand": "Heredar escenas 5–10 de 6E: ONU; acceso voluntario a 1982 y lugares; rendición y dimensión humana; negociación posterior; situación contemporánea. Separar Georgias del Sur como teatro distinto. Cifras solo con categoría y fuente; no reproducir testimonios no autorizados."
+      },
+      "rights": "CICR, archivos, imágenes, fotos, mapas y documentos requieren revisión de derechos. Fuentes británicas/argentinas/ONU se atribuyen como posiciones o documentos de su alcance.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      },
+      "protagonists": [
+        "Estados y representantes diplomáticos; combatientes, civiles y familias en el relato humano con fuentes autorizadas"
+      ]
+    }
+  ],
+  "malvinasNestedScenes": [
+    {
+      "id": "malvinas-01",
+      "sourceScene": "6E#1",
+      "title": "Mirar hacia el Atlántico",
+      "eventIds": [
+        "p2009"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "1764–2009",
+        "precision": "year and contemporary law, not one continuous claim"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "p2009",
+          "sourceIds": [
+            "LEY-26552"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "El cambio de escala sitúa el archipiélago respecto del continente; una norma provincial no adjudica soberanía internacional.",
+      "map": {
+        "evidence": "Sin capa histórica aprobada; topónimos de isla/región. No punto jurídico ni frontera.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Abrir desde el sur continental hacia el Atlántico Sur y acercar, sin dibujar trayectoria."
+      },
+      "copy": {
+        "lead": "En el Atlántico Sur, Malvinas reúne historias de navegación, asentamientos, administración, guerra y negociación. Argentina reclama soberanía; el Reino Unido administra las islas y sostiene su propio título.",
+        "expand": "Ampliar la referencia a Ley 26.552 con su alcance doméstico. Mantener visibles por separado reclamo, administración y controversia."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-02",
+      "sourceScene": "6E#2",
+      "title": "Asentamientos distintos",
+      "eventIds": [
+        "h1764",
+        "h1765",
+        "h1766",
+        "h1767",
+        "h1770",
+        "h1771",
+        "h1774"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "1764–1774",
+        "precision": "year"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "h1764",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1765",
+          "sourceIds": [
+            "UK-HIST",
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1766",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1767",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1770",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1771",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1774",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "Hubo enclaves franceses, españoles y británicos en lugares y momentos distintos; la presencia en un puerto no equivale a título sobre todo el archipiélago.",
+      "map": {
+        "evidence": "Puerto Soledad y Egmont como topónimos; lugares puntuales candidatos, sin geometría soberana.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Mostrar cada asentamiento como ficha documental secuencial, sin colorear por país."
+      },
+      "copy": {
+        "lead": "En el siglo XVIII se establecieron enclaves franceses, españoles y británicos; los títulos y la administración son preguntas distintas.",
+        "expand": "Las fuentes oficiales argentina y británica expresan posiciones. No convertir atribuciones de descubrimiento ni acuerdos controvertidos en consenso."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-03",
+      "sourceScene": "6E#3",
+      "title": "Revolución y nueva autoridad",
+      "eventIds": [
+        "h1811",
+        "h1820",
+        "h1829"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "1811–1829",
+        "precision": "year/day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "h1811",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1820",
+          "sourceIds": [
+            "AGN-INTRO"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1829",
+          "sourceIds": [
+            "AGN"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "La retirada de la guarnición, los actos de 1820 y la comandancia de 1829 son episodios distintos y no trazan una autoridad continua automáticamente.",
+      "map": {
+        "evidence": "Puerto Soledad y residencia indicada por documentos; sin punto exacto ni polígono.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Mantener el archipiélago en escala general y abrir documentos al seleccionar fechas."
+      },
+      "copy": {
+        "lead": "Tras la retirada española se registran actos de autoridad rioplatense y, en 1829, una comandancia.",
+        "expand": "Distinguir acto de 1820 de creación de 1829; revisar el alcance y la lectura parcial de documentos de archivo."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-04",
+      "sourceScene": "6E#4",
+      "title": "Enero de 1833",
+      "eventIds": [
+        "h1833-02",
+        "h1833-03",
+        "h1833-16",
+        "h1833-protesta"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "2–22 de enero de 1833",
+        "precision": "day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "h1833-02",
+          "sourceIds": [
+            "AGN"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1833-03",
+          "sourceIds": [
+            "AGN",
+            "UK-HIST"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1833-16",
+          "sourceIds": [
+            "AGN"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "h1833-protesta",
+          "sourceIds": [
+            "AR-HIST"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "La acción británica desplazó a las autoridades argentinas; un registro de pasajeros no prueba que toda la población se marchó.",
+      "map": {
+        "evidence": "Puerto Soledad a nivel de localidad; sin georreferenciación añadida.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Acercar al topónimo solo tras validar el punto; de lo contrario, dejar el mapa en contexto y abrir cuatro tarjetas por fecha."
+      },
+      "copy": {
+        "lead": "La documentación registra una intimación, el desplazamiento de autoridad, personas embarcadas y una protesta diplomática.",
+        "expand": "Mostrar fuente y localizador del AGN; no convertir la lista en censo completo. Contrastar las posiciones oficiales por separado."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-05",
+      "sourceScene": "6E#5",
+      "title": "La cuestión en Naciones Unidas",
+      "eventIds": [
+        "d1960",
+        "d1965",
+        "d1966",
+        "d1971",
+        "d1973",
+        "d1976"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "1960–1976",
+        "precision": "year/day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "d1960",
+          "sourceIds": [
+            "UN-1514"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "d1965",
+          "sourceIds": [
+            "UN-2065"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "d1966",
+          "sourceIds": [
+            "AR-1971"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "d1971",
+          "sourceIds": [
+            "AR-1971"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "d1973",
+          "sourceIds": [
+            "UN-3160"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "d1976",
+          "sourceIds": [
+            "UN-3149"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "La ONU identificó una controversia y exhortó a negociar; las resoluciones no adjudicaron soberanía.",
+      "map": {
+        "evidence": "Escena diplomática sin marcador de ONU sobre las islas ni cambio de frontera.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Pausa cartográfica; seguir una cronología documental en panel."
+      },
+      "copy": {
+        "lead": "La cuestión entró en la agenda internacional y se mantuvo el llamado a negociar.",
+        "expand": "Explicar el alcance textual de cada resolución y separar medidas prácticas bilaterales de la cuestión de soberanía."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-06",
+      "sourceScene": "6E#6",
+      "title": "1982: entrar en otro tiempo",
+      "eventIds": [
+        "g0402",
+        "g0403-onu"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "2–3 de abril de 1982",
+        "precision": "day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "g0402",
+          "sourceIds": [
+            "AR-ROSARIO",
+            "NAM",
+            "UN-502"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0403-onu",
+          "sourceIds": [
+            "UN-502"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "La operación argentina y la Resolución 502 son hechos de planos distintos; el acceso a la guerra debe ser voluntario.",
+      "map": {
+        "evidence": "Islas Malvinas y Georgias del Sur como teatros diferentes; no dibujar línea de desembarco.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Pausa y tarjeta fechada con botón voluntario para continuar; sin movimientos de tropas."
+      },
+      "copy": {
+        "lead": "En abril de 1982 comenzó una guerra bajo la dictadura argentina, seguida por un conflicto armado con consecuencias humanas duraderas.",
+        "expand": "Presentar la Resolución 502 en su alcance; tono sobrio, sin explosiones, sonidos, propaganda ni dramatización."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-07",
+      "sourceScene": "6E#7",
+      "title": "Lugares de la guerra",
+      "eventIds": [
+        "g0403-georgias",
+        "g0502",
+        "g0504",
+        "g0521",
+        "g0528",
+        "g0608",
+        "g0611"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "3 de abril–14 de junio de 1982",
+        "precision": "days/intervals"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "g0403-georgias",
+          "sourceIds": [
+            "NAVAL-ABRIL"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0502",
+          "sourceIds": [
+            "ARMADA"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0504",
+          "sourceIds": [
+            "ARMADA"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0521",
+          "sourceIds": [
+            "NAM"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0528",
+          "sourceIds": [
+            "NAM"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0608",
+          "sourceIds": [
+            "NAM"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "g0611",
+          "sourceIds": [
+            "NAM"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "Los topónimos documentados orientan, pero no reconstruyen posiciones, secuencia completa ni trayectorias de ataque.",
+      "map": {
+        "evidence": "Grytviken, San Carlos, Darwin/Pradera del Ganso, Fitzroy y lugares nombrados en 6E; no marcar Belgrano como punto geodésico.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Activar un nombre/lugar a la vez y conservar cronología textual; sin flechas ni animación bélica."
+      },
+      "copy": {
+        "lead": "Las operaciones ocurrieron en varios lugares del Atlántico Sur; cada combate necesita su propio alcance y fecha.",
+        "expand": "Georgias es un teatro separado. El registro del Belgrano es angular y no es coordenada de ubicación; evitar rutas."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-08",
+      "sourceScene": "6E#8",
+      "title": "La rendición y las personas",
+      "eventIds": [
+        "g0614",
+        "p1982",
+        "p2016",
+        "p2021"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "14 de junio de 1982–2021",
+        "precision": "year/month/day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "g0614",
+          "sourceIds": [
+            "ACTAS-1982",
+            "NAM"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p1982",
+          "sourceIds": [
+            "NAM"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p2016",
+          "sourceIds": [
+            "CICR-2017"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p2021",
+          "sourceIds": [
+            "CICR-2021"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "La rendición terminó los principales combates en Malvinas; el duelo, la búsqueda y la identificación humanitaria continuaron.",
+      "map": {
+        "evidence": "Tras la ficha de rendición, el mapa baja de protagonismo; no ubicar el duelo en un punto.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Retirar cámara del primer plano y centrar acceso textual, con cifras solo tras revisión de categorías/fuentes."
+      },
+      "copy": {
+        "lead": "La rendición y las consecuencias humanas pertenecen a tiempos distintos. Las familias y el trabajo humanitario siguen en el relato.",
+        "expand": "Las cifras llevan categoría y fuente. Los seis casos de 2021 son el resultado de esa etapa, no un total actual. Testimonios requieren derechos/consentimiento."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-09",
+      "sourceScene": "6E#9",
+      "title": "Volver a hablar",
+      "eventIds": [
+        "p1989",
+        "p1990",
+        "p1999",
+        "p2024"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "1989–2024",
+        "precision": "day/year"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "p1989",
+          "sourceIds": [
+            "AR-MADRID",
+            "UK-2024"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p1990",
+          "sourceIds": [
+            "AR-MADRID"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p1999",
+          "sourceIds": [
+            "AR-MADRID"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p2024",
+          "sourceIds": [
+            "UK-2024"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "Los entendimientos de comunicación y cooperación incluyeron salvaguardas de soberanía; no representan un acuerdo sobre el título.",
+      "map": {
+        "evidence": "Cronología diplomática, sin simular vuelos o recorridos. Nueva York aparece como lugar nombrado en el registro 2024, sin coordenada.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Mantener vista general fija y mostrar fechas/documentos uno por uno."
+      },
+      "copy": {
+        "lead": "Las relaciones diplomáticas y los mecanismos de cooperación se reanudaron bajo reservas expresas.",
+        "expand": "No afirmar que compromisos anunciados se completaron. Leer por separado Madrid 1989/1990, 1999 y comunicado de 2024."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "malvinas-10",
+      "sourceScene": "6E#10",
+      "title": "Una controversia que continúa",
+      "eventIds": [
+        "p2026-ar",
+        "p2026-uk"
+      ],
+      "status": "nested_candidate",
+      "date": {
+        "display": "2026; posiciones registradas en fuentes fechadas",
+        "precision": "year/day"
+      },
+      "eventRefs": [
+        {
+          "package": "6E",
+          "id": "p2026-ar",
+          "sourceIds": [
+            "AR-2026"
+          ]
+        },
+        {
+          "package": "6E",
+          "id": "p2026-uk",
+          "sourceIds": [
+            "UK-2026"
+          ]
+        }
+      ],
+      "protagonists": [
+        "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+      ],
+      "comprehension": "Argentina sostiene su reclamo y el Reino Unido sostiene su título y administración efectiva; la controversia no se resuelve con una imagen.",
+      "map": {
+        "evidence": "Vista conjunta de los archipiélagos nombrados, estatus y procedencia rotulados por separado; lugares candidatos sin fronteras ni código cromático soberano.",
+        "precision": "según evento; no añadir coordenadas ni fronteras.",
+        "camera": "Alejar a una vista regional compartida; finalizar sin bandera ganadora ni zoom que sugiera pertenencia."
+      },
+      "copy": {
+        "lead": "La controversia sigue abierta y puede estudiarse a través de documentos, posiciones y experiencias humanas.",
+        "expand": "La posición de cada gobierno se atribuye como posición. La resolución 2065, los reclamos y la administración no se mezclan."
+      },
+      "rights": "Solo referencia y paráfrasis sujeta a revisión. No reproducir imagen, documento, mapa, audio o testimonio sin verificar derechos por componente.",
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "geographic": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    }
+  ],
+  "optionalLayers": [
+    {
+      "id": "hitos-culturales",
+      "label": "Hitos culturales",
+      "defaultEnabled": false,
+      "eventRefs": [
+        {
+          "package": "6F",
+          "id": "mundial-futbol-argentina-1978",
+          "sourceIds": [
+            "S09",
+            "S10",
+            "S11",
+            "S12"
+          ]
+        },
+        {
+          "package": "6F",
+          "id": "mundial-futbol-mexico-1986",
+          "sourceIds": [
+            "S13"
+          ]
+        },
+        {
+          "package": "6F",
+          "id": "mundial-futbol-qatar-2022",
+          "sourceIds": [
+            "S14",
+            "S15"
+          ]
+        }
+      ],
+      "presentation": "Capa voluntaria separada, al final o desde filtros; no aparece en recorrido guiado, cronología territorial, cámara ni mapa por defecto.",
+      "context": "1978 debe incluir dictadura y operación de imagen junto al terrorismo de Estado; 1986 y 2022 son hitos culturales. No convertir resultados en argumento territorial.",
+      "publicationEligible": false
+    }
+  ],
+  "symbolPolicy": [
+    {
+      "eventId": "bandera-belgrano-rosario-1812",
+      "placement": "s07",
+      "rule": "Lugar Rosario respaldado a nivel ciudad; no reconstruir patrón, proporciones ni tonos que la fuente de 1812 no fija."
+    },
+    {
+      "eventId": "himno-asamblea-1813",
+      "placement": "s07",
+      "rule": "Narrar aprobación de Marcha Patriótica; no reproducir letra, grabación o partitura sin revisar la edición y sus derechos."
+    },
+    {
+      "eventId": "sello-asamblea-1813",
+      "placement": "s07",
+      "rule": "Mencionar uso institucional; no usar un escudo actual como si fuera la imagen exacta del sello de 1813."
+    },
+    {
+      "eventId": "bandera-1816-consagracion",
+      "placement": "s08",
+      "rule": "Separar consagración de 1816, sol de 1818 y patrones de 1944."
+    }
+  ],
+  "globalGates": {
+    "allEventsPublicationEligible": false,
+    "requiredHumanReviews": [
+      "editorial",
+      "historical_specialist",
+      "indigenous_review_when_relevant",
+      "geographic_evidence",
+      "rights_per_component",
+      "author_publication_decision"
+    ],
+    "defaultCartographicRelation": "none",
+    "unapprovedLayersDisabled": true
+  }
+}

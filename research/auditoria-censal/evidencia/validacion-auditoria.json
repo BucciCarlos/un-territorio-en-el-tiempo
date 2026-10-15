@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "counts_reconciled": true,
+    "only_Montecarlo_omitted": true,
+    "all_62_originals_identical": true,
+    "2c_records_equal_zip": true,
+    "3b_sizes_reproduced": true,
+    "derived_geometry_valid": true,
+    "no_new_closed_holes": true,
+    "source_layer_hashes_unchanged": true,
+    "frontend_matches_data": true,
+    "links_resolve": true,
+    "major_local_changes_recorded": true,
+    "four_decimal_precision": true,
+    "data_and_2c_original_files_unchanged": true
+  },
+  "all_checks_passed": false,
+  "verdict": "APTO para integración interna, pero publicación condicionada",
+  "historical_human_review_approved": false,
+  "publication_approved": false,
+  "technical_data_checks_passed": true,
+  "workspace_guard_passed": false,
+  "limitation": "Workspace immutability guard failed because frontend and other phase outputs changed concurrently; audited data/ and 2C baseline inputs are unchanged. No frontend QA or historical human review is approved."
+}

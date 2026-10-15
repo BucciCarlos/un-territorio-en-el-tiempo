@@ -1,0 +1,298 @@
+{
+ "sha256_georef": "b086852064c26813d9f607c82c91b4e74e18ea83fd21993ddedd473cf8495af5",
+ "n_features_georef": 24,
+ "tamano_georef_bytes": 614706,
+ "tamano_candidata_bytes": 442628,
+ "partes_menores_descartadas": 1167,
+ "partes_provincia_94": {
+  "antartida_e_islas_antarticas": {
+   "partes": 224,
+   "area_km2": 1114965
+  },
+  "isla_grande_isla_de_los_estados_y_otras": {
+   "partes": 6,
+   "area_km2": 20735
+  },
+  "islas_malvinas": {
+   "partes": 80,
+   "area_km2": 11923
+  },
+  "islas_sandwich_del_sur": {
+   "partes": 10,
+   "area_km2": 312
+  },
+  "islas_georgias_del_sur": {
+   "partes": 3,
+   "area_km2": 3532
+  }
+ },
+ "georef_invalidas": [
+  "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+ ],
+ "comparacion_georef_vs_natural_earth": [
+  {
+   "provincia": "Ciudad Autónoma de Buenos Aires",
+   "area_georef_km2": 206,
+   "area_ne_km2": 377,
+   "diferencia_pct": 83.11,
+   "iou": 0.5415,
+   "hausdorff_bordes_km": 8.1,
+   "vertices_georef": 83,
+   "vertices_ne": 18,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Neuquén",
+   "area_georef_km2": 94352,
+   "area_ne_km2": 94683,
+   "diferencia_pct": 0.35,
+   "iou": 0.9806,
+   "hausdorff_bordes_km": 5.8,
+   "vertices_georef": 390,
+   "vertices_ne": 575,
+   "valida_georef": true
+  },
+  {
+   "provincia": "San Luis",
+   "area_georef_km2": 75548,
+   "area_ne_km2": 77363,
+   "diferencia_pct": 2.4,
+   "iou": 0.9719,
+   "hausdorff_bordes_km": 10.9,
+   "vertices_georef": 175,
+   "vertices_ne": 312,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Santa Fe",
+   "area_georef_km2": 133258,
+   "area_ne_km2": 132680,
+   "diferencia_pct": -0.43,
+   "iou": 0.9852,
+   "hausdorff_bordes_km": 6.9,
+   "vertices_georef": 150,
+   "vertices_ne": 365,
+   "valida_georef": true
+  },
+  {
+   "provincia": "La Rioja",
+   "area_georef_km2": 91403,
+   "area_ne_km2": 90438,
+   "diferencia_pct": -1.06,
+   "iou": 0.9637,
+   "hausdorff_bordes_km": 12.7,
+   "vertices_georef": 180,
+   "vertices_ne": 466,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Catamarca",
+   "area_georef_km2": 101467,
+   "area_ne_km2": 101396,
+   "diferencia_pct": -0.07,
+   "iou": 0.9417,
+   "hausdorff_bordes_km": 23.1,
+   "vertices_georef": 242,
+   "vertices_ne": 504,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Tucumán",
+   "area_georef_km2": 22607,
+   "area_ne_km2": 22833,
+   "diferencia_pct": 1.0,
+   "iou": 0.9463,
+   "hausdorff_bordes_km": 9.0,
+   "vertices_georef": 116,
+   "vertices_ne": 270,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Chaco",
+   "area_georef_km2": 99892,
+   "area_ne_km2": 99284,
+   "diferencia_pct": -0.61,
+   "iou": 0.9858,
+   "hausdorff_bordes_km": 7.9,
+   "vertices_georef": 289,
+   "vertices_ne": 434,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Formosa",
+   "area_georef_km2": 75464,
+   "area_ne_km2": 75917,
+   "diferencia_pct": 0.6,
+   "iou": 0.9814,
+   "hausdorff_bordes_km": 7.1,
+   "vertices_georef": 478,
+   "vertices_ne": 717,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Santa Cruz",
+   "area_georef_km2": 244274,
+   "area_ne_km2": 242766,
+   "diferencia_pct": -0.62,
+   "iou": 0.9819,
+   "hausdorff_bordes_km": 29.3,
+   "vertices_georef": 694,
+   "vertices_ne": 727,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Chubut",
+   "area_georef_km2": 224337,
+   "area_ne_km2": 225214,
+   "diferencia_pct": 0.39,
+   "iou": 0.989,
+   "hausdorff_bordes_km": 13.2,
+   "vertices_georef": 829,
+   "vertices_ne": 774,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Mendoza",
+   "area_georef_km2": 149019,
+   "area_ne_km2": 150803,
+   "diferencia_pct": 1.2,
+   "iou": 0.9736,
+   "hausdorff_bordes_km": 32.4,
+   "vertices_georef": 383,
+   "vertices_ne": 529,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Entre Ríos",
+   "area_georef_km2": 78424,
+   "area_ne_km2": 78187,
+   "diferencia_pct": -0.3,
+   "iou": 0.9719,
+   "hausdorff_bordes_km": 9.8,
+   "vertices_georef": 241,
+   "vertices_ne": 347,
+   "valida_georef": true
+  },
+  {
+   "provincia": "San Juan",
+   "area_georef_km2": 88400,
+   "area_ne_km2": 87853,
+   "diferencia_pct": -0.62,
+   "iou": 0.9506,
+   "hausdorff_bordes_km": 38.0,
+   "vertices_georef": 325,
+   "vertices_ne": 568,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Jujuy",
+   "area_georef_km2": 53252,
+   "area_ne_km2": 53616,
+   "diferencia_pct": 0.68,
+   "iou": 0.9591,
+   "hausdorff_bordes_km": 18.4,
+   "vertices_georef": 197,
+   "vertices_ne": 427,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Santiago del Estero",
+   "area_georef_km2": 137033,
+   "area_ne_km2": 134930,
+   "diferencia_pct": -1.53,
+   "iou": 0.9495,
+   "hausdorff_bordes_km": 47.8,
+   "vertices_georef": 105,
+   "vertices_ne": 203,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Río Negro",
+   "area_georef_km2": 203383,
+   "area_ne_km2": 202614,
+   "diferencia_pct": -0.38,
+   "iou": 0.9859,
+   "hausdorff_bordes_km": 7.4,
+   "vertices_georef": 416,
+   "vertices_ne": 469,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Corrientes",
+   "area_georef_km2": 89129,
+   "area_ne_km2": 89090,
+   "diferencia_pct": -0.04,
+   "iou": 0.9791,
+   "hausdorff_bordes_km": 14.5,
+   "vertices_georef": 631,
+   "vertices_ne": 385,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Misiones",
+   "area_georef_km2": 29919,
+   "area_ne_km2": 29432,
+   "diferencia_pct": -1.63,
+   "iou": 0.9657,
+   "hausdorff_bordes_km": 5.0,
+   "vertices_georef": 313,
+   "vertices_ne": 493,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Salta",
+   "area_georef_km2": 155305,
+   "area_ne_km2": 155447,
+   "diferencia_pct": 0.09,
+   "iou": 0.9665,
+   "hausdorff_bordes_km": 18.5,
+   "vertices_georef": 378,
+   "vertices_ne": 726,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Córdoba",
+   "area_georef_km2": 164656,
+   "area_ne_km2": 168139,
+   "diferencia_pct": 2.12,
+   "iou": 0.9657,
+   "hausdorff_bordes_km": 44.5,
+   "vertices_georef": 114,
+   "vertices_ne": 287,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Buenos Aires",
+   "area_georef_km2": 305888,
+   "area_ne_km2": 306100,
+   "diferencia_pct": 0.07,
+   "iou": 0.9913,
+   "hausdorff_bordes_km": 12.9,
+   "vertices_georef": 798,
+   "vertices_ne": 629,
+   "valida_georef": true
+  },
+  {
+   "provincia": "La Pampa",
+   "area_georef_km2": 143164,
+   "area_ne_km2": 142680,
+   "diferencia_pct": -0.34,
+   "iou": 0.9922,
+   "hausdorff_bordes_km": 4.2,
+   "vertices_georef": 177,
+   "vertices_ne": 160,
+   "valida_georef": true
+  },
+  {
+   "provincia": "Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+   "area_georef_km2": 20741,
+   "area_ne_km2": 21076,
+   "diferencia_pct": 1.61,
+   "iou": 0.946,
+   "hausdorff_bordes_km": 6.3,
+   "vertices_georef": 707,
+   "vertices_ne": 350,
+   "valida_georef": false
+  }
+ ]
+}

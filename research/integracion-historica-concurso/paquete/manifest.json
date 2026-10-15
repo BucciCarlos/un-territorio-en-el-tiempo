@@ -1,0 +1,34 @@
+{
+  "package": "fase6b-review-adapter",
+  "sourcePhases": [
+    "5H",
+    "5G",
+    "5D"
+  ],
+  "events": 14,
+  "eventsPublicationEligible": 0,
+  "priorityReviewIds": [
+    "ordenanza-intendentes-1782",
+    "pacto-pilar-1820",
+    "tratado-cuadrilatero-1822",
+    "acuerdo-san-nicolas-1852",
+    "constitucion-1853",
+    "ley-28-1862",
+    "ley-1532-1884"
+  ],
+  "excludedHistoricalLayers": [
+    "OHM pre-1884 candidates (rejected or pending; not packaged)"
+  ],
+  "inputSha256": {
+    "comparacion-georef.json": "099d9714c3d4de3cd9a170d0ef6bc63dec55110d65b2ef091c749008b239957c",
+    "events-5d-simulacion.json": "19c8cf5bf5591533ffb77a99b377526798f018e1c2058a8ff80632e18489dcf9",
+    "excluded-5h.json": "5d79540f490178d125bffb5c18f93ffca1480f348c8c4542653a0f7fed0b8ccc",
+    "pendientes-1884.json": "d1c237a2add2f89dd19e1115d5e44607d6d63d04110acf0e1598130504d2255e",
+    "periods-5h.json": "df6f8404c2faa2dead6a50ae17cf9247a2d3523ea64e734b73574e127e449940",
+    "provincias-georef.geojson": "06df176f3c380a5c2e7897c61c0658183f017e160e309502f15997451eead7b9",
+    "segmentos-1884.geojson": "f629ce74645b3f82c73df6c425f095c16f0c52132b31737a77c401fde8f09f45",
+    "sources-5h.json": "1ba48334fe933d32a5de5f6cdd47fb1fc6d300e2ad4fb1e230a3ce0510b67a29",
+    "territorios-1884.geojson": "dee9920ee1ba1d94c52c3abd4dac03c99dce0fedf31a461748967828b00fa6b9",
+    "validacion-1884.json": "b625acb7f466c7f9510dbbec0f8f2fc5ba0d2dc7460ecc8c1b06571d96d7cf9c"
+  }
+}

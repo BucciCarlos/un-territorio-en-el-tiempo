@@ -1,0 +1,126 @@
+{
+  "publicable": false,
+  "notaCostes": "Estimaciones de un desarrollador familiarizado con el proyecto; horas de implementación excluyen permisos, revisión histórica y validación. No son promesas ni suma obligatoria.",
+  "observaciones": [
+    {
+      "id": "N01",
+      "prioridad": "P0",
+      "titulo": "Apagar la referencia provincial por defecto",
+      "problema": "En s05 el mapa actual y sus rótulos dominan una escena de 1776–1784.",
+      "evidencia": "V1; instantánea Story.tsx showProvinces y scenes.ts NO_PROVINCES",
+      "recomendacion": "Interruptor independiente conservado; inicio apagado en historia y aviso breve al activarlo.",
+      "riesgo": "Anacronismo visual pese a leyenda correcta.",
+      "coste_estimado": "1–2 h",
+      "viabilidad_cierre": "Sí, tras revisión de presentación",
+      "publicable": false
+    },
+    {
+      "id": "N02",
+      "prioridad": "P0",
+      "titulo": "Dar protagonismo al mapa histórico cuando exista; base física mientras falte",
+      "problema": "La silueta nacional actual rellena de azul reaparece en épocas previas al Estado.",
+      "evidencia": "V1 y V4; instantánea outline.ts: contorno derivado de base censal",
+      "recomendacion": "Separar base física, capa histórica fechada y referencia actual. Preparar Natural Earth tierra/costa como contexto sudamericano, sin límites de países. Para hoy atenuar contorno actual y declarar ausencia de capa histórica.",
+      "riesgo": "Confundir forma actual con resultado ya existente; nuevos datos requieren QA.",
+      "coste_estimado": "2–4 h para atenuación; 1–2 jornadas para nueva base física",
+      "viabilidad_cierre": "Solo atenuación/aviso; base nueva condicionada a preparación",
+      "publicable": false
+    },
+    {
+      "id": "N03",
+      "prioridad": "P0",
+      "titulo": "Separar cuatro significados territoriales en leyenda y tiempo",
+      "problema": "Un cambio de ley o categoría puede parecer expansión de ocupación.",
+      "evidencia": "5G/6B; matriz TN1884, VIR1782, TF1990; V1 leyenda genérica",
+      "recomendacion": "Rotular por capa presencia, jurisdicción nominal, reclamo o control documentado; fecha del acto separada de fecha de evidencia; cortes discretos sin interpolar fronteras.",
+      "riesgo": "Animar crecimiento de superficie sin fuente, o hacer desaparecer presencia indígena al cambiar jurisdicción.",
+      "coste_estimado": "3–6 h para etiquetas/cortes; reconstrucción GIS adicional no estimada",
+      "viabilidad_cierre": "Etiquetas sí; nuevas fronteras no",
+      "publicable": false
+    },
+    {
+      "id": "N04",
+      "prioridad": "P0",
+      "titulo": "Excluir geometrías y contenido condicionados de selección pública",
+      "problema": "Tener botones de revisión o un dato en una fecha no lo habilita para publicación.",
+      "evidencia": "6K/6L; s13, 1884, p1983; h1841 asignado a paso de 1833",
+      "recomendacion": "Selección explícita por ID/versión; no heredar permisos del padre. Mantener 1884 fuera. Resolver año principal y acontecimientos fuera de intervalo antes de estilizar.",
+      "riesgo": "Una presentación convincente amplifica afirmaciones sin respaldo.",
+      "coste_estimado": "3–6 h de filtro/consistencia, más decisiones humanas",
+      "viabilidad_cierre": "Contrato revisable; implementación y autorización pendientes",
+      "publicable": false
+    },
+    {
+      "id": "N05",
+      "prioridad": "P1",
+      "titulo": "Tratar presencia indígena como evidencia temporal persistente",
+      "problema": "La apertura breve puede quedar seguida de un mapa estatal continuo; un blur podría sugerir densidad inventada.",
+      "evidencia": "6C/5C revisión indígena; fuentes CALCHAQUI, INCA y SALINAS",
+      "recomendacion": "Mantener referencias documentadas a lo largo del recorrido. Piloto Calchaquí con registros fechados y retornos; definir semántica y extensión antes de suavizar bordes. No crear manchas para el estreno.",
+      "riesgo": "Homogeneización étnica, falsa densidad o desaparición automática.",
+      "coste_estimado": "2–4 h de texto/leyenda; al menos 5–10 jornadas de investigación GIS más revisión externa para piloto",
+      "viabilidad_cierre": "Solo relato/contexto revisado; áreas no",
+      "publicable": false
+    },
+    {
+      "id": "N06",
+      "prioridad": "P1",
+      "titulo": "Enfocar localidades sin dominar con límites actuales",
+      "problema": "En s04 predominan superficies y fronteras de hoy; el caso Ibatín sigue sin destino.",
+      "evidencia": "V4; 6I clases y nueve eventos pendientes",
+      "recomendacion": "Ocultar rótulos provinciales al acercar; mostrar nombre/fecha/precisión del lugar. Comparar sitios trasladados mediante pasos documentados sin líneas de itinerario.",
+      "riesgo": "Presentar una ciudad actual como fundación antigua o inventar trayecto.",
+      "coste_estimado": "3–5 h",
+      "viabilidad_cierre": "Sí para destinos ya respaldados, tras revisión",
+      "publicable": false
+    },
+    {
+      "id": "N07",
+      "prioridad": "P1",
+      "titulo": "Dar forma documental a las transformaciones jurídicas",
+      "problema": "Símbolos y actos sin vuelo mantienen un gran mapa actual detrás; fechas compiten.",
+      "evidencia": "V5: 1818–1944 frente a hitos 1816/1985; s09/malvinas-05/malvinas-09",
+      "recomendacion": "Pausas con fecha, documento y consecuencia tipográfica; distinguir creación, adopción y norma. Usar textos de 6L cuando se revisen, sin facsímiles no autorizados.",
+      "riesgo": "La ausencia de movimiento parece fallo o se compensa con un mapa engañoso.",
+      "coste_estimado": "3–6 h",
+      "viabilidad_cierre": "Sí, con revisión de versiones textuales",
+      "publicable": false
+    },
+    {
+      "id": "N08",
+      "prioridad": "P1",
+      "titulo": "Reducir competencia de controles en móvil",
+      "problema": "La captura de 320 px concentra controles, chips, foco y navegación; se corta texto y se ve parte del enlace Contexto.",
+      "evidencia": "V2, captura 6J; no prueba de dispositivos reales ni de 6M",
+      "recomendacion": "Un bloque de lectura y un control de detalle; conservar acceso claro al mapa, precisión y fuentes. Revisar 320×568 y 390×844 con texto ampliado.",
+      "riesgo": "Pérdida de contexto y lectura geográfica; esconder cautelas relevantes.",
+      "coste_estimado": "4–8 h más revisión visual",
+      "viabilidad_cierre": "Sí, requiere comprobación visual de 6M antes de actuar",
+      "publicable": false
+    },
+    {
+      "id": "N09",
+      "prioridad": "P1",
+      "titulo": "Mantener Malvinas como hilo geográfico y documental diferenciado",
+      "problema": "El resaltado luminoso del archipiélago convive con el relleno nacional; Georgias/Sandwich quedan fuera del encuadre.",
+      "evidencia": "V3; 6J §3; 6I contrato de Malvinas",
+      "recomendacion": "Resaltado de foco sobrio sin sugerir control. Mostrar accesos separados para historia/guerra/posguerra; nota espacial y, solo con base verificada, localizador físico regional.",
+      "riesgo": "Color leído como adjudicación, posiciones de guerra inventadas o equivalencia entre archipiélagos.",
+      "coste_estimado": "3–6 h de presentación; localizador nuevo requiere datos y QA adicionales",
+      "viabilidad_cierre": "Cambios de foco/texto sí; geometrías nuevas pendientes",
+      "publicable": false
+    },
+    {
+      "id": "N10",
+      "prioridad": "P2",
+      "titulo": "Concentrar la lectura y dejar censos como experiencia complementaria",
+      "problema": "La navegación mezcla capítulos, 30 escenas, chips, símbolos y acceso destacado a censos; la cronología vuelve de 1990 a 1764.",
+      "evidencia": "V1/V3/V5; estructura 6G: 20 maestras y 10 pasos anidados",
+      "recomendacion": "Una idea y un hito principal por escena; fechas dentro de capítulo, Malvinas con numeración propia y regreso claro. Censos e hitos culturales voluntarios, sin cerrar el relato territorial con resultados deportivos.",
+      "riesgo": "Sobrecarga y lectura falsa de una escala temporal proporcional o continua.",
+      "coste_estimado": "3–6 h",
+      "viabilidad_cierre": "Sí, sujeto a revisión del recorrido final de 6M",
+      "publicable": false
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "1895-02031",
+  "nombre": "Martin Garcia",
+  "before": {
+    "area_original_km2": 1.8163964401971164,
+    "area_capa_km2": 0.9248739285888672,
+    "dif_absoluta_km2": -0.8915225116082492,
+    "dif_pct": -49.081934531401124,
+    "lost_km2": 0.8914814330138514,
+    "added_km2": 2.9619512743734113e-07,
+    "symmetric_difference_pct": 49.079687954244875,
+    "source_coverage": 0.5092032835249922,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 1.816396489806686,
+        "coverage": 0.5092032835249922,
+        "bbox": [
+          -58.25967123899994,
+          -34.19135507999994,
+          -58.24226165799996,
+          -34.17355225399996
+        ],
+        "point": [
+          -58.2500090855347,
+          -34.182446311499945
+        ],
+        "status": "lost_or_deformed"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 407,
+    "vertices_capa": 4,
+    "boundary_hausdorff_local_m": 480.29507441565886
+  },
+  "after": {
+    "area_original_km2": 1.8163964401971164,
+    "area_capa_km2": 1.8163905055360248,
+    "dif_absoluta_km2": -5.9346610916666265e-06,
+    "dif_pct": -0.00032672719238662423,
+    "lost_km2": 7.142087153845538e-05,
+    "added_km2": 6.548644282119444e-05,
+    "symmetric_difference_pct": 0.0075373033986770414,
+    "source_coverage": 0.9999606799110551,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 1.816396489806686,
+        "coverage": 0.9999606799110551,
+        "bbox": [
+          -58.25967123899994,
+          -34.19135507999994,
+          -58.24226165799996,
+          -34.17355225399996
+        ],
+        "point": [
+          -58.2500090855347,
+          -34.182446311499945
+        ],
+        "status": "retained"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 407,
+    "vertices_capa": 407,
+    "boundary_hausdorff_local_m": 0.06872830299056418
+  }
+}

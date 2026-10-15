@@ -1,0 +1,530 @@
+[
+  {
+    "id": "colonizacion-temprana",
+    "title": "Colonización temprana",
+    "kind": "span",
+    "shortLabel": "Siglos XVI–XVIII",
+    "start": {
+      "year": 1500,
+      "precision": "century",
+      "label": "Siglo XVI (aprox.)"
+    },
+    "end": {
+      "year": 1800,
+      "precision": "century",
+      "label": "Siglo XVIII (aprox.)"
+    },
+    "summary": "Desde el siglo XVI el espacio quedó incluido en jurisdicciones coloniales de la monarquía hispánica, pero en amplias zonas esa inclusión fue nominal: el Chaco fue un territorio de frontera con marcada autonomía indígena y desde 1630 un alzamiento diaguito-calchaquí enfrentó el dominio colonial en el Noroeste.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. Un acontecimiento condicionado (alzamiento diaguita) y texto.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ceriani-lavazza-2013",
+      "ferrari-boixados-2022",
+      "giudicelli-2018",
+      "montes-1998"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period",
+        "approximate_boundary"
+      ],
+      "note": "Se apoya en una síntesis introductoria y en un resumen; falta bibliografía especializada por región (Chaco, Noroeste, Pampa y Patagonia, Litoral)."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "Entre los siglos XVII y XIX el Gran Chaco fue un complejo territorio fronterizo, con marcada autonomía de grupos de la familia guaycurú (abipones, tobas, pilagás, mbayás y payaguás) y de la familia mataguaya (wichí, nivaclé, chorote), y también un espacio de intercambio, conflicto y desplazamientos (Ceriani Cernadas y Lavazza, 2013, p. 145, que sintetizan a Lucaioli, 2010). Los nombres son los de la bibliografía, no necesariamente autodenominaciones.\n\nMisiones franciscanas y jesuitas estuvieron presentes en el Chaco hasta la expulsión de los jesuitas en 1767 (Ceriani Cernadas y Lavazza, 2013, p. 146).\n\nEn el Noroeste, desde 1630 grupos diaguito-calchaquíes y comunidades encomendadas de La Rioja y San Juan Bautista de la Rivera se alzaron contra el dominio colonial en el llamado Gran Alzamiento Diaguita; los autores cierran la guerra en 1637, 1640 o 1643 (Ferrari Bisceglia y Boixadós, 2022; Giudicelli, 2018; Montes, 1998). La documentación disponible es sobre todo colonial.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos.",
+      "queNoPermiteConcluir": "No permite delimitar jurisdicciones coloniales ni fronteras, ni decir que un espacio «era colonial» por estar dentro de una gobernación: la jurisdicción nominal no es control. No permite dibujar territorios indígenas: Giudicelli (2018, p. 135) advierte que la delimitación del «valle de Calchaquí» responde a una lógica colonial y que sería imprudente fijar fronteras étnicas. No resume la historia colonial."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "Entre los siglos XVII y XIX el Gran Chaco fue un complejo territorio fronterizo, con marcada autonomía de grupos de la familia guaycurú (abipones, tobas, pilagás, mbayás y payaguás) y de la familia mataguaya (wichí, nivaclé, chorote), y también un espacio de intercambio, conflicto y desplazamientos (Ceriani Cernadas y Lavazza, 2013, p. 145, que sintetizan a Lucaioli, 2010). Los nombres son los de la bibliografía, no necesariamente autodenominaciones.",
+          "Misiones franciscanas y jesuitas estuvieron presentes en el Chaco hasta la expulsión de los jesuitas en 1767 (Ceriani Cernadas y Lavazza, 2013, p. 146).",
+          "En el Noroeste, desde 1630 grupos diaguito-calchaquíes y comunidades encomendadas de La Rioja y San Juan Bautista de la Rivera se alzaron contra el dominio colonial en el llamado Gran Alzamiento Diaguita; los autores cierran la guerra en 1637, 1640 o 1643 (Ferrari Bisceglia y Boixadós, 2022; Giudicelli, 2018; Montes, 1998). La documentación disponible es sobre todo colonial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "pp. 145-146 (lectura de la Fase 4C)",
+            "soporta": "la autonomía indígena del Chaco y las misiones hasta 1767",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ferrari-boixados-2022",
+            "locator": "pp. 273-275, 277, 292",
+            "soporta": "la composición del alzamiento y su cronología",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "giudicelli-2018",
+            "locator": "pp. 133 y 135-136",
+            "soporta": "el detonante de 1630, la extensión regional y el cierre en 1640",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "montes-1998",
+            "locator": "p. 58",
+            "soporta": "el intervalo 1630-1643 en tres períodos",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite delimitar jurisdicciones coloniales ni fronteras, ni decir que un espacio «era colonial» por estar dentro de una gobernación: la jurisdicción nominal no es control. No permite dibujar territorios indígenas: Giudicelli (2018, p. 135) advierte que la delimitación del «valle de Calchaquí» responde a una lógica colonial y que sería imprudente fijar fronteras étnicas. No resume la historia colonial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "giudicelli-2018",
+            "locator": "p. 135",
+            "soporta": "la delimitación colonial del valle y la imprudencia de fijar fronteras étnicas",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "alzamiento-diaguita-1630"
+    ]
+  },
+  {
+    "id": "virreinato",
+    "title": "Virreinato del Río de la Plata",
+    "kind": "span",
+    "shortLabel": "1776–1810",
+    "start": {
+      "year": 1776,
+      "precision": "year",
+      "label": "1776"
+    },
+    "end": {
+      "year": 1810,
+      "precision": "year",
+      "label": "1810"
+    },
+    "summary": "La Real Ordenanza de Intendentes (28 de enero de 1782) dividió el virreinato en ocho intendencias; la Real Orden del 5 de agosto de 1783 cambió esa lista antes de aplicarla (vigente desde el 25 de noviembre de 1783). Fue una división administrativa de la Corona: no mide el control real.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. Un acontecimiento sólido (Real Ordenanza de 1782) con las modificaciones de 1783 en su explicación.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "comadran-ruiz",
+      "salinas-de-vico-2006",
+      "ordenanza-intendentes-1782",
+      "ceriani-lavazza-2013"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "nominal_not_effective",
+        "imprecise_period"
+      ],
+      "note": "El texto de la Ordenanza y las modificaciones está leído; falta la Real Cédula de 1776, el cotejo con el facsímil y la fecha de establecimiento efectivo de cada intendencia."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Real Ordenanza de Intendentes, dada en El Pardo el 28 de enero de 1782, manda dividir «por ahora» el distrito del virreinato en ocho intendencias (artículo I): además de Buenos Aires, Asunción, San Miguel de Tucumán, Santa Cruz de la Sierra, La Paz, Mendoza, La Plata y Potosí; las antiguas provincias pasan a llamarse «partidos» (Comadrán Ruiz, apartado IV).\n\nAntes de aplicarse, la Real Orden del 5 de agosto de 1783 (17 declaraciones; algunas fuentes la llaman Real Cédula) cambió la lista: Cochabamba pasó a ser capital de su intendencia en lugar de Santa Cruz de la Sierra, Mendoza dejó de serlo y Cuyo se integró a Córdoba del Tucumán, mientras el resto del Tucumán formó la de Salta del Tucumán. El régimen entró en vigencia el 25 de noviembre de 1783 por un bando del virrey Vértiz (Comadrán Ruiz, apartados IV y V) y el intendente de Córdoba, Sobremonte, tomó posesión de su provincia el 10 de octubre de 1784 (Salinas de Vico, 2006, p. 428).\n\nLa creación del virreinato se atribuye a 1776, pero este atlas no la trata como acontecimiento: las fuentes secundarias discrepan en el día y Comadrán Ruiz menciona una Real Cédula del 1.º de septiembre de 1776 como la que fijó su ámbito; falta leer la norma.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. Una advertencia: la lista de intendencias que muestran las capas del IGN rotuladas «1782» no coincide con el artículo I de la Ordenanza sino con la configuración posterior a las modificaciones de 1783.",
+      "queNoPermiteConcluir": "No permite concluir que la Corona controlara los distritos ni trazar sus límites. Las capitales de intendencia no dicen nada sobre el control en el interior, donde por ejemplo el Chaco mantenía marcada autonomía indígena. No permite hablar de «Argentina» antes de su formación política."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Real Ordenanza de Intendentes, dada en El Pardo el 28 de enero de 1782, manda dividir «por ahora» el distrito del virreinato en ocho intendencias (artículo I): además de Buenos Aires, Asunción, San Miguel de Tucumán, Santa Cruz de la Sierra, La Paz, Mendoza, La Plata y Potosí; las antiguas provincias pasan a llamarse «partidos» (Comadrán Ruiz, apartado IV).",
+          "Antes de aplicarse, la Real Orden del 5 de agosto de 1783 (17 declaraciones; algunas fuentes la llaman Real Cédula) cambió la lista: Cochabamba pasó a ser capital de su intendencia en lugar de Santa Cruz de la Sierra, Mendoza dejó de serlo y Cuyo se integró a Córdoba del Tucumán, mientras el resto del Tucumán formó la de Salta del Tucumán. El régimen entró en vigencia el 25 de noviembre de 1783 por un bando del virrey Vértiz (Comadrán Ruiz, apartados IV y V) y el intendente de Córdoba, Sobremonte, tomó posesión de su provincia el 10 de octubre de 1784 (Salinas de Vico, 2006, p. 428).",
+          "La creación del virreinato se atribuye a 1776, pero este atlas no la trata como acontecimiento: las fuentes secundarias discrepan en el día y Comadrán Ruiz menciona una Real Cédula del 1.º de septiembre de 1776 como la que fijó su ámbito; falta leer la norma."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "comadran-ruiz",
+            "locator": "apartados IV y V",
+            "soporta": "la lista del artículo I, la reforma de 1783, la entrada en vigencia y la Real Cédula de 1776",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "salinas-de-vico-2006",
+            "locator": "p. 428",
+            "soporta": "la toma de posesión de Sobremonte y la Real Cédula/Orden de 1783",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ordenanza-intendentes-1782",
+            "locator": "artículo I (lectura de la Fase 4C)",
+            "soporta": "el «por ahora» y la lista de ocho intendencias",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. Una advertencia: la lista de intendencias que muestran las capas del IGN rotuladas «1782» no coincide con el artículo I de la Ordenanza sino con la configuración posterior a las modificaciones de 1783."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite concluir que la Corona controlara los distritos ni trazar sus límites. Las capitales de intendencia no dicen nada sobre el control en el interior, donde por ejemplo el Chaco mantenía marcada autonomía indígena. No permite hablar de «Argentina» antes de su formación política."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "pp. 145-146 (lectura de la Fase 4C)",
+            "soporta": "la marcada autonomía indígena del Chaco",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ordenanza-intendentes-1782"
+    ]
+  },
+  {
+    "id": "corte-1895",
+    "title": "Corte censal 1895",
+    "kind": "snapshot",
+    "shortLabel": "1895",
+    "start": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "end": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "summary": "Entre 1878 y 1884 el Estado fijó por ley una línea de fronteras que se financiaba con tierras aún no ocupadas, vinculada al sometimiento o desalojo de los pueblos indígenas de la Pampa, y organizó nueve gobernaciones. La capa de 1895 muestra un territorio más subdividido en el censo; no mide cuánto controlaba el Estado.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1895 (reconstrucción retrospectiva) y dos acontecimientos (Ley 947 condicionada; Ley 1532 sólida). No es control.",
+    "layerIds": [
+      "division-censal-1895",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ley-947-1878-rn",
+      "ley-947-1878",
+      "ley-215-1867-educar",
+      "ley-1532-1884",
+      "navarro-floria-2002",
+      "ceriani-lavazza-2013",
+      "dejong-ratto-2008",
+      "vezub-dejong-2019",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida; la ocupación efectiva por región, y el relato de las campañas de 1879–1884, requieren fuentes que todavía no se leyeron."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 947 (octubre de 1878; el día, 4 o 5, difiere según la transcripción) autorizó gastar hasta 1.600.000 pesos fuertes para ejecutar la ley de 1867 sobre la línea de fronteras en los ríos Negro y Neuquén, vinculándola al sometimiento o desalojo de los «indios bárbaros de la Pampa» (expresión de época), y declaró los límites de las tierras nacionales fuera de las provincias. Se financiaba con el producido de tierras públicas que se conquistaran y con títulos amortizables con lotes de tierra (arts. 2 y 5 a 10). La ley de 1867 preveía acuerdos con las «tribus» que se sometieran y una «expedición general hasta someterlas y arrojarlas al Sud de los Ríos Negro y Neuquén» contra quienes se resistieran (arts. 2 a 4).\n\nLa Ley 1532 (16 de octubre de 1884) dividió los territorios nacionales, «para los efectos de la administración», en nueve gobernaciones con gobernadores designados por el Poder Ejecutivo, y fijó los 60.000 habitantes para pedir ser provincia (lectura de la Fase 4C, arts. 1 a 7). Navarro Floria (2002) sostiene que la conquista del sur no fue el resultado necesario de la formación del Estado y que la opción militar se impuso tarde. Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911.\n\nAntes de 1878 los pueblos de la Pampa y la Patagonia tuvieron política propia, con redes, tratados y alianzas con el Estado y entre sí (De Jong y Ratto, 2008). Los documentos de estas décadas son sobre todo estatales; la voz de los cacicazgos llega en parte por cartas escritas con secretarios indígenas, que esta fase no consultó (Vezub y de Jong, 2019, p. 8). Las campañas de 1879-1884 no se narran porque no hay fuente leída sobre su desarrollo ni sus consecuencias.",
+      "queMuestraLaFuente": "La capa muestra 424 divisiones censales reconstruidas retrospectivamente. Respecto de 1869, el sur y el Chaco aparecen divididos en más unidades con nombre (por ejemplo, «Patagonia resto» y «Colonia Chubut» se reorganizan en 19 unidades): es un cambio en cómo se tabula el espacio. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La subdivisión de 1895 no es una medida de ocupación: el Chaco fue ocupado hasta 1911 según la bibliografía citada. Que la Ley 1532 enumere nueve gobernaciones no implica que el Estado las controlara."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 947 (octubre de 1878; el día, 4 o 5, difiere según la transcripción) autorizó gastar hasta 1.600.000 pesos fuertes para ejecutar la ley de 1867 sobre la línea de fronteras en los ríos Negro y Neuquén, vinculándola al sometimiento o desalojo de los «indios bárbaros de la Pampa» (expresión de época), y declaró los límites de las tierras nacionales fuera de las provincias. Se financiaba con el producido de tierras públicas que se conquistaran y con títulos amortizables con lotes de tierra (arts. 2 y 5 a 10). La ley de 1867 preveía acuerdos con las «tribus» que se sometieran y una «expedición general hasta someterlas y arrojarlas al Sud de los Ríos Negro y Neuquén» contra quienes se resistieran (arts. 2 a 4).",
+          "La Ley 1532 (16 de octubre de 1884) dividió los territorios nacionales, «para los efectos de la administración», en nueve gobernaciones con gobernadores designados por el Poder Ejecutivo, y fijó los 60.000 habitantes para pedir ser provincia (lectura de la Fase 4C, arts. 1 a 7). Navarro Floria (2002) sostiene que la conquista del sur no fue el resultado necesario de la formación del Estado y que la opción militar se impuso tarde. Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911.",
+          "Antes de 1878 los pueblos de la Pampa y la Patagonia tuvieron política propia, con redes, tratados y alianzas con el Estado y entre sí (De Jong y Ratto, 2008). Los documentos de estas décadas son sobre todo estatales; la voz de los cacicazgos llega en parte por cartas escritas con secretarios indígenas, que esta fase no consultó (Vezub y de Jong, 2019, p. 8). Las campañas de 1879-1884 no se narran porque no hay fuente leída sobre su desarrollo ni sus consecuencias."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-947-1878-rn",
+            "locator": "arts. 1 a 3 y 19; cláusula de sanción",
+            "soporta": "el crédito, el vínculo con el sometimiento o desalojo y los límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-947-1878",
+            "locator": "arts. 2 y 5 a 10",
+            "soporta": "el esquema de financiación con tierras",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-215-1867-educar",
+            "locator": "arts. 2 a 4",
+            "soporta": "el plan de 1867",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-1532-1884",
+            "locator": "arts. 1 a 7 (lectura de la Fase 4C)",
+            "soporta": "las nueve gobernaciones y los 60.000 habitantes",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "navarro-floria-2002",
+            "locator": "resumen (lectura de la Fase 4C)",
+            "soporta": "la lectura crítica de la conquista del sur",
+            "lectura": "resumen",
+            "rol": "contexto"
+          },
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "p. 146 (lectura de la Fase 4C)",
+            "soporta": "la ocupación efectiva del Chaco entre 1884 y 1911",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "dejong-ratto-2008",
+            "locator": "resumen",
+            "soporta": "la política indígena anterior a 1878",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "vezub-dejong-2019",
+            "locator": "p. 8",
+            "soporta": "las cartas de caciques escritas por secretarías",
+            "lectura": "parcial",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 424 divisiones censales reconstruidas retrospectivamente. Respecto de 1869, el sur y el Chaco aparecen divididos en más unidades con nombre (por ejemplo, «Patagonia resto» y «Colonia Chubut» se reorganizan en 19 unidades): es un cambio en cómo se tabula el espacio. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La subdivisión de 1895 no es una medida de ocupación: el Chaco fue ocupado hasta 1911 según la bibliografía citada. Que la Ley 1532 enumere nueve gobernaciones no implica que el Estado las controlara."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "p. 146 (lectura de la Fase 4C)",
+            "soporta": "la ocupación efectiva del Chaco entre 1884 y 1911",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-947-1878"
+    ]
+  },
+  {
+    "id": "actualidad",
+    "title": "Organización contemporánea",
+    "kind": "present",
+    "shortLabel": "Hoy",
+    "start": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "end": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "summary": "En 1990 la Ley 23.775 declaró provincia al último territorio nacional, aunque el Poder Ejecutivo observó (vetó) el párrafo que fijaba sus límites. El contorno actual del país es una referencia contemporánea, no una frontera histórica.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin referencia contemporánea incorporada. Un acontecimiento (Ley 23.775, condicionado).",
+    "layerIds": [
+      "referencia-contemporanea",
+      "jurisdicciones-administrativas"
+    ],
+    "categories": [
+      "administrative_jurisdiction"
+    ],
+    "sourceIds": [
+      "ley-23775-1990-actualizada",
+      "decreto-905-1990",
+      "legislatura-tdf-2021",
+      "constitucion-tdf-1991"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "imprecise_period"
+      ],
+      "note": "El texto de la ley está leído parcialmente; la continuidad indígena y los datos actuales no se verificaron en este paquete."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 23.775 (sancionada el 26 de abril de 1990) declaró provincia al Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur. El Poder Ejecutivo la promulgó parcialmente el 10 de mayo de 1990 con el decreto 905/90, que observó el párrafo del artículo 1 que fijaba los límites de la provincia y enumeraba islas y sectores antárticos, y anunció un texto sustitutivo; el párrafo que describe qué comprende la provincia se incorporó recién con la Ley 26.552 (B.O. 11/12/2009), según el texto actualizado.\n\nLa ley previó una convención constituyente en Ushuaia, una constitución provincial y elecciones posteriores. La convocatoria a la convención es del 3 de agosto de 1990, la constitución se sancionó el 17 de mayo de 1991 y la primera Legislatura se constituyó el 17 de diciembre de 1991 (Legislatura de Tierra del Fuego).\n\nLa continuidad de los pueblos y comunidades indígenas hasta hoy es parte de esta historia; este paquete no incluye datos sobre ella (el Censo 2022 del INDEC y los registros del INAI están pendientes de verificación e incorporación).",
+      "queMuestraLaFuente": "La referencia contemporánea (contorno y provincias actuales del IGN) todavía no tiene datos incorporados en el atlas.",
+      "queNoPermiteConcluir": "El contorno actual no es una frontera histórica y no debe usarse para decir que el Estado actual existía antes de su formación. No permite concluir cuándo asumió el primer gobierno de la provincia de Tierra del Fuego (no se verificó) ni el criterio sobre Malvinas, islas del Atlántico Sur y Antártida: el párrafo de 1990 que las delimitaba fue observado y el criterio requiere decisión jurídica y editorial."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 23.775 (sancionada el 26 de abril de 1990) declaró provincia al Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur. El Poder Ejecutivo la promulgó parcialmente el 10 de mayo de 1990 con el decreto 905/90, que observó el párrafo del artículo 1 que fijaba los límites de la provincia y enumeraba islas y sectores antárticos, y anunció un texto sustitutivo; el párrafo que describe qué comprende la provincia se incorporó recién con la Ley 26.552 (B.O. 11/12/2009), según el texto actualizado.",
+          "La ley previó una convención constituyente en Ushuaia, una constitución provincial y elecciones posteriores. La convocatoria a la convención es del 3 de agosto de 1990, la constitución se sancionó el 17 de mayo de 1991 y la primera Legislatura se constituyó el 17 de diciembre de 1991 (Legislatura de Tierra del Fuego).",
+          "La continuidad de los pueblos y comunidades indígenas hasta hoy es parte de esta historia; este paquete no incluye datos sobre ella (el Censo 2022 del INDEC y los registros del INAI están pendientes de verificación e incorporación)."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-23775-1990-actualizada",
+            "locator": "arts. 1, 4, 10 y 11 y marcas de observación e incorporación",
+            "soporta": "el contenido de la ley, la promulgación parcial y el párrafo de 2009",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "decreto-905-1990",
+            "locator": "considerandos y arts. 1 a 3",
+            "soporta": "la observación del párrafo de límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "legislatura-tdf-2021",
+            "locator": "apartado sobre decretos y constitución",
+            "soporta": "las fechas de convocatoria, constitución y primera Legislatura",
+            "lectura": "parcial",
+            "rol": "metadato_institucional"
+          },
+          {
+            "sourceId": "constitucion-tdf-1991",
+            "locator": "carátula",
+            "soporta": "la sanción de la constitución el 17 de mayo de 1991",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La referencia contemporánea (contorno y provincias actuales del IGN) todavía no tiene datos incorporados en el atlas."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "El contorno actual no es una frontera histórica y no debe usarse para decir que el Estado actual existía antes de su formación. No permite concluir cuándo asumió el primer gobierno de la provincia de Tierra del Fuego (no se verificó) ni el criterio sobre Malvinas, islas del Atlántico Sur y Antártida: el párrafo de 1990 que las delimitaba fue observado y el criterio requiere decisión jurídica y editorial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "decreto-905-1990",
+            "locator": "art. 1",
+            "soporta": "la observación del párrafo de límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-23775-1990"
+    ]
+  }
+]

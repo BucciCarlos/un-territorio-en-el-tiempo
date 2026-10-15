@@ -1,0 +1,1290 @@
+                                                                                                      www.nature.com/scientificdata
+
+
+
+
+                Cliopatria - A geospatial database
+               OPEN
+
+Data Descriptor of world-wide political entities from
+
+                3400BCE to 2024CE
+                               James S. Bennett 1,2 ✉, Erin Mutch3, Andrew Tollefson, Ed Chalstrey 4, Majid Benam2,
+                               Enrico Cioni4, Jenny Reddish2, Jakob Zsambok2, Jill Levine, C. Justin Cook5, Pieter Francois                    4,6
+                                                                                                                                                 ,
+                               Daniel Hoyer2 & Peter Turchin2
+
+                               The scientific understanding of the complex dynamics of global history – from the rise and spread
+                               of states to their declines and falls, from their peaceful interactions with economic or diplomatic
+                               exchanges to violent confrontations – requires, at its core, a consistent and explicit encoding of
+                               historical political entities, their locations, extents and durations. Numerous attempts have been made
+                               to produce digital geographical compendia of polities with different time depths and resolutions. Most
+                               have been limited in scope and many of the more comprehensive geospatial datasets must either be
+                               licensed or are stored in proprietary formats, making access for scholarly analysis difficult. To address
+                               these issues we have developed Cliopatria, a comprehensive open-source geospatial dataset of
+                               worldwide states from 3400BCE to 2024CE. Presently it comprises over 1600 political entities sampled
+                               at varying timesteps and spatial scales. Here, we discuss its construction, its scope, and its current
+                               limitations.
+
+
+
+                               Background & Summary
+                               With the advent of extensive on-line databases1–3 of curated historical information about productivity, popu-
+                               lation, trade, warfare, technology, etc., the scientific understanding of world-wide historical dynamics of states
+                               has made significant progress. For example, recent work has identified important causal regularities in the
+                               rise, spread, and fall of complex societies utilizing spatially-explicit models and exploring empirical evidence
+                               that incorporated geospatial and temporal information4–7. More traditional historical investigations have also
+                               engaged geospatial information, often concentrating on highly localized maps of particular cultures, or regional
+                               maps to highlight the spread of languages8 or growth in inter-regional exchange9,10. Similar efforts in economic
+                               history have utilized geo-spatial boundaries to explore the historical rise and spread of critical productive tech-
+                               nologies and institutional packages argued as fundamental in the development of economic growth11,12. In lieu
+                               of good historical boundary data, however, these later efforts often use contemporary geo-spatial borders, which
+                               can mask important political developments in the past and can lead to measurement errors.
+                                   As these examples suggest, a wide range of studies across numerous disciplines depend upon and would
+                               benefit from a more comprehensive digital encoding of world-wide historical political geographies in time.
+                               Facilitating comparative analysis across social, spatial, and temporal bounds, including developing correspond-
+                               ences between different disparate geographical datasets, requires that the underlying geo-referenced data be rep-
+                               resented as points, lines, and polygons in industry-standard digital encodings, such as shape or GeoJSON files.
+                                   Various attempts to construct such digital datasets have focused on a particular period or region of the world,
+                               digitizing maps at differing resolutions and sampling intervals13–16. However, these datasets are not comprehen-
+                               sive, even taken together17. Other efforts have sought to compile point-based data, which tend to be somewhat
+                               broader in scope but represent only one particular type of spatial information18–21. Yet other efforts22 catalog
+                               geo-referenced images of historical maps for visual inspection and summary but that limit automated computa-
+                               tion of, for example, relative changes in political areas.
+                                   Several efforts, such as GeaCron23 or Running Reality24, have created more comprehensive world-wide digital
+                               representations of political entities over time. However, at present, their underlying data are not easily available
+
+                               1
+                                 University of Washington, Seattle, WA, USA. 2Complexity Science Hub, Vienna, Austria. 3University of California,
+                               Merced, CA, USA. 4The Alan Turing Institute, London, UK. 5Murphy Institute, Tulane University, New Orleans, LA,
+                               USA. 6University of Oxford, Oxford, UK. ✉e-mail: jsb11@uw.edu
+
+
+  Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                 1
+www.nature.com/scientificdata/                                                   www.nature.com/scientificdata
+
+
+                              Region                       References
+                              Canada                       36–40
+
+
+                              USA                          39,41–50
+
+
+                              Antilles                     51
+
+
+                              Mexico                       52–64
+
+
+                              Guatemala                    56,65
+
+
+                              Honduras                     66
+
+
+                              Nicaragua                    67,68
+
+
+                              Panama                       69
+
+
+                              Colombia                     70
+
+
+                              Venezuela                    71
+
+
+                              Peru                         72
+
+
+                              Bolivia                      73
+
+
+                              Paraguay                     74
+
+
+                              Chile                        74
+
+
+                              Argentina                    75,76
+
+
+                              Uruguay                      77,78
+
+
+                              Brazil                       79
+
+
+                              Europe & Periphery           29–32,80
+
+
+                              Great Britain                81–85
+
+
+                              France                       86–88
+
+
+                              Spain                        89–92
+
+
+                              Germany                      80,93,94
+
+
+                              Denmark and Sweden           95,96
+
+
+                              Norway                       97,98
+
+
+                              Finland                      99
+
+
+                              Switzerland                  100
+
+
+                              Austria                      101,102
+
+
+                              Czech Republic               103
+
+
+                              Hungary                      104,105
+
+
+                              Slovakia                     106
+
+
+                              Slovenia                     107,108
+
+
+                              Italy                        109–113
+
+
+                              Balkan Peninsula             105,114–117
+
+
+                              Romania                      118
+
+
+                              Greece                       119,120
+
+
+                              Turkey                       121,122
+
+
+                              Ukraine                      123–125
+
+
+                              Poland                       126,127
+
+
+                              Russia                       128–133
+
+
+                              Georgia                      134
+
+
+                              Levant                       135
+
+
+                              Mesopotamia & Iran           136,137
+
+
+                              Oman                         138
+
+
+                              Yemen                        139,140
+
+
+                              Egypt                        141
+
+
+                              Maghreb                      142
+
+
+                              Morocco                      143,144
+
+
+                              Sudan                        145,146
+
+
+                              Ethiopia                     147
+
+
+                              Somalia                      148
+
+
+                              Madagascar                   149
+
+
+                              Angola/Congo                 150,151
+
+
+                              Chad                         152
+
+
+                              West Africa                  153–155
+
+
+                              Turkmenistan                 156,157
+
+
+                              Ferghana                     158–163
+
+
+                              Afghanistan                  164
+
+
+                              Continued
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                   2
+www.nature.com/scientificdata/                                                                       www.nature.com/scientificdata
+
+
+                              Region                       References
+                              Kashmir                      165
+
+
+                              Pakistan                     166–168
+
+
+                              India                        169–178
+
+
+                              Nepal                        170
+
+
+                              China                        171,179–193
+
+
+                              Mongolia                     159,186,194
+
+
+                              Korea                        195–197
+
+
+                              Japan                        198–207
+
+
+                              Vietnam                      187,208–211
+
+
+                              Cambodia                     212,213
+
+
+                              Laos                         214
+
+
+                              Thailand                     213–216
+
+
+                              Burma                        170,213,217–220
+
+
+                              Malaysia                     213,221–225
+
+
+                              Brunei                       226
+
+
+                              Philippines                  227–230
+
+
+                              Indonesia                    231–236
+
+
+                              Australia                    237
+
+
+
+                             Table 1. References used in the construction of the image set for Cliopatria.
+
+
+                             to scholars. As of this writing they either require a license23,25,26, or they are encoded in a proprietary database
+                             scheme with limited options for exporting the data in other formats more amendable to computational analy-
+                             sis19. Further, to our knowledge, the references used in their construction are not available.
+                                 Here we describe Cliopatria, a comprehensive open-source geospatial digital dataset of worldwide polities —
+                             namely political units independent of higher authority which can range from city-states to empires, centralized
+                             or not1 — from 3400BCE to 2024CE. We describe the construction and contents of the initial version of the
+                             database, describe its validation, discuss how it compares to other digital databases, and note limitations and
+                             important considerations in its use. Subsequent versions of Cliopatria, which address these limitations (and any
+                             inaccuracies), will follow the established review procedures of the Seshat: Global Historical Databank project1.
+
+                             Methods
+                             We initially created Cliopatria from a set of composite digital illustrations (map images) originally developed
+                             by one of us (AT) in 201427. An extensive record was maintained of the documents used in the image set’s con-
+                             struction; these references, organized by modern state region, are listed in Table 1. The final image set consisted
+                             of 508 individual images, each associated with a specific year. An example map image, with its associated legend,
+                             is shown in Fig. 1. The complete map image set is available as part of the Cliopatria repository28.
+                                 To create these images the political boundaries for a given year found in the original source maps, typically
+                             in bound volumes, were redrawn by hand, as accurately as possible, onto a common, digital base map used
+                             by all images. Beginning with the Sumerian city states in 3400BCE, subsequent images were copied from the
+                             immediately preceding image and modified by hand to reflect documented incremental changes, additions,
+                             and deletions of polities in different geographical regions during a subsequent year as the literature suggested.
+                             Although various general world atlases29–32 suggested where political change occurred, more specialized regional
+                             sources (cited in Table 1) were consulted to confirm or resolve the detailed changes and to identify plausible and
+                             mutually consistent borders of abutting polities. Polities were included in an image when one or more written
+                             sources attested to its existence and provided an indication of its location and extent in particular years. As a
+                             consequence certain potential pre-historical polities (e.g., the ‘Xia Dynasty’ prior to 1600BCE) are not included.
+                             With rare exceptions (e.g., the Vatican, Singapore, various island states) polities occupy at least 5000 km2 and
+                             have a duration of at least 50 years.
+                                 The image set began in 3400BCE and ended in 2014CE but we extended the dataset to 2024CE. The images
+                             depict the intervening years irregularly depending on the information in the original sources and the number of
+                             events and major border changes that occurred in the year. Figure 2 shows the time difference (in years) between
+                             each image. Initially the images change information every few hundred years but the pace of change accelerates,
+                             sometimes changing on a yearly basis. Figure 2 thus provides a qualitative picture of periods of relatively stability
+                             of political boundaries compared with those with more frequent changes.
+                                 Most boundaries not associated with explicit treaties (e.g., the Peace of Westphalia in 1648) are necessar-
+                             ily approximate and subject to differing interpretations, even between text sources and digital repositories. In
+                             sparsely populated areas (e.g., nomadic confederations), boundaries were drawn conservatively in an attempt
+                             to reflect actual settlement patterns outlined in the sources. Further, political boundaries can change within a
+                             polity’s lifetime, typically as the result of documented occupation or treaties, and these are reflected in changes
+                             in images in the appropriate year (e.g., the widely-attested expansion of the Roman Republic under Julius Caesar
+                             into Hispania and Transalpine Gaul circa 50BCE is documented in images for this and preceding years29). The
+                             dataset does not currently encode possible border uncertainty and territorial disputes; this is discussed below.
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                  3
+www.nature.com/scientificdata/                                                                     www.nature.com/scientificdata
+
+
+
+
+                             Fig. 1 Example image for 1727CE. A partial legend of polities and their associated color is visible in the upper
+                             left corner. Modern interior land boundaries are shown in blue. Colored historical political regions are not
+                             aligned with those boundaries.
+
+
+
+
+                             Fig. 2 Original image sampling intervals. The time difference, in years, between images. Century moving
+                             average depicted in red. Note log scale.
+
+
+
+                                 To create the initial GIS dataset from these images, we developed Python code that converted the
+                             hand-colored regions on the images into polygons associated with the names in the accompanying legend.
+                             Then, with the generous assistance of researchers at the Seshat Databank project1, we extensively reviewed and
+                             hand-edited both the names and polygons and their associations to other datasets, notably Seshat, to form the
+                             Cliopatria database.
+                                 The original images have several unique advantages permitting the automated conversion to labelled pol-
+                             ygons. First, each image uses an identical background image of the world. Land is marked in a grey; ocean
+                             and lakes in a light blue. The background map indicates coastal boundaries in black and modern internal land
+                             borders in blue and some currently disputed borders in red. The separately colored areas of historical polities,
+                             however, are not aligned with these modern interior boundaries. The map uses a (somewhat distorted but cor-
+                             rected) spherical Robinson projection (ESRI:53030), which permitted recovery of the approximate latitude and
+                             longitude of each image pixel. The dimensions of the image (2400 × 4800 pixels) provide a resolution of approx-
+                             imately 40 km2 at the equator.
+                                 Second, all text is restricted to the legend region in the upper left corner of the image and is not embedded
+                             in the world map itself. As a rule, the introduction of a new entity is announced in the legend, associated with a
+                             small rectangle of its color.
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                  4
+www.nature.com/scientificdata/                                                                        www.nature.com/scientificdata
+
+
+
+
+                             Fig. 3 Number of entities depicted in each dataset year. Data reflects both the overall historical increase in
+                             number of polities but also a varying sampling choice about the scale of polities to be included. A substantial
+                             drop in polities typically reflects the expansion and occupation of states by a larger empire; a jump in polities
+                             reflects the creation or independence of states after the collapse of an empire. Notable examples of these
+                             dynamics are included (red lettering and arrows).
+
+
+                                 The uniformity of the background image permitted automated expansion of the entity color into adjacent
+                             inner border pixels. Initial polygons of uniform colors not associated with the background map were retrieved
+                             from the modified raster image. Certain small artifacts (of different colors) resulting from the original illustra-
+                             tion process were identified and either associated with a related color (and hence entity) or were removed from
+                             the image.
+                                 Although the initial automated production of polygons from raster images yielded serviceable results, the
+                             distortions of the background image and the relatively coarse resolution provided by the images sometimes
+                             yielded polygons that are not always aligned with coastal and land region datasets. Further, to eliminate border
+                             artifacts from the raster-based images we automatically smoothed the resulting polygons and their shared bor-
+                             ders to a 0.07° resolution. Subsequent releases will improve these alignment and resolution issues.
+                                 To associate an initial set of entity names with their accompanying colored polygon, we parsed the leg-
+                             end region using optical-character recognition (OCR) using the Tesseract library33, retrieving the text asso-
+                             ciated with each colored rectangle. The OCR process was largely successful but required detailed review and
+                             hand-editing to correct parsing artifacts (as when letters were distorted if they overlapped map boundaries) or
+                             when special characters were required. The legend area itself is constrained and did not always permit the listing
+                             of all the name or color changes in an image. Thus, the initial OCR legend data structure was subsequently edited
+                             by hand to add missing polities or disambiguate the names of polities in different regions.
+                                 The legend organized the world (and the polities) into four broad regions: Western Eurasia, Eastern Eurasia,
+                             Africa, and North/South America. While the location and extent of the latter two regions was clear, there was
+                             no clear boundary between Western and Eastern Eurasia. This led to some initial automated mis-assignment
+                             of names to polygons largely in Eastern Europe and in the Transcaucasian region. These were reviewed and
+                             corrected by hand.
+                                 Each polity was assigned one of 1194 unique colors, with images infrequently reusing the same color for dif-
+                             ferent polities that existed at the same time in different regions of the world or at different times. Because colors
+                             were reused at different times and different regions of the world, it was possible for the initial automated process
+                             to mislabel polygons. For example, both the Chinese Jin and the Near-Eastern Neo-Assyrian polygons share
+                             the same color in the 750BCE image. However, the Neo-Assyrian polygons are partially in the Eastern Eurasia
+                             region, which led to automatically (mis)labeling these polygons as ‘Jin’ (or vice versa). To identify these issues we
+                             projected each Eurasian polity’s polygons individually (‘by name’) inspecting whether their extent over all their
+                             image years was consistent with the historical record; in the example above we would have found that the ‘Jin’
+                             had an erroneous Near-Eastern presence, which was then corrected.
+                                 Certain polity names are reused in history at different times, e.g., ‘Jin’ refers to several Chinese states and
+                             dynasties over several millennia. Where possible we used known historical names utilized by experts in the
+                             relevant historical field to distinguish the different polities (e.g., ‘Western Jin’ from ‘Former Jin’).
+                                 In addition to polities the original images captured the occupation of territories by various leaders (e.g., Julius
+                             Caesar, Tokugawa Ieyasu), armies (e.g., the New Model Army, the Red Army), groups (e.g., the English Royalists
+                             and Parliamentarians) and the location of certain events (e.g., the Taiping Rebellion, the Sepoy Rebellion). We
+                             were often able to associate these entities with a particular polity (e.g., associating Harald Fairhair as the leader
+                             of the Old Kingdom of Norway from 866CE to 870CE). If this was the case we included the territory as part of
+                             the associated polity, otherwise it was not included in the current release of Cliopatria, pending further review.
+
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                    5
+www.nature.com/scientificdata/                                                                                        www.nature.com/scientificdata
+
+
+Name                       FromYear   ToYear   Area        Type     Wikipedia                      SeshatID            MemberOf               geometry
+a)
+Middle Kingdom of                                                                                                                             POLYGON ((33.07
+                           −1800      −1701    395596.2    POLITY   Middle Kingdom of Egypt        eg_middle_k
+Egypt                                                                                                                                         30.43,…
+                                                                                                                                              MULTIPOLYGON
+Hyksos                     −1800      −1701    61952.4     POLITY   Hyksos
+                                                                                                                                              (((36.38 33.65,…
+Middle Kingdom of                                                                                                                             POLYGON ((33.07
+                           −1700      −1601    395596.2    POLITY   Middle Kingdom of Egypt        eg_middle_k
+Egypt                                                                                                                                         30.43,…
+                                                                                                                                              POLYGON ((36.75
+Hyksos                     −1700      −1601    91750.7     POLITY   Hyksos
+                                                                                                                                              32.75,…
+Fifteenth Dynasty of                                                                                                                          POLYGON ((30.64
+                           −1600      −1501    34021.2     POLITY   Fifteenth Dynasty of Egypt     eg_thebes_hyksos
+Egypt                                                                                                                                         27.54,…
+Seventeenth Dynasty                                                                                                                           POLYGON ((33.07
+                           −1600      −1501    26544.0     POLITY   Seventeenth Dynasty of Egypt   eg_thebes_hyksos
+of Egypt                                                                                                                                      26.64,…
+Sixteenth Dynasty of                                                                                                                          MULTIPOLYGON
+                           −1600      −1501    22477.6     POLITY   Sixteenth Dynasty of Egypt     eg_thebes_hyksos
+Egypt                                                                                                                                         (((31.48 30.43,…
+                                                                                                                                              POLYGON ((36.75
+Hyksos                     −1600      −1501    139092.8    POLITY   Hyksos
+                                                                                                                                              32.75,…
+                                                                                                                                              POLYGON ((34.35
+New Kingdom of Egypt       −1500      −1401    634954.2    POLITY   New Kingdom of Egypt           eg_new_k_1
+                                                                                                                                              31.30,…
+                                                                                                                                              POLYGON ((36.56
+Hyksos                     −1500      −1401    66824.4     POLITY   Hyksos
+                                                                                                                                              32.23,…
+b)
+                                                                                                                                              MULTIPOLYGON
+(British Empire)           1859       1859     10352664.6 POLITY    British Empire                 gb_british_emp_2
+                                                                                                                                              (((−144.38 67.36,…
+Kingdom of Great                                                                                                                              MULTIPOLYGON
+                           1856       1869     348055.9    POLITY   Great Britain                  gb_british_emp_2    (British Empire)
+Britain                                                                                                                                       (((−1.34 60.06,…
+                                                                                                                                              MULTIPOLYGON
+British Raj                1859       1867     4180749.1   POLITY   British Raj                    gb_british_emp_2    (British Empire)
+                                                                                                                                              (((70.44 22.78,…
+                                                                                                                                              POLYGON ((52.61
+Trucial States             1856       1869     72118.9     POLITY   Trucial States                 gb_british_emp_2    (British Empire)
+                                                                                                                                              22.91,…
+                                                                                                                                              MULTIPOLYGON
+British Cape Colony        1856       1860     627919.5    POLITY   Cape Colony                    gb_british_emp_2    (British Empire)
+                                                                                                                                              (((−16.67 13.07,…
+                                                                                                                                              MULTIPOLYGON
+British Colonial Empire 1859          1859     5124124.1   POLITY   British Empire                 gb_british_emp_2    (British Empire)
+                                                                                                                                              (((−144.38 67.36,…
+c)
+                                                                                                                                              MULTIPOLYGON
+(Holy Roman Empire)        1305       1313     1047948.7   POLITY   Holy Roman Empire              de_empire_3
+                                                                                                                                              (((22.37 59.01,…
+(Personal union of
+Kingdom of Bohemia                                                                                 cz_bohemian_k_1;                           MULTIPOLYGON
+                           1305       1313     305777.0    POLITY   Wenceslaus II of Bohemia
+with Kingdom of                                                                                    pl_piast_dyn_2                             (((17.00 50.77,…
+Poland)
+                                                                                                                                              MULTIPOLYGON
+(Kingdom of Bohemia)       1305       1313     151557.3    POLITY   Kingdom of Bohemia             cz_bohemian_k_1
+                                                                                                                                              (((17.00 50.77,…
+                                                                                                                                              MULTIPOLYGON
+(Kingdom of Poland)        1305       1313     154219.6    POLITY   Kingdom of Poland              pl_piast_dyn_2
+                                                                                                                                              (((16.52 51.37,…
+                                                                                                                                              MULTIPOLYGON
+House of Luxembourg        1260       1362     7763.5      POLITY   House of Luxembourg            de_empire_3         (Holy Roman Empire)
+                                                                                                                                              (((4.56 50.37,…
+                                                                                                                                              POLYGON ((6.66
+County of Savoy            1260       1384     14693.8     POLITY   County of Savoy                de_empire_3         (Holy Roman Empire)
+                                                                                                                                              45.10,…
+                                                                                                                                              POLYGON ((4.83
+Principality of Orange     1260       1458     233.8       POLITY   Principality of Orange         de_empire_3         (Holy Roman Empire)
+                                                                                                                                              44.12,…
+                                                                                                                                              MULTIPOLYGON
+Patriarchate of Aquileia   1260       1313     9013.8      POLITY   Patriarchate of Aquileia       de_empire_3         (Holy Roman Empire)
+                                                                                                                                              (((13.73 46.34,…
+                                                                                                                                              POLYGON ((10.64
+Republic of Florence       1279       1401     9996.3      POLITY   Republic of Florence           it_florence_rep     (Holy Roman Empire)
+                                                                                                                                              43.34,…
+                                                                                                                                              MULTIPOLYGON
+County of Brabant          1294       1401     13075.7     POLITY   Landgraviate of Brabant        de_empire_3         (Holy Roman Empire)
+                                                                                                                                              (((4.19 51.04,…
+                                                                                                                                              POLYGON ((8.89
+Swiss Confederation        1294       1325     2828.9      POLITY   Switzerland                    de_empire_3         (Holy Roman Empire)
+                                                                                                                                              47.26,…
+                                                                                                                                              MULTIPOLYGON
+House of Habsburg          1305       1313     60523.9     POLITY   House of Habsburg              de_empire_3         (Holy Roman Empire)
+                                                                                                                                              (((10.11 48.52,…
+                                                                                                                                              MULTIPOLYGON
+Duchy of Bavaria           1305       1325     35993.4     POLITY   Duchy of Bavaria               de_empire_3         (Holy Roman Empire)
+                                                                                                                                              (((7.02 49.51,…
+                                                                                                                       (Holy Roman Empire);   MULTIPOLYGON
+Kingdom of Bohemia         1305       1313     151557.3    POLITY   Kingdom of Bohemia             cz_bohemian_k_1
+                                                                                                                       (Kingdom of Bohemia)   (((17.00 50.77,…
+                                                                                                                                              POLYGON ((12.79
+House of Ascania           1305       1332     28649.3     POLITY   House of Ascania               de_empire_3         (Holy Roman Empire)
+                                                                                                                                              50.37,…
+Holy Roman Empire                                                                                                                             MULTIPOLYGON
+                           1305       1313     533920.4    POLITY   Holy Roman Empire              de_empire_3         (Holy Roman Empire)
+Minor States                                                                                                                                  (((11.95 51.04,…
+
+Continued
+
+
+Scientific Data |            (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                            6
+www.nature.com/scientificdata/                                                                                  www.nature.com/scientificdata
+
+
+Name                   FromYear   ToYear   Area       Type     Wikipedia                    SeshatID             MemberOf              geometry
+                                                                                                                                       MULTIPOLYGON
+Teutonic Order         1305       1313     111807.9   POLITY   Teutonic Order               pl_teutonic_order    (Holy Roman Empire)
+                                                                                                                                       (((22.37 59.01,…
+                                                                                                                                       MULTIPOLYGON
+County of Holland      1305       1351     11694.7    POLITY   County of Holland            de_empire_3          (Holy Roman Empire)
+                                                                                                                                       (((3.82 51.78,…
+Margraviate of                                                                                                                         POLYGON ((14.70
+                       1305       1313     41213.1    POLITY   Margraviate of Brandenburg   de_empire_3          (Holy Roman Empire)
+Brandenburg                                                                                                                            52.45,…
+                                                                                                                                       POLYGON ((13.35
+House of Wittelsbach   1305       1325     17716.5    POLITY   House of Wittelsbach         de_empire_3          (Holy Roman Empire)
+                                                                                                                                       48.85,…
+                                                                                                                                       POLYGON ((16.50
+Duchy of Jawor         1305       1313     3556.1     POLITY   Duchy of Jawor               pl_piast_dyn_2       (Kingdom of Poland)
+                                                                                                                                       50.97,…
+                                                                                                                                       POLYGON ((16.65
+Duchy of Legnica       1305       1313     4876.8     POLITY   Duchy of Legnica             pl_piast_dyn_2       (Kingdom of Poland)
+                                                                                                                                       50.44,…
+                                                                                                                                       POLYGON ((16.52
+Duchy of Głogów        1305       1313     12372.0    POLITY   Duchy of Głogów              pl_piast_dyn_2       (Kingdom of Poland)
+                                                                                                                                       51.37,…
+                                                                                                                                       MULTIPOLYGON
+Kingdom of Poland      1305       1313     133414.5   POLITY   Kingdom of Poland            pl_piast_dyn_2       (Kingdom of Poland)
+                                                                                                                                       (((17.75 53.73,…
+
+
+                                  Table 2. Example entity database entries. Each row describes a polity over a range of years, its associated
+                                  Wikipedia page, Seshat ID if any, and which composite polity the entity is a member of, if any. Area in
+                                  km2. Geometry polygons are abbreviated. Components column is elided. (a) A subset of the sequence for
+                                  ancient Egypt reflecting the invasion of the Hyksos and the collapse of the Middle Kingdom into the Second
+                                  Intermediate Period, marked by several dynasties before the consolidation into the New Kingdom. (b)
+                                  The major political constituents of the British Empire composite entity in the year 1859CE. (c) The entities
+                                  associated with the Holy Roman Empire, the Kingdom of Poland, the Kingdom of Bohemia and the Personal
+                                  Union between them under Wenceslaus II in 1305CE.
+
+
+
+
+                                  Fig. 4 Size of polities versus time. The lower curve represents the area of the single largest polity. The upper
+                                  curve is the sum of the areas of the three largest polities. Compare data to Taagepera34 Figs. 1 and 2. There is no
+                                  essential difference. Maximum land area of the Earth is 133 M km2, excluding Antarctica; note log scale.
+
+
+
+                                      Figure 3 shows the number of polities recorded per image. Substantial changes in the number of polities over
+                                  a short period of time reflects both sampling choices and the dynamics of empires absorbing and then releasing
+                                  independent polities over their lifetimes.
+                                      For the initial release we have confined the database to the years recorded in the original image set and
+                                  have largely respected the original choice of spatial and temporal resolution of political entities, which varies
+                                  by region and the availability of original maps. Upon review, we improved the names of political entities and
+                                  we sought to improve the representation of entities of certain areas, notably the Indian subcontinent. These
+                                  improvements were based on expert historical knowledge provided by Seshat researchers. Subsequent releases
+                                  will relax these constraints as additional suggestions, reviews, and investigations reflect, in accordance with
+                                  standard Seshat review procedures1, modifications that increase historical accuracy and capture disputes and
+                                  uncertainty.
+                                  Data Records
+                                  The Cliopatria dataset is publicly available in a Zenodo repository28.
+                                     Cliopatria is distributed as a single data file, ‘cliopatria.geojson’. This file currently consists of approximately
+                                  15 K records structured as shown in Table 2. Data for each entity (e.g., ‘Roman Empire’) is contained in one or
+
+
+Scientific Data |        (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                       7
+www.nature.com/scientificdata/                                                                                www.nature.com/scientificdata
+
+
+                              Year        Largest Empire                          Second Largest Empire                Third Largest Empire
+                              3000BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2950BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2900BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2850BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2800BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2750BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.04   Indus Valley Civilization    0.01
+                              2700BCE     Early Dynastic Period of Egypt   0.09   Sumerian City-States          0.08   Indus Valley Civilization    0.02
+                              2650BCE     Sumerian City-States             0.08   Indus Valley Civilization     0.02   —                            0.00
+                              2600BCE     Sumerian City-States             0.08   Indus Valley Civilization     0.02   —                             0.00
+                              2550BCE     Sumerian City-States             0.08   Indus Valley Civilization     0.02   —                             0.00
+                              2500BCE     Sumerian City-States             0.11   Old Kingdom of Egypt          0.09   Indus Valley Civilization     0.04
+                              2450BCE     Sumerian City-States             0.11   Old Kingdom of Egypt          0.09   Indus Valley Civilization     0.04
+                              2400BCE     Sumerian City-States             0.11   Old Kingdom of Egypt          0.09   Indus Valley Civilization     0.04
+                              2350BCE     Sumerian City-States             0.11   Old Kingdom of Egypt          0.09   Indus Valley Civilization     0.04
+                              2300BCE     Indus Valley Civilization        0.75   Akkadian Empire               0.39   Old Kingdom of Egypt          0.09
+                              2250BCE     Indus Valley Civilization        0.75   Akkadian Empire               0.53   Old Kingdom of Egypt          0.09
+                              2200BCE     Indus Valley Civilization        0.75   Akkadian Empire               0.30   Elam                          0.09
+                              2150BCE     Indus Valley Civilization        0.75   Elam                          0.09   Lower Egypt                   0.07
+                              2100BCE     Indus Valley Civilization        0.75   Gutian Dynasty                0.13   Lower Egypt                   0.07
+                              2050BCE     Indus Valley Civilization        0.75   Elam                          0.02   Sumerian City-States          0.01
+                              2000BCE     Indus Valley Civilization        0.75   Elam                          0.11   Middle Kingdom of Egypt       0.09
+                              1950BCE     Indus Valley Civilization        0.75   Elam                          0.11   Middle Kingdom of Egypt       0.09
+                              1900BCE     Indus Valley Civilization        0.75   Elam                          0.11   Middle Kingdom of Egypt       0.09
+                              1850BCE     Indus Valley Civilization        0.75   Elam                          0.11   Middle Kingdom of Egypt       0.09
+                              1800BCE     Middle Kingdom of Egypt          0.40   Indus Valley Civilization     0.25   Elam                          0.14
+                              1750BCE     Middle Kingdom of Egypt          0.40   Indus Valley Civilization     0.22   Babylonia                     0.22
+                              1700BCE     Middle Kingdom of Egypt          0.40   Babylonia                     0.13   Hyksos                        0.09
+                              1650BCE     Babylonia                        0.13   Hyksos                        0.09   Elam                          0.08
+                              1600BCE     Shang Dynasty                    0.15   Hyksos                        0.14   Babylonia                     0.13
+                              1550BCE     Shang Dynasty                    0.15   Hyksos                        0.14   Babylonia                     0.13
+                              1500BCE     New Kingdom of Egypt             0.64   Mitanni                       0.19   Shang Dynasty                 0.15
+                              1450BCE     New Kingdom of Egypt             0.64   Mitanni                       0.19   Shang Dynasty                 0.15
+                              1400BCE     New Kingdom of Egypt             0.72   Babylonia                     0.23   Mitanni                       0.18
+                              1350BCE     New Kingdom of Egypt             0.72   Babylonia                     0.23   Mitanni                       0.18
+                              1300BCE     New Kingdom of Egypt             0.71   Hittites                      0.33   Assyria                       0.19
+                              1250BCE     New Kingdom of Egypt             0.71   Hittites                      0.33   Assyria                       0.19
+                              1200BCE     New Kingdom of Egypt             0.71   Assyria                       0.46   Hittites                      0.31
+                              1150BCE     New Kingdom of Egypt             0.64   Assyria                       0.54   Elam                          0.22
+                              1100BCE     New Kingdom of Egypt             0.64   Assyria                       0.54   Shang Dynasty                 0.15
+                              1050BCE     New Kingdom of Egypt             0.64   Assyria                       0.54   Babylonia                     0.13
+                              1000BCE     Zhou Dynasty                     0.70   New Kingdom of Egypt          0.34   Kingdom of Kush               0.34
+                              950BCE      Zhou Dynasty                     0.70   New Kingdom of Egypt          0.34   Kingdom of Kush               0.34
+                              900BCE      Zhou Dynasty                     0.70   New Kingdom of Egypt          0.34   Kingdom of Kush               0.34
+                              850BCE       Zhou Dynasty                    0.70   Kingdom of Kush               0.34   Neo-Assyrian Empire           0.25
+                              800BCE       Zhou Dynasty                    0.70   Neo-Assyrian Empire           0.52   Kingdom of Kush               0.33
+                              750BCE       Neo-Assyrian Empire             0.52   Chu                           0.35   Kingdom of Kush               0.33
+                              700BCE       Neo-Assyrian Empire             0.92   Kingdom of Kush               0.56   Chu Dynasty                   0.35
+                              650BCE       Assyrian Egypt                  1.26   Chu Dynasty                   0.35   Kingdom of Kush               0.34
+                              600BCE       Median Kingdom                  2.24   Neo-Babylonian Empire         0.71   Twenty-sixth Dynasty of Egypt 0.45
+                              550BCE       Achaemenid Empire               3.33   Neo-Babylonian Empire         0.57   Twenty-sixth Dynasty of Egypt 0.47
+                              500BCE       Achaemenid Empire               5.59   Chu Dynasty                   0.35   Kingdom of Kush               0.33
+                              450BCE       Achaemenid Empire               5.56   Chu                           0.37   Kingdom of Kush               0.33
+                              400BCE       Achaemenid Empire               5.03   Shaishunaga dynasty           1.56   Yuezhi                        0.92
+                              350BCE       Achaemenid Empire               4.36   Shaishunaga dynasty           1.56   Yuezhi                        0.92
+                              300BCE       Seleucid Empire                 2.97   Maurya Empire                 2.62   Yuezhi                        0.92
+                              250BCE       Maurya Empire                   3.94   Seleucid Empire               2.76   Yuezhi                        0.92
+                              200BCE       Xiongnu                         4.11   Seleucid Empire               2.27   Han Dynasty                  2.04
+
+                              Continued
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                              8
+www.nature.com/scientificdata/                                                                                   www.nature.com/scientificdata
+
+
+                              Year         Largest Empire                              Second Largest Empire                    Third Largest Empire
+                              150BCE       Xiongnu                            5.12     Han Dynasty                     2.04     Parthian Empire              1.86
+                              100BCE       Xiongnu                            3.33     Han Dynasty                     3.15     Parthian Empire              2.20
+                              50BCE        Han Dynasty                        4.47     Parthian Empire                 2.71     Xiongnu                      2.40
+
+                             Table 3. Areas of the World’s Three Largest Empires before 0CE. Compare to Taagepera34 Table 2. Areas in M
+                             km2. Items depend on associating some polities with composite polities, e.g., British Empire.
+
+
+                              Year      Largest Empire                                   Second Largest Empire                        Third Largest Empire
+                              0CE       Han Dynasty                            4.45      Roman Empire                         3.63    Parthian Empire        2.71
+                              50CE      Roman Empire                           4.04      Han Dynasty                          3.59    Parthian Empire        2.71
+                              100CE     Han Dynasty                            4.57      Roman Empire                         4.42    Parthian Empire        2.71
+                              150CE     Roman Empire                           4.72      Han Dynasty                          3.80    Xianbei                3.51
+                              200CE     Xianbei                                5.21      Roman Empire                         4.80    Han Dynasty            3.42
+                              250CE     Roman Empire                           4.72      Sasanian Empire                      2.70    Cao Wei                2.09
+                              300CE     Western Jin                            4.35      Roman Empire                         4.32    Sasanian Empire        2.94
+                              350CE     Roman Empire                           4.33      Sasanian Empire                      2.80    Western Jin            2.33
+                                                                                                                                      Western Roman
+                              400CE     Sasanian Empire                        2.99      Western Jin                          2.43                           2.21
+                                                                                                                                      Empire
+                              450CE     Rouran Khaganate                       3.86      Sasanian Empire                      3.14    Liu Song Dynasty       2.72
+                              500CE     Rouran Khaganate                       3.84      White Huns                           3.44    Southern Qi            2.35
+                              550CE     Sasanian Empire                        3.20      Eastern Roman Empire                 2.54    Liang Dynasty          1.93
+                              600CE     Sui Dynasty                            3.30      Western Göktürks                     3.12    Sasanian Empire        3.06
+                              650CE     Rashidun Caliphate                     7.11      Tang Dynasty                         6.55    Tibetan Empire         1.90
+                              700CE     Umayyad Caliphate                      8.62      Tang Dynasty                         4.23    Türgesh                2.68
+                              750CE     Umayyad Caliphate                      5.23      Tang Dynasty                         4.57    Uyghur Khaganate       2.94
+                              800CE     Abbasid Caliphate                      7.91      Tibetan Empire                       3.90    Tang Dynasty           3.07
+                              850CE     Abbasid Caliphate                      7.89      Tang Dynasty                         2.90    Tibetans               1.86
+                              900CE     Tang Dynasty                           3.10      Samanid Empire                       2.54    Abbasid Caliphate      2.46
+                              950CE     Samanid Empire                         3.14      Five Dynasties and Ten Kingdoms      2.75    Liao Dynasty           1.92
+                              1000CE    Northern Song                          2.75      Ghaznavid Empire                     2.30    Fatimid Caliphate      1.98
+                              1050CE    Southern Song                          2.75      Great Seljuk Empire                  2.45    Liao Dynasty           1.92
+                              1100CE    Great Seljuk Empire                    3.09      Kimek-Kipchak confederation          3.04    Southern Song          2.78
+                              1150CE    Kimek-Kipchak confederation            2.95      Kara-Khitans                         2.61    Great Seljuk Empire    2.51
+                              1200CE    Kimek-Kipchak confederation            2.95      Kara-Khitans                         2.61    Ghurid Dynasty         2.39
+                              1250CE    Mongol Empire                          24.76     Southern Song                        1.93    Mamluk Sultanate       1.53
+                              1300CE    Yuan Dynasty                           14.23     Golden Horde                         4.97    Ilkhanate              3.97
+                              1350CE    Yuan Dynasty                           14.23     Golden Horde                         4.94    Chagatai Khanate       2.45
+                              1400CE    Ming Dynasty                           4.92      Golden Horde                         4.32    Timurid Empire         3.97
+                              1450CE    Ming Dynasty                           4.93      Khanate of Sibir                     4.37    Four Oirats            3.97
+                              1500CE    Mongol Khanate                         4.56      Ming Dynasty                         4.30    Khanate of Sibir       2.82
+                              1550CE    Spanish Empire                         4.09      Ming Dynasty                         3.72    Ottoman Empire         3.34
+                              1600CE    Spanish Empire                         7.19      Tsardom of Russia                    4.82    Ottoman Empire         4.37
+                              1650CE    Tsardom of Russia                      10.06     Spanish Empire                       6.84    Qing Dynasty           4.08
+                              1700CE    Tsardom of Russia                      13.66     Qing Dynasty                         8.86    Spanish Empire         7.58
+                              1750CE    Russian Empire                         15.08     Qing Dynasty                         9.32    Spanish Empire         7.68
+                              1800CE    Russian Empire                         16.75     Qing Dynasty                         12.51   Spanish Empire         11.73
+                              1850CE    Russian Empire                         21.11     Qing Dynasty                         12.10   Empire of Brazil       7.79
+                              1900CE    British Empire                         27.35     Russian Empire                       23.02   Qing Dynasty           10.37
+                              1950CE    Union of Soviet Socialist Republics    22.43     French Africa                        11.65   British Empire         10.68
+                                                                                                                                      United States of
+                              2000CE   Russian Federation                      16.96     Canada                               10.08                          9.45
+                                                                                                                                      America
+
+                             Table 4. Areas of the World’s Three Largest Empires after 0CE. Compare to Taagepera34 Table 2. Areas in M km2.
+                             Items depend on associating some polities with composite polities, e.g., British Empire.
+
+
+
+                             more rows, depending on how the associated data about the entity changes. Each row reports the Name of the
+                             entity, its polygons (geometry, projection EPSG:4326), and that geometry’s Area (in km2 using equal-area pro-
+                             jection EPSG:6933).
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                                       9
+www.nature.com/scientificdata/                                                                       www.nature.com/scientificdata
+
+
+
+
+                             Fig. 5 The distribution of the size and duration of polities from 3400BCE to 2024CE. Size in millions of km2;
+                             duration in centuries. Includes only polities that reach at least 100 K km2 and last for at least 50 years. Compare
+                             to Bennett7, their Fig. 5(A).
+
+
+
+
+                             Fig. 6 Comparison of unique paired Cliopatria and Seshat territory size estimates. Note log scales on both axes.
+                             Linear fit is shown in orange.
+
+
+                                 Each row indicates a range of years between FromYear to ToYear to which the associated row data applies.
+                             Years are recorded as integers, negative for BCE, positive for CE. Data, including polygons, for any entity for any
+                             year (not just original image years) between 3400BCE and 2024CE can be obtained finding the row (if any) con-
+                             taining the Name of the entity where the year of interest is between the row’s FromYear and ToYear, inclusive.
+                                 Each row also records an associated Wikipedia page (phrase) describing the entity in those years; the latter
+                             URL can be composed by embedding the phrase in “http://en.wikipedia.org/<phrase>”. For certain polities in
+                             particular years, an associated Seshat polity id (SeshatID) may be provided; access to the structured data about
+                             that polity can be found via the URL “http://seshat-db.org/core/polity/<polity_id>”.
+                                 In addition to associating an entity with a Seshat polity, some polities were parts of a larger political entity
+                             (e.g., the British Raj in India from 1859CE to 1947CE was part of the British Empire); thus polities can also have
+                             an associated (supra-) polity. Information about these associated entities are used to form composite polities,
+                             which are denoted in the database by enclosing their name in parentheses, e.g., “(Roman Empire)”. In addition,
+                             Seshat records some intra-polity relations, such as personal unions and political allegiances, which are also
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                10
+www.nature.com/scientificdata/                                                                      www.nature.com/scientificdata
+
+
+
+
+                             Fig. 7 Comparison of the Avar Khaganate around 600CE. Putative extent of the Avars according to three
+                             different datasets. Background image from Google Earth showing modern state boundaries.
+
+
+                             represented in the database as composites. Each entity, for a range of years, will list the composite entries it
+                             contributes to, if any, under the MemberOf column; each composite entity will list the member entities that con-
+                             tribute to it under Components. Polygons in geometry for composite entities duplicate those of its members.
+                             Examples of associated polity information and some resulting composites are shown in Table 2.
+                                 As noted, rows for an entity are added whenever any associated data for the entity changes; typically this hap-
+                             pens because the spatial extent of the entity changes over time. There are, however, occasions when a (typically
+                             small) polity (e.g., the County of Navarre) is temporarily incorporated into a larger polity (e.g., the Kingdom of
+                             France) only for that larger polity to then shrink or collapse and expose the original polity once again. Thus there
+                             may be multiple rows for an entity with substantial gaps between the years recorded.
+
+                             Technical Validation
+                             We validated the database largely by visual inspection and comparison against both the original and additional
+                             map images. We reviewed the image start and stop years for different entities with the original sources and with
+                             other databases, notably Seshat1. We also prepared various statistical summaries of the Cliopatria dataset to
+                             compare against previous such computations.
+                                For example, in 1978 Taagepera34 prepared several extensive tables and figures based on his hand measure-
+                             ments of polity area from physical maps. We prepared equivalent tables and figures from our dataset; see Fig. 4,
+                             Tables 3–5. Our results are similar to Taagepera’s except that our database lists more steppe nomadic empires and
+                             those tend to replace his candidates for the largest empires during the Medieval period.
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                11
+www.nature.com/scientificdata/                                                                                 www.nature.com/scientificdata
+
+
+                              Rank    Name                                  Maximum size (M km2)   Peak date
+                              1       British Empire                        36.77                  1920CE
+                              2       Mongol Empire                         27.99                  1280CE
+                              3       Union of Soviet Socialist Republics   23.63                  1940CE
+                              4       Russian Empire                        23.02                  1900CE
+                              5       Republics of the Soviet Union         21.49                  1920CE
+                              6       Russian Federation                    16.96                  2000CE
+                              7       Yuan Dynasty                          14.23                  1360CE
+                              8       Tsardom of Russia                     13.79                  1710CE
+                              9       Second French Empire                  12.76                  1920CE
+                              10      Qing Dynasty                          12.52                  1810CE
+                              11      Spanish Empire                        11.74                  1790CE
+                              12      French Africa                         11.65                  1950CE
+                              13      Canada                                10.08                  1960CE
+                              14      Umayyad Caliphate                     9.92                   740CE
+                              15      United States of America              9.62                   1970CE
+                              16      Abbasid Caliphate                     8.19                   780CE
+                              17      Empire of Brazil                      7.79                   1850CE
+                              18      Tang Dynasty                          7.67                   670CE
+                              19      Rashidun Caliphate                    7.11                   650CE
+                              20      Göktürk Khaganate                     6.49                   570CE
+
+                             Table 5. The 20 Largest Empires of States That Ever Existed. Compare to Taagepera34 Table 3. Entries depend
+                             on associating some polities with composite polities, e.g., British Empire.
+
+
+                                 Bennett7 observed that the dramatic increase of polity size after 500BCE (also identified by Taagepera34) was
+                             not associated with an increase in polity duration. This pattern is confirmed by our more extensive database.
+                             Figure 5 shows the size and duration distribution of nearly 700 large-scale, long-duration polities over the 5400
+                             years between 3400BCE and 2024CE. The very large polities exceeding 20 M km2 that arose after 1500CE (e.g.,
+                             the British Empire) can clearly be seen but, again, the duration of most polities, including the largest, are just a
+                             few centuries.
+                                 For those Cliopatria polities with associated Seshat database entries, we compared the area of Cliopatria’s
+                             entity polygons with Seshat polity territory data, if any, for the specific image years. The Seshat data comprise
+                             previously-collected, independent estimates of polities verified by historians and thus can serve as an indication
+                             of the variance in sizes present in Cliopatria. (Of course this comparison does not address the specific location
+                             and boundary extents for a polity; see below). The results of the comparison are shown in Fig. 6. The match is
+                             very good with a nearly 1:1 linear fit explaining nearly 90% of the variance, increasing our confidence in both
+                             datasets. We expect this value to increase as discrepancies are investigated. Indeed, performing this comparison
+                             identified several recent mis-coded entities in Seshat which had not yet been as thoroughly checked as older
+                             data and which are now corrected in Seshat. This demonstrates that Cliopatria, even in its early stages, is able
+                             to draw attention to discrepancies between databases leading to resolution. Further, research35 using the Seshat
+                             data has demonstrated that polity territory is a key proxy for social scale. The increased quantity and quality of
+                             the Cliopatria area data and its higher temporal resolution will permit more comprehensive investigations into
+                             the historical dynamics of social scale.
+                                 We also selectively compared Cliopatria’s entity polygons against several other available historical geospatial
+                             databases, both as a validation check of the Cliopatria records against previously-released resources as well as
+                             an indication of discrepancies between Cliopatria and different sources. Overall we find that while Cliopatria is
+                             at least comparable in data quality and coverage as other available databases, and often surpasses them in scope
+                             and comprehensiveness, there are gaps and disagreements between encodings in certain regions, especially in
+                             the existence and extent of Eurasian nomadic steppe empires.
+                                 For example, Fig. 7 shows the polygons associated with the Avar Khaganate around 600CE for three differ-
+                             ent databases, including Cliopatria. While they all agree the Avars in this period occupied much of modern
+                             Romania and Hungary, their extent into modern Ukraine and Poland varies widely. This example shows that
+                             disagreements between databases can be substantial owing, no doubt, to the underlying procedures and sources
+                             referenced in their construction. The prevalence and magnitude of uncertain border locations of historical enti-
+                             ties tends to increase into the past. Further, the apparent stability of borders of ancient polities over hundreds
+                             of years (as with Old, Middle, and New Kingdom Egypt) may reflect limited historical records rather than the
+                             actual stability of the state itself. This is typical of working with historical data, which is often fundamentally
+                             uncertain based on the simple paucity of records in addition to differing underlying concepts of border and
+                             control.
+                                 Many of the original source maps, which are themselves drawn by hand, employ different cartographic dis-
+                             play techniques (e.g., stipple patterns, blurred edges, etc.) to suggest both the uncertain extent and location of
+                             some (but not all) borders. However, every known digital encoding of historical polity data, including Cliopatria,
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                               12
+www.nature.com/scientificdata/                                                                                     www.nature.com/scientificdata
+
+
+                             use industry-standard digital graphical primitives (raster encodings or polygons formed by latitude and longi-
+                             tude pairs) that are unable, by themselves, to capture this uncertainty which could then be used to inform display
+                             techniques or analytic computations. Further there is neither consistent discourse among historians about spe-
+                             cific historical border uncertainties nor clear estimates of their location or rough magnitudes over time.
+                                 In spite of our attempts to reflect the most current historical knowledge, we acknowledge that Cliopatria’s
+                             representation of world history reflects only one version of the territories held by past polities. Thus, we warn
+                             users that currently unquantified uncertainty exists and they may need to account for it somehow in their
+                             analyses. We hope the availability and improvement of Cliopatria by the scholarly community will yield both
+                             improved borders based on documented input from historians and some broadly acceptable encodings of any
+                             residual uncertainty or disputes suitable for different computations, even if they are simply explicit alternative
+                             representations of the same polities. Indeed, one of the primary motivations of compiling the Cliopatria dataset
+                             and providing it as open-source material is to foster such productive, collaborative dialogue with other users and
+                             makers of historical geo-spatial information.
+
+                             Code availability
+                             Code to visualize the Cliopatria data in a Jupiter notebook is included in the Zenodo repository28.
+
+                             Received: 3 September 2024; Accepted: 23 January 2025;
+                             Published: xx xx xxxx
+
+                             References
+                               1. Turchin, P. et al. An Introduction to Seshat: Global History Databank. J. Cogn. Hist. 5, 115–123 (2018).
+                               2. Kaplan, J. O. et al. Holocene carbon emissions as a result of anthropogenic land cover change. The Holocene 21, 775–791 (2011).
+                               3. Bolt, J. & Zanden, J. L. The Maddison Project: collaborative research on historical national accounts. Econ. Hist. Rev. 67, 627–651
+                                  (2014).
+                               4. Turchin, P. et al. Disentangling the evolutionary drivers of social complexity: A comprehensive test of hypotheses. Sci. Adv. 8,
+                                  eabn3517 (2022).
+                               5. Kondor, D. et al. Explaining population booms and busts in Mid-Holocene Europe. Sci. Rep. 13, 1–15 (2023).
+                               6. Turchin, P. et al. Explaining the rise of moralizing religions: a test of competing hypotheses using the Seshat Databank. Relig. Brain
+                                  Behav. 1–28 https://doi.org/10.1080/2153599X.2022.2065345 (2022).
+                               7. Bennett, J. S. Retrodicting the rise, spread, and fall of large-scale states in the Old World. PLOS ONE 17, e0261816 (2022).
+                               8. Bouckaert, R. et al. Mapping the origins and expansion of the Indo-European language family. Science 337, 957–960 (2012).
+                               9. Beckwith, C. I. Empires of the Silk Road: A History of Central Eurasia from the Bronze Age to the Present. (Princeton University Press,
+                                  Princeton, 2009).
+                              10. Frankopan, P. The Silk Roads: A New History of the World. (Bloomsbury Publishing, 2015).
+                              11. Spolaore, E. & Wacziarg, R. How Deep Are the Roots of Economic Development? J. Econ. Lit. 51, 325–69 (2013).
+                              12. Koyama, M. & Rubin, J. How the World Became Rich: The Historical Origins of Economic Growth. (John Wiley & Sons, 2022).
+                              13. Weidmann, N. B., Kuse, D. & Gleditsch, K. S. The Geography of the International System: The CShapes Dataset. Int. Interact. 36,
+                                  86–106 (2010).
+                              14. ThinkQuest Historical Maps 2000BCE-1994CE. https://web.archive.org/web/20080328104539/ (2006).
+                              15. Ourednik, A. Historical Basemaps. https://github.com/aourednik/historical-basemaps (2020).
+                              16. Runivers. https://map.runivers.ru/ (2024).
+                              17. World Historical Maps. https://worldhist.org/ (2024).
+                              18. Reba, M., Reitsma, F. & Seto, K. C. Spatializing 6,000 years of global urbanization from 3700 BC to AD 2000. Sci. Data 3, 160034
+                                  (2016).
+                              19. Miller, C. & Bakar, K. S. Conflict Events Worldwide Since 1468BC: Introducing the Historical Conflict Event Dataset. J. Confl.
+                                  Resolut. 00220027221119085 https://doi.org/10.1177/00220027221119085 (2022).
+                              20. Isaksen, L., Simon, R., Barker, E. T. & de Soto Cañamares, P. Pelagios and the emerging graph of ancient world data. in 197–201
+                                  (ACM, 2014).
+                              21. Manning, P. & Mostern, R. World-historical gazetteer. (2015).
+                              22. Old Maps Online. https://www.oldmapsonline.org/ (2024).
+                              23. GeaCron. http://geacron.com (2024).
+                              24. Running Reality. https://www.runningreality.org (2024).
+                              25. Mathematica: Historical Countries. https://reference.wolfram.com/language/ref/entity/HistoricalCountry.html (2024).
+                              26. The CENTENNIA Historical Atlas. https://historicalatlas.com/ (2024).
+                              27. Tollefson, A. 508 World Maps. https://www.youtube.com/watch?v=VHG9uSOwx2A (2014).
+                              28. Bennett, J., Mutch, E. & Chalstrey, E. Cliopatria - A geospatial database of world-wide political entities from 3400BCE to 2024CE.
+                                  Zenodo https://doi.org/10.5281/zenodo.14714684 (2024).
+                              29. Kinder, H. & Hilgemann, W. The Penguin Atlas of World History. (Penguin Books, 1977).
+                              30. Shepherd, W. R. Historical Atlas. (Henry Holt and Company, New York, 1926).
+                              31. Haywood, J. Cassell’s Atlas of World History. (Cassell, 2001).
+                              32. The Times Atlas Of World History - A New Edition. (Ted Smart - Times Books, 2000).
+                              33. Tesseract OCR Software. https://github.com/tesseract-ocr/tesseract.
+                              34. Taagepera, R. Size and duration of empires: Systematics of size. Soc. Sci. Res. 7, 108–127 (1978).
+                              35. Turchin, P. et al. Quantitative historical analysis uncovers a single dimension of complexity that structures global variation in
+                                  human social organization. Proc. Natl. Acad. Sci. 115, E144–E151 (2018).
+                              36. BC Geographical Names Information System. https://www2.gov.bc.ca/gov/content/governments/celebrating-british-columbia/
+                                  historic-places/geographical-names.
+                              37. Canadian Register of Historic Places. https://www.historicplaces.ca/en/pages/register-repertoire.aspx.
+                              38. Directory of Federal Heritage Designations. https://parks.canada.ca/culture/dfhd.
+                              39. Society, M. H. Collections of the Maine Historical Society. (The Society, 1890).
+                              40. McManamon, F. P., Cordell, L. S., Lightfoot, K. G. & Milner, G. R. Archaeology in America: An Encyclopedia. (Greenwood Press,
+                                  2009).
+                              41. Bingham, H. A Residence of Twenty-One Years in the Sandwich Islands: Or, The Civil, Religious, and Political History of Those Islands:
+                                  Comprising a Particular View of the Missionary Operations Connected with the Introduction and Progress of Christianity and
+                                  Civilization Among the Hawaiian People. (H. Huntington, 1848).
+                              42. El Camino Map. ELCA_map.jpg (802×785) https://www.nps.gov/elca/planyourvisit/upload/ELCA_map.jpg.
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                                       13
+www.nature.com/scientificdata/                                                                                   www.nature.com/scientificdata
+
+
+                              43. Hayes, D. Historical Atlas of the Pacific Northwest: Maps of Exploration and Discovery: British Columbia, Washington, Oregon,
+                                  Alaska, Yukon. (Sasquatch Books, 1999).
+                              44. National Park Service: El Camino Real de Tierra Adentro historic map. https://www.nps.gov/elca/planyourvisit/maps.htm.
+                              45. National Register of Historic Places. https://www.nps.gov/subjects/nationalregister/database-research.htm.
+                              46. Relations des Jésuites contenant ce qui s’est passé de plus remarquable dans les missions des Pères de la Compagnie de Jésus dans la
+                                  Nouvelle-France. (Augustin Coté, Québec, 1858).
+                              47. Giggette. Republic of the Rio Grande. (2013).
+                              48. The 1997–2014 Edition of The National Atlas of the United States. https://www.usgs.gov/centers/eros/science/usgs-eros-archive-
+                                  digital-maps-national-atlas.
+                              49. U.S. Statutes at Large, Volume 7. Treaties Between the United States and the Indian Tribes (1789–1845). Library of Congress,
+                                  Washington, D.C. 20540 USA https://www.loc.gov/item/llsl-v7/.
+                              50. West Point Digital History Center - Atlases. https://www.westpoint.edu/research/centers-and-institutes/digital-history-center/
+                                  digital-history-center-atlases.
+                              51. Mapa Historico de la Trocha Jucaro-Moron Construida por Orden del Conde Valmaseda - Guerra de los 10 Anos 1871. 1.898: El
+                                  fin de un imperio http://www.eldesastredel98.com/capitulos/trocha.htm.
+                              52. Solanes Carraro, M. del C. & Vela Ramírez, E. Atlas del México prehispánico: mapas de periodos, regiones y culturas. (Editorial
+                                  Raíces: Instituto Nacional de Antropología e Historia, México, D.F., 2000).
+                              53. Coe, M. D., Benson, E. P. & Snow, D. R. Atlas of Ancient America. (Facts on File, 1986).
+                              54. Atlas: nuevo atlas Porrúa de la República Mexicana. (Editorial Porrúa, México, 1972).
+                              55. Colman, A. Construction of Complex A at La Venta, Tabasco, Mexico: A History of Buildings, Burials, Offerings, and Stone
+                                  Monuments. Theses Diss. (2010).
+                              56. Saturno, W. A., Stuart, D. & Beltrán, B. Early Maya writing at San Bartolo, Guatemala. Science 311, 1281–1283 (2006).
+                              57. Script Delivery: New World writing takes disputed turn. https://www.sciencenews.org/article/script-delivery-new-world-writing-
+                                  takes-disputed-turn (2002).
+                              58. Powell, P. W. Soldiers, Indians and Silver: The Northward Advance of New Spain, 1550–1600. (University of California Press, 1969).
+                              59. Cowgill, G. L. State and Society at Teotihuacan, Mexico. Annu. Rev. Anthropol. 26, 129–161 (1997).
+                              60. Sharer, R. J. & Traxler, L. P. The Ancient Maya, 6th Edition. (Stanford University Press, Stanford, Calif, 2005).
+                              61. Pohl, J. The Legend of Lord Eight Deer: An Epic of Ancient Mexico. (Oxford University Press, 2002).
+                              62. Engelhardt, Z. The Missions and Missionaries of California. (The James H. Barry company, San Francisco, Cal., 1916).
+                              63. Flannery, K. & Marcus, J. Zapotec Civilization: How Urban Society Evolved in Mexico’s Oaxaca Valley. (Thames and Hudson, 1996).
+                              64. Wilkerson, S. J. K. El Tajín: A Guide for Visitors. (Universidad Veracruzana, 1987).
+                              65. Jones, G. D. The Conquest of the Last Maya Kingdom. (Stanford University Press, Stanford, 1998).
+                              66. Chamberlain, R. S. The Conquest and Colonization of Honduras: 1502–1550. (Carnegie Institution of Washington, 1953).
+                              67. Duncan, D. E. Hernando de Soto: A Savage Quest in the Americas. (Crown Publishers, New York, 1995).
+                              68. Squier, E. G. The States of Central America: Their Geography, Topography, Climate, Population, Resources, Productions, Commerce,
+                                  Political Organization, Aborigines, Etc., Etc., Comprising Chapters on Honduras, San Salvador, Nicaragua, Costa Rica, Guatemala,
+                                  Belize, the Bay Islands, the Mosquito Shore, and the Honduras Inter-Oceanic Railway. (Harper & brothers, 1858).
+                              69. The National Map Small-Scale Collection (USGS). https://www.usgs.gov/programs/national-geospatial-program/small-scale-data.
+                              70. Aguilera Peña, M. & Borja Gómez, J. H. Atlas Básico de Historia de Colombia. (Revista credencial Historia, Bogotà, 1993).
+                              71. File:Boundary lines of British Guiana 1896.jpg - Wikipedia. https://commons.wikimedia.org/wiki/File:Boundary_lines_of_
+                                  British_Guiana_1896.jpg.
+                              72. Moseley, M. E. The Incas and Their Ancestors: The Archaeology of Peru. (Thames and Hudson, 1992).
+                              73. Hudson, R. A. & Hanratty, D. M. Bolivia, a Country Study. (Headquarters, Department of the Army, 1991).
+                              74. Osvaldo, S. G. Atlas de historia de Chile. (Editorial Universitaria, 2005).
+                              75. Federico, R., Rosas, Namuncurá Calfucurá, Miles, Yajati, Alan Glagovsky, Eric Moron, Daniel Feldman, Ariel Husni. La Campaña
+                                  Al Desierto Trabajo de Investigación y Análisis realizado por Yajati, Alan Glagovsky, Eric Moron, Daniel Feldman, Ariel Husni,
+                                  Federico. - ppt descargar. https://slideplayer.es/slide/12770930/.
+                              76. Ratto, S. Una experiencia fronteriza exitosa: el negocio pacífico de indios en la provincia de Buenos Aires (1829–1852). Rev. Indias
+                                  63, 191–222 (2003).
+                              77. Liga_Federal_1815.png (215×400). https://3.bp.blogspot.com/_bpt5AxEHutc/Stc8FJihCPI/AAAAAAAAAn0/GKH6RCf4Naw/
+                                  s400/Liga_Federal_1815.png.
+                              78. La Liga Federal. Del Sistema de los Pueblos Libres o Protectorado a la derrota de Artigas. - ppt descargar. https://slideplayer.es/
+                                  slide/1671119/.
+                              79. Questões do Pirara. https://web.archive.org/web/20070618054818/ (2007).
+                              80. Droysen, G. Professor G. Droysens Allgemeiner historischer Handatlas: in sechsundneunzig Karten mit erlaüterndem Text, ausgeführt
+                                  von der geographischen Anstalt von Velhagen & Klasing in Leipzig unter Leitung von Dr. Richard Andree. (Velhagen & Klasing, 1886).
+                              81. Frere, S. A HISTORY OF ENGLAND ~ Britannia: A History of Roman Britain. (The Folio Society, 1999).
+                              82. Mattingly, D. J. The olive boom. Oil surpluses, wealth and power in Roman Tripolitania. Libyan Stud. 19, 21–41 (1988).
+                              83. Encyclopedia Britannica | Britannica. https://www.britannica.com/.
+                              84. McDonald, R. A. Manx Kingship in Its Irish Sea Setting, 1187–1229: King Rǫgnvaldr and the Crovan Dynasty. (Four Courts Press,
+                                  2007).
+                              85. The Oxford Companion to Scottish History. (Oxford University Press, Oxford, 2001).
+                              86. Vidal de La Blache, P. Atlas général Vidal-Lablache 1894: Histoire et géographie. (Armand Colin, 2016).
+                              87. Elégoët, L. Bretagne Une Histoire. (CRDP de Bretagne, 2000).
+                              88. The Hundred Years War after 1400. https://www.historyonmaps.com/ColourSamples/Hundred_YearsPlus.html.
+                              89. García de Cortázar Ruiz de Aguirre, F. Atlas de historia de España/Fernando García de Cortázar. (Barcelona: Planeta, 2005., 2009).
+                              90. Campo Arqueológico de Tavira. Cídades pré-romanas, indígenas e coloniais, que emitiram moeda até 45 a.C. https://photos1.
+                                  blogger.com/blogger/2121/1119/1600/populi.jpg.
+                              91. Expansión peninsular de la Corona de Aragón.svg - Wikipedia, la enciclopedia libre. https://commons.wikimedia.org/wiki/
+                                  File:Expansi%C3%B3n_peninsular_de_la_Corona_de_Arag%C3%B3n.svg (2008).
+                              92. de Abreu Galindo, J. Historia de la conquista de las siete islas canarias. (Goya, Santa Cruz de Tenerife, 1977).
+                              93. Harck, O. & Lübke, C. Zwischen Reric und Bornhöved: die Beziehungen zwischen den Dänen und ihren slawischen Nachbarn vom 9.
+                                  bis ins 13. Jahrhundert: Beiträge einer internationalen Konferenz, Leipzig, 4.-6. Dezember 1997. (Franz Steiner Verlag, 2001).
+                              94. Barford, P. M. The Early Slavs: Culture and Society in Early Medieval Eastern Europe. (Cornell University Press, 2001).
+                              95. Looijenga, T. Texts and Contexts of the Oldest Runic Inscriptions. (BRILL, 2003).
+                              96. Jansson, S. B. F. Runinskrifter i Sverige. (AWE/Geber, Stockholm, 1984).
+                              97. Ekerwald, C.-G. Jämtarnas historia intill 1319. (Jengel, 2004).
+                              98. Krag, C. Vikingtid og rikssamling: 800–1130. (Aschehoug, 1995).
+                              99. Uino, P. Ancient Karelia: Archaeological Studies = Muinais-Karjala: Arkeologisia Tutkimuksia. (Suomen muinaismuistoyhdistys,
+                                  Helsinki, 1997).
+
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                                    14
+www.nature.com/scientificdata/                                                                                     www.nature.com/scientificdata
+
+
+                             100. Gasser, A. & Keller, E. Die territoriale Entwicklung der Schweizerischen Eidgenossenschaft, 1291–1797: mit einer historischen Karte
+                                  (Masstab 1:500,000). (H.R. Sauerländer, 1932).
+                             101. Wolfram, H., Daim, F. & Symposion, Ö. A. der W. K. für F. Die Völker an der mittleren und unteren Donau im fünften und sechsten
+                                  Jahrhundert: Berichte des Symposions der Kommission für Frühmittelalterforschung, 24. bis 27. Oktober 1978, Stift Zwettl,
+                                  Niederösterreich. (Verlag der Österreichischen Akademie der Wissenschaften, 1980).
+                             102. Šavli, J. Slovenija, podoba evropskega naroda. (Studio Ro, Založba Humar, Bilje, 1995).
+                             103. Špiesz, A., Čaplovič, D. & Bolchazy, L. J. Illustrated Slovak History: A Struggle for Sovereignty in Central Europe. (Bolchazy-Carducci
+                                  Publishers, 2006).
+                             104. Bartl, J. Slovak History: Chronology & Lexicon. (Bolchazy-Carducci Publishers, 2002).
+                             105. Fine, J. V. A. The Early Medieval Balkans: A Critical Survey from the Sixth to the Late Twelfth Century. (University of Michigan Press,
+                                  1991).
+                             106. Mapy Uhorska a Slovenska: Nitrianske kniežatstvo r. 800 až 860. Mapy Uhorska a Slovenska https://mapyuhorskaslovenska.
+                                  blogspot.com/2007/03/nitrianske-knieatstvo-r-800-860.html (2007).
+                             107. Štih, P. Regnum Carantanum. Zgod. Cas. 40, 215–231 (1986).
+                             108. Štih, P. Studien zur Geschichte der Grafen von Görz: die Ministerialen und Milites der Grafen von Görz in Istrien und Krain.
+                                  (Oldenbourg, Wien, 1996).
+                             109. Bury, J. B. History of the Later Roman Empire, Volume 1: From the Death of Theodosius I to the Death of Justinian. (Dover
+                                  Publications, 2011).
+                             110. Benvenuti, G. Le repubbliche marinare. Amalfi, Pisa, Genova, Venezia. (Newton Compton, 1989).
+                             111. Diacono, P. Storia Dei Longobardi. (Lorenzo Valla; Mondadori, Milan, 1992).
+                             112. Lazenby, J. F. The First Punic War: A Military History. (Stanford University Press, 1996).
+                             113. Scarre, C. The Penguin Historical Atlas of Ancient Rome. (London; New York: Penguin Books, 1995).
+                             114. Hammond, N. G. L. A History of Greece to 322 B.C. (Clarendon Press, 1986).
+                             115. Hammond, N. G. L. & Walbank, F. W. A History of Macedonia: 336-167 B.C. (Clarendon Press, 1988).
+                             116. Felczak, W. & Wasilewski, T. Historia Jugosławii. (Zakład Narodowy im. Ossolińskich, 1985).
+                             117. Nicol, D. M. The Despotate of Epiros 1267–1479: A Contribution to the History of Greece in the Middle Ages. (Cambridge University
+                                  Press, 1984).
+                             118. Gudea, N. Der dakische Limes. Materialien zu seiner Geschichte. Jahrb. Röm.-Ger. Zentralmuseums Mainz 44, *1–*113 (1997).
+                             119. Ostrogorski, G. History of the Byzantine State. (Rutgers University Press, 1969).
+                             120. The Cambridge Ancient History. vol. 7 (Cambridge University Press, Cambridge, 1984).
+                             121. Khachikíań, A. & Hewsen, R. H. History of Armenia: A Brief Review. (Edit Print, Yerevan, Armenia, 2010).
+                             122. Greatrex, G. & Lieu, S. N. C. The Roman Eastern Frontier and the Persian Wars AD 363–628: Ad 363–630, a Narrative Sourcebook.
+                                  (Routledge, London, 2007).
+                             123. Tsvetkov, L. & Andreev, K. Atlas of History and Civilization for the 11th Grade. (Картография, Sofia, 2007).
+                             124. Victorovich, M. Ethnic Components of Chernyakhov Culture. (Stratum Plus, 2000).
+                             125. Zbiorowa, P. Wielki Atlas Historyczny. (Demart, Warsaw, 2008).
+                             126. Kaliff, A. Gothic Connections: Contacts between Eastern Scandinavia and the Southern Baltic Coast 1000 BC-500 AD. (Department
+                                  of archaeology and ancient history, 2001).
+                             127. Sienkiewicz, W. Ilustrowany atlas historii Polski. (Demart, 2006).
+                             128. Dubov, I. Cities, Majesties Shining. (Leningrad University Press, 1985).
+                             129. Expansion of Russia in Asia. https://web.archive.org/web/20170703195123/ (2017).
+                             130. Alexandrov, B. A. & Tishkov, B. A. The Beginning of Russian History. (Institute of Ethnology and Anthropology of the Russian
+                                  Academy of Sciences; Наука, 1999).
+                             131. History of the Political Map of the World. https://lena-dvorkina.narod.ru/.
+                             132. Хумусwrote, ХH. Карта земель Донского казачьего войска [Map of the lands of the Don Cossack Host]. Атлас земель
+                                  иррегулярных войск 1858 года [The Atlas of the Land of the Irregular Forces of 1858] https://humus.livejournal.com/4348485.html.
+                             133. The Caucausus in the 19th Century (1800–1878). http://www.conflicts.rem33.com/images/abkhazia/KARTEN/kaukaz%2019%20
+                                  rus.JPG.
+                             134. Fähnrich, H. Putzger Historischer Weltatlas: Geschichte Georgiens von Den Anfängen Bis Zur Mongolenherrschaft. (Shaker, Aachen,
+                                  1993).
+                             135. Misr, F. Farouk of Egypt. R. Artill. Mag. (1949).
+                             136. Roaf, M. Cultural Atlas of Mesopotamia and the Ancient Near East. (Facts on File, New York, 1990).
+                             137. Busse, H. Iran under the Būyids. in The Cambridge History of Iran. Volume 4. The period from the Arab Invasion to the Saljuq’s (ed.
+                                  Frye, R. N.) (Cambridge University Press, 1975).
+                             138. The Report: Oman 2007. (Oxford Business Group).
+                             139. Fattovich, R. Akkälä Guzay. Encyclopaedia Aethiopica: A-C 169 (2003).
+                             140. De Maigret, A. Arabia Felix: An Exploration of the Archaeological History of Yemen. (Stacey International, London, 2002).
+                             141. Petry, C. F. The Cambridge History of Egypt. vol. 1 (Cambridge University Press, 2008).
+                             142. The New Cambridge Medieval History: Volume 4: C.1024-c.1198. vol. 4 (Cambridge University Press, Cambridge, 2004).
+                             143. Duby, G. L’Atlas Historique Mondial. (Larousse, Paris, 1997).
+                             144. Lewicki, T. The Role of the Sahara and Saharians in relationships between north and south. in General History of Africa, III: Africa
+                                  from the Seventh to the Eleventh Century (ed. El Fasi, M.) 276–313 (UNESCO, Paris, 1988).
+                             145. O’Fahey, R. S. The Darfur Sultanate: A History. (Hurst, 2008).
+                             146. Shinnie, P. L. The Nilotic Sudan and Ethiopia, c. 660 bc to c.ad 600. in The Cambridge History of Africa: Volume 2: From c.500 BC to
+                                  AD 1050 (ed. Fage, J. D.) vol. 2 210–271 (Cambridge University Press, Cambridge, 1979).
+                             147. Delessa, T. & Alemayehu, G. Ethiopian History - From Early Axumite Period to the Downfall of Emperor Haile Selassie I. (Aster Nega,
+                                  2005).
+                             148. Issa-Salwe, A. M. & Ciisa-Salwe, C. M. The Collapse of the Somali State: The Impact of the Colonial Legacy. (HAAN, 1996).
+                             149. Ade Ajayi, J. F. General History of Africa VI: Africa in the Nineteenth Century Until the 1880s. (University of California Press,
+                                  Berkeley, 1998).
+                             150. Lattre, J. Atlas Moderne Ou Collection de Cartes Sur Toutes Les Parties Du Globe Terrestre. (1775).
+                             151. Thornton, J. K. Warfare in Atlantic Africa, 1500–1800. (Psychology Press, 1999).
+                             152. Chad: A Country Study. (Federal Research Division, Library of Congress: For sale by the Supt. of Docs., U.S. G.P.O, Washington,
+                                  D.C, 1990).
+                             153. Curtin, P. D. African History: From Earliest Times to Independence. (Longman, 1995).
+                             154. Levitzon, N. Ancient Ghana and Mali. (Methuen & Co Ltd, 1973).
+                             155. Smith, R. S. Warfare & Diplomacy in Pre-Colonial West Africa. (Univ of Wisconsin Press, 1989).
+                             156. Biran, M. The Empire of the Qara Khitai in Eurasian History: Between China and the Islamic World. (Cambridge University Press,
+                                  2005).
+                             157. Bosworth, C. E. The Tahirids and Saffarids. in The Cambridge History of Iran, Volume 4: From the Arab Invasion to the Saljuqs (ed.
+                                  Frye, R. N.) 90–135 (Cambridge University Press, Cambridge, 1976).
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                                       15
+www.nature.com/scientificdata/                                                                                     www.nature.com/scientificdata
+
+
+                             158. Bai, S. A History of Chinese Muslims. (Zhonghua Book Company, Beijing, 2003).
+                             159. Soucek, S. A History of Inner Asia. (Cambridge University Press, Cambridge; New York, 2000).
+                             160. Sima, Q. Records of the Grand Historian of China. (Columbia University Press, 1961).
+                             161. Grenet, F. Regional interaction in Central Asia and Northwest India in the Kidarite and Hephthalite periods. in Indo-Iranian
+                                  Languages and Peoples (ed. Sims-Williams, N.) 0 https://doi.org/10.5871/bacad/9780197262856.003.0010 (British Academy, 2003).
+                             162. Tarn, W. W. The Greeks in Bactria and India. (Cambridge University Press, 2010).
+                             163. Bosworth, C. E. The New Islamic Dynasties: A Chronological and Genealogical Manual. (Edinburgh University Press, Edinburgh,
+                                  1996).
+                             164. Shahi Family. Encyclopaedia Britannica.
+                             165. Chadurah, H. M. History of Kashmir. (Bhavna Prakashan, 1991).
+                             166. Kenoyer, J. Ancient Cities of the Indus Civilization. (Oxford University Press, Karachi, 1998).
+                             167. Chandra, S. Medieval India: From Sultanat to the Mughals-Delhi Sultanat (1206–1526) - Part One. (Har-Anand Publications, 2004).
+                             168. McIntosh, J. Ancient Mesopotamia: New Perspective. (ABC-CLIO, Santa Barbara, 2005).
+                             169. Kamath, S. U. A Concise History of Karnataka: (From Pre-Historic Times to the Present). (Jupiter Books, 2001).
+                             170. Schwartzberg, J. E. & Bajpai, S. G. A Historical Atlas of South Asia. (Oxford University Press, Oxford, 1992).
+                             171. Sims-Williams, N. Bactrian Historical Inscriptions of the Kushan Period. Silk Road 10, 76–80 (2012).
+                             172. Allan, J. Catalogue of the Coins of Ancient India. (order of the Trustees, 1936).
+                             173. Singh, P. Federalism, Nationalism and Development: India and the Punjab Economy. (Routledge, 2008).
+                             174. Singh, M. R. Geographical Data in the Early Purāṇas: A Critical Study. (Punthi Pustak, 1972).
+                             175. Jayaswal, K. P. & Banerji, R. D. Hathigumpha Inscription of Kharavela of Kalinga. Epigr. Indica Rec. Archaeol. Surv. India 20, 71–89
+                                  (1983).
+                             176. Quintanilla, S. R. History of Early Stone Sculpture at Mathura, ca. 150 BCE-100 CE. (Brill, Leiden, 2007).
+                             177. Nilakanta, K. A. History of South India: From Prehistoric Times to the Fall of Vijayanagar. (Oxford University Press, 1958).
+                             178. THE HUNTINGTON ARCHIVE of Buddhist and Asian Art. https://huntingtonarchive.org/resources/historicalMaps.php.
+                             179. A Military History of China. (University Press of Kentucky, 2012).
+                             180. China, 1900–1949: The Long March 1934–1935. https://web.archive.org/web/20170629205820/ (2017).
+                             181. img.xixik.net/custom/topic/xixik_7a995145fffabca0.png. https://web.archive.org/web/20181002140916/ (2018).
+                             182. Mote, F. W. Imperial China, 900–1800. (Harvard University Press, 2003).
+                             183. Indian, Chinese, & Japanese Emperors. https://friesian.com/sangoku.htm#china.
+                             184. Dreyer, E. L. Military Origins of Ming China. in The Cambridge History of China: Volume 7: The Ming Dynasty, 1368–1644
+                                  (eds. Twitchett, D. & Mote, F. W.) vol. 7 58–106 (Cambridge University Press, Cambridge, 1988).
+                             185. Shang Map. map-shang-no-date-2.jpg (720×650) https://www.globalsecurity.org/military/world/china/images/map-shang-no-
+                                  date-2.jpg.
+                             186. Drompp, M. R. Tang China And The Collapse Of The Uighur Empire: A Documentary History. (BRILL, 2005).
+                             187. Taylor, K. W. The Birth of Vietnam. (University of California Press, 1983).
+                             188. Grousset, R. The Empire of the Steppes: A History of Central Asia. (Rutgers University Press, New Jersey, 1970).
+                             189. The Mid-19th Century Rebellions. rebelmap.jpg (957×844) https://oook.info/anth230/rebelmap.jpg.
+                             190. Dotson, B. The Old Tibetan Annals: An Annotated Translation of Tibet’s First History. (Verlag der osterreichischen Akademie der
+                                  Wissenschaften, 2009).
+                             191. Blackmore, M. The Rise of Nan-Chao in Yunnan. J. Southeast Asian Hist. 1, 47–61 (1960).
+                             192. Forbes, A. D. W. Warlords and Muslims in Chinese Central Asia: A Political History of Republican Sinkiang 1911-1949. (Cambridge
+                                  University Press, Cambridge [Cambridgeshire], 1986).
+                             193. Sima, G. Zizhi Tongjian: Warring States and Qin Volume 1 To 8. (CreateSpace Independent Publishing Platform, 2016).
+                             194. Ishjamts, N. Nomads in Eastern Central Asia. in History of civilizations of Central Asia, Volume II. The development of sedentary and
+                                  nomadic civilizations: 700 B.C. to A.D. 250 (eds. Harmatta, J., Puri, B. N. & Etemadi, G. F.) 146–164 (UNESCO, 1994).
+                             195. Yi, K. A New History of Korea. (Harvard University Press, 1984).
+                             196. Korea National University of Education. Atlas of Korean History. (Stallion Press, Singapore, 2004).
+                             197. Barnes, G. L. State Formation in Korea: Historical and Archaeological Perspectives. (Curzon, Richmond, 2001).
+                             198. Howell, D. L. Capitalism from Within: Economy, Society, and the State in a Japanese Fishery. (University of California Press, 1995).
+                             199. Feudal Map of Japan Before Sekigahara. 0005.jpg (2220×1521) http://www.maproom.org/00/05/0005.jpg.
+                             200. Sekigahara Campaign 1600. https://web.archive.org/web/20200223223845/ (2020).
+                             201. Sengoku Daimyo 1525. https://web.archive.org/web/20200219191035/ (2020).
+                             202. Sengoku Daimyo 1545. https://web.archive.org/web/20200219190939/ (2020).
+                             203. Sengoku Daimyo 1550. https://web.archive.org/web/20200128054712/ (2020).
+                             204. Sengoku Daimyo 1560. https://web.archive.org/web/20200225221016/ (2020).
+                             205. Sengoku Daimyo 1572. https://web.archive.org/web/20190919153342/ (2019).
+                             206. Turnbull, S. The Samurai Sourcebook. (Arms and Armour Press, 1998).
+                             207. The Unification of Japan. https://web.archive.org/web/20200131011743/ (2020).
+                             208. West, B. A. Encyclopedia of the Peoples of Asia and Oceania. (Facts On File, New York, 2009).
+                             209. Lafont, P.-B. Les Frontières du Vietnam: histoire des frontières de la péninsule indochinoise. (L’Harmattan, 1989).
+                             210. Maspero, G. The Champa Kingdom: The History of an Extinct Vietnamese Culture. (White Lotus Press, 2002).
+                             211. Whitmore, J. K. The Development of Le Government in Fifteenth Century Vietnam. (Cornell University, 1968).
+                             212. Higham, C. The Civilization of Angkor. (University of California Press, 2004).
+                             213. Cœdès, G. The Indianized States of Southeast Asia. (Australian National University Press, Canberra, 1975).
+                             214. Wyatt, D. K. Thailand: A Short History. (Yale University Press, 2003).
+                             215. Saraya, D. Lavo — A Coastal State of the 11th Century. Muang Boran 11, 35–51 (1985).
+                             216. Jumsai, M. Popular History of Thailand. (Chalermnit Press, Bangkok, 1976).
+                             217. Harvey, G. E. History Of Burma. (Laurier Books Ltd, 1925).
+                             218. Baruah, S. L. Last Days of Ahom Monarchy: A History of Assam from 1769–1826. (Munshiram Manoharlal Publishers, 1993).
+                             219. Beckwith, C. Medieval Tibeto-Burman Languages. (Brill, 2002).
+                             220. Sandamala Linkara, A. Rakhine Yazawinthit Kyan. (Tetlan Sarpay, Yangon, 1931).
+                             221. O’Reilly, D. J. Early Civilizations of Southeast Asia. (Rowman Altamira, Lanham, 2007).
+                             222. Syukri, I. History of the Malay Kingdom of Patani. (Ohio University, Center for International Studies, 1985).
+                             223. Perak. https://www.royalark.net/Malaysia/perak.htm.
+                             224. Sabah and the Sulu claims | The Brunei Times. https://web.archive.org/web/20140617035533/ (2014).
+                             225. Karim, S. Tatabahasa Dewan. (Dewan Bahasa dan Pustaka, Kuala Lumpur, 2011).
+                             226. Sidhu, J. S. Historical Dictionary of Brunei Darussalam. (Scarecrow Press, 2009).
+                             227. Careri, G. F. G. Giro del mondo del dottor d. Gio. Francesco Gemelli Careri… Parte prima (-sesta): Parte quinta contenente le cose piu
+                                  ragguardevoli vedute nell’Isole Filippine. (presso Domenico-Ant. e Nicola Parrino, 1721).
+                             228. Majul, C. A. Muslims in the Philippines. (University of the Philippines Press, Quezon City, 1999).
+                             229. Palawan Tourism Council - History. https://web.archive.org/web/20080731121053/ (2008).
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                                      16
+www.nature.com/scientificdata/                                                                                www.nature.com/scientificdata
+
+                             230. Malkiel-Jirmounsky, M. The Study of The Artistic Antiquities of Dutch India. Harv. J. Asiat. Stud. 4, 59–68 (1939).
+                             231. Ricklefs, M. C. A History of Modern Indonesia since c. 1300. (Stanford University Press, Stanford (Ca.), 1993).
+                             232. Munoz, P. M. Early Kingdoms of the Indonesian Archipelago and the Malay Peninsula. (Continental Sales, Incorporated, 2006).
+                             233. Vogel, J. P. The Earliest Sanskrit Inscriptions of Java. (Albrecht, Weltevreden, 1925).
+                             234. Hobart, A., Ramseyer, U. & Leemann, A. The People of Bali. (Wiley, 2001).
+                             235. WHKMLA: Historical Atlas, Indonesia Page. https://web.archive.org/web/20130903064457/ (2013).
+                             236. Latif, C. & Lay, I. Atlas sejarah Indonesia dan Dunia. (Pembina Peraga, Jakarta, 1992).
+                             237. Arrowsmith, J. The South Eastern Portion of Australia Compiled from the Colonial Surveys, and from Details Furnished by
+                                  Exploratory Expeditions, By J. Arrowsmith. (with) Inset Outline Map of Australia. (Map) 35. London, Pubd. 2d. June 1842, by J.
+                                  Arrowsmith, 10 Soho Square. (1844).
+
+                             Acknowledgements
+                             We thank Lisa Light for suggesting the name “Cliopatria” for the dataset. Funding was provided by the AHRC-
+                             funded project “Data/Culture, Building sustainable communities around Arts and Humanities datasets and tools”,
+                             Alan Turing Institute, Pieter Francois (£1.6 M). Peter Turchin and Seshat support is supported by the “Complexity
+                             Science” program of the Austrian Research Promotion Agency FFG under grant #873927.
+
+                             Author contributions
+                             James Bennett led the project, wrote the manuscript, and developed the code for parsing the original images
+                             and preparing review datasets. Erin Mutch developed an initial version of the dataset and provided important
+                             comments on GIS processing of the final dataset and on the manuscript. Andrew Tollefson developed the initial
+                             images and recorded the references used to create them. Ed Chalstrey developed code for storage of the data and
+                             display of the data for historical review. Majid Benam developed code for the storage of the data and verification
+                             of the links to Seshat. Enrico Ciono, Jenny Reddish, Jakob Zsambok, and Jill Levin reviewed the data and shapes
+                             for historical accuracy. C. Justin Cook provided an initial version of the data set and made critical comments on
+                             the manuscript. Pieter Francois, Daniel Hoyer, and Peter Turchin provided funding, project management and
+                             guidance, and comments on the manuscript.
+
+                             Competing interests
+                             The authors declare no competing interests.
+
+                             Additional information
+                             Correspondence and requests for materials should be addressed to J.S.B.
+                             Reprints and permissions information is available at www.nature.com/reprints.
+                             Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and
+                             institutional affiliations.
+                                           Open Access This article is licensed under a Creative Commons Attribution 4.0 International
+                                           License, which permits use, sharing, adaptation, distribution and reproduction in any medium or
+                             format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the
+                             Creative Commons licence, and indicate if changes were made. The images or other third party material in this
+                             article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the
+                             material. If material is not included in the article’s Creative Commons licence and your intended use is not
+                             permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from
+                             the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+                             © The Author(s) 2025
+
+
+
+
+Scientific Data |   (2025) 12:247 | https://doi.org/10.1038/s41597-025-04516-9                                                                              17
+

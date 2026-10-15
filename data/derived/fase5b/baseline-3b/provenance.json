@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-10-14",
+  "fuente": {
+    "registro": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+    "handle": "http://hdl.handle.net/11336/149867",
+    "zip": {
+      "name": "Base_deptos_1869-2022.zip",
+      "sha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594",
+      "bytes": 155302403,
+      "url": "https://datosdeinvestigacion.conicet.gov.ar/bitstream/handle/11336/149867/Base_deptos_1869-2022.zip?sequence=2&isAllowed=y"
+    },
+    "licencia": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    }
+  },
+  "archivos_no_usados_a_proposito": [
+    {
+      "file": "Departamentos_1869.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1869.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1895.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1895.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1914.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1914.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_2026v2.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_2026v2.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1947_v2026_2.zip",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_2026v2.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1960_2026v2.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1960_secc CF_2026v2.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1970.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1970_IPUMS.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1980.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.CPG",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shp.xml",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1980_IPUMS.shx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_1991.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_1991.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2001.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2001.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2010.sbn",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2010.sbx",
+      "reason": "fuera de los cortes autorizados o auxiliar (.sbn/.sbx)"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.dbf",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.prj",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.sbn",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.sbx",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.shp",
+      "reason": "restringido/otro paquete"
+    },
+    {
+      "file": "Departamentos_2022_INDEC.shx",
+      "reason": "restringido/otro paquete"
+    }
+  ],
+  "cortes": [
+    {
+      "year": 1869,
+      "archivo_original": "Departamentos_1869.shp",
+      "sha256_shp": "202166486e534518da0c1b15669a3f2fafdf7af6d3ba2a0d1663c7a12feff6d6",
+      "sha256_dbf": "e2c2bb5493bcca6f8af2a102b6280568c2a3acc1d6c5d9dbf63022b65e25a365",
+      "entidades_original": 291,
+      "entidades_capa": 291,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1869.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1869.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 31148 points\n[simplify] Repaired 15 intersections\n[o] Wrote data/derived/_work/inter/simp_1869.geojson"
+      },
+      "sha256_capa": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693"
+    },
+    {
+      "year": 1895,
+      "archivo_original": "Departamentos_1895.shp",
+      "sha256_shp": "36d083b9183b2790f5f9eba94503fd91571b6a5d5e62a23e5bad0fb2ab541483",
+      "sha256_dbf": "a11b1db948e9aff560d6d674511f6f3314eb6b22a880e9107e58235922a3171b",
+      "entidades_original": 424,
+      "entidades_capa": 424,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1895.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1895.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 20559 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1895.geojson"
+      },
+      "sha256_capa": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053"
+    },
+    {
+      "year": 1914,
+      "archivo_original": "Departamentos_1914.shp",
+      "sha256_shp": "d8fcb9c09aafc8fe21006a40b80db984a22e3a17a254b877358f17c88aec6b40",
+      "sha256_dbf": "48546fe3abf7314c6d0e713f8929c6cf626ddc634c4f0591878162907cb0382a",
+      "entidades_original": 454,
+      "entidades_capa": 454,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1914.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1914.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 22866 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1914.geojson"
+      },
+      "sha256_capa": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621"
+    },
+    {
+      "year": 1947,
+      "archivo_original": "Departamentos_1947_2026v2.shp",
+      "sha256_shp": "6c0e0a06c1d17c68840d12df6ff1b54496322e3c86f9b0667e123a43db045e3d",
+      "sha256_dbf": "11cd7816dbb8a17e46b3660c27be35a7ee75bc0635dcc4fe68c86b894e95088f",
+      "entidades_original": 483,
+      "entidades_capa": 482,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1947.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1947.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 31943 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1947.geojson"
+      },
+      "sha256_capa": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515"
+    },
+    {
+      "year": 1960,
+      "archivo_original": "Departamentos_1960_2026v2.shp",
+      "sha256_shp": "c6485ecb1f886ab6d2dba365d7df776a51fedcc1408edf53c04977fc0b19dfbf",
+      "sha256_dbf": "5a85d093ab902deb26ec349ec87da2168b79b468ab70dc44cf55c1e50e6bd172",
+      "entidades_original": 508,
+      "entidades_capa": 508,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1960.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1960.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24684 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1960.geojson"
+      },
+      "sha256_capa": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb"
+    },
+    {
+      "year": 1970,
+      "archivo_original": "Departamentos_1970.shp",
+      "sha256_shp": "190d60902a313be2362082e980cda1f4de4006af1025d188d2a7137cf3890cbc",
+      "sha256_dbf": "3deecc6f3de0c61f9a0b6517c274159f612c1539106cba3c2e5f198ff6794f71",
+      "entidades_original": 508,
+      "entidades_capa": 508,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1970.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1970.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24787 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1970.geojson"
+      },
+      "sha256_capa": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d"
+    },
+    {
+      "year": 1980,
+      "archivo_original": "Departamentos_1980.shp",
+      "sha256_shp": "ddff7f8b9f320f1698aafca0fac61d4cb3048615cc784c743ac940e105df2146",
+      "sha256_dbf": "47d2b9bd60b83fa4fa17f1208a3b496a55a3679dae725a0620fbdbae0bbe0ad2",
+      "entidades_original": 519,
+      "entidades_capa": 519,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1980.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1980.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 26207 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1980.geojson"
+      },
+      "sha256_capa": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb"
+    },
+    {
+      "year": 1991,
+      "archivo_original": "Departamentos_1991.shp",
+      "sha256_shp": "c4501194e8501ac94f07e6d4728c9a7c58479d73a6b7ea6b726aedb88dc38328",
+      "sha256_dbf": "7e23ff0fd7e48dfd880e146686de7898ae8da074910b043a420756c1ded053e9",
+      "entidades_original": 524,
+      "entidades_capa": 524,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_1991.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_1991.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 24783 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_1991.geojson"
+      },
+      "sha256_capa": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86"
+    },
+    {
+      "year": 2001,
+      "archivo_original": "Departamentos_2001.shp",
+      "sha256_shp": "95fedaf0110299bc69e8e489f20c284dbee538621f66eec452f6812225cdb03e",
+      "sha256_dbf": "087b5dc75a1c91bf1261e837dbd512a4e8cf127e80d08ea2e86b8811472299f5",
+      "entidades_original": 533,
+      "entidades_capa": 533,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_2001.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_2001.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 25768 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_2001.geojson"
+      },
+      "sha256_capa": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691"
+    },
+    {
+      "year": 2010,
+      "archivo_original": "Departamentos_2010.shp",
+      "sha256_shp": "ac2d7c5b147c7eaf8384a07ecb10d9756621cb33c444f1e4f12935bd556e9b69",
+      "sha256_dbf": "814781eb5739d6361d02b83a6a1203b8dfdfa276bcf745b6daaa160055a23100",
+      "entidades_original": 527,
+      "entidades_capa": 527,
+      "parametros": {
+        "mapshaper": "-i data/derived/_work/inter/orig_2010.geojson snap -simplify visvalingam interval=500 keep-shapes -o data/derived/_work/inter/simp_2010.geojson format=geojson precision=0.0001",
+        "intervalo_m": 500,
+        "min_restaurar_km2": 1.0,
+        "degenerada_km2": 0.1,
+        "precision_decimales": 4,
+        "orientacion_exterior": "horaria (d3-geo / shapefile)",
+        "mapshaper_stderr": "[i] Snapped 26519 points\n[simplify] Repaired 16 intersections\n[o] Wrote data/derived/_work/inter/simp_2010.geojson"
+      },
+      "sha256_capa": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf"
+    }
+  ],
+  "transformaciones": [
+    "Lectura del shapefile original (WGS84, UTF-8); sin reproyección (el .prj es geográfico WGS84 en los diez cortes).",
+    "Exclusión explícita de geometrías degeneradas (< 0,1 km²), registradas en derived/validation.",
+    "Simplificación topológica con mapshaper (snap por defecto + Visvalingam, intervalo 500 m, keep-shapes).",
+    "Restauración de componentes (islas) de >= 1 km² eliminados por la simplificación, recortados contra los vecinos para no crear solapes.",
+    "Reparación explícita (make_valid) de geometrías inválidas resultantes, registrada.",
+    "Orientación horaria de los anillos exteriores; precisión de 4 decimales (~11 m).",
+    "Asignación de identificadores y propiedades derivadas (id, anio, prov_nombre_actual, tipo_unidad, marco, flags); los nombres y códigos originales no se modifican."
+  ],
+  "herramientas": {
+    "python": "3.12.3",
+    "shapely": "2.0.6",
+    "geos": "3.11.4",
+    "pyshp": "2.3.1",
+    "pyproj": "3.6.1",
+    "mapshaper": "0.6.104",
+    "node": "v18.19.1"
+  }
+}

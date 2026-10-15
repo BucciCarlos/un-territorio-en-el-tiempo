@@ -1,0 +1,1182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible" />
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0" name="viewport" />
+<meta content="CONICET Digital, el repositorio institucional del CONICET, un servicio gratuito para acceder a la producción científico-tecnológica de investigadores, becarios y demás personal del CONICET." name="Description" />
+<link href="/wp-content/themes/conicetdigital/images/favicon.ico" rel="shortcut icon" />
+<link rel="apple-touch-icon" href="/themes/CONICETDigital/images/apple-touch-icon.png" />
+<meta name="Generator" content="DSpace 6.5.49" />
+<link type="application/opensearchdescription+xml" rel="search" href="http://datosdeinvestigacion.conicet.gov.ar:80/open-search/description.xml" title="DSpace" />
+<style>
+			@media (min-width: 1200px){
+				.mini-item{
+					float: left;
+					padding: 0px; 
+					width: 13% !important;
+				}
+			}
+			@media (max-width: 1200px){
+				.mini-item{
+					float: left;				
+				}
+			}
+			.ui-icon-extlink {display:none!important;}
+			
+			main a[href^="http://"][target^=_blank]:after, main a[href^="http://"][target^=_blank]:after, main a[href^="https://"][target^=_blank]:after, main a[href^="https://"][target^=_blank]:after {
+			display:none!important;
+			}
+			</style>
+<script type="application/ld+json">
+						{
+						  "@context": "http://schema.org",
+						  "@type": "WebSite",
+						  "url": "https://ri.conicet.gov.ar/",
+						  "potentialAction": {
+							"@type": "SearchAction",
+							"target": "https://ri.conicet.gov.ar/discover?query={search_term_string}",
+							"query-input": "required name=search_term_string"
+						  }
+						}
+						</script>
+<script type="text/javascript">
+                                //Clear default text of empty text areas on focus
+                                function tFocus(element)
+                                {
+                                        if (element.value == ' '){element.value='';}
+                                }
+                                //Clear default text of empty text areas on submit
+                                function tSubmit(form)
+                                {
+                                        var defaultedElements = document.getElementsByTagName("textarea");
+                                        for (var i=0; i != defaultedElements.length; i++){
+                                                if (defaultedElements[i].value == ' '){
+                                                        defaultedElements[i].value='';}}
+                                }
+                                //Disable pressing 'enter' key to submit a form (otherwise pressing 'enter' causes a submission to start over)
+                                function disableEnterKey(e)
+                                {
+                                     var key;
+
+                                     if(window.event)
+                                          key = window.event.keyCode;     //Internet Explorer
+                                     else
+                                          key = e.which;     //Firefox and Netscape
+
+                                     if(key == 13)  //if "Enter" pressed, then disable!
+                                          return false;
+                                     else
+                                          return true;
+                                }
+
+                                function FnArray()
+                                {
+                                    this.funcs = new Array;
+                                }
+
+                                FnArray.prototype.add = function(f)
+                                {
+                                    if( typeof f!= "function" )
+                                    {
+                                        f = new Function(f);
+                                    }
+                                    this.funcs[this.funcs.length] = f;
+                                };
+
+                                FnArray.prototype.execute = function()
+                                {
+                                    for( var i=0; i < this.funcs.length; i++ )
+                                    {
+                                        this.funcs[i]();
+                                    }
+                                };
+								
+								
+
+                                var runAfterJSImports = new FnArray();
+								
+								function ocultar(e){ 
+								if(e!==undefined){
+									if ((e.previousSibling !== undefined)){
+										if(e.previousSibling !== null){
+										if(e.previousSibling.previousSibling !== undefined){
+										if(e.previousSibling.previousSibling !== null) {
+											e.previousSibling.previousSibling.setAttribute('style','');
+											e.setAttribute('style','Display:none');
+											e.parentNode.lastChild.previousSibling.setAttribute('style','Display:none');
+										}
+										}
+										}
+									}
+									}
+								}
+								
+								function mostrar(eve,a){ 
+									e=eve.parentNode.parentNode;
+									
+									if(jQuery(e.parentNode.lastElementChild).is(":visible")){
+										jQuery(e.parentNode.lastElementChild).hide('slow',function(){jQuery('.explorarPor').css('height',jQuery('#ds-body').outerHeight()-14);});
+										//e.firstElementChild.firstElementChild.setAttribute("style","width: 12px;transform: rotate(0deg);");
+										jQuery(e.parentNode).css("background-image","url(/themes/CONICETDigital/images/BracketA.png)");
+										//jQuery(e.parentNode).css("font-size","105%");
+										if(e.parentNode.parentNode.parentNode.tagName=="DIV"){
+											jQuery(e.parentElement).css("background-color","");
+											jQuery(e.parentElement).css("padding-bottom","8px");
+										}
+									}
+									else{
+										jQuery(e.parentNode.lastElementChild).show('slow',function(){jQuery('.explorarPor').css('height',jQuery('#ds-body').outerHeight()-14);});
+										jQuery(e.parentNode).css("background-image","url(/themes/CONICETDigital/images/BracketB.png)");
+										if(e.parentNode.parentNode.parentNode.tagName=="DIV"){
+											jQuery(e.parentElement).css("padding-bottom","0px");
+										}
+									}
+									
+									
+								} 
+								
+								function mostrarArea(e,a){ 
+
+									
+									if(jQuery(e.parentNode.lastElementChild).is(":visible")){
+										jQuery(e.parentNode.lastElementChild).hide('slow',function(){jQuery('.explorarPor').css('height',jQuery('#ds-body').outerHeight()-14);});
+										//e.firstElementChild.firstElementChild.setAttribute("style","width: 12px;transform: rotate(0deg);");
+										jQuery(e.parentNode).css("background-image","url(/themes/CONICETDigital/images/BracketA.png)");
+										//jQuery(e.parentNode).css("font-size","105%");
+										if(e.parentNode.parentNode.parentNode.tagName=="DIV"){
+											jQuery(e.parentElement).css("background-color","");
+											jQuery(e.parentElement).css("padding-bottom","8px");
+										}
+									}
+									else{
+										jQuery(e.parentNode.lastElementChild).show('slow',function(){jQuery('.explorarPor').css('height',jQuery('#ds-body').outerHeight()-14);});
+										jQuery(e.parentNode).css("background-image","url(/themes/CONICETDigital/images/BracketB.png)");
+										if(e.parentNode.parentNode.parentNode.tagName=="DIV"){
+											jQuery(e.parentElement).css("padding-bottom","0px");
+										}
+									}
+									
+									
+								} 
+								
+								</script>
+<title xmlns:i18n="http://apache.org/cocoon/i18n/2.1">Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022</title>
+<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/" />
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/" />
+<meta name="DCTERMS.dateAccepted" content="2022-01-10T16:45:57Z" scheme="DCTERMS.W3CDTF" />
+<meta name="DCTERMS.available" content="2022-01-10T16:45:57Z" scheme="DCTERMS.W3CDTF" />
+<meta name="DCTERMS.bibliographicCitation" content="Rodriguez, Gonzalo Martin; (2022): Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2010. Consejo Nacional de Investigaciones Científicas y Técnicas. (dataset). http://hdl.handle.net/11336/149867" xml:lang="*" />
+<meta name="DC.identifier" content="http://hdl.handle.net/11336/149867" scheme="DCTERMS.URI" />
+<meta name="DCTERMS.abstract" content="Base cartográfica digital de departamentos de Argentina en formato shapefile (ESRI) para georreferenciación de datos censales históricos. La cartografía abarca el período completo desde el primer censo nacional argentino (censos históricos de 1869, 1895, 1914, 1947, 1960, 1970 y 1980, y los tres más recientes de 1991, 2001 y 2010). &#xD;&#xA;Recuperación y puesta en valor del patrimonio estadístico argentino, como insumo para el desarrollo de estudios sobre tendencias, patrones y cambios en la distribución de la población y sus atributos en el territorio argentino. &#xD;&#xA;&#xD;&#xA;La base permite georreferenciar -a un nivel de desagregación espacial ?intermedio?- información estadística contenida en los tabulados publicados de cada censo y, en algunos casos, de las muestras existentes de las bases de datos originales, como las publicadas por IPUMS (censos de 1970 y 1980)2 y el Instituto Gino Germani (censos de 1869 y 1895).&#xD;&#xA;Las bases cartográficas se presentan en dos sets: 1) archivos shapefile para los radios de 1991, 2001 y 2010, y 2) archivos shapefile para los departamentos de 1869 a 1980 (se incluyen los tres correspondientes a los últimos tres censos), todos en coordenadas WGS84." />
+<meta name="DC.rights" content="info:eu-repo/semantics/openAccess" />
+<meta name="DC.rights" content="https://creativecommons.org/licenses/by/2.5/ar/" scheme="DCTERMS.URI" />
+<meta name="DC.title" content="Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022" />
+<meta name="DC.type" content="dataset" xml:lang="*" />
+<meta name="DC.date" content="2022-01-10T16:07:22Z" scheme="DCTERMS.W3CDTF" />
+<meta name="DC.description" content="Fil: Rodriguez, Gonzalo Martin. Consejo Nacional de Investigaciones Científicas y Técnicas. Oficina de Coordinación Administrativa Saavedra 15. Centro de Estudios Urbanos y Regionales; Argentina" />
+<meta name="DC.identifier" content="CONICET Digital" />
+<meta name="DC.identifier" content="CONICET" />
+<meta name="DC.subject" content="Patrimonio estadístico" />
+<meta name="DC.subject" content="Censos" />
+<meta name="DC.subject" content="Cartografía censal" />
+<meta name="DC.subject" content="Departamentos" />
+<meta name="DC.subject" content="Historia argentina" />
+<meta rel="canonical" href="https://ri.conicet.gov.ar/handle/11336/149867" />
+
+<link rel="canonical" href="https://ri.conicet.gov.ar/handle/11336/149867" />
+<meta content="dataset" name="citation_keywords" />
+<meta content="Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022" name="citation_title" />
+<meta content="https://ri.conicet.gov.ar/bitstream/11336/149867/2/Base_deptos_1869-2022.zip" name="citation_pdf_url" />
+<meta content="2022-01-10T16:45:57Z" name="citation_date" />
+<meta content="https://ri.conicet.gov.ar/handle/11336/149867" name="citation_abstract_html_url" />
+<script type="application/ld+json"> {    "@context":"https://schema.org/",    "@type":"Dataset",    "name":"Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022",    "description":"Base cartográfica digital de departamentos de Argentina en formato shapefile (ESRI) para georreferenciación de datos censales históricos. La cartografía abarca el período completo desde el primer censo nacional argentino (censos históricos de 1869, 1895, 1914, 1947, 1960, 1970 y 1980, y los tres más recientes de 1991, 2001 y 2010). &#13;
+Recuperación y puesta en valor del patrimonio estadístico argentino, como insumo para el desarrollo de estudios sobre tendencias, patrones y cambios en la distribución de la población y sus atributos en el territorio argentino. &#13;
+&#13;
+La base permite georreferenciar -a un nivel de desagregación espacial ?intermedio?- información estadística contenida en los tabulados publicados de cada censo y, en algunos casos, de las muestras existentes de las bases de datos originales, como las publicadas por IPUMS (censos de 1970 y 1980)2 y el Instituto Gino Germani (censos de 1869 y 1895).&#13;
+Las bases cartográficas se presentan en dos sets: 1) archivos shapefile para los radios de 1991, 2001 y 2010, y 2) archivos shapefile para los departamentos de 1869 a 1980 (se incluyen los tres correspondientes a los últimos tres censos), todos en coordenadas WGS84.",    "identifier":["http://hdl.handle.net/11336/149867"],    "license":"https://creativecommons.org/licenses/by/2.5/ar/",    "creator":[{"@type": "Person","name": "Rodriguez, Gonzalo Martin" }],    "citation":"Rodriguez, Gonzalo Martin; (2022): Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2010. Consejo Nacional de Investigaciones Científicas y Técnicas. (dataset). http://hdl.handle.net/11336/149867",    "funder":"Consejo Nacional de Investigaciones Científicas y Técnicas",    "keywords":"Patrimonio estadístico",    "version":"2026 v2"    } </script>
+<link rel="stylesheet" href="/themes/CONICETDigital/lib/css/style.css?v=1.01" media="all" type="text/css" />
+<link rel="stylesheet" href="/static/css/autoptimize_859ecb60158b41ba29193deb026da47e.css?ver=1.2.2" media="all" type="text/css" />
+<link rel="stylesheet" href="https://ri.conicet.gov.ar/static/css/autoptimize_859ecb60158b41ba29193deb026da47e.css?ver=1.2.2" media="all" type="text/css" />
+<script src="/themes/CONICETDigital/lib/js/jquery.js?ver=1.12.4" type="text/javascript">;</script>
+<script src="/static/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.4.1" type="text/javascript">;</script>
+<script src="/themes/CONICETDigital/lib/js/bootstrap.min.js?ver=5.0.4" type="text/javascript">;</script>
+<style>
+				
+				.ordenFecha select{
+					    position: relative;
+    					left: 60px;
+				}
+				
+				.ordenFecha select ~select{
+					
+				}
+				
+				.ordenFecha input{
+					    position: relative;
+    					left: 200px;
+	    				width: 235px;
+				}
+				
+				.ordenFecha input ~input{
+					   width: inherit;
+				}
+				
+				.controlFecha select{
+					position: relative;
+    					left: 288px;
+				}
+				
+				.controlFecha select ~select{
+				}
+				
+				.controlFecha span{
+					position: relative;
+    					left: 288px;
+				}
+				
+				.controlFecha span ~span{
+				}
+				
+				.controlFecha input{
+						position: relative;
+    					left: 288px;
+				}
+				
+				.controlFecha input ~input{
+				}
+				
+				#aspect_discovery_RelatedItems_div_item-related-container{
+					    float: left;
+				}
+				
+				</style>
+</head><!--[if lt IE 7 ]> <body class="ie6"> <![endif]-->
+                <!--[if IE 7 ]>    <body class="ie7"> <![endif]-->
+                <!--[if IE 8 ]>    <body class="ie8"> <![endif]-->
+                <!--[if IE 9 ]>    <body class="ie9"> <![endif]-->
+                <!--[if (gt IE 9)|!(IE)]><!--><body
+                   
+	                   data-spy="scroll" data-target=".colIzqItem" data-offset="50"
+	                   
+                ><!--<![endif]-->
+<div id="ds-main">
+<header class="site-header" id="masthead">
+<nav class="navbar navbar-default">
+<div class="container flexbox-container">
+<style>
+				.navbar-header {
+				    width: 42% !important;
+				}
+				</style>
+<div class="navbar-header">
+<button aria-expanded="false" data-target="#bs-example-navbar-collapse-1" data-toggle="collapse" class="navbar-toggle collapsed" type="button">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"> </span>
+<span class="icon-bar"> </span>
+<span class="icon-bar"> </span>
+</button>
+<a href="/" aria-label="Repositorio Institucional" class="navbar-brand">
+<img alt="Repositorio Institucional" height="50" src="/static/images/logo.png" />
+</a>
+<style>
+.conicet-text-datos,.conicet-text-snd {
+    font-size: 17px;
+    color: #767676
+}
+
+.conicet-text-datos {
+   
+    padding-right: .5rem;
+    padding-top: 10px;
+}
+
+.conicet-text-snd {
+    width: 40%;
+    border-left: 1px solid #767676;
+    margin-top: 10px;
+    padding-left: .5rem;
+}
+</style>
+<div style="display:flex;">
+<div class="conicet-text-datos">Repositorio Institucional<br />CONICET Digital</div>
+<div class="conicet-text-snd">Datos de<br />Investigación</div>
+</div>
+</div>
+<div class="navtopright" style="width: 58%;">
+<div class="redeshome">
+<ul>
+<li class="h-buscador header-links">
+<form action="/discover?filtertype=type&amp;filter_relational_operator=equals&amp;filter=dataset" id="searchform" method="get" name="busquedaForm" role="search">
+<div class="buscar input-group">
+<input class="field form-control form-text" type="text" value="" onkeypress="return submitFormWithEnter(this,event)" id="s" name="query" autocomplete="off" placeholder="Buscar..." />
+<span class="input-group-btn">
+<button type="submit" id="searchsubmit" class="btn-primary btn form-submit">
+<i class="fa fa-search">
+<span />
+</i>
+</button>
+</span>
+</div>
+</form>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="bs-example-navbar-collapse-1" class="collapse navbar-collapse">
+<ul class="nav navbar-nav">
+<li class="dropdown">
+<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+					EXPLORAR
+					<span class="caret" />
+</a>
+<ul class="dropdown-menu">
+<li>
+<a href="/explorar-autores-datos">AUTORES</a>
+</li>
+<li>
+<a href="/explorar/disciplinas">DISCIPLINAS</a>
+</li>
+<li>
+<a href="/community-list-datos">COMUNIDADES</a>
+</li>
+<li>
+<a href="/discover?filtertype=type&amp;filter_relational_operator=equals&amp;filter=dataset">TODO</a>
+</li>
+</ul>
+</li>
+<li class="dropdown">
+<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+					Ayuda
+					<span class="caret" />
+</a>
+<ul class="dropdown-menu">
+<li>
+<a target="" href="/ayuda/que-son-y-que-no-son-los-datos-de-investigacion/" aria-label="Qué son y qué no son los Datos de Investigación">Qué son y qué no son los Datos de Investigación</a>
+</li>
+<li>
+<a target="" href="/ayuda/como-obtengo-el-doi-handle/" aria-label="Cómo obtener un DOI/Handle">Cómo obtener un DOI/Handle</a>
+</li>
+<li>
+<a target="" href="/ayuda/como-reutilizar-y-citar-los-datos-de-investigacion/" aria-label="Cómo reutilizar y citar los Datos de Investigación">Cómo reutilizar y citar los Datos de Investigación</a>
+</li>
+<li>
+<a target="" href="/ayuda/preguntas-frecuentes-faqs/" aria-label="Preguntas frecuentes | FAQs">Preguntas frecuentes | FAQs</a>
+</li>
+<li>
+<a target="" href="/contacto/" aria-label="Contacto">Contacto</a>
+</li>
+</ul>
+</li>
+<li class="dropdown">
+<a data-toggle="dropdown" class="dropdown-toggle" href="#">
+					Novedades
+					<span class="caret" />
+</a>
+<ul class="dropdown-menu">
+<li>
+<a href="/novedades/noticias/">Noticias</a>
+</li>
+<li>
+<a href="/novedades/boletines/">Boletines</a>
+</li>
+</ul>
+</li>
+<li>
+<a target="" href="/acerca-de/" aria-label="Acerca de">Acerca de</a>
+</li>
+</ul>
+</div>
+</nav>
+</header>
+<div class="hidden" id="no-js-warning-wrapper">
+<div id="no-js-warning">
+<div class="notice failure">JavaScript is disabled for your browser. Some features of this site may not work without it.</div>
+</div>
+</div>
+<div id="ds-body" style="&#10;            &#9;background-color: #fff;&#10;            ">
+<script type="text/javascript">
+			jQuery(document).ready(function(){
+				jQuery("#aspect_discovery_RelatedItems_div_item-related-container").appendTo("#anchorComm");				
+			});
+        </script>
+<script src="https://ri.conicet.gov.ar/themes/CONICETDigital/lib/js/jszip.min.js" type="text/javascript">;</script>
+<script src="https://ri.conicet.gov.ar/themes/CONICETDigital/lib/js/jszip-utils.min.js" type="text/javascript">;</script>
+<script src="https://ri.conicet.gov.ar/themes/CONICETDigital/lib/js/FileSaver.min.js" type="text/javascript">;</script>
+<script src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" type="text/javascript">
+//coment
+</script>
+<script>
+				function imprimir(){
+					w=window.open();
+					var content=document.getElementsByClassName('item-summary-view-metadata')[0].innerHTML;
+					w.document.write(content);					
+					w.print();
+					w.close();
+				}
+				
+				function cerrarMail(){
+					document.body.removeChild(document.getElementById('divmail'));
+				}
+				
+				function enviarMail(){
+					var idents=document.getElementsByName("DC.identifier");
+					var hndl='';
+					for(i=0;i<idents.length;i++){
+						if(idents[i].getAttribute("content").indexOf("hdl.handle.net")>1)
+							hndl=idents[i].getAttribute("content");
+					}
+					if(hndl==''){
+						for(i=0;i<idents.length;i++){
+							if(idents[i].getAttribute("content").indexOf("handle")>1){
+								var content=idents[i].getAttribute("content");
+								var n=content.indexOf("11336");
+								hndl="http://hdl.handle.net/"+content.substring(n);
+							}
+						}
+					}
+					
+					var maila=document.getElementById('maila').value;
+					var mailfrom=document.getElementById('mailfrom').value;
+					var nombre=document.getElementById('mailnombre').value;
+					var comentario=document.getElementById('mailcomentario').value;
+					
+					jQuery.ajax({
+						cache: false,
+						url: '/admin/ajax/sendItemByMail.jsp',
+						data: {
+    					a: maila,
+    					from: mailfrom,
+    					name: nombre,
+						comentario: comentario, 
+						handle: hndl
+						}})
+					.done(function(data) {
+						if(data.indexOf("OK")>=0){
+							alert("Mensaje enviado");
+						}else{
+							alert("Hubo un error al enviar el mensaje");
+						}
+												
+					});
+					
+				}
+				
+				
+				function share(url){
+					  window.open(url, "_blank", "toolbar=yes,scrollbars=yes,resizable=yes,top=200,left=400,width=800,height=400");
+				}
+				
+				
+				function facebook(){
+					share("https://www.facebook.com/sharer/sharer.php?u=https://ri.conicet.gov.ar/handle/11336/149867");
+				}
+				
+				function twitter(){
+					share("https://twitter.com/intent/tweet?text=Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022%0Ahttps://ri.conicet.gov.ar/handle/11336/149867");
+				}
+				
+				function linkedin(){
+					share("https://www.linkedin.com/shareArticle?mini=true&url=https://ri.conicet.gov.ar/handle/11336/149867&title=Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022&summary=Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022&source=CONICET Digital");
+				
+				}
+				
+				
+				function urlToPromise(url) {
+				    return new Promise(function(resolve, reject) {
+				        JSZipUtils.getBinaryContent(url, function (err, data) {
+				            if(err) {
+				                reject(err);
+				            } else {
+				                resolve(data);
+				            }
+				        });
+				    });
+				}
+				
+				function updatePercent(percent) {
+				
+					setTimeout(function() { 
+					   //console.log(percent);
+					   jQuery("#progress_bar").removeClass("hide")
+					    .find(".progress-bar")
+					    .attr("aria-valuenow", percent)
+					    .css({
+					        width : percent + "%"
+					    });
+					    
+					     jQuery(".text_porcent").text("Preparando la descarga ("+percent+"%)");
+					}, 10);
+
+				    
+				}
+				
+				function resetMessage () {
+				    jQuery("#result")
+				    .removeClass()
+				    .text("");
+				}
+				
+				function showError(text) {
+				    resetMessage();
+				    jQuery("#result")
+				    .addClass("alert alert-danger")
+				    .text(text);
+				    
+				    jQuery(".text_porcent").text(text);
+				}
+				
+				function showMessage(text){
+					jQuery(".texto")[0].innerHTML=text;
+				}
+				
+				var uri='handle/11336/149867';
+								
+				function downloadAll(){
+					var zip = new JSZip();
+					
+					var botones=jQuery(".botonDescargaDatos");
+					for(i=0;i<botones.length;i++){
+						var href=botones[i].href;
+						var nombre=decodeURI(href.substring(href.lastIndexOf("/")+1,href.lastIndexOf("?")));
+						zip.file(nombre, urlToPromise(href), {binary:true});						
+					}
+					
+					 zip.generateAsync({type:"blob",streamFiles: true}, function updateCallback(metadata) {
+					       	var msg = "progression : " + metadata.percent.toFixed(2) + " %";
+					        if(metadata.currentFile) {
+					            msg += ", current file = " + metadata.currentFile;
+					        }
+					        updatePercent(metadata.percent|0);
+					    })
+					    .then(function callback(blob) {
+					
+					        // see FileSaver.js
+					        saveAs(blob, "Conicet digital 11336_"+uri.substring(uri.lastIndexOf('/')+1)+".zip");
+					
+					        showMessage("Descargando");
+					    }, function (e) {
+					        showError(e);
+					    });					
+					    
+				}
+				
+				</script>
+<nav class="navbar fixed-left hidden-xs hidden-sm colIzqItem">
+<script>
+		window.onload = function() {
+			var lis=jQuery(".colIzqItem li");
+			for(i=0;i <lis.length;i++){
+				jQuery(lis[i]).removeClass("active");
+			}
+			jQuery(lis[0]).addClass("active");
+		}
+		</script>
+<ul class="nav navbar-nav">
+<li class="nav-item active">
+<a href="#anchorMain">
+		  		METADATOS</a>
+</li>
+<li class="nav-item">
+<a href="#anchorCondiciones">
+		  		CONDICIONES DE USO</a>
+</li>
+<li class="nav-item">
+<a href="#anchorFiles">
+		  		ARCHIVOS</a>
+</li>
+<li class="nav-item">
+<a href="#anchorRelacionados">
+		  		ITEMS RELACIONADOS</a>
+</li>
+<li class="nav-item">
+<a href="/handle/11336/149867/statistics">ESTADISTICAS</a>
+</li>
+</ul>
+</nav>
+<div class="container-item site-content" id="content">
+<div class="content-area-" id="primary">
+<div class="imagenItem">
+		 
+	</div>
+<main style="max-width: 1214px" class="site-main-item" id="main">
+<div class="row row-eq-height">
+<div style="background-color: #f9f9f9;font-weight: 300;" class="col-md-12 col-sd-12 col-xs-12">
+<div class="colItem">
+<div data-target=".colIzqItem" data-spy="scroll">
+<div id="aspect_artifactbrowser_ItemViewer_div_item-view" class="ds-static-div primary">
+<p class="ds-paragraph item-view-toggle item-view-toggle-top">
+<a href="/handle/11336/149867">Mostrar el registro sencillo del ítem</a>
+</p>
+<!-- External Metadata URL: cocoon://metadata/handle/11336/149867/mets.xml-->
+<style xmlns:i18n="http://apache.org/cocoon/i18n/2.1" xmlns="http://di.tamu.edu/DRI/1.0/" xmlns:oreatom="http://www.openarchives.org/ore/atom/" xmlns:ore="http://www.openarchives.org/ore/terms/" xmlns:atom="http://www.w3.org/2005/Atom">.noexiste{ color: #000; }					          			
+							.imagenItem{background-image: url('/static/images/item/CENFisica.jpg');}
+          			</style>
+<div xmlns:oreatom="http://www.openarchives.org/ore/atom/" xmlns:ore="http://www.openarchives.org/ore/terms/" xmlns:atom="http://www.w3.org/2005/Atom" class="ds-includeSet-table detailtable">
+
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.date.available</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2022-01-10T16:45:57Z
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.identifier.citation</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Rodriguez, Gonzalo Martin; (2022): Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2010. Consejo Nacional de Investigaciones Científicas y Técnicas. (dataset). http://hdl.handle.net/11336/149867
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.identifier.uri</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">http://hdl.handle.net/11336/149867
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.description.abstract</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Base cartográfica digital de departamentos de Argentina en formato shapefile (ESRI) para georreferenciación de datos censales históricos. La cartografía abarca el período completo desde el primer censo nacional argentino (censos históricos de 1869, 1895, 1914, 1947, 1960, 1970 y 1980, y los tres más recientes de 1991, 2001 y 2010). &#13;
+Recuperación y puesta en valor del patrimonio estadístico argentino, como insumo para el desarrollo de estudios sobre tendencias, patrones y cambios en la distribución de la población y sus atributos en el territorio argentino. &#13;
+&#13;
+La base permite georreferenciar -a un nivel de desagregación espacial ?intermedio?- información estadística contenida en los tabulados publicados de cada censo y, en algunos casos, de las muestras existentes de las bases de datos originales, como las publicadas por IPUMS (censos de 1970 y 1980)2 y el Instituto Gino Germani (censos de 1869 y 1895).&#13;
+Las bases cartográficas se presentan en dos sets: 1) archivos shapefile para los radios de 1991, 2001 y 2010, y 2) archivos shapefile para los departamentos de 1869 a 1980 (se incluyen los tres correspondientes a los últimos tres censos), todos en coordenadas WGS84.
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.rights</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">info:eu-repo/semantics/openAccess
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.rights.uri</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">https://creativecommons.org/licenses/by/2.5/ar/<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.title</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.type</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">dataset
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.date.updated</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2022-01-10T16:07:22Z
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.description.fil</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Fil: Rodriguez, Gonzalo Martin. Consejo Nacional de Investigaciones Científicas y Técnicas. Oficina de Coordinación Administrativa Saavedra 15. Centro de Estudios Urbanos y Regionales; Argentina
+               
+            </div>
+</div>
+
+
+
+
+
+
+
+
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.PublicationYear</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2022
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.Creator</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Rodriguez, Gonzalo Martin<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.affiliation</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Consejo Nacional de Investigaciones Científicas y Técnicas. Oficina de Coordinación Administrativa Saavedra 15. Centro de Estudios Urbanos y Regionales<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.affiliation</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Consejo Nacional de Investigaciones Científicas y Técnicas<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.affiliation</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Universidad del Salvador. Facultad de Ciencias Sociales. Instituto de Investigación en Ciencias Sociales<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.publisher</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Consejo Nacional de Investigaciones Científicas y Técnicas
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.subject</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Otras Ciencias de la Computación e Información<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.ContributorType</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">RelatedPerson<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.ContributorName</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">De Grande, Pablo Ernesto<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.date</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2021/2026
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.DateType</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Recolectado<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.language</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">spa
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.version</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2026 v2
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.description</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Metodología inversa "de adelante hacia atrás". Sobre una copia de la cartografía de departamentos más reciente y precisa, se delimitaron los departamentos de 1980, los de 1970 a partir de los de 1980, los de 1960 a partir de los de 1970, y así sucesivamente hasta el censo de 1869. El trabajo se realizó en ArcGis, con apoyo de diversas cartografías históricas y otras fuentes documentales no cartográficas.
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.DescriptionType</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Información de Series<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.FunderName</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Consejo Nacional de Investigaciones Científicas y Técnicas<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.subject.keyword</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Patrimonio estadístico
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.subject.keyword</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Censos
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.subject.keyword</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Cartografía censal
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.subject.keyword</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Departamentos
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.subject.keyword</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Historia argentina
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.resourceTypeGeneral</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">dataset
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.conicet.datoinvestigacionid</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">41
+               
+            </div>
+</div>
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.awardTitle</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Patrimonio estadistico<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" src="/themes/CONICETDigital/images/authority_control/invisible.gif" class="ds-authority-confidence cf-accepted " title="Se ha confirmado la validez de este valor de autoridad por un usuario" />
+               
+            </div>
+</div>
+
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.geolocation</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">Argentina
+               
+            </div>
+</div>
+
+
+<div style="/*border: 1px solid #a6a6a6;*/ padding-top:5px; padding-bottom:5px;  background-color: #fff;" class="row">
+<div style=" font-weight: bold; text-align: left;" class="label-cell col-md-4 col-sd-12">dc.datacite.formatedDate</div>
+<div style="    overflow-wrap: break-word;" class="col-md-8 col-sd-12">2021-2026
+               
+            </div>
+</div>
+
+
+
+
+</div>
+<span xmlns:oreatom="http://www.openarchives.org/ore/atom/" xmlns:ore="http://www.openarchives.org/ore/terms/" xmlns:atom="http://www.w3.org/2005/Atom" class="Z3988" title="ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Adc&amp;rft_id=Rodriguez%2C+Gonzalo+Martin%3B+%282022%29%3A+Base+cartogr%C3%A1fica+de+departamentos+para+los+censos+nacionales+de+la+Rep%C3%BAblica+Argentina++desde+1869+a+2010.+Consejo+Nacional+de+Investigaciones+Cient%C3%ADficas+y+T%C3%A9cnicas.+%28dataset%29.+http%3A%2F%2Fhdl.handle.net%2F11336%2F149867&amp;rft_id=http%3A%2F%2Fhdl.handle.net%2F11336%2F149867&amp;rft_id=CONICET+Digital&amp;rft_id=CONICET&amp;rfr_id=info%3Asid%2Fdspace.org%3Arepository&amp;">
+            ﻿ 
+        </span>
+<div xmlns:oreatom="http://www.openarchives.org/ore/atom/" xmlns:ore="http://www.openarchives.org/ore/terms/" xmlns:atom="http://www.w3.org/2005/Atom" class="col-md-12">
+<style>
+				.rowfile{
+					margin-bottom:5px;
+				}
+				
+				.rowfile:hover{
+					background-color:#e9e9e9;
+				}
+				
+				.table-body-files::-webkit-scrollbar {
+				    width: 8px;
+				    background-color: #F5F5F5;
+				}
+				
+				
+				.table-body-files::-webkit-scrollbar-track {
+				    box-shadow: inset 0 0 6px rgba(104, 140, 240, 0.3);
+				  }
+				
+				.table-body-files::-webkit-scrollbar-thumb {
+				    background-color: #0695d6;
+				}
+				
+				</style>
+<script>
+				
+				function contraerNota(e){
+					e.innerHTML="Más"
+					e.setAttribute("onclick","expandNota(this)")
+					jQuery(jQuery(e).parent().find("span")[0]).css("max-height","22px");
+				}
+				
+				function expandNota(e){
+					e.innerHTML="Menos"
+					e.setAttribute("onclick","contraerNota(this)")
+					jQuery(jQuery(e).parent().find("span")[0]).css("max-height","inherit");
+				}
+				
+				jQuery(document).ready(function(){
+					var notas=jQuery(".nota-file");
+					for(i=0;i<notas.length;i++){
+						var elemento=jQuery(notas[i]).find("span")[0];
+						if(elemento.scrollHeight == elemento.clientHeight){
+							var flecha=jQuery(notas[i]).find("span")[1];
+							jQuery(flecha).remove();
+						}
+					}
+				});
+				
+				</script>
+<div id="anchorFiles" style="max-width: inherit;" class="side-box-header">Archivos del conjunto de datos</div>
+<div style="max-width: inherit;" class="side-box-body">
+<div style="    padding-left: 20px;    padding-right: 20px;" class="tabla-files">
+<div style="background-color: #ccc;color: #817f80;font-weight: 400;text-align: center;" class="row ">
+<div class="col-md-4">Archivo</div>
+<div class="col-md-5">Notas de uso</div>
+<div class="col-md-1">Tamaño</div>
+<div class="col-md-2"> </div>
+</div>
+<div style="overflow-x: clip; max-height: 210px !important; overflow-y: scroll;" class="table-body-files">
+<div class="row rowfile">
+<div class="col-md-4">Base_deptos_1869-2022.zip</div>
+<div class="&#10;&#9;&#9;                &#9;  col-md-5 nota-file&#10;&#9;&#9;                &#9;  ">
+<span style="max-height: 22px; overflow-y: hidden; float: left; width: 80%; text-align: left;font-size: smaller;"> </span>
+<span onclick="expandNota(this)" style="float: right;cursor: pointer;font-weight: 500;color: #0695d6;">Más</span>
+</div>
+<div style="text-align:right;font-weight: 200;" class="col-md-1">148.1Mb</div>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1" style="text-align:right" class="col-md-2">
+<a style="font-weight: 400;    margin-right: 5px;" target="_blank" class="botonDescargaDatos" href="/bitstream/handle/11336/149867/Base_deptos_1869-2022.zip?sequence=2&amp;isAllowed=y">
+<i class="fa fa-arrow-circle-down"> </i>
+			                Descarga</a>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-1"> </div>
+<div onclick="downloadAll()" style="cursor: pointer;" class="col-md-3">
+<span style="font-size: xx-large;float: left;color: #0695d9;">
+<i class="fa fa-arrow-circle-down"> </i>
+</span>
+<span style=" color: #0695d6;font-weight: 400;">
+<div style="padding-top: 10px;">Descargar todo</div>
+</span>
+</div>
+<a style="cursor: pointer;" class="col-md-3" href="/rest/dataset/11336/149867" download="11336_149867">
+<span style="font-size: xx-large;float: left;color: #0695d9;">
+<i class="fa fa-file-code-o"> </i>
+</span>
+<span style="color: #0695d6;font-weight: 400;">Descargar solo metadatos (JSON)</span>
+</a>
+<a style="cursor: pointer;" class="col-md-3" href="/rest/datasetxml/11336/149867" download="11336_149867">
+<span style="font-size: xx-large;float: left;color: #0695d9;">
+<i class="fa fa-file-code-o"> </i>
+</span>
+<span style="color: #0695d6;font-weight: 400;">Descargar solo metadatos (XML)</span>
+</a>
+<div class="col-md-3"> </div>
+</div>
+<div style="    margin-top: 20px;" id="progress_bar" class="progress hide row">
+<div style="position: absolute;left: 40%;width: 20%;text-align: center; font-weight: 400;" class="texto">Preparando la descarga</div>
+<div style="width: 0%;color: #337ab7;background-color: #2fbaf9;" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" role="progressbar" class="progress-bar">
+					     
+					    </div>
+</div>
+<p id="result" class="hide" />
+</div>
+</div>
+</div>
+<h2 class="ds-list-head" />
+<ul xmlns:oreatom="http://www.openarchives.org/ore/atom/" xmlns:ore="http://www.openarchives.org/ore/terms/" xmlns:atom="http://www.w3.org/2005/Atom" class="ds-referenceSet-list" />
+<p class="ds-paragraph item-view-toggle item-view-toggle-bottom">
+<a href="/handle/11336/149867">Mostrar el registro sencillo del ítem</a>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1" xmlns="http://di.tamu.edu/DRI/1.0/" role="dialog" tabindex="-1" id="modalMail" class="modal">
+<div role="document" class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Enviar por e-mail</h5>
+<button aria-label="Close" data-dismiss="modal" class="close" type="button">
+<span aria-hidden="true">
+<div class="test"> </div>
+</span>
+</button>
+</div>
+<div class="modal-body">
+<form>
+<div style="margin-bottom: 10px;" class="form-group">
+<label class="col-form-label" for="recipient-name">Destinatario:</label>
+<input style="font-size: 15px;height: 38px;" placeholder="ejemplo1@mail.com;ejemplo2@mail.com..." id="maila" class="form-control" type="text" />
+<small class="form-text text-muted" id="emailHelp">Separar cada destinatario (hasta 5) con punto y coma.</small>
+</div>
+<div style="margin-bottom: 10px;" class="form-group">
+<label class="col-form-label" for="recipient-name">Remitente:</label>
+<input style="font-size: 15px;height: 38px;" id="mailnombre" class="form-control" type="text" />
+</div>
+<div style="margin-bottom: 10px;" class="form-group">
+<label class="col-form-label" for="recipient-name">Mail:</label>
+<input style="font-size: 15px;height: 38px;" id="mailfrom" class="form-control" type="text" />
+</div>
+<div style="margin-bottom: 10px;" class="form-group">
+<label class="col-form-label" for="message-text">Mensaje:</label>
+<textarea style="font-size:15px" rows="4" id="mailcomentario" class="form-control"> </textarea>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button data-dismiss="modal" class="btn btn-secondary" type="button">Cerrar</button>
+<button onclick="enviarMail()" data-dismiss="modal" class="btn btn-primary" type="button">Enviar</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer class="main-footer bg-white" id="colophon">
+<div id="secciones-footer" class="container">
+<div class="row">
+<div class="col-xs-12 col-sm-5 col-lg-3">
+<div class="panel-pane pane-area-contacto">
+<div class="pane-content">
+<div class="social-share">
+<ul class="list-inline">
+<li>
+<a rel="noopener" target="_blank" href="https://www.facebook.com/CONICETDigital">
+<span class="sr-only">Facebook</span>
+<i aria-hidden="true" class="fa fa-facebook">
+<span />
+</i>
+</a>
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://twitter.com/CONICETDigital">
+<span class="sr-only">X Conicet Digital</span>
+<i aria-hidden="true" class="fa icono-arg-twitter-pajaro">
+<span />
+</i>
+</a>
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://www.instagram.com/conicetdigital_repo/">
+<span class="sr-only">Instagram</span>
+<i aria-hidden="true" class="fa fa-instagram">
+<span />
+</i>
+</a>
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://www.youtube.com/user/ConicetDialoga">
+<span class="sr-only">YouTube</span>
+<i aria-hidden="true" class="fa fa-youtube-play">
+<span />
+</i>
+</a>
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://soundcloud.com/conicet">
+<span class="sr-only">Sound Cloud</span>
+<i aria-hidden="true" class="fa fa-soundcloud">
+<span />
+</i>
+</a>
+</li>
+<li>
+<a rel="noopener" target="_blank" href="https://www.linkedin.com/company/conicetdialoga/">
+<span class="sr-only">LinkedIn</span>
+<i aria-hidden="true" class="fa fa-linkedin-square">
+<span />
+</i>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<section class="block clearfix">
+<div class="text-muted small">
+<p>Los contenidos del CONICET están licenciados bajo <a rel="noopener" target="_blank" href="https://creativecommons.org/licenses/by/2.5/ar/">Creative Commons Reconocimiento 2.5 Argentina License</a>
+</p>
+</div>
+<div class="col-xs-9 col-sm-12 col-md-12 mt-1">
+<a href="https://www.conicet.gov.ar/">
+<img alt="https://www.conicet.gov.ar/ - CONICET" src="/themes/CONICETDigital/images/logo.png" class="img-responsive" />
+</a>
+</div>
+</section>
+</div>
+</div>
+<div class="hidden-xs col-sm-7 col-lg-9 visible-lg-*">
+<div class="col-md-4 col-sm-6 col-lg-3 col-menu-foot-sub">
+<h3 class="section-title">Explorar</h3>
+<ul style="margin-left: 0px !important;" class="ul-foot">
+<li>
+<a target="" href="/explorar-autores-datos">Autores</a>
+</li>
+<li>
+<a target="" href="/explorar/disciplinas/">Disciplinas</a>
+</li>
+<li>
+<a target="" href="/community-list-datos">Comunidades</a>
+</li>
+<li>
+<a target="" href="/discover?filtertype=type&amp;filter_relational_operator=equals&amp;filter=dataset">Todo</a>
+</li>
+</ul>
+</div>
+<div class="col-md-4 col-sm-6 col-lg-3 col-menu-foot-sub">
+<h3 class="section-title">Ayuda</h3>
+<ul style="margin-left: 0px !important;" class="ul-foot">
+<li>
+<a target="" href="/ayuda/que-son-y-que-no-son-los-datos-de-investigacion/">Qué son y qué no son los Datos de Investigación</a>
+</li>
+<li>
+<a target="" href="/ayuda/como-obtengo-el-doi-handle/">Cómo obtener un DOI/Handle</a>
+</li>
+<li>
+<a target="" href="/ayuda/como-reutilizar-y-citar-los-datos-de-investigacion/">Cómo reutilizar y citar los Datos de Investigación</a>
+</li>
+<li>
+<a target="" href="/ayuda/preguntas-frecuentes-faqs/">Preguntas frecuentes | FAQs</a>
+</li>
+<li>
+<a target="" href="/contacto/">Contacto</a>
+</li>
+</ul>
+</div>
+<div class="col-md-4 col-sm-6 col-lg-3 col-menu-foot-sub">
+<h3 class="section-title">Novedades</h3>
+<ul style="margin-left: 0px !important;" class="ul-foot">
+<li>
+<a target="" href="/novedades/noticias/">Noticias</a>
+</li>
+<li>
+<a target="" href="/novedades/boletines/">Boletines</a>
+</li>
+</ul>
+</div>
+<div class="col-md-4 col-sm-6 col-lg-3 col-menu-foot-simple">
+<h3 class="h3 section-title">
+<a target="" href="/acerca-de/">Acerca de</a>
+</h3>
+</div>
+</div>
+</div>
+<div class="row" />
+</div>
+<div id="container-direccion" class="row">
+<div id="texto-direccion">Godoy Cruz 2290 (C1425FQB) CABA – República Argentina – Tel: +5411 4899-5400 repositorio@conicet.gov.ar</div>
+<div class="text-center" id="texto-tyc">
+<a style="font-weight: 400;" href="https://www.conicet.gov.ar/terminos-de-uso-y-politicas-de-privacidad/">TÉRMINOS Y CONDICIONES</a>
+</div>
+<a href="https://www.conicet.gov.ar/terminos-de-uso-y-politicas-de-privacidad/" />
+</div>
+<a href="https://www.conicet.gov.ar/terminos-de-uso-y-politicas-de-privacidad/" />
+</footer>
+</div>
+<script type="text/javascript">!window.jQuery && document.write('<script type="text/javascript" src="/static/js/jquery-1.6.4.min.js"> <\/script>')</script>
+<script type="text/javascript" src="/themes/CONICETDigital/lib/js/jquery-ui-1.8.15.custom.min.js"> </script><!--[if lt IE 7 ]>
+<script type="text/javascript" src="/themes/CONICETDigital/lib/js/DD_belatedPNG_0.0.8a.js?v=1"> </script>
+<script type="text/javascript">DD_belatedPNG.fix('#ds-header-logo');DD_belatedPNG.fix('#ds-footer-logo');$.each($('img[src$=png]'), function() {DD_belatedPNG.fixPng(this);});</script><![endif]-->
+<script type="text/javascript">
+            runAfterJSImports.execute();			
+        </script>
+<script defer="true" async="true" src="https://www.google.com/recaptcha/api.js">
+				//un coment
+			</script>
+<script src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" type="text/javascript">
+			    //un comment
+			</script>
+<script async="true" src="&#10;&#9;&#9;&#9;&#9;https://www.googletagmanager.com/gtag/js?id=UA-65798903-1">
+			//un coment
+			</script>
+<script>
+			  window.dataLayer = window.dataLayer || [];
+			  function gtag(){dataLayer.push(arguments);}
+			  gtag('js', new Date());
+			
+			  gtag('config', 'UA-65798903-1');
+			</script></body></html>

@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 1,
+  "status": "correcciones_propuestas_en_revision",
+  "publicable": false,
+  "publicationApproved": false,
+  "note": "Generado por scripts/build-corrections.mjs desde research/ampliacion-concurso/6L-correcciones-publicacion. No editar a mano. Una propuesta del grupo A es una versión textual acotada lista para revisión humana: NO es una aprobación. Las escenas pendientes (B) traen un borrador para discutir y la excluida (C) no trae texto.",
+  "source": "research/ampliacion-concurso/6L-correcciones-publicacion",
+  "inputsSha256": {
+    "textos-corregidos.json": "2b2fbbb6d5f23aa749b5f2fc63a95c441d6fd717ccce53dc0bf445b99c545e70",
+    "correcciones-chips.json": "ee1b0cca85be6e6df5f2690a52b70ec5db390436d14025483cd247957cf870a7"
+  },
+  "counts": {
+    "scenes": 30,
+    "completas": 25,
+    "pendientes": 4,
+    "excluidas": 1,
+    "chips": 16,
+    "chipsExcluidos": 3
+  },
+  "scenes": {
+    "s01": {
+      "grupo": "B",
+      "status": "pendiente",
+      "completa": false,
+      "problema": "La síntesis regional de 6C:S01–S03 tiene lecturas parciales y no incorpora voces indígenas; las categorías arqueológicas no fijan identidades ni fronteras.",
+      "propuesto": {
+        "title": "Muchos territorios, muchas historias",
+        "date": {
+          "display": "Antes de la colonización; intervalo amplio sin fecha única",
+          "precision": "broad-period"
+        },
+        "lead": "Antes de la colonización existían sociedades diversas en las regiones del actual territorio argentino. Esta síntesis no representa todas sus historias.",
+        "expand": "Las categorías arqueológicas y las jurisdicciones posteriores no equivalen a fronteras étnicas. Esta síntesis no representa todas las historias ni sustituye las voces de los pueblos indígenas.",
+        "comprehension": "El territorio no estaba vacío ni organizado como el Estado actual: existían sociedades diversas, con historias y formas propias. Una síntesis regional no representa límites étnicos cerrados.",
+        "protagonists": [
+          "Sociedades indígenas diversas (nombres colectivos y voces sujetos a revisión)"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Plano general de referencia sin contorno político; transición sobria a los primeros asentamientos solo al avanzar."
+        }
+      }
+    },
+    "s02": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6C:sancti-spiritu-1527 registra 1527-05-09; Santa Fe informa 9 de junio de 1527. 6G ya usa solo 1527: no imputar a su rótulo el día erróneo. Buenos Aires 1536 no tiene sitio demostrado.",
+      "propuesto": {
+        "title": "Un primer asentamiento en el Paraná",
+        "date": {
+          "display": "1527; día no fijado en esta propuesta",
+          "precision": "year; day-reported"
+        },
+        "lead": "En 1527 se estableció Sancti Spíritu junto al Paraná. La localización de Gaboto orienta el encuadre; no señala el emplazamiento exacto del fuerte.",
+        "expand": "El fuerte fue un asentamiento de expedición. La conmemoración provincial refiere el 9 de junio, pero aquí se conserva el año. El asentamiento de Buenos Aires de 1536 no tuvo continuidad urbana ininterrumpida con la ciudad fundada en 1580.",
+        "comprehension": "Los primeros asentamientos españoles fueron frágiles y no equivalen a una ocupación continua del territorio.",
+        "protagonists": [
+          "Expedicionarios y autoridades de los asentamientos (nombres propios a confirmar en la fuente primaria)"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Encuadre regional del Paraná; sin animar ruta ni colocar marcador exacto."
+        }
+      }
+    },
+    "s03": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "El Barco I–III carece de coordenadas suficientemente respaldadas. Santa Fe la Vieja sí tiene sitio patrimonial; traslado gradual 1651–1660, con hitos intermedios que no equivalen a una mudanza instantánea.",
+      "propuesto": {
+        "title": "La ciudad también se mueve",
+        "date": {
+          "display": "1550–1660; fechas y secuencias con reservas",
+          "precision": "interval"
+        },
+        "lead": "Santa Fe fue fundada en 1573 en el sitio conocido como Santa Fe la Vieja. Su traslado al emplazamiento actual fue un proceso desarrollado durante la década de 1650 y completado hacia 1660.",
+        "expand": "El sitio arqueológico de Santa Fe la Vieja corresponde al primer emplazamiento. La secuencia de El Barco y su relación con Santiago del Estero requieren distinguir establecimientos y traslados; no se sitúan aquí en un punto exacto.",
+        "comprehension": "Fundación y traslado son procesos; la continuidad institucional y la fecha conmemorativa no siempre coinciden.",
+        "protagonists": [
+          "Fundadores y pobladores de la secuencia de Santiago del Estero y Santa Fe (nombres sujetos a la ficha fuente)"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "emplazamiento_comprobado; clase principal no cubre todos los episodios",
+          "camera": "Cortes entre áreas nombradas; ninguna línea de traslado salvo que cada tramo sea documentado."
+        }
+      }
+    },
+    "s04": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "El intervalo termina en 1594 pero el último acontecimiento seleccionado es Jujuy 1593. 6C:S06 tiene columnas desplazadas y 6I hereda «Revista TEFROS» como URL. Córdoba distingue fundación y traza; Ibatín no es San Miguel actual.",
+      "propuesto": {
+        "title": "Una red de ciudades en expansión",
+        "date": {
+          "display": "1561–1593",
+          "precision": "year-or-day-varies"
+        },
+        "lead": "Entre 1561 y 1593 se fundaron las ciudades de esta selección. Sus referencias urbanas actuales no demuestran dónde se realizaron los actos fundacionales.",
+        "expand": "Las fundaciones de Mendoza, San Juan, San Miguel en Ibatín, Córdoba, Salta, Corrientes y Jujuy tuvieron contextos y trayectorias diferentes. Ibatín no es el emplazamiento actual de San Miguel de Tucumán; el acto y la traza de Córdoba también deben distinguirse.",
+        "comprehension": "La fundación urbana organizó corredores y jurisdicciones coloniales; la red no equivale a control uniforme del espacio intermedio.",
+        "protagonists": [
+          "Fundadores y cabildos de ciudades nombrados en los registros 6C"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Saltos entre ciudades mencionadas, mediante encuadres sin trazar caminos ni rutas."
+        }
+      }
+    },
+    "s05": {
+      "grupo": "B",
+      "status": "pendiente",
+      "completa": false,
+      "problema": "Creación virreinal de 1776, confirmación de 1777, ordenanza de 1782, modificaciones de 1783 y aplicación de 1784 no son un acto único. La cesión de Cuyo desde Chile no debe fecharse exclusivamente en 1782. Lectura primaria incompleta.",
+      "propuesto": {
+        "title": "Gobernar desde una nueva capital virreinal",
+        "date": {
+          "display": "1776–1784; creación, confirmación y organización",
+          "precision": "interval"
+        },
+        "lead": "El Virreinato del Río de la Plata se creó en 1776. Su organización administrativa cambió después mediante disposiciones diferentes.",
+        "expand": "La creación virreinal, su confirmación y las reformas de intendencias fueron disposiciones diferentes. La Ordenanza de 1782 y sus modificaciones de 1783 no describen por sí solas un control uniforme del territorio.",
+        "comprehension": "El virreinato y las intendencias reorganizaron jurisdicciones en distintos actos y fechas; no hay mapa licenciado/validado incorporado aquí.",
+        "protagonists": [
+          "Monarquía hispánica y autoridades virreinales; individualización según cada norma"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Mantener escala de referencia y abrir documentos; no colorear un polígono virreinal."
+        }
+      }
+    },
+    "s06": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Las fuentes institucionales y registros de 6D sostienen las invasiones de 1806 y 1807 y el cambio de gobierno de mayo de 1810. No todos los documentos de archivo referidos se leyeron completos.",
+      "propuesto": {
+        "title": "La crisis abre una revolución",
+        "date": {
+          "display": "1806–1810",
+          "precision": "interval"
+        },
+        "lead": "Las invasiones británicas de 1806 y 1807 y la crisis de la monarquía alteraron la autoridad política. En mayo de 1810 se formó en Buenos Aires una junta de gobierno.",
+        "expand": "La rendición británica de 1806 y la defensa de Buenos Aires de 1807 fueron acontecimientos distintos. La junta de mayo de 1810 abrió una transformación política; la independencia se declaró años después.",
+        "comprehension": "La ruptura de autoridad y la movilización local precedieron a la independencia; Mayo no fue una declaración de independencia.",
+        "protagonists": [
+          "Milicias y autoridades de Buenos Aires; junta revolucionaria"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Encuadre de ciudad y río solo como contexto contemporáneo rotulado; sin recreación de movimientos militares."
+        }
+      }
+    },
+    "s07": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6D documenta evacuación, victorias y reveses; 6F separa bandera de 1812, sello e himno de 1813. Las referencias de ciudades no localizan posiciones ni baterías.",
+      "propuesto": {
+        "title": "La revolución se defiende y se representa",
+        "date": {
+          "display": "1810–1815; bandera, himno y sello en su secuencia propia",
+          "precision": "interval"
+        },
+        "lead": "La revolución atravesó campañas, evacuaciones, victorias y derrotas. También adoptó símbolos mediante actos distintos, entre ellos la bandera en 1812 y el sello y el himno en 1813.",
+        "expand": "La bandera comunicada por Belgrano en 1812 no se reconstruye a partir del diseño actual. La aprobación de la Marcha Patriótica y la orden sobre el sello corresponden a 1813, mediante actos distintos.",
+        "comprehension": "La guerra tuvo avances, retrocesos y desplazamientos humanos. Los símbolos surgieron en momentos distintos y no son fronteras.",
+        "protagonists": [
+          "Manuel Belgrano; autoridades revolucionarias; Asamblea General Constituyente"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Transiciones entre regiones nombradas, sin líneas de campaña ni animación bélica."
+        }
+      }
+    },
+    "s08": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "La declaración del 9 de julio de 1816 tiene soporte documental; la adición del 19 es un acto posterior. Casa de Tucumán: salón conservado dentro de un edificio reconstruido; centro cartográfico no es punto de firma.",
+      "propuesto": {
+        "title": "Declarar la independencia y abrir otro frente",
+        "date": {
+          "display": "1816–1818",
+          "precision": "year"
+        },
+        "lead": "El Congreso reunido en Tucumán declaró la independencia el 9 de julio de 1816. Las campañas posteriores ampliaron el escenario de la guerra de independencia.",
+        "expand": "La declaración de independencia, su adición posterior y la consagración de la bandera corresponden a actos diferentes. La Casa de Tucumán conserva el salón histórico dentro de un inmueble reconstruido; el punto del edificio no señala el lugar de una firma.",
+        "comprehension": "La declaración ocurrió en 1816; las campañas cruzaron los Andes hacia Chile y Perú y no deben representarse como anexión territorial.",
+        "protagonists": [
+          "Diputados del Congreso de Tucumán; José de San Martín y fuerzas aliadas"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "emplazamiento_comprobado; clase principal no cubre todos los episodios",
+          "camera": "Escala sudamericana entre regiones citadas, con cortes discretos y sin trazar marcha."
+        }
+      }
+    },
+    "s09": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Rótulo 1818–1944 excluye la consagración de 1816 seleccionada y la Ley 23.208 de 1985 mencionada en la expansión. El storyboard incluye además normativa de 2010.",
+      "propuesto": {
+        "title": "La bandera se convierte en símbolo común",
+        "date": {
+          "display": "1816–2010; actos y normas diferentes",
+          "precision": "interval"
+        },
+        "lead": "La bandera fue consagrada en 1816 y su regulación cambió mediante actos posteriores.",
+        "expand": "En 1816 se consagró la bandera, en 1818 se incorporó el sol y normas posteriores regularon sus patrones y su uso. La ampliación documental llega a la normativa de 2010. Las representaciones modernas no son facsímiles de la bandera de 1812.",
+        "comprehension": "Creación, adopción, incorporación del sol, norma de uso y especificación técnica son momentos distintos.",
+        "protagonists": [
+          "Autoridades legislativas y ejecutivas que regularon la bandera"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "sin_respaldo; clase principal no cubre todos los episodios",
+          "camera": "Sin movimiento geográfico; transición a documento/objeto solo con imagen autorizada."
+        }
+      }
+    },
+    "s10": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Rótulo 1820–1825 pero h14-proyectos-federales remite a 1815. No hay coordenada del Tratado del Cuadrilátero; Pilar actual no acredita la capilla del pacto.",
+      "propuesto": {
+        "title": "Después de 1820, las provincias negocian",
+        "date": {
+          "display": "1820–1825; antecedente de 1815",
+          "precision": "year"
+        },
+        "lead": "Tras la crisis de 1820, las provincias concertaron pactos y ensayaron acuerdos de organización. Los proyectos federales de 1815 funcionan aquí como antecedente.",
+        "expand": "Los proyectos federales de 1815 se presentan como antecedentes. Los pactos del Pilar de 1820 y del Cuadrilátero de 1822 y la Ley fundamental de 1825 pertenecen a momentos distintos de la organización política.",
+        "comprehension": "La caída del gobierno central abrió autonomías y pactos; no surgió de inmediato un Estado nacional con fronteras estables.",
+        "protagonists": [
+          "Gobiernos provinciales; José Gervasio Artigas como referente de proyectos de autogobierno"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Encuadres por sedes solo si se documentan; no pintar provincias como estados modernos."
+        }
+      }
+    },
+    "s11": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "El Pacto Federal de 1831, el Acuerdo de San Nicolás de 1852 y la Constitución de 1853 sostienen el núcleo. La separación de Buenos Aires corresponde a la etapa iniciada en 1852, no a todo el intervalo.",
+      "propuesto": {
+        "title": "La Confederación y Buenos Aires separado",
+        "date": {
+          "display": "1831–1853",
+          "precision": "interval"
+        },
+        "lead": "El Pacto Federal de 1831 fue un antecedente de la organización constitucional. Tras la crisis de 1852, Buenos Aires permaneció separada de la Confederación que sancionó la Constitución de 1853.",
+        "expand": "La separación de Buenos Aires corresponde a la etapa iniciada en 1852. El Pacto Federal de 1831 es un antecedente; no debe presentarse toda la etapa 1831–1853 como una separación continua.",
+        "comprehension": "Los pactos federales, la separación de Buenos Aires y la Constitución expresan una organización disputada y temporalmente plural.",
+        "protagonists": [
+          "Autoridades de la Confederación y de Buenos Aires"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Comparar cronologías y sedes; no mostrar dos áreas coloreadas sin capa verificada."
+        }
+      }
+    },
+    "s12": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Núcleo respaldado por 6D: pacto de 1859, Pavón y reorganización nacional, Ley 28 y guerra del Paraguay. Día 10/11 de noviembre del pacto pendiente; usar mes o año. Ley 28: sanción y promulgación diferentes.",
+      "propuesto": {
+        "title": "Reunificar no fue cerrar el mapa",
+        "date": {
+          "display": "1859–1865",
+          "precision": "interval"
+        },
+        "lead": "Los acuerdos y enfrentamientos de 1859–1861 reordenaron las relaciones entre Buenos Aires y la Confederación. La unificación institucional no resolvió todas las cuestiones territoriales.",
+        "expand": "El Pacto de San José de Flores se sitúa aquí en noviembre de 1859, sin elegir entre los días discutidos. Las normas sobre territorios nacionales no demuestran por sí mismas ocupación ni límites precisos.",
+        "comprehension": "Los acuerdos y conflictos reordenaron el poder; la Ley 28 definió territorios nacionales como categoría jurídica, no control efectivo.",
+        "protagonists": [
+          "Justo José de Urquiza y Bartolomé Mitre, solo en la medida que documenten los registros; gobiernos signatarios"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Escala nacional/regional a demanda, sin líneas militares ni frontera deducida de la Ley 28."
+        }
+      }
+    },
+    "s13": {
+      "grupo": "C",
+      "status": "excluida",
+      "completa": false,
+      "problema": "La escena conserva contenido expresamente condicionado en 6D: alcance de campañas, desposesión y perspectiva indígena insuficientemente revisados; discrepancia 4/5 de octubre para Ley 947. No existe respaldo cartográfico para sus frentes. La escena y sus chips están accesibles en el recorrido provisional de 6J; excluir de selección pública.",
+      "propuesto": null
+    },
+    "s14": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "5H y 6D llaman sanción al 16 de octubre de 1884. La ficha oficial de Ley 1532 indica 1 de octubre; transcripción Educ.ar distingue promulgación el 16. 6G ya usa año. Geometrías de 1884 incompletas.",
+      "propuesto": {
+        "title": "La capital y los territorios nacionales",
+        "date": {
+          "display": "1880–1884",
+          "precision": "year"
+        },
+        "lead": "La federalización de Buenos Aires en 1880 y la organización de los territorios nacionales por la Ley 1532 de 1884 fueron procesos y normas diferentes.",
+        "expand": "La Ley 1532 fue sancionada el 1 de octubre y promulgada el 16 de octubre de 1884. Sus categorías administrativas no equivalen a control efectivo ni a un mapa completo de las gobernaciones.",
+        "comprehension": "La Ley 1532 organizó nueve territorios nacionales. Una enumeración legal no demuestra control efectivo ni autoriza a representar sus límites sin evidencia.",
+        "protagonists": [
+          "Gobierno nacional y autoridades de Buenos Aires"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Vista nacional estática; ninguna animación de expansión. Solo mostrar la capa tras decisión humana explícita y con advertencia persistente."
+        }
+      }
+    },
+    "s15": {
+      "grupo": "B",
+      "status": "pendiente",
+      "completa": false,
+      "problema": "La ficha de Ley 1116 no sustituye la lectura completa del tratado de 1881, sus ratificaciones, demarcaciones y decisiones posteriores. La escena general no habilita a reconstruir un límite.",
+      "propuesto": {
+        "title": "Delimitación y administración no son lo mismo",
+        "date": {
+          "display": "1881–1884 y después",
+          "precision": "interval"
+        },
+        "lead": "Una norma de organización interna, un tratado limítrofe y la administración efectiva describen relaciones distintas. No se representan aquí límites históricos reconstruidos.",
+        "expand": "El tratado con Chile de 1881 y la organización de territorios nacionales de 1884 son instrumentos de naturaleza diferente. Esta comparación no reconstruye sus límites ni reemplaza la lectura de las cláusulas y sus actos de aplicación.",
+        "comprehension": "Los acuerdos limítrofes, la jurisdicción legal y el control efectivo requieren capas y evidencias distintas.",
+        "protagonists": [
+          "Autoridades firmantes y legisladores; evitar asignar control territorial sin evidencia"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Mantener alejamiento que permita leer la advertencia; desplazar solo entre sitios con soporte."
+        }
+      }
+    },
+    "s16": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Ley 14408: ficha oficial 16-06-1955 frente al cierre del texto 15-06-1955; BO 30-06-1955. DL 2191: dictado 28-02-1957, vigencia expresa 01-03-1957, publicación 19-03-1957. Misiones 1953 se menciona sin evento seleccionado.",
+      "propuesto": {
+        "title": "De territorios a provincias, en etapas",
+        "date": {
+          "display": "1951–1957; actos separados y procesos interrumpidos",
+          "precision": "interval"
+        },
+        "lead": "La provincialización avanzó en etapas. Las leyes de 1951 y 1955 y la reorganización de Tierra del Fuego de 1957 tuvieron alcances y tiempos de aplicación diferentes.",
+        "expand": "Las declaraciones provinciales de 1951 y 1955 deben distinguirse de la instalación de autoridades. El decreto ley de Tierra del Fuego se dictó el 28 de febrero de 1957 y fijó su vigencia el 1 de marzo; su publicación ocurrió el 19 de marzo.",
+        "comprehension": "Provincializar fue un proceso legal e institucional irregular, no una transición simultánea ni una simple línea nueva en el mapa.",
+        "protagonists": [
+          "Legisladores y autoridades de los territorios según normas, sin homogeneizar los procesos"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Comparación documental; capas temporales solo si las fechas y geometrías se validan por separado."
+        }
+      }
+    },
+    "s17": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Ley 23775 de 1990 tuvo promulgación parcial y veto de un párrafo sobre límites por Decreto 905/90. Ley 26552 de 2009 incorporó una enumeración territorial después. El antecedente de 1955 queda fuera de 1990–2009.",
+      "propuesto": {
+        "title": "La provincia y la cuestión territorial vigente",
+        "date": {
+          "display": "1990–2009; antecedente de 1955",
+          "precision": "year"
+        },
+        "lead": "Tierra del Fuego se convirtió en provincia por la Ley 23775 de 1990, promulgada parcialmente. En 2009 otra ley incorporó una enumeración territorial; esa norma interna no resolvió las controversias internacionales.",
+        "expand": "La promulgación parcial de 1990 observó un párrafo sobre límites. La enumeración territorial incorporada en 2009 pertenece a la legislación argentina y no resuelve la disputa de soberanía ni acredita administración efectiva de todas las áreas reclamadas.",
+        "comprehension": "La creación provincial de 1990 tuvo promulgación parcial y observación de un párrafo sobre límites. La norma de 2009 es posterior; ninguna resuelve por sí sola la controversia internacional.",
+        "protagonists": [
+          "Legisladores y autoridades nacionales/provinciales que figuran en las normas"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Vista contemporánea con leyenda y procedencia si se integra; geografía insular solo tras decisión jurídica/editorial."
+        }
+      }
+    },
+    "malvinas-01": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Única referencia directa p2009: no respalda por sí sola todo 1764–2009 ni la administración actual. Una ley argentina no prueba título internacional ni jurisdicción efectiva. La comprensión original llama provincial a una norma nacional: corregir naturaleza y alcance de la Ley 26552.",
+      "propuesto": {
+        "title": "Mirar hacia el Atlántico",
+        "date": {
+          "display": "Panorama geográfico; referencia normativa de 2009",
+          "precision": "broad-period"
+        },
+        "lead": "Malvinas, Georgias del Sur y Sandwich del Sur requieren referencias geográficas diferenciadas. La Argentina reclama soberanía; la administración efectiva británica y las normas internas argentinas deben explicarse por separado.",
+        "expand": "Malvinas, Georgias del Sur y Sandwich del Sur deben distinguirse geográficamente. La Ley 26552 de 2009 describe una composición provincial según la legislación argentina; no acredita control efectivo ni decide el título internacional.",
+        "comprehension": "El cambio de escala sitúa el archipiélago respecto del continente. La Ley nacional 26552 describe una composición provincial, sin adjudicar soberanía internacional.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Abrir desde el sur continental hacia el Atlántico Sur y acercar, sin dibujar trayectoria."
+        }
+      }
+    },
+    "s18": {
+      "grupo": "B",
+      "status": "pendiente",
+      "completa": false,
+      "problema": "6E:h1831 permanece condicionado: daños y alcance de la acción de la Lexington sin cotejo documental estadounidense suficiente. Otros episodios coloniales se apoyan en síntesis oficiales con perspectivas diferenciadas.",
+      "propuesto": {
+        "title": "Atlántico Sur: varios tiempos y administraciones",
+        "date": {
+          "display": "1764–1831",
+          "precision": "interval"
+        },
+        "lead": "Distintos establecimientos y administraciones ocuparon partes del archipiélago desde el siglo XVIII. Sus actos y sus interpretaciones jurídicas deben distinguirse.",
+        "expand": "Las fuentes oficiales argentinas y británicas expresan perspectivas distintas sobre los títulos. La intervención estadounidense del Lexington en 1831 debe tratarse con sus reservas documentales; no se afirma una destrucción total ni una consecuencia jurídica definitiva.",
+        "comprehension": "Enclaves, asentamientos, actos de autoridad y reclamos no constituyen una misma historia de administración efectiva ni adjudican el título sobre todo el archipiélago.",
+        "protagonists": [
+          "Autoridades francesas, españolas y británicas según fuentes atribuidas; población isleña no reducir a administración"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Desde el sur continental, abrir el encuadre al Atlántico Sur y acercar sin trayectoria ni cambio de color soberano."
+        }
+      }
+    },
+    "malvinas-02": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6E documenta establecimientos francés, británico y español, crisis de 1770, restitución de 1771 y retirada británica de 1774 mediante síntesis oficiales. No todos los instrumentos originales se cotejaron.",
+      "propuesto": {
+        "title": "Asentamientos distintos",
+        "date": {
+          "display": "1764–1774",
+          "precision": "year"
+        },
+        "lead": "Durante el siglo XVIII hubo establecimientos franceses, británicos y españoles en lugares diferentes. La retirada de una guarnición no debe confundirse automáticamente con renuncia a una reivindicación.",
+        "expand": "Los establecimientos francés, británico y español estuvieron en lugares distintos y cambiaron con el tiempo. Restitución, retirada de una guarnición y renuncia a una reivindicación no son términos equivalentes.",
+        "comprehension": "Hubo enclaves franceses, españoles y británicos en lugares y momentos distintos; la presencia en un puerto no equivale a título sobre todo el archipiélago.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Mostrar cada asentamiento como ficha documental secuencial, sin colorear por país."
+        }
+      }
+    },
+    "malvinas-03": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6E:h1811/h1820/h1829 distingue retirada española, acto de 1820 y creación de comandancia por Buenos Aires. AGN documento 24, p.105, respalda el decreto del 10 de junio de 1829.",
+      "propuesto": {
+        "title": "Revolución y nueva autoridad",
+        "date": {
+          "display": "1811–1829",
+          "precision": "year/day"
+        },
+        "lead": "Tras la retirada española de 1811 se sucedieron nuevos actos de autoridad. En 1829 el gobierno de Buenos Aires creó una comandancia política y militar para las islas Malvinas y las adyacentes al cabo de Hornos.",
+        "expand": "La retirada española de 1811, el acto de Jewett de 1820 y la comandancia creada en 1829 fueron episodios distintos. Su interpretación como títulos de soberanía requiere distinguir los documentos y las posiciones de las partes.",
+        "comprehension": "La retirada de la guarnición, los actos de 1820 y la comandancia de 1829 son episodios distintos y no trazan una autoridad continua automáticamente.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Mantener el archipiélago en escala general y abrir documentos al seleccionar fechas."
+        }
+      }
+    },
+    "s19": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "AGN documentos 35–37 sostienen la secuencia de enero. La lista del 16 no debe leerse como fecha de salida. La mención de Vernet entre protagonistas puede atribuirle el mando local de enero de 1833; correspondía a Pinedo.",
+      "propuesto": {
+        "title": "1833: desplazamiento de autoridades y protesta",
+        "date": {
+          "display": "2–22 de enero de 1833; secuencia documentada",
+          "precision": "day"
+        },
+        "lead": "En enero de 1833 una fuerza británica desplazó a las autoridades argentinas en Puerto Soledad. La documentación registra la retirada y la protesta argentina, sin autorizar generalizaciones sobre la salida de toda la población civil.",
+        "expand": "Pinedo era el comandante argentino y Onslow el británico en la secuencia de enero; Vernet interviene como antecedente. La lista del 16 de enero no equivale a un censo completo ni fija por sí sola una fecha de partida.",
+        "comprehension": "La fuerza británica desplazó a autoridades argentinas; los documentos listan personas embarcadas, pero no prueban que toda la población abandonara las islas.",
+        "protagonists": [
+          "José María Pinedo, comandante argentino en enero de 1833",
+          "John James Onslow, comandante británico",
+          "Luis Vernet, antecedente de la administración de las islas"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Encuadre sobrio sobre el topónimo, con ficha documental; sin animación de desembarco."
+        }
+      }
+    },
+    "malvinas-04": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "La documentación AGN 35–37, pp.162–170, permite distinguir comunicación del 2, desplazamiento del 3, lista del 16 y protesta del 22 de enero. No prueba que todos los residentes civiles fueran expulsados.",
+      "propuesto": {
+        "title": "Enero de 1833",
+        "date": {
+          "display": "2–22 de enero de 1833",
+          "precision": "day"
+        },
+        "lead": "La secuencia de enero de 1833 incluyó la exigencia británica de retirada, el desplazamiento de las autoridades argentinas y una protesta formal. La situación de los civiles requiere distinguir personas y documentos.",
+        "expand": "La comunicación del 2, el desplazamiento del 3, la lista del 16 y la protesta del 22 de enero corresponden a documentos diferentes. Ninguno autoriza por sí solo una generalización sobre la salida de todos los residentes civiles.",
+        "comprehension": "La acción británica desplazó a las autoridades argentinas; un registro de pasajeros no prueba que toda la población se marchó.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Acercar al topónimo solo tras validar el punto; de lo contrario, dejar el mapa en contexto y abrir cuatro tarjetas por fecha."
+        }
+      }
+    },
+    "s20": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Intervalo hasta 2024, pero el recorrido subordinado llega a posiciones de 2026; su inicio 1960 se sostiene en las subescenas, no en sus referencias directas. La frase sobre terminar operaciones principales es imprecisa.",
+      "propuesto": {
+        "title": "Guerra, diplomacia y vidas después de 1982",
+        "date": {
+          "display": "1960–2026; epílogo de posiciones fechado",
+          "precision": "interval"
+        },
+        "lead": "Los principales combates de la guerra de 1982 terminaron en junio. La disputa de soberanía continuó, junto con procesos diplomáticos y humanitarios posteriores.",
+        "expand": "La cronología distingue resoluciones de Naciones Unidas, guerra, relaciones diplomáticas y trabajo humanitario. El epílogo presenta posiciones oficiales fechadas en 2026. Ningún resultado militar ni norma interna resolvió por sí mismo la disputa de soberanía.",
+        "comprehension": "La resolución 2065 reconoce la existencia de una disputa e invita a negociar; no adjudica soberanía. La guerra tuvo consecuencias humanas y la diplomacia posterior no cerró la controversia.",
+        "protagonists": [
+          "Estados y representantes diplomáticos; combatientes, civiles y familias en el relato humano con fuentes autorizadas"
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Abrir Atlántico Sur y mostrar lugares verificados uno por vez; 1982 entra mediante acceso voluntario, sin trayectorias de ataque. Cierre en vista conjunta sin bandera vencedora."
+        }
+      }
+    },
+    "malvinas-05": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6E:d1973 está condicionado: Resolución 3160 localizada a través de extracto oficial, sin cotejo del instrumento completo. No todas las resoluciones tienen igual nivel de lectura. 2065 no adjudica soberanía. 6L leyó la transcripción íntegra de 3160 en Refworld; se subsana la carencia para esta paráfrasis, no se cotejó facsímil.",
+      "propuesto": {
+        "title": "La cuestión en Naciones Unidas",
+        "date": {
+          "display": "1960–1976",
+          "precision": "year/day"
+        },
+        "lead": "Naciones Unidas mantuvo el llamado a una solución negociada de la disputa de soberanía.",
+        "expand": "La Resolución 2065 de 1965 invitó a negociar teniendo en cuenta los intereses de la población. La Resolución 3160 del 14 de diciembre de 1973 pidió acelerar las negociaciones para una solución pacífica de la disputa de soberanía. No adjudicó el título a una parte.",
+        "comprehension": "La ONU identificó una controversia y exhortó a negociar; las resoluciones no adjudicaron soberanía.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "sin_respaldo; clase principal no cubre todos los episodios",
+          "camera": "Pausa cartográfica; seguir una cronología documental en panel."
+        }
+      }
+    },
+    "malvinas-06": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Redacción de 6G dice comienzo de la guerra seguido por conflicto armado: secuencia redundante. Resolución 502 exige cese de hostilidades, retirada argentina y solución diplomática; no decide soberanía.",
+      "propuesto": {
+        "title": "1982: entrar en otro tiempo",
+        "date": {
+          "display": "2–3 de abril de 1982",
+          "precision": "day"
+        },
+        "lead": "El 2 de abril de 1982 fuerzas argentinas desembarcaron en Malvinas por decisión de la dictadura. El 3 de abril, la Resolución 502 del Consejo de Seguridad exigió el cese de hostilidades y la retirada de las fuerzas argentinas.",
+        "expand": "La Resolución 502 del 3 de abril exigió el cese de hostilidades y la retirada de las fuerzas argentinas. Su alcance no fue adjudicar soberanía. Las consecuencias humanas del conflicto se presentan con fuentes y categorías diferenciadas.",
+        "comprehension": "La operación argentina y la Resolución 502 son hechos de planos distintos; el acceso a la guerra debe ser voluntario.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Pausa y tarjeta fechada con botón voluntario para continuar; sin movimientos de tropas."
+        }
+      }
+    },
+    "malvinas-07": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Georgias: fuente remite a 3/4 de abril, no a una única hora o fecha final. El 4 de mayo corresponde al ataque al Sheffield, no a su hundimiento. Belgrano, Sheffield, Fitzroy y alturas no tienen punto de acontecimiento respaldado en 6I.",
+      "propuesto": {
+        "title": "Lugares de la guerra",
+        "date": {
+          "display": "3 de abril–14 de junio de 1982",
+          "precision": "days/intervals"
+        },
+        "lead": "Los episodios de abril a junio ocurrieron en escenarios distintos. El ataque al Sheffield del 4 de mayo y el hundimiento del Belgrano del 2 de mayo son acontecimientos diferentes; sus posiciones exactas no se representan aquí.",
+        "expand": "Georgias del Sur fue un escenario separado. Belgrano, Sheffield, Fitzroy y las alturas finales se conservan sin una posición de combate verificada. Un pueblo actual no representa el lugar exacto de una operación.",
+        "comprehension": "Los topónimos documentados orientan, pero no reconstruyen posiciones, secuencia completa ni trayectorias de ataque.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Activar un nombre/lugar a la vez y conservar cronología textual; sin flechas ni animación bélica."
+        }
+      }
+    },
+    "malvinas-08": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Acta de rendición e informes CICR sostienen el núcleo; OCR del acta no habilita citar horas sin facsímil. Seis identificaciones en informe 2021 corresponden a esa etapa, no al total contemporáneo. Darwin localidad no es cementerio.",
+      "propuesto": {
+        "title": "La rendición y las personas",
+        "date": {
+          "display": "14 de junio de 1982–2021",
+          "precision": "year/month/day"
+        },
+        "lead": "La rendición del 14 de junio puso fin a los principales combates en Malvinas. Décadas después continuaron trabajos humanitarios para identificar a soldados argentinos sepultados sin nombre.",
+        "expand": "El trabajo humanitario de identificación continuó décadas después. Los seis casos informados por el CICR en 2021 corresponden a esa etapa, no al total actual. No se incorporan testimonios ni datos familiares sin autorización.",
+        "comprehension": "La rendición terminó los principales combates en Malvinas; el duelo, la búsqueda y la identificación humanitaria continuaron.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "referencia_contextual; clase principal no cubre todos los episodios",
+          "camera": "Retirar cámara del primer plano y centrar acceso textual, con cifras solo tras revisión de categorías/fuentes."
+        }
+      }
+    },
+    "malvinas-09": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "Declaraciones distinguen restablecimiento consular de 1989 y diplomático de 1990, con reserva de posiciones de soberanía. Acuerdos y anuncios de 1999 y 2024 no demuestran ejecución de todas las medidas.",
+      "propuesto": {
+        "title": "Volver a hablar",
+        "date": {
+          "display": "1989–2024",
+          "precision": "day/year"
+        },
+        "lead": "La Argentina y el Reino Unido restablecieron relaciones consulares en 1989 y diplomáticas en 1990 mediante acuerdos que preservaron sus posiciones sobre soberanía. Hubo iniciativas posteriores de cooperación.",
+        "expand": "Las declaraciones de 1989 y 1990 diferenciaron relaciones consulares y diplomáticas y conservaron reservas sobre soberanía. Los compromisos anunciados después se distinguen de su ejecución efectiva.",
+        "comprehension": "Los entendimientos de comunicación y cooperación incluyeron salvaguardas de soberanía; no representan un acuerdo sobre el título.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "sin_respaldo; clase principal no cubre todos los episodios",
+          "camera": "Mantener vista general fija y mostrar fechas/documentos uno por uno."
+        }
+      }
+    },
+    "malvinas-10": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "completa": true,
+      "problema": "6E registra posiciones oficiales argentinas y británicas en fuentes fechadas de 2026, con lectura parcial declarada. Son posiciones atribuidas, no dictamen del auditor ni comprobación independiente de todos sus argumentos.",
+      "propuesto": {
+        "title": "Una controversia que continúa",
+        "date": {
+          "display": "2026; posiciones registradas en fuentes fechadas",
+          "precision": "year/day"
+        },
+        "lead": "La Argentina mantiene su reclamo de soberanía. El Reino Unido mantiene la administración de las islas y una posición contraria sobre la controversia. Las posiciones aquí resumidas se atribuyen a documentos oficiales fechados en 2026.",
+        "expand": "Las posiciones se atribuyen a sus gobiernos y a documentos fechados. La administración británica, el reclamo argentino, las normas internas y el tratamiento de Naciones Unidas describen dimensiones diferentes de la controversia.",
+        "comprehension": "Argentina sostiene su reclamo y el Reino Unido sostiene su título y administración efectiva; la controversia no se resuelve con una imagen.",
+        "protagonists": [
+          "Actores e instituciones consignados en los registros y documentos citados; posiciones oficiales atribuidas por separado."
+        ],
+        "map": {
+          "evidence": "Referencia candidata según 6I; no representa límites ni posiciones históricas no verificadas.",
+          "precision": "region_aproximada; clase principal no cubre todos los episodios",
+          "camera": "Alejar a una vista regional compartida; finalizar sin bandera ganadora ni zoom que sugiera pertenencia."
+        }
+      }
+    }
+  },
+  "chips": {
+    "5D:pacto-flores-1859": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "Noviembre de 1859; día en revisión"
+    },
+    "ret:ley-947-1878": {
+      "grupo": "C",
+      "status": "excluida",
+      "excluded": true
+    },
+    "5D:ley-1532-1884": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1884; sanción 1 de octubre y promulgación 16 de octubre"
+    },
+    "ret:ley-14037-1951": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false
+    },
+    "5D:ley-14408-1955": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1955; día de sanción discrepante entre ficha y cierre del texto"
+    },
+    "ret:ley-23775-1990": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false
+    },
+    "6C:sancti-spiritu-1527": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1527",
+      "summary": "En 1527 se estableció el fuerte de Sancti Spíritu junto al Paraná, en el área del actual Puerto Gaboto. Fue un asentamiento de expedición; la fecha no señala el comienzo de la historia de la región."
+    },
+    "6C:intendencias-1782-1784": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false,
+      "summary": "La Ordenanza de 1782 y sus modificaciones de 1783 reorganizaron las intendencias. La dependencia de Cuyo y la aplicación de las reformas requieren distinguir los actos y sus fechas."
+    },
+    "6D:h32-conquista": {
+      "grupo": "C",
+      "status": "excluida",
+      "excluded": true
+    },
+    "6F:tierra-del-fuego-territorio-1957": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1957; dictado 28 de febrero, vigencia 1 de marzo, publicación 19 de marzo"
+    },
+    "6E:h1831": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false,
+      "date": "1831",
+      "summary": "La intervención del USS Lexington se produjo en el contexto de capturas de barcos loberos estadounidenses. Su alcance y consecuencias requieren contrastar documentación de las partes."
+    },
+    "6E:h1841": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false
+    },
+    "6E:d1973": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1973-12-14",
+      "summary": "La Resolución 3160 de la Asamblea General pidió acelerar las negociaciones entre la Argentina y el Reino Unido para alcanzar una solución pacífica de la disputa de soberanía.",
+      "reserva": "Paráfrasis de transcripción íntegra en Refworld; no adjudica soberanía. Se conserva la lectura anterior de 6E como antecedente."
+    },
+    "6E:g0403-georgias": {
+      "grupo": "B",
+      "status": "pendiente",
+      "excluded": false,
+      "date": "3–4 de abril de 1982; precisión pendiente"
+    },
+    "6E:g0504": {
+      "grupo": "A",
+      "status": "propuesta_completa",
+      "excluded": false,
+      "date": "1982-05-04",
+      "summary": "El HMS Sheffield fue alcanzado por un misil el 4 de mayo de 1982. La fecha del ataque no equivale a la de su hundimiento."
+    },
+    "6E:p1983": {
+      "grupo": "C",
+      "status": "excluida",
+      "excluded": true
+    }
+  }
+}

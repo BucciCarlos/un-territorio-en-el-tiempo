@@ -1,0 +1,35 @@
+[
+  {
+    "id": "gobernaciones-nominales-1884",
+    "file": "../inputs/territorios-1884.geojson",
+    "status": "review_only_provisional",
+    "category": "jurisdiccion_administrativa",
+    "historical": true,
+    "nominalJurisdictions": true,
+    "effectiveControlRepresented": false,
+    "recommendedScale": "national_only",
+    "publicActivation": false,
+    "provenanceSegments": "../inputs/segmentos-1884.geojson",
+    "caveats": [
+      "Six of nine legal governorates only.",
+      "Most geometry is approximate from current cartography; segment verification is partial, Neuquén 0%.",
+      "Chubut 42/46 degree transcription discrepancy unresolved; ice boundary undemarcated."
+    ]
+  },
+  {
+    "id": "provincias-actuales-georef",
+    "file": "../inputs/provincias-georef.geojson",
+    "status": "reference_only_pending_decision",
+    "category": "referencia_contemporanea",
+    "historical": false,
+    "license": "CC BY 4.0",
+    "attributionRequired": true,
+    "modifiedNoticeRequired": true,
+    "publicActivation": false,
+    "caveats": [
+      "Contemporary reference only; never historical.",
+      "Province 94 territories remain separate features: mainland Tierra del Fuego, Malvinas, Georgias, Sandwich, Antarctica.",
+      "Territorial status and labeling need human/legal decision."
+    ]
+  }
+]

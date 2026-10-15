@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-10-14",
+  "aviso": "Metadatos para mostrar. Ningún texto de este archivo es un relato histórico.",
+  "advertencias": {
+    "RECONSTRUCCION_RETROSPECTIVA": {
+      "titulo": "Reconstrucción retrospectiva",
+      "texto": "Estas divisiones fueron reconstruidas por el autor «de adelante hacia atrás» a partir de la cartografía actual, con apoyo de mapas históricos y otras fuentes. No son mapas de la época."
+    },
+    "ESTADISTICA_NO_JURISDICCION": {
+      "titulo": "División estadística, no jurisdicción",
+      "texto": "Son divisiones usadas para tabular censos. No equivalen a las jurisdicciones políticas formales de cada fecha."
+    },
+    "NO_CONTROL_EFECTIVO": {
+      "titulo": "No indica control efectivo",
+      "texto": "La existencia de una unidad no indica que el Estado controlara efectivamente ese espacio."
+    },
+    "NO_TERRITORIO_INDIGENA": {
+      "titulo": "No representa territorios indígenas",
+      "texto": "No muestra territorios ni presencia de pueblos indígenas. Que un espacio figure dentro de una unidad censal no implica ausencia de ocupación indígena."
+    },
+    "NO_FRONTERA_DE_EPOCA": {
+      "titulo": "El contorno es el actual",
+      "texto": "El contorno exterior es el de hoy: no es una frontera internacional ni interna de la época."
+    },
+    "NO_PROVINCIAS_HISTORICAS": {
+      "titulo": "Provincias actuales",
+      "texto": "El código y el nombre de provincia (prov_cod, prov_nombre_actual) corresponden a las provincias ACTUALES. No indican la organización provincial o territorial vigente en ese año (por ejemplo, territorios nacionales)."
+    },
+    "NO_EVIDENCIA_INCORPORACION": {
+      "titulo": "No prueba incorporación territorial",
+      "texto": "La presencia de una unidad en un corte no prueba por sí sola la incorporación del territorio al Estado."
+    },
+    "COMPARACION_SUPERFICIE_NO_VALIDADA": {
+      "titulo": "No comparar superficies entre cortes",
+      "texto": "El contorno es constante por construcción y el método conserva bordes entre censos; además cambian los criterios de las unidades. No se validó ninguna comparación de superficie entre cortes."
+    },
+    "SIMPLIFICACION_WEB": {
+      "titulo": "Geometría simplificada",
+      "texto": "Geometría simplificada para la web (intervalo de 500 m). No apta para mediciones ni análisis topológico. Las unidades pequeñas (sobre todo en Capital Federal) pueden diferir varios por ciento en superficie respecto del original."
+    },
+    "ID_NO_ESTABLE_ENTRE_CORTES": {
+      "titulo": "Identificadores",
+      "texto": "El código LINK_ no es un identificador estable entre cortes: dos departamentos pueden tener el mismo código en dos censos sin ser la misma entidad. Las correspondencias entre cortes son geométricas y documentadas aparte."
+    },
+    "UNIDADES_NOMINALES_1869": {
+      "titulo": "Unidades de tabulación muy extensas",
+      "texto": "En 1869 varias unidades son grandes polígonos únicos («Patagonia resto», «Chaco Austral», «Chaco Boreal», «La Pampa», «Misiones», «Colonia Chubut»). Son unidades de tabulación del censo, no territorios controlados."
+    },
+    "INSULAR_Y_ANTARTICO": {
+      "titulo": "Islas y sector antártico",
+      "texto": "El autor incluye las Islas Malvinas desde 1869 («reclamadas por la Argentina») y, desde 1947, las demás islas del Atlántico Sur y el Sector Antártico. No indica administración efectiva en esas fechas. El autor advierte que los datos censales sobre esos espacios son «muy difusos» y simplificó sus polígonos."
+    },
+    "POLIGONO_APROXIMADO_AUTOR": {
+      "titulo": "Polígonos aproximados por el autor",
+      "texto": "Algunas unidades fueron delimitadas de forma aproximada o artificial por el autor, sin que exista una cartografía de referencia."
+    },
+    "NOMBRE_INCIERTO_AUTOR": {
+      "titulo": "Nombre incierto",
+      "texto": "El nombre de una unidad conserva el signo de interrogación del original («San Bernardo?»)."
+    },
+    "UNIDAD_EXCLUIDA": {
+      "titulo": "Unidad sin geometría utilizable",
+      "texto": "Una unidad del original tiene geometría degenerada (casi colineal) y fue excluida de la capa; no se inventó ninguna geometría."
+    },
+    "CORRECCIONES_V2026": {
+      "titulo": "Versión 2026v2",
+      "texto": "Esta versión del autor corrige y completa el corte (ver notas de la versión). No es idéntica a la distribuida por espejos anteriores."
+    },
+    "CAPITAL_FEDERAL_SUBDIVISION": {
+      "titulo": "Subdivisiones de la Capital",
+      "texto": "La Capital Federal aparece dividida en secciones, circunscripciones, distritos escolares o comunas según el censo; estos criterios no son equivalentes entre sí."
+    }
+  },
+  "cortes": [
+    {
+      "year": 1869,
+      "periodId": "corte-1869",
+      "layerId": "division-censal-1869",
+      "file": "layers/1869.geojson",
+      "entities": 291,
+      "bytes": 699502,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: secciones.",
+      "tituloVisible": "Divisiones censales de 1869, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1869.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "UNIDADES_NOMINALES_1869",
+        "INSULAR_Y_ANTARTICO",
+        "POLIGONO_APROXIMADO_AUTOR"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1869-06150"
+        ],
+        "unidadesConDifAreaMayor5pct": 9,
+        "componentesMenoresPerdidos": {
+          "n": 67,
+          "area_total_km2": 17.95,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1895,
+      "periodId": "corte-1895",
+      "layerId": "division-censal-1895",
+      "file": "layers/1895.geojson",
+      "entities": 424,
+      "bytes": 859090,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: secciones.",
+      "tituloVisible": "Divisiones censales de 1895, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1895.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO",
+        "NOMBRE_INCIERTO_AUTOR"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1895-06150"
+        ],
+        "unidadesConDifAreaMayor5pct": 9,
+        "componentesMenoresPerdidos": {
+          "n": 67,
+          "area_total_km2": 17.95,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1914,
+      "periodId": "corte-1914",
+      "layerId": "division-censal-1914",
+      "file": "layers/1914.geojson",
+      "entities": 454,
+      "bytes": 889685,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: circunscripciones.",
+      "tituloVisible": "Divisiones censales de 1914, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1914.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1914-06150"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 68,
+          "area_total_km2": 17.987,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1947,
+      "periodId": "corte-1947",
+      "layerId": "division-censal-1947",
+      "file": "layers/1947.geojson",
+      "entities": 482,
+      "bytes": 1113274,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: secciones.",
+      "tituloVisible": "Divisiones censales de 1947, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1947_2026v2.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO",
+        "UNIDAD_EXCLUIDA",
+        "CORRECCIONES_V2026"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [
+          {
+            "tipo": "unidad_excluida_geometria_degenerada",
+            "idx_original": 478,
+            "LINK_": "54422",
+            "DEPTO": "Montecarlo",
+            "PROV_COD": "54",
+            "detalle": "El polígono original tiene 4 vértices y 0.000000 km² (casi colineales); no es representable. No se inventó ninguna geometría."
+          }
+        ],
+        "reparadas": [
+          "1947-06150"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 68,
+          "area_total_km2": 17.987,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1960,
+      "periodId": "corte-1960",
+      "layerId": "division-censal-1960",
+      "file": "layers/1960.geojson",
+      "entities": 508,
+      "bytes": 1130293,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
+      "tituloVisible": "Divisiones censales de 1960, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1960_2026v2.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO",
+        "POLIGONO_APROXIMADO_AUTOR",
+        "CORRECCIONES_V2026"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1960-06150",
+          "1960-22252",
+          "1960-22252"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 68,
+          "area_total_km2": 18.678,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1970,
+      "periodId": "corte-1970",
+      "layerId": "division-censal-1970",
+      "file": "layers/1970.geojson",
+      "entities": 508,
+      "bytes": 1131388,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
+      "tituloVisible": "Divisiones censales de 1970, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1970.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1970-06150",
+          "1970-22252",
+          "1970-22252"
+        ],
+        "unidadesConDifAreaMayor5pct": 4,
+        "componentesMenoresPerdidos": {
+          "n": 68,
+          "area_total_km2": 18.678,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1980,
+      "periodId": "corte-1980",
+      "layerId": "division-censal-1980",
+      "file": "layers/1980.geojson",
+      "entities": 519,
+      "bytes": 1140084,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
+      "tituloVisible": "Divisiones censales de 1980, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1980.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1980-06150",
+          "1980-22252",
+          "1980-22252"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 68,
+          "area_total_km2": 17.951,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 1991,
+      "periodId": "corte-1991",
+      "layerId": "division-censal-1991",
+      "file": "layers/1991.geojson",
+      "entities": 524,
+      "bytes": 1144194,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
+      "tituloVisible": "Divisiones censales de 1991, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_1991.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "1991-06875",
+          "1991-22077",
+          "1991-22077"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 67,
+          "area_total_km2": 17.95,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 2001,
+      "periodId": "corte-2001",
+      "layerId": "division-censal-2001",
+      "file": "layers/2001.geojson",
+      "entities": 533,
+      "bytes": 1151460,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
+      "tituloVisible": "Divisiones censales de 2001, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_2001.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "2001-06875",
+          "2001-22077",
+          "2001-22077"
+        ],
+        "unidadesConDifAreaMayor5pct": 5,
+        "componentesMenoresPerdidos": {
+          "n": 67,
+          "area_total_km2": 17.95,
+          "mayor_km2": 0.9632
+        }
+      }
+    },
+    {
+      "year": 2010,
+      "periodId": "corte-2010",
+      "layerId": "division-censal-2010",
+      "file": "layers/2010.geojson",
+      "entities": 527,
+      "bytes": 1149316,
+      "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: comunas.",
+      "tituloVisible": "Divisiones censales de 2010, reconstruidas retrospectivamente",
+      "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
+      "unidad": {
+        "campoNombre": "nombre",
+        "campoId": "id",
+        "campoProvinciaActual": "prov_nombre_actual",
+        "campoTipoCapital": "tipo_unidad"
+      },
+      "fuente": {
+        "id": "conicet-deptos-censales",
+        "titulo": "Base cartográfica de departamentos para los censos nacionales de la República Argentina (v. 2026v2)",
+        "autor": "Gonzalo M. Rodríguez (CEUR-CONICET)",
+        "url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+        "archivoOriginal": "Departamentos_2010.shp"
+      },
+      "licencia": {
+        "nombre": "CC BY 2.5 AR",
+        "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+        "atribucion": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados."
+      },
+      "advertencias": [
+        "RECONSTRUCCION_RETROSPECTIVA",
+        "ESTADISTICA_NO_JURISDICCION",
+        "NO_CONTROL_EFECTIVO",
+        "NO_TERRITORIO_INDIGENA",
+        "NO_FRONTERA_DE_EPOCA",
+        "NO_PROVINCIAS_HISTORICAS",
+        "NO_EVIDENCIA_INCORPORACION",
+        "COMPARACION_SUPERFICIE_NO_VALIDADA",
+        "SIMPLIFICACION_WEB",
+        "ID_NO_ESTABLE_ENTRE_CORTES",
+        "CAPITAL_FEDERAL_SUBDIVISION",
+        "INSULAR_Y_ANTARTICO"
+      ],
+      "limitacionesTecnicas": {
+        "excluidas": [],
+        "reparadas": [
+          "2010-06875",
+          "2010-22077",
+          "2010-22077"
+        ],
+        "unidadesConDifAreaMayor5pct": 3,
+        "componentesMenoresPerdidos": {
+          "n": 67,
+          "area_total_km2": 17.95,
+          "mayor_km2": 0.9632
+        }
+      }
+    }
+  ]
+}

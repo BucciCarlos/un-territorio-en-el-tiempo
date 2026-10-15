@@ -1,0 +1,698 @@
+/**
+ * Control de publicación (Fase 6P): separa la VISTA LOCAL DE REVISIÓN (todo el contenido provisional de `public/data`) de la
+ * COMPILACIÓN PÚBLICA, que incluye exclusivamente las unidades que el AUTOR aprobó, una por una, sobre su versión exacta.
+ *
+ * Principios (verificados por tests):
+ *  1. Nada se aprueba por inferencia: una unidad entra a la compilación pública solo si el registro de aprobaciones
+ *     (`content/aprobaciones.json`, escrito por una persona) la nombra con el SHA-256 de su contenido ACTUAL y los alcances completos.
+ *     Si el contenido cambia, el hash cambia y la aprobación deja de valer.
+ *  2. Aprobar al padre no aprueba a los hijos: escenas, acontecimientos, episodios hijos, símbolos, lecturas (por párrafo), puntos de cámara,
+ *     recursos y componentes cartográficos son unidades independientes.
+ *  3. Hay exclusiones que ningún registro puede levantar (p. ej. la escena excluida por 6L, los acontecimientos del grupo C, los retenidos,
+ *     el prototipo de manchas): no existe una versión aprobable de ellas.
+ *  4. Lo no aprobado NO se incluye en el bundle (no se oculta con CSS ni con controles): se compone un paquete nuevo solo con lo aprobado y
+ *     se comprueba, token por token, que nada de lo excluido aparece en ningún archivo.
+ *  5. Si no hay contenido autorizado suficiente, la compilación se BLOQUEA y se explica qué aprobaciones faltan. Nunca aprueba por su cuenta.
+ *
+ * Este módulo es puro (sin efectos): lee archivos y devuelve resultados. Quien escribe a disco es scripts/publish.mjs.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+
+/** JSON canónico (claves ordenadas): el mismo contenido da siempre el mismo hash. */
+export function canonical(value) {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    return `{${Object.keys(value).sort().filter((k) => value[k] !== undefined).map((k) => `${JSON.stringify(k)}:${canonical(value[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(value);
+}
+export const hashOf = (value) => sha256(canonical(value));
+
+/** Alcances que el autor debe dar por cada tipo de unidad (editorial, histórico, derechos, geográfico, publicación). */
+export const REQUIRED_SCOPES = {
+  scene: ['editorial', 'historico', 'derechos', 'publicacion'],
+  event: ['editorial', 'historico', 'derechos', 'publicacion'],
+  child: ['editorial', 'historico', 'derechos', 'publicacion'],
+  symbol: ['editorial', 'historico', 'derechos', 'publicacion'],
+  cultural: ['editorial', 'historico', 'derechos', 'publicacion'],
+  paragraph: ['editorial', 'historico', 'derechos', 'publicacion'],
+  point: ['geografico', 'derechos', 'publicacion'],
+  resource: ['editorial', 'historico', 'derechos', 'publicacion'],
+  component: ['geografico', 'derechos', 'publicacion'],
+};
+
+/** Archivos de la vista de revisión que JAMÁS viajan a la compilación pública, aprobados o no. */
+export const NEVER_PUBLIC_FILES = [
+  'narrative/areas-originarias.json', // prototipo interno de diseño, sin respaldo documental
+  'narrative/correcciones.json', // las correcciones 6L se funden en el texto de cada escena aprobada; el paquete de revisión no viaja
+  'editorial/README.json',
+];
+
+/** Componentes de datos que se aprueban enteros (con los archivos que los forman). */
+const COMPONENTS = {
+  'component:censos': {
+    title: 'Paquete de cortes censales 1869–2010 (periodos, capas, fuentes, metadatos y 10 GeoJSON)',
+    required: true,
+    match: (rel) => ['periods.json', 'layers.json', 'events.json', 'regions.json', 'sources.json'].includes(rel) || rel.startsWith('census/') || rel.startsWith('geo/censos/') || rel === 'geo/README.md',
+    rights: 'Gonzalo M. Rodríguez (CEUR-CONICET), CC BY 2.5 AR; geometrías simplificadas, fundidas y derivadas para la web (cambios declarados).',
+  },
+  'component:limites-actuales': {
+    title: 'Límites provinciales actuales de referencia (derivados de la base censal 2010)',
+    required: false,
+    match: (rel) => rel === 'geo/referencia/limites-provinciales-actuales.json',
+    rights: 'Derivado de la base censal 2010 (CC BY 2.5 AR); no son fronteras de época.',
+  },
+};
+
+export function walk(dir, base = dir) {
+  return readdirSync(dir).flatMap((n) => {
+    const p = join(dir, n);
+    return statSync(p).isDirectory() ? walk(p, base) : [relative(base, p).replaceAll('\\', '/')];
+  });
+}
+
+/** Carga el paquete de revisión (todo `public/data`). */
+export function loadReview(dataDir) {
+  const rels = walk(dataDir).sort();
+  const bytes = new Map(rels.map((r) => [r, readFileSync(join(dataDir, r))]));
+  const json = (rel) => (bytes.has(rel) ? JSON.parse(bytes.get(rel).toString('utf8')) : undefined);
+  return {
+    dataDir,
+    files: rels,
+    bytes,
+    json,
+    manifest: json('manifest.json'),
+    story: json('narrative/story.json'),
+    camera: json('narrative/camara.json'),
+    events: json('narrative/eventos.json'),
+    corrections: json('narrative/correcciones.json'),
+    areas: json('narrative/areas-originarias.json'),
+    resources: json('recursos/catalogo.json'),
+    ed: {
+      events: json('editorial/events.json') ?? [],
+      sources: json('editorial/sources.json') ?? [],
+      periods: json('editorial/periods.json') ?? [],
+      threads: json('editorial/threads.json') ?? [],
+      excluded: json('editorial/excluded.json'),
+    },
+  };
+}
+
+/** ¿La unidad es un hecho con texto propio? Para `kind` y `id` estables. */
+const unit = (id, kind, title, content, extra = {}) => ({
+  id,
+  kind,
+  title,
+  content,
+  sha256: hashOf(content),
+  deps: [],
+  denied: null,
+  /** Motivos por los que ESTA versión no se puede aprobar todavía (se corrigen en el contenido). */
+  problems: [],
+  /** Cosas que el autor debe reconocer expresamente en su aprobación (`reconoce`). */
+  acks: [],
+  /** Advertencias informativas para la revisión. */
+  warnings: [],
+  ...extra,
+});
+
+/** Rutas internas del repositorio: una fuente que solo se puede verificar con una «copia local» no es verificable públicamente. */
+const INTERNAL_PATH = /research\/|ampliacion-concurso|6O-fuentes/;
+const withPathCheck = (u) => {
+  if (INTERNAL_PATH.test(canonical(u.content))) u.problems.push('su contenido cita una ruta interna del repositorio (p. ej. una «copia local» de una fuente): no es verificable públicamente; hay que citar la fuente pública');
+  return u;
+};
+
+/**
+ * Inventario de unidades aprobables de la vista de revisión, con el hash de su contenido EFECTIVO (el que se vería en la compilación:
+ * texto de 6G con las correcciones de 6L ya aplicadas, fuentes resueltas, destino de cámara).
+ */
+export function buildInventory(review) {
+  const { story, camera, events, corrections, resources } = review;
+  const units = [];
+  const add = (u) => units.push(withPathCheck(u));
+  const srcOf = (ref) => events.fuentes[ref];
+  const resolveSources = (refs) => (refs ?? []).map((r) => ({ ref: r.ref ?? r, locators: r.locators ?? [], lectura: r.lectura ?? null, ficha: srcOf(r.ref ?? r) ?? null }));
+  const sourceProblems = (refs) => {
+    const out = [];
+    for (const r of refs ?? []) {
+      const k = r.ref ?? r;
+      const f = srcOf(k);
+      if (!f) out.push(`fuente sin ficha en el catálogo: ${k}`);
+      else if (f.malformed) out.push(`ficha de fuente con campos desalineados en el paquete de origen: ${k}`);
+      else if (f.missing) out.push(`fuente ausente del catálogo: ${k}`);
+    }
+    return out;
+  };
+
+  /* ── Escenas ── */
+  const chapterOf = new Map(story.chapters.map((c) => [c.id, c]));
+  const decisionsByScene = {};
+  for (const d of camera?.decisiones ?? []) if (d.bloqueaPublicacion && d.estado === 'pendiente') (decisionsByScene[d.escena] ??= []).push(d.id);
+  for (const s of story.scenes) {
+    const cor = corrections?.scenes?.[s.id];
+    const grupo = cor?.grupo ?? null;
+    const t = cor?.propuesto;
+    const eventKeys = (events.sceneEvents[s.id] ?? []).filter((k) => !corrections?.chips?.[k]?.excluded);
+    const ch = chapterOf.get(s.chapterId);
+    const content = {
+      id: s.id,
+      kind: s.kind,
+      chapter: { id: ch.id, order: ch.order, title: ch.title, period: ch.period },
+      periodId: s.periodId,
+      tier: s.tier,
+      parentSceneId: s.parentSceneId ?? null,
+      stepNumber: s.stepNumber ?? null,
+      text: grupo === 'C' ? null : { title: t?.title ?? s.title, date: t?.date ?? s.date, lead: t?.lead ?? s.lead, comprehension: t?.comprehension ?? s.comprehension, expand: t?.expand ?? s.expand, protagonists: t?.protagonists ?? s.protagonists, map: t?.map ?? s.map },
+      rights: s.rights,
+      eventKeys: grupo === 'C' ? [] : eventKeys,
+      readings: (events.lecturas ?? []).filter((l) => l.sceneIds.includes(s.id)).map((l) => l.id),
+      symbols: ['s07', 's08', 's09'].includes(s.id),
+      resources: (resources?.recursos ?? []).filter((r) => r.escenas.includes(s.id)).map((r) => r.id),
+      principalPoint: camera?.scenes?.[s.id]?.principal ?? null,
+      correccion6L: grupo ? { grupo, status: cor.status } : null,
+    };
+    const u = unit(`scene:${s.id}`, 'scene', t?.title ?? s.title, content, { sceneId: s.id, chapterId: s.chapterId });
+    if (grupo === 'C') u.denied = '6L la excluye de toda propuesta pública (grupo C): no existe una versión aprobable mientras persista su bloqueo.';
+    if (grupo === 'B') u.acks.push('6L:pendiente');
+    for (const d of decisionsByScene[s.id] ?? []) u.acks.push(`6I:${d}`);
+    if (grupo === 'B') u.warnings.push(`6L: borrador pendiente de revisión especializada — ${cor.problema ?? ''}`.trim());
+    if (s.kind === 'nested' && s.parentSceneId) u.deps.push(`scene:${s.parentSceneId}`);
+    add(u);
+  }
+
+  /* ── Acontecimientos (chips) y episodios hijos ── */
+  for (const [key, rec] of Object.entries(events.events)) {
+    const chip = corrections?.chips?.[key] ?? null;
+    const { review: _rv, children, ...bare } = rec;
+    const ficha = rec.editorialId ? review.ed.events.find((e) => e.id === rec.editorialId) ?? null : null;
+    const fichaSources = ficha ? review.ed.sources.filter((s) => [...(ficha.sourceIds ?? []), ficha.editorial?.fuentePrincipal?.sourceId, ...(ficha.editorial?.fuentes ?? []).map((f) => f.sourceId)].includes(s.id)) : [];
+    const content = { record: bare, correccion6L: chip, sources: resolveSources(rec.sources), ficha, fichaSources };
+    const u = unit(`event:${key}`, 'event', rec.title, content, { pkg: rec.pkg, state: rec.state });
+    if (rec.retained) u.denied = 'Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.';
+    if (chip?.excluded) u.denied = `6L (grupo ${chip.grupo}) lo mantiene fuera de la propuesta pública.`;
+    u.problems.push(...sourceProblems(rec.sources));
+    if (chip?.grupo === 'B') u.acks.push('6L:pendiente');
+    if (rec.state === 'condicionado') u.acks.push('estado:condicionado');
+    if (rec.agregadoPorFecha) u.warnings.push('Agregado a la escena por una regla de fecha (no lo eligió 6G): la fecha no demuestra adecuación editorial.');
+    if (rec.state !== 'ficha_5d') u.warnings.push(`Estado de certeza de la investigación: «${rec.state}» (no es una aprobación).`);
+    add(u);
+    for (const c of children ?? []) {
+      const cu = unit(`child:${key}:${c.id}`, 'child', c.title, { parent: key, child: c, sources: resolveSources(c.sources) }, { parentKey: key });
+      cu.deps.push(`event:${key}`);
+      cu.problems.push(...sourceProblems(c.sources));
+      if (c.state === 'condicionado') cu.acks.push('estado:condicionado');
+      add(cu);
+    }
+  }
+
+  /* ── Símbolos, capa «Campeones del mundo» y lecturas ── */
+  for (const s of events.simbolos ?? []) {
+    const refs = [...new Set((s.hitos ?? []).flatMap((h) => h.fuentes ?? []))];
+    const u = unit(`symbol:${s.id}`, 'symbol', s.nombre, { symbol: s, sources: resolveSources(refs) });
+    u.problems.push(...sourceProblems(refs));
+    if ((s.representaciones ?? []).some((r) => r.imagenDisponible !== false)) u.problems.push('declara una imagen disponible: sin derechos verificados no se publica');
+    add(u);
+  }
+  for (const e of events.cultural?.eventos ?? []) {
+    const u = unit(`cultural:${e.key}`, 'cultural', e.title, { record: (({ review: _r, ...r }) => r)(e), sources: resolveSources(e.sources) });
+    u.problems.push(...sourceProblems(e.sources));
+    add(u);
+  }
+  for (const l of events.lecturas ?? []) {
+    for (const p of l.paragraphs) {
+      const refs = (p.sources ?? []).map((r) => r.ref ?? r);
+      const u = unit(`paragraph:${l.id}:${p.id}`, 'paragraph', `${l.title} (${p.id})`, { reading: { id: l.id, title: l.title }, paragraph: p, sources: resolveSources(p.sources) }, { readingId: l.id });
+      u.problems.push(...sourceProblems(p.sources));
+      if (p.state === 'condicionado') u.acks.push('estado:condicionado');
+      add(u);
+    }
+  }
+
+  /* ── Puntos de cámara (6I) ── */
+  for (const [id, p] of Object.entries(camera?.points ?? {})) {
+    const u = unit(`point:${id}`, 'point', p.name, p, { clase: p.clase });
+    u.warnings.push(`Clase ${p.clase}: ${p.clase === 'referencia_contextual' ? 'ciudad o topónimo ACTUAL, no el emplazamiento histórico' : p.clase === 'region_aproximada' ? 'región aproximada, sin límites' : 'sitio comprobado (punto representativo)'}; error ${p.errorMetros ?? 'no certificado'}.`);
+    add(u);
+  }
+
+  /* ── Recursos históricos (6O) ── */
+  for (const r of resources?.recursos ?? []) {
+    const u = unit(`resource:${r.id}`, 'resource', r.titulo, (({ review: _r, ...x }) => x)(r));
+    if (!['A', 'B'].includes(r.clase6O)) u.denied = 'Recurso de clase C/D de 6O: no es material publicable.';
+    if (r.tipo === 'facsimil' && r.archivo) u.fileOf = { path: `recursos/${r.archivo.path}`, sha256: r.archivo.sha256 };
+    u.warnings.push(`6O: clase ${r.clase6O} = vía de trabajo de investigación, no una aprobación. ${r.derechos.alcance}`);
+    add(u);
+  }
+
+  /* ── Componentes cartográficos (todo o nada, por hash de sus archivos) ── */
+  for (const [id, c] of Object.entries(COMPONENTS)) {
+    const files = review.files.filter((r) => c.match(r)).map((r) => ({ path: r, sha256: sha256(review.bytes.get(r)) }));
+    const u = unit(id, 'component', c.title, { files, rights: c.rights }, { required: c.required, componentFiles: files.map((f) => f.path) });
+    u.warnings.push(`Derechos: ${c.rights}`);
+    add(u);
+  }
+
+  const byId = new Map(units.map((u) => [u.id, u]));
+  return { units, byId };
+}
+
+/** Lee y valida la FORMA del registro de aprobaciones (no decide nada). */
+export function parseLedger(text) {
+  const issues = [];
+  let ledger;
+  try {
+    ledger = JSON.parse(text);
+  } catch {
+    return { ledger: { aprobaciones: [], declaracionPublica: '' }, issues: ['El registro de aprobaciones no es JSON válido.'] };
+  }
+  if (!Array.isArray(ledger.aprobaciones)) issues.push('El registro de aprobaciones debe tener una lista «aprobaciones».');
+  return { ledger: { declaracionPublica: '', ...ledger, aprobaciones: Array.isArray(ledger.aprobaciones) ? ledger.aprobaciones : [] }, issues };
+}
+
+export const MIN_REQUIREMENTS = [
+  { id: 'component:censos', text: 'Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse).' },
+];
+
+/**
+ * Evalúa el registro de aprobaciones contra el inventario ACTUAL. Devuelve qué unidades se aprueban, cuáles se rechazan (con el motivo) y
+ * qué falta para poder compilar. No modifica nada.
+ */
+export function evaluate(inventory, ledger) {
+  const approved = new Map();
+  const rejected = [];
+  const unknown = [];
+  const seen = new Set();
+  for (const a of ledger.aprobaciones) {
+    const id = a?.unidad;
+    const u = inventory.byId.get(id);
+    if (!u) { unknown.push({ id: String(id), reason: 'la unidad no existe en el contenido actual' }); continue; }
+    if (seen.has(id)) { rejected.push({ id, reason: 'aprobación repetida' }); continue; }
+    seen.add(id);
+    const why = [];
+    if (u.denied) why.push(`exclusión vigente: ${u.denied}`);
+    if (a.sha256 !== u.sha256) why.push(`la versión aprobada (${String(a.sha256).slice(0, 12)}…) no es la actual (${u.sha256.slice(0, 12)}…): el contenido cambió y hay que revisarlo de nuevo`);
+    const scopes = a.alcance ?? {};
+    const missing = REQUIRED_SCOPES[u.kind].filter((s) => scopes[s] !== true);
+    if (missing.length) why.push(`alcance incompleto: falta ${missing.join(', ')}`);
+    if (!String(a.aprobadoPor ?? '').trim() || !/^\d{4}-\d{2}-\d{2}/.test(String(a.fecha ?? ''))) why.push('falta quién aprueba (aprobadoPor) o la fecha (AAAA-MM-DD)');
+    const ack = new Set(a.reconoce ?? []);
+    const unacked = u.acks.filter((t) => !ack.has(t));
+    if (unacked.length) why.push(`falta reconocer expresamente: ${unacked.join(', ')}`);
+    for (const p of u.problems) why.push(`problema pendiente en el contenido: ${p}`);
+    if (why.length) rejected.push({ id, reason: why.join('; ') });
+    else approved.set(id, a);
+  }
+  // Dependencias: una unidad aprobada cuya dependencia no está aprobada NO entra (queda fuera, y se informa)
+  const dropped = [];
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const id of [...approved.keys()]) {
+      const bad = inventory.byId.get(id).deps.filter((d) => !approved.has(d));
+      if (bad.length) { approved.delete(id); dropped.push({ id, reason: `depende de ${bad.join(', ')}, que no está aprobada` }); changed = true; }
+    }
+  }
+  const blockers = [];
+  if (!ledger.aprobaciones.length) blockers.push('El registro de aprobaciones está vacío: el autor no aprobó ninguna unidad.');
+  for (const r of rejected) blockers.push(`Aprobación rechazada — ${r.id}: ${r.reason}.`);
+  for (const r of unknown) blockers.push(`Aprobación de una unidad inexistente — ${r.id}: ${r.reason}.`);
+  for (const r of dropped) blockers.push(`Aprobación sin efecto — ${r.id}: ${r.reason}.`);
+  for (const m of MIN_REQUIREMENTS) if (!approved.has(m.id)) blockers.push(`Falta: ${m.text}`);
+  const scenes = [...approved.keys()].filter((i) => i.startsWith('scene:'));
+  if (scenes.length === 0) blockers.push('Falta: aprobar al menos una escena (unidad «scene:<id>»), con sus alcances completos y los reconocimientos que pida.');
+  if (!String(ledger.declaracionPublica ?? '').trim()) blockers.push('Falta: la «declaracionPublica» del autor (el texto de alcance que acompaña a la compilación pública).');
+  return { approved, rejected, unknown, dropped, blockers, ok: blockers.length === 0 };
+}
+
+/* ───────────────────────── Composición del paquete público ───────────────────────── */
+
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const stable = (o) => JSON.stringify(o, null, 2) + '\n';
+const APPROVED_REVIEW = { editorial: 'approved', historical: 'approved', rights: 'approved', publication: 'approved' };
+
+/**
+ * Arma, EN MEMORIA, los archivos de la compilación pública a partir de las unidades aprobadas. Todo lo demás no existe en el resultado.
+ * `files`: Map ruta → Buffer. Rutas relativas a la carpeta de datos (`data/`).
+ */
+export function compose(review, inventory, evaluation, ledger, opts = {}) {
+  const A = evaluation.approved;
+  const has = (id) => A.has(id);
+  const files = new Map();
+  const put = (rel, obj) => files.set(rel, Buffer.from(stable(obj)));
+  const now = opts.generatedOn ?? new Date().toISOString().slice(0, 10);
+  const approval = (id) => ({ sha256: inventory.byId.get(id).sha256, fecha: String(A.get(id).fecha).slice(0, 10) });
+
+  // 1) Componentes (archivos verbatim, con su hash ya aprobado)
+  const componentsIncluded = [];
+  for (const id of Object.keys(COMPONENTS)) {
+    if (!has(id)) continue;
+    componentsIncluded.push(id);
+    for (const rel of inventory.byId.get(id).componentFiles) files.set(rel, review.bytes.get(rel));
+  }
+
+  // 2) Puntos, escenas, acontecimientos
+  const sceneIds = [...A.keys()].filter((i) => i.startsWith('scene:')).map((i) => i.slice(6));
+  const sceneSet = new Set(sceneIds);
+  const pointIds = new Set([...A.keys()].filter((i) => i.startsWith('point:')).map((i) => i.slice(6)));
+  const eventKeys = new Set([...A.keys()].filter((i) => i.startsWith('event:')).map((i) => i.slice(6)));
+  const source = review.story;
+
+  const orderedScenes = source.scenes.filter((s) => sceneSet.has(s.id));
+  const chapterIds = [...new Set(orderedScenes.map((s) => s.chapterId))];
+  const chapters = source.chapters.filter((c) => chapterIds.includes(c.id)).map((c, i) => ({
+    id: c.id,
+    order: i + 1,
+    toneOrder: c.order,
+    title: c.title,
+    period: c.period,
+    sceneIds: c.sceneIds.filter((id) => sceneSet.has(id)),
+  }));
+  const publicScenes = orderedScenes.map((s) => {
+    const u = inventory.byId.get(`scene:${s.id}`).content;
+    return {
+      id: s.id,
+      kind: u.kind,
+      chapterId: s.chapterId,
+      periodId: s.periodId,
+      tier: s.tier,
+      title: u.text.title,
+      date: u.text.date,
+      lead: u.text.lead,
+      comprehension: u.text.comprehension,
+      expand: u.text.expand,
+      protagonists: u.text.protagonists,
+      map: u.text.map,
+      rights: '', // la nota de derechos de 6G es una observación interna de revisión: no se publica (los derechos viajan en fuentes, recursos y atribuciones)
+      review: { ...APPROVED_REVIEW },
+      hechos: [],
+      ...(u.parentSceneId ? { parentSceneId: u.parentSceneId } : {}),
+      ...(u.stepNumber ? { stepNumber: u.stepNumber } : {}),
+      approval: approval(`scene:${s.id}`),
+    };
+  });
+  const masters = publicScenes.filter((s) => s.kind === 'master').length;
+  put('narrative/story.json', {
+    schemaVersion: 1,
+    status: 'compilacion_publica',
+    publicationApproved: true,
+    publicationEligible: true,
+    asOf: now,
+    note: 'Compilación pública: contiene solo las escenas aprobadas por el autor.',
+    source: 'compilacion_publica',
+    counts: { chapters: chapters.length, masterScenes: masters, nestedScenes: publicScenes.length - masters, hechosReferidos: 0 },
+    design: { mapRule: source.design.mapRule, contemporaryReferenceRule: source.design.contemporaryReferenceRule },
+    globalGates: { requiredHumanReviews: [] },
+    optionalLayers: [],
+    chapters,
+    sequence: publicScenes.map((s) => s.id),
+    scenes: publicScenes,
+  });
+
+  // Cámara: solo puntos aprobados; la escena conserva su destino únicamente si su punto principal está aprobado (si no, vista general)
+  if (pointIds.size > 0) {
+    const points = {};
+    for (const id of pointIds) points[id] = clone(review.camera.points[id]);
+    const scenes = {};
+    for (const id of sceneIds) {
+      const g = review.camera.scenes[id];
+      if (!g || !g.principal || !pointIds.has(g.principal)) continue;
+      const { instruccion: _i, eventosSinCoordenada: _e, ...rest } = g;
+      scenes[id] = { ...rest, candidatos: g.candidatos.filter((p) => pointIds.has(p)), conjunto: (g.conjunto ?? []).filter((p) => pointIds.has(p)) };
+    }
+    put('narrative/camara.json', {
+      schemaVersion: 1,
+      status: 'compilacion_publica',
+      publicable: true,
+      publicationApproved: true,
+      note: 'Destinos de cámara aprobados por el autor.',
+      source: 'compilacion_publica',
+      counts: { scenes: Object.keys(scenes).length, points: pointIds.size, decisionesPendientes: 0, scenesByClass: {} },
+      inputsSha256: {},
+      points,
+      scenes,
+      anomaliasCsv6C: [],
+      decisiones: [],
+    });
+  }
+
+  // Acontecimientos
+  const usedSources = new Set();
+  const keepSources = (refs) => (refs ?? []).filter((r) => { usedSources.add(r.ref ?? r); return true; });
+  const pubEvents = {};
+  const edSourceEntries = {};
+  for (const key of eventKeys) {
+    const u = inventory.byId.get(`event:${key}`);
+    const rec = clone(u.content.record);
+    const chip = u.content.correccion6L;
+    if (chip?.date) rec.date = chip.date;
+    if (chip?.summary) rec.summary = chip.summary;
+    if (chip?.reserva) rec.reservas = [...(rec.reservas ?? []), chip.reserva];
+    if (rec.editorialId) {
+      // Acontecimiento con ficha 5D: se publica como un acontecimiento común (relato, contexto, reservas y fuentes), sin la maquinaria
+      // de revisión de 5D (estados «en revisión», «qué falta», relato por período), que no es contenido aprobado.
+      const f = u.content.ficha;
+      rec.summary = chip?.summary ?? f.summary;
+      rec.context = f.editorial.explicacionAmpliada;
+      rec.reservas = [...(rec.reservas ?? []), f.uncertainty?.note, f.editorial.queNoPermiteConcluir, chip?.reserva].filter(Boolean);
+      const links = [f.editorial.fuentePrincipal, ...f.editorial.fuentes.map((x) => ({ sourceId: x.sourceId, locator: x.locator }))];
+      const seenSrc = new Set();
+      rec.sources = [];
+      for (const l of links) {
+        if (seenSrc.has(l.sourceId)) continue;
+        seenSrc.add(l.sourceId);
+        const src = u.content.fichaSources.find((x) => x.id === l.sourceId);
+        if (!src) continue;
+        edSourceEntries[`5D:${src.id}`] = { title: src.title, author: src.author ?? '', url: src.url ?? '', lectura: null, licencia: src.license?.name ?? '', cautela: src.note ?? '' };
+        rec.sources.push({ ref: `5D:${src.id}`, locators: l.locator ? [l.locator] : [], lectura: null });
+      }
+      delete rec.editorialId;
+    } else rec.sources = keepSources(rec.sources);
+    if (rec.reservas && rec.reservas.length === 0) delete rec.reservas;
+    if (rec.cobertura) rec.cobertura = { ...rec.cobertura, localizaciones: (rec.cobertura.localizaciones ?? []).filter((p) => pointIds.has(p)) };
+    const kids = [...A.keys()].filter((i) => i.startsWith(`child:${key}:`)).map((i) => inventory.byId.get(i).content.child);
+    if (kids.length) rec.children = kids.map((c) => ({ ...clone(c), sources: keepSources(c.sources) }));
+    rec.review = { ...APPROVED_REVIEW };
+    rec.approval = approval(`event:${key}`);
+    pubEvents[key] = rec;
+  }
+  const sceneEvents = {};
+  for (const id of sceneIds) {
+    const keys = (inventory.byId.get(`scene:${id}`).content.eventKeys ?? []).filter((k) => eventKeys.has(k));
+    if (keys.length) sceneEvents[id] = keys;
+  }
+  const simbolos = [...A.keys()].filter((i) => i.startsWith('symbol:')).map((i) => {
+    const s = clone(inventory.byId.get(i).content.symbol);
+    for (const h of s.hitos) for (const f of h.fuentes) usedSources.add(f);
+    s.approval = approval(i);
+    return s;
+  });
+  const culturalEvents = [...A.keys()].filter((i) => i.startsWith('cultural:')).map((i) => {
+    const r = clone(inventory.byId.get(i).content.record);
+    r.sources = keepSources(r.sources);
+    r.review = { ...APPROVED_REVIEW };
+    r.approval = approval(i);
+    return r;
+  });
+  const lecturas = [];
+  for (const l of review.events.lecturas ?? []) {
+    const ps = l.paragraphs.filter((p) => has(`paragraph:${l.id}:${p.id}`)).map((p) => ({ ...clone(p), sources: keepSources(p.sources), approval: approval(`paragraph:${l.id}:${p.id}`) }));
+    const scenesOfReading = l.sceneIds.filter((sc) => sceneSet.has(sc));
+    if (ps.length && scenesOfReading.length) lecturas.push({ id: l.id, title: l.title, sceneIds: scenesOfReading, eventIds: [], paragraphs: ps });
+  }
+  const fuentes = {};
+  for (const ref of [...usedSources].sort()) if (review.events.fuentes[ref]) fuentes[ref] = clone(review.events.fuentes[ref]);
+  Object.assign(fuentes, edSourceEntries);
+  put('narrative/eventos.json', {
+    schemaVersion: 1,
+    status: 'compilacion_publica',
+    publicable: true,
+    publicationApproved: true,
+    note: 'Acontecimientos aprobados por el autor.',
+    inputsSha256: {},
+    counts: { events: Object.keys(pubEvents).length, fromPackage: {}, battleExpansions: 0, malvinasAgregados: 0, symbols: simbolos.length, cultural: culturalEvents.length, lecturas: lecturas.length, sources: Object.keys(fuentes).length },
+    sourceCatalogsMalformed: {},
+    events: pubEvents,
+    sceneEvents,
+    simbolos,
+    symbolPlacement: [],
+    cultural: { id: 'campeones-del-mundo', label: 'Campeones del mundo', defaultEnabled: false, contexto: review.events.cultural.contexto, presentacion: '', eventos: culturalEvents },
+    lecturas,
+    fuentes,
+  });
+
+  // Paquete editorial: la compilación pública no usa la maquinaria editorial de 5D (relato por período, hilos, retenidos): va vacío.
+  put('editorial/events.json', []);
+  put('editorial/sources.json', []);
+  put('editorial/periods.json', []);
+  put('editorial/threads.json', []);
+  put('editorial/excluded.json', { note: '', conditioned: [], excludedCandidates: [] });
+
+  // Recursos aprobados (catálogo filtrado + archivos)
+  const resIds = [...A.keys()].filter((i) => i.startsWith('resource:')).map((i) => i.slice(9));
+  if (resIds.length) {
+    const recursos = resIds.map((id) => {
+      const u = inventory.byId.get(`resource:${id}`);
+      const { origen6O: _o, clase6O: _c, revisionPendiente: _rp, ...r } = clone(u.content);
+      return { ...r, escenas: r.escenas.filter((e) => sceneSet.has(e)), review: { ...APPROVED_REVIEW }, approval: approval(`resource:${id}`) };
+    });
+    put('recursos/catalogo.json', { schemaVersion: 1, status: 'compilacion_publica', publicable: true, publicationApproved: true, recursos });
+    for (const id of resIds) {
+      const f = inventory.byId.get(`resource:${id}`).fileOf;
+      if (f) files.set(f.path, review.bytes.get(f.path));
+    }
+  }
+
+  // Registro de la compilación: qué se aprobó (sin nombres de personas) y qué no
+  const record = {
+    schemaVersion: 1,
+    generatedOn: now,
+    ledgerSha256: sha256(canonical(ledger)),
+    units: [...A.keys()].sort().map((id) => ({ id, kind: inventory.byId.get(id).kind, sha256: inventory.byId.get(id).sha256, fecha: String(A.get(id).fecha).slice(0, 10) })),
+    counts: { aprobadas: A.size, escenas: sceneIds.length, acontecimientos: eventKeys.size },
+  };
+  put('publicacion.json', record);
+
+  // Manifiesto público
+  const base = review.manifest;
+  const fileMap = {
+    periods: 'periods.json', layers: 'layers.json', events: 'events.json', regions: 'regions.json', sources: 'sources.json',
+    census: { viewerMetadata: 'census/viewer-metadata.json', integrity: 'census/integrity.json', sync: 'census/SYNC.json' },
+    editorial: { events: 'editorial/events.json', periods: 'editorial/periods.json', sources: 'editorial/sources.json', excluded: 'editorial/excluded.json', threads: 'editorial/threads.json' },
+    narrative: 'narrative/story.json',
+    ...(files.has('narrative/camara.json') ? { narrativeCamera: 'narrative/camara.json' } : {}),
+    narrativeEvents: 'narrative/eventos.json',
+    ...(files.has('recursos/catalogo.json') ? { resources: 'recursos/catalogo.json' } : {}),
+    ...(files.has('geo/referencia/limites-provinciales-actuales.json') ? { provincialReference: 'geo/referencia/limites-provinciales-actuales.json' } : {}),
+  };
+  put('manifest.json', {
+    schemaVersion: 1,
+    build: 'public',
+    publication: { generatedOn: now, units: A.size, record: 'publicacion.json' },
+    completeness: base.completeness,
+    statement: String(ledger.declaracionPublica).trim(),
+    generatedOn: now,
+    files: fileMap,
+  });
+  return { files, record, componentsIncluded };
+}
+
+/* ───────────────────────── Verificación: nada no aprobado viaja ───────────────────────── */
+
+/** Marcadores de «contenido de revisión» que no pueden aparecer en ningún archivo generado de la compilación pública. */
+export const REVIEW_MARKERS = [
+  /"publicable"\s*:\s*false/,
+  /"publicationApproved"\s*:\s*false/,
+  /"publicationEligible"\s*:\s*false/,
+  /"not_approved"/,
+  /"pending"/,
+  /propuesta_en_revision_humana/,
+  /candidato_en_revision/,
+  /recursos_en_revision_local/,
+  /correcciones_propuestas_en_revision/,
+  /areas-originarias/,
+  /prototipo_interno/,
+  /correcciones\.json/,
+  /research\/|ampliacion-concurso|6O-fuentes/,
+  /"decisiones"\s*:\s*\[\s*\{/,
+  /"instruccion"\s*:/,
+  /hitos-culturales/,
+];
+
+/** Texto «distintivo» de una unidad NO aprobada: ninguno de estos tokens puede aparecer en el bundle. */
+function tokensOf(u) {
+  const t = [];
+  const q = (s) => JSON.stringify(String(s)).slice(1, -1);
+  if (u.kind === 'scene') t.push(`"${u.sceneId}"`);
+  if (u.kind === 'event') t.push(`"${u.id.slice(6)}"`);
+  if (u.kind === 'child') t.push(`"${u.id.split(':').slice(2).join(':')}"`);
+  if (u.kind === 'symbol') t.push(`"${u.id.slice(7)}"`);
+  if (u.kind === 'cultural') t.push(`"${u.id.slice(9)}"`);
+  if (u.kind === 'paragraph') t.push(`"${u.id.split(':')[2]}"`);
+  if (u.kind === 'resource') t.push(`"${u.id.slice(9)}"`);
+  // El título propio de la unidad, como propiedad de SU registro (`"title": "…"` o `"nombre": "…"`): un título citado dentro de otro texto, o el
+  // nombre de una fuente homónima, no es una fuga
+  if (u.title && String(u.title).length >= 14) {
+    const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (['scene', 'event', 'child', 'resource', 'cultural'].includes(u.kind)) t.push(new RegExp(`"${u.kind === 'resource' ? 'titulo' : 'title'}"\\s*:\\s*"${esc(q(u.title))}"`));
+    if (u.kind === 'symbol') t.push(new RegExp(`"nombre"\\s*:\\s*"${esc(q(u.title))}"`));
+  }
+  return t;
+}
+
+/**
+ * Busca fugas en los archivos generados (no en los componentes verbatim): ids o títulos de unidades no aprobadas, marcadores de revisión,
+ * archivos prohibidos y recursos sin aprobación. Devuelve la lista de problemas (vacía = limpio).
+ */
+export function scanLeaks(files, inventory, evaluation, review) {
+  const out = [];
+  const generated = [...files.entries()].filter(([rel]) => /\.(json|md|txt)$/i.test(rel) && !inventory.units.some((u) => u.componentFiles?.includes(rel)));
+  for (const rel of NEVER_PUBLIC_FILES) if (files.has(rel)) out.push(`archivo que nunca viaja a la compilación pública: ${rel}`);
+  for (const rel of files.keys()) {
+    if (/^(docs|research|content)\//.test(rel) || /\.(md|csv)$/i.test(rel) && rel !== 'geo/README.md') out.push(`archivo no permitido: ${rel}`);
+    if (rel.startsWith('recursos/') && rel !== 'recursos/catalogo.json') {
+      const owner = inventory.units.find((u) => u.fileOf?.path === rel);
+      if (!owner || !evaluation.approved.has(owner.id)) out.push(`archivo de recurso sin aprobación: ${rel}`);
+    }
+  }
+  const textOf = new Map(generated.map(([rel, buf]) => [rel, buf.toString('utf8')]));
+  for (const [rel, txt] of textOf) {
+    for (const re of REVIEW_MARKERS) if (re.test(txt)) out.push(`${rel}: marcador de contenido de revisión ${re}`);
+  }
+  for (const u of inventory.units) {
+    if (u.kind === 'component' || evaluation.approved.has(u.id)) continue;
+    for (const tok of tokensOf(u)) {
+      // Un id corto («s11») también es sub-cadena de ids aprobados distintos; se busca como valor/clave JSON exacto
+      for (const [rel, txt] of textOf) if (typeof tok === 'string' ? txt.includes(tok) : tok.test(txt)) out.push(`${rel}: aparece «${typeof tok === 'string' ? tok : u.title}» de la unidad no aprobada ${u.id}`);
+    }
+  }
+  // Puntos de cámara: se comprueban por POSICIÓN (claves y listas de referencias), porque sus ids son palabras comunes («argentina», «malvinas»)
+  const approvedPoints = new Set([...evaluation.approved.keys()].filter((i) => i.startsWith('point:')).map((i) => i.slice(6)));
+  const used = [];
+  const cam = textOf.get('narrative/camara.json');
+  if (cam) {
+    const g = JSON.parse(cam);
+    used.push(...Object.keys(g.points ?? {}));
+    for (const s of Object.values(g.scenes ?? {})) used.push(s.principal, ...(s.candidatos ?? []), ...(s.conjunto ?? []));
+  }
+  const evs = textOf.get('narrative/eventos.json');
+  if (evs) for (const e of Object.values(JSON.parse(evs).events ?? {})) used.push(...(e.cobertura?.localizaciones ?? []));
+  for (const p of used.filter(Boolean)) if (!approvedPoints.has(p)) out.push(`aparece el punto de cámara no aprobado point:${p}`);
+  for (const [rel, txt] of textOf) {
+    if (/\.json$/.test(rel)) {
+      try { JSON.parse(txt); } catch { out.push(`${rel}: JSON inválido`); }
+    }
+  }
+  return out;
+}
+
+/** Resumen legible (texto plano) del resultado de la evaluación: qué falta y qué se aprobó. */
+export function describe(inventory, evaluation, ledger) {
+  const byKind = {};
+  for (const u of inventory.units) {
+    const k = (byKind[u.kind] ??= { total: 0, approved: 0, denied: 0, problems: 0 });
+    k.total++;
+    if (evaluation.approved.has(u.id)) k.approved++;
+    if (u.denied) k.denied++;
+    if (u.problems.length) k.problems++;
+  }
+  const lines = [];
+  lines.push('Unidades por tipo (aprobadas / total · excluidas sin remedio · con problemas pendientes):');
+  for (const [k, v] of Object.entries(byKind)) lines.push(`  ${k.padEnd(10)} ${String(v.approved).padStart(3)} / ${String(v.total).padEnd(3)} · ${v.denied} excluidas · ${v.problems} con problemas`);
+  lines.push('');
+  lines.push(evaluation.ok ? 'La compilación pública PUEDE generarse con las aprobaciones registradas.' : 'La compilación pública está BLOQUEADA. Qué falta:');
+  for (const b of evaluation.blockers) lines.push(`  - ${b}`);
+  if (!ledger.aprobaciones.length) lines.push('  (Este mecanismo nunca aprueba por su cuenta: las aprobaciones las escribe el autor en content/aprobaciones.json, por unidad y sobre su versión exacta.)');
+  return lines.join('\n');
+}
+
+export const defaultPaths = (root) => ({
+  data: join(root, 'public', 'data'),
+  ledger: join(root, 'content', 'aprobaciones.json'),
+});
+
+export const readLedgerFile = (path) => (existsSync(path) ? parseLedger(readFileSync(path, 'utf8')) : { ledger: { aprobaciones: [], declaracionPublica: '' }, issues: [`No existe el registro de aprobaciones: ${path}`] });

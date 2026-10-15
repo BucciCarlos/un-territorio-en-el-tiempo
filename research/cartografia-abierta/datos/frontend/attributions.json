@@ -1,0 +1,24 @@
+{
+  "ceur": {
+    "author": "Gonzalo Martín Rodríguez",
+    "publisher": "CEUR-CONICET",
+    "publication_year": 2022,
+    "version": "2026v2",
+    "title": "Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2010",
+    "source_url": "https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867",
+    "license_id": "CC-BY-2.5-AR",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "changes": "SHP a GeoJSON, decodificación UTF-8 estricta, orientación de anillos, IDs técnicos, tres reparaciones topológicas documentadas y gzip. Sin simplificación ni recorte.",
+    "notice": "Reconstrucción censal aproximada y no oficial. No representa control territorial efectivo, fronteras internacionales históricas ni territorios indígenas. Los códigos provinciales refieren a provincias actuales; los códigos no establecen continuidad entre censos."
+  },
+  "natural-earth": {
+    "author": "Natural Earth",
+    "version": "5.1.1",
+    "title": "Admin 0 countries, 1:50m",
+    "source_url": "https://naturalearth.s3.amazonaws.com/50m_cultural/ne_50m_admin_0_countries.zip",
+    "license_id": "public-domain",
+    "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "changes": "Selección regional de siete entidades, conversión a GeoJSON, orientación de anillos y gzip.",
+    "notice": "Referencia actual de escala 1:50 millones y criterio de facto. No es una frontera histórica ni cartografía oficial argentina."
+  }
+}

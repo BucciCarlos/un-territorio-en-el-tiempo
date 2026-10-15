@@ -1,0 +1,122 @@
+[
+  {
+    "file": "originales/ign-provincia-2026-10-14.geojson",
+    "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Aprovincia&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "final_url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Aprovincia&outputFormat=application%2Fjson&srsName=EPSG%3A4326",
+    "status": 200,
+    "retrieved_at": "2026-10-14T16:56:14.887055+00:00",
+    "bytes": 111718447,
+    "sha256": "12fbcb54ff4f06a025d557683bac3415b8f5cfad8aba9939c3a820d3928acf7f",
+    "headers": {
+      "Server": "nginx",
+      "Date": "Wed, 14 Oct 2026 16:56:13 GMT",
+      "Content-Type": "application/json;charset=UTF-8",
+      "Transfer-Encoding": "chunked",
+      "Connection": "close",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "SAMEORIGIN",
+      "Content-Disposition": "inline; filename=provincia.json",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, HEAD, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Origin, Accept, Content-Type, Authorization, X-Requested-With, Range",
+      "Access-Control-Expose-Headers": "ETag, Content-Disposition, Content-Range",
+      "Access-Control-Max-Age": "86400",
+      "Timing-Allow-Origin": "*"
+    }
+  },
+  {
+    "file": "evidencia/indec-departamentos.html",
+    "url": "https://geonode.indec.gob.ar/layers/geonode_data:geonode:departamentos",
+    "final_url": "https://geonode.indec.gob.ar/layers/geonode_data:geonode:departamentos",
+    "status": 200,
+    "retrieved_at": "2026-10-14T16:56:14.888343+00:00",
+    "bytes": 113967,
+    "sha256": "555b5b64be4ef717950c8672f537bd4f790d9cf32c05dcc3d413d2b1df2fca64",
+    "headers": {
+      "Server": "XXXXXXXXXXXXX",
+      "Date": "Wed, 14 Oct 2026 16:56:16 GMT",
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Length": "113967",
+      "Connection": "close",
+      "Vary": "Accept-Encoding",
+      "X-Content-Type-Options": "nosniff",
+      "X-XSS-Protection": "1; mode=block",
+      "X-Frame-Options": "SAMEORIGIN",
+      "Content-Language": "en",
+      "Set-Cookie": "csrftoken=hbQ3QgX3QRy2HRLEppaQrE17OYJdAlsBMrfAMYr04IJiW9MTmDVufDDiBVyYaHER; expires=Wed, 13 Oct 2027 16:56:16 GMT; Max-Age=31449600; Path=/; SameSite=Lax",
+      "Access-Control-Allow-Origin": "https://portalgeoestadistico.indec.gob.ar",
+      "Access-Control-Allow-Credentials": "false",
+      "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Origin, User-Agent",
+      "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, OPTIONS"
+    }
+  },
+  {
+    "file": "evidencia/ipums-gis.html",
+    "url": "https://international.ipums.org/international/gis.shtml",
+    "final_url": "https://international.ipums.org/international/gis.shtml",
+    "status": 200,
+    "retrieved_at": "2026-10-14T16:56:14.888775+00:00",
+    "bytes": 12443,
+    "sha256": "6a245d419c1b1c02f773691d2b2d81ca3d920cbc6416a7d49f66beb1d7453de1",
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Content-Type": "text/html",
+      "Date": "Wed, 14 Oct 2026 16:56:16 GMT",
+      "Server": "Apache/2.4.68 (Debian)",
+      "Vary": "X-Forwarded-Proto,Accept-Encoding",
+      "Connection": "close",
+      "Transfer-Encoding": "chunked"
+    }
+  },
+  {
+    "file": "evidencia/ipums-terms.html",
+    "url": "https://international.ipums.org/international/terms.shtml",
+    "final_url": "https://international.ipums.org/international/terms.shtml",
+    "status": 200,
+    "retrieved_at": "2026-10-14T16:56:14.889685+00:00",
+    "bytes": 12906,
+    "sha256": "7a5a56c35294e5bceb39b70da1c5e5f9602565e05f7e9629d3a78a7326a18e16",
+    "headers": {
+      "Accept-Ranges": "bytes",
+      "Content-Type": "text/html",
+      "Date": "Wed, 14 Oct 2026 16:56:16 GMT",
+      "Server": "Apache/2.4.68 (Debian)",
+      "Vary": "X-Forwarded-Proto,Accept-Encoding",
+      "Connection": "close",
+      "Transfer-Encoding": "chunked"
+    }
+  },
+  {
+    "file": "evidencia/universidad-gadm.html",
+    "url": "https://geodata.lib.utexas.edu/catalog/stanford-gh281fn5783",
+    "final_url": "https://geodata.lib.utexas.edu/catalog/stanford-gh281fn5783",
+    "status": 200,
+    "retrieved_at": "2026-10-14T16:56:16.390477+00:00",
+    "bytes": 17173,
+    "sha256": "96f65721b0b3fc6b0443ac74a104a3106decc6036494e50e30768b336a527443",
+    "headers": {
+      "cache-control": "max-age=0, private, must-revalidate",
+      "content-length": "17173",
+      "content-type": "text/html; charset=utf-8",
+      "date": "Wed, 14 Oct 2026 16:56:17 GMT",
+      "etag": "W/\"96f65721b0b3fc6b0443ac74a104a310\"",
+      "link": "</vite/assets/application-CW3xKMIm.css>; rel=preload; as=style; nopush,</vite/assets/application-DSF_gMZO.js>; rel=modulepreload; as=script; crossorigin=; nopush",
+      "set-cookie": "_geodata_session=A1W29QwpyeI36TKzG2vtryFRlhr88AlgT2vnldeMi6fq03su%2F72sItPIU3mjuj%2F5RmwMEv7fSyIb9dPl%2BxDcnxEinxDwNm%2FY55NtuFB%2Bc%2Btjs5e4OZ4XRHBm10%2BrWKMvzPOa29YDORmF5%2BI3Pc5%2BLpeBk6XLTgPPERi01SCXpU5%2B5dkWc35KJUzqCR%2Ba1hIos3G59mkNMdoz2sa2IXp7RYjqPSgg%2FFqxrkm2fK4o66OkF%2FmnhELZv050LxdANA5%2FYl0Av8GOGW7%2FuNlm976Sdiaiy4vlXUFQxfS0OedaQP1KrBnhF6ONFg%3D%3D--YyhvC82cEyjpVm1S--yJYiifxJBuhI6e9NQooEjQ%3D%3D; path=/; secure; httponly; samesite=lax",
+      "x-content-type-options": "nosniff",
+      "x-permitted-cross-domain-policies": "none",
+      "x-request-id": "0886fe0b1c5032f1fcbcd01f2a33a595",
+      "x-runtime": "0.129274",
+      "strict-transport-security": "max-age=16000000; includeSubDomains; preload;",
+      "x-frame-options": "SAMEORIGIN",
+      "x-xss-protection": "1; mode=block",
+      "referrer-policy": "no-referrer-when-downgrade",
+      "connection": "close"
+    }
+  },
+  {
+    "file": "evidencia/loc-parish-ficha.html",
+    "url": "https://www.loc.gov/item/62057360/",
+    "retrieved_at": "2026-10-14T16:56:16.403737+00:00",
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

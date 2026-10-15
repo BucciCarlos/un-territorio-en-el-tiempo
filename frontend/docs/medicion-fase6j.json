@@ -1,0 +1,445 @@
+{
+  "fecha": "2026-10-15T07:38:33.764Z",
+  "base": "http://localhost:4292/",
+  "total": 83,
+  "fallos": 0,
+  "metricas": {
+    "portada_1920": {
+      "h1": "Un territorio en el tiempo",
+      "mapaPct": 100,
+      "textoPct": 17,
+      "paisAltoPct": 75,
+      "hayHud": false,
+      "hayCensales": 0,
+      "cta": "Comenzar el recorrido guiado →",
+      "estado": true,
+      "leyenda": " Contorno actual de referencia. No es una frontera de la época.No es frontera de época. Límites provinciales de hoy. Solo referencia: no son los límites de la época.No son los de la época. Capas históricas: ninguna verificada todavía."
+    },
+    "vuelo_pilar": {
+      "ms": 1754,
+      "cuadros": 54,
+      "fps": 31,
+      "maxGapMs": 50,
+      "zoomInicial": 0.887,
+      "zoomFinal": 7.501
+    },
+    "nodos_dom": 470
+  },
+  "resultados": [
+    {
+      "name": "portada: título, invitación a una historia y ningún tablero (sin unidades censales)",
+      "pass": true,
+      "detail": "{\"h1\":\"Un territorio en el tiempo\",\"mapaPct\":100,\"textoPct\":17,\"paisAltoPct\":75,\"hayHud\":false,\"hayCensales\":0,\"cta\":\"Comenzar el recorrido guiado →\",\"estado\":true,\"leyenda\":\" Contorno actual de referencia. No es una frontera de la época.No es frontera de época. Límites provinciales de hoy. Solo referencia: no son los límites de la época.No son los de la época. Capas históricas: ninguna verificada todavía.\"}"
+    },
+    {
+      "name": "portada: el mapa ocupa toda la composición (≥ 95 %), el texto menos de un tercio y el país ≥ 60 % del alto",
+      "pass": true,
+      "detail": "mapa 100 %, texto 17 %, país 75 % del alto"
+    },
+    {
+      "name": "portada: estado «en revisión» y aclaración «contorno de referencia, no frontera» visibles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "portada: sin scroll horizontal ni errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe con contraste (portada 1920): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "portada: solo se descarga la silueta de referencia (1 geojson); nada de 5G ni de 5H",
+      "pass": true,
+      "detail": "data/geo/censos/1869.geojson"
+    },
+    {
+      "name": "navegación: «Siguiente» recorre las 30 escenas (7 capítulos: 20 escenas + 10 pasos de Malvinas) en orden y se deshabilita en la última",
+      "pass": true,
+      "detail": "s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s11 s12 s13 s14 s15 s16 s17 malvinas-01 s18 malvinas-02 malvinas-03 s19 malvinas-04 s20 malvinas-05 malvinas-06 malvinas-07 malvinas-08 malvinas-09 malvinas-10"
+    },
+    {
+      "name": "navegación: «Anterior» vuelve a la primera escena y se deshabilita",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "6G: la escena 1 declara capítulo, «propuesta en revisión · no aprobada» y, por pedido de 6G (sin contorno político), parte sin provincias",
+      "pass": true,
+      "detail": "{\"kicker\":\"Capítulo 1 de 7 · Antes de una sola frontera · Escena 1 de 20Cap. 1 de 7 · Escena 1 de 20\",\"badge\":\"◌ Propuesta en revisión · no aprobadaEn revisión · no aprobada\",\"prov\":false,\"pressed\":\"false\"}"
+    },
+    {
+      "name": "provincias: en las escenas con contorno político se dibujan los límites provinciales actuales (trazo ≥ 1,2 px, opaco) con rótulos y leyenda «de hoy / no son los de la época»",
+      "pass": true,
+      "detail": "{\"exists\":true,\"width\":1.25,\"op\":1,\"color\":\"rgba(240, 222, 170, 0.82)\",\"landStroke\":1.5,\"labels\":[\"Buenos Aires\",\"Catamarca\",\"Córdoba\",\"Corrientes\",\"Chaco\",\"Chubut\",\"Entre Ríos\",\"Formosa\",\"Jujuy\",\"La Pampa\",\"La Rioja\",\"Mendoza\",\"Neuquén\",\"Río Negro\",\"Salta\",\"San Juan\",\"Santa Cruz\",\"Santa Fe\",\"Santiago del Estero\"],\"legend\":\" Límites provinciales de hoy. Solo referencia: no son los límites de la época.No son los de la época.\",\"pressed\":\"true\"}"
+    },
+    {
+      "name": "provincias: el botón «Provincias actuales» las apaga y las enciende",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "provincias: se vuelven a mostrar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: al pasar de la vista general a la escena 10 la cámara VUELA hasta su destino 6I (Pilar actual, referencia contextual)",
+      "pass": true,
+      "detail": "{\"ms\":1754,\"cuadros\":54,\"fps\":31,\"maxGapMs\":50,\"zoomInicial\":0.887,\"zoomFinal\":7.501}"
+    },
+    {
+      "name": "cámara: el vuelo es fluido (sin cuadros de más de 120 ms) y dura entre 0,9 y 2,7 s",
+      "pass": true,
+      "detail": "máx. intervalo 50 ms, 1754 ms, 31 cuadros/s (Chrome sin GPU, con provincias)"
+    },
+    {
+      "name": "cámara: el anillo queda en la zona libre, rotulado «referencia actual» (no «emplazamiento») y sin trazados",
+      "pass": true,
+      "detail": "{\"cx\":1262,\"cy\":507,\"right\":659,\"railTop\":950,\"label\":\"Pilarreferencia actual\",\"paths\":0}"
+    },
+    {
+      "name": "escena: el acontecimiento en foco muestra su fecha, título, síntesis y su destino 6I (referencia actual, no emplazamiento)",
+      "pass": true,
+      "detail": "Acontecimiento en foco · 23 de febrero de 1820 · fichaTratado del Pilar entre Buenos Aires, Santa Fe y Entre RíosLos gob"
+    },
+    {
+      "name": "cámara: «Volver a la escena» recupera el destino de la escena y su rótulo de referencia actual",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: la escena 11 vuela a Santa Fe actual (referencia contextual) y lo rotula como tal",
+      "pass": true,
+      "detail": "{\"camera\":\"framed\",\"zoom\":7.436,\"frame\":\"focus\",\"scene\":\"s11\"}"
+    },
+    {
+      "name": "cámara: la escena 9 (sin destino en 6I) queda en la vista general, sin anillo y se declara pausa documental",
+      "pass": true,
+      "detail": "{\"camera\":\"framed\",\"zoom\":0.887,\"frame\":\"overview\",\"scene\":\"s09\"}"
+    },
+    {
+      "name": "cámara: un acontecimiento de 6C (Mendoza 1561) lleva la cámara a su destino 6I con su clase y muestra fecha y síntesis",
+      "pass": true,
+      "detail": "{\"ring\":\"Mendozareferencia actual\",\"focus\":\"Acontecimiento en foco · 2 de marzo de 1561 · candidatoMendoza del Nuevo Valle de La RiojaFundada desde Chile en el proceso de poblamiento de Cuyo. No perteneció desde el comienzo a una entidad argentina: su dependencia cambió en el siglo XVIII.◎Mendoza. Referencia actual: Mendoza. Orienta la cámara; no es el emplazamiento histórico del hecho.Referencia actual, no el emplazamiento histórico.Ver ficha completaVolver a la escena\",\"scene\":\"s04:6C:mendoza-1561\"}"
+    },
+    {
+      "name": "cámara: un acontecimiento sin localización 6I (Ibatín) no lleva la cámara a ningún lugar (vuelve al encuadre de la escena) y lo dice",
+      "pass": true,
+      "detail": "{\"scene\":\"s04\",\"note\":\"○Localización pendiente de investigación: la cámara se queda en la escena y no se propone un lugar.Localización pendiente.\",\"antes\":\"s04:6C:mendoza-1561\"}"
+    },
+    {
+      "name": "cámara: acuerdo-san-nicolas-1852 se encuadra regionalmente (zoom 7.5 × la vista general 0.89)",
+      "pass": true,
+      "detail": "{\"camera\":\"framed\",\"zoom\":7.476,\"frame\":\"focus\",\"scene\":\"s11:5D:acuerdo-san-nicolas-1852\"}"
+    },
+    {
+      "name": "cámara: constitucion-1853 se encuadra regionalmente (zoom 7.4 × la vista general 0.89)",
+      "pass": true,
+      "detail": "{\"camera\":\"framed\",\"zoom\":7.436,\"frame\":\"focus\",\"scene\":\"s11:5D:constitucion-1853\"}"
+    },
+    {
+      "name": "cámara: acercar a mano pasa a cámara libre y habilita «Volver al encuadre»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: «Vista general» recupera el encuadre completo del país",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: «Volver al encuadre» devuelve la cámara al lugar de la escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: arrastrar el mapa lo desplaza (cámara libre)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cámara: la rueda acerca el mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "navegación rápida: 4 pulsaciones seguidas durante el vuelo no bloquean ni dejan la cámara a medias",
+      "pass": true,
+      "detail": "{\"camera\":\"framed\",\"zoom\":2.614,\"frame\":\"focus\",\"scene\":\"s13\"}"
+    },
+    {
+      "name": "capítulos: elegir el capítulo VI cambia atmósfera, fecha, marca y avance; la línea integra 7 capítulos, 30 escenas (10 de ellas pasos de Malvinas)",
+      "pass": true,
+      "detail": "{\"tone\":\"6\",\"display\":\"1951–1957\",\"current\":\"rail-s16\",\"passed\":5,\"ticks\":30,\"nested\":10,\"segs\":7,\"hash\":\"#h=s16\"}"
+    },
+    {
+      "name": "teclado: → avanza a la escena siguiente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: Fin salta al último paso de Malvinas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: Inicio vuelve a la primera escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: acceso propio desde la barra; cámara sobre la unidad rotulada; posiciones atribuidas por separado y sin banderas",
+      "pass": true,
+      "detail": "Capítulo 7 de 7 · Malvinas: historia, territorio y soberanía · Paso 1 de 10Cap. 7 de 7 · Paso 1 de 101764–2009Mirar hacia el AtlánticoEn el Atlántico Sur, Malvinas reúne historias de navegación, asent"
+    },
+    {
+      "name": "Malvinas: el paso de 1982 avisa que entra en el tiempo de una guerra y permite saltarlo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: «Saltar» lleva a «Volver a hablar» (paso 9)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "símbolos: bandera, himno y escudo con línea de tiempo tipográfica (1816, 1818, 1944, 1985, 2010), sin una sola imagen y explicando por qué",
+      "pass": true,
+      "detail": "{\"n\":3,\"imgs\":0}"
+    },
+    {
+      "name": "capa cultural: desactivada por defecto; al activarla ofrece 1978, 1986 y 2022 (con el contexto de la dictadura) sin tocar la historia territorial ni usar imágenes",
+      "pass": true,
+      "detail": "{\"cultural0\":{\"pressed\":\"false\",\"row\":false,\"ticks\":30},\"cult\":{\"row\":[\"1978\",\"1986\",\"2022\"],\"ticks\":30,\"scene\":\"s09\"}}"
+    },
+    {
+      "name": "capa cultural: se vuelve a apagar y desaparece la fila",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas 10: vista regional honesta (sin anillo ni puntos en mar abierto) que dice qué queda fuera del encuadre",
+      "pass": true,
+      "detail": "{\"zoom\":1.766,\"ring\":false,\"place\":\"◎Atlántico Sur. Vista regional del Atlántico Sur, centrada en Malvinas y con el extremo sur del continente. Georgia del Sur y Sandwich del Sur quedan más al este, fuera del encuadre: n"
+    },
+    {
+      "name": "Malvinas 1982: tratamiento sobrio — acontecimientos con reservas, sin tropas ni trayectorias dibujadas (solo vista regional y puntos 6I)",
+      "pass": true,
+      "detail": "{\"chips\":6}"
+    },
+    {
+      "name": "cajón: se abre a la derecha, recibe el foco, ofrece Escena · Ficha · Lectura · Período · Fuentes · Mapa y límites y la cámara recompone hacia la zona libre",
+      "pass": true,
+      "detail": "{\"open\":\"true\",\"left\":1440,\"width\":480,\"vw\":1920,\"ringCx\":1050,\"focusInside\":true,\"tabs\":[\"Escena\",\"Ficha\",\"Lectura\",\"Período\",\"Fuentes\",\"Mapa y límites\"],\"scene\":true,\"scrollLeft\":0}"
+    },
+    {
+      "name": "cajón: «Escena» muestra los 5 hechos citados y el estado de revisión (todo pendiente / no aprobada)",
+      "pass": true,
+      "detail": "{\"gates\":\"Propuesta narrativa de la Fase 6G. Ninguna revisión está aprobada (editorial, histórica, de derechos ni de publicación) y nada de esto está listo para publicar.\",\"hechos\":5,\"review\":[\"pendiente\",\"pendiente\",\"pendiente\",\"no aprobada\"]}"
+    },
+    {
+      "name": "axe con contraste (escena con cajón abierto): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cajón: «Mapa y límites» declara que provincias y contorno son de hoy y no de la época, la evidencia de la escena, la atribución y que no hay capas históricas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cajón: Escape lo cierra y devuelve el foco al botón que lo abrió",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cajón: al cerrarlo el zoom se restablece",
+      "pass": true,
+      "detail": "7.501 vs 7.501"
+    },
+    {
+      "name": "rigor: solo se dibuja contorno actual, límites provinciales actuales y retícula; ninguna capa histórica, frontera ni marcador",
+      "pass": true,
+      "detail": "{\"strange\":0,\"capas\":0,\"rol\":\"contemporary_reference\",\"otros\":0}"
+    },
+    {
+      "name": "rigor: ningún acontecimiento condicionado figura como hecho (Salinas Grandes, alzamiento diaguita)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "red: solo se piden paquetes publicados, la silueta de 1869 y la referencia provincial; nada de research/ ni 5G",
+      "pass": true,
+      "detail": "data/manifest.json, data/periods.json, data/layers.json, data/events.json, data/regions.json, data/sources.json, data/census/viewer-metadata.json, data/editorial/events.json, data/editorial/periods.json, data/editorial/sources.json, data/editorial/excluded.json, data/editorial/threads.json, data/narrative/story.json, data/narrative/camara.json, data/narrative/eventos.json, data/geo/referencia/limites-provinciales-actuales.json, data/geo/censos/1869.geojson"
+    },
+    {
+      "name": "movimiento reducido: la cámara salta (nunca vuela), el año no corre y no queda ninguna animación activa",
+      "pass": true,
+      "detail": "{\"sawFlying\":false,\"reduced\":\"true\",\"anim\":0,\"trans\":\"0s\",\"display\":\"1820–1825\",\"camera\":{\"camera\":\"framed\",\"zoom\":7.501,\"frame\":\"focus\",\"scene\":\"s10:5D:pacto-pilar-1820\"}}"
+    },
+    {
+      "name": "responsive 320×568: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"false\",\"mapaLibrePct\":30,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":44,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 320×568: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 390×844: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"false\",\"mapaLibrePct\":34,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":44,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 390×844: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe con contraste (móvil 390, hito): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil: el contexto es una hoja inferior que no tapa la línea temporal",
+      "pass": true,
+      "detail": "{\"open\":\"true\",\"bottomOk\":true,\"top\":236,\"vh\":844}"
+    },
+    {
+      "name": "axe con contraste (móvil 390, hoja de contexto): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 768×1024: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"false\",\"mapaLibrePct\":46,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":44,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 768×1024: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1024×768: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"true\",\"mapaLibrePct\":2,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":46,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 1024×768: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1366×768: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"true\",\"mapaLibrePct\":2,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":46,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 1366×768: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1440×900: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"true\",\"mapaLibrePct\":2,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":46,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 1440×900: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "responsive 1920×1080: sin desborde; botones de navegación visibles y ≥ 44 px; el texto no tapa la línea temporal ni la barra; el anillo de enfoque se ve fuera del texto",
+      "pass": true,
+      "detail": "{\"ovf\":0,\"wide\":\"true\",\"mapaLibrePct\":2,\"navEnPantalla\":true,\"hudSobreRail\":false,\"hudBajoBarra\":false,\"mapaPct\":100,\"pequenos\":[],\"alturaBtn\":46,\"ringVisible\":true,\"err\":[]}"
+    },
+    {
+      "name": "responsive 1920×1080: objetivos táctiles/clicables ≥ 40 px (ningún botón menor de 40×40)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "texto ampliado (24 px de base): la navegación sigue a la vista y no hay desborde",
+      "pass": true,
+      "detail": "{\"nav\":true,\"rail\":true,\"ovf\":0}"
+    },
+    {
+      "name": "texto ampliado (32 px de base): la navegación sigue a la vista y no hay desborde",
+      "pass": true,
+      "detail": "{\"nav\":true,\"rail\":true,\"ovf\":0}"
+    },
+    {
+      "name": "teclado: el primer Tab ofrece «Saltar al mapa»",
+      "pass": true,
+      "detail": "Saltar al mapa"
+    },
+    {
+      "name": "teclado: el orden de tabulación recorre barra, portada y controles de cámara sin trampas",
+      "pass": true,
+      "detail": "Saltar a la línea de > story-svg > + > − > cam-provinces > cam-overview > wordmark > malvinas-access > cultural-toggle > census-switch > cover-start"
+    },
+    {
+      "name": "teclado: → desde la portada entra a la primera escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe con contraste (escena 1): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe con contraste (escena 10 con documento en foco y anillo): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe con contraste (Malvinas): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censos: se entra desde la historia y se dibujan 291 unidades de 1869",
+      "pass": true,
+      "detail": "{\"n\":291,\"hash\":\"#p=corte-1869\"}"
+    },
+    {
+      "name": "censos: la línea provincial es gruesa y oscura (≥ 1,4 px) y las divisiones internas finas (≤ 0,35 px) y en gris claro: primero se lee la estructura provincial",
+      "pass": true,
+      "detail": "{\"unitW\":0.3,\"provW\":1.7,\"unit\":[180,178,168],\"prov\":[22,35,45]}"
+    },
+    {
+      "name": "censos: se rotula que la línea gruesa son las provincias ACTUALES (referencia) y no las divisiones de la época",
+      "pass": true,
+      "detail": "Línea gruesa: provincias actuales (referencia). No son las divisiones de la época; las líneas finas grises son las unidades del corte."
+    },
+    {
+      "name": "censos: abre en recorrido guiado (modo principal) con estado dorado y «libre» como enlace discreto",
+      "pass": true,
+      "detail": "{\"guided\":\"true\",\"bg\":\"rgb(230, 196, 119)\",\"free\":\"Explorar por mi cuentaLibre\"}"
+    },
+    {
+      "name": "censos: la exploración libre se NOTA: el estado cambia (deja de ser dorado), el recorrido se atenúa a ≤ 0,6 y aparece «Volver al recorrido guiado» como botón principal",
+      "pass": true,
+      "detail": "{\"guided\":\"false\",\"stateBg\":\"rgba(5, 11, 21, 0.7)\",\"stepOpacity\":0.5,\"text\":\"Exploración libre · el mapa no cambia al desplazarte\",\"back\":\"Volver al recorrido guiadoGuiado\",\"bgGuided\":\"rgb(230, 196, 119)\"}"
+    },
+    {
+      "name": "censos: diferencia funcional — en libre el desplazamiento no cambia el corte; en guiado el recorrido sí lo cambia",
+      "pass": true,
+      "detail": "corte-1869 → libre corte-1869 → guiado corte-1914"
+    },
+    {
+      "name": "censos: «Volver a la historia» regresa a la portada",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

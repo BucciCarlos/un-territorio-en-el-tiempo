@@ -1,0 +1,228 @@
+[
+  {
+    "id": "jurisdicciones-administrativas",
+    "title": "Jurisdicciones administrativas",
+    "role": "historical",
+    "description": "Divisiones administrativas o legales de cada período.",
+    "represents": "La atribución legal o administrativa de un espacio a una autoridad, con su fecha.",
+    "doesNotRepresent": "No indica ocupación, población ni control efectivo. Una jurisdicción nominal no se lee como control.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "actualidad"
+    ],
+    "category": "administrative_jurisdiction",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "control-territorial",
+    "title": "Control territorial",
+    "role": "historical",
+    "description": "Ámbitos donde una autoridad ejercía control político o militar efectivo.",
+    "represents": "Control efectivo documentado por fuentes que lo describan.",
+    "doesNotRepresent": "No equivale a la jurisdicción nominal ni a una frontera acordada.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960"
+    ],
+    "category": "territorial_control",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "presencia-areas-culturales",
+    "title": "Presencia y áreas culturales",
+    "role": "historical",
+    "description": "Presencia de pueblos y áreas culturales o lingüísticas.",
+    "represents": "Presencia o área cultural, con su fuente y grado de certeza.",
+    "doesNotRepresent": "No son fronteras ni territorios exclusivos: sus bordes son difusos y pueden superponerse.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960"
+    ],
+    "category": "cultural_presence",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "reclamados-disputados",
+    "title": "Territorios reclamados o disputados",
+    "role": "historical",
+    "description": "Espacios que una parte reclamaba y otra discutía.",
+    "represents": "Un reclamo, indicando quién reclama y quién disputa.",
+    "doesNotRepresent": "No es una frontera acordada ni implica reconocimiento del reclamo.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960"
+    ],
+    "category": "claimed_or_disputed",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "acontecimientos",
+    "title": "Acontecimientos",
+    "role": "historical",
+    "description": "Hechos puntuales con fecha y lugar documentados.",
+    "represents": "Hechos con fecha y ubicación respaldadas por fuente.",
+    "doesNotRepresent": "No hay marcadores sin ubicación documentada: los hechos sin lugar verificado se listan, pero no se dibujan en el mapa.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960"
+    ],
+    "category": "point_event",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "referencia-contemporanea",
+    "title": "Referencia geográfica contemporánea",
+    "role": "contemporary_reference",
+    "description": "Contorno y provincias actuales, solo para orientarse.",
+    "represents": "La geografía actual, como referencia para ubicar el mapa.",
+    "doesNotRepresent": "No es una frontera histórica: los límites de cualquier período anterior eran distintos.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": false,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "actualidad"
+    ],
+    "category": "administrative_jurisdiction",
+    "sourceIds": [],
+    "candidateSourceIds": [
+      "ign-capas-sig"
+    ],
+    "license": {
+      "name": "Términos y condiciones del IGN (tyc1)",
+      "status": "verified",
+      "url": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "attribution": "FUENTE: Instituto Geográfico Nacional de la República Argentina"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos incorporados."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "estado": "PASS",
+  "publicable": false,
+  "publicationApproved": false,
+  "naturaleza": "Integridad y trazabilidad; no verdad histórica, autorización ni certificación jurídica.",
+  "cantidadComprobaciones": 17,
+  "comprobaciones": [
+    "102 insumos/capturas conservados",
+    "Fuentes identificadas y lecturas no uniformizadas",
+    "20 filas y ausencia de autorizaciones cartográficas",
+    "Diez recomendaciones con problema/evidencia/riesgo/coste",
+    "Conteos de límites y áreas nuevas no promovidos",
+    "Cinco capturas 6J vistas y conservadas",
+    "Instantánea de seis archivos de código íntegra",
+    "Manifiesto de doce consultas, once capturadas",
+    "Hashes de metadatos y errores de acceso preservados",
+    "Sin features en metadatos guardados",
+    "Sin consultas de extracción de geometría",
+    "HGIS: tres conjuntos específicos conservan NC-SA",
+    "Cadena ANIDA y capa 18 identificadas",
+    "Aviso NC-ND y ausencia de licencia alternativa de app",
+    "Sin capas/imágenes nuevas en entrega",
+    "Seis entregables textuales presentes",
+    "Integridad de artefactos de 6N"
+  ],
+  "codigoConcurrenteDiferente": [
+    "frontend/src/story/Story.tsx",
+    "frontend/src/story/StoryMap.tsx",
+    "frontend/src/story/scenes.ts",
+    "frontend/src/styles/story.css"
+  ],
+  "notaCodigo": "Cambios concurrentes se informan; la instantánea y capturas no certifican la versión final de 6M."
+}

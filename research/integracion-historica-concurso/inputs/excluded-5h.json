@@ -1,0 +1,392 @@
+{
+  "note": "No se muestran como hechos. Condicionado (retenido): Salinas Grandes, con su registro completo para no perder el trabajo. Excluidos: candidatos no incluidos como acontecimiento. Los cuatro hechos que 4C tenía como condicionados y que 5C corroboró (Gran Alzamiento Diaguita, Ley 947, Ley 14.037, Ley 23.775) figuran en events.review.json como candidatos provisionales: corroborados documentalmente, NO aprobados editorialmente ni validados por especialistas.",
+  "conditioned": [
+    {
+      "id": "salinas-grandes-1841",
+      "title": "Calfucurá y una coalición de 37 caciques se asientan en Salinas Grandes (junio de 1841)",
+      "date": "junio de 1841",
+      "motivo": "La fecha y la cifra provienen de un único grupo de investigación y de un legajo de archivo (AGN, Sala X, 26.1.2) que no se consultó; falta una segunda línea de investigación independiente y consultar a organizaciones indígenas (5C).",
+      "motivo4C": "Se leyó una versión de la página sin paginación y no se verificó la cita contra el texto impreso; los datos provienen de documentación estatal.",
+      "faltante": [
+        "Cotejar con el legajo AGN, Sala X, 26.1.2 o con otra línea de investigación",
+        "Leer la correspondencia de Calfucurá (Lobos, 2015)",
+        "Consulta a organizaciones mapuche, ranquel y tehuelche"
+      ],
+      "registro": {
+        "id": "salinas-grandes-1841",
+        "title": "Calfucurá y una coalición de 37 caciques se asientan en Salinas Grandes (junio de 1841)",
+        "actDate": {
+          "year": 1841,
+          "precision": "year",
+          "label": "junio de 1841",
+          "month": 6
+        },
+        "nature": "political",
+        "periodIds": [
+          "independencia"
+        ],
+        "category": "point_event",
+        "summary": "En junio de 1841, según De Jong y Ratto (2008) y Ratto (2011), una coalición de 37 caciques encabezada por Calfucurá se asentó de manera permanente en Salinas Grandes, un sitio estratégico por la sal y los caminos, y poco después abrió relaciones con el gobierno de Buenos Aires.",
+        "uncertainty": {
+          "level": "medium",
+          "kinds": [],
+          "note": "La fecha y las cifras vienen de un mismo grupo de investigación, que las toma de documentos estatales de archivo (AGN, Sala X) no consultados aquí; el alcance de la «Confederación» está en discusión."
+        },
+        "location": {
+          "status": "unlocated",
+          "reason": "Salinas Grandes es un lugar nombrado por las fuentes, pero no hay coordenadas documentadas y la bibliografía describe un control probablemente difuso."
+        },
+        "sourceIds": [
+          "dejong-ratto-2008",
+          "ratto-2011",
+          "dejong-2009",
+          "dejong-2022",
+          "vezub-dejong-2019"
+        ],
+        "license": {
+          "name": "Texto del proyecto — licencia por definir",
+          "status": "pending"
+        },
+        "validation": {
+          "status": "pending"
+        },
+        "grandPeriodId": "gp-3",
+        "provisional": true,
+        "reviewStatus": "en_revision",
+        "cartographicRelation": {
+          "status": "none",
+          "reason": "Ninguna. Compartir año con un corte censal no vincula este hecho con las divisiones de esa capa, que son unidades estadísticas reconstruidas con el contorno actual. La Pampa del siglo XIX aparece en las capas censales como unidades de tabulación; eso no representa a los pueblos que la habitaban."
+        },
+        "editorial": {
+          "estado": "condicionada",
+          "motivoEstado": "La fecha (junio de 1841) y la cifra (37 caciques) figuran en dos publicaciones del mismo equipo (De Jong y Ratto, 2008; Ratto, 2011) y la segunda cita el legajo de archivo; no hay una segunda línea de investigación independiente leída.",
+          "categoriaHecho": [
+            "agencia_indigena",
+            "diplomacia_interetnica",
+            "pampa",
+            "siglo_xix"
+          ],
+          "explicacionAmpliada": "Qué dicen las fuentes. De Jong y Ratto (2008) afirman que en junio de 1841 una coalición de 37 caciques encabezada por Calfucurá se asentó de manera definitiva en Salinas Grandes, sitio que desde la desarticulación de los boroganos en 1836 no había sido ocupado de manera permanente por ningún grupo; poco después el cacique inició un contacto diplomático con el gobernador y empezó a recibir raciones mensuales de ganado (1500 yeguas y 500 vacas, según las autoras). Ratto (2011, p. 176) precisa que Calfucurá y Namuncurá llegaron «acompañado por 37 caciques» y con «500 indios de lanza, 100 de machete y bola y 100 muchachos para arrear», y cita como base el legajo AGN, Sala X, 26.1.2: la cifra de fuerzas proviene de un informe estatal.\n\nPor qué ese lugar. Salinas Grandes era fuente de sal y punto de convergencia de varios caminos indígenas (rastrilladas); controlarlo daba un lugar de preeminencia en el espacio pampeano (De Jong y Ratto, 2008). Estaba ocupado a comienzos de la década de 1830 por los boroganos, que habían hecho paces con el gobernador de Buenos Aires, Juan Manuel de Rosas: no era un espacio sin población previa.\n\nAlianzas y límites. Según De Jong (2009, p. 21), Calfucurá, nacido en Pitrufquén y formado como cacique al pie del volcán Llaima, tejió alianzas con Catriel y Cachul (Azul-Tapalqué), con el cacique ranquel Pichuin y con su hermano Reuquecurá, que controlaba un paso cordillerano; su instalación definitiva fue posible también por la política de Rosas, que buscaba aliados en puntos estratégicos como barrera de contención. El mismo equipo cuestiona la imagen difundida de una «Confederación» indígena poderosa y estable que habría frenado durante décadas la expansión de la nación: reinterpreta esa organización distinguiendo los momentos en que Calfucurá logró movilizar a sus aliados y los límites de esas alianzas (De Jong y Ratto, 2008, resumen).\n\nTerritorio. De Jong (2022, resumen) describe estos territorios como localizados pero no delimitados y el control de Salinas Grandes como probablemente difuso. Por eso este atlas no traza un «territorio de Calfucurá».\n\nCómo llegar a la voz del cacicazgo. La mayoría de los documentos son estatales (partes y comunicaciones de comandantes). Existe además correspondencia del propio Calfucurá, publicada por Lobos (2015) y analizada por la bibliografía como producción de «secretarías» indígenas (Vezub y de Jong, 2019, p. 8): es una vía directa que esta fase no consultó.",
+          "actores": [
+            "Calfucurá y los caciques de su coalición (37, según las fuentes)",
+            "Boroganos, ocupantes anteriores de Salinas Grandes",
+            "Ranqueles (cacique Pichuin) y cacicazgos de Azul-Tapalqué (Catriel, Cachul)",
+            "Gobierno de Buenos Aires (Rosas), que entregaba raciones"
+          ],
+          "fechas": {
+            "acto": {
+              "fecha": "1841-06",
+              "tipo": "acto",
+              "estado": "verificada_academica",
+              "fuente": "dejong-ratto-2008",
+              "hito": "asentamiento en Salinas Grandes",
+              "nota": "De Jong y Ratto: «En junio de 1841»; Ratto (2011, p. 173) escribe «a mediados del año 1841» en la introducción y «junio de 1841» en el cuerpo (p. 176). El día no se documenta."
+            },
+            "vigencia": {
+              "fecha": null,
+              "tipo": "vigencia",
+              "estado": "no_aplica"
+            }
+          },
+          "fuentePrincipal": {
+            "sourceId": "dejong-ratto-2008",
+            "locator": "apartado «Emergencia del cacicazgo de Calfucurá en Salinas Grandes» y resumen (sin paginación)"
+          },
+          "fuentes": [
+            {
+              "sourceId": "dejong-ratto-2008",
+              "locator": "apartado «Emergencia del cacicazgo de Calfucurá en Salinas Grandes» y resumen (sin paginación)",
+              "soporta": "junio de 1841, los 37 caciques, el asentamiento definitivo, las raciones y la discusión sobre la «Confederación»",
+              "lectura": "parcial",
+              "rol": "apoyo_academico"
+            },
+            {
+              "sourceId": "ratto-2011",
+              "locator": "pp. 173 y 176 (y nota 10)",
+              "soporta": "la misma cifra, la fuerza de la coalición y el legajo de archivo citado",
+              "lectura": "parcial",
+              "rol": "apoyo_academico"
+            },
+            {
+              "sourceId": "dejong-2009",
+              "locator": "p. 21 y nota 11",
+              "soporta": "origen de Calfucurá, alianzas y política de Rosas",
+              "lectura": "parcial",
+              "rol": "apoyo_academico"
+            },
+            {
+              "sourceId": "dejong-2022",
+              "locator": "resumen y frases de la página del capítulo (lectura de la Fase 4C)",
+              "soporta": "territorios «localizados pero no delimitados» y control difuso",
+              "lectura": "resumen",
+              "rol": "contexto"
+            },
+            {
+              "sourceId": "vezub-dejong-2019",
+              "locator": "p. 8",
+              "soporta": "existencia de correspondencia de Calfucurá (Lobos, 2015) y su carácter de producción escrita de secretarías indígenas",
+              "lectura": "parcial",
+              "rol": "contexto"
+            },
+            {
+              "sourceId": "dejong-ratto-2008",
+              "locator": "apartado sobre 1841",
+              "soporta": "la coalición de 37 caciques, el asentamiento de junio de 1841, el contacto con Buenos Aires y las raciones, y la discusión sobre la «Confederación»",
+              "lectura": "parcial",
+              "rol": "apoyo_academico"
+            },
+            {
+              "sourceId": "dejong-2022",
+              "locator": "resumen y frases de la página del capítulo",
+              "soporta": "la caracterización de territorios «localizados pero no delimitados» y de control «difuso» de Salinas Grandes",
+              "lectura": "resumen",
+              "rol": "apoyo_academico"
+            }
+          ],
+          "tipoEvidencia": {
+            "nivel": "academic",
+            "lectura": "parcial"
+          },
+          "ubicacion": {
+            "estado": "lugar_nombrado_sin_coordenadas",
+            "coordenadas": null,
+            "requisitoParaUbicar": "Una fuente de coordenadas con licencia verificada y una precisión declarada; hoy no se incorporó ninguna. Aun así sería una zona de influencia, no un punto con límites.",
+            "lugarDocumentado": "Salinas Grandes",
+            "lugares": [
+              {
+                "nombre": "Salinas Grandes",
+                "funcion": "sitio_del_hecho",
+                "coordenadasPendientes": true,
+                "requisitoParaUbicar": "Una fuente de coordenadas con licencia verificada y una precisión declarada; hoy no se incorporó ninguna. Aun así sería una zona de influencia, no un punto con límites."
+              }
+            ]
+          },
+          "asociacionConCapas": "Ninguna. Compartir año con un corte censal no vincula este hecho con las divisiones de esa capa, que son unidades estadísticas reconstruidas con el contorno actual. La Pampa del siglo XIX aparece en las capas censales como unidades de tabulación; eso no representa a los pueblos que la habitaban.",
+          "queNoPermiteConcluir": "No permite dibujar un «territorio de Calfucurá» ni una confederación estable; no resume la historia mapuche, ranquel ni tehuelche; no dice cuántas personas vivían en Salinas Grandes ni quiénes más lo usaban, ni que Calfucurá representara a todos los pueblos de la región.",
+          "revisionHumana": [
+            "Cotejar la fecha y la cifra con el legajo AGN, Sala X, 26.1.2 o con otra línea de investigación.",
+            "Consultar a organizaciones mapuche, ranquel y tehuelche sobre denominación y relato.",
+            "Leer la correspondencia de Calfucurá publicada por Lobos (2015)."
+          ],
+          "corroboracion": {
+            "grado": "condicionado",
+            "base": "La fecha (junio de 1841) y la cifra (37 caciques) figuran en dos publicaciones del mismo equipo (De Jong y Ratto, 2008; Ratto, 2011) y la segunda cita el legajo de archivo; no hay una segunda línea de investigación independiente leída.",
+            "reservas": [
+              "Todas las fuentes leídas pertenecen al mismo grupo de investigación y comparten la base documental (AGN, Sala X, 26.1.2).",
+              "El legajo citado no se consultó.",
+              "Las cifras de fuerzas y de raciones provienen de informes estatales.",
+              "Ninguna fuente es de autoría indígena; la correspondencia del propio cacicazgo no se leyó."
+            ]
+          },
+          "incidencias": [
+            {
+              "id": "salinas-un-solo-grupo",
+              "tipo": "falta_de_fuente",
+              "estado": "abierta",
+              "resumen": "Fecha y cifra provienen de un único grupo de investigación y de un legajo de archivo que no se consultó; falta una segunda línea independiente.",
+              "fuentes": [
+                "dejong-ratto-2008",
+                "ratto-2011",
+                "dejong-2009"
+              ],
+              "bloqueaCorroboracion": true,
+              "decision": "D-06"
+            },
+            {
+              "id": "salinas-denominacion",
+              "tipo": "denominacion",
+              "estado": "abierta",
+              "resumen": "«Confederación», «cacicazgo» y «ranqueles» son categorías de la bibliografía en discusión; no se sabe cómo las usan las comunidades actuales.",
+              "fuentes": [
+                "dejong-ratto-2008"
+              ],
+              "bloqueaCorroboracion": false,
+              "decision": "D-08"
+            },
+            {
+              "id": "salinas-voz",
+              "tipo": "falta_de_fuente",
+              "estado": "abierta",
+              "resumen": "Ninguna de las fuentes consultadas para este hecho fue producida por una comunidad u organización indígena; ver revision-indigena.md. Hay correspondencia del cacique (Lobos, 2015) sin leer.",
+              "fuentes": [
+                "vezub-dejong-2019"
+              ],
+              "bloqueaCorroboracion": false,
+              "decision": "D-07"
+            }
+          ],
+          "sensibilidad": {
+            "contenidoIndigena": true,
+            "consulta": {
+              "estado": "no_iniciada"
+            },
+            "notasTerminologia": [
+              "«Confederación» es una categoría historiográfica discutida por las propias autoras citadas.",
+              "Ratto (2011) describe a Salinas Grandes como «prácticamente vacía» tras 1838: expresión de la fuente que este atlas no adopta."
+            ]
+          },
+          "detalleIncertidumbre": [
+            {
+              "tipo": "fuente_indirecta",
+              "nota": "Las cifras (37 caciques, fuerzas, raciones) provienen de informes y documentos estatales citados por las autoras."
+            },
+            {
+              "tipo": "lectura_limitada",
+              "nota": "La versión HTML no tiene paginación y el capítulo de 2022 solo se leyó en su resumen."
+            }
+          ],
+          "candidatoProvisional": false,
+          "estadoEditorial": {
+            "corroboracionDocumental": "condicionada",
+            "revisionEditorialHumana": "pendiente",
+            "revisionHistoricaEspecializada": "pendiente",
+            "autorizacionCartografica": "sin_cartografia",
+            "autorizacionDerechos": "pendiente",
+            "publicacion": "no_publicado"
+          },
+          "trazabilidad": {
+            "origen": "4C",
+            "idEn4C": "salinas-grandes-1841",
+            "estadoEn4C": "condicionada",
+            "erratasAplicadas": [],
+            "fuentes4CConservadas": [
+              {
+                "sourceId": "dejong-ratto-2008",
+                "locator": "apartado sobre 1841"
+              },
+              {
+                "sourceId": "dejong-2022",
+                "locator": "resumen y frases de la página del capítulo"
+              }
+            ],
+            "fuentes4CRetiradas": []
+          }
+        }
+      }
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "title": "Creación del Virreinato (1776)",
+      "motivo": "Fuentes secundarias discrepan en el día (1, 6 u 8 de agosto) y en la fecha provisional (1776) o definitiva (1777); no se leyó la Real Cédula. 5C: Comadrán Ruiz menciona la Real Cédula del 1.º de septiembre de 1776 como la que fijó el ámbito del virreinato; con las otras fechas citadas son cuatro variantes sin resolver; la norma no se leyó.",
+      "motivo4C": "Fuentes secundarias discrepan en el día (1, 6 u 8 de agosto) y en la fecha provisional (1776) o definitiva (1777); no se leyó la Real Cédula"
+    },
+    {
+      "title": "Territorio de Los Andes (1900–1943)",
+      "motivo": "Año de creación y disolución respaldados por Ruffini (2012); la ley 3906 y el decreto 9375/1943 no se leyeron: se menciona solo en el texto de los períodos",
+      "motivo4C": "Año de creación y disolución respaldados por Ruffini (2012); la ley 3906 y el decreto 9375/1943 no se leyeron: se menciona solo en el texto de los períodos"
+    },
+    {
+      "title": "Zona Militar de Comodoro Rivadavia (1944–1955)",
+      "motivo": "Solo fuentes secundarias; el campo `TERR1947` de la capa censal sugiere su existencia, pero no la norma",
+      "motivo4C": "Solo fuentes secundarias; el campo `TERR1947` de la capa censal sugiere su existencia, pero no la norma"
+    },
+    {
+      "title": "Ley 14.294 (Misiones, 1953)",
+      "motivo": "No se encontró el texto; las fuentes secundarias dan fechas distintas (10 y 22 de diciembre de 1953)",
+      "motivo4C": "No se encontró el texto; las fuentes secundarias dan fechas distintas (10 y 22 de diciembre de 1953)"
+    },
+    {
+      "title": "Caseros (1852), Cepeda (1859), Pavón (1861)",
+      "motivo": "Solo fuentes secundarias o relato institucional; sin lectura de documento ni de bibliografía",
+      "motivo4C": "Solo fuentes secundarias o relato institucional; sin lectura de documento ni de bibliografía"
+    },
+    {
+      "title": "Congreso de Tucumán (1816)",
+      "motivo": "No se leyó el acta",
+      "motivo4C": "No se leyó el acta"
+    },
+    {
+      "title": "Campañas militares de 1879–1884 y su relato",
+      "motivo": "Sin fuente leída sobre el desarrollo ni sobre las consecuencias para los pueblos; tema sensible que requiere especialistas y consulta. Solo se recoge su marco legal (Ley 947, Ley 1532) y la lectura crítica de Navarro Floria (2002). 5C: la Ley 947 y la Ley 215 se leyeron como textos del Estado; siguen sin fuente leída sobre el desarrollo y las consecuencias para los pueblos.",
+      "motivo4C": "Sin fuente leída sobre el desarrollo ni sobre las consecuencias para los pueblos; tema sensible que requiere especialistas y consulta. Solo se recoge su marco legal (Ley 947, Ley 1532) y la lectura crítica de Navarro Floria (2002)"
+    },
+    {
+      "title": "Guerras Calchaquíes (c. 1560–1667)",
+      "motivo": "La cronología aparece solo en un relato institucional; se prefirió el alzamiento de 1630–1643 con fuente académica",
+      "motivo4C": "La cronología aparece solo en un relato institucional; se prefirió el alzamiento de 1630–1643 con fuente académica"
+    },
+    {
+      "title": "Incorporación del Noroeste al Tawantinsuyu (siglo XV)",
+      "motivo": "Fecha y alcance en debate; se leyó solo un resumen (Williams y Castellanos, 2020); queda en el texto del período precolonial",
+      "motivo4C": "Fecha y alcance en debate; se leyó solo un resumen (Williams y Castellanos, 2020); queda en el texto del período precolonial"
+    },
+    {
+      "title": "Fundaciones de ciudades (siglo XVI)",
+      "motivo": "Sin fuentes leídas; además conviene no asociar fundaciones con ocupación del espacio sin mostrar la agencia indígena",
+      "motivo4C": "Sin fuentes leídas; además conviene no asociar fundaciones con ocupación del espacio sin mostrar la agencia indígena"
+    },
+    {
+      "title": "Gobernación de la Patagonia (Ley 954, 1878) y Territorio del Gran Chaco (1872)",
+      "motivo": "Solo menciones secundarias. 5C: solo transcripciones secundarias; una remite a una «ley de 11 de octubre de 1872» en su artículo 2 (posible errata); falta el Registro Nacional.",
+      "motivo4C": "Solo menciones secundarias"
+    },
+    {
+      "title": "Tratados de límites internacionales",
+      "motivo": "Fuera del alcance de este paquete",
+      "motivo4C": "Fuera del alcance de este paquete"
+    },
+    {
+      "title": "Ley 215 (1867)",
+      "motivo": "Candidata (5C): su texto (arts. 1 a 6, transcripción de educ.ar tomada de Guerin, 1980) es clave para entender la Ley 947, pero la fecha difiere (13 o 23 de agosto), falta la edición original y la numeración debe cotejarse.",
+      "motivo4C": null
+    },
+    {
+      "title": "Masacre de Napalpí (1924) y sentencia del juicio por la verdad (2022)",
+      "motivo": "Candidata (5C) sobre el Chaco como territorio nacional con voces qom y moqoit; la sentencia no se leyó.",
+      "motivo4C": null
+    },
+    {
+      "title": "Caso Lhaka Honhat (Corte IDH, 2020)",
+      "motivo": "Candidata (5C) para la continuidad indígena actual en Salta; la sentencia no se leyó.",
+      "motivo4C": null
+    }
+  ],
+  "afirmacionesDescartadas": [
+    {
+      "id": "E-01",
+      "afirmacion": "El alcance territorial de la Ley 23.775 descrito con el párrafo del artículo 1 que fijaba límites y enumeraba islas.",
+      "motivo": "Ese párrafo fue observado por el decreto 905/90 y no se promulgó; el párrafo que describe qué comprende la provincia es de 2009 (Ley 26.552)."
+    },
+    {
+      "id": "E-02",
+      "afirmacion": "Ley 23.775 promulgada el 10 de mayo de 1990 por el decreto 905/90, sin más.",
+      "motivo": "La promulgación fue parcial; publicación el 15/5/1990 (B.O. 26884)."
+    },
+    {
+      "id": "E-03",
+      "afirmacion": "La Ley 947 condiciona el gasto a «remover» (o «haber removido») a los pueblos indígenas.",
+      "motivo": "La palabra no está en el texto: la ley dice «sometimiento o desalojo»; «indios bárbaros» solo se cita como expresión de época."
+    },
+    {
+      "id": "E-04",
+      "afirmacion": "Ley 947 del 5 de octubre de 1878 como fecha firme de sanción.",
+      "motivo": "Dos transcripciones: 4 (Registro Nacional vía educ.ar) y 5 (Wikisource); solo se muestra el mes."
+    },
+    {
+      "id": "E-05",
+      "afirmacion": "Iglesias y Moralejo como único respaldo del Gran Alzamiento Diaguita.",
+      "motivo": "Solo se había leído el resumen y su licencia es CC BY-NC-ND (año 2022); el hecho se apoya en Ferrari Bisceglia y Boixadós, Giudicelli y Montes."
+    },
+    {
+      "id": "E-06",
+      "afirmacion": "Los nombres «Presidente Perón» y «Eva Perón» atribuidos a la Ley 14.037 o a las primeras constituciones sin verificar.",
+      "motivo": "El artículo que proponía los nombres se retiró en Diputados; el Chaco lo adoptó en su constitución (Leoni de Rosciani); lo de La Pampa no está leído."
+    },
+    {
+      "id": "E-07",
+      "afirmacion": "Sanción de la Ley 14.037 el 19–20 de julio, o el 21 de julio.",
+      "motivo": "El Diario de Sesiones cierra la sesión a las 4:15 del 20 de julio; el 21 no tiene respaldo."
+    },
+    {
+      "id": "E-08",
+      "afirmacion": "«Real Cédula del 5 de agosto de 1783» sin aclarar.",
+      "motivo": "Comadrán Ruiz la llama Real Orden (San Ildefonso, 17 declaraciones); otras fuentes, Real Cédula."
+    },
+    {
+      "id": "E-09",
+      "afirmacion": "La ley de 1867 de la Ley 947 como «del 23 de agosto».",
+      "motivo": "La otra transcripción dice 13 de agosto; ambas fechas quedan registradas."
+    }
+  ]
+}

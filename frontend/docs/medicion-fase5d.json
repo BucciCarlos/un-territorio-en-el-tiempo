@@ -1,0 +1,317 @@
+{
+  "results": [
+    {
+      "name": "historia: la primera pantalla es la historia territorial (no un visor censal): título, línea histórica, silueta de referencia",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"mode\":\"historia\",\"h1\":\"Un territorio en el tiempo\",\"lead\":\"Del mundo indígena anterior a la colonización a la organización territorial de hoy: recorré los grandes períodos y los hitos documentados. El mapa muestra cartografía solo cuando existe una verificable.\",\"altoPaisPct\":70,\"timelineVisible\":true,\"kinds\":{\"period\":7,\"event\":10,\"thread\":1},\"firstChecked\":\"Sociedades indígenas anteriores a la colonización\",\"census\":0,\"refNote\":true,\"censusSwitch\":true,\"modebar\":true,\"estado\":\"◌ Prototipo · contenido histórico en revisiónEn revisión histórica\",\"markers\":0}"
+    },
+    {
+      "name": "historia: línea de tiempo con 7 grandes períodos, 10 hitos y el hilo de Malvinas; empieza antes de la colonización (no en 1869)",
+      "pass": true,
+      "detail": "{\"period\":7,\"event\":10,\"thread\":1} Sociedades indígenas anteriores a la colonización"
+    },
+    {
+      "name": "historia: contorno de referencia rotulado, modo guiado/libre y acceso a las divisiones censales a la vista",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "historia: el país ocupa ≥ 65 % del alto de la pantalla",
+      "pass": true,
+      "detail": "70 %"
+    },
+    {
+      "name": "historia: sin marcadores ni geometrías de acontecimientos (no hay ubicaciones documentadas)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "historia: solo se descarga la silueta (1869.geojson) al abrir; los otros nueve cortes no",
+      "pass": true,
+      "detail": "1869.geojson"
+    },
+    {
+      "name": "historia: sin desborde horizontal ni errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (historia, primera pantalla): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido guiado: los 18 pasos (7 períodos, 10 hitos, Malvinas) activan su parada; el mapa conserva la silueta y el escenario queda fijo",
+      "pass": true,
+      "detail": "18/18"
+    },
+    {
+      "name": "recorrido guiado: cada hito se rotula «En revisión · no validado» y declara que no tiene cartografía",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: los acontecimientos condicionados no aparecen como hechos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "exploración libre: desplazarse NO cambia la parada elegida (no se pierde el estado)",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"constitucion-1853\",\"guided\":\"false\",\"mode\":\"historia\",\"hero\":\"false\",\"active\":\"st-ley-28-1862\",\"n\":0,\"sil\":291,\"y\":11693}"
+    },
+    {
+      "name": "exploración libre: elegir en la regla cambia la parada sin mover la página",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"ley-1532-1884\",\"guided\":\"false\",\"mode\":\"historia\",\"hero\":\"false\",\"active\":\"st-ley-28-1862\",\"n\":0,\"sil\":291,\"y\":11693}"
+    },
+    {
+      "name": "retomar el recorrido guiado lleva la página al paso de la parada elegida y la mantiene",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"ley-1532-1884\",\"guided\":\"true\",\"mode\":\"historia\",\"hero\":\"false\",\"active\":\"st-ley-1532-1884\",\"n\":0,\"sil\":291,\"y\":12413}"
+    },
+    {
+      "name": "recorrido guiado: al desplazarse el mapa y la regla acompañan",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "ficha del hito en el cajón: fechas con estado, fuentes con localizador, sin cartografía, «en revisión»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (historia, ficha de hito en el cajón): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: unidad destacada con el rótulo «Islas Malvinas» y su procedencia; 7 pasos pendientes de fuentes sin fechas ni afirmaciones",
+      "pass": true,
+      "detail": "{\"hl\":true,\"label\":\"Islas Malvinas\",\"note\":\"◌Contorno actual, solo de referencia: no es una frontera de la época. La unidad resaltada es la que la base censal de 1869 rotula «Islas Malvinas»; es un criterio del autor de la base. Por qué\",\"steps\":7,\"txt\":2590}"
+    },
+    {
+      "name": "axe (historia, hilo Malvinas): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censos: «Explorar divisiones censales» abre el modo complementario con el corte 1869 (291 unidades) en exploración libre",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"malvinas\",\"guided\":\"false\",\"mode\":\"censos\",\"hero\":\"true\",\"active\":null,\"n\":291,\"sil\":0,\"y\":0}"
+    },
+    {
+      "name": "censos: los diez cortes se cargan desde la regla complementaria con sus unidades (4.770 en total)",
+      "pass": true,
+      "detail": "291,424,454,482,508,508,519,524,533,527"
+    },
+    {
+      "name": "censos: «Volver a la historia» regresa a la línea histórica sin romper la página",
+      "pass": true,
+      "detail": "{\"period\":\"corte-2010\",\"stop\":\"malvinas\",\"guided\":\"false\",\"mode\":\"historia\",\"hero\":\"true\",\"active\":null,\"n\":0,\"sil\":291,\"y\":0}"
+    },
+    {
+      "name": "enlace #h=: abre directamente el hito indicado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado: las flechas recorren la regla histórica y actualizan el enlace",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"gp-6\",\"guided\":\"true\",\"mode\":\"historia\",\"hero\":\"true\",\"active\":null,\"n\":0,\"sil\":291,\"y\":0}"
+    },
+    {
+      "name": "teclado: Fin llega al hilo de Malvinas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: sin animaciones ni desplazamiento suave",
+      "pass": true,
+      "detail": "{\"anim\":\"1e-06s\",\"sb\":\"auto\"}"
+    },
+    {
+      "name": "movimiento reducido: la regla funciona y cambia la parada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: el recorrido guiado sigue funcionando",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320×640 táctil: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":168,\"paisDentro\":true,\"chicos\":[]}"
+    },
+    {
+      "name": "320×640 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390×844 táctil: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":286,\"paisDentro\":true,\"chicos\":[]}"
+    },
+    {
+      "name": "390×844 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (historia, móvil 390): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":514,\"paisDentro\":true,\"chicos\":[\"Recorrido guiadoGuiado:140x36\",\"Exploración libreLibre:138x36\",\"modebar__census:212x36\"]}"
+    },
+    {
+      "name": "768×1024 táctil: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":359,\"paisDentro\":true,\"chicos\":[]}"
+    },
+    {
+      "name": "768×1024 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":510,\"paisDentro\":true,\"chicos\":[\"Recorrido guiadoGuiado:140x36\",\"Exploración libreLibre:138x36\",\"modebar__census:212x36\"]}"
+    },
+    {
+      "name": "1440×900: sin desborde, título, regla histórica, acceso a censos y mapa a la vista",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"censusAccess\":true,\"paisAltoPx\":627,\"paisDentro\":true,\"chicos\":[\"Recorrido guiadoGuiado:140x36\",\"Exploración libreLibre:138x36\",\"modebar__census:212x36\"]}"
+    },
+    {
+      "name": "móvil: el recorrido cambia la parada con el desplazamiento, el mapa queda fijo arriba (por encima del texto) y la barra de modo se mantiene visible",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"stop\":\"pacto-pilar-1820\",\"guided\":\"true\",\"mode\":\"historia\",\"hero\":\"true\",\"active\":\"st-pacto-pilar-1820\",\"n\":0,\"sil\":291,\"y\":2781,\"onTop\":true}"
+    },
+    {
+      "name": "móvil: la ficha del hito se abre en una hoja que no tapa el mapa",
+      "pass": true,
+      "detail": "{\"sb\":591,\"top\":591,\"card\":true}"
+    },
+    {
+      "name": "axe (historia, móvil con ficha de hito): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "texto ampliado (24 px, 390×844): sin desborde horizontal y regla a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    },
+    {
+      "name": "texto ampliado (32 px, 390×844): sin desborde horizontal y regla a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    },
+    {
+      "name": "texto ampliado (24 px, 1440×900): sin desborde horizontal y regla a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    }
+  ],
+  "metrics": {
+    "primera_pantalla": {
+      "layout": "overlay",
+      "mode": "historia",
+      "h1": "Un territorio en el tiempo",
+      "lead": "Del mundo indígena anterior a la colonización a la organización territorial de hoy: recorré los grandes períodos y los hitos documentados. El mapa muestra cartografía solo cuando existe una verificable.",
+      "altoPaisPct": 70,
+      "timelineVisible": true,
+      "kinds": {
+        "period": 7,
+        "event": 10,
+        "thread": 1
+      },
+      "firstChecked": "Sociedades indígenas anteriores a la colonización",
+      "census": 0,
+      "refNote": true,
+      "censusSwitch": true,
+      "modebar": true,
+      "estado": "◌ Prototipo · contenido histórico en revisiónEn revisión histórica",
+      "markers": 0
+    },
+    "responsive_320×640 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 168,
+      "paisDentro": true,
+      "chicos": []
+    },
+    "responsive_390×844 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 286,
+      "paisDentro": true,
+      "chicos": []
+    },
+    "responsive_768×1024": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 514,
+      "paisDentro": true,
+      "chicos": [
+        "Recorrido guiadoGuiado:140x36",
+        "Exploración libreLibre:138x36",
+        "modebar__census:212x36"
+      ]
+    },
+    "responsive_768×1024 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 359,
+      "paisDentro": true,
+      "chicos": []
+    },
+    "responsive_1024×768": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 510,
+      "paisDentro": true,
+      "chicos": [
+        "Recorrido guiadoGuiado:140x36",
+        "Exploración libreLibre:138x36",
+        "modebar__census:212x36"
+      ]
+    },
+    "responsive_1440×900": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "censusAccess": true,
+      "paisAltoPx": 627,
+      "paisDentro": true,
+      "chicos": [
+        "Recorrido guiadoGuiado:140x36",
+        "Exploración libreLibre:138x36",
+        "modebar__census:212x36"
+      ]
+    }
+  }
+}

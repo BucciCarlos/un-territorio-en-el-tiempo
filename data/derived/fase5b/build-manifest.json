@@ -1,0 +1,144 @@
+{
+  "packageVersion": "5B.1",
+  "files": [
+    {
+      "path": "requirements.txt",
+      "sha256": "065df3ca6170119c6e63bf5b8fe945c8f31e7dac9fb4b4b7e4fd9df75f9d7c87",
+      "bytes": 188
+    },
+    {
+      "path": "package.json",
+      "sha256": "a4e41257b5525f1f3e07881c9d967e9180d8f5146d27ba4efb1798f9c76a089e",
+      "bytes": 55
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "6a27540aea98dedcea9b5245152ce8ec2f98410e72e1b5792164b4fae94a9b6d",
+      "bytes": 38124
+    },
+    {
+      "path": "original/MANIFEST.json",
+      "sha256": "982cf60bc48aa4e45ab3e7339bf7e10e2dacd275925e62671c43eefada93630a",
+      "bytes": 17317
+    },
+    {
+      "path": "integrity.json",
+      "sha256": "b7337ee68459285551e2af72b4ea3a13f9067941306f4dc9437066298c3725fb",
+      "bytes": 8664
+    },
+    {
+      "path": "scripts/01_fetch_source.py",
+      "sha256": "cb48c3be40a1119358284739cb421fc8f6ecbc8123181fd293fc68978793a6af",
+      "bytes": 3599
+    },
+    {
+      "path": "scripts/02_inspect_original.py",
+      "sha256": "2071a399b4b7535e77dfa7a8906f09da7f13071f1205caa4abafd789bf84c125",
+      "bytes": 4191
+    },
+    {
+      "path": "scripts/03_build_layers.py",
+      "sha256": "ed936b0f3287af21ab1611e2667289975f3894896533009998619ade895bd508",
+      "bytes": 13744
+    },
+    {
+      "path": "scripts/04_correspondences.py",
+      "sha256": "296078cdf1212c2bbe9fd8eab0b54088018559c10b0fb8df2441348a04c846bc",
+      "bytes": 7069
+    },
+    {
+      "path": "scripts/05_build_metadata.py",
+      "sha256": "6308cf2db3e399173111727d44c51c38be4505fd2ecc197fe9b1d03e29eb72b7",
+      "bytes": 17618
+    },
+    {
+      "path": "scripts/06_integrity.py",
+      "sha256": "6d10ffca25ba2492ee1ec06f3cc13af735f7013344c3238802f1954a90918638",
+      "bytes": 3109
+    },
+    {
+      "path": "scripts/07_verify.py",
+      "sha256": "0aa089acdca2b8dabbed2767e8eca4d7fd52019352eb4836a7e825c1001dfe55",
+      "bytes": 16357
+    },
+    {
+      "path": "scripts/08_check_all.py",
+      "sha256": "8c8766fbefa1e6edc6e8081f57146d5448bf29b307ce763aaa0f51d0046931de",
+      "bytes": 1267
+    },
+    {
+      "path": "scripts/08_regressions.py",
+      "sha256": "33346bfb54e55eb88e6d09af9bbcd6c2caa0c6da9ce7a2715cb1910114d73179",
+      "bytes": 4706
+    },
+    {
+      "path": "scripts/09_reproducibility.py",
+      "sha256": "9be2e6339528061d5e8d18d558b705d4e8601535ad27147122dfcc011b650191",
+      "bytes": 1721
+    },
+    {
+      "path": "scripts/10_trace_cause.py",
+      "sha256": "7d00b80eb8349be7ed3d07b9a3223b0c2b74227585e11e0deee50ed20eb9d57b",
+      "bytes": 3051
+    },
+    {
+      "path": "scripts/11_render_comparison.py",
+      "sha256": "ed9bcc6f36bf527d82096f1c233cdb745e004f53607aee7dc93a5edd1d69d013",
+      "bytes": 2445
+    },
+    {
+      "path": "scripts/12_report_5b.py",
+      "sha256": "b66eed1b46e03f16e85569def16cb53a0a3f9ab8d9def8f745bc124ae514583b",
+      "bytes": 23084
+    },
+    {
+      "path": "scripts/13_close_scope.py",
+      "sha256": "24955f28403550ff5a7bc6e7315a56601d7035eb2e1f8871e7ef653ffcd816d2",
+      "bytes": 2767
+    },
+    {
+      "path": "scripts/common.py",
+      "sha256": "e53771520b9037de87c7b1ebd71288cd331b00b2923056fe5491bd036a776a3d",
+      "bytes": 2552
+    },
+    {
+      "path": "scripts/geometry_quality.py",
+      "sha256": "f8683e26857fedc76c9a2da6e632c2cc2d6472caf37c658f0fc3ce06f8068beb",
+      "bytes": 5316
+    },
+    {
+      "path": "scripts/geomio.py",
+      "sha256": "8aa210c7bd7b651a64ba88871718a7fd77cacef5e8bcf41280de2e0c8561ed5e",
+      "bytes": 1789
+    },
+    {
+      "path": "scripts/hole_changes.py",
+      "sha256": "751674112892d45a2bf9aee6d0cb66674584eb07a18b0c4cac80c6357a11dc3e",
+      "bytes": 2263
+    },
+    {
+      "path": "scripts/provincias.py",
+      "sha256": "ff14a7503936931b4f139c442c245e8ec78562acaec8a7b873d87ba9da79198d",
+      "bytes": 1212
+    },
+    {
+      "path": "scripts/render_contact.py",
+      "sha256": "cde93e5390d62630cdf3f485757e7418548aef913813b131893dc24a6b3d90d3",
+      "bytes": 1195
+    },
+    {
+      "path": "scripts/run_all.sh",
+      "sha256": "c27f0254117803cdb971c95c6a0f651f6f36bf2dc3898170cf0ba49799dba72f",
+      "bytes": 876
+    }
+  ],
+  "environment": {
+    "python": "3.12.3",
+    "shapely": "2.0.6",
+    "geos": "3.11.4",
+    "pyproj": "3.6.1",
+    "pyshp": "2.3.1"
+  },
+  "original_manifest_unchanged": true,
+  "publication_approved": false
+}

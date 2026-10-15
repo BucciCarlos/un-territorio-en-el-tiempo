@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "note": "Generado por scripts/sync-data.mjs. No editar a mano.",
+  "sourcePackage": {
+    "dir": "../data",
+    "generatedOn": "2026-10-14",
+    "integritySha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12",
+    "originalZipSha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594"
+  },
+  "copiedVerbatim": [
+    {
+      "published": "geo/censos/1869.geojson",
+      "source": "layers/1869.geojson",
+      "bytes": 699502,
+      "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+      "features": 291,
+      "bbox": [
+        -73.5708,
+        -55.0546,
+        -53.6414,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1895.geojson",
+      "source": "layers/1895.geojson",
+      "bytes": 859090,
+      "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+      "features": 424,
+      "bbox": [
+        -73.5708,
+        -55.0546,
+        -53.6414,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1914.geojson",
+      "source": "layers/1914.geojson",
+      "bytes": 889685,
+      "sha256": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+      "features": 454,
+      "bbox": [
+        -73.5708,
+        -55.0546,
+        -53.6414,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1947.geojson",
+      "source": "layers/1947.geojson",
+      "bytes": 1113274,
+      "sha256": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+      "features": 482,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1960.geojson",
+      "source": "layers/1960.geojson",
+      "bytes": 1130293,
+      "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+      "features": 508,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1970.geojson",
+      "source": "layers/1970.geojson",
+      "bytes": 1131388,
+      "sha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+      "features": 508,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1980.geojson",
+      "source": "layers/1980.geojson",
+      "bytes": 1140084,
+      "sha256": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+      "features": 519,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/1991.geojson",
+      "source": "layers/1991.geojson",
+      "bytes": 1144194,
+      "sha256": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+      "features": 524,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/2001.geojson",
+      "source": "layers/2001.geojson",
+      "bytes": 1151460,
+      "sha256": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+      "features": 533,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "geo/censos/2010.geojson",
+      "source": "layers/2010.geojson",
+      "bytes": 1149316,
+      "sha256": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+      "features": 527,
+      "bbox": [
+        -74,
+        -90,
+        -25,
+        -21.7809
+      ]
+    },
+    {
+      "published": "census/viewer-metadata.json",
+      "source": "viewer-metadata.json",
+      "bytes": 28366,
+      "sha256": "93933b123fe533a098fd499f945cce054779eb5ef9263a0f8c4743b0b5e5d5ca"
+    },
+    {
+      "published": "census/integrity.json",
+      "source": "integrity.json",
+      "bytes": 8434,
+      "sha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12"
+    }
+  ],
+  "mergedFrom": {
+    "periods.json": {
+      "source": "periods.json",
+      "sha256": "a6fa9a6e6397c1fd7293ab866c55c8d091b987e046697d7cb5db9c83b87539d8",
+      "base": "content/periods.base.json"
+    },
+    "layers.json": {
+      "source": "layers.json",
+      "sha256": "2e33c93b4d1241681d1b4b519afc405e91fbc502378826921b2e7bec00f0533c",
+      "base": "content/layers.base.json"
+    },
+    "sources.json": {
+      "source": "sources.json",
+      "sha256": "6ef54dc4a4a6ac154bef8239a534aadb978d5b7be89679b174e11cc5360635ef",
+      "base": "content/sources.base.json"
+    }
+  },
+  "transformations": [
+    "layers.json: category «administrative_jurisdiction» → «census_division_reconstruction» en las 10 capas censales (el resto de los campos, sin cambios)",
+    "periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [census_division_reconstruction, …categorías de 3A]",
+    "sources.json: la fuente conicet-deptos-censales (verbatim del paquete) pasa de candidata a incorporada; se retira de candidateSourceIds",
+    "Los GeoJSON no se reescriben: copia byte a byte verificada con sha256",
+    "validation / dataStatus se conservan como en el origen: in_review / pending_validation (no se eleva ninguno)"
+  ],
+  "excluded": [
+    "data/original/**",
+    "data/derived/**",
+    "data/provenance.json",
+    "IPUMS",
+    "INDEC 2022",
+    "capas ANIDA",
+    "research/cartografia-abierta/**"
+  ],
+  "totals": {
+    "geojsonFiles": 10,
+    "geojsonBytes": 10408286,
+    "features": 4770
+  }
+}

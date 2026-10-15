@@ -1,0 +1,855 @@
+{
+ "_nota": "Cada entrada fija DÓNDE se lee un pasaje citado en los documentos de la Fase 5C. 'pdf' se busca con pdftotext (página por página); 'firstPdfPage' es la página del PDF donde cae la página impresa 'first'; 'expect' es la página impresa que se cita. 'txt' solo comprueba que la frase exista en el texto extraído (HTML sin paginación). Las copias están en muestras/ (copias de trabajo, no se redistribuyen).",
+ "items": [
+  {
+   "id": "fb-nombre",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "al que llamó El Gran Alzamiento Diaguita",
+   "expect": 274
+  },
+  {
+   "id": "fb-hasta1643",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "persistiendo hasta 1643",
+   "expect": 273
+  },
+  {
+   "id": "fb-kakano",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "kakano o diaguita",
+   "expect": 273
+  },
+  {
+   "id": "fb-complejo",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "un proceso complejo ya que combina",
+   "expect": 275
+  },
+  {
+   "id": "fb-oficial",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "informes de carácter oficial elaborados desde la perspectiva",
+   "expect": 275
+  },
+  {
+   "id": "fb-1630-1637",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "comprendió de 1630 a 1637",
+   "expect": 277
+  },
+  {
+   "id": "fb-chalemin",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "la guerra había concluido con la muerte del cacique Chalem",
+   "expect": 292
+  },
+  {
+   "id": "fb-unicos-responsables",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Los grupos calchaquíes aparecen en sus relatos como los únicos responsables",
+   "expect": 292
+  },
+  {
+   "id": "fb-relativizar",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "relativizar y problematizar el primer relato",
+   "expect": 293
+  },
+  {
+   "id": "gd-resumen-1630-40",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "gran alzamiento.{0,6} de los años 1630-40",
+   "expect": 133
+  },
+  {
+   "id": "gd-detonante",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "El detonante fue el saqueo",
+   "expect": 135
+  },
+  {
+   "id": "gd-diez-anios",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "se extendió por más de diez años",
+   "expect": 135
+  },
+  {
+   "id": "gd-fronteras-etnicas",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "imprudente fijar fronteras",
+   "expect": 135
+  },
+  {
+   "id": "gd-faltan-datos",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "Faltan datos para corroborar",
+   "expect": 136
+  },
+  {
+   "id": "gd-chelemin",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "Chelem[ií]n, cacique de los malfines",
+   "expect": 136
+  },
+  {
+   "id": "gd-desnaturalizaciones",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "anticipa las desnaturalizaciones",
+   "expect": 137
+  },
+  {
+   "id": "mo-tres-periodos",
+   "file": "dialnet_5377739.pdf",
+   "first": 57,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "tres teatros|dos teatros",
+   "expect": 58
+  },
+  {
+   "id": "mo-causas",
+   "file": "dialnet_5377739.pdf",
+   "first": 57,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Las causas del gran alzamiento",
+   "expect": 59
+  },
+  {
+   "id": "mo-suponemos",
+   "file": "dialnet_5377739.pdf",
+   "first": 57,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "suponemos que lo mismo",
+   "expect": 61
+  },
+  {
+   "id": "rt-1841-llegada",
+   "file": "tiempos_abundancia.pdf",
+   "first": 172,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Llegado a la región de Salinas Grandes a mediados del año 1841",
+   "expect": 173
+  },
+  {
+   "id": "rt-1841-37caciques",
+   "file": "tiempos_abundancia.pdf",
+   "first": 172,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "En\\s+junio de 1841, los caciques Calfucurá y Namuncurá",
+   "expect": 176
+  },
+  {
+   "id": "rt-agn",
+   "file": "tiempos_abundancia.pdf",
+   "first": 172,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "AGN,X,26.1.2",
+   "expect": 176
+  },
+  {
+   "id": "dj09-instalacion",
+   "file": "redalyc_23133472001.pdf",
+   "first": 11,
+   "firstPdfPage": 2,
+   "mode": "layout",
+   "regex": "instalación definitiva en Salinas Grandes",
+   "expect": 21
+  },
+  {
+   "id": "dj09-pitrufquen",
+   "file": "redalyc_23133472001.pdf",
+   "first": 11,
+   "firstPdfPage": 2,
+   "mode": "layout",
+   "regex": "habiendo nacido en Pitrufquén",
+   "expect": 21
+  },
+  {
+   "id": "vd19-lobos",
+   "file": "vezub_dejong_2019.pdf",
+   "first": 1,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Lobos, 2015\\) –seguramente",
+   "expect": 8
+  },
+  {
+   "id": "vd19-awkan",
+   "file": "vezub_dejong_2019.pdf",
+   "first": 1,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Awkan, término definitorio",
+   "expect": 8
+  },
+  {
+   "id": "dj08-37",
+   "file": "djr_scielo.txt",
+   "txt": true,
+   "regex": "En junio de 1841, una coalición de 37 caciques encabezada por el cacique Calfucurá se asentó de ?manera definitiva en Salinas Grandes"
+  },
+  {
+   "id": "dj08-1836",
+   "file": "djr_scielo.txt",
+   "txt": true,
+   "regex": "desde la desarticulación de los boroganos en 1836, no había sido ocupado de manera permanente por ningún grupo"
+  },
+  {
+   "id": "dj08-raciones",
+   "file": "djr_scielo.txt",
+   "txt": true,
+   "regex": "1500 yeguas y 500 vacas"
+  },
+  {
+   "id": "dj08-confederacion",
+   "file": "djr_scielo.txt",
+   "txt": true,
+   "regex": "reinterpretar dicha organización confederativa"
+  },
+  {
+   "id": "le-julio21",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "el 21 de julio se sancionó",
+   "expect": 93
+  },
+  {
+   "id": "le-transicion",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "transición: ya no era un territorio",
+   "expect": 93
+  },
+  {
+   "id": "le-convencionales",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "11 de noviembre de 1951",
+   "expect": 93
+  },
+  {
+   "id": "le-constitucion",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "sancionada el 21 de diciembre de 1951",
+   "expect": 94
+  },
+  {
+   "id": "le-preambulo",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Provincia Presidente Perón",
+   "expect": 94
+  },
+  {
+   "id": "le-elecciones",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "12 de abril de 1953",
+   "expect": 94
+  },
+  {
+   "id": "le-asuncion",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "asumieron el 4 de junio",
+   "expect": 95
+  },
+  {
+   "id": "zi-anania",
+   "file": "aacad_108_86.pdf",
+   "mode": "layout",
+   "regex": "4 de junio de 1953, momento en que asumió Salvador Ananía",
+   "expectPdfPage": 3
+  },
+  {
+   "id": "ru-1951",
+   "file": "ruffini_4338411.pdf",
+   "first": 77,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "1951 los territorios de",
+   "expect": 80
+  },
+  {
+   "id": "ru-1957",
+   "file": "ruffini_4338411.pdf",
+   "first": 77,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "En abril de 1957 fueron convocadas",
+   "expect": 89
+  },
+  {
+   "id": "di-propuesta-nombres",
+   "file": "hcdn_14037_pdfp102.txt",
+   "txt": true,
+   "regex": "la de Chaco se denominará Provincia Coronel"
+  },
+  {
+   "id": "di-retiro",
+   "file": "hcdn_14037_pdfp103.txt",
+   "txt": true,
+   "regex": "retiro, pues, mi proposi"
+  },
+  {
+   "id": "di-sancionado",
+   "file": "hcdn_14037_pdfp103.txt",
+   "txt": true,
+   "regex": "Queda sancionado el proyecto de ley"
+  },
+  {
+   "id": "di-cierre",
+   "file": "hcdn_14037_pdfp104.txt",
+   "txt": true,
+   "regex": "Es la hora 4 y 15 del día 20 de julio"
+  },
+  {
+   "id": "di-art24",
+   "file": "hcdn_14037_pdfp105.txt",
+   "txt": true,
+   "regex": "Art 24\\.-Comuníquese al Poder Ejecutivo"
+  },
+  {
+   "id": "di-boletin",
+   "file": "hcdn_14037_pdfp1.txt",
+   "txt": true,
+   "regex": "Texto Sancionado: Publicación Boletín Oficial 10/08/1951"
+  },
+  {
+   "id": "sv-cedula-1783",
+   "file": "cuyo_2388864.pdf",
+   "first": 421,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "La Real Cédula de 5 de agosto de 1783 dejó sin efecto",
+   "expect": 428
+  },
+  {
+   "id": "sv-sobremonte",
+   "file": "cuyo_2388864.pdf",
+   "first": 421,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "10 de octubre de 1784 Sobre Monte",
+   "expect": 428
+  },
+  {
+   "id": "co-pardo",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "dio en El Pardo el 28 de enero de 1782"
+  },
+  {
+   "id": "co-ocho",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "Santa Cruz de la Sierra y su Obispado"
+  },
+  {
+   "id": "co-reforma",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "Cochabamba sería la capital de esa Intendencia, en lugar de Santa Cruz"
+  },
+  {
+   "id": "co-orden-1783",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "Real Orden que expidió en San Ildefonso el 5 de agosto de 1783"
+  },
+  {
+   "id": "co-vigencia",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "entró en vigencia el 25 de noviembre de 1783"
+  },
+  {
+   "id": "mr-10nov",
+   "file": "redea_3457.txt",
+   "txt": true,
+   "regex": "fecha 10 de noviembre de 1859, siendo ratificado por los respectivos gobiernos al día"
+  },
+  {
+   "id": "ed-flores-fecho",
+   "file": "educar_22700.txt",
+   "txt": true,
+   "regex": "Fecho en San José de Flores a los diez días del mes de Noviembre del año"
+  },
+  {
+   "id": "ed-flores-cabecera",
+   "file": "educar_22700.txt",
+   "txt": true,
+   "regex": "19 de noviembre de 1859"
+  },
+  {
+   "id": "rn947-sancion",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "a 4\\s+de Octubre de 1878"
+  },
+  {
+   "id": "rn947-promulgacion",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "Octubre 4 de 1878\\. Por tanto"
+  },
+  {
+   "id": "rn947-fuente",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "R\\. N\\. 1878/31, p\\. 57"
+  },
+  {
+   "id": "rn947-indios-barbaros",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "indios bárbaros de la Pampa"
+  },
+  {
+   "id": "rn947-1867",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "ley de 13 de\\s+Agosto de 1867"
+  },
+  {
+   "id": "rn947-art19",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "establecimiento de los indios que se sometan"
+  },
+  {
+   "id": "ws947-cabecera",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "octubre 5 de 1878"
+  },
+  {
+   "id": "ws947-indios-barbaros",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "indios bárbaros de la Pampa"
+  },
+  {
+   "id": "ws947-1867",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "ley del 23 de agosto de 1867"
+  },
+  {
+   "id": "ws947-lotes",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "cuatro mil títulos de á cuatrocientos pesos fuertes"
+  },
+  {
+   "id": "l215-art4",
+   "file": "educar_22688.txt",
+   "txt": true,
+   "regex": "someterlas y arrojarlas al Sud de los Ríos"
+  },
+  {
+   "id": "l215-art2",
+   "file": "educar_22688.txt",
+   "txt": true,
+   "regex": "existencia fija y\\s+pacífica"
+  },
+  {
+   "id": "d905-observa",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "Obsérvase el artículo 1º del proyecto de Ley registrado bajo el número 23.775"
+  },
+  {
+   "id": "d905-fecha",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "Bs\\. As\\., 10/5/90"
+  },
+  {
+   "id": "d905-sancion",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "sancionado el 26 de abril de 1990"
+  },
+  {
+   "id": "d905-sustitutivo",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "someterá a la consideración del HONORABLE CONGRESO DE LA NACION a la mayor brevedad, un texto sustitutivo"
+  },
+  {
+   "id": "d905-terceros",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "interpretaciones de terceros Estados"
+  },
+  {
+   "id": "d905-14408",
+   "file": "decreto905_1990.txt",
+   "txt": true,
+   "regex": "Ley Nº 14.408, en su originario artículo 1º, inciso c\\)"
+  },
+  {
+   "id": "l23775-parcial",
+   "file": "ley23775_actualizada.txt",
+   "txt": true,
+   "regex": "Promulgada Parcialmente: Mayo 10 de 1990"
+  },
+  {
+   "id": "l23775-26552",
+   "file": "ley23775_actualizada.txt",
+   "txt": true,
+   "regex": "Ley N° 26\\.552\\s*\\n?\\s*B\\.O\\. 11/12/2009"
+  },
+  {
+   "id": "l23775-bo",
+   "file": "ley23775_actualizada.txt",
+   "txt": true,
+   "regex": "Boletín Oficial número:\\s*\\n?\\s*26884"
+  },
+  {
+   "id": "l23775-art2",
+   "file": "ley23775_actualizada.txt",
+   "txt": true,
+   "regex": "queda sujeta a los tratados con potencias extranjeras"
+  },
+  {
+   "id": "l23775-art4",
+   "file": "ley23775_actualizada.txt",
+   "txt": true,
+   "regex": "dentro de los sesenta \\(60\\) días de la sanción"
+  },
+  {
+   "id": "tdf-1491",
+   "file": "legistdf_31anos.txt",
+   "txt": true,
+   "regex": "Decreto Nº 1491 del 3 de agosto de 1990"
+  },
+  {
+   "id": "tdf-1381",
+   "file": "legistdf_31anos.txt",
+   "txt": true,
+   "regex": "Decreto Nacional Nº 1381"
+  },
+  {
+   "id": "tdf-legislatura",
+   "file": "legistdf_31anos.txt",
+   "txt": true,
+   "regex": "El 17 de diciembre de 1991 se constituyó la Primera Legislatura Provincial"
+  },
+  {
+   "id": "tdf-constitucion",
+   "file": "constitucion_tdf.txt",
+   "txt": true,
+   "regex": "Sancionada: 17 de mayo de 1991"
+  },
+  {
+   "id": "vi-mataco",
+   "file": "vidal_2015.txt",
+   "txt": true,
+   "regex": "término\\s+que los propios hablantes consideran hoy despectivo"
+  },
+  {
+   "id": "ru-1956",
+   "file": "ruffini_4338411.pdf",
+   "first": 77,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "dejadas sin efecto en 1956",
+   "expect": 89
+  },
+  {
+   "id": "ru-14408",
+   "file": "ruffini_4338411.pdf",
+   "first": 77,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "Ley Nacional Nº 14.408 se decidió la provincialización de Formosa, Neuquén, Río Negro, Chubut y Santa Cruz",
+   "expect": 80
+  },
+  {
+   "id": "co-1776",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "Real Cédula del 1º de septiembre de 1776"
+  },
+  {
+   "id": "le-nota",
+   "file": "unne_nordeste_4837.pdf",
+   "first": 93,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "el 21 de junio de 1951",
+   "expect": 93
+  },
+  {
+   "id": "ws947-indios-barbaros-art1",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "hasta la suma de un millón seiscientos mil pesos fuertes"
+  },
+  {
+   "id": "ws947-art19",
+   "file": "ley947_wikisource_raw.txt",
+   "txt": true,
+   "regex": "para el establecimiento de los indios que se sometan"
+  },
+  {
+   "id": "rn947-art1-suma",
+   "file": "educar_22693.txt",
+   "txt": true,
+   "regex": "millón seiscientos mil pesos fuertes"
+  },
+  {
+   "id": "l1532-art1",
+   "file": "educar_22718.txt",
+   "txt": true,
+   "regex": "para los efectos de la administración sin perjuicio de lo que se establezca oportunamente por la ley general de límites"
+  },
+  {
+   "id": "l1532-chaco",
+   "file": "educar_22718.txt",
+   "txt": true,
+   "regex": "9º\\.- Gobernación del Chaco"
+  },
+  {
+   "id": "l1532-60000",
+   "file": "educar_22718.txt",
+   "txt": true,
+   "regex": "Cuando la población de una Gobernación alcance a sesenta mil"
+  },
+  {
+   "id": "l1532-fuente",
+   "file": "educar_22718.txt",
+   "txt": true,
+   "regex": "Registro Nacional 1882/84, p\\. 857"
+  },
+  {
+   "id": "or-poraho",
+   "file": "ordenanza_4c.txt",
+   "txt": true,
+   "regex": "mando se divida por ahora en ocho Intendencias el distrito de aquel Virreynato"
+  },
+  {
+   "id": "or-partidos",
+   "file": "ordenanza_4c.txt",
+   "txt": true,
+   "regex": "con la denominación de Partidos"
+  },
+  {
+   "id": "or-lista",
+   "file": "ordenanza_4c.txt",
+   "txt": true,
+   "regex": "Paraguay, Tucumán y Santa Cruz de la Sierra"
+  },
+  {
+   "id": "ce-autonomia",
+   "file": "ceriani_lavazza_5065990.pdf",
+   "first": 143,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "marcada autonom",
+   "expect": 145
+  },
+  {
+   "id": "ce-1767",
+   "file": "ceriani_lavazza_5065990.pdf",
+   "first": 143,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "1767",
+   "expect": 146
+  },
+  {
+   "id": "ce-1911",
+   "file": "ceriani_lavazza_5065990.pdf",
+   "first": 143,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "1884 y 1911",
+   "expect": 146
+  },
+  {
+   "id": "fl-colofon",
+   "file": "flores_4c.txt",
+   "txt": true,
+   "regex": "San José de Flores a los diez días del mes de noviembre del año de"
+  },
+  {
+   "id": "fl-once",
+   "file": "flores_4c.txt",
+   "txt": true,
+   "regex": "Paz y unión celebrado en San José de Flores, el once de Noviembre"
+  },
+  {
+   "id": "fl-guido",
+   "file": "flores_4c.txt",
+   "txt": true,
+   "regex": "Daniel Aráoz, Diputado al Congreso Nacional por la Provincia de Jujuy"
+  },
+  {
+   "id": "co-ocho-gob",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "se divide ahora en ocho intendencias y dos gobernaciones militares"
+  },
+  {
+   "id": "co-cedula-22",
+   "file": "comadran.txt",
+   "txt": true,
+   "regex": "Real Cédula del 22 de agosto de 1783"
+  },
+  {
+   "id": "rt-acompaniado",
+   "file": "tiempos_abundancia.txt",
+   "txt": true,
+   "regex": "acompañado por 37 caciques y con solo “500 indios de lanza, 100 de machete y bola y 100 muchachos para arrear”"
+  },
+  {
+   "id": "h3198-sancion",
+   "file": "hcdn_3198.txt",
+   "txt": true,
+   "regex": "sancionó el día 20 de julio de 1951 la Ley Nº14037"
+  },
+  {
+   "id": "h3198-promulgada",
+   "file": "hcdn_3198.txt",
+   "txt": true,
+   "regex": "promulgada por el Poder Ejecutivo Nacional con fecha 8 de agosto"
+  },
+  {
+   "id": "h2026-decreto",
+   "file": "hcdn_a.txt",
+   "txt": true,
+   "regex": "Decreto N\\.° 15\\.666"
+  },
+  {
+   "id": "gd-impotencia",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "impotencia colonial frente a la resistencia",
+   "expect": 135
+  },
+  {
+   "id": "mr-pavon",
+   "file": "redea_3457.txt",
+   "txt": true,
+   "regex": "una última instancia, con sangriento desenlace en la batalla de Pavón"
+  },
+  {
+   "id": "fb-lorandi-60",
+   "file": "ferrari-boixados-mundodeantes-2022.pdf",
+   "first": 271,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "la resistencia a la conquista efectiva hasta la década",
+   "expect": 273
+  },
+  {
+   "id": "mo-independencia",
+   "file": "dialnet_5377739.pdf",
+   "first": 57,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "guerra de la Independencia Diaguita",
+   "expect": 58
+  },
+  {
+   "id": "vd19-reflexiones",
+   "file": "vezub_dejong_2019.pdf",
+   "first": 1,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "Chihuailaf, 1999",
+   "expect": 10
+  },
+  {
+   "id": "gd-negativamente",
+   "file": "giudicelli-chungara-2018.pdf",
+   "first": 133,
+   "firstPdfPage": 1,
+   "mode": "raw",
+   "regex": "negativamente, por ausencia",
+   "expect": 135
+  },
+  {
+   "id": "vd19-ambos-lados",
+   "file": "vezub_dejong_2019.pdf",
+   "first": 1,
+   "firstPdfPage": 1,
+   "mode": "layout",
+   "regex": "ambos lados de la cordillera",
+   "expect": 8
+  }
+ ]
+}

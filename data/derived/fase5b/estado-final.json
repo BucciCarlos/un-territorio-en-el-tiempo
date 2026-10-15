@@ -1,0 +1,214 @@
+{
+  "modified_outside_data_or_original": [
+    {
+      "path": "frontend/content/manifest.base.json",
+      "before": "4d8b88427267a98fa1c234d39bc6ea5567da79437384f98edcf64cdb62413071",
+      "after": "6c2d68fc1313f02b2e82d19059aca4dab0283feec1ed6b22f045ccbd1b805c7f"
+    },
+    {
+      "path": "frontend/dist/data/manifest.json",
+      "before": "4d8b88427267a98fa1c234d39bc6ea5567da79437384f98edcf64cdb62413071",
+      "after": "6c2d68fc1313f02b2e82d19059aca4dab0283feec1ed6b22f045ccbd1b805c7f"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "before": "c608046261848cef2afd4ebf3ef66c7e28a395d83c01bbfae93e39e013d3a0a2",
+      "after": "8db11ad018d047c6e370959d20941c41cd4bff84c8115c5dfb362df746f2f6b4"
+    },
+    {
+      "path": "frontend/public/data/manifest.json",
+      "before": "4d8b88427267a98fa1c234d39bc6ea5567da79437384f98edcf64cdb62413071",
+      "after": "6c2d68fc1313f02b2e82d19059aca4dab0283feec1ed6b22f045ccbd1b805c7f"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "before": "f718676b97bb9703a251e6bbb1e98abdb6c1f6de4efa3a4dd6e1fc80533b92c3",
+      "after": "b15f1b3d4397f93988df9c7baf76c321556da04e6ce2b5ef828c3f784c42eb3b"
+    },
+    {
+      "path": "frontend/src/components/Hero.tsx",
+      "before": "5234bd3c62e522e504b8b4a5a46b64862cee69f88bd68f1c67c15f27f72cc3e5",
+      "after": "5a0fab1abae0d454c8d81f985b3eb82bab93d6406431ff3596de3566393e9494"
+    },
+    {
+      "path": "frontend/src/components/Narrative.tsx",
+      "before": "704208cc8d9b64f55c83666840d0a3be20d95b84294b7964c6c24cc5f81bf9d5",
+      "after": "631b42fde4fc842701846beaa8165362c592f232a126011b265a2481fbc87b1e"
+    },
+    {
+      "path": "frontend/src/components/Panel.tsx",
+      "before": "6e1d5309ea79859815d9964082e83d4cd7874c1915e32d4c4cddc07b98aa0b11",
+      "after": "acb3d3a23e28fc53a9c288a372506aa4f9dd924b69654d5c0bc008e4ef5f0278"
+    },
+    {
+      "path": "frontend/src/components/PeriodMark.tsx",
+      "before": "d507ae8949c5996f542c76b2fdee5ffbb980a2f6ccca0a1d96bedf946a12195a",
+      "after": "9a5c68c1e46fc2cae6ebe5268aff4eb69328e3611dfc42a418e0bd750c2f790a"
+    },
+    {
+      "path": "frontend/src/data/loader.ts",
+      "before": "7e7f3c68c9bbcbc27ddd12df54bac6904c19d77b1bd7e6621e411f3ad1a86d4e",
+      "after": "585336a6d3925716be21e7993ab9a27d404d6a18de17a3c86fd6f86e040900a7"
+    },
+    {
+      "path": "frontend/src/domain/types.ts",
+      "before": "0f9cfa869c83931b13492e31e192b461ef646ce545625481b8478a57b89dba76",
+      "after": "3df830840d6cda3cf2ed6653ab046328fd2c5035e3b987c8001d953f851d33e3"
+    },
+    {
+      "path": "frontend/src/map/MapCanvas.tsx",
+      "before": "8aa24f2f10cb0e6c42936cd47d0cbff8e84fac4da061e75134cb69bbacb5c409",
+      "after": "0cfef332a13d621e686eeabeb5dd3c29563632b1bcfa9e51b78c45fd9e886335"
+    },
+    {
+      "path": "frontend/src/narrative/build.ts",
+      "before": "5ebeddea463e968f7c48fff392acf94f88a426a5abf2988c3e8870bd54658b47",
+      "after": "7fbc86f7edf3d243d222ceb895637ea734d5f024ce49d11e5c96347712ad9c8c"
+    },
+    {
+      "path": "frontend/src/state/atlasReducer.ts",
+      "before": "7ba863a1476ff4907706f6dcadd53829e5ce218e6514225b3890d0b48b280ad3",
+      "after": "f2dfbcd0a151f9749c5bdfb7d0d11d5c94015b7f1acb6e0c822a89ce72cfb437"
+    },
+    {
+      "path": "frontend/src/styles/narrative.css",
+      "before": "af65099bc4bcf0c0465552775d5daef3e8af0aff929fd9a3c625e68c4e9d00ec",
+      "after": "6c923db982bdaa23456b074edce295c071570f6c70123c94914ff8528dc8c85c"
+    },
+    {
+      "path": "frontend/src/styles/stage.css",
+      "before": "66fccd11668978c1e972f9fd650de1f2c10d6c4dc436e32de0f584ada8b1dd7f",
+      "after": "80731a62b8b772633a11847d8c326cb3d129214a47d9e0412214644a759f53a2"
+    },
+    {
+      "path": "frontend/tests/app.test.tsx",
+      "before": "73ef8b86efab92226ef26cfdfd261ec94b36e7035b47361ef7b5f0ae114700f3",
+      "after": "2d0f886ecb72d0c8bd96f6ad0f2dee18f28f749a5ba14f4b3f635bc8acc47d13"
+    },
+    {
+      "path": "frontend/tests/data-integrity.test.ts",
+      "before": "f191f0be579c1e64b569d8f72aa597420715bd56d227dc13fdc7975f9a1c2d93",
+      "after": "11828f2c9f548507455f9e339d16b08c3e06bbc9dfd609a27e7071f4a009b9e1"
+    },
+    {
+      "path": "frontend/tests/fase5a.test.tsx",
+      "before": "98b5aa71575130ae75ad5b63ee33a9dac37032c9c9cdd4f520ecbed4ab7b52ef",
+      "after": "cd4b02644c3648205c875ff6e26a34910468e7d694f8e01749aff5c71e8c5d64"
+    },
+    {
+      "path": "frontend/tests/helpers.ts",
+      "before": "6bf0e2a95e8ea061ac5c479b39636c89442a0fddf367bc857884b2b1115191fc",
+      "after": "23e3c16cd0490f0263f31302e6fc3aac7661e29337edaa7ed2c835ca776168cc"
+    }
+  ],
+  "missing": [
+    "frontend/dist/assets/index-Cdr6BHdw.js",
+    "frontend/dist/assets/index-DPgMpvsc.css"
+  ],
+  "new_files": [
+    "frontend/dist/assets/index-Bserx3LB.js",
+    "frontend/dist/assets/index-C5IRdHMQ.css",
+    "frontend/dist/data/editorial/README.json",
+    "frontend/dist/data/editorial/events.json",
+    "frontend/dist/data/editorial/excluded.json",
+    "frontend/dist/data/editorial/periods.json",
+    "frontend/dist/data/editorial/sources.json",
+    "frontend/dist/data/editorial/threads.json",
+    "frontend/public/data/editorial/README.json",
+    "frontend/public/data/editorial/events.json",
+    "frontend/public/data/editorial/excluded.json",
+    "frontend/public/data/editorial/periods.json",
+    "frontend/public/data/editorial/sources.json",
+    "frontend/public/data/editorial/threads.json",
+    "frontend/scripts/build-editorial.mjs",
+    "frontend/src/components/HistoryPanel.tsx",
+    "frontend/src/components/HistoryTimeline.tsx",
+    "frontend/src/components/ModeBar.tsx",
+    "frontend/src/domain/editorial.ts",
+    "frontend/src/domain/validateEditorial.ts",
+    "frontend/src/history/model.ts",
+    "frontend/src/history/narrative.ts",
+    "frontend/tests/editorial.test.ts",
+    "research/revision-editorial/contrato/editorial.schema.json",
+    "research/revision-editorial/contrato/editorial.types.proposed.ts",
+    "research/revision-editorial/muestras/aacad_108_86.pdf",
+    "research/revision-editorial/muestras/aacad_108_86.txt",
+    "research/revision-editorial/muestras/aljaba_1816.pdf",
+    "research/revision-editorial/muestras/aljaba_1816.txt",
+    "research/revision-editorial/muestras/comadran.pdf",
+    "research/revision-editorial/muestras/comadran.txt",
+    "research/revision-editorial/muestras/constitucion_tdf.txt",
+    "research/revision-editorial/muestras/constitucion_tdf_hcdn.pdf",
+    "research/revision-editorial/muestras/cuyo_2388864.pdf",
+    "research/revision-editorial/muestras/cuyo_2388864.txt",
+    "research/revision-editorial/muestras/decreto905_1990.html",
+    "research/revision-editorial/muestras/decreto905_1990.txt",
+    "research/revision-editorial/muestras/djr_scielo.html",
+    "research/revision-editorial/muestras/djr_scielo.txt",
+    "research/revision-editorial/muestras/educar_22688.pdf",
+    "research/revision-editorial/muestras/educar_22688.txt",
+    "research/revision-editorial/muestras/educar_22693.pdf",
+    "research/revision-editorial/muestras/educar_22693.txt",
+    "research/revision-editorial/muestras/educar_22700.pdf",
+    "research/revision-editorial/muestras/educar_22700.txt",
+    "research/revision-editorial/muestras/educar_22702.pdf",
+    "research/revision-editorial/muestras/educar_22702.txt",
+    "research/revision-editorial/muestras/hcdn_14037_img-001.png",
+    "research/revision-editorial/muestras/hcdn_14037_img-102.png",
+    "research/revision-editorial/muestras/hcdn_14037_img-103.png",
+    "research/revision-editorial/muestras/hcdn_14037_img-104.png",
+    "research/revision-editorial/muestras/hcdn_14037_img-105.png",
+    "research/revision-editorial/muestras/hcdn_14037_pdfp1.txt",
+    "research/revision-editorial/muestras/hcdn_14037_pdfp102.txt",
+    "research/revision-editorial/muestras/hcdn_14037_pdfp103.txt",
+    "research/revision-editorial/muestras/hcdn_14037_pdfp104.txt",
+    "research/revision-editorial/muestras/hcdn_14037_pdfp105.txt",
+    "research/revision-editorial/muestras/hcdn_3198.pdf",
+    "research/revision-editorial/muestras/hcdn_3198.txt",
+    "research/revision-editorial/muestras/hcdn_a.pdf",
+    "research/revision-editorial/muestras/hcdn_a.txt",
+    "research/revision-editorial/muestras/hcdn_b.pdf",
+    "research/revision-editorial/muestras/hcdn_b.txt",
+    "research/revision-editorial/muestras/historia396_9416863.pdf",
+    "research/revision-editorial/muestras/historia396_9416863.txt",
+    "research/revision-editorial/muestras/legistdf_31anos.html",
+    "research/revision-editorial/muestras/legistdf_31anos.txt",
+    "research/revision-editorial/muestras/ley23775_actualizada.html",
+    "research/revision-editorial/muestras/ley23775_actualizada.txt",
+    "research/revision-editorial/muestras/ley23775_resumen.html",
+    "research/revision-editorial/muestras/ley23775_resumen.txt",
+    "research/revision-editorial/muestras/ley947_wikisource_raw.txt",
+    "research/revision-editorial/muestras/redea_3457.pdf",
+    "research/revision-editorial/muestras/redea_3457.txt",
+    "research/revision-editorial/muestras/ruffini.txt",
+    "research/revision-editorial/muestras/ruffini_4338411.pdf",
+    "research/revision-editorial/muestras/tdf_provincializacion.html",
+    "research/revision-editorial/muestras/tdf_provincializacion.txt",
+    "research/revision-editorial/muestras/tiempos_abundancia.pdf",
+    "research/revision-editorial/muestras/tiempos_abundancia.txt",
+    "research/revision-editorial/muestras/unne_nordeste.txt",
+    "research/revision-editorial/muestras/unne_nordeste_4837.pdf",
+    "research/revision-editorial/muestras/vezub_dejong.txt",
+    "research/revision-editorial/muestras/vezub_dejong_2019.pdf",
+    "research/revision-editorial/muestras/vidal_2015.pdf",
+    "research/revision-editorial/muestras/vidal_2015.txt",
+    "research/revision-editorial/muestras/villar_jimenez_historia.html",
+    "research/revision-editorial/muestras/villar_jimenez_historia.txt",
+    "research/revision-editorial/scripts/check_locators.py",
+    "research/revision-editorial/scripts/ej_sources.py",
+    "research/revision-editorial/scripts/locators.json"
+  ],
+  "original_changes": [],
+  "outside_snapshot_unchanged": false,
+  "technical_checks": {
+    "regressions": true,
+    "reproducibility": true,
+    "verification": true,
+    "originals_unchanged": true,
+    "integrity_still_current": true
+  },
+  "technical_checks_passed": true,
+  "scope_note": "Los comandos de esta fase escriben solo en data/. Diferencias fuera de data son actividad concurrente observada; los hashes no atribuyen autoría. No se revierten ni se sincroniza frontend.",
+  "publication_approved": false,
+  "historical_human_review_approved": false
+}

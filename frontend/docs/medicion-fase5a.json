@@ -1,0 +1,333 @@
+{
+  "results": [
+    {
+      "name": "escritorio: composición superpuesta, título, regla temporal y advertencia visibles sin desplazarse",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":{\"w\":677,\"bottom\":296},\"lienzoMapaPct\":100,\"altoPaisPct\":70,\"timelineEnPrimeraPantalla\":true,\"advertenciaVisible\":true,\"rotuloVisible\":true,\"estado\":true,\"scrollY\":0}"
+    },
+    {
+      "name": "escritorio: el mapa es el lienzo de toda la primera pantalla y el país ocupa ≥ 65 % del alto",
+      "pass": true,
+      "detail": "lienzo 100 %, país 70 % del alto"
+    },
+    {
+      "name": "escritorio: sin scroll horizontal ni errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (escritorio, primera pantalla): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: la rueda sobre el mapa desplaza la página con normalidad y no cambia el zoom",
+      "pass": true,
+      "detail": "scrollY 300"
+    },
+    {
+      "name": "recorrido: Ctrl + rueda acerca el mapa sin mover la página",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: al inicio la portada está visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: al avanzar la portada se repliega (título compacto)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: el paso del corte 1869 activa su período y su cartografía (291 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1869\",\"hero\":\"false\",\"active\":\"corte-1869\",\"n\":291,\"y\":2624}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1895 activa su período y su cartografía (424 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1895\",\"hero\":\"false\",\"active\":\"corte-1895\",\"n\":424,\"y\":3416}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1914 activa su período y su cartografía (454 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1914\",\"hero\":\"false\",\"active\":\"corte-1914\",\"n\":454,\"y\":4208}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1947 activa su período y su cartografía (482 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1947\",\"hero\":\"false\",\"active\":\"corte-1947\",\"n\":482,\"y\":5000}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1960 activa su período y su cartografía (508 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1960\",\"hero\":\"false\",\"active\":\"corte-1960\",\"n\":508,\"y\":5792}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1970 activa su período y su cartografía (508 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1970\",\"hero\":\"false\",\"active\":\"corte-1970\",\"n\":508,\"y\":6584}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1980 activa su período y su cartografía (519 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1980\",\"hero\":\"false\",\"active\":\"corte-1980\",\"n\":519,\"y\":7376}"
+    },
+    {
+      "name": "recorrido: el paso del corte 1991 activa su período y su cartografía (524 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1991\",\"hero\":\"false\",\"active\":\"corte-1991\",\"n\":524,\"y\":8168}"
+    },
+    {
+      "name": "recorrido: el paso del corte 2001 activa su período y su cartografía (533 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-2001\",\"hero\":\"false\",\"active\":\"corte-2001\",\"n\":533,\"y\":8960}"
+    },
+    {
+      "name": "recorrido: el paso del corte 2010 activa su período y su cartografía (527 unidades); el escenario sigue fijo",
+      "pass": true,
+      "detail": "{\"period\":\"corte-2010\",\"hero\":\"false\",\"active\":\"corte-2010\",\"n\":527,\"y\":9752}"
+    },
+    {
+      "name": "regla temporal: elegir 1947 dentro del recorrido lleva a su paso y mantiene un solo corte en el mapa",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1947\",\"hero\":\"false\",\"active\":\"corte-1947\",\"n\":482,\"y\":5000}"
+    },
+    {
+      "name": "recorrido: un período sin cartografía vacía el mapa y lo declara (sin geometrías)",
+      "pass": true,
+      "detail": "{\"period\":\"virreinato\",\"hero\":\"false\",\"active\":\"sinmapa-virreinato\",\"n\":0,\"y\":12346}"
+    },
+    {
+      "name": "axe (escritorio, paso sin mapa): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (escritorio, paso de corte): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recorrido: el final muestra alcance y créditos con la atribución",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: clic sobre el mapa selecciona la unidad y muestra su rótulo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: el cajón muestra la ficha y el mapa se desplaza para no quedar tapado",
+      "pass": true,
+      "detail": "{\"drawerLeft\":1051,\"paisRight\":916,\"ficha\":true}"
+    },
+    {
+      "name": "axe (escritorio, cajón abierto con ficha): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "carga: los diez cortes se cargan desde la regla temporal (una petición por corte, bajo demanda)",
+      "pass": true,
+      "detail": "1895.geojson,1914.geojson,1947.geojson,1960.geojson,1970.geojson,1980.geojson,1991.geojson,2001.geojson,2010.geojson"
+    },
+    {
+      "name": "movimiento reducido: sin animaciones ni transiciones ni desplazamiento suave",
+      "pass": true,
+      "detail": "{\"anim\":\"1e-06s\",\"scrollBehavior\":\"auto\",\"trans\":\"1e-06s\"}"
+    },
+    {
+      "name": "movimiento reducido: el cambio de corte no deja capa saliente (sin fundido)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: el recorrido sigue funcionando",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: la regla lleva al paso de inmediato",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "movimiento reducido: sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320×640 táctil: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":168,\"paisDentro\":true,\"stageBottom\":448,\"vh\":640,\"chicos\":[]}"
+    },
+    {
+      "name": "320×640 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390×844 táctil: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":286,\"paisDentro\":true,\"stageBottom\":591,\"vh\":844,\"chicos\":[]}"
+    },
+    {
+      "name": "390×844 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe (móvil 390, primera pantalla): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":514,\"paisDentro\":true,\"stageBottom\":1024,\"vh\":1024,\"chicos\":[]}"
+    },
+    {
+      "name": "768×1024 táctil: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"stacked\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":359,\"paisDentro\":true,\"stageBottom\":660,\"vh\":1024,\"chicos\":[]}"
+    },
+    {
+      "name": "768×1024 táctil: objetivos táctiles ≥ 44 px",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1024×768: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":510,\"paisDentro\":true,\"stageBottom\":768,\"vh\":768,\"chicos\":[]}"
+    },
+    {
+      "name": "1440×900: sin desborde horizontal, título, mapa y regla a la vista, país dentro del ancho",
+      "pass": true,
+      "detail": "{\"layout\":\"overlay\",\"h1\":true,\"timeline\":true,\"attrib\":true,\"rotulo\":true,\"paisAltoPx\":627,\"paisDentro\":true,\"stageBottom\":900,\"vh\":900,\"chicos\":[]}"
+    },
+    {
+      "name": "móvil: el recorrido cambia de corte con el desplazamiento y el mapa queda fijo arriba",
+      "pass": true,
+      "detail": "{\"period\":\"corte-1947\",\"hero\":\"true\",\"active\":\"corte-1947\",\"n\":482,\"y\":3186}"
+    },
+    {
+      "name": "móvil: la hoja contextual muestra la ficha y se apoya debajo del mapa sin taparlo",
+      "pass": true,
+      "detail": "{\"stageBottom\":591,\"sheetTop\":591,\"ficha\":true}"
+    },
+    {
+      "name": "axe (móvil, hoja abierta con ficha): sin violaciones",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "texto ampliado (24 px de base, 390×844): sin desborde horizontal y regla temporal a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    },
+    {
+      "name": "texto ampliado (32 px de base, 390×844): sin desborde horizontal y regla temporal a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    },
+    {
+      "name": "texto ampliado (24 px de base, 1440×900): sin desborde horizontal y regla temporal a la vista",
+      "pass": true,
+      "detail": "{\"h1\":true,\"tl\":true,\"stop\":true}"
+    }
+  ],
+  "metrics": {
+    "primera_pantalla_escritorio": {
+      "layout": "overlay",
+      "h1": {
+        "w": 677,
+        "bottom": 296
+      },
+      "lienzoMapaPct": 100,
+      "altoPaisPct": 70,
+      "timelineEnPrimeraPantalla": true,
+      "advertenciaVisible": true,
+      "rotuloVisible": true,
+      "estado": true,
+      "scrollY": 0
+    },
+    "diez_cortes_desde_regla_ms": 1161,
+    "responsive_320×640 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 168,
+      "paisDentro": true,
+      "stageBottom": 448,
+      "vh": 640,
+      "chicos": []
+    },
+    "responsive_390×844 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 286,
+      "paisDentro": true,
+      "stageBottom": 591,
+      "vh": 844,
+      "chicos": []
+    },
+    "responsive_768×1024": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 514,
+      "paisDentro": true,
+      "stageBottom": 1024,
+      "vh": 1024,
+      "chicos": []
+    },
+    "responsive_768×1024 táctil": {
+      "layout": "stacked",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 359,
+      "paisDentro": true,
+      "stageBottom": 660,
+      "vh": 1024,
+      "chicos": []
+    },
+    "responsive_1024×768": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 510,
+      "paisDentro": true,
+      "stageBottom": 768,
+      "vh": 768,
+      "chicos": []
+    },
+    "responsive_1440×900": {
+      "layout": "overlay",
+      "h1": true,
+      "timeline": true,
+      "attrib": true,
+      "rotulo": true,
+      "paisAltoPx": 627,
+      "paisDentro": true,
+      "stageBottom": 900,
+      "vh": 900,
+      "chicos": []
+    }
+  }
+}

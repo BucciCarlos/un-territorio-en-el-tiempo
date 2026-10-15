@@ -1,0 +1,728 @@
+[
+  {
+    "id": "division-censal-1869",
+    "title": "Divisiones censales 1869 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1869, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1869.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1869"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1869"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1895",
+    "title": "Divisiones censales 1895 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1895, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1895.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1895"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1895"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1914",
+    "title": "Divisiones censales 1914 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1914, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1914.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1914"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1914"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1947",
+    "title": "Divisiones censales 1947 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1947, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1947.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1947"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1947"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1960",
+    "title": "Divisiones censales 1960 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1960, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1960.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1960"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1960"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1970",
+    "title": "Divisiones censales 1970 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1970, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1970.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1970"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1970"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1980",
+    "title": "Divisiones censales 1980 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1980, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1980.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1980"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1980"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-1991",
+    "title": "Divisiones censales 1991 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 1991, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/1991.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 1991"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-1991"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-2001",
+    "title": "Divisiones censales 2001 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 2001, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/2001.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 2001"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-2001"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "division-censal-2010",
+    "title": "Divisiones censales 2010 (reconstrucción retrospectiva)",
+    "role": "historical",
+    "description": "Divisiones de segundo orden (departamentos y equivalentes) usadas para tabular el censo de 2010, reconstruidas retrospectivamente por el autor sobre la cartografía actual.",
+    "represents": "Cómo el sistema estadístico dividía y contaba el territorio en el censo de esa fecha, según una reconstrucción posterior.",
+    "doesNotRepresent": "No es control efectivo del Estado, ni territorios indígenas, ni fronteras de época, ni provincias históricas exactas, ni evidencia de incorporación territorial por sí sola. Los códigos de provincia son los actuales.",
+    "derivation": "retrospective_reconstruction",
+    "dataStatus": "pending_validation",
+    "geometry": {
+      "href": "geo/censos/2010.geojson",
+      "kind": "polygon",
+      "dataDate": "versión 2026v2 (mayo de 2026) de la base; corte censal 2010"
+    },
+    "defaultVisible": true,
+    "periodIds": [
+      "corte-2010"
+    ],
+    "category": "census_division_reconstruction",
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "CC BY 2.5 AR",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+      "attribution": "Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Indicar los cambios realizados.",
+      "conditions": [
+        "Atribución obligatoria",
+        "Indicar los cambios realizados (simplificación, recorte, reasignación de identificadores)",
+        "Trasladar el aviso de no oficialidad del autor"
+      ]
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida retrospectivamente sobre el mapa actual (método «de adelante hacia atrás»). No es jurisdicción formal de la época ni control efectivo; algunas unidades son aproximadas según el autor."
+    },
+    "validation": {
+      "status": "in_review",
+      "reviewedBy": "Fase 3B: validación técnica automatizada (data/scripts); falta revisión histórica humana"
+    }
+  },
+  {
+    "id": "jurisdicciones-administrativas",
+    "title": "Jurisdicciones administrativas",
+    "role": "historical",
+    "description": "Divisiones administrativas o legales de cada período.",
+    "represents": "La atribución legal o administrativa de un espacio a una autoridad, con su fecha.",
+    "doesNotRepresent": "No indica ocupación, población ni control efectivo. Una jurisdicción nominal no se lee como control.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010",
+      "actualidad"
+    ],
+    "category": "administrative_jurisdiction",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "control-territorial",
+    "title": "Control territorial",
+    "role": "historical",
+    "description": "Ámbitos donde una autoridad ejercía control político o militar efectivo.",
+    "represents": "Control efectivo documentado por fuentes que lo describan.",
+    "doesNotRepresent": "No equivale a la jurisdicción nominal ni a una frontera acordada.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010"
+    ],
+    "category": "territorial_control",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "presencia-areas-culturales",
+    "title": "Presencia y áreas culturales",
+    "role": "historical",
+    "description": "Presencia de pueblos y áreas culturales o lingüísticas.",
+    "represents": "Presencia o área cultural, con su fuente y grado de certeza.",
+    "doesNotRepresent": "No son fronteras ni territorios exclusivos: sus bordes son difusos y pueden superponerse.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010"
+    ],
+    "category": "cultural_presence",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "reclamados-disputados",
+    "title": "Territorios reclamados o disputados",
+    "role": "historical",
+    "description": "Espacios que una parte reclamaba y otra discutía.",
+    "represents": "Un reclamo, indicando quién reclama y quién disputa.",
+    "doesNotRepresent": "No es una frontera acordada ni implica reconocimiento del reclamo.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010"
+    ],
+    "category": "claimed_or_disputed",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "acontecimientos",
+    "title": "Acontecimientos",
+    "role": "historical",
+    "description": "Hechos puntuales con fecha y lugar documentados.",
+    "represents": "Hechos con fecha y ubicación respaldadas por fuente.",
+    "doesNotRepresent": "No hay marcadores sin ubicación documentada: los hechos sin lugar verificado se listan, pero no se dibujan en el mapa.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": true,
+    "periodIds": [
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010"
+    ],
+    "category": "point_event",
+    "sourceIds": [],
+    "license": {
+      "name": "Sin datos incorporados",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos: la certeza se evaluará al incorporar cartografía validada."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "referencia-contemporanea",
+    "title": "Referencia geográfica contemporánea",
+    "role": "contemporary_reference",
+    "description": "Contorno y provincias actuales, solo para orientarse.",
+    "represents": "La geografía actual, como referencia para ubicar el mapa.",
+    "doesNotRepresent": "No es una frontera histórica: los límites de cualquier período anterior eran distintos.",
+    "derivation": "none",
+    "dataStatus": "no_data",
+    "geometry": null,
+    "defaultVisible": false,
+    "periodIds": [
+      "precolonial",
+      "colonizacion-temprana",
+      "virreinato",
+      "independencia",
+      "corte-1869",
+      "corte-1895",
+      "corte-1914",
+      "corte-1947",
+      "corte-1960",
+      "corte-1970",
+      "corte-1980",
+      "corte-1991",
+      "corte-2001",
+      "corte-2010",
+      "actualidad"
+    ],
+    "category": "administrative_jurisdiction",
+    "sourceIds": [],
+    "candidateSourceIds": [
+      "ign-capas-sig"
+    ],
+    "license": {
+      "name": "Términos y condiciones del IGN (tyc1)",
+      "status": "verified",
+      "url": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "attribution": "FUENTE: Instituto Geográfico Nacional de la República Argentina"
+    },
+    "uncertainty": {
+      "level": "unknown",
+      "kinds": [],
+      "note": "Capa sin datos incorporados."
+    },
+    "validation": {
+      "status": "pending"
+    }
+  }
+]

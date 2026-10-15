@@ -1,0 +1,82 @@
+{
+  "year": 1869,
+  "archivo": "Departamentos_1869.shp",
+  "encoding_cpg": "UTF-8",
+  "shape_type": "POLYGON",
+  "bbox_lon_lat": [
+    -73.5708,
+    -55.0556,
+    -53.6372,
+    -21.7808
+  ],
+  "campos": [
+    {
+      "nombre": "PROV_COD",
+      "tipo": "C",
+      "largo": 2
+    },
+    {
+      "nombre": "DEPTO",
+      "tipo": "C",
+      "largo": 250
+    },
+    {
+      "nombre": "LINK_",
+      "tipo": "C",
+      "largo": 7
+    }
+  ],
+  "registros": 291,
+  "geometrias_nulas": [],
+  "geometrias_vacias": [],
+  "tipos_geometria": {
+    "Polygon": 284,
+    "MultiPolygon": 7
+  },
+  "poligonos_componentes": 424,
+  "agujeros": 0,
+  "componentes_muy_pequenos_lt_1e-6_grados2": 4,
+  "vertices_originales": 617305,
+  "invalidas": [
+    {
+      "idx": 104,
+      "LINK_": "10901",
+      "DEPTO": "Piedra Blanca",
+      "motivo": "Ring Self-intersection[-65.6651688759999 -28.417782894]"
+    }
+  ],
+  "n_invalidas": 1,
+  "prov_cod_unicos": [
+    "02",
+    "06",
+    "10",
+    "14",
+    "18",
+    "22",
+    "26",
+    "30",
+    "34",
+    "38",
+    "42",
+    "46",
+    "50",
+    "54",
+    "66",
+    "70",
+    "74",
+    "82",
+    "86",
+    "90",
+    "94",
+    "99"
+  ],
+  "prov_cod_vacios": 0,
+  "nombres_vacios": 0,
+  "nombres_con_espacios_extremos": 0,
+  "nombres_con_mojibake": [],
+  "nombres_con_signo_pregunta": [],
+  "link_vacios": 1,
+  "link_duplicados": [],
+  "provincia_mas_nombre_duplicados": [],
+  "coordenadas_fuera_de_rango": 0
+}

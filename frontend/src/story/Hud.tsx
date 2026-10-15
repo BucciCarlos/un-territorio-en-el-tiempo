@@ -1,0 +1,213 @@
+import { forwardRef, useEffect, useRef, useState } from 'react';
+import type { Scene, SceneEvent } from './scenes';
+import { STATE_SHORT } from './EventViews';
+import type { DrawerTab } from './Drawer';
+import { useBuildKind } from './buildMode';
+
+/** Año grande: al pasar de una escena a otra los años «corren» (solo presentación; nunca inventa una fecha). */
+function BigDisplay({ scene, reducedMotion }: { scene: Scene; reducedMotion: boolean }) {
+  const year = scene.displaySize === 'year' ? Number(scene.display) : null;
+  const [shown, setShown] = useState<number | null>(year);
+  const from = useRef<number | null>(year);
+  useEffect(() => {
+    if (year === null) {
+      from.current = null;
+      setShown(null);
+      return;
+    }
+    if (reducedMotion || from.current === null || from.current === year) {
+      from.current = year;
+      setShown(year);
+      return;
+    }
+    const a = from.current;
+    const dur = Math.min(900, 380 + Math.abs(year - a) * 4);
+    const t0 = performance.now();
+    let id = 0;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - (1 - p) ** 3;
+      const v = Math.round(a + (year - a) * eased);
+      from.current = v;
+      setShown(v);
+      if (p < 1) id = requestAnimationFrame(step);
+      else from.current = year;
+    };
+    id = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(id);
+  }, [year, reducedMotion]);
+  return (
+    <p className="sx-hud__display" data-size={scene.displaySize} data-kind={scene.kind} aria-hidden="true" data-testid="hud-display">
+      {year !== null ? (shown ?? year) : <span key={scene.id} className="sx-enter">{scene.display}</span>}
+    </p>
+  );
+}
+
+interface HudProps {
+  scene: Scene;
+  total: number;
+  /** Acontecimiento en foco dentro de la escena (cámara al destino 6I si lo tiene). */
+  focusEvent: SceneEvent | null;
+  reducedMotion: boolean;
+  drawerOpen: boolean;
+  onPrev: () => void;
+  onNext: () => void;
+  onGo: (id: string) => void;
+  onFocusEvent: (key: string | null) => void;
+  onOpenFicha: (key: string) => void;
+  onOpenTab: (tab: DrawerTab) => void;
+  onToggleDrawer: () => void;
+}
+
+const MAX_CHIPS = 6;
+
+/**
+ * Lo que se lee de inmediato: fecha, escena y síntesis breve. La ampliación (qué comprender, fichas, fuentes, estado de
+ * revisión, límites del mapa) vive en el cajón, para no saturar la escena.
+ */
+export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
+  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
+  ref,
+) {
+  const review = useBuildKind() === 'review';
+  const textRef = useRef<HTMLDivElement>(null);
+  // Si el texto no cabe, se desplaza dentro de la escena: entonces debe poder recorrerse con teclado (y solo entonces).
+  const [scrollable, setScrollable] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  useEffect(() => setShowAll(false), [scene.id]);
+  useEffect(() => {
+    const el = textRef.current;
+    if (!el) return;
+    const check = () => setScrollable(el.scrollHeight > el.clientHeight + 2);
+    check();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [scene.id, focusEvent?.key, showAll]);
+  const first = scene.index === 0;
+  const last = scene.index === total - 1;
+  const events = scene.events;
+  const many = events.length > MAX_CHIPS + 1;
+  const visible = many && !showAll ? events.slice(0, MAX_CHIPS) : events;
+  return (
+    <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="hud" data-kind={scene.kind} data-scene-id={scene.id} data-chapter={scene.chapterId} data-focus={focusEvent ? 'event' : 'scene'}>
+      <p className="sx-hud__kicker" data-testid="hud-kicker">
+        <span className="sx-long">{scene.kicker}</span>
+        <span className="sx-short">{scene.kickerShort}</span>
+      </p>
+      <BigDisplay scene={scene} reducedMotion={reducedMotion} />
+      <div
+        key={scene.id}
+        ref={textRef}
+        className="sx-hud__text sx-enter"
+        {...(scrollable ? { tabIndex: 0, role: 'region', 'aria-label': 'Texto de la escena (se desplaza)' } : {})}
+      >
+        {scene.dateLine !== scene.display && <p className="sx-hud__dateline" data-testid="hud-dateline">{scene.dateLine}</p>}
+        <h2 className="sx-hud__title" id="sx-scene-title" data-testid="hud-title">{scene.title}</h2>
+        <p className="sx-hud__synth" data-testid="hud-synthesis">{scene.synthesis}</p>
+        {scene.correction && scene.correction.grupo !== 'A' && (
+          <p className="sx-hud__pending" data-testid="hud-pending" data-grupo={scene.correction.grupo}>
+            <span aria-hidden="true">◌</span>{' '}
+            <span><strong>{scene.correction.grupo === 'B' ? 'Pendiente.' : 'Excluida.'}</strong> {scene.correction.grupo === 'B' ? 'Texto provisional: falta revisión especializada.' : 'Sin desarrollo mientras persista el bloqueo editorial.'}</span>{' '}
+            <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-pending">Qué falta</button>
+          </p>
+        )}
+
+        {scene.gate && (
+          <div className="sx-hud__gate" role="note" data-testid="hud-gate">
+            <p><strong>Este paso entra en el tiempo de una guerra.</strong> Podés seguir con el recorrido o saltar a lo que vino después de las armas: el diálogo posterior.</p>
+            <button type="button" className="sx-link" onClick={() => onGo(scene.gate!.skipToId)} data-testid="gate-skip">Saltar a «Volver a hablar»</button>
+          </div>
+        )}
+
+        {events.length > 0 && (
+          <div className="sx-hud__hitos" data-testid="hud-events">
+            <span className="sx-hud__hitos-label">Acontecimientos de esta escena · elegí uno para verlo en el mapa</span>
+            <ul>
+              {visible.map((e) => (
+                <li key={e.key}>
+                  <button
+                    type="button"
+                    className="sx-chip"
+                    aria-pressed={focusEvent?.key === e.key}
+                    onClick={() => onFocusEvent(focusEvent?.key === e.key ? null : e.key)}
+                    title={`${e.title} · ${e.date}`}
+                    data-testid={`chip-${e.key}`}
+                    data-state={e.state}
+                    data-located={!!e.frame}
+                  >
+                    <strong>{e.year}</strong>
+                    <span>{e.title.length > 30 ? `${e.title.slice(0, 29).trim()}…` : e.title}</span>
+                    {e.frame && <i className="sx-chip__pin" aria-hidden="true" />}
+                  </button>
+                </li>
+              ))}
+              {many && (
+                <li>
+                  <button type="button" className="sx-chip sx-chip--more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)} data-testid="chips-more">
+                    {showAll ? 'Ver menos' : `+${events.length - MAX_CHIPS} más`}
+                  </button>
+                </li>
+              )}
+            </ul>
+          </div>
+        )}
+
+        {focusEvent && (
+          <div className="sx-hud__focus" data-testid="hud-focus" data-state={focusEvent.state}>
+            <p className="sx-hud__focus-kicker">
+              Acontecimiento en foco · {focusEvent.date} · <span data-testid="hud-focus-state">{STATE_SHORT[focusEvent.state]}</span>
+            </p>
+            <p className="sx-hud__focus-title">{focusEvent.title}</p>
+            {focusEvent.synthesis && <p className="sx-hud__focus-synth" data-testid="hud-focus-synth">{focusEvent.synthesis}</p>}
+            {(review || focusEvent.frame) && (
+            <p className="sx-hud__place" data-framed={!!focusEvent.frame} data-testid="hud-focus-place">
+              <span className="sx-hud__place-mark" aria-hidden="true">{focusEvent.frame ? '◎' : '○'}</span>
+              <span>
+                {focusEvent.place.label && <strong>{focusEvent.place.label}. </strong>}
+                <span className="sx-long">{focusEvent.place.note}</span>
+                <span className="sx-short">{focusEvent.place.noteShort}</span>
+              </span>
+            </p>
+            )}
+            <p className="sx-hud__focus-actions">
+              {focusEvent.hasFicha && <button type="button" className="sx-link" onClick={() => onOpenFicha(focusEvent.key)} data-testid="focus-ficha">Ver ficha completa</button>}
+              <button type="button" className="sx-link" onClick={() => onFocusEvent(null)} data-testid="focus-clear">Volver a la escena</button>
+            </p>
+          </div>
+        )}
+
+        {!focusEvent && (review || scene.place.framed) && (
+          <p className="sx-hud__place" data-framed={scene.place.framed} data-testid="hud-place">
+            <span className="sx-hud__place-mark" aria-hidden="true">{scene.place.framed ? '◎' : '○'}</span>
+            <span>
+              {scene.place.label && <strong>{scene.place.label}. </strong>}
+              <span className="sx-long">{scene.place.note}</span>
+              <span className="sx-short">{scene.place.noteShort}</span>
+            </span>
+          </p>
+        )}
+        <p className="sx-hud__count-hechos">
+          <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-hechos">{events.length} {events.length === 1 ? 'acontecimiento' : 'acontecimientos'} · contexto y fuentes</button>
+          {scene.symbols && <button type="button" className="sx-link" onClick={() => onOpenTab('simbolos')} data-testid="open-symbols">Bandera, himno y escudo</button>}
+          {scene.readings.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('lectura')} data-testid="open-readings">Lectura ampliada</button>}
+          {scene.resources.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('documentos')} data-testid="open-resources">Documentos y evidencias</button>}
+        </p>
+      </div>
+
+      <div className="sx-hud__nav" role="group" aria-label="Navegación de la historia">
+        <button type="button" className="sx-btn" onClick={onPrev} disabled={first} data-testid="nav-prev" aria-keyshortcuts="ArrowLeft">
+          <span aria-hidden="true">←</span> <span>Anterior</span>
+        </button>
+        <button type="button" className="sx-btn sx-btn--primary" onClick={onNext} disabled={last} data-testid="nav-next" aria-keyshortcuts="ArrowRight">
+          <span>Siguiente</span> <span aria-hidden="true">→</span>
+        </button>
+        <button type="button" className="sx-btn sx-btn--quiet" onClick={onToggleDrawer} aria-expanded={drawerOpen} aria-controls="sx-drawer" data-testid="open-context">
+          {drawerOpen ? 'Cerrar contexto' : (<><span className="sx-long">Contexto, fuentes y límites</span><span className="sx-short">Contexto</span></>)}
+        </button>
+        {review && scene.badge && <p className="sx-hud__badge" data-testid="hud-badge"><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction?.grupo === 'B' ? 'Pendiente · no aprobada' : scene.correction?.grupo === 'C' ? 'Excluida · no aprobada' : 'En revisión · no aprobada'}</span></p>}
+      </div>
+    </section>
+  );
+});

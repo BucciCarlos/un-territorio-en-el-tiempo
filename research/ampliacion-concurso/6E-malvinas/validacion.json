@@ -1,0 +1,120 @@
+{
+  "fechaCorte": "2026-10-15",
+  "estado": "PASS",
+  "eventos": 51,
+  "hilos": {
+    "historia": 22,
+    "posguerra": 15,
+    "guerra1982": 14
+  },
+  "puntos": 9,
+  "fuentes": 41,
+  "recursos": 3,
+  "publicables": 0,
+  "pruebasNegativas": [
+    {
+      "caso": "evento publicado",
+      "rechazado": true
+    },
+    {
+      "caso": "revisión aprobada",
+      "rechazado": true
+    },
+    {
+      "caso": "fecha imposible",
+      "rechazado": true
+    },
+    {
+      "caso": "intervalo inverso",
+      "rechazado": true
+    },
+    {
+      "caso": "fuente inexistente",
+      "rechazado": true
+    },
+    {
+      "caso": "fuente no leída",
+      "rechazado": true
+    },
+    {
+      "caso": "localizador ausente",
+      "rechazado": true
+    },
+    {
+      "caso": "publicación GeoJSON",
+      "rechazado": true
+    },
+    {
+      "caso": "geometría de ruta",
+      "rechazado": true
+    },
+    {
+      "caso": "coordenada alterada",
+      "rechazado": true
+    },
+    {
+      "caso": "precisión inventada",
+      "rechazado": true
+    },
+    {
+      "caso": "atribución ausente",
+      "rechazado": true
+    },
+    {
+      "caso": "id repetido",
+      "rechazado": true
+    },
+    {
+      "caso": "hash falso",
+      "rechazado": true
+    },
+    {
+      "caso": "lugar inexistente",
+      "rechazado": true
+    },
+    {
+      "caso": "estatus no disputado",
+      "rechazado": true
+    }
+  ],
+  "antecedentes": [
+    {
+      "ruta": "research/relato-historico-ampliado/FASE5F.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/relato-historico-ampliado/malvinas.review.json",
+      "coincide": true
+    },
+    {
+      "ruta": "research/relato-historico-ampliado/timeline-ampliada.review.json",
+      "coincide": true
+    },
+    {
+      "ruta": "research/contenido-editorial-v2/FASE5H.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/contenido-editorial-v2/licencias-y-citas.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/cartografia-historica-3/FASE5G.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/cartografia-historica-3/contrato-capas.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/integracion-historica-concurso/FASE6B.md",
+      "coincide": true
+    },
+    {
+      "ruta": "research/integracion-historica-concurso/paquete/manifest.json",
+      "coincide": true
+    }
+  ],
+  "errores": [],
+  "limite": "Comprueba el contrato y las huellas; no demuestra verdad histórica, exactitud geodésica ni autorización humana."
+}

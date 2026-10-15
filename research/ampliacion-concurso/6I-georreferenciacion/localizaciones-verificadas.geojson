@@ -1,0 +1,1576 @@
+{
+  "type": "FeatureCollection",
+  "name": "6I-localizaciones-candidatas",
+  "publicable": false,
+  "nota": "Verificado significa procedencia e identidad al grado declarado; solo dos sitios se clasifican históricos. No hay lugares aprobados.",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "gaboto",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.8178144085059,
+          -32.4325244270379
+        ]
+      },
+      "properties": {
+        "id": "gaboto",
+        "nombre": "Gaboto — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=82105120",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s02"
+        ],
+        "detalle": {
+          "idGeoref": "82105120",
+          "provincia": {
+            "id": "82",
+            "nombre": "Santa Fe"
+          },
+          "categoria": "Localidad simple"
+        },
+        "eventos": [
+          "6C:sancti-spiritu-1527"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "santiago",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.259668066644,
+          -27.787684474002
+        ]
+      },
+      "properties": {
+        "id": "santiago",
+        "nombre": "Santiago del Estero — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=86049110",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s03",
+          "s10"
+        ],
+        "detalle": {
+          "idGeoref": "86049110",
+          "provincia": {
+            "id": "86",
+            "nombre": "Santiago del Estero"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:santiago-del-estero-1553",
+          "6D:h22-autonomias"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "cordoba",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.1836065316143,
+          -31.416804474519
+        ]
+      },
+      "properties": {
+        "id": "cordoba",
+        "nombre": "Córdoba — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=14014010",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04"
+        ],
+        "detalle": {
+          "idGeoref": "14014010",
+          "provincia": {
+            "id": "14",
+            "nombre": "Córdoba"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:cordoba-1573"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mendoza",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.8444442314254,
+          -32.8897325533642
+        ]
+      },
+      "properties": {
+        "id": "mendoza",
+        "nombre": "Mendoza — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=50007010",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04",
+          "s08"
+        ],
+        "detalle": {
+          "idGeoref": "50007010",
+          "provincia": {
+            "id": "50",
+            "nombre": "Mendoza"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:mendoza-1561",
+          "6D:h19-andes"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-juan",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.5250172058885,
+          -31.5372590360945
+        ]
+      },
+      "properties": {
+        "id": "san-juan",
+        "nombre": "San Juan — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=70028010",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04"
+        ],
+        "detalle": {
+          "idGeoref": "70028010",
+          "provincia": {
+            "id": "70",
+            "nombre": "San Juan"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:san-juan-1562"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "salta",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.4102860355135,
+          -24.7892720320797
+        ]
+      },
+      "properties": {
+        "id": "salta",
+        "nombre": "Salta — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=66028050",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04",
+          "s07"
+        ],
+        "detalle": {
+          "idGeoref": "66028050",
+          "provincia": {
+            "id": "66",
+            "nombre": "Salta"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:salta-1582",
+          "6D:h11-salta"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "corrientes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.8394728460849,
+          -27.4633450136008
+        ]
+      },
+      "properties": {
+        "id": "corrientes",
+        "nombre": "Corrientes — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=18021020",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04"
+        ],
+        "detalle": {
+          "idGeoref": "18021020",
+          "provincia": {
+            "id": "18",
+            "nombre": "Corrientes"
+          },
+          "categoria": "Localidad simple"
+        },
+        "eventos": [
+          "6C:corrientes-1588"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jujuy",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.2994830799205,
+          -24.1858286711634
+        ]
+      },
+      "properties": {
+        "id": "jujuy",
+        "nombre": "San Salvador de Jujuy — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=38021060",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s04",
+          "s07"
+        ],
+        "detalle": {
+          "idGeoref": "38021060",
+          "provincia": {
+            "id": "38",
+            "nombre": "Jujuy"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:jujuy-1593",
+          "6D:h07-exodo"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "tucuman",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.2037797033494,
+          -26.8303887617109
+        ]
+      },
+      "properties": {
+        "id": "tucuman",
+        "nombre": "San Miguel de Tucumán — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=90084010",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s07"
+        ],
+        "detalle": {
+          "idGeoref": "90084010",
+          "provincia": {
+            "id": "90",
+            "nombre": "Tucumán"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6D:h08-tucuman"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rosario",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.6331755763544,
+          -32.9472133838031
+        ]
+      },
+      "properties": {
+        "id": "rosario",
+        "nombre": "Rosario — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=82084270",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s07"
+        ],
+        "detalle": {
+          "idGeoref": "82084270",
+          "provincia": {
+            "id": "82",
+            "nombre": "Santa Fe"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6F:bandera-belgrano-rosario-1812"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-lorenzo",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.7356874598046,
+          -32.7472614035676
+        ]
+      },
+      "properties": {
+        "id": "san-lorenzo",
+        "nombre": "San Lorenzo — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=82119130",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s07"
+        ],
+        "detalle": {
+          "idGeoref": "82119130",
+          "provincia": {
+            "id": "82",
+            "nombre": "Santa Fe"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6D:h10-san-lorenzo"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pilar",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.913967911731,
+          -34.4586965255936
+        ]
+      },
+      "properties": {
+        "id": "pilar",
+        "nombre": "Pilar — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=06638040",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s10"
+        ],
+        "detalle": {
+          "idGeoref": "06638040",
+          "provincia": {
+            "id": "06",
+            "nombre": "Buenos Aires"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6D:pacto-pilar-1820"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "santa-fe",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.7104784410123,
+          -31.6574749533861
+        ]
+      },
+      "properties": {
+        "id": "santa-fe",
+        "nombre": "Santa Fe — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=82063170",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s03",
+          "s11"
+        ],
+        "detalle": {
+          "idGeoref": "82063170",
+          "provincia": {
+            "id": "82",
+            "nombre": "Santa Fe"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:santa-fe-1573",
+          "6D:constitucion-1853",
+          "6D:h25-pacto-federal"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-nicolas",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.2170580452517,
+          -33.327581039333
+        ]
+      },
+      "properties": {
+        "id": "san-nicolas",
+        "nombre": "San Nicolás de los Arroyos — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=06763050",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s11"
+        ],
+        "detalle": {
+          "idGeoref": "06763050",
+          "provincia": {
+            "id": "06",
+            "nombre": "Buenos Aires"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6D:acuerdo-san-nicolas-1852"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "buenos-aires",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.3721346807736,
+          -34.608416378045
+        ]
+      },
+      "properties": {
+        "id": "buenos-aires",
+        "nombre": "Ciudad de Buenos Aires — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=02014010",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s06",
+          "s11",
+          "s14"
+        ],
+        "detalle": {
+          "idGeoref": "02014010",
+          "provincia": {
+            "id": "02",
+            "nombre": "Ciudad Autónoma de Buenos Aires"
+          },
+          "categoria": "Componente de localidad compuesta"
+        },
+        "eventos": [
+          "6C:mayo-1810-threshold",
+          "6D:6d-defensa-buenos-aires-1807",
+          "6D:6d-invasiones-britanicas-1806",
+          "6D:h04-mayo",
+          "6D:h28-dos-organizaciones",
+          "6D:h33-capital",
+          "6E:h1833-16",
+          "6E:h1833-protesta"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "flores",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.4636862466936,
+          -34.628534187205
+        ]
+      },
+      "properties": {
+        "id": "flores",
+        "nombre": "Flores — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=0204901001",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s12"
+        ],
+        "detalle": {
+          "idGeoref": "0204901001",
+          "provincia": {
+            "id": "02",
+            "nombre": "Ciudad Autónoma de Buenos Aires"
+          },
+          "categoria": "Entidad"
+        },
+        "eventos": [
+          "6D:pacto-flores-1859"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ushuaia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.3037571781958,
+          -54.8074039816905
+        ]
+      },
+      "properties": {
+        "id": "ushuaia",
+        "nombre": "Ushuaia — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=94015020",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s17"
+        ],
+        "detalle": {
+          "idGeoref": "94015020",
+          "provincia": {
+            "id": "94",
+            "nombre": "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+          },
+          "categoria": "Localidad simple"
+        },
+        "eventos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rueda",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.4587807187351,
+          -33.335935157877
+        ]
+      },
+      "properties": {
+        "id": "rueda",
+        "nombre": "Rueda — referencia actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GEOREF",
+        "localizador": "id=82028180",
+        "metodo": "centroide_oficial_actual_sin_transformar",
+        "justificacion": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s12"
+        ],
+        "detalle": {
+          "idGeoref": "82028180",
+          "provincia": {
+            "id": "82",
+            "nombre": "Santa Fe"
+          },
+          "categoria": "Localidad simple"
+        },
+        "eventos": [
+          "6D:h30-pavon-mitre"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "argentina",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -64.0,
+          -34.0
+        ]
+      },
+      "properties": {
+        "id": "argentina",
+        "nombre": "Referencia geográfica amplia del territorio argentino actual",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-AR",
+        "localizador": "AR.txt geonameid=3865483",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s01",
+          "s05",
+          "s14",
+          "s16"
+        ],
+        "detalle": {
+          "geonameid": "3865483",
+          "nombreProveedor": "Argentine Republic",
+          "codigoRasgo": "PCLI"
+        },
+        "eventos": [
+          "6C:precolonial-diversity"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "patagonia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -68.0,
+          -44.0
+        ]
+      },
+      "properties": {
+        "id": "patagonia",
+        "nombre": "Patagonia — referencia regional parcial, sin control histórico",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-AR",
+        "localizador": "AR.txt geonameid=3841798",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s13",
+          "s15"
+        ],
+        "detalle": {
+          "geonameid": "3841798",
+          "nombreProveedor": "Patagonia",
+          "codigoRasgo": "RGN"
+        },
+        "eventos": [
+          "6D:h32-conquista"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pampas",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.0,
+          -35.0
+        ]
+      },
+      "properties": {
+        "id": "pampas",
+        "nombre": "Pampas — referencia regional, sin límites históricos",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-AR",
+        "localizador": "AR.txt geonameid=3842181",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s13"
+        ],
+        "detalle": {
+          "geonameid": "3842181",
+          "nombreProveedor": "Pampas",
+          "codigoRasgo": "RGN"
+        },
+        "eventos": [
+          "6D:h32-conquista"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "bolivia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.0,
+          -17.0
+        ]
+      },
+      "properties": {
+        "id": "bolivia",
+        "nombre": "Bolivia actual — contexto del Alto Perú, sin límites históricos",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-BO",
+        "localizador": "BO.txt geonameid=3923057",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s07"
+        ],
+        "detalle": {
+          "geonameid": "3923057",
+          "nombreProveedor": "Plurinational State of Bolivia",
+          "codigoRasgo": "PCLI"
+        },
+        "eventos": [
+          "6D:h12-reveses"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "paraguay",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.0,
+          -23.33333
+        ]
+      },
+      "properties": {
+        "id": "paraguay",
+        "nombre": "Paraguay actual — referencia parcial del teatro regional",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-PY",
+        "localizador": "PY.txt geonameid=3437598",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s12"
+        ],
+        "detalle": {
+          "geonameid": "3437598",
+          "nombreProveedor": "Republic of Paraguay",
+          "codigoRasgo": "PCLI"
+        },
+        "eventos": [
+          "6D:h31-paraguay"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "maipu-chile",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -70.7651,
+          -33.51421
+        ]
+      },
+      "properties": {
+        "id": "maipu-chile",
+        "nombre": "Maipú (Chile) — ciudad actual, no campo de batalla",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-CL",
+        "localizador": "CL.txt geonameid=3880980",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s08"
+        ],
+        "detalle": {
+          "geonameid": "3880980",
+          "nombreProveedor": "Maipú",
+          "codigoRasgo": "PPL"
+        },
+        "eventos": [
+          "6D:h20-maipu"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "malvinas",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.0,
+          -51.75
+        ]
+      },
+      "properties": {
+        "id": "malvinas",
+        "nombre": "Malvinas — punto físico del archipiélago",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3427040",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-01",
+          "malvinas-10"
+        ],
+        "detalle": {
+          "geonameid": "3427040",
+          "nombreProveedor": "Falkland Islands (Islas Malvinas)",
+          "codigoRasgo": "ISLS"
+        },
+        "eventos": [
+          "6E:h1765"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "puerto-soledad",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.10896,
+          -51.52367
+        ]
+      },
+      "properties": {
+        "id": "puerto-soledad",
+        "nombre": "Puerto Soledad / Port Louis — topónimo actual",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3426791",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s18",
+          "s19",
+          "malvinas-02",
+          "malvinas-03",
+          "malvinas-04"
+        ],
+        "detalle": {
+          "geonameid": "3426791",
+          "nombreProveedor": "Port Louis Settlement",
+          "codigoRasgo": "PPL"
+        },
+        "eventos": [
+          "6E:h1764",
+          "6E:h1767",
+          "6E:h1811",
+          "6E:h1820",
+          "6E:h1829",
+          "6E:h1831",
+          "6E:h1833-02",
+          "6E:h1833-03"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "egmont",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.05,
+          -51.35
+        ]
+      },
+      "properties": {
+        "id": "egmont",
+        "nombre": "Egmont — ruinas del gazetteer, precisión histórica pendiente",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3831829",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s18",
+          "malvinas-02"
+        ],
+        "detalle": {
+          "geonameid": "3831829",
+          "nombreProveedor": "Port Egmont Settlement",
+          "codigoRasgo": "RUIN"
+        },
+        "eventos": [
+          "6E:h1766",
+          "6E:h1770",
+          "6E:h1771",
+          "6E:h1774"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "stanley",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -57.85701,
+          -51.69382
+        ]
+      },
+      "properties": {
+        "id": "stanley",
+        "nombre": "Puerto Argentino / Stanley — localidad, no desembarco",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3426691",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s20",
+          "malvinas-06",
+          "malvinas-08"
+        ],
+        "detalle": {
+          "geonameid": "3426691",
+          "nombreProveedor": "Stanley",
+          "codigoRasgo": "PPLC"
+        },
+        "eventos": [
+          "6E:g0402",
+          "6E:g0614"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "san-carlos",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -59.06486,
+          -51.54518
+        ]
+      },
+      "properties": {
+        "id": "san-carlos",
+        "nombre": "San Carlos Water — referencia de bahía",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3426739",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-07"
+        ],
+        "detalle": {
+          "geonameid": "3426739",
+          "nombreProveedor": "San Carlos Water",
+          "codigoRasgo": "INLT"
+        },
+        "eventos": [
+          "6E:g0521"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "darwin",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.95961,
+          -51.80693
+        ]
+      },
+      "properties": {
+        "id": "darwin",
+        "nombre": "Darwin — pueblo, NO cementerio",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3427086",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-07"
+        ],
+        "detalle": {
+          "geonameid": "3427086",
+          "nombreProveedor": "Darwin",
+          "codigoRasgo": "PPL"
+        },
+        "eventos": [
+          "6E:g0528"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "goose-green",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -58.97255,
+          -51.82774
+        ]
+      },
+      "properties": {
+        "id": "goose-green",
+        "nombre": "Pradera del Ganso / Goose Green — pueblo",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-FK",
+        "localizador": "FK.txt geonameid=3426996",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-07"
+        ],
+        "detalle": {
+          "geonameid": "3426996",
+          "nombreProveedor": "Goose Green Settlement",
+          "codigoRasgo": "PPL"
+        },
+        "eventos": [
+          "6E:g0528"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "grytviken",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.5092,
+          -54.28111
+        ]
+      },
+      "properties": {
+        "id": "grytviken",
+        "nombre": "Grytviken — localidad",
+        "clase": "referencia_contextual",
+        "fuenteCoordenadas": "GN-GS",
+        "localizador": "GS.txt geonameid=3426466",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "ciudad_o_toponimo_actual",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-07"
+        ],
+        "detalle": {
+          "geonameid": "3426466",
+          "nombreProveedor": "Grytviken",
+          "codigoRasgo": "PPLC"
+        },
+        "eventos": [
+          "6E:g0403-georgias"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "georgia",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -36.75,
+          -54.25
+        ]
+      },
+      "properties": {
+        "id": "georgia",
+        "nombre": "Georgia del Sur — punto insular",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-GS",
+        "localizador": "GS.txt geonameid=3426223",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-10"
+        ],
+        "detalle": {
+          "geonameid": "3426223",
+          "nombreProveedor": "South Georgia",
+          "codigoRasgo": "ISL"
+        },
+        "eventos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sandwich",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -26.5,
+          -57.75
+        ]
+      },
+      "properties": {
+        "id": "sandwich",
+        "nombre": "Sandwich del Sur — punto del grupo",
+        "clase": "region_aproximada",
+        "fuenteCoordenadas": "GN-GS",
+        "localizador": "GS.txt geonameid=3426222",
+        "metodo": "punto_de_gazetteer_no_reconstruccion",
+        "justificacion": "Referencia geográfica del proveedor, sin reconstrucción de actos ni contornos históricos.",
+        "confianza": "media",
+        "precision": "regional_no_delimita_extension",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "CC BY 4.0",
+        "atribucion": "GeoNames y colaboradores — geonames.org, CC BY 4.0; selección y rótulos del proyecto.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "malvinas-10"
+        ],
+        "detalle": {
+          "geonameid": "3426222",
+          "nombreProveedor": "South Sandwich Islands",
+          "codigoRasgo": "ISLS"
+        },
+        "eventos": []
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "casa-tucuman",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -65.20445095,
+          -26.83302265
+        ]
+      },
+      "properties": {
+        "id": "casa-tucuman",
+        "nombre": "Casa Histórica: sede documentada del Congreso",
+        "clase": "emplazamiento_comprobado",
+        "fuenteCoordenadas": "OSM-CASA",
+        "localizador": "way/87896967 version 9",
+        "metodo": "centro_del_bbox_de_edificio_actual",
+        "justificacion": "CASA-HIST documenta que el salón del Congreso se conserva dentro de un edificio parcialmente reconstruido. Centro cartográfico del edificio, no lugar de una firma.",
+        "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+        "precision": "escala_de_sitio_no_punto_del_acto",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "ODbL 1.0",
+        "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto derivado ODbL 1.0.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s08"
+        ],
+        "detalle": {
+          "fuenteHistorica": "CASA-HIST",
+          "versionOSM": "9",
+          "timestampOSM": "2026-07-18T21:44:52Z"
+        },
+        "eventos": [
+          "6D:h16-congreso",
+          "6D:h17-independencia",
+          "6F:bandera-1816-consagracion"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "santa-fe-vieja",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -60.1583161,
+          -31.2131147
+        ]
+      },
+      "properties": {
+        "id": "santa-fe-vieja",
+        "nombre": "Santa Fe la Vieja: parque sobre el asiento histórico",
+        "clase": "emplazamiento_comprobado",
+        "fuenteCoordenadas": "OSM-SFV",
+        "localizador": "relation/8319271, resultado Nominatim fijado",
+        "metodo": "punto_representativo_del_parque_arqueologico",
+        "justificacion": "SF-PARQUE y SF-RUINAS identifican el asiento histórico; OSM identifica el mismo parque. No es un punto de plaza, acta ni edificio colonial particular.",
+        "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+        "precision": "escala_de_sitio_no_punto_del_acto",
+        "errorMetros": null,
+        "crs": "OGC:CRS84; longitud, latitud WGS84",
+        "licencia": "ODbL 1.0",
+        "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto representativo ODbL 1.0.",
+        "publicable": false,
+        "revisionHumana": "pendiente",
+        "marcadorDeAcontecimientoPermitido": false,
+        "destinoCamaraCandidato": true,
+        "escenas": [
+          "s03"
+        ],
+        "detalle": {
+          "fuenteHistorica": "SF-PARQUE",
+          "fuenteContraste": "SF-RUINAS"
+        },
+        "eventos": [
+          "6C:santa-fe-1573"
+        ]
+      }
+    }
+  ]
+}

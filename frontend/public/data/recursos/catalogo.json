@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "status": "recursos_en_revision_local",
+  "publicable": false,
+  "publicationApproved": false,
+  "note": "Generado por scripts/build-resources.mjs desde research/ampliacion-concurso/6O-fuentes-alternativas. No editar a mano. Solo vista local de revisión: la compilación pública no incluye ningún recurso sin aprobación del autor. La clase A/B de 6O es un resultado de investigación, NO una aprobación editorial, histórica ni jurídica.",
+  "source": "research/ampliacion-concurso/6O-fuentes-alternativas",
+  "inputsSha256": {
+    "fuentes-candidatas.csv": "1ca92b9a59caa1078f5fd3a8bb404f3a553d07298cfbcf6587daea964fa4a277",
+    "evidencias/manifest-sha256.json": "72b54df41a3429ea47b658afa9c3999623e713b8ea1b15972e3b91bba5c41557",
+    "evidencias/colton-1855-original.jpg": "4bd6b7b7651e54d1c1843115823f4536d156f0e4d0ca17216325a24e5a664c0f",
+    "evidencias/aguadita-zenodo.json": "e634f60972bf7e51bc749fc372e7c4d25d540e99b9c3cc6989cebba591c9cb09"
+  },
+  "counts": {
+    "evaluados6O": 19,
+    "clases6O": {
+      "A": 1,
+      "B": 4,
+      "C": 9,
+      "D": 5
+    },
+    "incorporados": 2,
+    "descartadosCoD": 14
+  },
+  "recursos": [
+    {
+      "id": "colton-1855",
+      "origen6O": "O04",
+      "clase6O": "A",
+      "tipo": "facsimil",
+      "titulo": "Argentine Republic, Chili, Uruguay and Paraguay (Colton, 1855)",
+      "autoria": "J. H. Colton; publicado en G. W. Colton, Colton's Atlas of the World, vol. 1 (Nueva York, 1855), lámina 62",
+      "fecha": "1855",
+      "escenas": [
+        "s11"
+      ],
+      "archivo": {
+        "path": "colton-1855.jpg",
+        "bytes": 3865168,
+        "sha256": "4bd6b7b7651e54d1c1843115823f4536d156f0e4d0ca17216325a24e5a664c0f",
+        "sha1Commons": "c03aacda663d9949e4f7330e4eb7571242167ace",
+        "ancho": 3276,
+        "alto": 4000,
+        "tipo": "image/jpeg"
+      },
+      "uso": "documento_de_epoca_consultable",
+      "explicacion": "Facsímil de un mapa estadounidense de 1855. Muestra cómo representaba ese cartógrafo la región: sus colores, nombres y líneas son LA REPRESENTACIÓN DE SU AUTOR, no una frontera verificada ni una prueba de control efectivo. Una misma representación nacional aparece sin distinguir con claridad la situación institucional de Buenos Aires: no sirve como prueba única del Estado de Buenos Aires ni de la Confederación. Sus rótulos sobre pueblos indígenas son lenguaje de la época y de su autor, no una descripción de esos pueblos ni de su territorio.",
+      "limites": [
+        "No se georreferencia ni se superpone al mapa actual; sus líneas no se convierten en geometrías.",
+        "No es fuente única de fronteras ni de jurisdicciones; el color no demuestra control.",
+        "El error de posición del grabado no está medido.",
+        "Es posterior al intervalo de la escena (1831–1853): se ofrece como documento de época próximo, no como ilustración de un año de la escena.",
+        "Los rótulos del mapa son del autor y de su época; requieren lectura crítica."
+      ],
+      "derechos": {
+        "estado": "Dominio público declarado individualmente en Wikimedia Commons (PD-Art / PD-old-auto-expired; autor fallecido en 1893; marca de dominio público)",
+        "escaneo": "Escaneo aportado por Geographicus Rare Antique Maps a Wikimedia Commons",
+        "url": "https://commons.wikimedia.org/wiki/File:1855_Colton_Map_of_Argentina,_Chile,_Paraguay_and_Uruguay_-_Geographicus_-_ArgentinaChile-colton-1855.jpg",
+        "atribucionRequerida": false,
+        "sugerencia": "Citar autor, obra, escaneo (Geographicus vía Wikimedia Commons) y la URL de la ficha.",
+        "alcance": "Solo este archivo individual. Una declaración de dominio público es una declaración, no una licencia concedida; la revisión jurídica y la cesión por componente siguen pendientes."
+      },
+      "fuente": {
+        "url": "https://commons.wikimedia.org/wiki/File:1855_Colton_Map_of_Argentina,_Chile,_Paraguay_and_Uruguay_-_Geographicus_-_ArgentinaChile-colton-1855.jpg",
+        "consulta": "2026-10-15",
+        "evidencia": "commons-5.json; colton-1855-original.jpg (SHA-256 y SHA-1 cotejados)"
+      },
+      "revisionPendiente": [
+        "editorial",
+        "historica",
+        "derechos",
+        "publicacion"
+      ],
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    {
+      "id": "aguadita",
+      "origen6O": "O08",
+      "clase6O": "B",
+      "tipo": "ficha_evidencia",
+      "titulo": "Aguadita: asentamiento agrícola en el río Luracatao (valle Calchaquí central, Salta)",
+      "autoria": "M. Sprovieri y D. Rampa, «Nuevos aportes sobre el asentamiento agrícola Aguadita», Fragmentos del Pasado 8 (2023), pp. 13–26",
+      "fecha": "Ocupación material predominante del período Tardío (900–1450 d. C.); indicios anteriores y posible época inka",
+      "escenas": [
+        "s01"
+      ],
+      "archivo": null,
+      "ubicacion": {
+        "enMapa": false,
+        "motivo": "La fuente describe el sitio como un asentamiento de unas 15 hectáreas en el tramo inferior del río Luracatao (valle Calchaquí central, Salta), pero no entrega coordenadas, polígono ni precisión geodésica verificados, y 6O no encontró un archivo GIS. No se ubica en el mapa: ubicarlo exigiría inventar una coordenada.",
+        "superficieDescrita": "15 hectáreas (cifra de la fuente; no se convierte en un radio de presencia)"
+      },
+      "uso": "ficha_de_evidencia_arqueologica",
+      "explicacion": "Evidencia arqueológica de un asentamiento agrícola con muros de piedra, reconocido por prospección y recolecciones de superficie. Sirve como ejemplo localizado y fechado de ocupación en el valle; NO permite atribuirle por sí sola una identidad étnica, una autonomía política ni el control de todos los valles, ni dibujar una región indígena.",
+      "limites": [
+        "Sin coordenadas ni polígono: no tiene marcador ni área en el mapa.",
+        "No se amplía a una región ni a una «zona de presencia» sin evidencia adicional y revisión especializada y de las comunidades pertinentes.",
+        "La figura 2 usa una imagen satelital de Google Earth y la figura 3 requiere inventario de componentes: no se reproduce ninguna figura.",
+        "El número del volumen se rotula 2023, aunque su portada da aceptación en enero de 2024; se registran ambas fechas."
+      ],
+      "derechos": {
+        "estado": "CC BY 4.0 en el depósito de Zenodo (aporte original del artículo)",
+        "escaneo": null,
+        "url": "https://zenodo.org/api/records/13285470",
+        "atribucionRequerida": true,
+        "sugerencia": "Atribuir a Sprovieri y Rampa, Fragmentos del Pasado 8, vía Zenodo (DOI 10.5281/zenodo.13285470), indicando cambios si se resume o traduce.",
+        "alcance": "Cubre el aporte original; no cubre figuras ni fondos de terceros (Google Earth). Solo se usa un resumen propio con cita; no se copian figuras."
+      },
+      "fuente": {
+        "url": "https://zenodo.org/records/13285470",
+        "consulta": "2026-10-15",
+        "evidencia": "aguadita-zenodo.json; aguadita.pdf (MD5 cotejado con el depósito)"
+      },
+      "revisionPendiente": [
+        "editorial",
+        "historica",
+        "derechos",
+        "publicacion"
+      ],
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    }
+  ]
+}

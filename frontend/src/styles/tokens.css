@@ -1,0 +1,100 @@
+/* Tipografía de display: Cormorant Garamond (SIL OFL 1.1), autoalojada; solo el subconjunto latino y dos estilos. */
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Cormorant Garamond"; font-style: italic; font-weight: 500; font-display: swap;
+  src: url("../../node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Tokens de diseño — Fase 5A.
+ *
+ * Dos superficies con intención:
+ *  · NOCHE (escenario, recorrido): azul noche y petróleo, con anotaciones en pergamino y oro envejecido.
+ *  · PERGAMINO (panel de detalle, fichas, fuentes): papel claro con tinta oscura, para leer y consultar.
+ *
+ * Significado de los colores (no decorativo):
+ *  · pergamino  → unidades censales reconstruidas (lo que hay en el paquete de datos)
+ *  · oro        → selección, corte activo, foco
+ *  · verde cartográfico apagado → unidades insulares/antárticas y períodos solo narrativos
+ *  · óxido      → incertidumbre y advertencias (polígono aproximado según el autor)
+ */
+:root {
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+  /* Paleta base */
+  --night-0: #050b15;
+  --night-1: #08121f;
+  --night-2: #0d1b2b;
+  --petrol-1: #0f2a33;
+  --petrol-2: #17414b;
+  --parch: #ece1c4;
+  --parch-hi: #f7f0dc;
+  --parch-lo: #cdbf9a;
+  --gold: #c9a24a;
+  --gold-hi: #e6c477;
+  --sage: #7c9a86;
+  --sage-lo: #3d5a4c;
+  --rust: #d98a55;
+
+  /* Superficie PERGAMINO (valores por defecto: panel, fichas, fuentes) */
+  --bg: #efe8d6;
+  --bg-raised: #fbf7ec;
+  --bg-sunken: #e6dec8;
+  --ink: #1c2a33;
+  --ink-soft: #46555e;       /* 7.1:1 sobre --bg-raised */
+  --line: #b9ae94;
+  --accent: #1f4e68;         /* acciones sobre pergamino */
+  --accent-ink: #ffffff;
+  --focus: #b3350f;
+
+  /* Una paleta por categoría (Okabe–Ito ajustada); NUNCA es el único canal: ver visualContract.ts */
+  --c-census: #3d5a6b;
+  --c-jurisdiction: #0b5d92;
+  --c-control: #b8480a;
+  --c-cultural: #0a7a58;
+  --c-claimed: #8f3a82;
+  --c-event: #a86a00;
+  --ref-line: #5b6a70;
+
+  --ok: #1d6b3a;
+  --warn: #8a5a00;
+  --bad: #a1261b;
+  --warn-bg: #f6e6bd;
+  --ok-bg: #d9eadb;
+  --bad-bg: #f4d6d1;
+  --info-bg: #e0e9ee;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 6px 18px rgb(0 0 0 / 0.08);
+  --tap: 44px;
+
+  /* Geometría de la composición (la ajustan las consultas de medios) */
+  --tl-h: 128px;     /* alto de la regla temporal */
+  --attr-h: 26px;    /* franja de atribución */
+  --col: clamp(300px, 33vw, 500px); /* columna de voz (texto) a la izquierda del escenario */
+  --drawer-w: clamp(330px, 27vw, 410px);
+  --gutter: clamp(16px, 3.2vw, 48px);
+}
+
+/* Superficie NOCHE: se aplica al escenario y al recorrido. Redefine los tokens que usan los controles. */
+.on-night {
+  color-scheme: dark;
+  --ink: #efe6cf;
+  --ink-soft: #b3bec0;       /* ≥ 7:1 sobre --night-1 */
+  --line: rgb(236 225 196 / 0.28);
+  --accent: var(--gold-hi);
+  --accent-ink: var(--night-0);
+  --focus: #ffd98a;
+  --bg-raised: var(--night-2);
+  --bg-sunken: var(--night-1);
+  --info-bg: rgb(23 65 75 / 0.55);
+  --warn: #f0c36a;
+  --warn-bg: rgb(60 44 14 / 0.7);
+}

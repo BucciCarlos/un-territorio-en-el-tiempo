@@ -1,0 +1,72 @@
+{
+  "id": "1970-02021",
+  "nombre": "D.E. 21",
+  "before": {
+    "area_original_km2": 0.7278502335429267,
+    "area_capa_km2": 0.06385199421870709,
+    "dif_absoluta_km2": -0.6639982393242195,
+    "dif_pct": -91.22731692921256,
+    "lost_km2": 0.6640015479844955,
+    "added_km2": 2.8687604832257546e-05,
+    "symmetric_difference_pct": 91.23170678945495,
+    "source_coverage": 0.08772234626179876,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 0.7278502824920074,
+        "coverage": 0.08772234626179876,
+        "bbox": [
+          -58.41847777199996,
+          -34.639339244999974,
+          -58.39596010499997,
+          -34.63064987599995
+        ],
+        "point": [
+          -58.403039596659696,
+          -34.63490604049997
+        ],
+        "status": "lost_or_deformed"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 61,
+    "vertices_capa": 4,
+    "boundary_hausdorff_local_m": 541.1389913702051
+  },
+  "after": {
+    "area_original_km2": 0.7278502335429267,
+    "area_capa_km2": 0.7278461462124884,
+    "dif_absoluta_km2": -4.087330438218295e-06,
+    "dif_pct": -0.0005615620150758989,
+    "lost_km2": 4.719547588224889e-05,
+    "added_km2": 4.3108129860014473e-05,
+    "symmetric_difference_pct": 0.012406892999077044,
+    "source_coverage": 0.9999351577144125,
+    "componentes_original": 1,
+    "componentes_capa": 1,
+    "componentes": [
+      {
+        "component": 0,
+        "area_km2": 0.7278502824920074,
+        "coverage": 0.9999351577144125,
+        "bbox": [
+          -58.41847777199996,
+          -34.639339244999974,
+          -58.39596010499997,
+          -34.63064987599995
+        ],
+        "point": [
+          -58.403039596659696,
+          -34.63490604049997
+        ],
+        "status": "retained"
+      }
+    ],
+    "valid": true,
+    "vertices_original": 61,
+    "vertices_capa": 61,
+    "boundary_hausdorff_local_m": 0.06070186887689212
+  }
+}

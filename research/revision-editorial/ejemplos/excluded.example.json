@@ -1,0 +1,70 @@
+{
+  "note": "Propuesta 5C. Condicionados: el hecho central todavía no tiene respaldo suficiente. Excluidos: candidatos no incluidos como acontecimiento. Los cuatro acontecimientos que 5C propone promover figuran en `events.example.json` y NO se promueven sin aprobación humana.",
+  "conditioned": [
+    {
+      "id": "salinas-grandes-1841",
+      "title": "Calfucurá y una coalición de 37 caciques se asientan en Salinas Grandes (junio de 1841)",
+      "date": "junio de 1841",
+      "motivo": "La fecha y la cifra provienen de un único grupo de investigación y de un legajo de archivo (AGN, Sala X, 26.1.2) que no se consultó; falta una segunda línea de investigación independiente y consultar a organizaciones indígenas.",
+      "faltante": [
+        "Cotejar con el legajo AGN, Sala X, 26.1.2 o con otra línea de investigación",
+        "Leer la correspondencia de Calfucurá (Lobos, 2015)",
+        "Consulta a organizaciones mapuche, ranquel y tehuelche"
+      ]
+    }
+  ],
+  "excludedCandidates": [
+    {
+      "title": "Creación del Virreinato (1776)",
+      "motivo": "Las fuentes dan fechas distintas (1, 6 u 8 de agosto; Comadrán Ruiz menciona la Real Cédula del 1.º de septiembre de 1776); no se leyó la norma. Ver research/revision-editorial/verificacion-hechos.md."
+    },
+    {
+      "title": "Gobernación de la Patagonia (Ley 954, 1878)",
+      "motivo": "Solo transcripciones secundarias (una remite a la ley de 1872 en su artículo 2, posible errata); falta el Registro Nacional."
+    },
+    {
+      "title": "Ley 215 (1867)",
+      "motivo": "Candidata: su texto (arts. 1 a 6, transcripción de educ.ar) es clave para entender la Ley 947, pero la fecha difiere (13 o 23 de agosto) y falta la edición original."
+    },
+    {
+      "title": "Masacre de Napalpí (1924) y sentencia del juicio por la verdad (2022)",
+      "motivo": "Candidata sobre el Chaco como territorio nacional con voces qom y moqoit; no se leyó la sentencia."
+    },
+    {
+      "title": "Los Andes (1900–1943)",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Zona Militar de Comodoro Rivadavia",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Ley 14.294",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Caseros, Cepeda y Pavón",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Congreso de Tucumán",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Relato de las campañas de 1879–1884",
+      "motivo": "Sin fuente leída sobre su desarrollo ni sus consecuencias; ver revision-indigena.md."
+    },
+    {
+      "title": "Guerras Calchaquíes",
+      "motivo": "Solo se trata el Gran Alzamiento Diaguita; ver verificacion-hechos.md."
+    },
+    {
+      "title": "Incorporación inca del Noroeste",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    },
+    {
+      "title": "Fundaciones de ciudades",
+      "motivo": "Ver research/contenido-editorial/pendientes-historiograficos.md §3"
+    }
+  ]
+}

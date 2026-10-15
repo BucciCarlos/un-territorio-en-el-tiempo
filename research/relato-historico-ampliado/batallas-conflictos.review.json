@@ -1,0 +1,1725 @@
+{
+  "schemaVersion": "5F-review-1",
+  "generatedOn": "2026-10-14",
+  "provisional": true,
+  "reviewStatus": "en_revision",
+  "validation": {
+    "status": "pending"
+  },
+  "humanReview": {
+    "status": "no_realizada",
+    "approved": false
+  },
+  "contractNote": "Investigación compatible conceptualmente con HistoricalEvent y EditorialEvent 5D. Extensiones 5F explícitas; no es un paquete importable por el frontend. Los estados condicionada y pendiente exigen adaptación futura, no se convierten en solida para pasar un validador.",
+  "sourceCatalog": "timeline-ampliada.review.json#/sources",
+  "battles": [
+    {
+      "id": "b-suipacha",
+      "title": "Suipacha",
+      "date": {
+        "value": "1810-11-07",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Río Suipacha, proximidades de Nazareno y Tupiza",
+      "currentTerritory": "Bolivia",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h05-primer-norte"
+      ],
+      "claims": [
+        {
+          "id": "b-suipacha-hecho",
+          "text": "Suipacha (1810-11-07): Victoria revolucionaria en la primera expedición auxiliadora.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "suipacha",
+              "locator": "entradilla y apartados La batalla, Los combatientes y Una bandera y un parte",
+              "soporta": "Suipacha (1810-11-07): Victoria revolucionaria en la primera expedición auxiliadora.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-suipacha-relevancia",
+          "text": "Explica el avance inicial al Alto Perú y su escala regional.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "suipacha",
+              "locator": "entradilla y apartados La batalla, Los combatientes y Una bandera y un parte",
+              "soporta": "Explica el avance inicial al Alto Perú y su escala regional.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Antonio González Balcarce",
+        "Juan José Castelli",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "suipacha",
+          "locator": "entradilla y apartados La batalla, Los combatientes y Una bandera y un parte",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-huaqui",
+      "title": "Huaqui",
+      "date": {
+        "value": "1811-06-20",
+        "precision": "día_en_extracto",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Huaqui / Guaqui, Alto Perú",
+      "currentTerritory": "Bolivia",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h05-primer-norte"
+      ],
+      "claims": [
+        {
+          "id": "b-huaqui-hecho",
+          "text": "Huaqui (1811-06-20): Derrota de la expedición revolucionaria.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-privados",
+              "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+              "soporta": "Huaqui (1811-06-20): Derrota de la expedición revolucionaria.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        },
+        {
+          "id": "b-huaqui-relevancia",
+          "text": "Impide presentar Suipacha como control duradero.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-privados",
+              "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+              "soporta": "Impide presentar Suipacha como control duradero.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Ejército Auxiliar",
+        "Ejército realista"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "agn-privados",
+          "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-tucuman",
+      "title": "Tucumán",
+      "date": {
+        "value": "1812-09-24",
+        "precision": "día",
+        "estado": "corroborado"
+      },
+      "namedPlace": "Campo de las Carreras",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h08-tucuman"
+      ],
+      "claims": [
+        {
+          "id": "b-tucuman-hecho",
+          "text": "Tucumán (1812-09-24): Victoria de las fuerzas de Belgrano comunicada en parte del 26 de septiembre.",
+          "estado": "corroborado",
+          "fuentes": [
+            {
+              "sourceId": "tucuman",
+              "locator": "párrafos sobre apoyo del Cabildo y vecinos; final: parte de Manuel Belgrano de 26/9/1812",
+              "soporta": "Tucumán (1812-09-24): Victoria de las fuerzas de Belgrano comunicada en parte del 26 de septiembre.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-tucuman-relevancia",
+          "text": "Detuvo el avance de esa campaña; no estableció frontera permanente.",
+          "estado": "corroborado",
+          "fuentes": [
+            {
+              "sourceId": "tucuman",
+              "locator": "párrafos sobre apoyo del Cabildo y vecinos; final: parte de Manuel Belgrano de 26/9/1812",
+              "soporta": "Detuvo el avance de esa campaña; no estableció frontera permanente.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Manuel Belgrano",
+        "Pío Tristán",
+        "Tropas y movilización local"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "tucuman",
+          "locator": "párrafos sobre apoyo del Cabildo y vecinos; final: parte de Manuel Belgrano de 26/9/1812",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "corroborado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-san-lorenzo",
+      "title": "San Lorenzo",
+      "date": {
+        "value": "1813-02-03",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "San Lorenzo, actual Santa Fe",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h10-san-lorenzo"
+      ],
+      "claims": [
+        {
+          "id": "b-san-lorenzo-hecho",
+          "text": "San Lorenzo (1813-02-03): Victoria de los granaderos de San Martín contra fuerzas realistas.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "san-lorenzo",
+              "locator": "párrafo que comienza El combate de San Lorenzo tuvo lugar: fecha, localidad y mando",
+              "soporta": "San Lorenzo (1813-02-03): Victoria de los granaderos de San Martín contra fuerzas realistas.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-san-lorenzo-relevancia",
+          "text": "Explica operaciones sobre las costas del Paraná.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "san-lorenzo",
+              "locator": "párrafo que comienza El combate de San Lorenzo tuvo lugar: fecha, localidad y mando",
+              "soporta": "Explica operaciones sobre las costas del Paraná.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "José de San Martín",
+        "Granaderos",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "E"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "san-lorenzo",
+          "locator": "párrafo que comienza El combate de San Lorenzo tuvo lugar: fecha, localidad y mando",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-salta",
+      "title": "Salta",
+      "date": {
+        "value": "1813-02-20",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Castañares y ciudad de Salta",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h11-salta"
+      ],
+      "claims": [
+        {
+          "id": "b-salta-hecho",
+          "text": "Salta (1813-02-20): Victoria y rendición realista.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "salta",
+              "locator": "entradilla; párrafos sobre reorganización, Castañares y rendición",
+              "soporta": "Salta (1813-02-20): Victoria y rendición realista.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-salta-relevancia",
+          "text": "La ofensiva posterior volvió a dirigirse al Alto Perú.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "salta",
+              "locator": "entradilla; párrafos sobre reorganización, Castañares y rendición",
+              "soporta": "La ofensiva posterior volvió a dirigirse al Alto Perú.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Manuel Belgrano",
+        "Pío Tristán"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "salta",
+          "locator": "entradilla; párrafos sobre reorganización, Castañares y rendición",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-vilcapugio",
+      "title": "Vilcapugio",
+      "date": {
+        "value": "1813",
+        "precision": "año_o_intervalo",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Vilcapugio, Alto Perú",
+      "currentTerritory": "Bolivia",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h12-reveses"
+      ],
+      "claims": [
+        {
+          "id": "b-vilcapugio-hecho",
+          "text": "Vilcapugio (1813): Derrota revolucionaria y posterior retirada.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Vilcapugio (1813): Derrota revolucionaria y posterior retirada.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        },
+        {
+          "id": "b-vilcapugio-relevancia",
+          "text": "Explica el fracaso de la continuidad ofensiva después de Salta.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Explica el fracaso de la continuidad ofensiva después de Salta.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Ejército de Belgrano",
+        "Ejército realista"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "belgrano-campanas",
+          "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-ayohuma",
+      "title": "Ayohuma",
+      "date": {
+        "value": "1813",
+        "precision": "año_o_intervalo",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Ayohuma, Alto Perú",
+      "currentTerritory": "Bolivia",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h12-reveses"
+      ],
+      "claims": [
+        {
+          "id": "b-ayohuma-hecho",
+          "text": "Ayohuma (1813): Derrota revolucionaria y posterior retirada.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Ayohuma (1813): Derrota revolucionaria y posterior retirada.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        },
+        {
+          "id": "b-ayohuma-relevancia",
+          "text": "Explica el fracaso de la continuidad ofensiva después de Salta.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Explica el fracaso de la continuidad ofensiva después de Salta.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Ejército de Belgrano",
+        "Ejército realista"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "belgrano-campanas",
+          "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-montevideo",
+      "title": "Campaña naval y rendición de Montevideo",
+      "date": {
+        "value": "1814-05/1814-06",
+        "precision": "año_o_intervalo",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Río de la Plata y Montevideo",
+      "currentTerritory": "Uruguay",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h13-montevideo"
+      ],
+      "claims": [
+        {
+          "id": "b-montevideo-hecho",
+          "text": "Campaña naval y rendición de Montevideo (1814-05/1814-06): Victoria naval y rendición del bastión realista.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "armada-mayo",
+              "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+              "soporta": "Campaña naval y rendición de Montevideo (1814-05/1814-06): Victoria naval y rendición del bastión realista.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Campaña naval y rendición de Montevideo (1814-05/1814-06): Victoria naval y rendición del bastión realista.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-montevideo-relevancia",
+          "text": "Distinguir combate naval, capitulación y entrada terrestre; no equivalen a controlar toda la Banda Oriental.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "armada-mayo",
+              "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+              "soporta": "Distinguir combate naval, capitulación y entrada terrestre; no equivalen a controlar toda la Banda Oriental.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Distinguir combate naval, capitulación y entrada terrestre; no equivalen a controlar toda la Banda Oriental.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Guillermo Brown",
+        "Carlos María de Alvear",
+        "Gaspar de Vigodet"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "armada-mayo",
+          "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        },
+        {
+          "sourceId": "mhn-catalogo",
+          "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-sipe-sipe",
+      "title": "Sipe Sipe",
+      "date": {
+        "value": "1815-11",
+        "precision": "mes; día 28/29 pendiente",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Sipe Sipe, Alto Perú",
+      "currentTerritory": "Bolivia",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h15-sipe-sipe"
+      ],
+      "claims": [
+        {
+          "id": "b-sipe-sipe-hecho",
+          "text": "Sipe Sipe (1815-11): Derrota de la expedición auxiliadora.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-privados",
+              "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+              "soporta": "Sipe Sipe (1815-11): Derrota de la expedición auxiliadora.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Sipe Sipe (1815-11): Derrota de la expedición auxiliadora.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Sipe Sipe (1815-11): Derrota de la expedición auxiliadora.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-sipe-sipe-relevancia",
+          "text": "Conecta el repliegue del ejército con persistencia de guerrillas y defensa norteña.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-privados",
+              "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+              "soporta": "Conecta el repliegue del ejército con persistencia de guerrillas y defensa norteña.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "belgrano-campanas",
+              "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+              "soporta": "Conecta el repliegue del ejército con persistencia de guerrillas y defensa norteña.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Conecta el repliegue del ejército con persistencia de guerrillas y defensa norteña.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "José Rondeau",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "agn-privados",
+          "locator": "extractos indexados sobre Huaqui (20/6/1811) y Sipe Sipe (29/11/1815)",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        },
+        {
+          "sourceId": "belgrano-campanas",
+          "locator": "pasaje Tras los reveses de Vilcapugio y Ayohuma; apartado sobre reemplazo de Rondeau",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        },
+        {
+          "sourceId": "mhn-catalogo",
+          "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-chacabuco",
+      "title": "Chacabuco",
+      "date": {
+        "value": "1817-02-12",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Hacienda de Chacabuco",
+      "currentTerritory": "Chile",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h19-andes"
+      ],
+      "claims": [
+        {
+          "id": "b-chacabuco-hecho",
+          "text": "Chacabuco (1817-02-12): Victoria patriota que abrió el acceso a Santiago.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Chacabuco (1817-02-12): Victoria patriota que abrió el acceso a Santiago.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-chacabuco-relevancia",
+          "text": "Contribuyó al gobierno independentista chileno, no a una anexión argentina.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Contribuyó al gobierno independentista chileno, no a una anexión argentina.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "José de San Martín",
+        "Bernardo O’Higgins",
+        "Miguel Estanislao Soler"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "chile-batallas",
+          "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-cancha-rayada",
+      "title": "Cancha Rayada",
+      "date": {
+        "value": "1818-03-19",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Cancha Rayada",
+      "currentTerritory": "Chile",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h20-maipu"
+      ],
+      "claims": [
+        {
+          "id": "b-cancha-rayada-hecho",
+          "text": "Cancha Rayada (1818-03-19): Ataque realista y revés de las fuerzas patriotas.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Cancha Rayada (1818-03-19): Ataque realista y revés de las fuerzas patriotas.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-cancha-rayada-relevancia",
+          "text": "Da contexto a Maipú y evita presentar una campaña sin derrotas.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Da contexto a Maipú y evita presentar una campaña sin derrotas.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Fuerzas patriotas",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "E"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "chile-batallas",
+          "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-maipu",
+      "title": "Maipú",
+      "date": {
+        "value": "1818-04-05",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Cerrillos de Maipú",
+      "currentTerritory": "Chile",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h20-maipu"
+      ],
+      "claims": [
+        {
+          "id": "b-maipu-hecho",
+          "text": "Maipú (1818-04-05): Victoria patriota.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Maipú (1818-04-05): Victoria patriota.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-maipu-relevancia",
+          "text": "Consolidó el gobierno independentista; no puso fin instantáneo a toda resistencia realista en Chile.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "chile-batallas",
+              "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+              "soporta": "Consolidó el gobierno independentista; no puso fin instantáneo a toda resistencia realista en Chile.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "José de San Martín",
+        "Bernardo O’Higgins",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "chile-batallas",
+          "locator": "párrafos de organización en Mendoza y de Chacabuco, Cancha Rayada, Maipú y expedición al Perú",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-ayacucho",
+      "title": "Ayacucho",
+      "date": {
+        "value": "1824-12-09",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Pampa de Ayacucho, junto a Quinua",
+      "currentTerritory": "Perú",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h23-america"
+      ],
+      "claims": [
+        {
+          "id": "b-ayacucho-hecho",
+          "text": "Ayacucho (1824-12-09): Batalla decisiva del proceso peruano con capitulación realista.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "ayacucho",
+              "locator": "primeros párrafos: 9/12/1824 y pampa junto a Quinua",
+              "soporta": "Ayacucho (1824-12-09): Batalla decisiva del proceso peruano con capitulación realista.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        },
+        {
+          "id": "b-ayacucho-relevancia",
+          "text": "Corrige la pista errónea de enero de 1825 del informe 5E; no es una batalla dirigida por San Martín.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "ayacucho",
+              "locator": "primeros párrafos: 9/12/1824 y pampa junto a Quinua",
+              "soporta": "Corrige la pista errónea de enero de 1825 del informe 5E; no es una batalla dirigida por San Martín.",
+              "lectura": "extracto_buscador"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Ejército Unido Libertador del Perú",
+        "Fuerzas realistas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "E"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "ayacucho",
+          "locator": "primeros párrafos: 9/12/1824 y pampa junto a Quinua",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-cepeda-1820",
+      "title": "Cepeda (1820)",
+      "date": {
+        "value": "1820-02-01",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Cañada de Cepeda",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h21-cepeda-pilar"
+      ],
+      "claims": [
+        {
+          "id": "b-cepeda-1820-hecho",
+          "text": "Cepeda (1820) (1820-02-01): Derrota del Directorio.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "cepeda-1820",
+              "locator": "entradilla: 1/2/1820",
+              "soporta": "Cepeda (1820) (1820-02-01): Derrota del Directorio.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Cepeda (1820) (1820-02-01): Derrota del Directorio.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "pacto-pilar-1820",
+              "locator": "Copia local research/contenido-editorial/muestras/pilar.txt: preámbulo y arts. 1–10; particularmente art. 6 sobre deslindes",
+              "soporta": "Cepeda (1820) (1820-02-01): Derrota del Directorio.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-cepeda-1820-relevancia",
+          "text": "Precede a su disolución y a pactos provinciales.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "cepeda-1820",
+              "locator": "entradilla: 1/2/1820",
+              "soporta": "Precede a su disolución y a pactos provinciales.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "mhn-catalogo",
+              "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+              "soporta": "Precede a su disolución y a pactos provinciales.",
+              "lectura": "parcial"
+            },
+            {
+              "sourceId": "pacto-pilar-1820",
+              "locator": "Copia local research/contenido-editorial/muestras/pilar.txt: preámbulo y arts. 1–10; particularmente art. 6 sobre deslindes",
+              "soporta": "Precede a su disolución y a pactos provinciales.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "José Rondeau",
+        "Francisco Ramírez",
+        "Estanislao López"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "cepeda-1820",
+          "locator": "entradilla: 1/2/1820",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        },
+        {
+          "sourceId": "mhn-catalogo",
+          "locator": "pp. 56–63, 70–75, 148–153, 164–165, 198–203, 210–219, 224–227, 414–415 y 432–433",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        },
+        {
+          "sourceId": "pacto-pilar-1820",
+          "locator": "Copia local research/contenido-editorial/muestras/pilar.txt: preámbulo y arts. 1–10; particularmente art. 6 sobre deslindes",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-caseros",
+      "title": "Caseros",
+      "date": {
+        "value": "1852-02-03",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Caseros / El Palomar",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h27-caseros-acuerdo"
+      ],
+      "claims": [
+        {
+          "id": "b-caseros-hecho",
+          "text": "Caseros (1852-02-03): Derrota de Rosas frente al Ejército Grande.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "caseros",
+              "locator": "tres párrafos del cuerpo: oposición a Rosas, composición del Ejército Grande, Caseros y secesión",
+              "soporta": "Caseros (1852-02-03): Derrota de Rosas frente al Ejército Grande.",
+              "lectura": "texto_completo"
+            }
+          ]
+        },
+        {
+          "id": "b-caseros-relevancia",
+          "text": "Alteró la conducción de la Confederación y abrió el proceso constituyente.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "caseros",
+              "locator": "tres párrafos del cuerpo: oposición a Rosas, composición del Ejército Grande, Caseros y secesión",
+              "soporta": "Alteró la conducción de la Confederación y abrió el proceso constituyente.",
+              "lectura": "texto_completo"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Justo José de Urquiza",
+        "Juan Manuel de Rosas",
+        "Fuerzas provinciales, brasileñas y orientales"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "C"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "caseros",
+          "locator": "tres párrafos del cuerpo: oposición a Rosas, composición del Ejército Grande, Caseros y secesión",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "texto_completo"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-cepeda-1859",
+      "title": "Cepeda (1859)",
+      "date": {
+        "value": "1859-10-23",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Cañada de Cepeda",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h29-cepeda-flores"
+      ],
+      "claims": [
+        {
+          "id": "b-cepeda-1859-hecho",
+          "text": "Cepeda (1859) (1859-10-23): Victoria confederal frente a las fuerzas de Buenos Aires.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-ba",
+              "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+              "soporta": "Cepeda (1859) (1859-10-23): Victoria confederal frente a las fuerzas de Buenos Aires.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-cepeda-1859-relevancia",
+          "text": "Precede al Pacto de Flores; distinguir de Cepeda de 1820.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "agn-ba",
+              "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+              "soporta": "Precede al Pacto de Flores; distinguir de Cepeda de 1820.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Justo José de Urquiza",
+        "Bartolomé Mitre"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "agn-ba",
+          "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-pavon",
+      "title": "Pavón",
+      "date": {
+        "value": "1861-09-17",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Pavón, sur de Santa Fe",
+      "currentTerritory": "Argentina",
+      "insideCurrentArgentina": true,
+      "eventIds": [
+        "h30-pavon-mitre"
+      ],
+      "claims": [
+        {
+          "id": "b-pavon-hecho",
+          "text": "Pavón (1861-09-17): El retiro de Urquiza favoreció a Mitre y la crisis del gobierno confederal.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "pavon",
+              "locator": "entradilla: 17/9/1861, sur de Santa Fe",
+              "soporta": "Pavón (1861-09-17): El retiro de Urquiza favoreció a Mitre y la crisis del gobierno confederal.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "agn-ba",
+              "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+              "soporta": "Pavón (1861-09-17): El retiro de Urquiza favoreció a Mitre y la crisis del gobierno confederal.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-pavon-relevancia",
+          "text": "No atribuir la presidencia en ejercicio a Urquiza: el presidente era Derqui.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "pavon",
+              "locator": "entradilla: 17/9/1861, sur de Santa Fe",
+              "soporta": "No atribuir la presidencia en ejercicio a Urquiza: el presidente era Derqui.",
+              "lectura": "extracto_buscador"
+            },
+            {
+              "sourceId": "agn-ba",
+              "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+              "soporta": "No atribuir la presidencia en ejercicio a Urquiza: el presidente era Derqui.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Justo José de Urquiza",
+        "Bartolomé Mitre"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "C"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "pavon",
+          "locator": "entradilla: 17/9/1861, sur de Santa Fe",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "extracto_buscador"
+        },
+        {
+          "sourceId": "agn-ba",
+          "locator": "pp. impresas 365–371 y 374; Cepeda en p. 374 (PDF pp. 10–11); tratados con Yanquetruz en pies de imagen",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ]
+    },
+    {
+      "id": "b-belgrano",
+      "title": "Hundimiento del ARA General Belgrano",
+      "date": {
+        "value": "1982-05-02",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Atlántico Sur; posición publicada por Armada",
+      "currentTerritory": "Atlántico Sur",
+      "insideCurrentArgentina": false,
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "claims": [
+        {
+          "id": "b-belgrano-hecho",
+          "text": "Hundimiento del ARA General Belgrano (1982-05-02): El crucero fue atacado por el HMS Conqueror y se hundió.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "armada-mayo",
+              "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+              "soporta": "Hundimiento del ARA General Belgrano (1982-05-02): El crucero fue atacado por el HMS Conqueror y se hundió.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-belgrano-relevancia",
+          "text": "Explica la dimensión naval y humana de la guerra; no produjo un límite soberano nuevo.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "armada-mayo",
+              "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+              "soporta": "Explica la dimensión naval y humana de la guerra; no produjo un límite soberano nuevo.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Tripulación del ARA General Belgrano",
+        "HMS Conqueror"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "D",
+          "E"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "armada-mayo",
+          "locator": "2 de mayo de 1982 (General Belgrano), 4 de mayo (Sheffield) y 17 de mayo de 1814 (Montevideo)",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ],
+      "coordinateCandidate": {
+        "estado": "condicionado_no_publicar",
+        "sourceId": "armada-mayo",
+        "locator": "2 de mayo de 1982, segundo párrafo",
+        "sourceValue": {
+          "latitude": "55°24′ S",
+          "longitude": "61°32′ W"
+        },
+        "decimalAngular": [
+          -61.53333333333333,
+          -55.4
+        ],
+        "order": "longitud_latitud",
+        "datum": null,
+        "datumEstado": "no_informado",
+        "sourceResolution": "un minuto de arco",
+        "positionalAccuracyMetres": null,
+        "precisionNote": "Un minuto de latitud equivale aproximadamente a 1,85 km; resolución no es exactitud ni radio de error. No se declara WGS84.",
+        "interpretation": "Posición del ataque según efeméride, no ubicación verificada del pecio ni punto de toda la campaña",
+        "mapDecision": "Mantener fuera de location y del mapa hasta contraste naval y datum; no reconstruir trayectoria."
+      }
+    },
+    {
+      "id": "b-san-carlos",
+      "title": "Desembarco británico de San Carlos",
+      "date": {
+        "value": "1982-05-21",
+        "precision": "día",
+        "estado": "condicionado"
+      },
+      "namedPlace": "San Carlos Water",
+      "currentTerritory": "Islas Malvinas (administración y soberanía distinguidas)",
+      "insideCurrentArgentina": null,
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "claims": [
+        {
+          "id": "b-san-carlos-hecho",
+          "text": "Desembarco británico de San Carlos (1982-05-21): Las fuerzas británicas establecieron una cabeza de playa.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "Desembarco británico de San Carlos (1982-05-21): Las fuerzas británicas establecieron una cabeza de playa.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-san-carlos-relevancia",
+          "text": "Permite explicar el paso a la campaña terrestre, sin dibujar rutas inferidas.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "Permite explicar el paso a la campaña terrestre, sin dibujar rutas inferidas.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Fuerzas británicas",
+        "Fuerzas argentinas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "malvinas-guerra-nam",
+          "locator": "Invasion, Landing, Goose Green y Surrender",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ],
+      "jurisdictionNote": "La bandera geográfica queda null: ámbito disputado; no se adjudica soberanía mediante insideCurrentArgentina. Ver malvinas.review.json."
+    },
+    {
+      "id": "b-darwin",
+      "title": "Darwin / Goose Green",
+      "date": {
+        "value": "1982-05-28/1982-05-29",
+        "precision": "intervalo_de_días",
+        "estado": "condicionado"
+      },
+      "namedPlace": "Darwin y Goose Green / Pradera del Ganso",
+      "currentTerritory": "Islas Malvinas (administración y soberanía distinguidas)",
+      "insideCurrentArgentina": null,
+      "eventIds": [
+        "h38-guerra-malvinas"
+      ],
+      "claims": [
+        {
+          "id": "b-darwin-hecho",
+          "text": "Darwin / Goose Green (1982-05-28/1982-05-29): Combate terrestre seguido de rendición de la guarnición argentina.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "Darwin / Goose Green (1982-05-28/1982-05-29): Combate terrestre seguido de rendición de la guarnición argentina.",
+              "lectura": "parcial"
+            }
+          ]
+        },
+        {
+          "id": "b-darwin-relevancia",
+          "text": "Es un episodio de control militar, no resolución de la controversia de soberanía.",
+          "estado": "condicionado",
+          "fuentes": [
+            {
+              "sourceId": "malvinas-guerra-nam",
+              "locator": "Invasion, Landing, Goose Green y Surrender",
+              "soporta": "Es un episodio de control militar, no resolución de la controversia de soberanía.",
+              "lectura": "parcial"
+            }
+          ]
+        }
+      ],
+      "actores": [
+        "Fuerzas argentinas",
+        "Fuerzas británicas"
+      ],
+      "relacionHistoriaMapa": {
+        "clases": [
+          "B",
+          "D"
+        ],
+        "nuevoPoligonoAutomatico": false,
+        "geometriaAcreditada": false
+      },
+      "location": {
+        "status": "unlocated",
+        "reason": "Nombre de lugar acreditado; no coordenada del acontecimiento con datum y precisión verificados."
+      },
+      "fuentes": [
+        {
+          "sourceId": "malvinas-guerra-nam",
+          "locator": "Invasion, Landing, Goose Green y Surrender",
+          "soporta": "fecha con precisión declarada, lugar y resultado; límite de lectura de la fuente",
+          "lectura": "parcial"
+        }
+      ],
+      "coordenadas": null,
+      "estado": "condicionado",
+      "validation": {
+        "status": "pending"
+      },
+      "reviewStatus": "en_revision",
+      "pendientes": [
+        "Parte o bibliografía especializada cuando solo hay divulgación",
+        "Localización del campo, no de un monumento; fuente, datum, error y derechos de datos"
+      ],
+      "jurisdictionNote": "La bandera geográfica queda null: ámbito disputado; no se adjudica soberanía mediante insideCurrentArgentina. Ver malvinas.review.json."
+    }
+  ],
+  "selectionRule": "Relevancia institucional, militar o territorial explicada por registro. Evitar marcadores de relleno. No son todos hitos principales.",
+  "geolocationSearch": {
+    "status": "realizada_sin_ubicaciones_publicables",
+    "queries": [
+      "Chacabuco coordenadas sitio:monumentos.gob.cl",
+      "Maipú coordenadas sitio:monumentos.gob.cl",
+      "Campo de la Gloria latitud",
+      "Batalla de Tucumán coordenadas sitio"
+    ],
+    "rejected": [
+      "Copias de Wikipedia sin fuente de la medición",
+      "Coordenadas de un barrio llamado Batalla de Tucumán",
+      "Monumentos o parques conmemorativos sin identidad acreditada con campo de batalla",
+      "Resultados chilenos de calles o polígonos de protección ajenos al acontecimiento"
+    ],
+    "result": "Se conserva nombre de lugar. Único candidato angular: General Belgrano, fuente naval, retenido por datum/error no informados.",
+    "anidaGeometryUsed": false
+  },
+  "incidents": [
+    {
+      "id": "I-04",
+      "tipo": "discrepancia_abierta",
+      "sourceIds": [
+        "agn-privados",
+        "belgrano-campanas"
+      ],
+      "problema": "Sipe Sipe: 29/11 frente a 28/11 de 1815.",
+      "decision": "Mantener mes y año; partes contemporáneos y bibliografía especializada pendientes."
+    },
+    {
+      "id": "I-10",
+      "tipo": "posicion_no_equivale_a_trayectoria",
+      "sourceIds": [
+        "armada-mayo"
+      ],
+      "problema": "Efeméride no informa datum ni error del punto del Belgrano; comprime ataque y hundimiento del Sheffield.",
+      "decision": "Un candidato angular retenido, ninguna ubicación WGS84 documentada ni ruta militar. Solo ataque del Sheffield el 4/5."
+    }
+  ]
+}

@@ -1,0 +1,265 @@
+[
+  {
+    "id": "gp-1",
+    "order": 1,
+    "title": "Sociedades indígenas anteriores a la colonización",
+    "shortLabel": "Antes del s. XVI",
+    "spanLabel": "Antes del siglo XVI",
+    "kind": "span",
+    "eventIds": [],
+    "relato": {
+      "texts": [
+        "Antes de la colonización europea, el espacio de la actual Argentina estaba habitado por sociedades diversas, con una ocupación humana de miles de años. No hay hoy cartografía abierta y verificada para mostrar sus territorios: este período se cuenta con texto, no con polígonos."
+      ],
+      "status": "borrador_en_revision",
+      "extractedFrom": "periods.review.json › precolonial › summary (borrador; solo se leyeron resúmenes)"
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "piantoni-pierucci-2021",
+      "williams-castellanos-2020"
+    ],
+    "pending": [
+      "Fuentes arqueológicas y etnohistóricas leídas por completo, preferentemente con participación de especialistas y organizaciones indígenas",
+      "Cartografía de ocupación con procedencia, fecha, licencia e incertidumbre (no existe hoy una capa abierta verificada)"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-2",
+    "order": 2,
+    "title": "Colonización y organización política colonial",
+    "shortLabel": "s. XVI–1810",
+    "spanLabel": "Siglo XVI – 1810",
+    "kind": "span",
+    "eventIds": [
+      "alzamiento-diaguita-1630",
+      "ordenanza-intendentes-1782"
+    ],
+    "relato": {
+      "texts": [
+        "Desde el siglo XVI el espacio quedó incluido en jurisdicciones coloniales de la monarquía hispánica, pero en amplias zonas esa inclusión fue nominal: el Chaco fue un territorio de frontera con marcada autonomía indígena.",
+        "La Real Ordenanza de Intendentes (28 de enero de 1782) dividió el virreinato en ocho intendencias; la Real Orden del 5 de agosto de 1783 cambió esa lista antes de aplicarla (vigente desde el 25 de noviembre de 1783). Fue una división administrativa de la Corona: no mide el control real."
+      ],
+      "status": "borrador_en_revision",
+      "extractedFrom": "periods.review.json › colonizacion-temprana › summary (primera oración, sin la mención a un acontecimiento condicionado) + virreinato › summary"
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "comadran-ruiz",
+      "salinas-de-vico-2006",
+      "ordenanza-intendentes-1782",
+      "ceriani-lavazza-2013",
+      "ferrari-boixados-2022",
+      "giudicelli-2018",
+      "montes-1998",
+      "iglesias-moralejo-2022"
+    ],
+    "pending": [
+      "Capas de jurisdicciones coloniales con licencia que admita obras derivadas (las capas históricas del IGN no la admiten)",
+      "Texto completo de la Real Cédula de 1783 y cotejo de la transcripción con el facsímil",
+      "Fuentes sobre las áreas bajo autonomía indígena (Chaco, Pampa, Patagonia) que no las presenten solo desde la mirada estatal"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-3",
+    "order": 3,
+    "title": "Revolución, independencia y nuevas organizaciones",
+    "shortLabel": "1810–1825",
+    "spanLabel": "Desde 1810 · hitos 1820–1825",
+    "kind": "span",
+    "eventIds": [
+      "pacto-pilar-1820",
+      "tratado-cuadrilatero-1822",
+      "ley-fundamental-1825"
+    ],
+    "relato": {
+      "texts": [
+        "Los textos de 1820, 1822 y 1825 muestran gobiernos provinciales que firman pactos entre sí, se reconocen «libertad, independencia, representación y derechos» (Cuadrilátero, artículo 1) y acuerdan que las provincias «se regirán interinamente por sus propias instituciones» hasta una constitución (Ley fundamental de 1825)."
+      ],
+      "status": "borrador_en_revision",
+      "extractedFrom": "periods.review.json › independencia › narrative.contexto (primera oración)"
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "pacto-pilar-1820",
+      "tratado-cuadrilatero-1822",
+      "ley-fundamental-1825"
+    ],
+    "pending": [
+      "Ratificaciones e implementación de los pactos de 1820, 1822 y 1825",
+      "Bibliografía académica sobre la guerra con Brasil y la Banda Oriental",
+      "Capa de jurisdicciones provinciales de la época con fuente y licencia"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-4",
+    "order": 4,
+    "title": "Autonomías provinciales y Confederación",
+    "shortLabel": "1852–1859",
+    "spanLabel": "Hitos 1852–1859",
+    "kind": "span",
+    "eventIds": [
+      "acuerdo-san-nicolas-1852",
+      "constitucion-1853",
+      "pacto-flores-1859"
+    ],
+    "relato": {
+      "texts": [
+        "En 1852 el Acuerdo de San Nicolás llama a un Congreso Constituyente y designa a Urquiza Director Provisorio; la Constitución de 1853 atribuye al Congreso fijar los límites del territorio y de las provincias, organizar los territorios nacionales y «conservar el trato pacífico con los indios» (expresión de época); el Pacto de San José de Flores (1859) declara la incorporación de Buenos Aires a la Confederación, y las fuentes lo fechan el 10 de noviembre y lo citan «del 11»."
+      ],
+      "status": "borrador_en_revision",
+      "extractedFrom": "periods.review.json › independencia › narrative.contexto (segunda oración)"
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "acuerdo-san-nicolas-1852",
+      "constitucion-1853",
+      "pacto-flores-1859",
+      "pacto-flores-1859-educar",
+      "moreno-2017"
+    ],
+    "pending": [
+      "Texto completo de los pactos de 1852 y 1859 y de las ratificaciones",
+      "Bibliografía académica sobre 1852–1861",
+      "Capa de la Confederación y del Estado de Buenos Aires con fuente y licencia"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-5",
+    "order": 5,
+    "title": "Organización y consolidación del Estado nacional",
+    "shortLabel": "1862–1884",
+    "spanLabel": "Hitos 1862–1884",
+    "kind": "span",
+    "eventIds": [
+      "ley-28-1862",
+      "ley-947-1878",
+      "ley-1532-1884"
+    ],
+    "relato": {
+      "texts": [
+        "En 1862 la Ley 28 declaró nacionales los territorios fuera de las provincias."
+      ],
+      "status": "borrador_en_revision",
+      "extractedFrom": "periods.review.json › corte-1869 › summary (primera oración)"
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "ley-28-1862",
+      "navarro-floria-1999",
+      "ley-947-1878-rn",
+      "ley-947-1878",
+      "ley-215-1867-educar",
+      "navarro-floria-2002",
+      "ley-1532-1884",
+      "ceriani-lavazza-2013"
+    ],
+    "pending": [
+      "Cartografía de los territorios nacionales y de sus límites sucesivos (leyes de 1862, 1884 y otras)",
+      "Verificación del texto completo de la Ley 28 y de las leyes de organización de gobernaciones",
+      "Fuentes sobre la ocupación efectiva y las campañas militares, con lectura crítica"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-6",
+    "order": 6,
+    "title": "Transformaciones de los territorios nacionales y provincializaciones",
+    "shortLabel": "Siglo XX",
+    "spanLabel": "Siglo XX · hito 1955",
+    "kind": "span",
+    "eventIds": [
+      "ley-14037-1951",
+      "ley-14408-1955"
+    ],
+    "relato": {
+      "texts": [],
+      "status": "pendiente",
+      "extractedFrom": null
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "ley-14037-1951",
+      "leoni-1996",
+      "zink-2007",
+      "ruffini-2012",
+      "hcdn-proyecto-3198-2021",
+      "ceriani-lavazza-2013",
+      "ley-14408-1955"
+    ],
+    "pending": [
+      "Cartografía de provincializaciones y de la configuración efectiva de cada territorio (la capa censal no distingue provincias de territorios)",
+      "Texto sancionado de la Ley 14.037 y cronología de las convenciones constituyentes",
+      "Verificación de la separación de Tierra del Fuego hasta 1990"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gp-7",
+    "order": 7,
+    "title": "Organización territorial contemporánea y cuestiones territoriales vigentes",
+    "shortLabel": "Hoy",
+    "spanLabel": "Desde fines del siglo XX",
+    "kind": "present",
+    "eventIds": [
+      "ley-23775-1990"
+    ],
+    "relato": {
+      "texts": [],
+      "status": "pendiente",
+      "extractedFrom": null
+    },
+    "cartography": {
+      "status": "sin_cartografia_verificada",
+      "note": "Este período no tiene geometrías autorizadas y verificadas en el atlas. El contorno gris del mapa es solo una referencia de hoy, no una frontera de la época."
+    },
+    "sourceIds": [
+      "ley-23775-1990-actualizada",
+      "decreto-905-1990",
+      "legislatura-tdf-2021",
+      "constitucion-tdf-1991"
+    ],
+    "pending": [
+      "Verificación de la Ley 23.775 y del proceso posterior",
+      "Representación oficial del territorio (leyes 22.963 y 24.943) y criterio sobre Malvinas, Antártida y reclamos, con revisión jurídica",
+      "Fuente provincial actual con licencia verificada (para el contorno provincial de referencia)"
+    ],
+    "validation": {
+      "status": "pending"
+    }
+  }
+]

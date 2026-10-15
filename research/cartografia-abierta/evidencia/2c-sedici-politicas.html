@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:ex="ar.edu.unlp.sedici.xmlui.xsl.XslExtensions" xmlns:java="http://xml.apache.org/xalan/java" xmlns:xalan="http://xml.apache.org/xalan" class="no-js">
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+<meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible" />
+<meta content="width=device-width; initial-scale=1.0; maximum-scale=1.0;" name="viewport" />
+<link href="https://sedici.unlp.edu.ar/moz-search-plugin.xml" title="SEDICI para Firefox" type="application/opensearchdescription+xml" rel="search" />
+<link rel="shortcut icon" href="/themes/Sedici2/images/favicon.ico" />
+<link rel="apple-touch-icon" href="/themes/Sedici2/images/apple-touch-icon.png" />
+<meta name="Generator" content="DSpace 5.10-SNAPSHOT" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/reset.css" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/base.css" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/helper.css" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/jquery-ui-1.8.15.custom.css" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/style.css" />
+<link type="text/css" rel="stylesheet" media="screen" href="/themes/Sedici2/lib/css/authority-control.css" />
+<link type="text/css" rel="stylesheet" media="handheld" href="/themes/Sedici2/lib/css/handheld.css" />
+<link type="text/css" rel="stylesheet" media="print" href="/themes/Sedici2/lib/css/print.css" />
+<link type="text/css" rel="stylesheet" media="all" href="/themes/Sedici2/lib/css/media.css" />
+<link media="screen" type="text/css" rel="stylesheet" href="/themes/Sedici2/lib/css/metadataGenerator.css" />
+<link type="application/opensearchdescription+xml" rel="search" href="http://sedici.unlp.edu.ar:80/open-search/description.xml" title="SeDiCI" />
+<script type="text/javascript">
+                //Clear default text of emty text areas on focus
+                function tFocus(element)
+                {
+                if (element.value == ' '){element.value='';}
+                }
+                //Clear default text of emty text areas on submit
+                function tSubmit(form)
+                {
+                var defaultedElements = document.getElementsByTagName("textarea");
+                for (var i=0; i != defaultedElements.length; i++){
+                if (defaultedElements[i].value == ' '){
+                defaultedElements[i].value='';}}
+                }
+                //Disable pressing 'enter' key to submit a form (otherwise pressing 'enter' causes a submission to start over)
+                function disableEnterKey(e)
+                {
+                var key;
+
+                if(window.event)
+                key = window.event.keyCode;     //Internet Explorer
+                else
+                key = e.which;     //Firefox and Netscape
+
+                if(key == 13)  //if "Enter" pressed, then disable!
+                return false;
+                else
+                return true;
+                }
+
+                function FnArray()
+                {
+                this.funcs = new Array;
+                }
+
+                FnArray.prototype.add = function(f)
+                {
+                if( typeof f!= "function" )
+                {
+                f = new Function(f);
+                }
+                this.funcs[this.funcs.length] = f;
+                };
+
+                FnArray.prototype.execute = function()
+                {
+                for( var i=0; i < this.funcs.length; i++ )
+                {
+                this.funcs[i]();
+                }
+                };
+
+                var runAfterJSImports = new FnArray();
+            </script>
+<title xmlns:i18n="http://apache.org/cocoon/i18n/2.1">SEDICI - Políticas del repositorio</title>
+</head><!--[if lt IE 7 ]> <body class="ie6"> <![endif]-->
+                <!--[if IE 7 ]>    <body class="ie7"> <![endif]-->
+                <!--[if IE 8 ]>    <body class="ie8"> <![endif]-->
+                <!--[if IE 9 ]>    <body class="ie9"> <![endif]-->
+                <!--[if (gt IE 9)|!(IE)]><!--><body><!--<![endif]-->
+<div id="ds-main">
+<div id="ds-header-wrapper">
+<div class="clearfix" id="ds-header">
+<a id="ds-header-logo-link" href="/">
+<span id="ds-header-logo"> </span>
+<span id="ds-header-logo-text">SEDICI - Repositorio de la Universidad Nacional de La Plata </span>
+</a>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1" id="unlp_logo">
+<a target="_blank" href="https://unlp.edu.ar/">
+<img src="/themes/Sedici2/images/logo_unlp_grande.png"> 
+			 		</img>
+</a>
+</div>
+</div>
+<div id="topNav">
+<ul id="ds-menu-superior">
+<li class="main">
+<a href="/">Inicio</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="main">
+<a href="/discover">Buscar material</a>
+<ul xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<li>
+<a href="/community-list">Colecciones</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/browse?type=author&amp;rpp=60">Autores</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/browse?type=subject">Temas</a>
+</li>
+</ul>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="main">
+<a href="/handle/10915/50/submit">Subir material</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="main">
+<a href="#">Institucional</a>
+<ul xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<li>
+<a href="/pages/queEsSedici">¿Que es SEDICI?</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/politicas">Políticas del repositorio</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/links">Links</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/staff">Staff</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/comoLlegar">Cómo llegar</a>
+</li>
+</ul>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="main">
+<a href="#">Preguntas frecuentes</a>
+<ul xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<li>
+<a href="/pages/comoAgregarTrabajos">Cómo agregar trabajos</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/informacionTesistas">Información para tesistas</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/revistasAccesoAbierto">Revistas de Acceso Abierto</a>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/FAQ">Más preguntas frecuentes</a>
+</li>
+</ul>
+</li>
+<li xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="main">
+<a href="feedback">Contacto</a>
+</li>
+</ul>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1" id="socialbar">
+<a title="Visitenos en Facebook" href="http://www.facebook.com/sedici.unlp">
+<img src="/themes/Sedici2/images/icono_facebook.png" />
+</a>
+<a title="Síganos en Twitter" href="https://twitter.com/sedici_unlp">
+<img src="/themes/Sedici2/images/icono_twitter.png" />
+</a>
+<a title="Visite el blog de SEDICI" href="https://sedici.unlp.edu.ar/blog">
+<img src="/themes/Sedici2/images/icono_blog.png" />
+</a>
+</div>
+</div>
+</div>
+<div class="hidden" id="no-js-warning-wrapper">
+<div id="no-js-warning">
+<div class="notice failure">JavaScript is disabled for your browser. Some features of this site may not work without it.</div>
+</div>
+</div>
+<div id="ds-content-wrapper">
+<div class="clearfix" id="ds-content">
+<div id="ds-left-section">
+<div id="home_search">
+<h2>Buscar material</h2>
+<p xmlns:i18n="http://apache.org/cocoon/i18n/2.1">Busque entre los <span xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="resource_count">189864</span> recursos disponibles en el repositorio</p>
+<form xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="ds-interactive-div" action="/discover" method="GET" onsubmit="javascript:tSubmit(this);">
+<p class="ds-paragraph">
+<input name="query" value="" type="text" class="ds-text-field" id="aspect_discovery_SiteViewer_field_query" />
+<input name="submit" value="" type="submit" class="ds-button-field" id="aspect_discovery_SiteViewer_field_submit" />
+</p>
+</form>
+</div>
+<div id="home_autoarchivo">
+<h2>Subir material</h2>
+<p xmlns:i18n="http://apache.org/cocoon/i18n/2.1">Suba sus trabajos a SEDICI, para mejorar notoriamente su visibilidad e impacto</p>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1">
+<a href="/pages/comoAgregarTrabajos">
+<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" title="Cargar un documento" src="/themes/Sedici2/images/autoarchivo_home.png"> 
+			 		</img>
+</a>
+</div>
+<div>
+<a href="/pages/ayudaInvestigadores">
+<img xmlns:i18n="http://apache.org/cocoon/i18n/2.1" title="untranslated" src="/themes/Sedici2/images/ayuda_investigadores_home.png"> 
+					</img>
+</a>
+</div>
+</div>
+			 
+		</div>
+<div id="ds-body">
+<h1 class="ds-div-head">Políticas del repositorio</h1>
+<div class="ds-static-div">
+<div class="pagina_estatica">
+<div xmlns="http://di.tamu.edu/DRI/1.0/" xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="pagina_politicas" id="pagina_estatica">
+				<p>
+					SEDICI es el Repositorio Institucional de la Universidad Nacional de La Plata 
+					creado en el año 2003 para constituirse como portal de acceso central que reúna 
+					toda la producción digital generada en el ámbito de la Universidad y para dar a 
+					sus creaciones una mayor visibilidad, aumentar su uso e impacto y asegurar su acceso 
+					y preservación a largo plazo. 
+					El repositorio SEDICI adhiere a la Iniciativa de Acceso Abierto que sustenta el principio 
+					de la libre disposición de la información. A continuación se exponen las políticas del 
+					repositorio, las cuales son sometidas regularmente a revisión.
+				</p>
+
+				<ul>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#contenidos">Política de contenidos</a>
+</li>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#acceso">Política de acceso a datos</a>
+</li>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#deposito">Política de depósito</a>
+</li>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#preservacion">Política de preservación</a>
+</li>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#metadatos">Política de Metadatos</a>
+</li>
+					<li>
+<a href="http://sedici.unlp.edu.ar/pages/politicas#servicios">Política de Servicios</a>
+</li>
+				</ul>
+
+
+				<h1 id="contenidos">Política de contenidos</h1>
+					<p>SEDICI recibe la producción de toda la UNLP en sus actividades de enseñanza, investigación y extensión. 
+						Los materiales a incorporar en el repositorio deben cumplir con al menos uno de los siguientes requisitos:
+					</p>	  
+					<ul>
+						<li>haber pasado un proceso de revisión,</li>
+						<li>ser editados y publicados en el ámbito de la Universidad,</li>
+						<li>ser generados por docentes y/o investigadores de la Universidad o centros asociados,</li>
+						<li>provenir de otras dependencias de la Universidad, o</li>
+						<li>presentar un valor histórico-cultural que amerite su preservación</li>
+					</ul>
+					<br />
+					<p> 
+						Excepcionalmente podrá también albergar materiales que, aunque no estén producidos
+						en la institución, tengan carácter o importancia singular para la misma.
+					</p>
+					<p>
+					    De acuerdo a lo precedente algunas de las tipologías aceptadas son: 
+					    tesis de grado y posgrado, artículos científicos en cualquiera de sus <a href="http://sedici.unlp.edu.ar/pages/politicas#fnVersiones">versiones *</a>, 
+					    artículos de divulgación, libros y capítulos de libro, presentaciones en congresos, 
+					    producciones artísticas, imágenes, grabaciones audiovisuales, publicaciones periódicas, 
+					    mapas, patentes y reseñas (que hayan pasado por un proceso de evaluación). 
+					    También se incorporarán al repositorio, otros tipos de documentos como informes 
+					    técnicos, proyectos de investigación, ordenanzas y reglamentaciones.
+					</p>
+					<p>
+						Las obras depositadas pueden estar en cualquier idioma, siendo español, portugués e inglés los más relevantes. 
+					</p>
+					<p>
+						El repositorio acepta los formatos de archivo más comúnmente utilizados como PDF, Word y Powerpoint, 
+						aunque por razones de accesibilidad y preservación digital es recomendable el uso de formatos abiertos como RTF, 
+						TIFF y JPG frente a formatos propietarios (Word, GIF, etc).
+					</p>
+
+
+					<h1 id="acceso">Política de acceso a los datos</h1>
+						<p>Las obras alojadas en el repositorio pueden ser visualizadas y descargadas de forma libre y 
+							gratuita, sin necesidad de registro o autorización previa, siempre respetando las condiciones 
+							expuestas en las licencias de uso adosadas a las mismas. 
+							Los autores o titulares de la propiedad intelectual de cada obra aceptan en el momento de depósito 
+							una <a href="https://sedici.unlp.edu.ar/static/resources/licencia_de_deposito.pdf">licencia de distribución NO EXCLUSIVA </a>,
+							que habilita al repositorio a cumplir con su tarea de preservación y dispone una licencia de uso sobre cada 
+							obra que  explicita al público los usos permitidos, por ejemplo: </p>
+							<ul>
+								<li>si se permite uso comercial o no,</li> 
+								<li>si se permiten obras derivadas y si dichas obras derivadas deben mantener la misma licencia que
+								 el documento original o si no se permiten derivaciones en absoluto.</li>
+							</ul>
+							<p>Las licencias de uso soportadas desde el repositorio pertenecen a la familia <a href="http://www.creativecommons.org.ar/" target="_blanck"> Creative Commons 
+								</a> que habilitan la descarga, 
+								el uso y compartición de los contenidos siempre que se mencionen la obra y al autor original. 
+								La base de datos SHERPA/ROMEO recoge las políticas de permisos de más de 700 editores en el mundo; 
+								es una herramienta útil para comprobar si es posible o no depositar en <b>SEDICI</b> un artículo 
+								publicado en una revista científica, y si es así, qué versión del trabajo es susceptible de ser archivada.
+							</p>
+				
+				<h1 id="deposito">Política de depósito</h1>
+				
+				<p>
+					<b>El repositorio</b> se sustenta en un modelo distribuido de trabajo mediante el cual pueden existir diferentes vías de depósito:
+				</p>
+				<p>
+					<ul>
+						<li>Autoarchivo: un autor registrado en el repositorio carga su obra a partir de una serie de pasos que 
+							   incluyen la descripción (tipología, título, etc), adjunta los archivos, selecciona la Licencia de uso 
+							   Creative Commons y confirma los datos. 
+						</li>
+						<li>Depósito delegado: el autor presenta personalmente su obra en nuestras oficinas (o la envía por correo) 
+							   junto con la Licencia de depósito firmada.
+													
+						</li>
+						<li>En algunos casos el repositorio puede asignar un permiso especial a un representante de un Centro, Instituto, 
+							   etc. que asume el compromiso de carga de los materiales de ese centro.
+						</li>
+					</ul>
+					
+				</p>
+				<p>
+					En todos los casos corresponden al repositorio las tareas de revisión, descripción normalizada  y publicación 
+					o veto de la obra. Solamente se vetarán los trabajos que no cumplan con las condiciones mínimas establecidas en 
+					las políticas de contenidos arriba mencionadas.
+				</p>
+				<p>
+					Los trabajos pueden ser depositados en cualquier momento y hacerse públicos de manera inmediata o diferida 
+					luego de la finalización de un período elegido por el autor denominado período de embargo. El embargo es un 
+					bloqueo temporal durante el cual el contenido de una obra se mantiene oculto e inaccesible.
+				</p>
+				<p>
+					Los autores afirman ser los titulares de los derechos patrimoniales de las obras depositadas  y 
+					por tanto asumen toda responsabilidad ante infracciones de la ley de propiedad intelectual. 
+					El repositorio se compromete a quitar una obra de circulación ante una demanda de violación de 
+					derechos de propiedad intelectual. De ser necesario el autor puede subir una versión actualizada de 
+					una obra propia para usar como reemplazo o complemento de la previamente depositada. 
+									
+				</p>
+					
+				
+				
+				<h1 id="preservacion">Política de preservación digital</h1>
+				<p>
+					El propósito fundamental del repositorio SEDICI es asegurar la accesibilidad, legibilidad y preservación 
+					digital a tiempo indefinido de todas las obras que alberga. Para poder cumplir con esta misión el autor le concede 
+					al repositorio en la licencia de depósito permiso expreso para transformar la obra. 
+				</p>
+				<p>Dentro de las tareas regulares que se cumplen en el repositorio se pueden mencionar:</p>
+				<ul>
+					<li>Backups periódicos en servidores externos</li>
+					<li>Vigilancia y conversión de formatos de archivo </li>
+					<li>Actualización del software que sustenta al repositorio.</li>
+					<li>Comprobaciones periódicas de la integridad de los archivos para asegurar que la obra no ha sufrido alteraciones.</li>
+					<li>Comprobaciones periódicas de la accesibilidad de la obra (verificación de privacidad de obras embargadas).</li>
+					<li>Inclusión de una URL persistente Handle.net para la identificación y localización inequívoca de la obra.</li>
+				</ul>
+
+				<p>Las obras pueden ser removidas a solicitud del autor o titular de los derechos patrimoniales si se esgrimen 
+				algunos argumentos como los siguientes:</p>
+				<ul>
+					<li>Reglas de los editores.</li>
+					<li>Violación comprobada del derecho patrimonial..</li>
+					<li>Requerimientos legales y violaciones probadas.</li>
+					<li>Seguridad nacional</li>
+					<li>Investigación falsificada.</li>
+				</ul>
+				<p>
+					Los ítems retirados no son removidos del repositorio, pero sí de la vista pública.
+				</p>
+		
+
+				<h1 id="metadatos">Política de metadatos</h1>
+				<p>
+				   Los metadatos son la información descriptiva que se aplica sobre un recurso para facilitar su organización,
+				   recuperación, preservación e interoperabilidad. Para catalogar una obra, rel repositorio utiliza un perfil 
+				   de aplicación dependiente de la tipología documental. Dicho perfil se compone a partir de otros formatos 
+				   como: DC extendido, ETD, MODS, entre otros. 
+				</p>
+				<p>
+				   Todos los registros de metadatos de las obras depositadas en el repositorio son diseminadas a partir de 
+				   protocolos de interoperabilidad bajo formato Dublin Core y similares. 
+				   El acceso a estos metadatos es libre y gratuito, y se fomenta su reuso en cualquier medio sin permisos previos, 
+				   bajo la condición de mantener el identificador/enlace persistente (Handle) al registro original de metadatos 
+				   disponible en el portal https://sedici.unlp.edu.ar.
+				</p>
+ 
+				<h1 id="servicios">Política de servicios</h1>
+				<p>
+<b>Servicios para usuarios:</b>
+</p>
+				<ul>
+					<li>Acceso público a contenidos desde el portal a partir de búsqueda y navegación, documentos destacados y 
+					listado de últimos recursos agregados. 
+					</li>
+					<li>Suscripción a contenidos de colecciones por email y canales de noticias RSS.</li>
+					<li>Difusión de novedades: redes sociales: Facebook, Twitter, blog.</li>
+					<li>Exposición de procedimientos internos a partir de recursos disponibles en el repositorio y de 
+						páginas complementarias: instructivos, manuales, preguntas frecuentes, ayuda, entre otros.
+					</li>
+					<li>Soporte a usuarios: a partir de vías tradicionales, email y foros.</li>
+				</ul> 
+				<br />
+				<p>
+<b>Servicios para autores:</b>
+</p>
+				<ul>
+					<li>Asesoría en cuestiones de políticas de autoarchivo de las editoriales.</li>
+					<li>Links a sitios especiales: DOAJ, Sherpa-Romeo</li>
+					<li>Participación en talleres sobre acceso abierto.</li>
+				</ul>
+				<br /> 
+				<p>
+<b>Servicios para repositorios:</b>
+</p>
+				<p>
+				<ul>
+					<li>Curso sobre repositorios.</li>
+					<li>Manuales internos y artículos propios en congresos del área.</li>
+				</ul>
+				</p>
+				
+				<h1>Aclaraciones: </h1>
+				<p style="font-size:11px;">
+					 <b id="fnVersiones">Artículos preprints y postprints</b>. Los preprints son las versiones enviadas por los autores para
+					 ser evaluadas por un comité de pares de una revista científica. Los postprints pueden ser de  autor o
+					 de editor y hacen referencia a los artículos que han pasado la evaluación de los pares. Los postprints 
+					 de autor son las versiones aceptadas de los artículos en que el autor ha incorporado las sugerencias del
+					 comité de pares para mejorar el texto mientras que los postprints de editor son las versiones finales
+					 publicadas que suelen incluir el logo del editor, cambios de formato y de maquetación. Mas información en 
+					 http://sherpa.ac.uk/romeo/definitions.php#prepostprints 
+				</p>
+			</div>
+</div>
+</div>
+	</div>
+<div id="ds-right-section">
+<div id="ds-user-box">
+<div id="login_box">
+<a href="/login">Iniciar sesión</a>
+</div>
+</div>
+<div xmlns:i18n="http://apache.org/cocoon/i18n/2.1" class="statisticsbox" id="ds-LRstatistics-box" />
+	         
+		</div>
+</div>
+</div>
+<div id="footer">
+<div id="ds-footer">
+<div id="footercol1" class="column">
+<div class="datos_unlp">
+<strong>
+<a target="_blank" href="http://prebi.unlp.edu.ar/">PREBI</a>
+<span> - </span>
+<a target="_blank" href="https://sedici.unlp.edu.ar/">SEDICI</a>
+		                    © 2003-2026<br />
+<a target="_blank" href="http://www.unlp.edu.ar">Universidad Nacional de La Plata</a>
+</strong>
+<br xmlns:i18n="http://apache.org/cocoon/i18n/2.1" />
+<span id="copyright-info">Todos los derechos reservados conforme a la ley 11.723</span>
+</div>
+<a xmlns:i18n="http://apache.org/cocoon/i18n/2.1" target="_blank" class="dspace_link" href="http://www.dspace.org">Soportado por <strong xmlns:i18n="http://apache.org/cocoon/i18n/2.1">Dspace</strong>
+</a>
+</div>
+<div id="footercol3" class="column">
+<div class="datos_sedici">Calle 49 y 115 s/n 1er piso - Edificio ex Liceo<br xmlns:i18n="http://apache.org/cocoon/i18n/2.1" />La Plata, Buenos Aires (C.P. 1900)<br xmlns:i18n="http://apache.org/cocoon/i18n/2.1" />Tel: +54 0221 6447282 <br xmlns:i18n="http://apache.org/cocoon/i18n/2.1" />Tel: +54 0221 423 6696/6677 (int. 141) </div>
+<div class="footer-icon">
+<a title="Como llegar a SEDICI" href="/pages/comoLlegar">
+<img class="vermapa" src="/themes/Sedici2/images/vermapa.png" />
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript"> </script>
+<script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.8.15/jquery-ui.min.js" type="text/javascript"> </script><!--[if lt IE 7 ]>
+<script type="text/javascript" src="/themes/Sedici2/lib/js/DD_belatedPNG_0.0.8a.js?v=1"> 
+	        </script>
+<script type="text/javascript">DD_belatedPNG.fix('#ds-header-logo');DD_belatedPNG.fix('#ds-footer-logo');$.each($('img[src$=png]'), function() {DD_belatedPNG.fixPng(this);});</script><![endif]-->
+<script type="text/javascript">
+            runAfterJSImports.execute();
+        </script>
+<script type="text/javascript">
+				(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+				(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new
+				Date();a=s.createElement(o),
+				m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+				})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+				ga('create', 'UA-15165518-1', 'auto');
+				
+				ga('send', 'pageview');
+			</script>
+<script type="text/javascript">
+		  var _paq = window._paq || [];
+		  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+		  _paq.push(['trackPageView']);
+		  _paq.push(['enableLinkTracking']);
+		  (function() {
+		    var u="https://matomo.sedici.unlp.edu.ar/";
+		    _paq.push(['setTrackerUrl', u+'matomo.php']);
+		    _paq.push(['setSiteId', '2']);
+		    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+		    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+		  })();
+		</script>
+<script type="text/javascript">
+			$(document).ready(function() {
+				//add indicators and hovers to submenu parents
+				$("#topNav li.main").each(function() {
+					if ($(this).children("ul").length) {
+
+						//show subnav on hover
+						$(this).mouseenter(function() {
+							$(this).children("ul").show();
+						});
+
+						//hide submenus on exit
+						$(this).mouseleave(function() {
+							$(this).children("ul").hide();
+						});
+					}
+				});
+			});
+
+			$(document).ready(function() {
+				//click event on confident indicators
+				$("img.ds-authority-confidence").click(function() {
+					var self = $(this).siblings('.ds-authority-label').toggle();
+				});
+			});
+
+			</script>
+<script type="text/javascript" src="/themes/Sedici2/lib/js/slides.min.jquery.js">
+             
+        </script>
+<script type="text/javascript" src="/themes/Sedici2/lib/js/metadataGenerator.js">
+             
+        </script>
+<script type="text/javascript">
+            $(function() {
+	            $( "#community-tabs" ).tabs({
+		            collapsible: false,
+		            fx: {opacity: 'toggle', duration: 'fast'}
+	            });
+            });
+        </script>
+<script text="javascript">
+           	//Global variable to keep the i18n messages for every possible value of authority confidence
+           	confidenceMessages = [];
+           	confidenceMessages['cf_unset']='Confianza no establecida para este valor';
+			confidenceMessages['cf_novalue']='No se ha devuelto un valor de confianza razonable por parte de la Autoridad';
+			confidenceMessages['cf_rejected']='El control de autoridades recomienda que este envío sea rechazado';
+			confidenceMessages['cf_failed']='El control de autoridades ha encontrado un error interno';
+			confidenceMessages['cf_notfound']='No hay respuestas coincidentes en la Autoridad';
+			confidenceMessages['cf_ambigous']='Hay múltiples valores de autoridad conformes de igual validez';
+			confidenceMessages['cf_uncertain']='El valor es único y válido, pero no ha sido visto ni aceptado por ningún usuario por lo que es aún incierto';
+			confidenceMessages['cf_accepted']='Se ha confirmado la validez de este valor de autoridad por un usuario';
+			confidenceMessages['cf_acceptedvariant']='Este metadato está contectado a una autoridad, sin embargo su valor varía en relación al valor almacenado.';
+        </script>
+<script xmlns:i18n="http://apache.org/cocoon/i18n/2.1" type="text/javascript">
+			(function()
+					{var uv=document.createElement('script');
+					uv.type='text/javascript';
+					uv.async=true;
+					var s=document.getElementsByTagName('script')[0];
+					s.parentNode.insertBefore(uv,s)})()
+		</script>
+<script type="text/javascript">
+				$(function() {
+					$("#accordion").accordion({autoHeight: false , collapsible: true, active: false});
+					$("#accordion h3 a").click(function(){
+						location.href = $(this).attr("href");
+						return false;
+					});
+				});
+		</script>
+<script type="text/javascript">
+			$(document).ready(function () {
+    			$('table').accordion({autoHeight: false , collapsible: true, active: false, header: '.collection-title' });
+			});
+		</script>
+<script text="text/javascript">
+				 /** twitter share **/    
+			    !function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');
+			
+			    /** facebook share **/
+			    (function(d, s, id) {
+			      var js, fjs = d.getElementsByTagName(s)[0];
+			      if (d.getElementById(id)) return;
+			      js = d.createElement(s); js.id = id;
+			      js.src = "//connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.0";
+			      fjs.parentNode.insertBefore(js, fjs);
+			    }(document, 'script', 'facebook-jssdk'));
+			
+			    $(document).ready(function() {
+			        var share_fb = "#share_fb"; 
+			        var share_tw = "#share_tw"; 
+			        url = window.location.href;
+			
+			        $(share_tw).append('<a href="https://twitter.com/share" class="twitter-share-button" data-via="sedici_unlp" data-lang="es"   data-count="none">Twittear</a>');
+			        $(share_fb).append('<div class="fb-like" data-href="'+url+'" data-width="25" data-layout="button" data-action="like" data-show-faces="true" data-share="true"></div>');
+			    });
+			</script></body></html>

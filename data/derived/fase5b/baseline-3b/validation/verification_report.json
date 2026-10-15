@@ -1,0 +1,3007 @@
+{
+  "ok": true,
+  "pruebas": 500,
+  "fallas": [],
+  "resultados": [
+    {
+      "grupo": "originales",
+      "prueba": "zip de origen con SHA-256 esperado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "originales",
+      "prueba": "ningún archivo IPUMS/INDEC/CF/ANIDA extraído",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "original/conicet no contiene archivos restringidos",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "archivos originales sin modificar (hash = MANIFEST)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1869: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1895: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1914: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1947: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1960: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1970: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1980: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "1991: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "2001: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "originales",
+      "prueba": "2010: .prj es WGS84 geográfico",
+      "ok": true,
+      "detalle": "GEOGCS[\"WGS 84\",DATUM[\"World Geodetic System 1984\",SPHEROID[\"WGS 84\",6378137.0,2"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "291 vs 291"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "291 vs 291-0"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-73.5708, -55.0546, -53.6414, -21.7809] vs [-73.57080410499995, -55.05562025999996, -53.63719804699997, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "0.0011"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.0, 'pares': 0}"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1869-06150'} vs {'1869-06150'}"
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1869",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "424 vs 424"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "424 vs 424-0"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-73.5708, -55.0546, -53.6414, -21.7809] vs [-73.57080410499995, -55.055620259999955, -53.63719804699997, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "0.00132"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.0, 'pares': 0}"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1895-06150'} vs {'1895-06150'}"
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1895",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "454 vs 454"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "454 vs 454-0"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-73.5708, -55.0546, -53.6414, -21.7809] vs [-73.57080410499998, -55.055620259999955, -53.63719804699997, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "0.00133"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.0, 'pares': 0}"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1914-06150'} vs {'1914-06150'}"
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1914",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "483 vs 483"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "482 vs 483-1"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00357"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.0, 'pares': 0}"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1947-06150'} vs {'1947-06150'}"
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1947",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "508 vs 508"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "508 vs 508-0"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00358"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1960-22252', '1960-06150'} vs {'1960-22252', '1960-06150'}"
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1960",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "508 vs 508"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "508 vs 508-0"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000199992, -89.99999999999989, -24.999999995999815, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00374"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1970-22252', '1970-06150'} vs {'1970-22252', '1970-06150'}"
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1970",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "519 vs 519"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "519 vs 519-0"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00368"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1980-06150', '1980-22252'} vs {'1980-06150', '1980-22252'}"
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1980",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "524 vs 524"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "524 vs 524-0"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00368"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'1991-06875', '1991-22077'} vs {'1991-06875', '1991-22077'}"
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 1991",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "533 vs 533"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "533 vs 533-0"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00367"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'2001-22077', '2001-06875'} vs {'2001-22077', '2001-06875'}"
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2001",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "FeatureCollection",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "entidades original = informe",
+      "ok": true,
+      "detalle": "527 vs 527"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "entidades capa = original − excluidas",
+      "ok": true,
+      "detalle": "527 vs 527-0"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "todas las exclusiones están registradas como incidencias",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "entidades = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "hash y tamaño = integrity.json",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "properties.id único",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "id de feature = properties.id",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "ids únicos entre cortes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "propiedades obligatorias presentes",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "anio = corte",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "nombre no vacío",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "sin mojibake en nombres",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "prov_cod conocido (INDEC) o 99",
+      "ok": true,
+      "detalle": "set()"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "prov_nombre_actual coherente con prov_cod",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "flags dentro del vocabulario",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "sin geometrías nulas ni vacías",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "solo Polygon/MultiPolygon",
+      "ok": true,
+      "detalle": "{'MultiPolygon', 'Polygon'}"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "todas las geometrías válidas (GEOS)",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "sin crs declarado (GeoJSON = WGS84)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "coordenadas en rango WGS84",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "bbox de la capa dentro del bbox original (±0,01°)",
+      "ok": true,
+      "detalle": "[-74.0, -90.0, -25.0, -21.7809] vs [-74.00000000200001, -89.9999999999999, -24.999999995999893, -21.780777633999946]"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "anillos exteriores horarios y huecos antihorarios",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "precisión ≤ 4 decimales (muestra)",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "diferencia de área total < 0,01 %",
+      "ok": true,
+      "detalle": "-0.00368"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "sin solapes entre unidades > 1 km² en la capa",
+      "ok": true,
+      "detalle": "{'area_km2': 0.014, 'pares': 1}"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "geometrías inválidas en capa = 0 en informe",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "toda reparación está registrada y marcada en flags",
+      "ok": true,
+      "detalle": "{'2010-06875', '2010-22077'} vs {'2010-06875', '2010-22077'}"
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "todo id derivado está registrado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "capa 2010",
+      "prueba": "provenance: sha256 de la capa y del shapefile",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "ids únicos en periods/layers/sources",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "diez períodos y diez capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "fuente conicet-deptos-censales: licencia verificada con URL",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "fuente conicet-deptos-censales: sin marcadores de licencia restringida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "fuente conicet-deptos-censales: no es sintética",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1869: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1895: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1914: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1947: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1960: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1970: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1980: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-1991: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2001: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: fuentes existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: períodos existen",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: categoría válida",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: no marcada como validada",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: incertidumbre con nota",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: href corresponde a un archivo existente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: declara qué NO representa",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: derivation = retrospective_reconstruction",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "layers/division-censal-2010: sin marcadores restringidos",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1869: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1869: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1869: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1895: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1895: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1895: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1914: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1914: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1914: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1947: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1947: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1947: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1960: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1960: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1960: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1970: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1970: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1970: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1980: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1980: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1980: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1991: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1991: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-1991: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2001: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2001: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2001: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2010: capas existen y se declaran mutuamente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2010: resumen vacío con estado pending",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "periods/corte-2010: no validado",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "períodos en orden cronológico",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1869: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1869: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1869: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1895: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1895: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1895: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1914: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1914: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1914: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1947: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1947: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1947: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1960: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1960: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1960: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1970: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1970: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1970: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1980: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1980: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1980: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1991: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1991: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 1991: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2001: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2001: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2001: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2010: advertencias existen en el catálogo",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2010: incluye advertencias esenciales",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "metadatos",
+      "prueba": "viewer-metadata 2010: licencia y fuente",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1869_1895: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1869_1895: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1869_1895: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1895_1914: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1895_1914: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1895_1914: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1914_1947: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1914_1947: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1914_1947: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1947_1960: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1947_1960: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1947_1960: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1960_1970: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1960_1970: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1960_1970: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1970_1980: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1970_1980: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1970_1980: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1980_1991: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1980_1991: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1980_1991: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1991_2001: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1991_2001: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "1991_2001: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "2001_2010: ids existen en las capas",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "2001_2010: cubre todas las unidades de ambos cortes",
+      "ok": true,
+      "detalle": "faltan 0 y 0"
+    },
+    {
+      "grupo": "correspondencias",
+      "prueba": "2001_2010: incluye el aviso",
+      "ok": true,
+      "detalle": ""
+    },
+    {
+      "grupo": "restringidos",
+      "prueba": "ningún archivo del árbol publicable tiene nombre IPUMS/INDEC/ANIDA",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "restringidos",
+      "prueba": "datos publicables sin marcadores ANIDA / CC BY-NC-ND",
+      "ok": true,
+      "detalle": "[]"
+    },
+    {
+      "grupo": "restringidos",
+      "prueba": "no hay geometrías sintéticas (marca 'synthetic')",
+      "ok": true,
+      "detalle": ""
+    }
+  ]
+}

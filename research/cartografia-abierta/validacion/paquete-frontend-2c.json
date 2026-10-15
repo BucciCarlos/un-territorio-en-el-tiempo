@@ -1,0 +1,78 @@
+{
+  "checks": [
+    "SHA-256 archive and outputs",
+    "4771 features: none dropped",
+    "10 discrete snapshots",
+    "all source attributes preserved",
+    "all unique synthetic IDs",
+    "exact geometry match after documented repair/winding only",
+    "all geometries individually valid and nonempty",
+    "IPUMS, INDEC 2022 and alternate CABA layer excluded"
+  ],
+  "layers": [
+    {
+      "id": "conicet-1869",
+      "count": 291,
+      "sha256": "4862afee23e03d95a4d74d095c7c79111212906696f45b8f28a9695a4866b00c",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1895",
+      "count": 424,
+      "sha256": "bc0abc3fae104d1f05e57bd7b0185171f2777e3500c4484ec1473fa691f001eb",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1914",
+      "count": 454,
+      "sha256": "b8de552e681b739347e6a48333786d828b7060c1fdc5ae3346e8b7b1e1132f07",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1947",
+      "count": 483,
+      "sha256": "a07e3800d1bbf3cb48ea5b97896eb563857601253f923413db299befd1fb5afe",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1960",
+      "count": 508,
+      "sha256": "c3a730903de480ef22b37597fd94fe22d4f163a13784ef4e0d640719e004bba0",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1970",
+      "count": 508,
+      "sha256": "afcaa8d4f86fa98bddca4e3c448527a4b5765fc280b6b046303688d085449c36",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1980",
+      "count": 519,
+      "sha256": "1611114e68c50a8ac170689f009084b91737ba82e5ee5ce47db74985cb93774c",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-1991",
+      "count": 524,
+      "sha256": "8ba2212733443df449ae868949d62315d00ce2583484650396a2ddcda8a4ed25",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-2001",
+      "count": 533,
+      "sha256": "ccc0c3a03c02c21bb50ab6a8a068d2dc7fd81608a10a46254969c74cdd48b5d2",
+      "result": "PASS"
+    },
+    {
+      "id": "conicet-2010",
+      "count": 527,
+      "sha256": "f4d521ed0ef2f37ff916d8d6b4f450a66bb7dd5e8a9d97885ff81440e87e1ce8",
+      "result": "PASS"
+    }
+  ],
+  "result": "PASS",
+  "total_features": 4771,
+  "unique_ids": 4771,
+  "geometry_repairs": 3
+}

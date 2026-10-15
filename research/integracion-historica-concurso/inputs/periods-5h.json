@@ -1,0 +1,1837 @@
+[
+  {
+    "id": "precolonial",
+    "title": "Antes de la colonización europea",
+    "kind": "span",
+    "shortLabel": "Antes del s. XVI",
+    "start": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Sin fecha de inicio establecida"
+    },
+    "end": {
+      "year": 1500,
+      "precision": "century",
+      "label": "Hasta el siglo XVI (aprox.)"
+    },
+    "summary": "Antes de la colonización europea, el espacio de la actual Argentina estaba habitado por sociedades diversas, con una ocupación humana de miles de años. No hay hoy cartografía abierta y verificada para mostrar sus territorios: este período se cuenta con texto, no con polígonos.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. El período se presenta con texto; ver las limitaciones en «Qué no permite concluir».",
+    "layerIds": [
+      "presencia-areas-culturales",
+      "control-territorial",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "cultural_presence",
+      "territorial_control"
+    ],
+    "sourceIds": [
+      "piantoni-pierucci-2021",
+      "williams-castellanos-2020"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period",
+        "approximate_boundary"
+      ],
+      "note": "Solo se leyeron resúmenes. Las cronologías de ocupación están en revisión por la bibliografía especializada y las denominaciones de los pueblos son construcciones posteriores."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La arqueología indica una ocupación humana muy antigua: para la Patagonia, algunos autores sitúan el poblamiento inicial hacia 12.000 o 13.000 años antes del presente (Piantoni y Pierucci, 2021, a partir del resumen). En el Noroeste, antes de la expansión del Estado inca había poblaciones con asentamientos y fortificaciones (pukaras) del período de desarrollos regionales; el Estado inca aplicó luego estrategias distintas según las condiciones locales, y en parte del valle Calchaquí medio no se hallaron asentamientos residenciales ni pukaras locales (Williams y Castellanos, 2020, a partir del resumen). Esto muestra sociedades con formas de ocupación y de organización diferentes entre sí, no un panorama uniforme.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos.",
+      "queNoPermiteConcluir": "No permite trazar límites ni territorios de pueblos, ni hablar de «áreas culturales» cerradas. La ausencia de polígonos en el mapa no significa ausencia de población ni de organización política. Tampoco permite fechar con precisión la expansión inca ni su alcance en cada valle (no se leyeron los trabajos completos)."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La arqueología indica una ocupación humana muy antigua: para la Patagonia, algunos autores sitúan el poblamiento inicial hacia 12.000 o 13.000 años antes del presente (Piantoni y Pierucci, 2021, a partir del resumen). En el Noroeste, antes de la expansión del Estado inca había poblaciones con asentamientos y fortificaciones (pukaras) del período de desarrollos regionales; el Estado inca aplicó luego estrategias distintas según las condiciones locales, y en parte del valle Calchaquí medio no se hallaron asentamientos residenciales ni pukaras locales (Williams y Castellanos, 2020, a partir del resumen). Esto muestra sociedades con formas de ocupación y de organización diferentes entre sí, no un panorama uniforme."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "piantoni-pierucci-2021",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "resumen",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "williams-castellanos-2020",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "resumen",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite trazar límites ni territorios de pueblos, ni hablar de «áreas culturales» cerradas. La ausencia de polígonos en el mapa no significa ausencia de población ni de organización política. Tampoco permite fechar con precisión la expansión inca ni su alcance en cada valle (no se leyeron los trabajos completos)."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "colonizacion-temprana",
+    "title": "Colonización temprana",
+    "kind": "span",
+    "shortLabel": "Siglos XVI–XVIII",
+    "start": {
+      "year": 1500,
+      "precision": "century",
+      "label": "Siglo XVI (aprox.)"
+    },
+    "end": {
+      "year": 1800,
+      "precision": "century",
+      "label": "Siglo XVIII (aprox.)"
+    },
+    "summary": "Desde el siglo XVI el espacio quedó incluido en jurisdicciones coloniales de la monarquía hispánica, pero en amplias zonas esa inclusión fue nominal: el Chaco fue un territorio de frontera con marcada autonomía indígena y desde 1630 un alzamiento diaguito-calchaquí enfrentó el dominio colonial en el Noroeste.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. Un acontecimiento condicionado (alzamiento diaguita) y texto.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ceriani-lavazza-2013",
+      "ferrari-boixados-2022",
+      "giudicelli-2018",
+      "montes-1998"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "imprecise_period",
+        "approximate_boundary"
+      ],
+      "note": "Se apoya en una síntesis introductoria y en un resumen; falta bibliografía especializada por región (Chaco, Noroeste, Pampa y Patagonia, Litoral)."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "Entre los siglos XVII y XIX el Gran Chaco fue un complejo territorio fronterizo, con marcada autonomía de grupos de la familia guaycurú (abipones, tobas, pilagás, mbayás y payaguás) y de la familia mataguaya (wichí, nivaclé, chorote), y también un espacio de intercambio, conflicto y desplazamientos (Ceriani Cernadas y Lavazza, 2013, p. 145, que sintetizan a Lucaioli, 2010). Los nombres son los de la bibliografía, no necesariamente autodenominaciones.\n\nMisiones franciscanas y jesuitas estuvieron presentes en el Chaco hasta la expulsión de los jesuitas en 1767 (Ceriani Cernadas y Lavazza, 2013, p. 146).\n\nEn el Noroeste, desde 1630 grupos diaguito-calchaquíes y comunidades encomendadas de La Rioja y San Juan Bautista de la Rivera se alzaron contra el dominio colonial en el llamado Gran Alzamiento Diaguita; los autores cierran la guerra en 1637, 1640 o 1643 (Ferrari Bisceglia y Boixadós, 2022; Giudicelli, 2018; Montes, 1998). La documentación disponible es sobre todo colonial.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos.",
+      "queNoPermiteConcluir": "No permite delimitar jurisdicciones coloniales ni fronteras, ni decir que un espacio «era colonial» por estar dentro de una gobernación: la jurisdicción nominal no es control. No permite dibujar territorios indígenas: Giudicelli (2018, p. 135) advierte que la delimitación del «valle de Calchaquí» responde a una lógica colonial y que sería imprudente fijar fronteras étnicas. No resume la historia colonial."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "Entre los siglos XVII y XIX el Gran Chaco fue un complejo territorio fronterizo, con marcada autonomía de grupos de la familia guaycurú (abipones, tobas, pilagás, mbayás y payaguás) y de la familia mataguaya (wichí, nivaclé, chorote), y también un espacio de intercambio, conflicto y desplazamientos (Ceriani Cernadas y Lavazza, 2013, p. 145, que sintetizan a Lucaioli, 2010). Los nombres son los de la bibliografía, no necesariamente autodenominaciones.",
+          "Misiones franciscanas y jesuitas estuvieron presentes en el Chaco hasta la expulsión de los jesuitas en 1767 (Ceriani Cernadas y Lavazza, 2013, p. 146).",
+          "En el Noroeste, desde 1630 grupos diaguito-calchaquíes y comunidades encomendadas de La Rioja y San Juan Bautista de la Rivera se alzaron contra el dominio colonial en el llamado Gran Alzamiento Diaguita; los autores cierran la guerra en 1637, 1640 o 1643 (Ferrari Bisceglia y Boixadós, 2022; Giudicelli, 2018; Montes, 1998). La documentación disponible es sobre todo colonial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "pp. 145-146 (lectura de la Fase 4C)",
+            "soporta": "la autonomía indígena del Chaco y las misiones hasta 1767",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ferrari-boixados-2022",
+            "locator": "pp. 273-275, 277, 292",
+            "soporta": "la composición del alzamiento y su cronología",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "giudicelli-2018",
+            "locator": "pp. 133 y 135-136",
+            "soporta": "el detonante de 1630, la extensión regional y el cierre en 1640",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "montes-1998",
+            "locator": "p. 58",
+            "soporta": "el intervalo 1630-1643 en tres períodos",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite delimitar jurisdicciones coloniales ni fronteras, ni decir que un espacio «era colonial» por estar dentro de una gobernación: la jurisdicción nominal no es control. No permite dibujar territorios indígenas: Giudicelli (2018, p. 135) advierte que la delimitación del «valle de Calchaquí» responde a una lógica colonial y que sería imprudente fijar fronteras étnicas. No resume la historia colonial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "giudicelli-2018",
+            "locator": "p. 135",
+            "soporta": "la delimitación colonial del valle y la imprudencia de fijar fronteras étnicas",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "alzamiento-diaguita-1630"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "virreinato",
+    "title": "Virreinato del Río de la Plata",
+    "kind": "span",
+    "shortLabel": "1776–1810",
+    "start": {
+      "year": 1776,
+      "precision": "year",
+      "label": "1776"
+    },
+    "end": {
+      "year": 1810,
+      "precision": "year",
+      "label": "1810"
+    },
+    "summary": "La Real Ordenanza de Intendentes (28 de enero de 1782) dividió el virreinato en ocho intendencias; la Real Orden del 5 de agosto de 1783 cambió esa lista antes de aplicarla (vigente desde el 25 de noviembre de 1783). Fue una división administrativa de la Corona: no mide el control real.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. Un acontecimiento sólido (Real Ordenanza de 1782) con las modificaciones de 1783 en su explicación.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "comadran-ruiz",
+      "salinas-de-vico-2006",
+      "ordenanza-intendentes-1782",
+      "ceriani-lavazza-2013"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "nominal_not_effective",
+        "imprecise_period"
+      ],
+      "note": "El texto de la Ordenanza y las modificaciones está leído; falta la Real Cédula de 1776, el cotejo con el facsímil y la fecha de establecimiento efectivo de cada intendencia."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Real Ordenanza de Intendentes, dada en El Pardo el 28 de enero de 1782, manda dividir «por ahora» el distrito del virreinato en ocho intendencias (artículo I): además de Buenos Aires, Asunción, San Miguel de Tucumán, Santa Cruz de la Sierra, La Paz, Mendoza, La Plata y Potosí; las antiguas provincias pasan a llamarse «partidos» (Comadrán Ruiz, apartado IV).\n\nAntes de aplicarse, la Real Orden del 5 de agosto de 1783 (17 declaraciones; algunas fuentes la llaman Real Cédula) cambió la lista: Cochabamba pasó a ser capital de su intendencia en lugar de Santa Cruz de la Sierra, Mendoza dejó de serlo y Cuyo se integró a Córdoba del Tucumán, mientras el resto del Tucumán formó la de Salta del Tucumán. El régimen entró en vigencia el 25 de noviembre de 1783 por un bando del virrey Vértiz (Comadrán Ruiz, apartados IV y V) y el intendente de Córdoba, Sobremonte, tomó posesión de su provincia el 10 de octubre de 1784 (Salinas de Vico, 2006, p. 428).\n\nLa creación del virreinato se atribuye a 1776, pero este atlas no la trata como acontecimiento: las fuentes secundarias discrepan en el día y Comadrán Ruiz menciona una Real Cédula del 1.º de septiembre de 1776 como la que fijó su ámbito; falta leer la norma.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. Una advertencia: la lista de intendencias que muestran las capas del IGN rotuladas «1782» no coincide con el artículo I de la Ordenanza sino con la configuración posterior a las modificaciones de 1783.",
+      "queNoPermiteConcluir": "No permite concluir que la Corona controlara los distritos ni trazar sus límites. Las capitales de intendencia no dicen nada sobre el control en el interior, donde por ejemplo el Chaco mantenía marcada autonomía indígena. No permite hablar de «Argentina» antes de su formación política."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Real Ordenanza de Intendentes, dada en El Pardo el 28 de enero de 1782, manda dividir «por ahora» el distrito del virreinato en ocho intendencias (artículo I): además de Buenos Aires, Asunción, San Miguel de Tucumán, Santa Cruz de la Sierra, La Paz, Mendoza, La Plata y Potosí; las antiguas provincias pasan a llamarse «partidos» (Comadrán Ruiz, apartado IV).",
+          "Antes de aplicarse, la Real Orden del 5 de agosto de 1783 (17 declaraciones; algunas fuentes la llaman Real Cédula) cambió la lista: Cochabamba pasó a ser capital de su intendencia en lugar de Santa Cruz de la Sierra, Mendoza dejó de serlo y Cuyo se integró a Córdoba del Tucumán, mientras el resto del Tucumán formó la de Salta del Tucumán. El régimen entró en vigencia el 25 de noviembre de 1783 por un bando del virrey Vértiz (Comadrán Ruiz, apartados IV y V) y el intendente de Córdoba, Sobremonte, tomó posesión de su provincia el 10 de octubre de 1784 (Salinas de Vico, 2006, p. 428).",
+          "La creación del virreinato se atribuye a 1776, pero este atlas no la trata como acontecimiento: las fuentes secundarias discrepan en el día y Comadrán Ruiz menciona una Real Cédula del 1.º de septiembre de 1776 como la que fijó su ámbito; falta leer la norma."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "comadran-ruiz",
+            "locator": "apartados IV y V",
+            "soporta": "la lista del artículo I, la reforma de 1783, la entrada en vigencia y la Real Cédula de 1776",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "salinas-de-vico-2006",
+            "locator": "p. 428",
+            "soporta": "la toma de posesión de Sobremonte y la Real Cédula/Orden de 1783",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ordenanza-intendentes-1782",
+            "locator": "artículo I (lectura de la Fase 4C)",
+            "soporta": "el «por ahora» y la lista de ocho intendencias",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. Una advertencia: la lista de intendencias que muestran las capas del IGN rotuladas «1782» no coincide con el artículo I de la Ordenanza sino con la configuración posterior a las modificaciones de 1783."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite concluir que la Corona controlara los distritos ni trazar sus límites. Las capitales de intendencia no dicen nada sobre el control en el interior, donde por ejemplo el Chaco mantenía marcada autonomía indígena. No permite hablar de «Argentina» antes de su formación política."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "pp. 145-146 (lectura de la Fase 4C)",
+            "soporta": "la marcada autonomía indígena del Chaco",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ordenanza-intendentes-1782"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "independencia",
+    "title": "Independencia y primeras organizaciones",
+    "kind": "span",
+    "shortLabel": "1810–1860",
+    "start": {
+      "year": 1810,
+      "precision": "year",
+      "label": "1810"
+    },
+    "end": {
+      "year": 1860,
+      "precision": "circa",
+      "label": "c. 1860"
+    },
+    "summary": "Después de 1810 las provincias tuvieron formas de organización diversas: pactos entre gobiernos provinciales (1820, 1822, 1825), el Acuerdo de San Nicolás (1852), la Constitución de 1853 y el Pacto de San José de Flores (1859). Son textos de gobiernos: no hablan por los pueblos indígenas, que mantenían su propia organización.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin capa publicable. Siete acontecimientos (seis sólidos, uno condicionado) y texto.",
+    "layerIds": [
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "pacto-pilar-1820",
+      "tratado-cuadrilatero-1822",
+      "ley-fundamental-1825",
+      "acuerdo-san-nicolas-1852",
+      "constitucion-1853",
+      "pacto-flores-1859",
+      "chiaramonte-1997",
+      "ceriani-lavazza-2013",
+      "moreno-2017"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "nominal_not_effective",
+        "imprecise_period"
+      ],
+      "note": "Los textos de los pactos están leídos; faltan las ratificaciones, la implementación y bibliografía académica sobre 1852–1861 y sobre la Banda Oriental y la guerra con Brasil."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "Los textos de 1820, 1822 y 1825 muestran gobiernos provinciales que firman pactos entre sí, se reconocen «libertad, independencia, representación y derechos» (Cuadrilátero, artículo 1) y acuerdan que las provincias «se regirán interinamente por sus propias instituciones» hasta una constitución (Ley fundamental de 1825). En 1852 el Acuerdo de San Nicolás llama a un Congreso Constituyente y designa a Urquiza Director Provisorio; la Constitución de 1853 atribuye al Congreso fijar los límites del territorio y de las provincias, organizar los territorios nacionales y «conservar el trato pacífico con los indios» (expresión de época); el Pacto de San José de Flores (1859) declara la incorporación de Buenos Aires a la Confederación, y las fuentes lo fechan el 10 de noviembre y lo citan «del 11». Para Chiaramonte (1997, según una reseña), la revolución de 1810 devolvió la soberanía a las ciudades y provincias y la idea de una nación ya existente en 1810 es un «mito de los orígenes»: es una interpretación influyente, no unánime.\n\nEstos textos son de gobiernos y no hablan por los pueblos indígenas. El Gran Chaco, por ejemplo, mantuvo entre los siglos XVII y XIX una marcada autonomía de los pueblos que lo habitaban (Ceriani Cernadas y Lavazza, 2013, p. 145), y cualquier mapa de jurisdicciones de estos años atribuye a un Estado espacios que él no controlaba.",
+      "queMuestraLaFuente": "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. En particular, no se usa el mapa que reparte el sur entre Buenos Aires y la Confederación en 1852–1861: es jurisdicción nominal heredada y atribuye a un Estado espacios que estaban bajo control indígena.",
+      "queNoPermiteConcluir": "No permite hablar de un Estado argentino unificado antes de 1853–1861, ni afirmar que los pactos se cumplieran (el Pacto de Flores no puso fin al conflicto: Pavón, 1861) ni que las provincias ejercieran control sobre todo su espacio. No permite reducir la historia indígena a una resistencia a la expansión estatal ni trazar territorios de pueblos o cacicazgos."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "Los textos de 1820, 1822 y 1825 muestran gobiernos provinciales que firman pactos entre sí, se reconocen «libertad, independencia, representación y derechos» (Cuadrilátero, artículo 1) y acuerdan que las provincias «se regirán interinamente por sus propias instituciones» hasta una constitución (Ley fundamental de 1825). En 1852 el Acuerdo de San Nicolás llama a un Congreso Constituyente y designa a Urquiza Director Provisorio; la Constitución de 1853 atribuye al Congreso fijar los límites del territorio y de las provincias, organizar los territorios nacionales y «conservar el trato pacífico con los indios» (expresión de época); el Pacto de San José de Flores (1859) declara la incorporación de Buenos Aires a la Confederación, y las fuentes lo fechan el 10 de noviembre y lo citan «del 11». Para Chiaramonte (1997, según una reseña), la revolución de 1810 devolvió la soberanía a las ciudades y provincias y la idea de una nación ya existente en 1810 es un «mito de los orígenes»: es una interpretación influyente, no unánime.",
+          "Estos textos son de gobiernos y no hablan por los pueblos indígenas. El Gran Chaco, por ejemplo, mantuvo entre los siglos XVII y XIX una marcada autonomía de los pueblos que lo habitaban (Ceriani Cernadas y Lavazza, 2013, p. 145), y cualquier mapa de jurisdicciones de estos años atribuye a un Estado espacios que él no controlaba."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "pacto-pilar-1820",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "tratado-cuadrilatero-1822",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-fundamental-1825",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "acuerdo-san-nicolas-1852",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "constitucion-1853",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "pacto-flores-1859",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "chiaramonte-1997",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "solo_cita",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "p. 145 (lectura de la Fase 4C)",
+            "soporta": "la marcada autonomía indígena del Chaco",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted",
+        "retenidos": [
+          {
+            "parrafo": "En la Pampa y el norte de la Patagonia, los pueblos indígenas formaban redes políticas propias: según De Jong y Ratto (2008), en junio de 1841 una coalición de 37 caciques encabezada por Calfucurá se asentó en Salinas Grandes y abrió relaciones con Buenos Aires; De Jong (2022) describe estos territorios como «localizados pero no delimitados».",
+            "fuentes": [
+              {
+                "sourceId": "dejong-ratto-2008",
+                "locator": "apartado «Emergencia del cacicazgo de Calfucurá en Salinas Grandes» y resumen (sin paginación)",
+                "soporta": "junio de 1841, los 37 caciques y el asentamiento",
+                "lectura": "parcial",
+                "rol": "apoyo_academico"
+              },
+              {
+                "sourceId": "dejong-2022",
+                "locator": "resumen y frases de la página del capítulo (lectura de la Fase 4C)",
+                "soporta": "territorios «localizados pero no delimitados»",
+                "lectura": "resumen",
+                "rol": "contexto"
+              }
+            ],
+            "eventoId": "salinas-grandes-1841",
+            "motivo": "Hecho retenido como condicionado: fecha y cifra provienen de un solo grupo de investigación y de un legajo no consultado (ver excluded.review.json)."
+          }
+        ]
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "No hay capa cartográfica publicable para este período. No se encontró un conjunto de datos abierto y verificado; las capas históricas que publica el IGN no pueden usarse por su licencia (no admite obras derivadas) y, además, se apoyan en mapas generales de divulgación. Por eso el período se cuenta con texto y acontecimientos. En particular, no se usa el mapa que reparte el sur entre Buenos Aires y la Confederación en 1852–1861: es jurisdicción nominal heredada y atribuye a un Estado espacios que estaban bajo control indígena."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No permite hablar de un Estado argentino unificado antes de 1853–1861, ni afirmar que los pactos se cumplieran (el Pacto de Flores no puso fin al conflicto: Pavón, 1861) ni que las provincias ejercieran control sobre todo su espacio. No permite reducir la historia indígena a una resistencia a la expansión estatal ni trazar territorios de pueblos o cacicazgos."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "moreno-2017",
+            "locator": "apartado V (conclusión)",
+            "soporta": "Pavón (1861) como desenlace posterior al Pacto de Flores",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "pacto-pilar-1820",
+      "tratado-cuadrilatero-1822",
+      "ley-fundamental-1825",
+      "acuerdo-san-nicolas-1852",
+      "constitucion-1853",
+      "pacto-flores-1859"
+    ],
+    "eventosRetenidos": [
+      "salinas-grandes-1841"
+    ],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1869",
+    "title": "Corte censal 1869",
+    "kind": "snapshot",
+    "shortLabel": "1869",
+    "start": {
+      "year": 1869,
+      "precision": "year",
+      "label": "1869"
+    },
+    "end": {
+      "year": 1869,
+      "precision": "year",
+      "label": "1869"
+    },
+    "summary": "En 1862 la Ley 28 declaró nacionales los territorios fuera de las provincias. La capa de 1869 muestra cómo el censo dividía el espacio, con unidades muy extensas en el sur y el Chaco: es una división estadística, no el territorio controlado.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1869 (reconstrucción retrospectiva, CC BY 2.5 AR) y un acontecimiento sólido (Ley 28). No es control ni jurisdicción formal.",
+    "layerIds": [
+      "division-censal-1869",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ley-28-1862",
+      "constitucion-1853",
+      "navarro-floria-1999",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida sobre el mapa actual; el contexto legal está leído, pero el estado efectivo del espacio en 1869 no se documenta con esta fuente."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 28 (octubre de 1862) declaró nacionales «todos los territorios existentes fuera de los límites, o posesión de las provincias» y dejó pendiente fijar los límites provinciales. La Constitución de 1853 ya le atribuía al Congreso fijar esos límites y organizar los territorios nacionales. Los mapas y escritos de los gobiernos de esos años presentaban un «país sin indios» (Navarro Floria, 1999), lo que contrasta con la existencia de espacios habitados y organizados por pueblos indígenas.",
+      "queMuestraLaFuente": "La capa muestra 291 divisiones censales reconstruidas retrospectivamente. Varias unidades del sur y del Chaco son grandes polígonos únicos de tabulación («Patagonia resto», «Chaco Austral», «Chaco Boreal», «La Pampa», «Misiones», «Colonia Chubut»). La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. En particular, esas unidades extensas no indican que el Estado las controlara: la Ley 28 define qué espacio le correspondía jurídicamente, no qué ejercía."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 28 (octubre de 1862) declaró nacionales «todos los territorios existentes fuera de los límites, o posesión de las provincias» y dejó pendiente fijar los límites provinciales. La Constitución de 1853 ya le atribuía al Congreso fijar esos límites y organizar los territorios nacionales. Los mapas y escritos de los gobiernos de esos años presentaban un «país sin indios» (Navarro Floria, 1999), lo que contrasta con la existencia de espacios habitados y organizados por pueblos indígenas."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-28-1862",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "constitucion-1853",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "navarro-floria-1999",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 291 divisiones censales reconstruidas retrospectivamente. Varias unidades del sur y del Chaco son grandes polígonos únicos de tabulación («Patagonia resto», «Chaco Austral», «Chaco Boreal», «La Pampa», «Misiones», «Colonia Chubut»). La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. En particular, esas unidades extensas no indican que el Estado las controlara: la Ley 28 define qué espacio le correspondía jurídicamente, no qué ejercía."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-28-1862"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1895",
+    "title": "Corte censal 1895",
+    "kind": "snapshot",
+    "shortLabel": "1895",
+    "start": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "end": {
+      "year": 1895,
+      "precision": "year",
+      "label": "1895"
+    },
+    "summary": "Entre 1878 y 1884 el Estado fijó por ley una línea de fronteras que se financiaba con tierras aún no ocupadas, vinculada al sometimiento o desalojo de los pueblos indígenas de la Pampa, y organizó nueve gobernaciones. La capa de 1895 muestra un territorio más subdividido en el censo; no mide cuánto controlaba el Estado.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1895 (reconstrucción retrospectiva) y dos acontecimientos (Ley 947 condicionada; Ley 1532 sólida). No es control.",
+    "layerIds": [
+      "division-censal-1895",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ley-947-1878-rn",
+      "ley-947-1878",
+      "ley-215-1867-educar",
+      "ley-1532-1884",
+      "navarro-floria-2002",
+      "ceriani-lavazza-2013",
+      "dejong-ratto-2008",
+      "vezub-dejong-2019",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective",
+        "approximate_boundary"
+      ],
+      "note": "División censal reconstruida; la ocupación efectiva por región, y el relato de las campañas de 1879–1884, requieren fuentes que todavía no se leyeron."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 947 (octubre de 1878; el día, 4 o 5, difiere según la transcripción) autorizó gastar hasta 1.600.000 pesos fuertes para ejecutar la ley de 1867 sobre la línea de fronteras en los ríos Negro y Neuquén, vinculándola al sometimiento o desalojo de los «indios bárbaros de la Pampa» (expresión de época), y declaró los límites de las tierras nacionales fuera de las provincias. Se financiaba con el producido de tierras públicas que se conquistaran y con títulos amortizables con lotes de tierra (artículos 2 y 5 a 10). La ley de 1867 preveía acuerdos con las «tribus» que se sometieran y una «expedición general hasta someterlas y arrojarlas al Sud de los Ríos Negro y Neuquén» contra quienes se resistieran (artículos 2 a 4).\n\nLa Ley 1532 (16 de octubre de 1884) dividió los territorios nacionales, «para los efectos de la administración», en nueve gobernaciones con gobernadores designados por el Poder Ejecutivo, y fijó los 60.000 habitantes para pedir ser provincia (lectura de la Fase 4C, artículos 1 a 7). Navarro Floria (2002) sostiene que la conquista del sur no fue el resultado necesario de la formación del Estado y que la opción militar se impuso tarde. Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911.\n\nAntes de 1878 los pueblos de la Pampa y la Patagonia tuvieron política propia, con redes, tratados y alianzas con el Estado y entre sí (De Jong y Ratto, 2008). Los documentos de estas décadas son sobre todo estatales; la voz de los cacicazgos llega en parte por cartas escritas con secretarios indígenas, que esta fase no consultó (Vezub y de Jong, 2019, p. 8). Las campañas de 1879-1884 no se narran porque no hay fuente leída sobre su desarrollo ni sus consecuencias.",
+      "queMuestraLaFuente": "La capa muestra 424 divisiones censales reconstruidas retrospectivamente. Respecto de 1869, el sur y el Chaco aparecen divididos en más unidades con nombre (por ejemplo, «Patagonia resto» y «Colonia Chubut» se reorganizan en 19 unidades): es un cambio en cómo se tabula el espacio. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La subdivisión de 1895 no es una medida de ocupación: el Chaco fue ocupado hasta 1911 según la bibliografía citada. Que la Ley 1532 enumere nueve gobernaciones no implica que el Estado las controlara."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 947 (octubre de 1878; el día, 4 o 5, difiere según la transcripción) autorizó gastar hasta 1.600.000 pesos fuertes para ejecutar la ley de 1867 sobre la línea de fronteras en los ríos Negro y Neuquén, vinculándola al sometimiento o desalojo de los «indios bárbaros de la Pampa» (expresión de época), y declaró los límites de las tierras nacionales fuera de las provincias. Se financiaba con el producido de tierras públicas que se conquistaran y con títulos amortizables con lotes de tierra (artículos 2 y 5 a 10). La ley de 1867 preveía acuerdos con las «tribus» que se sometieran y una «expedición general hasta someterlas y arrojarlas al Sud de los Ríos Negro y Neuquén» contra quienes se resistieran (artículos 2 a 4).",
+          "La Ley 1532 (16 de octubre de 1884) dividió los territorios nacionales, «para los efectos de la administración», en nueve gobernaciones con gobernadores designados por el Poder Ejecutivo, y fijó los 60.000 habitantes para pedir ser provincia (lectura de la Fase 4C, artículos 1 a 7). Navarro Floria (2002) sostiene que la conquista del sur no fue el resultado necesario de la formación del Estado y que la opción militar se impuso tarde. Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911.",
+          "Antes de 1878 los pueblos de la Pampa y la Patagonia tuvieron política propia, con redes, tratados y alianzas con el Estado y entre sí (De Jong y Ratto, 2008). Los documentos de estas décadas son sobre todo estatales; la voz de los cacicazgos llega en parte por cartas escritas con secretarios indígenas, que esta fase no consultó (Vezub y de Jong, 2019, p. 8). Las campañas de 1879-1884 no se narran porque no hay fuente leída sobre su desarrollo ni sus consecuencias."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-947-1878-rn",
+            "locator": "arts. 1 a 3 y 19; cláusula de sanción",
+            "soporta": "el crédito, el vínculo con el sometimiento o desalojo y los límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-947-1878",
+            "locator": "arts. 2 y 5 a 10",
+            "soporta": "el esquema de financiación con tierras",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-215-1867-educar",
+            "locator": "arts. 2 a 4",
+            "soporta": "el plan de 1867",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-1532-1884",
+            "locator": "arts. 1 a 7 (lectura de la Fase 4C)",
+            "soporta": "las nueve gobernaciones y los 60.000 habitantes",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "navarro-floria-2002",
+            "locator": "resumen (lectura de la Fase 4C)",
+            "soporta": "la lectura crítica de la conquista del sur",
+            "lectura": "resumen",
+            "rol": "contexto"
+          },
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "p. 146 (lectura de la Fase 4C)",
+            "soporta": "la ocupación efectiva del Chaco entre 1884 y 1911",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "dejong-ratto-2008",
+            "locator": "resumen",
+            "soporta": "la política indígena anterior a 1878",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "vezub-dejong-2019",
+            "locator": "p. 8",
+            "soporta": "las cartas de caciques escritas por secretarías",
+            "lectura": "parcial",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 424 divisiones censales reconstruidas retrospectivamente. Respecto de 1869, el sur y el Chaco aparecen divididos en más unidades con nombre (por ejemplo, «Patagonia resto» y «Colonia Chubut» se reorganizan en 19 unidades): es un cambio en cómo se tabula el espacio. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La subdivisión de 1895 no es una medida de ocupación: el Chaco fue ocupado hasta 1911 según la bibliografía citada. Que la Ley 1532 enumere nueve gobernaciones no implica que el Estado las controlara."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "p. 146 (lectura de la Fase 4C)",
+            "soporta": "la ocupación efectiva del Chaco entre 1884 y 1911",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-947-1878",
+      "ley-1532-1884"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1914",
+    "title": "Corte censal 1914",
+    "kind": "snapshot",
+    "shortLabel": "1914",
+    "start": {
+      "year": 1914,
+      "precision": "year",
+      "label": "1914"
+    },
+    "end": {
+      "year": 1914,
+      "precision": "year",
+      "label": "1914"
+    },
+    "summary": "En 1914 el régimen de territorios nacionales de la Ley 1532 seguía vigente. La capa muestra las divisiones del censo reconstruidas hacia atrás, no el control territorial.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1914 (reconstrucción retrospectiva). El régimen de la Ley 1532 se cita como contexto.",
+    "layerIds": [
+      "division-censal-1914",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ley-1532-1884",
+      "ruffini-2012",
+      "ceriani-lavazza-2013",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective"
+      ],
+      "note": "División censal reconstruida; falta bibliografía sobre las consecuencias de la ocupación para los pueblos indígenas y sobre la vida política de los territorios."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "El régimen de la Ley 1532 —gobernaciones designadas por el Poder Ejecutivo y derecho a ser provincia con 60.000 habitantes— organizaba los territorios nacionales; en 1900 se creó un décimo territorio, Los Andes, que se disolvió en 1943 (Ruffini, 2012). Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911, y en la primera década del siglo XX se fundaron reducciones en los territorios de Chaco y Formosa.",
+      "queMuestraLaFuente": "La capa muestra 454 divisiones censales reconstruidas retrospectivamente. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. No permite concluir que en 1914 el Estado ejerciera el mismo control en todas las unidades, ni qué ocurría con los pueblos indígenas dentro de ellas."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "El régimen de la Ley 1532 —gobernaciones designadas por el Poder Ejecutivo y derecho a ser provincia con 60.000 habitantes— organizaba los territorios nacionales; en 1900 se creó un décimo territorio, Los Andes, que se disolvió en 1943 (Ruffini, 2012). Según Ceriani Cernadas y Lavazza (2013, p. 146), la ocupación efectiva del Chaco se produjo con campañas militares entre 1884 y 1911, y en la primera década del siglo XX se fundaron reducciones en los territorios de Chaco y Formosa."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-1532-1884",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ruffini-2012",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ceriani-lavazza-2013",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 454 divisiones censales reconstruidas retrospectivamente. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. No permite concluir que en 1914 el Estado ejerciera el mismo control en todas las unidades, ni qué ocurría con los pueblos indígenas dentro de ellas."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-1532-1884"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1947",
+    "title": "Corte censal 1947",
+    "kind": "snapshot",
+    "shortLabel": "1947",
+    "start": {
+      "year": 1947,
+      "precision": "year",
+      "label": "1947"
+    },
+    "end": {
+      "year": 1947,
+      "precision": "year",
+      "label": "1947"
+    },
+    "summary": "En 1947 los territorios nacionales seguían existiendo; Los Andes se había disuelto en 1943. La capa del censo de 1947 muestra una subdivisión más fina, incluida una zona militar en Chubut y Santa Cruz, pero no dice qué unidades eran provincias o territorios.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1947 (v. 2026 v2 del autor). Sin acontecimientos propios en este paquete.",
+    "layerIds": [
+      "division-censal-1947",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ruffini-2012",
+      "leoni-1996",
+      "ley-14037-1951",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective"
+      ],
+      "note": "División censal reconstruida. La existencia de la zona militar se apoya en fuentes secundarias y en un campo de la capa; la norma de 1944 no se leyó."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "El territorio de Los Andes, creado en 1900, se disolvió en 1943 (Ruffini, 2012). Hasta 1951 el régimen de territorios nacionales de la Ley 1532 seguía vigente para el Chaco y La Pampa: ese año el Congreso los declaró provincias (Ley 14.037) y, en el Chaco, las autoridades electas asumieron en 1953 (Leoni de Rosciani, 1996). Una zona militar en Chubut y Santa Cruz (Zona Militar de Comodoro Rivadavia, 1944–1955) figura en fuentes secundarias.",
+      "queMuestraLaFuente": "La capa muestra 482 divisiones censales reconstruidas retrospectivamente (se excluyó una unidad, «Montecarlo», por geometría degenerada). Incluye un campo con 12 departamentos agrupados bajo la «Zona Militar de Comodoro Rivadavia». La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La capa no indica cuáles de sus unidades pertenecían a una provincia o a un territorio nacional en 1947. Por eso no corrige ni confirma las categorías de otras fuentes."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "El territorio de Los Andes, creado en 1900, se disolvió en 1943 (Ruffini, 2012). Hasta 1951 el régimen de territorios nacionales de la Ley 1532 seguía vigente para el Chaco y La Pampa: ese año el Congreso los declaró provincias (Ley 14.037) y, en el Chaco, las autoridades electas asumieron en 1953 (Leoni de Rosciani, 1996). Una zona militar en Chubut y Santa Cruz (Zona Militar de Comodoro Rivadavia, 1944–1955) figura en fuentes secundarias."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ruffini-2012",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "leoni-1996",
+            "locator": "pp. 93-95",
+            "soporta": "la declaración de provincias en 1951 y la asunción de las autoridades en 1953",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "ley-14037-1951",
+            "locator": "Diario de Sesiones de Diputados, pp. 1199-1201 y 1203",
+            "soporta": "la declaración de provincias de Chaco y La Pampa en julio de 1951",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 482 divisiones censales reconstruidas retrospectivamente (se excluyó una unidad, «Montecarlo», por geometría degenerada). Incluye un campo con 12 departamentos agrupados bajo la «Zona Militar de Comodoro Rivadavia». La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La capa no indica cuáles de sus unidades pertenecían a una provincia o a un territorio nacional en 1947. Por eso no corrige ni confirma las categorías de otras fuentes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1960",
+    "title": "Corte censal 1960",
+    "kind": "snapshot",
+    "shortLabel": "1960",
+    "start": {
+      "year": 1960,
+      "precision": "year",
+      "label": "1960"
+    },
+    "end": {
+      "year": 1960,
+      "precision": "year",
+      "label": "1960"
+    },
+    "summary": "Entre 1951 y 1955 se declararon provincias los territorios nacionales (Leyes 14.037 y 14.408), pero el golpe de 1955 y las convenciones de 1957 muestran que la ley y la organización efectiva son etapas distintas. La capa de 1960 no distingue provincias y territorios.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Capa censal de 1960 (v. 2026 v2 del autor) y dos acontecimientos (Ley 14.037 condicionada; Ley 14.408 sólida).",
+    "layerIds": [
+      "division-censal-1960",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "ley-14037-1951",
+      "ley-14408-1955",
+      "ruffini-2012",
+      "leoni-1996",
+      "zink-2007",
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "high",
+      "kinds": [
+        "retrospective_reconstruction",
+        "nominal_not_effective"
+      ],
+      "note": "División censal reconstruida; las fechas de constitución y funcionamiento de cada provincia no se verificaron."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 14.037 (sancionada el 20 de julio de 1951) declaró provincias a Chaco y La Pampa; no las organizó: encargó convenciones constituyentes y elecciones, y las primeras autoridades electas asumieron el 4 de junio de 1953 (Leoni de Rosciani, 1996; Zink, 2007). Misiones se transformó en 1953 y, por la Ley 14.408 de junio de 1955, se decidió la provincialización de Formosa, Neuquén, Río Negro, Chubut y Santa Cruz (Ruffini, 2012). El 16 de septiembre de 1955 un golpe de Estado quebró el orden constitucional; en 1956 las constituciones de Chaco, La Pampa y Misiones quedaron sin efecto y en 1957 se convocó a convenciones constituyentes. Tierra del Fuego figura como territorio hasta la Ley 23.775 de 1990; cómo y cuándo se separó entre 1955 y 1990 no se verificó.",
+      "queMuestraLaFuente": "La capa muestra 508 divisiones censales reconstruidas retrospectivamente (en Capital Federal, distritos escolares). La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La capa no indica cuándo cada provincia comenzó a funcionar, ni si una unidad era provincia o territorio en 1960. Una ley de provincialización no equivale al funcionamiento efectivo de las instituciones."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 14.037 (sancionada el 20 de julio de 1951) declaró provincias a Chaco y La Pampa; no las organizó: encargó convenciones constituyentes y elecciones, y las primeras autoridades electas asumieron el 4 de junio de 1953 (Leoni de Rosciani, 1996; Zink, 2007). Misiones se transformó en 1953 y, por la Ley 14.408 de junio de 1955, se decidió la provincialización de Formosa, Neuquén, Río Negro, Chubut y Santa Cruz (Ruffini, 2012). El 16 de septiembre de 1955 un golpe de Estado quebró el orden constitucional; en 1956 las constituciones de Chaco, La Pampa y Misiones quedaron sin efecto y en 1957 se convocó a convenciones constituyentes. Tierra del Fuego figura como territorio hasta la Ley 23.775 de 1990; cómo y cuándo se separó entre 1955 y 1990 no se verificó."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-14037-1951",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ley-14408-1955",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "ruffini-2012",
+            "locator": "citas en el texto del párrafo (Fase 4C)",
+            "soporta": "las afirmaciones del párrafo que citan esta fuente",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "leoni-1996",
+            "locator": "pp. 93-95",
+            "soporta": "transición y asunción de las autoridades del Chaco",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          },
+          {
+            "sourceId": "zink-2007",
+            "locator": "p. 3 del PDF",
+            "soporta": "asunción del primer gobernador electo de La Pampa",
+            "lectura": "parcial",
+            "rol": "apoyo_academico"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 508 divisiones censales reconstruidas retrospectivamente (en Capital Federal, distritos escolares). La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes. La capa no indica cuándo cada provincia comenzó a funcionar, ni si una unidad era provincia o territorio en 1960. Una ley de provincialización no equivale al funcionamiento efectivo de las instituciones."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-14037-1951",
+      "ley-14408-1955"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  },
+  {
+    "id": "corte-1970",
+    "title": "Corte censal 1970",
+    "kind": "snapshot",
+    "shortLabel": "1970",
+    "start": {
+      "year": 1970,
+      "precision": "year",
+      "label": "1970"
+    },
+    "end": {
+      "year": 1970,
+      "precision": "year",
+      "label": "1970"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Capa censal de 1970 (reconstrucción retrospectiva). Sin texto histórico ni acontecimientos propios.",
+    "layerIds": [
+      "division-censal-1970",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "División censal reconstruida; no se redactó contexto histórico propio para este corte en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": null,
+      "queMuestraLaFuente": "La capa muestra 508 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+    },
+    "narrativa": {
+      "contexto": null,
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 508 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": true
+    }
+  },
+  {
+    "id": "corte-1980",
+    "title": "Corte censal 1980",
+    "kind": "snapshot",
+    "shortLabel": "1980",
+    "start": {
+      "year": 1980,
+      "precision": "year",
+      "label": "1980"
+    },
+    "end": {
+      "year": 1980,
+      "precision": "year",
+      "label": "1980"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Capa censal de 1980 (reconstrucción retrospectiva). Sin texto histórico ni acontecimientos propios.",
+    "layerIds": [
+      "division-censal-1980",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "División censal reconstruida; no se redactó contexto histórico propio para este corte en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": null,
+      "queMuestraLaFuente": "La capa muestra 519 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+    },
+    "narrativa": {
+      "contexto": null,
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 519 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": true
+    }
+  },
+  {
+    "id": "corte-1991",
+    "title": "Corte censal 1991",
+    "kind": "snapshot",
+    "shortLabel": "1991",
+    "start": {
+      "year": 1991,
+      "precision": "year",
+      "label": "1991"
+    },
+    "end": {
+      "year": 1991,
+      "precision": "year",
+      "label": "1991"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Capa censal de 1991 (reconstrucción retrospectiva). Sin texto histórico ni acontecimientos propios.",
+    "layerIds": [
+      "division-censal-1991",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "División censal reconstruida; no se redactó contexto histórico propio para este corte en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": null,
+      "queMuestraLaFuente": "La capa muestra 524 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+    },
+    "narrativa": {
+      "contexto": null,
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 524 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": true
+    }
+  },
+  {
+    "id": "corte-2001",
+    "title": "Corte censal 2001",
+    "kind": "snapshot",
+    "shortLabel": "2001",
+    "start": {
+      "year": 2001,
+      "precision": "year",
+      "label": "2001"
+    },
+    "end": {
+      "year": 2001,
+      "precision": "year",
+      "label": "2001"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Capa censal de 2001 (reconstrucción retrospectiva). Sin texto histórico ni acontecimientos propios.",
+    "layerIds": [
+      "division-censal-2001",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "División censal reconstruida; no se redactó contexto histórico propio para este corte en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": null,
+      "queMuestraLaFuente": "La capa muestra 533 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+    },
+    "narrativa": {
+      "contexto": null,
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 533 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": true
+    }
+  },
+  {
+    "id": "corte-2010",
+    "title": "Corte censal 2010",
+    "kind": "snapshot",
+    "shortLabel": "2010",
+    "start": {
+      "year": 2010,
+      "precision": "year",
+      "label": "2010"
+    },
+    "end": {
+      "year": 2010,
+      "precision": "year",
+      "label": "2010"
+    },
+    "summary": null,
+    "summaryStatus": "pending",
+    "coverageNote": "Capa censal de 2010 (reconstrucción retrospectiva). Sin texto histórico ni acontecimientos propios.",
+    "layerIds": [
+      "division-censal-2010",
+      "jurisdicciones-administrativas",
+      "control-territorial",
+      "presencia-areas-culturales",
+      "reclamados-disputados",
+      "acontecimientos",
+      "referencia-contemporanea"
+    ],
+    "categories": [
+      "census_division_reconstruction",
+      "administrative_jurisdiction",
+      "territorial_control",
+      "cultural_presence",
+      "claimed_or_disputed",
+      "point_event"
+    ],
+    "sourceIds": [
+      "conicet-deptos-censales"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "retrospective_reconstruction"
+      ],
+      "note": "División censal reconstruida; no se redactó contexto histórico propio para este corte en esta fase."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": null,
+      "queMuestraLaFuente": "La capa muestra 527 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo.",
+      "queNoPermiteConcluir": "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+    },
+    "narrativa": {
+      "contexto": null,
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La capa muestra 527 divisiones censales reconstruidas retrospectivamente por el autor sobre la cartografía actual. La capa del corte muestra divisiones censales (departamentos y equivalentes) reconstruidas retrospectivamente por el autor, de la cartografía actual hacia atrás, con el contorno actual del país. Sirve para ver cómo el sistema estadístico dividía y contaba el espacio en ese censo."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "conicet-deptos-censales",
+            "locator": "metadatos del corte censal (paquete de datos de la Fase 3B)",
+            "soporta": "qué contiene la capa de divisiones censales",
+            "lectura": "texto_completo",
+            "rol": "contexto"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "No muestra control efectivo del Estado, ni territorios o presencia de pueblos indígenas, ni fronteras de la época, ni provincias históricas exactas (los códigos de provincia son los actuales), ni prueba por sí sola la incorporación de un territorio. Tampoco permite comparar superficies entre cortes."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": true
+    }
+  },
+  {
+    "id": "actualidad",
+    "title": "Organización contemporánea",
+    "kind": "present",
+    "shortLabel": "Hoy",
+    "start": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "end": {
+      "year": null,
+      "precision": "unknown",
+      "label": "Actualidad"
+    },
+    "summary": "En 1990 la Ley 23.775 declaró provincia al último territorio nacional, aunque el Poder Ejecutivo observó (vetó) el párrafo que fijaba sus límites. El contorno actual del país es una referencia contemporánea, no una frontera histórica.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Sin referencia contemporánea incorporada. Un acontecimiento (Ley 23.775, condicionado).",
+    "layerIds": [
+      "referencia-contemporanea",
+      "jurisdicciones-administrativas"
+    ],
+    "categories": [
+      "administrative_jurisdiction"
+    ],
+    "sourceIds": [
+      "ley-23775-1990-actualizada",
+      "decreto-905-1990",
+      "legislatura-tdf-2021",
+      "constitucion-tdf-1991"
+    ],
+    "license": {
+      "name": "Texto del proyecto — licencia por definir",
+      "status": "pending"
+    },
+    "uncertainty": {
+      "level": "medium",
+      "kinds": [
+        "imprecise_period"
+      ],
+      "note": "El texto de la ley está leído parcialmente; la continuidad indígena y los datos actuales no se verificaron en este paquete."
+    },
+    "validation": {
+      "status": "pending"
+    },
+    "narrative": {
+      "contexto": "La Ley 23.775 (sancionada el 26 de abril de 1990) declaró provincia al Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur. El Poder Ejecutivo la promulgó parcialmente el 10 de mayo de 1990 con el decreto 905/90, que observó el párrafo del artículo 1 que fijaba los límites de la provincia y enumeraba islas y sectores antárticos, y anunció un texto sustitutivo; el párrafo que describe qué comprende la provincia se incorporó recién con la Ley 26.552 (B.O. 11/12/2009), según el texto actualizado.\n\nLa ley previó una convención constituyente en Ushuaia, una constitución provincial y elecciones posteriores. La convocatoria a la convención es del 3 de agosto de 1990, la constitución se sancionó el 17 de mayo de 1991 y la primera Legislatura se constituyó el 17 de diciembre de 1991 (Legislatura de Tierra del Fuego).\n\nLa continuidad de los pueblos y comunidades indígenas hasta hoy es parte de esta historia; este paquete no incluye datos sobre ella (el Censo 2022 del INDEC y los registros del INAI están pendientes de verificación e incorporación).",
+      "queMuestraLaFuente": "La referencia contemporánea (contorno y provincias actuales del IGN) todavía no tiene datos incorporados en el atlas.",
+      "queNoPermiteConcluir": "El contorno actual no es una frontera histórica y no debe usarse para decir que el Estado actual existía antes de su formación. No permite concluir cuándo asumió el primer gobierno de la provincia de Tierra del Fuego (no se verificó) ni el criterio sobre Malvinas, islas del Atlántico Sur y Antártida: el párrafo de 1990 que las delimitaba fue observado y el criterio requiere decisión jurídica y editorial."
+    },
+    "narrativa": {
+      "contexto": {
+        "parrafos": [
+          "La Ley 23.775 (sancionada el 26 de abril de 1990) declaró provincia al Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur. El Poder Ejecutivo la promulgó parcialmente el 10 de mayo de 1990 con el decreto 905/90, que observó el párrafo del artículo 1 que fijaba los límites de la provincia y enumeraba islas y sectores antárticos, y anunció un texto sustitutivo; el párrafo que describe qué comprende la provincia se incorporó recién con la Ley 26.552 (B.O. 11/12/2009), según el texto actualizado.",
+          "La ley previó una convención constituyente en Ushuaia, una constitución provincial y elecciones posteriores. La convocatoria a la convención es del 3 de agosto de 1990, la constitución se sancionó el 17 de mayo de 1991 y la primera Legislatura se constituyó el 17 de diciembre de 1991 (Legislatura de Tierra del Fuego).",
+          "La continuidad de los pueblos y comunidades indígenas hasta hoy es parte de esta historia; este paquete no incluye datos sobre ella (el Censo 2022 del INDEC y los registros del INAI están pendientes de verificación e incorporación)."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "ley-23775-1990-actualizada",
+            "locator": "arts. 1, 4, 10 y 11 y marcas de observación e incorporación",
+            "soporta": "el contenido de la ley, la promulgación parcial y el párrafo de 2009",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "decreto-905-1990",
+            "locator": "considerandos y arts. 1 a 3",
+            "soporta": "la observación del párrafo de límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          },
+          {
+            "sourceId": "legislatura-tdf-2021",
+            "locator": "apartado sobre decretos y constitución",
+            "soporta": "las fechas de convocatoria, constitución y primera Legislatura",
+            "lectura": "parcial",
+            "rol": "metadato_institucional"
+          },
+          {
+            "sourceId": "constitucion-tdf-1991",
+            "locator": "carátula",
+            "soporta": "la sanción de la constitución el 17 de mayo de 1991",
+            "lectura": "parcial",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      },
+      "queMuestraLaFuente": {
+        "parrafos": [
+          "La referencia contemporánea (contorno y provincias actuales del IGN) todavía no tiene datos incorporados en el atlas."
+        ],
+        "fuentes": [],
+        "estado": "drafted"
+      },
+      "queNoPermiteConcluir": {
+        "parrafos": [
+          "El contorno actual no es una frontera histórica y no debe usarse para decir que el Estado actual existía antes de su formación. No permite concluir cuándo asumió el primer gobierno de la provincia de Tierra del Fuego (no se verificó) ni el criterio sobre Malvinas, islas del Atlántico Sur y Antártida: el párrafo de 1990 que las delimitaba fue observado y el criterio requiere decisión jurídica y editorial."
+        ],
+        "fuentes": [
+          {
+            "sourceId": "decreto-905-1990",
+            "locator": "art. 1",
+            "soporta": "la observación del párrafo de límites",
+            "lectura": "texto_completo",
+            "rol": "texto_primario"
+          }
+        ],
+        "estado": "drafted"
+      }
+    },
+    "eventIds": [
+      "ley-23775-1990"
+    ],
+    "eventosRetenidos": [],
+    "estadoEditorial": {
+      "revisionEditorialHumana": "pendiente",
+      "revisionHistoricaEspecializada": "pendiente",
+      "autorizacionDerechos": "pendiente",
+      "publicacion": "no_publicado",
+      "textoPendiente": false
+    }
+  }
+]

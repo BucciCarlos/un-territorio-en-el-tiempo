@@ -1,0 +1,9 @@
+{
+  "python": "3.12.3",
+  "shapely": "2.1.2",
+  "geos": "3.13.1",
+  "pyshp": "2.3.1",
+  "methods": "zip-direct; independent GEOS lon/lat intersections; geodesic unit comparison; densified EPSG:6933 polygonal overlays; closed union holes vs source coverage",
+  "overlay_projection": "EPSG:6933",
+  "overlay_step_degrees": 0.001
+}
