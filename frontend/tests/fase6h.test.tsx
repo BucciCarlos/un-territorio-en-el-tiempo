@@ -399,7 +399,9 @@ describe('portada y recorrido guiado', () => {
     const user = userEvent.setup();
     renderApp('#h=s01');
     const rail = await screen.findByTestId('rail');
-    expect(new Set([...rail.querySelectorAll('.sx-seg')].map((s)=>s.getAttribute('data-chapter'))).size).toBe(8);
+    // Cronología continua (7B): seis segmentos —los capítulos I–VI, cada uno una vez y en orden—; los censos y el hilo de Malvinas son tramos rotulados dentro de ellos
+    const segs=[...rail.querySelectorAll('.sx-seg')].map((s)=>s.getAttribute('data-chapter'));
+    expect(segs).toEqual(['cap-1','cap-2','cap-3','cap-4','cap-5','cap-6']);
     expect(rail.querySelectorAll('.sx-tick')).toHaveLength(64);
     expect(rail.querySelectorAll('.sx-tick[data-nested="true"]')).toHaveLength(10);
     expect(screen.getByTestId('story')).toHaveAttribute('data-tone', '1');

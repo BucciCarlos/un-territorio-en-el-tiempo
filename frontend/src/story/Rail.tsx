@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
 import { shortYear, type Scene } from './scenes';
 import type { TimelineEntry } from '../temporal/model';
 interface Props { scenes: Scene[]; entries?: TimelineEntry[]; activeIndex: number; onGo: (index: number) => void }
@@ -13,31 +13,89 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
   }) : scenes.map((s) => ({ ...s, entryKind: 'scene' })), [scenes, entries]);
   const activeTick = useRef<HTMLButtonElement | null>(null);
   useEffect(() => { activeTick.current?.scrollIntoView?.({ block: 'nearest', inline: 'center' }); }, [activeIndex]);
+  /* Agrupación de la regla.
+     · Con la cronología unificada (historia + censos + hilo de Malvinas) los segmentos son los capítulos principales, cada uno UNA vez y en orden (I, II, III…).
+       Los cortes censales, el hilo de Malvinas y los hitos de un capítulo anterior que caen dentro del tramo de otro se muestran como TRAMOS rotulados dentro de
+       ese segmento («Censos», «Malvinas», «IV Pactos»), sin cortar la línea ni repetir numerales. Si un tramo cae a más de un siglo del último hito principal
+       (p. ej. solo los censos de una compilación pública) forma su propio segmento.
+     · Sin cronología unificada (solo escenas) se conserva el agrupamiento por capítulo. */
   const segments = useMemo(() => {
-    const out: Array<{ key: string; items: typeof items; first: boolean }> = [];
+    type Item = (typeof items)[number];
+    type Run = { key: string; kind: 'main' | 'thread' | 'census' | 'other'; caption: string; tone: number; items: Item[] };
+    type Seg = { key: string; head: Item; first: boolean; order: number; runs: Run[]; count: number; lastYear: number };
+    const yearOf = (it: Item) => { const y = Number(shortYear(it.dateLine)); return Number.isFinite(y) ? y : 0; };
+    const out: Seg[] = [];
     const seen = new Set<string>();
-    for (const item of items) {
-      const last = out.at(-1);
-      if (last?.items[0]?.chapterId === item.chapterId) last.items.push(item);
-      else { out.push({ key: item.chapterId + ':' + item.id, items: [item], first: !seen.has(item.chapterId) }); seen.add(item.chapterId); }
+    const open = (it: Item, order: number): Seg => {
+      const seg: Seg = { key: `${it.chapterId}:${it.id}`, head: it, first: !seen.has(it.chapterId), order, runs: [], count: 0, lastYear: yearOf(it) };
+      seen.add(it.chapterId);
+      out.push(seg);
+      return seg;
+    };
+    if (!entries) {
+      for (const it of items) {
+        const last = out.at(-1);
+        const seg = last && last.head.chapterId === it.chapterId ? last : open(it, it.chapterOrder);
+        if (!seg.runs.length) seg.runs.push({ key: seg.key, kind: 'main', caption: '', tone: it.tone, items: [] });
+        seg.runs[0]!.items.push(it);
+        seg.count++;
+      }
+      return out;
+    }
+    for (const it of items) {
+      const census = it.entryKind === 'census';
+      const thread = !census && it.chapterId === 'cap-7';
+      const y = yearOf(it);
+      let seg = out.at(-1);
+      if (!census && !thread) {
+        if (!seg || it.chapterOrder > seg.order) seg = open(it, it.chapterOrder);
+      } else if (!seg || y - seg.lastYear > 100) seg = open(it, 0);
+      const kind: Run['kind'] = census ? 'census' : thread ? 'thread' : it.chapterId === seg.head.chapterId ? 'main' : 'other';
+      const caption = census ? 'Censos' : thread ? 'Malvinas' : kind === 'other' ? `${it.roman} ${it.chapterShort}` : '';
+      const key = kind === 'other' ? `other:${it.chapterId}` : kind;
+      let run = seg.runs.at(-1);
+      if (!run || run.key !== key) { run = { key, kind, caption, tone: census ? 6 : it.tone, items: [] }; seg.runs.push(run); }
+      run.items.push(it);
+      seg.count++;
+      seg.lastYear = Math.max(seg.lastYear, y);
     }
     return out;
-  }, [items]);
-  return <nav className="sx-rail" id="timeline" ref={ref} aria-label="Línea de tiempo histórica y censal" data-testid="rail"><div role="radiogroup" aria-label="Períodos históricos y cortes censales"><ol className="sx-rail__list">
-    {segments.map((segment) => { const head = segment.items[0]!; const last = segment.items.at(-1)!; const active = activeIndex >= head.index && activeIndex <= last.index;
+  }, [items, entries]);
+  // Nombre completo de lo que se señala o enfoca (la regla es angosta; el nombre nunca queda cortado): se muestra sobre la regla al pasar el cursor o enfocar.
+  const [tip, setTip] = useState<{ text: string; x: number } | null>(null);
+  const showTip = (text: string, el: Element) => { const r = el.getBoundingClientRect(); setTip({ text, x: r.left + r.width / 2 }); };
+  const tipProps = (text: string) => ({
+    onMouseEnter: (e: { currentTarget: Element }) => showTip(text, e.currentTarget),
+    onFocus: (e: { currentTarget: Element }) => showTip(text, e.currentTarget),
+    onMouseLeave: () => setTip(null),
+    onBlur: () => setTip(null),
+  });
+  const railRef = useRef<HTMLElement | null>(null);
+  const setRefs = (el: HTMLElement | null) => { railRef.current = el; if (typeof ref === 'function') ref(el); else if (ref) (ref as { current: HTMLElement | null }).current = el; };
+  const vw = typeof window === 'undefined' ? 1200 : window.innerWidth;
+  const tipHalf = Math.min(300, vw * 0.45);
+  return <nav className="sx-rail" id="timeline" ref={setRefs} aria-label="Línea de tiempo histórica y censal" data-testid="rail" data-unified={entries ? 'true' : undefined}>
+    {tip && <div className="sx-rail__tip" role="presentation" aria-hidden="true" data-testid="rail-tip" style={{ left: Math.max(tipHalf + 8, Math.min(vw - tipHalf - 8, tip.x)), bottom: (typeof window === 'undefined' ? 0 : window.innerHeight) - (railRef.current?.getBoundingClientRect().top ?? 0) + 6, maxWidth: tipHalf * 2 }}>{tip.text}</div>}
+    <div role="radiogroup" aria-label="Períodos históricos y cortes censales"><ol className="sx-rail__list">
+    {segments.map((segment) => { const head = segment.head; const all = segment.runs.flatMap((r) => r.items); const last = all.at(-1)!; const active = activeIndex >= head.index && activeIndex <= last.index;
+      const headW = head.chapterShort.length * 8 + 44;
+      const runW = (r: (typeof segment.runs)[number]) => Math.max(r.items.length * 44, r.caption ? r.caption.length * 6.6 + 16 : 0);
       return <li className="sx-seg" key={segment.key} data-active={active} data-passed={activeIndex > last.index} data-chapter={head.chapterId} data-tone={head.tone}
-        style={{ minWidth: Math.max(68, segment.items.length * 44), flexGrow: 1.5 + segment.items.length * 0.8, ['--fill' as string]: activeIndex > last.index ? 1 : active ? (activeIndex - head.index + 1) / segment.items.length : 0 }}>
-        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
-        <ol className="sx-seg__ticks">{segment.items.map((item) => <li key={item.id}><button type="button" className="sx-tick" ref={item.index === activeIndex ? activeTick : undefined}
+        style={{ minWidth: Math.max(headW, segment.runs.reduce((n, r) => n + runW(r), 0)), flexGrow: 1.5 + segment.count * 0.8, ['--fill' as string]: activeIndex > last.index ? 1 : active ? (all.findIndex((x) => x.index === activeIndex) + 1) / all.length : 0 }}>
+        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle} aria-label={head.entryKind === 'census' ? head.chapterTitle : `Capítulo ${head.chapterOrder}: ${head.chapterTitle}`} {...tipProps(head.entryKind === 'census' ? head.chapterTitle : `Capítulo ${head.chapterOrder} de ${head.chapterCount}: ${head.chapterTitle}`)}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
+        <ol className="sx-seg__ticks">{segment.runs.map((run) => <li className="sx-run" key={run.key + ':' + run.items[0]!.id} data-run={run.kind} data-tone={run.tone} style={{ minWidth: runW(run), flexGrow: run.items.length }}>
+          <p className="sx-run__cap" aria-hidden="true">{run.caption}</p>
+          <ol>{run.items.map((item) => <li key={item.id}><button type="button" className="sx-tick" ref={item.index === activeIndex ? activeTick : undefined}
           onClick={() => onGo(item.index)} role="radio" tabIndex={item.index === activeIndex ? 0 : -1} aria-checked={item.index === activeIndex} aria-label={item.entryKind === 'census' ? `Corte censal ${item.dateLine}: división estadística reconstruida` : `${item.dateLine}: ${item.title}`} onKeyDown={(e) => {
             const radios = Array.from(e.currentTarget.closest('[role="radiogroup"]')!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
             const at = radios.indexOf(e.currentTarget);
             const next = e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : e.key === 'ArrowRight' ? Math.min(radios.length - 1, at + 1) : e.key === 'ArrowLeft' ? Math.max(0, at - 1) : -1;
             if (next >= 0) { e.preventDefault(); e.stopPropagation(); radios[next]!.click(); radios[next]!.focus(); }
           }} aria-current={item.index === activeIndex ? 'step' : undefined} data-testid={`rail-${item.id}`} data-active={item.index === activeIndex} data-nested={item.kind === 'nested'} data-entry-kind={item.entryKind}
-          data-pending={item.correction && item.correction.grupo !== 'A' ? item.correction.grupo : undefined} title={`${item.position} · ${item.title}`}>
+          data-pending={item.correction && item.correction.grupo !== 'A' ? item.correction.grupo : undefined} title={`${item.position} · ${item.title}`} {...tipProps(`${item.dateLine} · ${item.title} (${item.position})`)}>
           <i className="sx-tick__mark" aria-hidden="true" /><span className="sx-tick__year" aria-hidden="true">{shortYear(item.dateLine)}</span><span className="sx-sr">{item.dateLine}: {item.title}</span>
         </button></li>)}</ol>
+        </li>)}</ol>
       </li>;
     })}
   </ol></div></nav>;

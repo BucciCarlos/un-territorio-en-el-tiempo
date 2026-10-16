@@ -39,6 +39,7 @@ npm run e2e:fase7a  # E2E de la base geográfica continua (escenas, rendimiento,
 npm run lugares     # regenera public/data/localizaciones fusionando dos fuentes de edición: content/localizaciones.base.json (7B-1: Ciudad del Barco y Santiago) y content/localizaciones-indigenas.base.json (7B-2: lugares indígenas documentados); lugares:check verifica
 npm run e2e:fase7b1  # E2E de Ciudad del Barco sobre el mapa único (encuadres regionales, vuelo, interacciones, móvil, compilación pública sintética)
 npm run e2e:fase7b2  # E2E de los lugares indígenas documentados sobre el mapa único (activación por escena, exploración, agrupación, ficha, localizar y volver, móvil, compilación pública sintética)
+npm run e2e:cronologia  # E2E de la cronología inferior continua (capítulos I–VI, tramos de censos y Malvinas, años y nombres completos, móvil)
 npm run editorial   # regenera public/data/editorial desde research/contenido-editorial (4C, solo lectura); editorial:check verifica
 ```
 
