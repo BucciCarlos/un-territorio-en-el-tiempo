@@ -206,6 +206,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         )}
         <p className="sx-hud__count-hechos">
           <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-hechos">{events.length} {events.length === 1 ? 'acontecimiento' : 'acontecimientos'} · contexto y fuentes</button>
+          {scene.placeId && <button type="button" className="sx-link" onClick={() => onOpenTab('mapa')} data-testid="open-place">Localización: fuentes e incertidumbres</button>}
           {scene.symbols && <button type="button" className="sx-link" onClick={() => onOpenTab('simbolos')} data-testid="open-symbols">Bandera, himno y escudo</button>}
           {scene.readings.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('lectura')} data-testid="open-readings">Lectura ampliada</button>}
           {scene.resources.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('documentos')} data-testid="open-resources">Documentos y evidencias</button>}

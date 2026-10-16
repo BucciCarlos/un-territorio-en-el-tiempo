@@ -36,6 +36,8 @@ npm run narrative   # regenera public/data/narrative (6G estructura + 6I destino
 npm run provincias  # regenera los límites provinciales actuales de referencia desde la base censal 2010; provincias:check verifica
 npm run geobase:check  # base geográfica física de Sudamérica (7A, Natural Earth): contrato, procedencia y registro; regenerar con scripts/geo-base/build_base_fisica.py (ver FRONTEND-FASE7A.md)
 npm run e2e:fase7a  # E2E de la base geográfica continua (escenas, rendimiento, móvil, compilación pública sintética)
+npm run lugares     # regenera public/data/localizaciones desde content/localizaciones.base.json (7B-1: Ciudad del Barco y Santiago); lugares:check verifica
+npm run e2e:fase7b1  # E2E de Ciudad del Barco sobre el mapa único (encuadres regionales, vuelo, interacciones, móvil, compilación pública sintética)
 npm run editorial   # regenera public/data/editorial desde research/contenido-editorial (4C, solo lectura); editorial:check verifica
 ```
 

@@ -1,0 +1,998 @@
+{
+  "schemaVersion": 2,
+  "status": "localizaciones_en_revision_local",
+  "publicable": false,
+  "publicationApproved": false,
+  "note": "Fase 7B-1: localizaciones de Ciudad del Barco I, II y III y de Santiago del Estero (1550–1553), sobre la base geográfica de 7A. Todo en revisión local y sin aprobar. No contiene ninguna coordenada de un emplazamiento colonial: solo regiones documentadas, hipótesis sin punto, emplazamientos desconocidos y referencias de HOY verificadas contra fuentes geográficas. Las coordenadas anónimas de Wikipedia y las calculadas por Argon R1 (retiradas en R2) se excluyen.",
+  "sources": {
+    "r2-auditoria": {
+      "cita": "Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Solo se usaron las conclusiones reproducidas en el encargo de la fase 7B-1; el informe completo no estaba disponible en este equipo.",
+      "licencia": "trabajo interno del proyecto; no es una fuente publicable",
+      "nota": "Las conclusiones de R2 se contrastaron con las fuentes enlazadas. Pendiente: incorporar sus fichas bibliográficas y la posición de cada autor antes de aprobar."
+    },
+    "wikipedia-el-barco": {
+      "cita": "«Ciudad de El Barco». Wikipedia, la enciclopedia libre (consultada el 2026-10-16).",
+      "url": "https://es.wikipedia.org/wiki/Ciudad_de_El_Barco",
+      "licencia": "CC BY-SA 4.0 (texto de Wikipedia): se cita y se parafrasea, no se reproduce",
+      "nota": "Fuente secundaria y colaborativa. Sus coordenadas anónimas fueron descartadas por la auditoría R2 y no se usan."
+    },
+    "edisalta-barco": {
+      "cita": "«Fundaciones de la Ciudad del Barco». edisalta.ar (consultada el 2026-10-16).",
+      "url": "https://www.edisalta.ar/barco.htm",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "Reseña divulgativa sin aparato crítico; afirma ubicaciones que otras fuentes discuten."
+    },
+    "igareta": {
+      "cita": "Igareta, Ana. Investigación sobre la arqueología colonial de Santiago del Estero (referencia reunida por la auditoría R2).",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "Ficha bibliográfica completa pendiente de verificar."
+    },
+    "doucet": {
+      "cita": "Doucet, Gastón. Investigaciones sobre los documentos capitulares de Santiago del Estero (extractos de actas de 1590), según la auditoría R2 y la reseña de Wikipedia.",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "Ficha bibliográfica completa pendiente de verificar."
+    },
+    "castiglione": {
+      "cita": "Castiglione, Antonio Virgilio. Estudio sobre Ciudad del Barco III (referencia reunida por la auditoría R2).",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "Ficha bibliográfica completa pendiente de verificar."
+    },
+    "levillier-fortuny": {
+      "cita": "Levillier y Fortuny: hipótesis que identifica el entorno de la actual San Carlos (Salta) con el asiento del Barco II (según la auditoría R2).",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "Obras originales no consultadas en esta fase; la hipótesis se conoce por la auditoría R2 y por reseñas secundarias."
+    },
+    "autores-margen-dulce": {
+      "cita": "Gargaro, Alfredo; Palacio, Eudoxio de Jesús; Christensen, Juan; Castiglione, Antonio Virgilio: interpretaciones enfrentadas sobre la margen histórica del río Dulce (según la auditoría R2).",
+      "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+      "nota": "La posición de cada autor no se transcribe: el informe R2 completo no estaba disponible. No se elige ninguna."
+    },
+    "georef-localidades": {
+      "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+      "url": "https://apis.datos.gob.ar/georef/api/localidades",
+      "licencia": "CC BY 4.0",
+      "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+    },
+    "osm-plaza-libertad": {
+      "cita": "© colaboradores de OpenStreetMap: Plaza Libertad, Santiago del Estero (way 87650908), consultada el 2026-10-16.",
+      "url": "https://www.openstreetmap.org/way/87650908",
+      "licencia": "ODbL 1.0",
+      "nota": "Fuente colaborativa; su coordenada coincide a 3 m con el centroide oficial de la localidad en Georef."
+    },
+    "wikidata-ibatin": {
+      "cita": "Wikidata Q23843980: Parque provincial Ibatín, yacimiento arqueológico (propiedad P625), consultada el 2026-10-16.",
+      "url": "https://www.wikidata.org/wiki/Q23843980",
+      "licencia": "CC0 1.0",
+      "nota": "Coordenada del yacimiento actual, contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap (nodo 13078335754) a 362 m."
+    },
+    "osm-ibatin-museo": {
+      "cita": "© colaboradores de OpenStreetMap: Museo Arqueológico a Cielo Abierto Ibatín (nodo 13078335754), consultado el 2026-10-16.",
+      "url": "https://www.openstreetmap.org/node/13078335754",
+      "licencia": "ODbL 1.0"
+    },
+    "natural-earth-7a": {
+      "cita": "Natural Earth, ríos y lagos 1:10m (v. 5.0.0), en la base geográfica de la fase 7A.",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "licencia": "dominio público (declaración del proveedor)",
+      "nota": "Cauce actual simplificado: nunca el recorrido del río en el siglo XVI."
+    }
+  },
+  "places": [
+    {
+      "id": "lugar-barco-i",
+      "name": "Ciudad del Barco I",
+      "title": "El Barco I — Piedemonte tucumano",
+      "interval": {
+        "label": "1550",
+        "startYear": 1550,
+        "endYear": 1550,
+        "precision": "anual"
+      },
+      "sceneIds": [
+        "s03"
+      ],
+      "sequence": {
+        "id": "barco-santiago",
+        "order": 1,
+        "label": "El Barco I"
+      },
+      "editorialState": "en_revision_local",
+      "view": {
+        "center": [
+          -65.45,
+          -27.1
+        ],
+        "radiusDeg": 1.25,
+        "title": "Piedemonte tucumano",
+        "sub": "región documentada · sin límites medidos",
+        "note": "Encuadre regional del piedemonte del sur de Tucumán: valle de Gualán y entorno de Monteros, Ibatín y Concepción, con las cuencas de los ríos Pueblo Viejo, Gastona y Marapa. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1550.",
+        "navigationAid": true
+      },
+      "hypotheses": [
+        {
+          "id": "region-piedemonte",
+          "name": "Piedemonte del sur de Tucumán",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1550",
+            "startYear": 1550,
+            "endYear": 1550,
+            "precision": "anual"
+          },
+          "regionDescription": "Piedemonte del sur de Tucumán, valle de Gualán: entorno de Monteros, Ibatín y Concepción y cuencas de los ríos Pueblo Viejo, Gastona y Marapa.",
+          "reasoning": "Es la localización regional que sostiene la auditoría R2. Las reseñas secundarias consultadas dan referencias distintas y aproximadas (una habla de la confluencia de los ríos Los Reales y de la Horqueta, donde forman el Pueblo Viejo, en la transición entre la montaña y el llano; otra, de unos 40 km al sureste de la actual San Miguel de Tucumán): no coinciden al detalle y no se usan para fijar un punto.",
+          "evidence": "Conclusión regional de R2, contrastada con dos reseñas secundarias que ubican el primer asiento en el sur tucumano sin acuerdo sobre el sitio.",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "warning": "Una región documentada no es un perímetro ni un punto: el solar de 1550 sigue sin identificar.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "localización regional"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "referencia secundaria al río Pueblo Viejo y a la transición montaña-llano"
+            },
+            {
+              "ref": "edisalta-barco",
+              "aporta": "referencia secundaria («40 km al sureste» de San Miguel de Tucumán)"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "hipotesis-ibatin-compartido",
+          "name": "Emplazamiento compartido con Ibatín",
+          "kind": "region_aproximada",
+          "status": "en_disputa",
+          "interval": {
+            "label": "1550",
+            "startYear": 1550,
+            "endYear": 1550,
+            "precision": "anual"
+          },
+          "regionDescription": "Entorno de Ibatín (Monteros, Tucumán), sin punto.",
+          "reasoning": "Existe la hipótesis de que El Barco I ocupara el mismo emplazamiento que Ibatín (la «teoría del triple asiento» o una versión reducida con Cañete). Pero la ocupación arqueológicamente identificada de Ibatín corresponde a San Miguel de Tucumán desde 1565. Por eso no se coloca ningún marcador de 1550 sobre Ibatín: Ibatín aparece solo como referencia actual y arqueológica, aparte.",
+          "evidence": "Hipótesis discutida por la historiografía (recogida por la reseña de Wikipedia con sus variantes) y matizada por la arqueología.",
+          "precision": "Hipótesis sin verificación arqueológica para 1550. No se dibuja.",
+          "warning": "No hay evidencia arqueológica de El Barco I en Ibatín: lo identificado allí es San Miguel de Tucumán (1565–1685).",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "distinción entre la hipótesis y la ocupación arqueológica de 1565"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "formulación de la hipótesis y sus variantes"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "sitio-desconocido",
+          "name": "Solar exacto del asentamiento de 1550",
+          "kind": "emplazamiento_desconocido",
+          "status": "propuesta",
+          "interval": {
+            "label": "1550",
+            "startYear": 1550,
+            "endYear": 1550,
+            "precision": "anual"
+          },
+          "unknownReason": "Ninguna fuente ni excavación identifica el solar de El Barco I; las coordenadas que circulan son anónimas o estimaciones y fueron descartadas.",
+          "reasoning": "Se declara expresamente el desconocimiento en lugar de rellenarlo con un punto.",
+          "evidence": "Ausencia de identificación arqueológica o documental del sitio.",
+          "precision": "Ninguna: emplazamiento desconocido.",
+          "licencia": "Texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "descarte de coordenadas sin respaldo"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-tucuman",
+          "name": "San Miguel de Tucumán",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.2037797033494,
+            -26.8303887617109
+          ],
+          "refersTo": "la capital provincial al norte de la región del Barco I",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «San Miguel de Tucumán» (INDEC, id 90084010), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es un emplazamiento colonial: San Miguel de Tucumán es una ciudad actual que solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-monteros",
+          "name": "Monteros",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.4972182882035,
+            -27.1652871396868
+          ],
+          "refersTo": "el entorno documentado del Barco I",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Monteros» (INDEC, id 90070030), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el emplazamiento del Barco I: es una localidad actual que orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-concepcion",
+          "name": "Concepción",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.5927483028015,
+            -27.3459204394834
+          ],
+          "refersTo": "el entorno documentado del Barco I",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Concepción» (INDEC, id 90021050), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el emplazamiento del Barco I: es una localidad actual que orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-ibatin",
+          "name": "Ibatín (yacimiento actual)",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.586944444444,
+            -27.220555555556
+          ],
+          "refersTo": "el yacimiento arqueológico de San Miguel de Tucumán (1565–1685), no el Barco I",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Coordenada del yacimiento «Parque provincial Ibatín» en Wikidata (Q23843980), contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap a 362 m.",
+          "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+          "warning": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+          "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "wikidata-ibatin",
+              "aporta": "coordenada"
+            },
+            {
+              "ref": "osm-ibatin-museo",
+              "aporta": "contraste de la coordenada"
+            }
+          ],
+          "crossCheck": {
+            "fuente": "OpenStreetMap, nodo 13078335754 (Museo Arqueológico a Cielo Abierto Ibatín)",
+            "coordinates": [
+              -65.583445,
+              -27.2215204
+            ],
+            "distanceMeters": 362.3
+          }
+        }
+      ],
+      "pending": [
+        "Incorporar las fichas bibliográficas de las fuentes de R2 y verificar la formulación de cada hipótesis contra ellas.",
+        "Hidrografía oficial del IGN (ríos Pueblo Viejo, Gastona y Marapa): no incorporada; falta confirmar licencia y disponibilidad. La base de 7A (Natural Earth) no dibuja esos ríos."
+      ]
+    },
+    {
+      "id": "lugar-barco-ii",
+      "name": "Ciudad del Barco II",
+      "title": "El Barco II — Valle Calchaquí",
+      "interval": {
+        "label": "1551",
+        "startYear": 1551,
+        "endYear": 1551,
+        "precision": "anual"
+      },
+      "sceneIds": [
+        "qc-barco-ii"
+      ],
+      "sequence": {
+        "id": "barco-santiago",
+        "order": 2,
+        "label": "El Barco II"
+      },
+      "editorialState": "en_revision_local",
+      "view": {
+        "center": [
+          -66.0,
+          -26.0
+        ],
+        "radiusDeg": 1.1,
+        "title": "Valle Calchaquí",
+        "sub": "región documentada · sin límites medidos",
+        "note": "Encuadre regional del valle Calchaquí (Salta): valle de Quiriquiri y corredor entre San Carlos y Angastaco. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1551.",
+        "navigationAid": true
+      },
+      "hypotheses": [
+        {
+          "id": "region-calchaqui",
+          "name": "Valle Calchaquí, valle de Quiriquiri",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1551",
+            "startYear": 1551,
+            "endYear": 1551,
+            "precision": "anual"
+          },
+          "regionDescription": "Valle Calchaquí (Salta), valle de Quiriquiri: corredor entre San Carlos y Angastaco.",
+          "reasoning": "Es la localización regional que sostiene la auditoría R2. Las reseñas secundarias discrepan sobre el tramo del valle (una dice «entre Quilmes y Santa María»; otra, «en el actual pueblo de San Carlos»): por eso el encuadre es un corredor y no un punto.",
+          "evidence": "Conclusión regional de R2, contrastada con dos reseñas secundarias que ubican el traslado de 1551 en el valle Calchaquí.",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "warning": "El tramo exacto del valle es discutido: no se sabe dónde estuvo el asiento.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "localización regional"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "valle de Quiri-Quiri y discrepancia sobre el tramo"
+            },
+            {
+              "ref": "edisalta-barco",
+              "aporta": "referencia secundaria al valle de Quiriquiri"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "hipotesis-levillier-fortuny",
+          "name": "Entorno de la actual San Carlos (Levillier/Fortuny)",
+          "kind": "region_aproximada",
+          "status": "propuesta",
+          "interval": {
+            "label": "1551",
+            "startYear": 1551,
+            "endYear": 1551,
+            "precision": "anual"
+          },
+          "regionDescription": "Entorno de la localidad actual de San Carlos (Salta), sin punto.",
+          "reasoning": "La hipótesis de Levillier y Fortuny identifica el entorno de la actual San Carlos. Se registra como hipótesis de investigadores, no como coordenada verificada: el centro urbano actual no es el solar colonial.",
+          "evidence": "Hipótesis historiográfica recogida por R2 y repetida por reseñas divulgativas.",
+          "precision": "Entorno de una localidad actual (km). No se dibuja.",
+          "warning": "Que una localidad de hoy lleve el nombre o esté cerca no prueba el solar de 1551.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "levillier-fortuny",
+              "aporta": "hipótesis"
+            },
+            {
+              "ref": "edisalta-barco",
+              "aporta": "afirma la ubicación «en el actual pueblo de San Carlos»"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "sitio-desconocido",
+          "name": "Solar exacto del asentamiento de 1551",
+          "kind": "emplazamiento_desconocido",
+          "status": "propuesta",
+          "interval": {
+            "label": "1551",
+            "startYear": 1551,
+            "endYear": 1551,
+            "precision": "anual"
+          },
+          "unknownReason": "No hay identificación arqueológica ni documental del solar de El Barco II; las coordenadas anónimas de Wikipedia fueron descartadas por R2.",
+          "reasoning": "Se declara expresamente el desconocimiento en lugar de rellenarlo con un punto.",
+          "evidence": "Ausencia de identificación del sitio.",
+          "precision": "Ninguna: emplazamiento desconocido.",
+          "licencia": "Texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "descarte de coordenadas sin respaldo"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-san-carlos",
+          "name": "San Carlos",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.9290576404045,
+            -25.8931666483173
+          ],
+          "refersTo": "el corredor documentado del Barco II",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «San Carlos» (INDEC, id 66154040), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el solar colonial del Barco II: es el centro urbano actual y solo orienta sobre el valle.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-angastaco",
+          "name": "Angastaco",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -66.1670201407088,
+            -25.6909487628881
+          ],
+          "refersTo": "el corredor documentado del Barco II",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Angastaco» (INDEC, id 66154010), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el emplazamiento del Barco II: es una localidad actual que marca el otro extremo del corredor.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-cafayate",
+          "name": "Cafayate",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.9759833821153,
+            -26.0730439668796
+          ],
+          "refersTo": "el extremo sur del corredor del valle Calchaquí",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Cafayate» (INDEC, id 66021010), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es un emplazamiento colonial: Cafayate es una ciudad actual que solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Consultar las obras de Levillier y de Fortuny: la hipótesis se conoce por R2 y por reseñas secundarias.",
+        "Verificar contra fuentes primarias el tramo del valle (las reseñas discrepan entre «San Carlos» y «entre Quilmes y Santa María»)."
+      ]
+    },
+    {
+      "id": "lugar-barco-iii",
+      "name": "Ciudad del Barco III",
+      "title": "El Barco III — Entorno del río Dulce",
+      "interval": {
+        "label": "1552",
+        "startYear": 1552,
+        "endYear": 1552,
+        "precision": "anual"
+      },
+      "sceneIds": [
+        "qc-barco-iii"
+      ],
+      "sequence": {
+        "id": "barco-santiago",
+        "order": 3,
+        "label": "El Barco III"
+      },
+      "editorialState": "en_revision_local",
+      "view": {
+        "center": [
+          -64.4,
+          -27.7
+        ],
+        "radiusDeg": 1.1,
+        "title": "Entorno del río Dulce",
+        "sub": "región documentada · sin límites medidos",
+        "note": "Encuadre regional de la cuenca del río Dulce, en el entorno de Santiago del Estero y La Banda. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1552. El cauce resaltado es el actual (Natural Earth, simplificado), no el de 1552.",
+        "navigationAid": true,
+        "highlightRiver": {
+          "name": "Dulce",
+          "label": "Río Dulce · cauce actual",
+          "near": [
+            -64.25,
+            -27.76
+          ],
+          "radiusDeg": 0.8
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-dulce",
+          "name": "Cuenca del río Dulce, entorno de Santiago del Estero y La Banda",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1552",
+            "startYear": 1552,
+            "endYear": 1552,
+            "precision": "anual"
+          },
+          "regionDescription": "Cuenca del río Dulce: entorno histórico de Santiago del Estero y La Banda.",
+          "reasoning": "Es la localización regional que sostiene la auditoría R2. Las reseñas secundarias coinciden en que el tercer asiento estuvo junto al río Dulce y que nunca se hallaron sus restos.",
+          "evidence": "Conclusión regional de R2, contrastada con dos reseñas secundarias.",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "warning": "El río Dulce cambió de cauce: su posición actual no dice nada sobre su recorrido en 1552.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "localización regional"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "tercer asiento junto al Dulce; restos nunca hallados; cambios de cauce"
+            },
+            {
+              "ref": "edisalta-barco",
+              "aporta": "referencia secundaria al río del Estero (Dulce)"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "controversia-margen",
+          "name": "Controversia sobre la margen histórica del río",
+          "kind": "region_aproximada",
+          "status": "en_disputa",
+          "interval": {
+            "label": "1552",
+            "startYear": 1552,
+            "endYear": 1552,
+            "precision": "anual"
+          },
+          "regionDescription": "Una u otra margen del río Dulce en el entorno de Santiago del Estero y La Banda; sin punto.",
+          "reasoning": "Existen interpretaciones enfrentadas sobre la margen histórica del río. Autores relevantes: Alfredo Gargaro, Eudoxio de Jesús Palacio, Juan Christensen y Antonio Virgilio Castiglione. No se elige ninguna como definitiva y no se transcribe la posición de cada autor: el informe R2 completo no estaba disponible.",
+          "evidence": "Debate historiográfico recogido por R2.",
+          "precision": "Hipótesis contrapuestas; ninguna verificada. No se dibuja.",
+          "warning": "No se resuelve aquí la controversia; las coordenadas calculadas por Argon R1 fueron retiradas en R2 y no se usan.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "autores-margen-dulce",
+              "aporta": "autores de las interpretaciones enfrentadas"
+            },
+            {
+              "ref": "castiglione",
+              "aporta": "estudio sobre Barco III"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "hipotesis-margen-derecha",
+          "name": "Margen derecha (occidental) del río",
+          "kind": "region_aproximada",
+          "status": "en_disputa",
+          "interval": {
+            "label": "1552",
+            "startYear": 1552,
+            "endYear": 1552,
+            "precision": "anual"
+          },
+          "regionDescription": "Margen derecha (occidental) del Dulce, en el actual territorio santiagueño; sin punto.",
+          "reasoning": "Dos reseñas secundarias afirman la margen derecha u occidental. Una de ellas recuerda además que el río cambió de cauce y que se conocen cauces antiguos, de modo que «derecha» respecto del cauce actual no equivale a «derecha» en 1552.",
+          "evidence": "Afirmación de reseñas secundarias; no verificada contra fuentes primarias ni arqueológicas.",
+          "precision": "Una margen entre dos posibles; sin sitio.",
+          "warning": "La posición del cauce actual no es una afirmación sobre el recorrido del río en 1552.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "edisalta-barco",
+              "aporta": "afirma la margen derecha del río del Estero"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "recoge la ribera occidental y los cambios de cauce"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "sitio-desconocido",
+          "name": "Solar exacto del asentamiento de 1552",
+          "kind": "emplazamiento_desconocido",
+          "status": "propuesta",
+          "interval": {
+            "label": "1552",
+            "startYear": 1552,
+            "endYear": 1552,
+            "precision": "anual"
+          },
+          "unknownReason": "Nunca se identificaron los restos de El Barco III, y el cambio de cauce del río Dulce complica su búsqueda.",
+          "reasoning": "Se declara expresamente el desconocimiento en lugar de rellenarlo con un punto.",
+          "evidence": "Ausencia de identificación arqueológica del sitio.",
+          "precision": "Ninguna: emplazamiento desconocido.",
+          "licencia": "Texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "descarte de coordenadas sin respaldo"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "restos nunca hallados"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-santiago",
+          "name": "Santiago del Estero",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -64.259668066644,
+            -27.787684474002
+          ],
+          "refersTo": "el entorno documentado del Barco III",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Santiago del Estero» (INDEC, id 86049110), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el emplazamiento del Barco III: es la ciudad actual y solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-la-banda",
+          "name": "La Banda",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -64.2433604451795,
+            -27.7306502519905
+          ],
+          "refersTo": "la otra orilla del río Dulce frente a Santiago del Estero",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «La Banda» (INDEC, id 86035090), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es el emplazamiento del Barco III: es una ciudad actual que orienta sobre la orilla opuesta.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        },
+        {
+          "id": "ref-termas-rio-hondo",
+          "name": "Termas de Río Hondo",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -64.8607132920034,
+            -27.4986349900512
+          ],
+          "refersTo": "el tramo del río Dulce aguas arriba de Santiago del Estero",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Termas de Río Hondo» (INDEC, id 86147130), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es un emplazamiento colonial: Termas de Río Hondo es una ciudad actual que solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Obtener el informe R2 completo para transcribir la posición de Gargaro, Palacio, Christensen y Castiglione, y las fichas bibliográficas de sus obras.",
+        "Contrastar la margen y los cauces antiguos del Dulce con cartografía y estudios fluviales (la base de 7A solo trae el cauce actual)."
+      ]
+    },
+    {
+      "id": "lugar-santiago-1553",
+      "name": "Santiago del Estero del Nuevo Maestrazgo",
+      "title": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+      "interval": {
+        "label": "1553",
+        "startYear": 1553,
+        "endYear": 1553,
+        "precision": "anual"
+      },
+      "sceneIds": [
+        "qc-santiago"
+      ],
+      "sequence": {
+        "id": "barco-santiago",
+        "order": 4,
+        "label": "Santiago del Estero"
+      },
+      "editorialState": "en_revision_local",
+      "view": {
+        "center": [
+          -64.26,
+          -27.77
+        ],
+        "radiusDeg": 0.7,
+        "title": "Santiago del Estero y el río Dulce",
+        "sub": "región documentada · sin límites medidos",
+        "note": "Encuadre regional del entorno de la actual ciudad de Santiago del Estero y del río Dulce. Es una ayuda de navegación: no es un perímetro histórico medido ni indica el solar fundacional del siglo XVI. El cauce resaltado es el actual (Natural Earth, simplificado), no el de 1553.",
+        "navigationAid": true,
+        "highlightRiver": {
+          "name": "Dulce",
+          "label": "Río Dulce · cauce actual",
+          "near": [
+            -64.25,
+            -27.76
+          ],
+          "radiusDeg": 0.6
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-santiago",
+          "name": "Entorno de la actual ciudad, sobre el río Dulce",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1553",
+            "startYear": 1553,
+            "endYear": 1553,
+            "precision": "anual"
+          },
+          "regionDescription": "Entorno de la actual ciudad de Santiago del Estero, a orillas del río Dulce.",
+          "reasoning": "La continuidad urbana de Santiago del Estero desde 1553 en el entorno del río Dulce es el cuarto estado de la secuencia; la continuidad con los asientos anteriores es discutida.",
+          "evidence": "Conclusión regional de R2, coincidente con las reseñas secundarias.",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "warning": "La continuidad histórica con El Barco no se afirma como emplazamiento común.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "localización regional y continuidad discutida"
+            },
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "traslado de 1553 junto al Dulce"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "desplazamiento-corto",
+          "name": "Desplazamiento corto respecto del asiento anterior",
+          "kind": "region_aproximada",
+          "status": "en_disputa",
+          "interval": {
+            "label": "1553",
+            "startYear": 1553,
+            "endYear": 1553,
+            "precision": "anual"
+          },
+          "regionDescription": "Traslado a corta distancia, junto al río Dulce; sin punto ni dirección dibujada.",
+          "reasoning": "Reseñas secundarias hablan de un traslado corto en 1553 (un cuarto de legua hacia el noroeste según una; «más al norte» según otra), siempre junto al río. No se convierte en vector, flecha ni distancia en el mapa: el asiento de partida no está ubicado.",
+          "evidence": "Afirmaciones de reseñas secundarias sobre un asiento de partida que no está ubicado.",
+          "precision": "Cualitativa; sin distancia ni dirección verificadas.",
+          "warning": "No hay ruta ni desplazamiento medible: el emplazamiento anterior es desconocido.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "wikipedia-el-barco",
+              "aporta": "traslado de un cuarto de legua hacia el noroeste"
+            },
+            {
+              "ref": "edisalta-barco",
+              "aporta": "traslado «más al norte»"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "solar-fundacional-desconocido",
+          "name": "Emplazamiento fundacional del siglo XVI",
+          "kind": "emplazamiento_desconocido",
+          "status": "propuesta",
+          "interval": {
+            "label": "1553",
+            "startYear": 1553,
+            "endYear": 1553,
+            "precision": "anual"
+          },
+          "unknownReason": "La ubicación exacta del solar fundacional está afectada por la erosión y los cambios del río Dulce; la coordenada aproximada generada por Argon R1 fue descartada en R2.",
+          "reasoning": "Se declara expresamente el desconocimiento. La referencia urbana actual (Plaza Libertad) orienta sobre el centro urbano histórico consolidado, que no es el solar fundacional.",
+          "evidence": "Ausencia de identificación del solar fundacional; existe investigación arqueológica sobre la época colonial de Santiago del Estero (Igareta).",
+          "precision": "Ninguna: emplazamiento desconocido.",
+          "licencia": "Texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "r2-auditoria",
+              "aporta": "descarte de la coordenada de R1"
+            },
+            {
+              "ref": "igareta",
+              "aporta": "arqueología colonial de Santiago del Estero"
+            },
+            {
+              "ref": "doucet",
+              "aporta": "documentos capitulares"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-plaza-libertad",
+          "name": "Plaza Libertad",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -64.2596519,
+            -27.7876607
+          ],
+          "refersTo": "el centro urbano histórico consolidado de Santiago del Estero",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centro de la plaza en OpenStreetMap (way 87650908), a 3 m del centroide oficial de la localidad «Santiago del Estero» en Georef (INDEC, id 86049110), consultados el 2026-10-16.",
+          "precision": "Plaza de hoy (≈ decenas de metros).",
+          "warning": "No es el solar fundacional de 1553: es el centro urbano consolidado de hoy.",
+          "licencia": "ODbL 1.0 (OpenStreetMap); contraste CC BY 4.0 (Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "osm-plaza-libertad",
+              "aporta": "coordenada"
+            },
+            {
+              "ref": "georef-localidades",
+              "aporta": "contraste oficial de la coordenada"
+            }
+          ],
+          "crossCheck": {
+            "fuente": "Georef, centroide de la localidad «Santiago del Estero» (INDEC 86049110)",
+            "coordinates": [
+              -64.259668066644,
+              -27.787684474002
+            ],
+            "distanceMeters": 3.1
+          }
+        },
+        {
+          "id": "ref-la-banda",
+          "name": "La Banda",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -64.2433604451795,
+            -27.7306502519905
+          ],
+          "refersTo": "la otra orilla del río Dulce frente a Santiago del Estero",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «La Banda» (INDEC, id 86035090), consultado en Georef el 2026-10-16.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "No es un emplazamiento colonial: es una ciudad actual que orienta sobre la orilla opuesta.",
+          "licencia": "CC BY 4.0 (Servicio Georef)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Incorporar la ficha de la investigación de Igareta y confirmar qué se sabe arqueológicamente del casco histórico.",
+        "Evaluar una fuente oficial del IGN para la hidrografía del Dulce y para el casco histórico, si su licencia lo permite."
+      ]
+    }
+  ]
+}

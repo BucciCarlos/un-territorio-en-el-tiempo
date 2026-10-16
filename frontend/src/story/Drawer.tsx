@@ -292,7 +292,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
 
 /** Detalle del encuadre vigente: método, precisión, confianza y atribución de cada coordenada usada. */
 function frameDetails(scene: Scene, geo: NarrativeGeoPackage) {
-  const ids = scene.frame.kind === 'point' ? [scene.frame.pointId] : [];
+  const ids = scene.frame.kind === 'point' && !scene.frame.pointId.startsWith('lugar-') ? [scene.frame.pointId] : [];
   if (ids.length === 0) return null;
   return (
     <ul className="source-list" data-testid="notes-geo-points">
@@ -323,6 +323,85 @@ function sceneSourceRefs(scene: Scene): EventSourceRef[] {
     }
   }
   return [...m.values()];
+}
+
+
+const KIND_LABEL: Record<string, string> = {
+  sitio_verificado: 'Sitio verificado',
+  coordenada_propuesta: 'Coordenada propuesta',
+  region_aproximada: 'Región aproximada',
+  emplazamiento_desconocido: 'Emplazamiento desconocido',
+  referencia_contemporanea: 'Referencia contemporánea',
+};
+const STATUS_LABEL: Record<string, string> = { verificada: 'verificada', documentada: 'documentada', propuesta: 'propuesta', en_disputa: 'en disputa', descartada: 'descartada' };
+
+/** Localización de la escena (7B-1): región, hipótesis (cada una con su precisión, fuentes y licencia) y referencias de HOY, claramente separadas. */
+function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
+  const review = useBuildKind() === 'review';
+  const pl = scene.placeId ? data.places?.places.find((p) => p.id === scene.placeId) : undefined;
+  const pkg = data.places;
+  if (!pl || !pkg) return null;
+  const src = (refs: Array<{ ref: string; aporta: string }>) => (
+    <ul className="source-list">
+      {refs.map((r) => {
+        const s = pkg.sources[r.ref];
+        return s ? (
+          <li key={r.ref} className="source">
+            <p className="source__title">{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener">{s.cita}</a> : s.cita}</p>
+            <p className="source__note"><strong>Aporta:</strong> {r.aporta}. <strong>Licencia:</strong> {s.licencia}.{s.nota ? ` ${s.nota}` : ''}</p>
+          </li>
+        ) : null;
+      })}
+    </ul>
+  );
+  return (
+    <section data-testid="notes-place" aria-label={`Localización: ${pl.title}`}>
+      <h3>Localización de esta escena: {pl.title}</h3>
+      <p className="notice notice--info" data-testid="notes-place-aid">{pl.view?.note}</p>
+      <p className="muted"><strong>Intervalo:</strong> {pl.interval.label} · <strong>estado editorial:</strong> {pl.editorialState === 'aprobada' ? 'aprobada por el autor' : 'en revisión local, sin aprobar'}</p>
+      <h4>Qué se sabe del lugar histórico (hipótesis)</h4>
+      <ul className="warning-list" data-testid="notes-place-hypotheses">
+        {pl.hypotheses.map((h) => (
+          <li key={h.id} data-testid={`place-hypothesis-${h.id}`} data-kind={h.kind} data-status={h.status}>
+            <strong>{h.name}</strong> — {KIND_LABEL[h.kind]} · {STATUS_LABEL[h.status]}.{' '}
+            {h.regionDescription ?? h.unknownReason}
+            <details>
+              <summary>Razonamiento, precisión y fuentes</summary>
+              <p>{h.reasoning}</p>
+              <p><strong>Evidencia:</strong> {h.evidence}</p>
+              <p><strong>Precisión:</strong> {h.precision}</p>
+              {h.warning && <p className="notice notice--warn"><strong>Advertencia:</strong> {h.warning}</p>}
+              <p className="muted"><strong>Licencia:</strong> {h.licencia}</p>
+              {src(h.sources)}
+            </details>
+          </li>
+        ))}
+      </ul>
+      <h4>Referencias de hoy (orientan; no son el sitio histórico)</h4>
+      <ul className="warning-list" data-testid="notes-place-references">
+        {pl.references.map((r) => (
+          <li key={r.id} data-testid={`place-reference-${r.id}`}>
+            <strong>{r.name}</strong> — {KIND_LABEL[r.kind]}: {r.refersTo}. <span className="muted">({r.coordinates[1].toFixed(4)}°, {r.coordinates[0].toFixed(4)}°)</span>
+            <details>
+              <summary>Evidencia, precisión y fuentes</summary>
+              <p><strong>Evidencia:</strong> {r.evidence}</p>
+              <p><strong>Precisión:</strong> {r.precision}</p>
+              <p className="notice notice--warn"><strong>Advertencia:</strong> {r.warning}</p>
+              {r.crossCheck && <p className="muted"><strong>Contraste:</strong> {r.crossCheck.fuente}, a {r.crossCheck.distanceMeters.toLocaleString('es-AR')} m.</p>}
+              <p className="muted"><strong>Licencia:</strong> {r.licencia}</p>
+              {src(r.sources)}
+            </details>
+          </li>
+        ))}
+      </ul>
+      {review && (pl.pending ?? []).length > 0 && (
+        <>
+          <h4>Pendiente de verificación</h4>
+          <ul className="warning-list" data-testid="notes-place-pending">{(pl.pending ?? []).map((t) => <li key={t}>{t}</li>)}</ul>
+        </>
+      )}
+    </section>
+  );
 }
 
 export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
@@ -433,6 +512,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         {tab === 'mapa' && (
           <>
             <MapNotes data={data} scene={scene} cover={cover} showProvinces={showProvinces} geo={geo} geoBase={geoBase} />
+            {!cover && <PlaceNotes data={data} scene={scene} />}
             {evPkg && (
               <section data-testid="optional-layers">
                 <h3>Capas opcionales</h3>

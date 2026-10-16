@@ -43,6 +43,7 @@ export const REQUIRED_SCOPES = {
   point: ['geografico', 'derechos', 'publicacion'],
   resource: ['editorial', 'historico', 'derechos', 'publicacion'],
   component: ['geografico', 'derechos', 'publicacion'],
+  place: ['geografico', 'historico', 'derechos', 'publicacion'],
 };
 
 /** Archivos de la vista de revisión que JAMÁS viajan a la compilación pública, aprobados o no. */
@@ -50,7 +51,6 @@ export const NEVER_PUBLIC_FILES = [
   'narrative/areas-originarias.json', // prototipo interno de diseño, sin respaldo documental
   'narrative/correcciones.json', // las correcciones 6L se funden en el texto de cada escena aprobada; el paquete de revisión no viaja
   'editorial/README.json',
-  'localizaciones/catalogo.json', // localizaciones históricas (7A): sin unidad de aprobación todavía; ningún registro puede incluirlas
 ];
 
 /** Componentes de datos que se aprueban enteros (con los archivos que los forman). */
@@ -99,6 +99,7 @@ export function loadReview(dataDir) {
     corrections: json('narrative/correcciones.json'),
     areas: json('narrative/areas-originarias.json'),
     resources: json('recursos/catalogo.json'),
+    places: json('localizaciones/catalogo.json'),
     ed: {
       events: json('editorial/events.json') ?? [],
       sources: json('editorial/sources.json') ?? [],
@@ -254,6 +255,23 @@ export function buildInventory(review) {
     if (!['A', 'B'].includes(r.clase6O)) u.denied = 'Recurso de clase C/D de 6O: no es material publicable.';
     if (r.tipo === 'facsimil' && r.archivo) u.fileOf = { path: `recursos/${r.archivo.path}`, sha256: r.archivo.sha256 };
     u.warnings.push(`6O: clase ${r.clase6O} = vía de trabajo de investigación, no una aprobación. ${r.derechos.alcance}`);
+    add(u);
+  }
+
+  /* ── Localizaciones históricas (7B-1): cada lugar es una unidad con todas sus hipótesis, referencias y fuentes; depende de sus escenas ── */
+  for (const pl of review.places?.places ?? []) {
+    const used = new Set([...pl.hypotheses, ...pl.references].flatMap((r) => r.sources.map((x) => x.ref)));
+    const sources = Object.fromEntries([...used].sort().map((k) => [k, review.places.sources[k]]));
+    const u = unit(`place:${pl.id}`, 'place', pl.title, { place: pl, sources }, { placeId: pl.id });
+    for (const sid of pl.sceneIds) u.deps.push(`scene:${sid}`);
+    for (const [k, src] of Object.entries(sources)) {
+      if (!src) u.problems.push(`fuente sin ficha en el catálogo de localizaciones: ${k}`);
+      else if (!src.url && /trabajo interno/i.test(src.licencia)) u.problems.push(`cita una fuente interna («${k}»: ${src.cita.slice(0, 60)}…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica`);
+    }
+    if (pl.hypotheses.some((h) => h.status === 'en_disputa')) u.acks.push('estado:en_disputa');
+    if ((pl.pending ?? []).length) u.acks.push('pendiente:revision');
+    u.warnings.push(`Localización de ${pl.interval.label}: ${pl.hypotheses.length} hipótesis (${pl.hypotheses.map((h) => h.kind).join(', ')}) y ${pl.references.length} referencias de hoy; ningún emplazamiento colonial verificado.`);
+    for (const t of pl.pending ?? []) u.warnings.push(`Pendiente: ${t}`);
     add(u);
   }
 
@@ -556,6 +574,27 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     }
   }
 
+  // Localizaciones aprobadas: solo los lugares aprobados (con sus hipótesis, referencias y fuentes ya resueltas); sin notas internas de revisión
+  const placeIds = [...A.keys()].filter((i) => i.startsWith('place:')).map((i) => i.slice(6));
+  if (placeIds.length) {
+    const sourcesOut = {};
+    const places = placeIds.map((id) => {
+      const u = inventory.byId.get(`place:${id}`);
+      const { pending: _pending, ...pl } = clone(u.content.place);
+      Object.assign(sourcesOut, clone(u.content.sources));
+      const approved = (r) => ({ ...r, editorialState: 'aprobada' });
+      return {
+        ...pl,
+        editorialState: 'aprobada',
+        sceneIds: pl.sceneIds.filter((sc) => sceneSet.has(sc)),
+        hypotheses: pl.hypotheses.map((h) => ({ ...approved(h), review: 'revisada_por_el_autor' })),
+        references: pl.references.map(approved),
+        approval: approval(`place:${id}`),
+      };
+    });
+    put('localizaciones/catalogo.json', { schemaVersion: 2, status: 'compilacion_publica', publicable: true, publicationApproved: true, sources: sourcesOut, places });
+  }
+
   // Registro de la compilación: qué se aprobó (sin nombres de personas) y qué no
   const record = {
     schemaVersion: 1,
@@ -578,6 +617,7 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     ...(files.has('recursos/catalogo.json') ? { resources: 'recursos/catalogo.json' } : {}),
     ...(files.has('geo/referencia/limites-provinciales-actuales.json') ? { provincialReference: 'geo/referencia/limites-provinciales-actuales.json' } : {}),
     ...(files.has('geo/base/base-fisica-sudamerica.json') ? { geoBase: 'geo/base/base-fisica-sudamerica.json' } : {}),
+    ...(files.has('localizaciones/catalogo.json') ? { places: 'localizaciones/catalogo.json' } : {}),
   };
   put('manifest.json', {
     schemaVersion: 1,
@@ -605,6 +645,8 @@ export const REVIEW_MARKERS = [
   /recursos_en_revision_local/,
   /correcciones_propuestas_en_revision/,
   /areas-originarias/,
+  /localizaciones_en_revision_local/,
+  /"editorialState"\s*:\s*"en_revision_local"/,
   /prototipo_interno/,
   /correcciones\.json/,
   /research\/|ampliacion-concurso|6O-fuentes/,
@@ -624,11 +666,12 @@ function tokensOf(u) {
   if (u.kind === 'cultural') t.push(`"${u.id.slice(9)}"`);
   if (u.kind === 'paragraph') t.push(`"${u.id.split(':')[2]}"`);
   if (u.kind === 'resource') t.push(`"${u.id.slice(9)}"`);
+  if (u.kind === 'place') t.push(`"${u.id.slice(6)}"`);
   // El título propio de la unidad, como propiedad de SU registro (`"title": "…"` o `"nombre": "…"`): un título citado dentro de otro texto, o el
   // nombre de una fuente homónima, no es una fuga
   if (u.title && String(u.title).length >= 14) {
     const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (['scene', 'event', 'child', 'resource', 'cultural'].includes(u.kind)) t.push(new RegExp(`"${u.kind === 'resource' ? 'titulo' : 'title'}"\\s*:\\s*"${esc(q(u.title))}"`));
+    if (['scene', 'event', 'child', 'resource', 'cultural', 'place'].includes(u.kind)) t.push(new RegExp(`"${u.kind === 'resource' ? 'titulo' : 'title'}"\\s*:\\s*"${esc(q(u.title))}"`));
     if (u.kind === 'symbol') t.push(new RegExp(`"nombre"\\s*:\\s*"${esc(q(u.title))}"`));
   }
   return t;

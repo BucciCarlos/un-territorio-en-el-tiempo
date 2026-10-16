@@ -156,7 +156,7 @@ try {
   ok('s05: costa, territorio y ríos principales visibles (escalón a siempre; b y c según el zoom)', sceneChips.geobase === 'ready' && (await p.evaluate(() => !!document.querySelector('[data-base=rios][data-tier=a]') && !!document.querySelector('[data-base=lagos]'))));
   await go(p, 'qc-santiago');
   await shot(p, '03-barco-santiago-escritorio');
-  ok('Ciudad del Barco / Santiago: la base orienta y no agrega pines, rutas ni marcadores (solo las ciudades de referencia ya existentes)', await p.evaluate(() => !document.querySelector('.sx-base circle, .sx-base rect, .sx-base polyline, .sx-base image, .sx-base use') && !document.querySelector('[data-testid=story-places]') && !document.querySelector('[data-testid=story-svg] polyline, [data-testid=story-svg] marker')));
+  ok('Ciudad del Barco / Santiago: la base orienta y no agrega pines, rutas ni marcadores (desde 7B-1 solo hay referencias de hoy rotuladas «actual»)', await p.evaluate(() => !document.querySelector('.sx-base circle, .sx-base rect, .sx-base polyline, .sx-base image, .sx-base use') && [...document.querySelectorAll('.sx-place')].every((e) => e.dataset.kind === 'referencia_contemporanea') && !document.querySelector('[data-testid=story-svg] polyline, [data-testid=story-svg] marker')));
   await p.close();
 
   /* ───────── 2. Leyenda, atribución y procedencia ───────── */

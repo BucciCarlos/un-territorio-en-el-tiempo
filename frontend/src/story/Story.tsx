@@ -25,7 +25,7 @@ import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
 import type { Insets } from './camera';
 import { validateGeoBase, type GeoBase } from '../domain/geoBase';
-import { placeGlyphs } from '../domain/places';
+import { placeForScene, placeGlyphs, placeTags } from '../domain/places';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
 const PROVINCES_FILE = 'geo/referencia/limites-provinciales-actuales.json';
@@ -88,7 +88,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const narrative = data.narrative;
   const reduced = useReducedMotion();
   const wide = useMediaQuery(WIDE_QUERY);
-  const scenes = useMemo(() => ed && narrative ? buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources) : [], [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources]);
+  const scenes = useMemo(() => ed && narrative ? buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places) : [], [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places]);
   const entries = useMemo(() => buildUnifiedTimeline(scenes, data), [scenes, data]);
   const total = entries.length;
   const [temporal, dispatch] = useReducer(temporalReducer, undefined, () => {
@@ -165,8 +165,13 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   // Fichas de evidencia indígena documentada: solo en la vista de revisión y sin ubicación en el mapa (no se promueven a publicables).
   const evidenceCards = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : []), [review, censusEntry, scene, data.narrativeEvents, data.resources]);
   const settlements = useMemo(() => censusEntry ? [] : settlementsFor(scenes, index), [scenes, index, censusEntry]);
-  // Localizaciones históricas (7A): hoy no hay datos; cuando los haya, solo en la vista local de revisión y solo las de la escena en curso.
-  const places = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? placeGlyphs(data.places, scene?.id ?? null) : []), [review, censusEntry, data.places, scene?.id]);
+  // Localizaciones históricas (7B-1): lo que el catálogo dice de la escena en curso (referencias de hoy, fichas de región, cauce actual resaltado). Sin censo.
+  const placeLayer = useMemo(() => {
+    if (censusEntry || !data.places || !scene) return undefined;
+    const pl = placeForScene(data.places, scene.id);
+    if (!pl) return undefined;
+    return { glyphs: placeGlyphs(data.places, scene.id), tags: placeTags(data.places, scene.id), river: pl.view?.highlightRiver ?? null };
+  }, [censusEntry, data.places, scene]);
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
   const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
@@ -411,7 +416,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           settlements={settlements}
           obstacles={obstacles}
           geoBase={geoBase}
-          places={places}
+          placeLayer={placeLayer}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -482,6 +487,12 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           <div className="sx-legend__rows" id="sx-legend-rows">
             {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
             {!selectedCut && geoBase && <p className="sx-legend__row" data-testid="legend-geobase"><i className="sx-sw sx-sw--base" aria-hidden="true" /> <span><strong>Costa y ríos actuales</strong> <span className="sx-legend__desc">(Natural Earth, dominio público): orientan; no son los de la época</span></span></p>}
+            {!selectedCut && placeLayer && (
+              <>
+                <p className="sx-legend__row" data-testid="legend-place-region"><i className="sx-sw sx-sw--region" aria-hidden="true" /> <span><strong>Región documentada</strong> <span className="sx-legend__desc"><span className="sx-long">(ficha del encuadre): ayuda de navegación, sin límites ni sitio histórico</span><span className="sx-short">sin límites ni sitio</span></span></span></p>
+                {placeLayer.glyphs.some((g) => g.kind === 'referencia_contemporanea') && <p className="sx-legend__row" data-testid="legend-place-ref"><i className="sx-sw sx-sw--placeref" aria-hidden="true" /> <span><strong>Referencia actual</strong> <span className="sx-legend__desc"><span className="sx-long">(localidad de hoy): orienta; no es el sitio histórico</span><span className="sx-short">no es el sitio histórico</span></span></span></p>}
+              </>
+            )}
             {__BUILD_MODE__ !== 'public' && areasOn ? (
               <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-legend__desc"><span className="sx-long">(manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)</span><span className="sx-short">sin respaldo documental</span></span></span></p>
             ) : !selectedCut && (
@@ -519,7 +530,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
             <>
               <span>{cut.fuente.autor} · {cut.licencia.nombre} · geometrías simplificadas, fundidas y derivadas para la web · </span>
               {geoBase && <span data-testid="attr-geobase">base física: Natural Earth (dominio público), simplificada · </span>}
-              {usesPoints && <span data-testid="attr-places">lugares de referencia: Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL) · </span>}
+              {usesPoints && <span data-testid="attr-places">lugares de referencia: Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL), Wikidata (CC0) · </span>}
               <button type="button" className="sx-link" onClick={() => openTab(selectedCut ? 'censo' : 'mapa')} data-testid="attr-more">atribución completa y cambios</button>
             </>
           )}

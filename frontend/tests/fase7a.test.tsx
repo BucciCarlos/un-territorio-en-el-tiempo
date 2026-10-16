@@ -3,7 +3,7 @@
  * Cubre en jsdom lo que no necesita un navegador real (el E2E scripts/e2e-fase7a.mjs mide fluidez, móvil y consola): que la base física permanezca
  * en las escenas sin censos dentro de un único mapa, que no active límites políticos, que no tape a las capas históricas ni a los marcadores, que
  * mantenga su trazabilidad (fuente, URL, versión, licencia, proceso, alcance y estado editorial) y que 6P quede intacto; y el soporte de
- * localizaciones históricas (contrato, validación y dibujo por clase), sin datos.
+ * localizaciones históricas.
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, statSync } from 'node:fs';
@@ -12,15 +12,12 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../src/App';
-import { loadAtlasData } from '../src/data/loader';
 import { RIVER_TIERS, validateGeoBase, type GeoBase } from '../src/domain/geoBase';
-import { placeGlyphs, validatePlaces, type PlacesPackage } from '../src/domain/places';
-import { validatePublicBundle } from '../src/domain/validatePublic';
 import {
   REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, loadReview, scanLeaks,
   type Inventory, type Ledger, type Review,
 } from '../scripts/lib/publication.mjs';
-import { DATA_DIR, diskFetch, loadRealData, memoryFetch, readJSON } from './helpers';
+import { DATA_DIR, diskFetch, memoryFetch, readJSON } from './helpers';
 
 const ROOT = resolve(__dirname, '..');
 const BASE = '/data';
@@ -483,103 +480,3 @@ describe('7A · las restricciones editoriales de 6P permanecen intactas', () => 
 });
 
 /* ───────────────────────── 9. Soporte para localizaciones históricas (sin datos) ───────────────────────── */
-
-const src = (id: string, extra: Record<string, unknown> = {}) => ({ id, cita: 'Cita de prueba', licencia: 'CC BY 4.0', aporta: 'descripción textual', url: 'https://example.org/x', ...extra });
-const fixture = (): PlacesPackage => ({
-  schemaVersion: 1,
-  status: 'localizaciones_en_revision_local',
-  publicable: false,
-  publicationApproved: false,
-  places: [
-    {
-      id: 'lugar-de-prueba',
-      name: 'Lugar de prueba (ficticio, solo para probar el esquema)',
-      sceneIds: ['s05'],
-      hypotheses: [
-        { id: 'h-sitio', kind: 'sitio_verificado', status: 'verificada', coordinates: [-64.2, -31.4], uncertaintyMeters: 50, reasoning: 'Excavación publicada.', sources: [src('f1')], verifiedBy: 'Persona de prueba', review: 'revisada_por_el_autor' },
-        { id: 'h-otra', kind: 'coordenada_propuesta', status: 'descartada', coordinates: [-64.0, -31.0], uncertaintyMeters: 20000, reasoning: 'Hipótesis anterior descartada.', sources: [src('f2')], review: 'sin_revisar' },
-      ],
-    },
-    {
-      id: 'lugar-en-disputa',
-      name: 'Otro lugar de prueba',
-      sceneIds: ['s05'],
-      hypotheses: [
-        { id: 'h-a', kind: 'coordenada_propuesta', status: 'en_disputa', coordinates: [-63.5, -29.0], uncertaintyMeters: 30000, reasoning: 'Propuesta A.', sources: [src('f3')], review: 'sin_revisar' },
-        { id: 'h-b', kind: 'coordenada_propuesta', status: 'propuesta', coordinates: [-62.0, -28.0], uncertaintyMeters: 40000, reasoning: 'Propuesta B, rival de A.', sources: [src('f4')], review: 'sin_revisar' },
-        { id: 'h-region', kind: 'region_aproximada', status: 'propuesta', regionDescription: 'Cuenca alta de un río, sin límites.', reasoning: 'La fuente solo da la región.', sources: [src('f5', { url: undefined, licencia: 'sin_licencia_declarada' })], review: 'sin_revisar' },
-        { id: 'h-desc', kind: 'emplazamiento_desconocido', status: 'propuesta', unknownReason: 'Ninguna fuente lo ubica.', reasoning: 'Se nombra sin ubicarlo.', sources: [src('f6')], review: 'sin_revisar' },
-      ],
-    },
-  ],
-});
-
-describe('7A · soporte para localizaciones históricas (contrato, validación y dibujo por clase; sin datos)', () => {
-  it('no hay datos de localizaciones en el paquete: nada se inventó ni se incorporó', () => {
-    const m = readJSON<{ files: Record<string, unknown> }>('manifest.json');
-    expect(m.files.places).toBeUndefined();
-    expect(existsSync(resolve(DATA_DIR, 'localizaciones'))).toBe(false);
-    expect(loadRealData().places).toBeUndefined();
-  });
-
-  it('el contrato admite sitio verificado, coordenada propuesta, región aproximada, lugar desconocido y varias hipótesis sobre el mismo lugar', () => {
-    expect(validatePlaces(fixture())).toEqual([]);
-    const pl = fixture().places;
-    expect(pl[1]!.hypotheses.map((h) => h.kind)).toEqual(['coordenada_propuesta', 'coordenada_propuesta', 'region_aproximada', 'emplazamiento_desconocido']);
-  });
-
-  it('rechaza lo que inventaría datos: sin fuente, sin licencia, sin incertidumbre, regiones con punto, desconocidos con coordenadas, verificaciones automáticas', () => {
-    const bad = (mut: (p: PlacesPackage) => void) => { const p = fixture(); mut(p); return validatePlaces(p).join(' | '); };
-    expect(bad((p) => { p.places[0]!.hypotheses[0]!.sources = []; })).toMatch(/ninguna hipótesis existe sin fuente/);
-    expect(bad((p) => { p.places[0]!.hypotheses[0]!.sources[0]!.licencia = ''; })).toMatch(/licencia/);
-    expect(bad((p) => { delete p.places[1]!.hypotheses[0]!.uncertaintyMeters; })).toMatch(/incertidumbre/);
-    expect(bad((p) => { p.places[1]!.hypotheses[2]!.coordinates = [-60, -30]; })).toMatch(/no lleva punto/);
-    expect(bad((p) => { p.places[1]!.hypotheses[3]!.coordinates = [-60, -30]; })).toMatch(/no lleva coordenadas/);
-    expect(bad((p) => { p.places[0]!.hypotheses[0]!.verifiedBy = ''; })).toMatch(/verificación la hace una persona/);
-    expect(bad((p) => { p.places[1]!.hypotheses[0]!.status = 'verificada'; })).toMatch(/no puede estar «verificada»/);
-    expect(bad((p) => { p.places[0]!.hypotheses[1]!.status = 'verificada'; })).toMatch(/solo una hipótesis puede estar «verificada»/);
-    expect(bad((p) => { p.places[0]!.hypotheses[1]!.status = 'propuesta'; })).toMatch(/las demás deben figurar «descartada»/);
-    expect(bad((p) => { p.places[0]!.hypotheses[0]!.coordinates = [-64, -95]; })).toMatch(/coordenada inválida/);
-    expect(bad((p) => { p.publicable = true as never; })).toMatch(/no publicable y no aprobado/);
-    expect(bad((p) => { p.places[0]!.hypotheses.push({ ...p.places[0]!.hypotheses[1]! }); })).toMatch(/repetido/);
-  });
-
-  it('el dibujo lo decide la clase: solo los sitios y las coordenadas se ubican; las regiones, los desconocidos y las hipótesis descartadas no se dibujan', () => {
-    const g = placeGlyphs(fixture(), 's05');
-    expect(g.map((x) => `${x.hypothesisId}:${x.at ? 'punto' : 'sin-punto'}`)).toEqual(['h-sitio:punto', 'h-a:punto', 'h-b:punto', 'h-region:sin-punto', 'h-desc:sin-punto']);
-    expect(placeGlyphs(fixture(), 's10')).toEqual([]);
-    expect(placeGlyphs(undefined, 's05')).toEqual([]);
-  });
-
-  it('la aplicación carga un catálogo de prueba, lo valida y dibuja solo lo ubicable, sin tocar el resto; uno inválido impide mostrar los datos', async () => {
-    const m = readJSON<{ files: Record<string, unknown> }>('manifest.json');
-    const manifest = { ...m, files: { ...m.files, places: 'localizaciones/catalogo.json' } };
-    const { container } = renderApp('#h=s05', { 'manifest.json': manifest, 'localizaciones/catalogo.json': fixture() });
-    await waitReady(container);
-    await waitBase();
-    const layer = await screen.findByTestId('story-places');
-    expect(layer.querySelectorAll('.sx-place')).toHaveLength(3);
-    expect(screen.getByTestId('place-lugar-de-prueba-h-sitio')).toHaveAttribute('data-kind', 'sitio_verificado');
-    expect(container.querySelector('[data-testid="place-lugar-de-prueba-h-otra"]')).toBeNull(); // descartada
-    expect(container.querySelector('[data-testid="place-lugar-en-disputa-h-region"]')).toBeNull(); // región: sin punto
-    expect(layer.getAttribute('aria-hidden')).toBe('true');
-    expect(container.querySelectorAll('[data-testid="story-svg"]')).toHaveLength(1);
-    // el catálogo de prueba solo aparece en la escena que lo nombra
-    expect(before(screen.getByTestId('story-world'), layer)).toBe(true);
-  });
-
-  it('un catálogo de localizaciones inválido no pasa la verificación de integridad (la vista de revisión no lo muestra)', async () => {
-    const m = readJSON<{ files: Record<string, unknown> }>('manifest.json');
-    const bad = fixture();
-    bad.places[0]!.hypotheses[0]!.sources = [];
-    const data = loadAtlasData(BASE, diskFetch({ 'manifest.json': { ...m, files: { ...m.files, places: 'localizaciones/catalogo.json' } }, 'localizaciones/catalogo.json': bad }) as never);
-    await expect(data).rejects.toMatchObject({ kind: 'integrity' });
-  });
-
-  it('la compilación pública rechaza cualquier catálogo de localizaciones (todavía no tiene unidad de aprobación)', () => {
-    const d = loadRealData();
-    const issues = validatePublicBundle({ ...d, manifest: { ...d.manifest, build: 'public' }, places: fixture() });
-    expect(issues.some((i) => i.code === 'pub-places')).toBe(true);
-    expect(readFileSync(resolve(ROOT, 'scripts/lib/publication.mjs'), 'utf8')).toMatch(/'localizaciones\/catalogo\.json'/);
-  });
-});

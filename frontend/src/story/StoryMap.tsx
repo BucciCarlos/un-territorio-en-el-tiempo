@@ -7,8 +7,8 @@ import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
 import { RIVER_TIERS, type GeoBase } from '../domain/geoBase';
-import type { PlaceGlyph } from '../domain/places';
 import { PlacesLayer } from './PlacesLayer';
+import { layoutPlaces, type PlaceLayerData } from './placesLayout';
 import { graticulePaths, makeProjection, unionBounds, type Bounds } from '../map/projection';
 import { useElementSize } from '../state/hooks';
 import {
@@ -67,8 +67,8 @@ export interface StoryMapProps {
   obstacles?: Array<[number, number, number, number]>;
   /** Base geográfica FÍSICA actual (7A): costa, islas, lagos y ríos de Sudamérica. Siempre bajo cualquier capa histórica o temática; sin fronteras políticas. `null` mientras no cargó. */
   geoBase?: GeoBase | null;
-  /** Localizaciones históricas de la escena (7A, sin datos por ahora): hipótesis dibujables según su clase. Solo vista local de revisión. */
-  places?: PlaceGlyph[];
+  /** Localizaciones históricas de la escena (7B-1): referencias de hoy, fichas de región y el cauce actual resaltado, según su clase. Los datos vienen del catálogo. */
+  placeLayer?: PlaceLayerData;
 }
 
 const SEA_LABELS = [
@@ -103,7 +103,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, places = [] } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, placeLayer } = props;
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -178,6 +178,24 @@ export function StoryMap(props: StoryMapProps) {
     });
     return { land: toRings(geoBase.tierra), lakes: toRings(geoBase.lagos.flatMap((l) => l.rings)), tiers, labels };
   }, [geoBase, projection]);
+
+  /* Cauce ACTUAL resaltado de un lugar (7B-1): solo el tramo de la base de 7A cercano a la región, con su rótulo. No es el recorrido del río en el siglo XVI. */
+  const riverHL = useMemo(() => {
+    const rv = placeLayer?.river;
+    if (!rv || !geoBase) return null;
+    const near = (q: [number, number]) => Math.hypot(q[0] - rv.near[0], q[1] - rv.near[1]);
+    const lines = geoBase.rios.filter((r) => r.nombre === rv.name).flatMap((r) => {
+      const segs: Array<Array<[number, number]>> = [];
+      let cur: Array<[number, number]> = [];
+      for (const q of r.linea) { if (near(q) <= rv.radiusDeg) cur.push(q); else { if (cur.length > 1) segs.push(cur); cur = []; } }
+      if (cur.length > 1) segs.push(cur);
+      return segs;
+    });
+    const all = lines.flat();
+    if (all.length === 0) return null;
+    const anchor = all.reduce((a, q) => (near(q) < near(a) ? q : a), all[0]!);
+    return { d: polylinesToPath(lines, (q) => projection(q) as [number, number] | null), anchor, label: rv.label };
+  }, [placeLayer?.river, geoBase, projection]);
 
   /* Manchas de presencia indígena: elipses en píxeles a partir de semi-ejes en grados (ilustración; nunca un contorno) */
   const lobes = useMemo(
@@ -417,6 +435,18 @@ export function StoryMap(props: StoryMapProps) {
     return { placed, labelled, boxes };
   })();
 
+  /* Localizaciones (7B-1): referencias de hoy, fichas de región y rótulo del cauce actual, sin pisar controles, ciudades ni rótulos. */
+  const placeShown = !placeLayer || census ? null : layoutPlaces({
+    glyphs: placeLayer.glyphs,
+    tags: placeLayer.tags,
+    at,
+    obstacles,
+    boxes: layout.boxes,
+    view: { left: insets.left, top: insets.top, right: width - insets.right, bottom: height - insets.bottom },
+    compact,
+    river: riverHL ? { at: at(riverHL.anchor), label: riverHL.label } : undefined,
+  });
+
   /* Rótulos de regiones físicas de la base: tenues, solo en una banda de zoom, nunca con un corte censal y nunca sobre marcadores, rótulos o controles. */
   const baseLabels = !base || census ? [] : base.labels.flatMap((l) => {
     if (t.k < l.minK || t.k > l.maxK) return [];
@@ -425,7 +455,7 @@ export function StoryMap(props: StoryMapProps) {
     const w = l.text.length * 10 + 12;
     const box: [number, number, number, number] = l.rot === 0 ? [x - w / 2, y - 12, x + w / 2, y + 8] : [x - 12, y - w / 2, x + 8, y + w / 2];
     if (x < insets.left + 12 || x > width - insets.right - 12 || y < insets.top + 12 || y > height - insets.bottom - 12) return [];
-    if (areasOn || layout.boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
+    if (areasOn || (placeShown?.boxes ?? layout.boxes).some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
     if (ringAt && Math.hypot(ringAt[0] - x, ringAt[1] - y) < 120) return [];
     return [{ ...l, x, y }];
   });
@@ -495,6 +525,7 @@ export function StoryMap(props: StoryMapProps) {
               {base && (
                 <g className="sx-base sx-base--water" data-testid="story-geobase-water" data-base-role="physical_base" data-tone={refTone} aria-hidden="true">
                   <path d={base.lakes} className="sx-base__lake" vectorEffect="non-scaling-stroke" data-base="lagos" />
+                  {riverHL && <path d={riverHL.d} className="sx-place-river" vectorEffect="non-scaling-stroke" data-testid="place-river" />}
                   {base.tiers.map((tier) => t.k >= tier.minK && tier.d && <path key={tier.id} d={tier.d} className={`sx-base__river sx-base__river--${tier.id}`} vectorEffect="non-scaling-stroke" data-base="rios" data-tier={tier.id} />)}
                 </g>
               )}
@@ -584,8 +615,11 @@ export function StoryMap(props: StoryMapProps) {
             </g>
           )}
 
-          {__BUILD_MODE__ !== 'public' && places.length > 0 && !census && (
-            <PlacesLayer glyphs={places} at={at} pxPerMeter={(lat) => { const a = projection([0, lat]); const b = projection([0, lat + 0.001]); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) * t.k / 111.32 : 0; }} />
+          {placeShown?.river && riverHL && (
+            <text className="sx-place-river__label" x={placeShown.river.x} y={placeShown.river.y} textAnchor={placeShown.river.anchor} aria-hidden="true" data-testid="place-river-label">{riverHL.label}</text>
+          )}
+          {placeShown && (
+            <PlacesLayer compact={compact} markers={placeShown.markers} tags={placeShown.tags} pxPerMeter={(lat) => { const a = projection([0, lat]); const b = projection([0, lat + 0.001]); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) * t.k / 111.32 : 0; }} />
           )}
 
           {malvinasLabelAt && (

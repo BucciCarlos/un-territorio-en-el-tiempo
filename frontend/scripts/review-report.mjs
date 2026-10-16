@@ -137,6 +137,13 @@ const resourceRows = byKind('resource').map((u) => { const r = u.content; return
 const candRows = cand6O.map((c) => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.clase)}</td><td>${esc(c.titulo)}</td><td>${esc(c.licencia_estado)}</td><td>${esc(INCORPORADOS[c.id] ?? WHY_NOT[c.clase])}</td></tr>`).join('\n');
 const componentRows = byKind('component').map((u) => `<tr><td><code>${esc(u.id)}</code></td><td>${esc(u.title)}</td><td>${u.componentFiles.length} archivos</td><td>${esc(u.content.rights)}</td><td>${badge(u)}</td><td>${hash(u)}</td></tr>`).join('\n');
 
+const placeRows = byKind('place').map((u) => { const pl = u.content.place; return `<details class="card" id="${esc(u.id)}"><summary><strong>${esc(pl.title)}</strong> ${badge(u)} <span class="muted">${esc(pl.interval.label)}</span></summary>
+  <p class="muted">Escenas: ${esc(pl.sceneIds.join(', '))} · hash ${hash(u)} · encuadre: ayuda de navegación (centro ${esc(pl.view?.center.join(', '))}, radio ${pl.view?.radiusDeg}°)</p>
+  <h4>Hipótesis</h4>${ul(pl.hypotheses.map((h) => `${h.name} — ${h.kind.replace(/_/g, ' ')}, ${h.status}. ${h.precision}`))}
+  <h4>Referencias de hoy (no son el sitio histórico)</h4>${ul(pl.references.map((r) => `${r.name} (${r.coordinates.join(', ')}) — ${r.precision} ${r.warning}`))}
+  ${u.problems.length ? `<h4>Problemas pendientes</h4>${ul(u.problems)}` : ''}${u.acks.length ? `<p><strong>Reconocimientos requeridos:</strong> ${u.acks.map((a) => `<code>${esc(a)}</code>`).join(' ')}</p>` : ''}${u.warnings.length ? `<h4>Advertencias</h4>${ul(u.warnings)}` : ''}
+  </details>`; }).join('\n');
+
 const blockers = ev.blockers.map((b) => `<li>${esc(b)}</li>`).join('');
 const pendientes = [
   ['s13 excluida', '6L la mantiene excluida de toda propuesta pública (grupo C) y no redactó una sustitución: no hay una versión aprobable.'],
@@ -201,6 +208,9 @@ ${byKind('event').filter(u => u.content.record.history).map(u => `<details class
 <h3>Decisiones humanas de 6I (36, todas pendientes y bloqueantes)</h3>
 <div class="wrap"><table class="t"><tr><th>Id</th><th>Prior.</th><th>Escena</th><th>Hallazgo</th><th>Decisión propuesta (no aplicada)</th><th>Estado</th></tr>${decisionRows}</table></div>
 
+<h2 id="localizaciones">Localizaciones históricas (7B-1: ${byKind('place').length} lugares)</h2>
+<p class="muted">Hipótesis con fuentes, licencias e incertidumbres, y referencias de hoy aparte. Cada lugar se aprueba por separado y exige reconocer sus hipótesis en disputa y lo pendiente.</p>
+${placeRows || '<p class="muted">Sin localizaciones.</p>'}
 <h2 id="recursos">Recursos cartográficos y derechos</h2>
 <h3>Recursos de 6O incorporados a la vista local</h3>${resourceRows}
 <h3>Los 19 candidatos evaluados por 6O</h3>

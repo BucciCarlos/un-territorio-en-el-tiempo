@@ -36,6 +36,8 @@ const ALLOWED_DATA = new Set([
   'data/geo/referencia/limites-provinciales-actuales.json',
   // Base geográfica física de Sudamérica (Fase 7A; Natural Earth, dominio público): un solo archivo, sin fronteras políticas
   'data/geo/base/base-fisica-sudamerica.json',
+  // Localizaciones históricas de la fase 7B-1 (en revisión local): regiones, hipótesis sin punto y referencias de hoy
+  'data/localizaciones/catalogo.json',
 ]);
 
 for (const f of files) {
@@ -147,6 +149,17 @@ if (files.includes('data/geo/base/base-fisica-sudamerica.json')) {
   const b = JSON.parse(readFileSync(join(DIST, 'data/geo/base/base-fisica-sudamerica.json'), 'utf8'));
   for (const m of validateGeoBase(b)) bad(`base geográfica: ${m}`);
   if (!/no es la de ninguna|no afirma|no (?:contiene|traza)/i.test(b.warning ?? '')) bad('base geográfica: la advertencia debe aclarar que es geografía actual');
+}
+// Las localizaciones (7B-1) cumplen su contrato, están en revisión local y ninguna hipótesis colonial trae coordenadas.
+if (files.includes('data/localizaciones/catalogo.json')) {
+  const root = resolve(DIST, '..');
+  const bundle = buildSync({ stdin: { contents: "export * from './src/domain/places.ts';", resolveDir: root, loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' }).outputFiles[0].text;
+  const { validatePlaces } = await import('data:text/javascript;base64,' + Buffer.from(bundle).toString('base64'));
+  const pk = JSON.parse(readFileSync(join(DIST, 'data/localizaciones/catalogo.json'), 'utf8'));
+  for (const m of validatePlaces(pk, 'review')) bad(`localizaciones: ${m}`);
+  if (pk.publicable !== false || pk.publicationApproved !== false) bad('localizaciones: declara publicable/aprobado');
+  for (const pl of pk.places) for (const h of pl.hypotheses) if (h.coordinates || h.kind === 'sitio_verificado' || h.kind === 'coordenada_propuesta') bad(`localizaciones: ${pl.id}/${h.id} trae un emplazamiento colonial con coordenadas`);
+  if (/"(polygon|polygons|geometry|LineString|route|ruta|rutas|trayecto)"\s*:/i.test(JSON.stringify(pk))) bad('localizaciones: trae geometrías o rutas');
 }
 // Los datos publicados no declaran nada «validado».
 for (const f of ['data/layers.json', 'data/periods.json']) {

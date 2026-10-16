@@ -1,7 +1,7 @@
 /** Tipos mínimos del control de publicación (la implementación es JavaScript con comentarios). */
 export interface Unit {
   id: string;
-  kind: 'scene' | 'event' | 'child' | 'symbol' | 'cultural' | 'paragraph' | 'point' | 'resource' | 'component';
+  kind: 'scene' | 'event' | 'child' | 'symbol' | 'cultural' | 'paragraph' | 'point' | 'resource' | 'component' | 'place';
   title: string;
   content: any;
   sha256: string;
@@ -13,7 +13,7 @@ export interface Unit {
   [k: string]: any;
 }
 export interface Inventory { units: Unit[]; byId: Map<string, Unit> }
-export interface Review { dataDir: string; files: string[]; bytes: Map<string, Buffer>; json: (rel: string) => any; manifest: any; story: any; camera: any; events: any; corrections: any; areas: any; resources: any; ed: any }
+export interface Review { dataDir: string; files: string[]; bytes: Map<string, Buffer>; json: (rel: string) => any; manifest: any; story: any; camera: any; events: any; corrections: any; areas: any; resources: any; places: any; ed: any }
 export interface Ledger { declaracionPublica: string; aprobaciones: any[]; [k: string]: any }
 export interface Evaluation { approved: Map<string, any>; rejected: Array<{ id: string; reason: string }>; unknown: Array<{ id: string; reason: string }>; dropped: Array<{ id: string; reason: string }>; blockers: string[]; ok: boolean }
 export const REQUIRED_SCOPES: Record<string, string[]>;

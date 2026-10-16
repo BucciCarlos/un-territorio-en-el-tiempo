@@ -176,6 +176,8 @@ describe('sincronización y trazabilidad', () => {
       'narrative/story.json', 'narrative/camara.json', 'narrative/eventos.json', 'narrative/areas-originarias.json', 'narrative/correcciones.json', 'recursos/catalogo.json', 'recursos/colton-1855.jpg', 'geo/referencia/limites-provinciales-actuales.json',
       // Fase 7A: base geográfica física de Sudamérica (Natural Earth, dominio público; sin fronteras políticas)
       'geo/base/base-fisica-sudamerica.json',
+      // Fase 7B-1: localizaciones históricas de Ciudad del Barco y Santiago del Estero (en revisión local; sin coordenadas coloniales)
+      'localizaciones/catalogo.json',
     ].sort());
   });
 });

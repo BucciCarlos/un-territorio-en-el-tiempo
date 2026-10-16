@@ -1,5 +1,6 @@
 import type { AtlasData } from './types';
 import type { IntegrityIssue } from './validate';
+import { validatePlaces } from './places';
 
 const APPROVED_GATES = ['editorial', 'historical', 'rights', 'publication'];
 const isSha = (s: unknown) => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
@@ -16,7 +17,12 @@ export function validatePublicBundle(data: AtlasData): IntegrityIssue[] {
   if (m.build !== 'public' || !m.publication) err('pub-manifest', 'manifest', 'La compilación pública debe declararse y traer su registro de publicación.');
   if (!m.statement?.trim()) err('pub-statement', 'manifest', 'Falta la declaración pública del autor.');
   if (data.narrativeAreas) err('pub-areas', 'areas', 'El prototipo de manchas no puede estar en una compilación pública.');
-  if (data.places) err('pub-places', 'localizaciones', 'Las localizaciones históricas no tienen todavía unidad de aprobación: no pueden estar en una compilación pública.');
+  // Localizaciones (7B-1): solo lugares aprobados uno por uno, con su registro, sobre escenas aprobadas; nada de revisión ni de estado «en revisión».
+  if (data.places) {
+    for (const m of validatePlaces(data.places, 'public')) err('pub-places', 'localizaciones', m);
+    const sceneIds = new Set(data.narrative?.scenes.map((s) => s.id));
+    for (const pl of data.places.places) for (const sid of pl.sceneIds) if (!sceneIds.has(sid)) err('pub-places-scene', `place:${pl.id}`, `El lugar nombra una escena no aprobada: ${sid}.`);
+  }
   if (data.narrativeCorrections) err('pub-corrections', 'correcciones', 'El paquete de correcciones de revisión no puede estar en una compilación pública.');
   const n = data.narrative;
   if (!n || n.scenes.length === 0) err('pub-scenes', 'narrative', 'La compilación pública necesita al menos una escena aprobada.');

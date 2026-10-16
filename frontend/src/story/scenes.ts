@@ -13,6 +13,7 @@ import { romanOf } from '../history/model';
 import type { FrameSpec } from './frames';
 import type { ResourcesPackage } from '../domain/resources';
 import { settlementsFor } from './layers';
+import { placeForScene, type PlacesPackage } from '../domain/places';
 
 /** Un acontecimiento de la escena: se puede enfocar (cámara al destino 6I si lo hay) y abrir su ficha. */
 export interface SceneEvent {
@@ -100,6 +101,8 @@ export interface Scene {
   correction: SceneCorrectionInfo | null;
   /** Escena excluida de la propuesta pública por 6L: no se muestra su desarrollo ni sus acontecimientos. */
   excluded: boolean;
+  /** Lugar histórico (7B-1) cuyo encuadre regional usa la escena; sus hipótesis, referencias y fuentes están en el catálogo de localizaciones. */
+  placeId?: string;
   /** Secuencia documental construida solo con las unidades disponibles en este paquete. */
   continuitySteps?: Array<{ sceneId: string; title: string; shortTitle: string; date: string; order: number }>;
 }
@@ -304,8 +307,23 @@ function withSettlementFrames(scenes: Scene[]): Scene[] {
   });
 }
 
-export function buildScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?: NarrativeGeoPackage, evPkg?: NarrativeEventsPackage, corr?: NarrativeCorrectionsPackage, resPkg?: ResourcesPackage): Scene[] {
-  const scenes = withSettlementFrames(buildBaseScenes(ed, narrative, geoPkg, evPkg, corr, resPkg));
+/**
+ * Encuadre regional de un lugar histórico (7B-1): la cámara muestra la REGIÓN documentada del catálogo de localizaciones. Es una ayuda de navegación:
+ * no dibuja un perímetro, no marca el sitio ni traza rutas. Las coordenadas del encuadre salen del catálogo, nunca del código.
+ */
+function withPlaceFrames(scenes: Scene[], places?: PlacesPackage): Scene[] {
+  if (!places) return scenes;
+  return scenes.map((sc) => {
+    const pl = placeForScene(places, sc.id);
+    if (!pl?.view || sc.excluded) return sc;
+    const v = pl.view;
+    const frame: FrameSpec = { kind: 'point', pointId: pl.id, center: v.center, radiusDeg: v.radiusDeg, ring: false, placeLabel: v.title, sub: 'región documentada', clase: 'region_documentada', basis: v.note };
+    return { ...sc, frame, placeId: pl.id, place: { label: pl.title, note: v.note, noteShort: 'Región documentada: encuadre de navegación, sin límites históricos ni sitio.', framed: true } };
+  });
+}
+
+export function buildScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?: NarrativeGeoPackage, evPkg?: NarrativeEventsPackage, corr?: NarrativeCorrectionsPackage, resPkg?: ResourcesPackage, placesPkg?: PlacesPackage): Scene[] {
+  const scenes = withPlaceFrames(withSettlementFrames(buildBaseScenes(ed, narrative, geoPkg, evPkg, corr, resPkg)), placesPkg);
   for (const scene of scenes) {
     const group = scene.events.find(e => e.record.history?.continuity)?.record.history?.continuity?.group;
     if (!group) continue;

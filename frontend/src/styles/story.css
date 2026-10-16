@@ -109,12 +109,25 @@
 .sx-prov--census { stroke: #f3dc9a; stroke-width: 1.9; stroke-opacity: 0.95; }
 .sx .shape--census { fill-opacity: 0.88; }
 
-/* Localizaciones históricas (7A; sin datos por ahora): la clase decide el trazo. */
-.sx-places { pointer-events: none; }
+/* Localizaciones históricas (7A y 7B-1): la clase decide el trazo. Las referencias de HOY son círculos huecos de línea continua (parchment, sin dorado: no son el sitio);
+   las coordenadas propuestas, anillos discontinuos; las regiones, fichas de texto (nunca puntos ni polígonos). */
+.sx-places, .sx-place-river, .sx-place-river__label { pointer-events: none; }
+.sx-place__dot--ref { fill: rgb(7 17 29 / 0.75); stroke: rgb(236 225 196 / 0.92); stroke-width: 1.4; }
 .sx-place__dot--site { fill: var(--gold-hi); stroke: #07111d; stroke-width: 1; }
 .sx-place__dot--hyp { fill: none; stroke: var(--gold-hi); stroke-width: 1.5; stroke-dasharray: 3 2; }
 .sx-place[data-status="en_disputa"] .sx-place__dot--hyp { stroke-dasharray: 1 3; stroke-linecap: round; }
 .sx-place__unc { fill: rgb(230 196 119 / 0.08); stroke: rgb(230 196 119 / 0.55); stroke-width: 1; stroke-dasharray: 2 3; }
+.sx-place__label { font: 600 12.5px var(--font-ui); fill: rgb(236 225 196 / 0.95); paint-order: stroke; stroke: #07111d; stroke-width: 3.5px; stroke-linejoin: round; }
+.sx-place__sep { fill: rgb(236 225 196 / 0.45); }
+.sx-place__now { font: italic 500 12px var(--font-display); fill: rgb(236 225 196 / 0.72); }
+.sx-regiontag text { paint-order: stroke; stroke: #07111d; stroke-linejoin: round; }
+.sx-regiontag__title { font: italic 600 21px var(--font-display); letter-spacing: 0.04em; fill: #f2e6c4; stroke-width: 5px; }
+.sx-regiontag__sub { font: 500 10.5px var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; fill: rgb(236 225 196 / 0.72); stroke-width: 3.5px; }
+.sx-regiontag[data-compact] .sx-regiontag__title { font-size: 17px; stroke-width: 4px; }
+.sx-regiontag[data-compact] .sx-regiontag__sub { font-size: 9px; letter-spacing: 0.06em; }
+.sx-regiontag__ghost { font: italic 500 13.5px var(--font-display); letter-spacing: 0.06em; fill: rgb(236 225 196 / 0.48); stroke-width: 4px; }
+.sx-place-river { fill: none; stroke: rgb(168 205 224); stroke-opacity: 0.7; stroke-width: 2.2; stroke-dasharray: 7 4; stroke-linecap: round; stroke-linejoin: round; }
+.sx-place-river__label { font: italic 500 13px var(--font-display); letter-spacing: 0.08em; fill: rgb(190 220 235 / 0.9); paint-order: stroke; stroke: #07111d; stroke-width: 4px; stroke-linejoin: round; }
 
 /* Ciudades de referencia (ubicación de la ciudad ACTUAL) */
 .sx-settlements { pointer-events: none; }
@@ -361,6 +374,8 @@
 .sx-sw--prov { height: 0; border-top: 2px solid rgb(240 222 170 / 0.9); transform: translateY(-2px); }
 .sx-sw--ref[data-tone="faint"] { background: #17303d; border: 1px dashed rgb(236 225 196 / 0.4); }
 .sx-sw--base { height: 0; border-top: 2px solid rgb(126 168 190 / 0.8); transform: translateY(-2px); }
+.sx-sw--region { height: 12px; border: 1px dotted rgb(236 225 196 / 0.55); border-radius: 6px; }
+.sx-sw--placeref { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid rgb(236 225 196 / 0.9); margin-inline: 6px; }
 .sx-sw--hist { border: 1px dashed rgb(217 138 85 / 0.9); }
 .sx-sw--ind { border: 1px dotted rgb(194 165 111 / 0.85); }
 .sx-sw--areas { height: 12px; background: radial-gradient(ellipse at 50% 50%, rgb(194 165 111 / 0.75), rgb(194 165 111 / 0.28) 55%, transparent 80%); }
