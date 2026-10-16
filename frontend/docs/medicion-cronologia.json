@@ -1,0 +1,206 @@
+{
+  "total": 40,
+  "failed": 0,
+  "results": [
+    {
+      "name": "1440×900: capítulos I–VI una sola vez y en orden (I Antes · II Fundar · III Revolución · IV Pactos · V Estado · VI Estatutos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: una sola línea (una lista, un grupo de selección) con 10 cortes censales y 13 hitos de Malvinas como tramos rotulados (Malvinas, IV Pactos, Censos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: ningún nombre cortado ni con puntos suspensivos (capítulos y rótulos de tramo)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1440×900: los 64 hitos muestran su año legible (cuatro dígitos o «Antes») y no se solapan; los rótulos tampoco; el nombre del capítulo no pisa los hitos",
+      "pass": true,
+      "detail": " · solapes 0/0/0"
+    },
+    {
+      "name": "1440×900: la línea se lee continua (sin huecos de más de 10 px entre segmentos) y la página no se desplaza horizontalmente",
+      "pass": true,
+      "detail": "huecos 0"
+    },
+    {
+      "name": "1440×900: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1100×700: capítulos I–VI una sola vez y en orden (I Antes · II Fundar · III Revolución · IV Pactos · V Estado · VI Estatutos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1100×700: una sola línea (una lista, un grupo de selección) con 10 cortes censales y 13 hitos de Malvinas como tramos rotulados (Malvinas, IV Pactos, Censos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1100×700: ningún nombre cortado ni con puntos suspensivos (capítulos y rótulos de tramo)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "1100×700: los 64 hitos muestran su año legible (cuatro dígitos o «Antes») y no se solapan; los rótulos tampoco; el nombre del capítulo no pisa los hitos",
+      "pass": true,
+      "detail": " · solapes 0/0/0"
+    },
+    {
+      "name": "1100×700: la línea se lee continua (sin huecos de más de 10 px entre segmentos) y la página no se desplaza horizontalmente",
+      "pass": true,
+      "detail": "huecos 0"
+    },
+    {
+      "name": "1100×700: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: capítulos I–VI una sola vez y en orden (I Antes · II Fundar · III Revolución · IV Pactos · V Estado · VI Estatutos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: una sola línea (una lista, un grupo de selección) con 10 cortes censales y 13 hitos de Malvinas como tramos rotulados (Malvinas, IV Pactos, Censos)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: ningún nombre cortado ni con puntos suspensivos (capítulos y rótulos de tramo)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "768×1024: los 64 hitos muestran su año legible (cuatro dígitos o «Antes») y no se solapan; los rótulos tampoco; el nombre del capítulo no pisa los hitos",
+      "pass": true,
+      "detail": " · solapes 0/0/0"
+    },
+    {
+      "name": "768×1024: la línea se lee continua (sin huecos de más de 10 px entre segmentos) y la página no se desplaza horizontalmente",
+      "pass": true,
+      "detail": "huecos 0"
+    },
+    {
+      "name": "768×1024: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "el corte censal activo está dentro del tramo «Censos» del capítulo en curso (misma línea; no es otra cronología)",
+      "pass": true,
+      "detail": "{\"run\":\"census\",\"seg\":\"cap-5\",\"cap\":\"Censos\"}"
+    },
+    {
+      "name": "al pasar el cursor por un hito se ve su nombre completo (fecha, título y posición) sobre la regla, dentro de la pantalla",
+      "pass": true,
+      "detail": "{\"text\":\"1552 · Ciudad del Barco III: volver hacia el Dulce (Escena 11 de 44)\",\"inView\":true}"
+    },
+    {
+      "name": "al salir el nombre desaparece",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "al enfocar con el teclado se ve el nombre del hito",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "las flechas avanzan hito a hito en el orden de la línea (1895 → 1914) y la URL se sincroniza",
+      "pass": true,
+      "detail": "{\"hash\":\"#p=corte-1914\",\"cur\":\"rail-corte-1914\"}"
+    },
+    {
+      "name": "axe cronología escritorio",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "elegir cada capítulo de la regla activa su segmento, en orden (cap-1 … cap-6)",
+      "pass": true,
+      "detail": "cap-1,cap-2,cap-3,cap-4,cap-5,cap-6"
+    },
+    {
+      "name": "escritorio: consola sin errores tras recorrer la regla",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: capítulos I–VI una vez y en orden; ningún nombre cortado ni abreviado a la fuerza; años legibles en los 64 hitos",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "name": "móvil 390×844: la página no se desplaza horizontalmente (solo la regla) y la regla cabe en pantalla",
+      "pass": true,
+      "detail": "{\"l\":0,\"t\":723,\"r\":390,\"b\":844,\"w\":390,\"h\":121}"
+    },
+    {
+      "name": "móvil 390×844: el hito activo queda a la vista y el capítulo en curso mantiene su nombre completo visible (VI Estatutos)",
+      "pass": true,
+      "detail": "{\"head\":\"VI Estatutos\",\"headIn\":true,\"actIn\":true}"
+    },
+    {
+      "name": "móvil 390×844: al desplazar la regla el nombre del capítulo acompaña a su tramo (no queda fuera de la vista)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: al tocar un hito se activa y su nombre completo queda visible (en la regla y en la escena)",
+      "pass": true,
+      "detail": "{\"hash\":\"#p=corte-1914\",\"tip\":\"1914 · Divisiones censales de 1914, reconstruidas retrospectivamente (Estación censal)\",\"title\":\"Corte censal 1914 Saltar al mapa\\nSaltar a la línea de tiempo\\nLímites\\nExplorar sin narraci"
+    },
+    {
+      "name": "axe cronología móvil",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640: capítulos I–VI una vez y en orden; ningún nombre cortado ni abreviado a la fuerza; años legibles en los 64 hitos",
+      "pass": true,
+      "detail": " "
+    },
+    {
+      "name": "móvil 320×640: la página no se desplaza horizontalmente (solo la regla) y la regla cabe en pantalla",
+      "pass": true,
+      "detail": "{\"l\":0,\"t\":519,\"r\":320,\"b\":640,\"w\":320,\"h\":121}"
+    },
+    {
+      "name": "móvil 320×640: el hito activo queda a la vista y el capítulo en curso mantiene su nombre completo visible (VI Estatutos)",
+      "pass": true,
+      "detail": "{\"head\":\"VI Estatutos\",\"headIn\":true,\"actIn\":true}"
+    },
+    {
+      "name": "móvil 320×640: al desplazar la regla el nombre del capítulo acompaña a su tramo (no queda fuera de la vista)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640: al tocar un hito se activa y su nombre completo queda visible (en la regla y en la escena)",
+      "pass": true,
+      "detail": "{\"hash\":\"#p=corte-1914\",\"tip\":\"1914 · Divisiones censales de 1914, reconstruidas retrospectivamente (Estación censal)\",\"title\":\"Corte censal 1914 Saltar al mapa\\nSaltar a la línea de tiempo\\nLímites\\nExplorar sin narraci"
+    },
+    {
+      "name": "móvil 320×640: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Malvinas: su paso activo está en el tramo «Malvinas» del capítulo en curso (la regla no lo trata como otro mapa ni otra cronología)",
+      "pass": true,
+      "detail": "{\"cap\":\"Malvinas\",\"seg\":\"Revolución\"}"
+    }
+  ]
+}

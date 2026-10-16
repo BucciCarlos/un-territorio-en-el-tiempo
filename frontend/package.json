@@ -44,7 +44,8 @@
     "geobase:check": "node scripts/check-geo-base.mjs",
     "lugares": "node scripts/build-places.mjs",
     "lugares:check": "node scripts/build-places.mjs --check",
-    "e2e:fase7b1": "node scripts/e2e-fase7b1.mjs"
+    "e2e:fase7b1": "node scripts/e2e-fase7b1.mjs",
+    "e2e:cronologia": "node scripts/e2e-cronologia.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

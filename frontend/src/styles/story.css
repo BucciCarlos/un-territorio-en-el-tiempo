@@ -434,7 +434,7 @@
   background: linear-gradient(0deg, rgb(4 9 16 / 0.94) 55%, transparent);
 }
 .sx-rail__bar { display: none; }
-.sx-rail__list { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.sx-rail__list { display: flex; align-items: flex-start; gap: 6px; margin: 0; padding: 0; list-style: none; width: 100%; min-width: max-content; }
 .sx-seg { position: relative; flex: 1 1 0; min-width: 0; padding-top: 2px; --fill: 0; }
 .sx-seg::before, .sx-seg::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; }
 .sx-seg::before { background: rgb(236 225 196 / 0.18); }
@@ -442,26 +442,43 @@
 .sx-seg[data-active="true"]::before { background: rgb(236 225 196 / 0.4); }
 .sx-seg[data-active="true"]::before, .sx-seg[data-active="true"]::after { height: 3px; }
 .sx-seg__head {
-  display: flex; align-items: baseline; gap: 0.5rem; width: 100%; min-width: 32px; min-height: 40px; padding: 6px 2px 2px; cursor: pointer; text-align: left;
+  display: flex; align-items: baseline; gap: 0.5rem; width: 100%; min-width: 32px; min-height: 28px; padding: 4px 2px 0; cursor: pointer; text-align: left;
   color: var(--ink-soft); background: none; border: 0;
 }
+/* El nombre del capítulo acompaña al desplazamiento horizontal mientras su tramo sigue a la vista. */
+.sx-seg__head { position: sticky; left: 0; width: max-content; max-width: 100%; }
 .sx-seg__num { font: italic 600 1.2rem/1 var(--font-display); color: var(--tone); opacity: 0.8; }
-.sx-seg__label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 0.66rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.sx-seg__label { min-width: 0; white-space: nowrap; font: 500 0.66rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
 .sx-seg__head:hover .sx-seg__label, .sx-seg[data-active="true"] .sx-seg__label { color: var(--parch-hi); }
 .sx-seg[data-active="true"] .sx-seg__num, .sx-seg__head:hover .sx-seg__num { opacity: 1; }
-.sx-seg__ticks { display: flex; justify-content: space-around; overflow-x: auto; scrollbar-width: none; margin: 0; padding: 0; list-style: none; }
-.sx-seg__ticks li { flex: 1 1 0; display: flex; justify-content: center; }
+.sx-seg__ticks { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
+/* Tramos de la regla: los hitos del capítulo (sin rótulo), los cortes censales, el hilo de Malvinas y los hitos de otro capítulo, cada uno con su rótulo completo encima. */
+.sx-run { flex: 1 1 0; display: flex; flex-direction: column; min-width: 0; }
+.sx-run > ol { display: flex; justify-content: space-around; margin: 0; padding: 0; list-style: none; }
+.sx-run > ol > li { flex: 1 1 0; display: flex; justify-content: center; }
+.sx-run__cap { height: 15px; margin: 0 2px; font: 500 0.56rem/15px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; text-align: center; white-space: nowrap; color: var(--tone); }
+.sx-run:not([data-run="main"]) .sx-run__cap { border-bottom: 1px solid color-mix(in srgb, var(--tone) 55%, transparent); }
+.sx-run[data-run="thread"] .sx-run__cap { border-bottom-style: dashed; }
+.sx-run[data-run="census"] .sx-run__cap::before { content: "◷ "; }
+.sx-rail__tip { position: fixed; z-index: 30; transform: translateX(-50%); padding: 0.3rem 0.65rem; background: rgb(5 11 21 / 0.97); border: 1px solid rgb(236 225 196 / 0.32); border-radius: 4px; color: var(--parch-hi); font: 500 0.78rem/1.3 var(--font-ui); text-align: center; pointer-events: none; box-shadow: 0 4px 18px rgb(0 0 0 / 0.5); }
 .sx-tick { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 44px; min-height: 44px; padding: 6px 4px 2px; cursor: pointer; background: none; border: 0; color: var(--ink-soft); }
 .sx-tick__mark { display: block; width: 9px; height: 9px; transform: rotate(45deg); background: var(--night-1); border: 1.5px solid var(--tone); transition: transform 0.3s, background 0.3s, box-shadow 0.3s; }
 .sx-tick__year { font: 500 0.72rem var(--font-mono); letter-spacing: 0.04em; }
 .sx-tick:hover .sx-tick__mark { background: var(--tone); }
-.sx-tick[data-nested="true"] { min-width: 34px; }
 .sx-tick[data-nested="true"] .sx-tick__mark { width: 7px; height: 7px; border-style: dashed; }
-.sx-tick[data-nested="true"]:not([data-active="true"]) .sx-tick__year { display: none; }
+.sx-tick[data-entry-kind="census"] .sx-tick__mark { border-radius: 50%; transform: none; }
+.sx-tick[data-entry-kind="census"][data-active="true"] .sx-tick__mark { transform: scale(1.6); }
 .sx-tick[data-active="true"] { color: var(--parch-hi); }
 .sx-tick[data-active="true"] .sx-tick__mark { transform: rotate(45deg) scale(1.5); background: var(--tone); box-shadow: 0 0 14px var(--tone); }
 .sx-tick[data-active="true"] .sx-tick__year { font-weight: 700; }
 .sx-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.sx-run[data-tone="1"] { --tone: #9cc2a6; }
+.sx-run[data-tone="2"] { --tone: #e0a56a; }
+.sx-run[data-tone="3"] { --tone: #7cc0da; }
+.sx-run[data-tone="4"] { --tone: #e2bd62; }
+.sx-run[data-tone="5"] { --tone: #b9c7ce; }
+.sx-run[data-tone="6"] { --tone: #c2a6dc; }
+.sx-run[data-tone="7"] { --tone: #efe3c2; }
 .sx-seg[data-kind="thread"] .sx-seg__num { font-style: normal; }
 .sx-seg[data-kind="thread"]::before { background: repeating-linear-gradient(90deg, rgb(236 225 196 / 0.4) 0 6px, transparent 6px 10px); }
 
@@ -518,11 +535,7 @@
 .sx[data-wide="false"] .sx-cover__lead { font-size: 0.95rem; }
 .sx[data-wide="false"] .sx-cover__fine { display: none; }
 .sx[data-wide="false"] .sx-rail { padding: 10px 12px 22px; }
-.sx[data-wide="false"] .sx-rail__list { gap: 4px; }
-.sx[data-wide="false"] .sx-seg:not([data-active="true"]) .sx-seg__label,
 .sx[data-wide="false"] .sx-seg:not([data-active="true"]) .sx-seg__ticks { display: none; }
-.sx[data-wide="false"] .sx-seg { flex-grow: 1 !important; }
-.sx[data-wide="false"] .sx-seg[data-active="true"] { flex-grow: 8 !important; }
 .sx[data-wide="false"] .sx-attr { left: 12px; right: 12px; font-size: 0.6rem; }
 .sx[data-wide="false"] .sx-drawer { top: auto; left: 0; right: 0; bottom: var(--rail-h); width: auto; height: min(58dvh, calc(100dvh - var(--top-h) - var(--rail-h) - 80px)); transform: translateY(105%); border-left: 0; border-top: 1px solid var(--gold); border-radius: 14px 14px 0 0; box-shadow: 0 -10px 40px rgb(0 0 0 / 0.5); }
 .sx[data-wide="false"] .sx-drawer[data-open="true"] { transform: none; }
@@ -558,7 +571,7 @@
   .sx-hud__nav { margin-top: 0.8rem; }
   .sx-hud__kicker { margin-bottom: 0.25rem; }
   .sx-rail { padding: 10px var(--pad) 22px; }
-  .sx-seg__head { min-height: 34px; padding-top: 4px; }
+  .sx-seg__head { min-height: 28px; padding-top: 4px; }
   .sx-tick { min-height: 40px; padding-top: 2px; }
 }
 
@@ -715,7 +728,6 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 .doc-viewer__cap { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--ink-soft); }
 
 /* 6Q-B: adaptación funcional del censo al mismo escenario, sin rediseño de controles. */
-.sx-rail__list { min-width: 2200px; }
 .sx[data-exploring="true"] .sx-hud, .sx[data-exploring="true"] .sx-cover { display: none; }
 .sx-census-indicator { display: grid; gap: 6px; margin-top: 12px; font-size: .9rem; }
 .sx-census-indicator select { width: 100%; background: #11232c; color: #f4ecd9; border: 1px solid #8d9c9e; padding: 8px; border-radius: 4px; }

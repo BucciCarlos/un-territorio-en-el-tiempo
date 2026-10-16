@@ -38,6 +38,7 @@ npm run geobase:check  # base geográfica física de Sudamérica (7A, Natural Ea
 npm run e2e:fase7a  # E2E de la base geográfica continua (escenas, rendimiento, móvil, compilación pública sintética)
 npm run lugares     # regenera public/data/localizaciones desde content/localizaciones.base.json (7B-1: Ciudad del Barco y Santiago); lugares:check verifica
 npm run e2e:fase7b1  # E2E de Ciudad del Barco sobre el mapa único (encuadres regionales, vuelo, interacciones, móvil, compilación pública sintética)
+npm run e2e:cronologia  # E2E de la cronología inferior continua (capítulos I–VI, tramos de censos y Malvinas, años y nombres completos, móvil)
 npm run editorial   # regenera public/data/editorial desde research/contenido-editorial (4C, solo lectura); editorial:check verifica
 ```
 
