@@ -1,0 +1,357 @@
+{
+  "fase": "7P-A",
+  "fecha": "2026-10-16",
+  "baseCommit": "166c52f6ba8a563c3d25cbafa43c11e898f97418",
+  "remotoVerificado": "git@github.com:BucciCarlos/un-territorio-en-el-tiempo.git",
+  "archivosConsultados": [
+    {
+      "ruta": "data/LICENCIAS.md",
+      "bytes": 4908,
+      "sha256": "606724a5c7c7449ae0746a9ef8e96631ce84029104e723136e783a86d5b1b25d",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/FRONTEND-FASE6P.md",
+      "bytes": 18570,
+      "sha256": "ab61be8245f0e0fc67599293d7837ec1fff2d2887796e0f28a6b032eb509112a",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/FRONTEND-FASE7A.md",
+      "bytes": 27250,
+      "sha256": "c196011b6edd2e2f47751ffaf8b5dfcd70ce1ea9231dcc5196677270601d1631",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/FRONTEND-FASE7B-1.md",
+      "bytes": 22782,
+      "sha256": "f0a7effa7881c726c3e8991311a27d60f09cd48b6936c6ab27e1a06e7b813a69",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/content/aprobaciones.json",
+      "bytes": 639,
+      "sha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/content/base-geografica.fuentes.json",
+      "bytes": 8019,
+      "sha256": "833ea180e37452a5e9bdfe3a1c289622744cb7d5f157fb30a8d008f02d19db22",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/content/localizaciones.base.json",
+      "bytes": 44652,
+      "sha256": "66f4f2bb94e1bae963bb69dbaf21bc6ce3ea995d5920048e7df3718de70f2fa3",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/docs/medicion-fase7a.json",
+      "bytes": 19786,
+      "sha256": "e9b75d8d39b6783fa232aaa277f0bd8bc243e1e0291f1b1c37f2a94f73f124bc",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/docs/medicion-fase7b1.json",
+      "bytes": 14292,
+      "sha256": "b4fe63b96384d778a2877c599e27c72094fa8d262fcce9005ec1729b7e5b1d26",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/docs/revision/unidades.csv",
+      "bytes": 94322,
+      "sha256": "af8b195344de86e24670ea55e5bdb28fc6376e51ee4ff852e7e8a8731860381e",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/docs/revision/unidades.json",
+      "bytes": 187023,
+      "sha256": "b065a5dc86565fa989b180f5b259f26aa0fa8e7dc7c8628f78e27bf84d5772d4",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/package-lock.json",
+      "bytes": 143522,
+      "sha256": "3e730c9ef6bb5ef944c390abc78e6a8d784d69e2118470133fad854f4094c235",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/package.json",
+      "bytes": 3190,
+      "sha256": "a96eec42b55c57c94e14b4f17332ebc1459d30d14009cd5798fa6af4ffbc5c70",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/census/SYNC.json",
+      "bytes": 5447,
+      "sha256": "6e01debfcee71d15c0080d31cf3ea85ae68955c2807bbdb65181b84293fd5bdd",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/census/integrity.json",
+      "bytes": 8434,
+      "sha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/census/viewer-metadata.json",
+      "bytes": 28366,
+      "sha256": "93933b123fe533a098fd499f945cce054779eb5ef9263a0f8c4743b0b5e5d5ca",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/README.json",
+      "bytes": 623,
+      "sha256": "75b4b82e8ae594a84feed2fcc5ab20a4c5508678f5e4541c9fdb74c7df24be60",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/events.json",
+      "bytes": 59233,
+      "sha256": "e327fbe88569c54178bdb612209df7b35ce3a483b62564c9487a4107166d1e0a",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/excluded.json",
+      "bytes": 3280,
+      "sha256": "bd1b543257d5bc5e16fede944eb63d04cc913b549971d8708dbaecc5c78da45c",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/periods.json",
+      "bytes": 9437,
+      "sha256": "b86191d2b7b26c4c9a59706f7211046b5787726e3e24cf6c97a78c7714b3e1d8",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/sources.json",
+      "bytes": 18917,
+      "sha256": "e35ec59819e6f5374df30a07f1c2080a0c78012591bc62ef10ab3d098df303b4",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/editorial/threads.json",
+      "bytes": 3203,
+      "sha256": "79d051b76fdce3138226791b3328616d91ccd22e5b5ef8996dcc4ef12fe54b8f",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/events.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/README.md",
+      "bytes": 810,
+      "sha256": "35327f458747f8281f5ab1d6a5575fcd228c8d0194a7bf3a2fd306bb81e71faa",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/base/base-fisica-sudamerica.json",
+      "bytes": 403784,
+      "sha256": "f0334daab6c71452ad8e8324bc6e5841b455a7af1d27077215472f40360e9ba0",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1869.geojson",
+      "bytes": 699502,
+      "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1895.geojson",
+      "bytes": 859090,
+      "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1914.geojson",
+      "bytes": 889685,
+      "sha256": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1947.geojson",
+      "bytes": 1113274,
+      "sha256": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1960.geojson",
+      "bytes": 1130293,
+      "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1970.geojson",
+      "bytes": 1131388,
+      "sha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1980.geojson",
+      "bytes": 1140084,
+      "sha256": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/1991.geojson",
+      "bytes": 1144194,
+      "sha256": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/2001.geojson",
+      "bytes": 1151460,
+      "sha256": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/censos/2010.geojson",
+      "bytes": 1149316,
+      "sha256": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/geo/referencia/limites-provinciales-actuales.json",
+      "bytes": 71606,
+      "sha256": "17ad2a990a5f2a3cbf9601abc360dfc8870d2429f72746cb36b999d6f51551fd",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/layers.json",
+      "bytes": 31143,
+      "sha256": "070050efa85b9bb525465602db64c2de2d96a1032de6fab5c244d552ddc11442",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/localizaciones/catalogo.json",
+      "bytes": 44648,
+      "sha256": "f759af739792cb93f2b604ce8e3052ab3e39a26a805995eda1a45afd37fe5af0",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/manifest.json",
+      "bytes": 2414,
+      "sha256": "722633c5597c3d88327fc56fbcb98ca15907caeb311aeda328e54d6c18bd70e6",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/narrative/areas-originarias.json",
+      "bytes": 7885,
+      "sha256": "2acedc5940275c8ca1c873471a133017fac720f7f06f9db2ce253cbb5177e678",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/narrative/camara.json",
+      "bytes": 63347,
+      "sha256": "886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/narrative/correcciones.json",
+      "bytes": 54452,
+      "sha256": "39d62942fe1ad9d37433e4abea9abbc6455fea23c7c5ed39b82ea6f9e270c866",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/narrative/eventos.json",
+      "bytes": 489688,
+      "sha256": "5a3b985f6dbe6f4b7ae6d42a0676cbbc7688958324618e43959563ef0bce413d",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/narrative/story.json",
+      "bytes": 128720,
+      "sha256": "69bbb510567253e270d1c1bc152c3f2e031d67ffdccce8117f815297f281847e",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/periods.json",
+      "bytes": 30332,
+      "sha256": "29d94b18027bb6158d60a04d166f03620b0a2005e7fe95a859aedc601106051c",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/recursos/catalogo.json",
+      "bytes": 7558,
+      "sha256": "44c72c3e680462c257c477865395099aec01d5c971abfdd87d44562fbc98eb41",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/recursos/colton-1855.jpg",
+      "bytes": 3865168,
+      "sha256": "4bd6b7b7651e54d1c1843115823f4536d156f0e4d0ca17216325a24e5a664c0f",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/regions.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/public/data/sources.json",
+      "bytes": 3353,
+      "sha256": "6e8879c2cc9ae99e77aebb308132b30181cfd90e5dc936986367a07e5dabedea",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/scripts/inspect-public.mjs",
+      "bytes": 4435,
+      "sha256": "c19b07a8a0ffa587fd9cf5d405a95351a73bb65ef6211da1cfc75756e4dea565",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/scripts/lib/publication.mjs",
+      "bytes": 41706,
+      "sha256": "39bb4b7946193e07460f48aab9d0223aeed5d4388334d36c26aacbc5436c6969",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "frontend/scripts/publish.mjs",
+      "bytes": 4848,
+      "sha256": "439e2b19241c8fdcaf65ab763cdbda80a3764cf46731a8e4e871eb1e5dbf5214",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "research/ampliacion-concurso/6I-georreferenciacion/recursos/manifest.json",
+      "bytes": 4453,
+      "sha256": "31a9aebe3d89542279342883317726e38288836623f04ac2cde23d87ff8d1129",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "research/muestras/bases/bases2026.pdf",
+      "bytes": 371892,
+      "sha256": "3ba2a8c0c41e15d3e6e74c1d1ccea511f19cdd9bedaaba691acb2e266c910540",
+      "procedencia": "commit auditado 166c52f"
+    },
+    {
+      "ruta": "research/muestras/bases/bases2026.txt",
+      "bytes": 31203,
+      "sha256": "b13c64be3f9513ac58da0e8b2a05e46b3f892d431e459b344b0afab90c13e816",
+      "procedencia": "commit auditado 166c52f"
+    }
+  ],
+  "informesWorktreesIndependientes": [
+    {
+      "rutaLectura": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-7b2-datos/research/fase-7b2-datos/INFORME-7B-2A.md",
+      "rama": "fase-7b2-datos",
+      "commit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+      "sha256": "d9a9ea68872f0b7bfdd418a26a9557dc5c00d190b1fbc4e4533ef3886dbde250",
+      "bytes": 16832,
+      "uso": "Solo informe y contexto; sin fusionar rama ni copiar su dataset."
+    },
+    {
+      "rutaLectura": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-7c-piloto/research/fase-7c-piloto/INFORME-7C-P.md",
+      "rama": "fase-7c-piloto",
+      "commit": "ccde8437d760adf05da4d3bc900f7edf3f9a6fa9",
+      "sha256": "500df9a3b49a3f0ba7878ceade05d4a1cacb38bb1322618ec4033d032caf0e3f",
+      "bytes": 20265,
+      "uso": "Solo informe y contexto; sin fusionar rama ni copiar su dataset."
+    }
+  ],
+  "restricciones": "No se abrieron originales ANIDA/IPUMS/INDEC 2022 ni datasets arqueológicos sensibles. No se alteraron validadores, estados editoriales o ledger."
+}

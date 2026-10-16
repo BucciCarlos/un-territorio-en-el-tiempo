@@ -1,3 +1,4 @@
+import { syntheticReview } from './publicationFixture';
 /**
  * Fase 7B-1 — Ciudad del Barco sobre el mapa único.
  * Cubre en jsdom el contrato de localizaciones (sin coordenadas coloniales), el encuadre regional de las cuatro escenas dentro del MISMO SVG,
@@ -17,7 +18,7 @@ import { distanceMeters, placeForScene, placeGlyphs, placeTags, validatePlaces, 
 import { validatePublicBundle } from '../src/domain/validatePublic';
 import { buildScenes } from '../src/story/scenes';
 import { layoutPlaces } from '../src/story/placesLayout';
-import { REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, loadReview, scanLeaks, type Ledger } from '../scripts/lib/publication.mjs';
+import { REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, scanLeaks, type Ledger } from '../scripts/lib/publication.mjs';
 import { DATA_DIR, diskFetch, loadRealData, memoryFetch, readJSON } from './helpers';
 
 const ROOT = resolve(__dirname, '..');
@@ -589,7 +590,7 @@ describe('7B-1 · la disposición de rótulos evita controles, marcadores y fich
 /* ───────────────────────── 7. Revisión local y publicación (6P) ───────────────────────── */
 
 describe('7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública', () => {
-  const review = loadReview(defaultPaths(ROOT).data);
+  const review = syntheticReview(defaultPaths(ROOT).data);
   const inv = buildInventory(review);
   const approve = (i: typeof inv, id: string) => {
     const u = i.byId.get(id)!;
@@ -599,7 +600,9 @@ describe('7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compi
   /** Revisión con la fuente interna R2 sustituida por una fuente pública (solo para la prueba): permite aprobar los lugares de forma sintética. */
   const reviewPublicSource = () => {
     const r = { ...review, places: clone(review.places) } as typeof review;
-    r.places.sources['r2-auditoria'] = { cita: 'Fuente pública de prueba', url: 'https://example.org/fuente', licencia: 'CC BY 4.0' };
+    for (const [id, source] of Object.entries(r.places.sources) as [string, any][]) {
+      if (!source.url) r.places.sources[id] = { cita: 'Fuente sintética de prueba', url: `https://example.org/synthetic/${id}`, licencia: 'CC BY 4.0' };
+    }
     return r;
   };
 

@@ -1,0 +1,324 @@
+{
+  "fase": "7P-A",
+  "baseCommit": "166c52f6ba8a563c3d25cbafa43c11e898f97418",
+  "fechaConsulta": "2026-10-16",
+  "soloDiagnostico": true,
+  "publicable": false,
+  "totalUnidades": 282,
+  "porTipo": {
+    "scene": {
+      "total": 54,
+      "aprobadas": 0,
+      "excluidas": 1,
+      "conProblemas": 0,
+      "conReconocimientos": 30
+    },
+    "event": {
+      "total": 144,
+      "aprobadas": 0,
+      "excluidas": 5,
+      "conProblemas": 21,
+      "conReconocimientos": 25
+    },
+    "child": {
+      "total": 7,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 6
+    },
+    "symbol": {
+      "total": 3,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 0
+    },
+    "cultural": {
+      "total": 3,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 0
+    },
+    "paragraph": {
+      "total": 26,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 6,
+      "conReconocimientos": 22
+    },
+    "point": {
+      "total": 36,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 0
+    },
+    "resource": {
+      "total": 2,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 0
+    },
+    "place": {
+      "total": 4,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 4,
+      "conReconocimientos": 4
+    },
+    "component": {
+      "total": 3,
+      "aprobadas": 0,
+      "excluidas": 0,
+      "conProblemas": 0,
+      "conReconocimientos": 0
+    }
+  },
+  "aprobadas": 0,
+  "excluidas": 6,
+  "conDefectosDeContenido": 31,
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "bloqueosReales": [
+    "El registro de aprobaciones está vacío: el autor no aprobó ninguna unidad.",
+    "Falta: Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse).",
+    "Falta: aprobar al menos una escena (unidad «scene:<id>»), con sus alcances completos y los reconocimientos que pida.",
+    "Falta: la «declaracionPublica» del autor (el texto de alcance que acompaña a la compilación pública)."
+  ],
+  "minimos": [
+    {
+      "id": "component:censos",
+      "text": "Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse)."
+    }
+  ],
+  "alcancesPorTipo": {
+    "scene": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "event": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "child": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "symbol": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "cultural": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "paragraph": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "point": [
+      "geografico",
+      "derechos",
+      "publicacion"
+    ],
+    "resource": [
+      "editorial",
+      "historico",
+      "derechos",
+      "publicacion"
+    ],
+    "component": [
+      "geografico",
+      "derechos",
+      "publicacion"
+    ],
+    "place": [
+      "geografico",
+      "historico",
+      "derechos",
+      "publicacion"
+    ]
+  },
+  "archivosNuncaPublicos": [
+    "narrative/areas-originarias.json",
+    "narrative/correcciones.json",
+    "editorial/README.json"
+  ],
+  "conteos": {
+    "archivosPaquete": 36,
+    "fuentesInventariadasConNamespace": 222,
+    "fuentesNarrativas": 170,
+    "fuentesEditoriales": 15,
+    "fuentesGenerales": 4,
+    "fuentesLugares": 13,
+    "recursosFisicos": 5,
+    "manifiestoCoordenadas": 13
+  },
+  "decisiones6I": {
+    "total": 36,
+    "reconocimientosCapturados": 30,
+    "globalesSinUnidad": [
+      {
+        "id": "REV-csv6c",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      },
+      {
+        "id": "REV-licencias",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      },
+      {
+        "id": "REV-gates",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      },
+      {
+        "id": "REV-cartografia",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      },
+      {
+        "id": "REV-fuentes6d",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      },
+      {
+        "id": "REV-sinfuentecoordenada",
+        "escena": "global",
+        "estado": "pendiente",
+        "bloqueaPublicacion": true
+      }
+    ]
+  },
+  "hallazgoComponentes": {
+    "fuentesInternas": [
+      "informe-fase1-periodos",
+      "informe-fase2b-recomendacion"
+    ],
+    "problemasDetectadosPor6P": [],
+    "resultadoDetectorAislado": [],
+    "interpretacion": "Excepción reproducida con ledger real vacío; no se generó ni publicó un paquete. Revisión técnica y documental necesaria antes de aprobar component:censos."
+  },
+  "comprobaciones": [
+    {
+      "id": 1,
+      "nombre": "Manifiesto de revisión y ledger real sin decisiones nuevas",
+      "resultado": "correcto"
+    },
+    {
+      "id": 2,
+      "nombre": "Compuerta real bloqueada y mínimos explícitos",
+      "resultado": "correcto"
+    },
+    {
+      "id": 3,
+      "nombre": "Identificadores y hashes canónicos de las 282 unidades",
+      "resultado": "correcto"
+    },
+    {
+      "id": 4,
+      "nombre": "Inventario guardado de revisión coincide por ID y hash efectivo",
+      "resultado": "correcto"
+    },
+    {
+      "id": 5,
+      "nombre": "Dependencias estrictas existentes y grafo sin ciclos",
+      "resultado": "correcto"
+    },
+    {
+      "id": 6,
+      "nombre": "Hijos y localizaciones conservan sus dependencias individuales",
+      "resultado": "correcto"
+    },
+    {
+      "id": 7,
+      "nombre": "Seis exclusiones vigentes permanecen fuera",
+      "resultado": "correcto"
+    },
+    {
+      "id": 8,
+      "nombre": "31 unidades conservan defectos: 21 eventos, seis párrafos, cuatro lugares",
+      "resultado": "correcto"
+    },
+    {
+      "id": 9,
+      "nombre": "Referencias inventariadas existen sin rellenar fichas ausentes",
+      "resultado": "correcto"
+    },
+    {
+      "id": 10,
+      "nombre": "Doce copias declaradas en SYNC coinciden por bytes y SHA-256",
+      "resultado": "correcto"
+    },
+    {
+      "id": 11,
+      "nombre": "Diez cortes y 4770 entidades, sin variables de población",
+      "resultado": "correcto"
+    },
+    {
+      "id": 12,
+      "nombre": "Hash de cada archivo de los tres componentes coincide",
+      "resultado": "correcto"
+    },
+    {
+      "id": 13,
+      "nombre": "Facsímil Colton coincide con el archivo individual y sus bytes",
+      "resultado": "correcto"
+    },
+    {
+      "id": 14,
+      "nombre": "Base física y registro coinciden en fuente, derechos y proceso",
+      "resultado": "correcto"
+    },
+    {
+      "id": 15,
+      "nombre": "Catálogo de lugares coincide con la serialización del generador existente",
+      "resultado": "correcto"
+    },
+    {
+      "id": 16,
+      "nombre": "Hipótesis de lugares sin coordenadas coloniales inventadas",
+      "resultado": "correcto"
+    },
+    {
+      "id": 17,
+      "nombre": "Reproducción de excepción del detector en componente con fuentes internas",
+      "resultado": "correcto"
+    },
+    {
+      "id": 18,
+      "nombre": "Lectura JSON de todos los archivos públicos del paquete",
+      "resultado": "correcto"
+    },
+    {
+      "id": 19,
+      "nombre": "Conciliación de seis decisiones globales 6I sin unidad de aprobación",
+      "resultado": "correcto"
+    },
+    {
+      "id": 20,
+      "nombre": "Ledger idéntico después de todas las lecturas",
+      "resultado": "correcto"
+    }
+  ]
+}

@@ -15,13 +15,15 @@ import { App } from '../src/App';
 import { loadAtlasData } from '../src/data/loader';
 import { validatePublicBundle } from '../src/domain/validatePublic';
 import {
-  MIN_REQUIREMENTS, NEVER_PUBLIC_FILES, REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, hashOf, loadReview, parseLedger, scanLeaks,
+  MIN_REQUIREMENTS, NEVER_PUBLIC_FILES, REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, hashOf, parseLedger, scanLeaks,
   type Evaluation, type Inventory, type Ledger, type Review,
 } from '../scripts/lib/publication.mjs';
 import { memoryFetch } from './helpers';
+import { syntheticReview as loadReview } from './publicationFixture';
 
 const ROOT = resolve(__dirname, '..');
 const paths = defaultPaths(ROOT);
+// Positivos aislados con metadatos ficticios; los negativos reales están en fase7pb.test.ts.
 const review: Review = loadReview(paths.data);
 const inv: Inventory = buildInventory(review);
 const BASE = 'http://test.local/data/';
@@ -181,7 +183,7 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
     const l = ledgerOf(['component:censos', 'scene:s02']);
     delete (l.aprobaciones[1] as any).reconoce;
     const ev = evaluate(inv, l);
-    expect(ev.rejected.find((r) => r.id === 'scene:s02')!.reason).toMatch(/falta reconocer expresamente: 6I:REV-s02/);
+    expect(ev.rejected.find((r) => r.id === 'scene:s02')!.reason).toMatch(/falta reconocer expresamente:.*6I:REV-s02/);
     expect(inv.byId.get('scene:s05')!.acks).toContain('6L:pendiente'); // un borrador pendiente exige reconocerlo
   });
 });

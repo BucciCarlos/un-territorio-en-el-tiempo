@@ -1,3 +1,4 @@
+import { syntheticReview } from './publicationFixture';
 /**
  * Fase 7A — base geográfica continua.
  * Cubre en jsdom lo que no necesita un navegador real (el E2E scripts/e2e-fase7a.mjs mide fluidez, móvil y consola): que la base física permanezca
@@ -14,7 +15,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from '../src/App';
 import { RIVER_TIERS, validateGeoBase, type GeoBase } from '../src/domain/geoBase';
 import {
-  REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, loadReview, scanLeaks,
+  REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, scanLeaks,
   type Inventory, type Ledger, type Review,
 } from '../scripts/lib/publication.mjs';
 import { DATA_DIR, diskFetch, memoryFetch, readJSON } from './helpers';
@@ -395,7 +396,7 @@ describe('7A · las fuentes nuevas mantienen su trazabilidad', () => {
 /* ───────────────────────── 8. Restricciones editoriales (6P) ───────────────────────── */
 
 describe('7A · las restricciones editoriales de 6P permanecen intactas', () => {
-  const review: Review = loadReview(defaultPaths(ROOT).data);
+  const review: Review = syntheticReview(defaultPaths(ROOT).data);
   const inv: Inventory = buildInventory(review);
   const approve = (id: string) => {
     const u = inv.byId.get(id)!;
@@ -445,7 +446,7 @@ describe('7A · las restricciones editoriales de 6P permanecen intactas', () => 
     const ev = evaluate(inv, led);
     expect(ev.ok).toBe(true);
     const out = compose(review, inv, ev, led, { generatedOn: '2026-10-20' });
-    expect(createHash('sha256').update(out.files.get(baseFile)!).digest('hex')).toBe(createHash('sha256').update(readFileSync(resolve(DATA_DIR, baseFile))).digest('hex'));
+    expect(createHash('sha256').update(out.files.get(baseFile)!).digest('hex')).toBe(createHash('sha256').update(review.bytes.get(baseFile)!).digest('hex'));
     expect(JSON.parse(out.files.get('manifest.json')!.toString()).files.geoBase).toBe(baseFile);
     expect(scanLeaks(out.files, inv, ev, review)).toEqual([]);
     const mem = memoryFetch(out.files);

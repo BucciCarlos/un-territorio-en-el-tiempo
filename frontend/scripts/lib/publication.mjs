@@ -19,6 +19,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { componentDependencies } from './publicationDependencies.mjs';
 
 export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -163,6 +164,11 @@ export function buildInventory(review) {
   const chapterOf = new Map(story.chapters.map((c) => [c.id, c]));
   const decisionsByScene = {};
   for (const d of camera?.decisiones ?? []) if (d.bloqueaPublicacion && d.estado === 'pendiente') (decisionsByScene[d.escena] ??= []).push(d.id);
+  // 6I: una decisión global gobierna cualquier escena que llegue a publicarse.
+  // No crea otra unidad ni aprueba la decisión: exige reconocimiento en la aprobación existente.
+  const globalIds = ['REV-csv6c', 'REV-licencias', 'REV-gates', 'REV-cartografia', 'REV-fuentes6d', 'REV-sinfuentecoordenada'];
+  const globalDecisions = (camera?.decisiones ?? []).filter((d) => d.escena === 'global');
+  const missingGlobals = globalIds.filter((id) => globalDecisions.filter((d) => d.id === id).length !== 1);
   for (const s of story.scenes) {
     const cor = corrections?.scenes?.[s.id];
     const grupo = cor?.grupo ?? null;
@@ -171,6 +177,7 @@ export function buildInventory(review) {
     const ch = chapterOf.get(s.chapterId);
     const content = {
       id: s.id,
+      globalDecisions6I: globalDecisions,
       kind: s.kind,
       chapter: { id: ch.id, order: ch.order, title: ch.title, period: ch.period },
       periodId: s.periodId,
@@ -190,9 +197,10 @@ export function buildInventory(review) {
     const u = unit(`scene:${s.id}`, 'scene', t?.title ?? s.title, content, { sceneId: s.id, chapterId: s.chapterId });
     if (grupo === 'C') u.denied = '6L la excluye de toda propuesta pública (grupo C): no existe una versión aprobable mientras persista su bloqueo.';
     if (grupo === 'B') u.acks.push('6L:pendiente');
-    for (const d of decisionsByScene[s.id] ?? []) u.acks.push(`6I:${d}`);
+    for (const d of [...globalDecisions.map((d) => d.id), ...(decisionsByScene[s.id] ?? [])]) u.acks.push(`6I:${d}`);
     if (grupo === 'B') u.warnings.push(`6L: borrador pendiente de revisión especializada — ${cor.problema ?? ''}`.trim());
     if (s.kind === 'nested' && s.parentSceneId) u.deps.push(`scene:${s.parentSceneId}`);
+    if (missingGlobals.length) u.problems.push(`decisiones globales 6I ausentes o repetidas: ${missingGlobals.join(', ')}`);
     add(u);
   }
 
@@ -269,6 +277,7 @@ export function buildInventory(review) {
     for (const [k, src] of Object.entries(sources)) {
       if (!src) u.problems.push(`fuente sin ficha en el catálogo de localizaciones: ${k}`);
       else if (!src.url && /trabajo interno/i.test(src.licencia)) u.problems.push(`cita una fuente interna («${k}»: ${src.cita.slice(0, 60)}…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica`);
+      else if (!String(src.url ?? '').trim()) u.problems.push(`fuente de localización sin documento público o ficha bibliográfica enlazada: ${k}`);
     }
     if (pl.hypotheses.some((h) => h.status === 'en_disputa')) u.acks.push('estado:en_disputa');
     if ((pl.pending ?? []).length) u.acks.push('pendiente:revision');
@@ -288,6 +297,11 @@ export function buildInventory(review) {
     add(u);
   }
 
+  for (const u of units.filter((u) => u.kind === 'component')) {
+    const check = componentDependencies(review, u, units, REVIEW_MARKERS);
+    u.problems.push(...check.problems);
+    u.deps.push(...check.deps);
+  }
   const byId = new Map(units.map((u) => [u.id, u]));
   return { units, byId };
 }
@@ -371,7 +385,12 @@ const APPROVED_REVIEW = { editorial: 'approved', historical: 'approved', rights:
  * `files`: Map ruta → Buffer. Rutas relativas a la carpeta de datos (`data/`).
  */
 export function compose(review, inventory, evaluation, ledger, opts = {}) {
-  const A = evaluation.approved;
+  // No se confía en un inventario/evaluación anteriores ni en un `ok` provisto por el llamador.
+  const current = buildInventory(review);
+  const checked = evaluate(current, ledger);
+  if (!evaluation.ok || !checked.ok || canonical([...evaluation.approved]) !== canonical([...checked.approved]) ||
+      canonical(inventory.units) !== canonical(current.units)) throw new Error('Publicación bloqueada: evaluación o dependencias no vigentes');
+  const A = checked.approved;
   const has = (id) => A.has(id);
   const files = new Map();
   const put = (rel, obj) => files.set(rel, Buffer.from(stable(obj)));
@@ -687,12 +706,26 @@ function tokensOf(u) {
 }
 
 /**
- * Busca fugas en los archivos generados (no en los componentes verbatim): ids o títulos de unidades no aprobadas, marcadores de revisión,
+ * Busca fugas en todos los archivos, incluidos los componentes verbatim: ids o títulos de unidades no aprobadas, marcadores de revisión,
  * archivos prohibidos y recursos sin aprobación. Devuelve la lista de problemas (vacía = limpio).
  */
 export function scanLeaks(files, inventory, evaluation, review) {
   const out = [];
-  const generated = [...files.entries()].filter(([rel]) => /\.(json|md|txt)$/i.test(rel) && !inventory.units.some((u) => u.componentFiles?.includes(rel)));
+  for (const u of inventory.units.filter((u) => u.kind === 'component')) {
+    for (const f of u.content.files) {
+      if (!files.has(f.path)) {
+        if (evaluation.approved.has(u.id)) out.push(`${f.path}: archivo aprobado ausente`);
+        continue;
+      }
+      if (!evaluation.approved.has(u.id)) out.push(`${f.path}: componente sin aprobación ${u.id}`);
+      if (sha256(files.get(f.path)) !== f.sha256) out.push(`${f.path}: hash distinto del aprobado`);
+    }
+    if (evaluation.approved.has(u.id)) {
+      out.push(...componentDependencies(review, u, inventory.units, REVIEW_MARKERS).problems.map((p) => `${u.id}: ${p}`));
+      for (const dep of u.deps) if (!evaluation.approved.has(dep)) out.push(`${u.id}: dependencia no aprobada ${dep}`);
+    }
+  }
+  const generated = [...files.entries()].filter(([rel]) => /\.(json|geojson|md|txt)$/i.test(rel));
   for (const rel of NEVER_PUBLIC_FILES) if (files.has(rel)) out.push(`archivo que nunca viaja a la compilación pública: ${rel}`);
   for (const rel of files.keys()) {
     if (/^(docs|research|content)\//.test(rel) || /\.(md|csv)$/i.test(rel) && rel !== 'geo/README.md') out.push(`archivo no permitido: ${rel}`);
@@ -705,11 +738,14 @@ export function scanLeaks(files, inventory, evaluation, review) {
   for (const [rel, txt] of textOf) {
     for (const re of REVIEW_MARKERS) if (re.test(txt)) out.push(`${rel}: marcador de contenido de revisión ${re}`);
   }
+  // Los componentes ya se verificaron por contenido, dependencias y hash exacto. La búsqueda
+  // de tokens narrativos se limita al contenido generado, evitando barrer millones de vértices.
+  const narrativeText = [...textOf].filter(([rel]) => !inventory.units.some((u) => u.componentFiles?.includes(rel)));
   for (const u of inventory.units) {
     if (u.kind === 'component' || evaluation.approved.has(u.id)) continue;
     for (const tok of tokensOf(u)) {
       // Un id corto («s11») también es sub-cadena de ids aprobados distintos; se busca como valor/clave JSON exacto
-      for (const [rel, txt] of textOf) if (typeof tok === 'string' ? txt.includes(tok) : tok.test(txt)) out.push(`${rel}: aparece «${typeof tok === 'string' ? tok : u.title}» de la unidad no aprobada ${u.id}`);
+      for (const [rel, txt] of narrativeText) if (typeof tok === 'string' ? txt.includes(tok) : tok.test(txt)) out.push(`${rel}: aparece «${typeof tok === 'string' ? tok : u.title}» de la unidad no aprobada ${u.id}`);
     }
   }
   // Puntos de cámara: se comprueban por POSICIÓN (claves y listas de referencias), porque sus ids son palabras comunes («argentina», «malvinas»)
@@ -725,7 +761,7 @@ export function scanLeaks(files, inventory, evaluation, review) {
   if (evs) for (const e of Object.values(JSON.parse(evs).events ?? {})) used.push(...(e.cobertura?.localizaciones ?? []));
   for (const p of used.filter(Boolean)) if (!approvedPoints.has(p)) out.push(`aparece el punto de cámara no aprobado point:${p}`);
   for (const [rel, txt] of textOf) {
-    if (/\.json$/.test(rel)) {
+    if (/\.(json|geojson)$/.test(rel)) {
       try { JSON.parse(txt); } catch { out.push(`${rel}: JSON inválido`); }
     }
   }
