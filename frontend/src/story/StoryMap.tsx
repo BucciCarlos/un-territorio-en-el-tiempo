@@ -6,6 +6,9 @@ import type { Feature } from 'geojson';
 import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
+import { RIVER_TIERS, type GeoBase } from '../domain/geoBase';
+import type { PlaceGlyph } from '../domain/places';
+import { PlacesLayer } from './PlacesLayer';
 import { graticulePaths, makeProjection, unionBounds, type Bounds } from '../map/projection';
 import { useElementSize } from '../state/hooks';
 import {
@@ -62,6 +65,10 @@ export interface StoryMapProps {
   settlements: Settlement[];
   /** Rectángulos de pantalla que la interfaz tapa (controles, leyenda, evidencia): ni marcadores ni rótulos se dibujan debajo. */
   obstacles?: Array<[number, number, number, number]>;
+  /** Base geográfica FÍSICA actual (7A): costa, islas, lagos y ríos de Sudamérica. Siempre bajo cualquier capa histórica o temática; sin fronteras políticas. `null` mientras no cargó. */
+  geoBase?: GeoBase | null;
+  /** Localizaciones históricas de la escena (7A, sin datos por ahora): hipótesis dibujables según su clase. Solo vista local de revisión. */
+  places?: PlaceGlyph[];
 }
 
 const SEA_LABELS = [
@@ -76,6 +83,15 @@ const AREA_TINTS = ['#c2a56f', '#b58a74', '#88a68f', '#8199ad'];
 /** El semi-eje de los datos es el del núcleo; el halo se extiende poco más allá y llega a cero sin borde. */
 const BLOB_SPREAD = 1.2;
 
+/** Rótulos de regiones físicas de la base (7A): orientan, no son datos históricos. Rotación en grados según la proyección cónica; visibles en una banda de zoom. */
+const BASE_LABEL_VIEW: Record<string, { rot: number; minK: number; maxK: number }> = {
+  'andes': { rot: -83, minK: 0.8, maxK: 3.2 },
+  'patagonia': { rot: 0, minK: 0.8, maxK: 3.2 },
+  'pampas': { rot: 0, minK: 0.8, maxK: 3.2 },
+  'gran-chaco': { rot: 0, minK: 0.8, maxK: 3.2 },
+  'altiplano': { rot: 0, minK: 0.8, maxK: 3.2 },
+};
+
 const FREE_TIP = 'Movés el mapa a mano: «Volver al encuadre» devuelve la cámara a lo que cuenta esta escena.';
 
 interface Shapes {
@@ -87,7 +103,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [] } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, places = [] } = props;
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -144,6 +160,24 @@ export function StoryMap(props: StoryMapProps) {
       }),
     [provinces, projection],
   );
+
+  /* Base física (7A): una sola vez por (datos, proyección). Tierra y lagos con regla par-impar; ríos en tres escalones de importancia que se
+     muestran según el zoom. Todo es geografía de HOY: no hay ninguna línea política. */
+  const base = useMemo(() => {
+    if (!geoBase) return null;
+    const project = (p: [number, number]) => projection(p) as [number, number] | null;
+    const toRings = (rs: Array<Array<[number, number]>>) => ringsToPath(rs.map((coords) => ({ coords, marco: '' })), project);
+    const tiers = RIVER_TIERS.map((tier, i) => {
+      const lo = i === 0 ? 0 : RIVER_TIERS[i - 1]!.maxRango;
+      return { id: tier.id, minK: tier.minK, d: polylinesToPath(geoBase.rios.filter((r) => r.rango > lo && r.rango <= tier.maxRango).map((r) => r.linea), project) };
+    });
+    const labels = geoBase.referencias.flatMap((r) => {
+      const p = project(r.at);
+      const view = BASE_LABEL_VIEW[r.id];
+      return p && view ? [{ id: r.id, text: r.rotulo, at: p, ...view }] : [];
+    });
+    return { land: toRings(geoBase.tierra), lakes: toRings(geoBase.lagos.flatMap((l) => l.rings)), tiers, labels };
+  }, [geoBase, projection]);
 
   /* Manchas de presencia indígena: elipses en píxeles a partir de semi-ejes en grados (ilustración; nunca un contorno) */
   const lobes = useMemo(
@@ -352,9 +386,53 @@ export function StoryMap(props: StoryMapProps) {
       ? ([t.applyX(shapes.malvinasBox[1][0]) + 16, t.applyY((shapes.malvinasBox[0][1] + shapes.malvinasBox[1][1]) / 2)] as [number, number])
       : null;
 
+  /* Ciudades de referencia: las de la escena se resuelven primero (tienen prioridad para su rótulo) y se dibujan encima. Cada rótulo prueba cuatro
+     posiciones alrededor de su marcador y se omite si todas pisan a otro rótulo o a otro marcador. `boxes` también lo usan los rótulos de la base física. */
+  const layout = (() => {
+    const boxes: Array<[number, number, number, number]> = [...obstacles];
+    const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    const inView = (x: number, y: number, m = 10) => x >= insets.left - m && x <= width - insets.right + m && y >= insets.top - m && y <= height - insets.bottom + m;
+    const covered = (x: number, y: number) => obstacles.some((o) => x >= o[0] && x <= o[2] && y >= o[1] && y <= o[3]);
+    const placed = settlements.flatMap((c) => {
+      const p = at([c.lon, c.lat]);
+      return p && inView(p[0], p[1]) && !covered(p[0], p[1]) ? [{ c, p }] : [];
+    });
+    placed.forEach(({ p }) => boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]));
+    const ordered = [...placed].sort((a, b) => Number(b.c.kind === 'scene') - Number(a.c.kind === 'scene'));
+    const labelled = new Map<string, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }>();
+    for (const { c, p } of ordered) {
+      if (focus?.spec.pointId === c.pointId && focus.ring) continue;
+      const w = (c.name.length + (c.year ? c.year.length + 3 : 0)) * 6.5 + 6;
+      const tries: Array<{ dx: number; dy: number; anchor: 'start' | 'end' | 'middle'; box: [number, number, number, number] }> = [
+        { dx: 9, dy: 4, anchor: 'start', box: [p[0] + 8, p[1] - 9, p[0] + 9 + w, p[1] + 8] },
+        { dx: -9, dy: 4, anchor: 'end', box: [p[0] - 9 - w, p[1] - 9, p[0] - 8, p[1] + 8] },
+        { dx: 0, dy: -11, anchor: 'middle', box: [p[0] - w / 2, p[1] - 24, p[0] + w / 2, p[1] - 8] },
+        { dx: 0, dy: 20, anchor: 'middle', box: [p[0] - w / 2, p[1] + 8, p[0] + w / 2, p[1] + 24] },
+      ];
+      const ok = tries.find((tr) => tr.box[0] >= 4 && tr.box[2] <= width - 4 && !hit(tr.box));
+      if (!ok) continue;
+      boxes.push(ok.box);
+      labelled.set(c.pointId, { dx: ok.dx, dy: ok.dy, anchor: ok.anchor });
+    }
+    return { placed, labelled, boxes };
+  })();
+
+  /* Rótulos de regiones físicas de la base: tenues, solo en una banda de zoom, nunca con un corte censal y nunca sobre marcadores, rótulos o controles. */
+  const baseLabels = !base || census ? [] : base.labels.flatMap((l) => {
+    if (t.k < l.minK || t.k > l.maxK) return [];
+    const x = t.applyX(l.at[0]);
+    const y = t.applyY(l.at[1]);
+    const w = l.text.length * 10 + 12;
+    const box: [number, number, number, number] = l.rot === 0 ? [x - w / 2, y - 12, x + w / 2, y + 8] : [x - 12, y - w / 2, x + 8, y + w / 2];
+    if (x < insets.left + 12 || x > width - insets.right - 12 || y < insets.top + 12 || y > height - insets.bottom - 12) return [];
+    if (areasOn || layout.boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
+    if (ringAt && Math.hypot(ringAt[0] - x, ringAt[1] - y) < 120) return [];
+    return [{ ...l, x, y }];
+  });
+
   const frameKind = focus ? 'focus' : 'overview';
   return (
-    <div className="sx-map" ref={rootRef} data-testid="story-map" data-camera={camera} data-frame={frameKind} data-zoom={t.k.toFixed(3)} data-scene={sceneKey} data-insets={`${insets.top},${insets.right},${insets.bottom},${insets.left}`}>
+    <div className="sx-map" ref={rootRef} data-testid="story-map" data-camera={camera} data-frame={frameKind} data-zoom={t.k.toFixed(3)} data-scene={sceneKey} data-geobase={base ? 'ready' : 'absent'} data-insets={`${insets.top},${insets.right},${insets.bottom},${insets.left}`}>
       <div className="sx-map__wrap" ref={wrapRef}>
         <svg
           ref={svgRef}
@@ -398,6 +476,12 @@ export function StoryMap(props: StoryMapProps) {
               <path d={grat.minor} className="sx-grat__minor" vectorEffect="non-scaling-stroke" />
               <path d={grat.major} className="sx-grat__major" vectorEffect="non-scaling-stroke" />
             </g>
+            {/* BASE FÍSICA (7A), capa inferior: tierra de Sudamérica como contexto tenue. Geografía actual de orientación: sin fronteras políticas y bajo todo lo demás. */}
+            {base && (
+              <g className="sx-base sx-base--land" data-testid="story-geobase" data-base-role="physical_base" data-tone={refTone} aria-hidden="true">
+                <path d={base.land} className="sx-base__land" vectorEffect="non-scaling-stroke" data-base="tierra" />
+              </g>
+            )}
             {/* Capa de REFERENCIA: el contorno actual (base censal de 1869 fundida). No es ninguna frontera de época. */}
             <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-tone={refTone}>
               {/* El resplandor es decorativo y el trazo ancho es lo más caro de pintar: solo se dibuja en la vista general. */}
@@ -406,6 +490,14 @@ export function StoryMap(props: StoryMapProps) {
               <path d={shapes.island} className="sx-ref__land sx-ref__land--island" vectorEffect="non-scaling-stroke" data-ref="island" />
               {refTone === 'normal' && <path d={shapes.land} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
               {refTone === 'normal' && <path d={shapes.island} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
+              {/* BASE FÍSICA (7A), agua: lagos naturales y ríos principales, sobre el relleno del contorno y bajo marcadores, manchas y capas temáticas. Los ríos se
+                  muestran por escalones de importancia según el zoom. Trazo actual: no indica el curso de un río en ninguna época. */}
+              {base && (
+                <g className="sx-base sx-base--water" data-testid="story-geobase-water" data-base-role="physical_base" data-tone={refTone} aria-hidden="true">
+                  <path d={base.lakes} className="sx-base__lake" vectorEffect="non-scaling-stroke" data-base="lagos" />
+                  {base.tiers.map((tier) => t.k >= tier.minK && tier.d && <path key={tier.id} d={tier.d} className={`sx-base__river sx-base__river--${tier.id}`} vectorEffect="non-scaling-stroke" data-base="rios" data-tier={tier.id} />)}
+                </g>
+              )}
               {/* Presencia indígena: ilustración aproximada. Categoría propia: no es jurisdicción, ni frontera, ni referencia actual. */}
               {lobes.length > 0 && (
                 <g className="sx-areas" data-testid="story-indigenous" data-on={areasOn} data-kind="esquema-provisional" data-render={areasImage ? 'imagen' : 'vectorial'} mask={areasImage ? undefined : 'url(#sx-areas-mask)'} aria-hidden="true">
@@ -451,6 +543,11 @@ export function StoryMap(props: StoryMapProps) {
                 return p ? <text key={l.text} x={p[0]} y={p[1]} transform={`rotate(${l.rot} ${p[0]} ${p[1]})`} textAnchor="middle">{l.text}</text> : null;
               })}
           </g>
+          {baseLabels.length > 0 && (
+            <g className="sx-baselabels" aria-hidden="true" data-testid="story-geobase-labels">
+              {baseLabels.map((l) => <text key={l.id} x={l.x} y={l.y} textAnchor="middle" transform={l.rot ? `rotate(${l.rot} ${l.x} ${l.y})` : undefined}>{l.text}</text>)}
+            </g>
+          )}
           {showProvinces && t.k < 6 && settlements.length < 3 && !areasOn && (
             <g className="sx-provlabels" aria-hidden="true" data-testid="story-province-labels">
               {provBoxes.map((b) => {
@@ -470,50 +567,25 @@ export function StoryMap(props: StoryMapProps) {
 
           {settlements.length > 0 && (
             <g className="sx-settlements" data-testid="story-settlements" aria-hidden="true">
-              {(() => {
-                // Las de la escena se resuelven primero (tienen prioridad para su rótulo) y se dibujan encima. Cada rótulo prueba cuatro
-                // posiciones alrededor de su marcador y se omite si todas pisan a otro rótulo o a otro marcador.
-                const boxes: Array<[number, number, number, number]> = [...obstacles];
-                const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
-                const inView = (x: number, y: number, m = 10) => x >= insets.left - m && x <= width - insets.right + m && y >= insets.top - m && y <= height - insets.bottom + m;
-                const covered = (x: number, y: number) => obstacles.some((o) => x >= o[0] && x <= o[2] && y >= o[1] && y <= o[3]);
-                const placed = settlements.flatMap((c) => {
-                  const p = at([c.lon, c.lat]);
-                  return p && inView(p[0], p[1]) && !covered(p[0], p[1]) ? [{ c, p }] : [];
-                });
-                placed.forEach(({ p }) => boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]));
-                const ordered = [...placed].sort((a, b) => Number(b.c.kind === 'scene') - Number(a.c.kind === 'scene'));
-                const labelled = new Map<string, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }>();
-                for (const { c, p } of ordered) {
-                  if (focus?.spec.pointId === c.pointId && focus.ring) continue;
-                  const w = (c.name.length + (c.year ? c.year.length + 3 : 0)) * 6.5 + 6;
-                  const tries: Array<{ dx: number; dy: number; anchor: 'start' | 'end' | 'middle'; box: [number, number, number, number] }> = [
-                    { dx: 9, dy: 4, anchor: 'start', box: [p[0] + 8, p[1] - 9, p[0] + 9 + w, p[1] + 8] },
-                    { dx: -9, dy: 4, anchor: 'end', box: [p[0] - 9 - w, p[1] - 9, p[0] - 8, p[1] + 8] },
-                    { dx: 0, dy: -11, anchor: 'middle', box: [p[0] - w / 2, p[1] - 24, p[0] + w / 2, p[1] - 8] },
-                    { dx: 0, dy: 20, anchor: 'middle', box: [p[0] - w / 2, p[1] + 8, p[0] + w / 2, p[1] + 24] },
-                  ];
-                  const ok = tries.find((tr) => tr.box[0] >= 4 && tr.box[2] <= width - 4 && !hit(tr.box));
-                  if (!ok) continue;
-                  boxes.push(ok.box);
-                  labelled.set(c.pointId, { dx: ok.dx, dy: ok.dy, anchor: ok.anchor });
-                }
-                return [...placed].sort((a, b) => Number(a.c.kind === 'scene') - Number(b.c.kind === 'scene')).map(({ c, p }) => {
-                  const lab = labelled.get(c.pointId);
-                  const site = c.clase === 'emplazamiento_comprobado';
-                  return (
-                    <g key={c.pointId} className="sx-city" data-kind={c.kind} data-class={site ? 'emplazamiento' : 'referencia'} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
-                      {site ? <rect className="sx-city__dot" x={-4} y={-4} width={8} height={8} transform="rotate(45)" /> : <circle className="sx-city__dot" r={c.kind === 'scene' ? 4.2 : 3} />}
-                      {lab && (
-                        <text x={lab.dx} y={lab.dy} textAnchor={lab.anchor}>
-                          {c.name}{c.year && <><tspan className="sx-city__sep">{' · '}</tspan><tspan className="sx-city__year">{c.year}</tspan></>}
-                        </text>
-                      )}
-                    </g>
-                  );
-                });
-              })()}
+              {[...layout.placed].sort((a, b) => Number(a.c.kind === 'scene') - Number(b.c.kind === 'scene')).map(({ c, p }) => {
+                const lab = layout.labelled.get(c.pointId);
+                const site = c.clase === 'emplazamiento_comprobado';
+                return (
+                  <g key={c.pointId} className="sx-city" data-kind={c.kind} data-class={site ? 'emplazamiento' : 'referencia'} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
+                    {site ? <rect className="sx-city__dot" x={-4} y={-4} width={8} height={8} transform="rotate(45)" /> : <circle className="sx-city__dot" r={c.kind === 'scene' ? 4.2 : 3} />}
+                    {lab && (
+                      <text x={lab.dx} y={lab.dy} textAnchor={lab.anchor}>
+                        {c.name}{c.year && <><tspan className="sx-city__sep">{' · '}</tspan><tspan className="sx-city__year">{c.year}</tspan></>}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
             </g>
+          )}
+
+          {__BUILD_MODE__ !== 'public' && places.length > 0 && !census && (
+            <PlacesLayer glyphs={places} at={at} pxPerMeter={(lat) => { const a = projection([0, lat]); const b = projection([0, lat + 0.001]); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) * t.k / 111.32 : 0; }} />
           )}
 
           {malvinasLabelAt && (

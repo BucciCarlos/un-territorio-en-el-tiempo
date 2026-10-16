@@ -16,6 +16,7 @@ export function validatePublicBundle(data: AtlasData): IntegrityIssue[] {
   if (m.build !== 'public' || !m.publication) err('pub-manifest', 'manifest', 'La compilación pública debe declararse y traer su registro de publicación.');
   if (!m.statement?.trim()) err('pub-statement', 'manifest', 'Falta la declaración pública del autor.');
   if (data.narrativeAreas) err('pub-areas', 'areas', 'El prototipo de manchas no puede estar en una compilación pública.');
+  if (data.places) err('pub-places', 'localizaciones', 'Las localizaciones históricas no tienen todavía unidad de aprobación: no pueden estar en una compilación pública.');
   if (data.narrativeCorrections) err('pub-corrections', 'correcciones', 'El paquete de correcciones de revisión no puede estar en una compilación pública.');
   const n = data.narrative;
   if (!n || n.scenes.length === 0) err('pub-scenes', 'narrative', 'La compilación pública necesita al menos una escena aprobada.');

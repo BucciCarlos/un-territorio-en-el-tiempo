@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "base-fisica-sudamerica",
+  "fase": "7A",
+  "etiqueta": "Base geográfica física de Sudamérica (referencia actual)",
+  "advertencia": "Es geografía física de HOY (costas, ríos y lagos tal como los registra Natural Earth a escala 1:10 millones, simplificados). No afirma que una costa, un río o un lago ocupara esa posición en ninguna época del relato, ni traza fronteras: no contiene ningún límite político. Orienta; no documenta.",
+  "atribucion": "Hecho con Natural Earth (naturalearthdata.com), dominio público. Geometrías recortadas a Sudamérica, simplificadas y reducidas a 3 decimales para la web (cambios respecto del original).",
+  "licencia": {
+    "nombre": "Dominio público (declaración del proveedor)",
+    "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "estado": "verificada_en_la_fuente",
+    "verificadaEl": "2026-10-15",
+    "nota": "Los términos de uso declaran que todas las versiones de los datos vectoriales y ráster son de dominio público (uso personal, educativo y comercial, con modificación y redistribución; acreditar es opcional y se hace igual). Los mismos términos registran permisos de terceros concedidos a Natural Earth «para crear un mapa base del mundo» (The Washington Post, European Commission JRC solo para Europa, XNR solo para Norteamérica, International Mapping Associates para husos horarios): ninguno de los recursos usados aquí es de Europa, Norteamérica ni husos horarios; el aporte de The Washington Post no se detalla por capa. El repositorio ya aceptó la declaración de dominio público de Natural Earth para admin_0 en 6N (research/cartografia-abierta/licencias-verificadas.md)."
+  },
+  "proceso": [
+    "Descarga de cada recurso desde el alojamiento oficial de Natural Earth (naturalearth.s3.amazonaws.com) y verificación de su SHA-256 contra este registro.",
+    "tierra: polígonos de ne_10m_land recortados a la ventana de Sudamérica (82°O–33°O, 58°S–13°N), descartando las islas oceánicas del Atlántico central y las Georgias, y simplificados con tolerancia de 0,006°; se descartan islas de menos de 0,0012 grados² y se suman las islas menores de ne_10m_minor_islands del extremo sur (76°O–50°O, 57°S–30°S).",
+    "lagos: ne_10m_lakes, solo «Lake» y «Alkaline Lake»; los embalses («Reservoir») se descartan porque son obras posteriores a la época del relato; simplificados con tolerancia de 0,004°.",
+    "rios: ejes de ne_10m_rivers_lake_centerlines hasta rango 9; fuera de la zona de detalle (76°O–50°O, 57°S–20°S) solo los grandes ejes continentales (rango ≤ 4); simplificados con tolerancia de 0,004°.",
+    "referencias: un único punto de rótulo por región física a partir de ne_10m_geography_regions_polys (el polígono NO se copia: Natural Earth advierte que sus límites son aproximados); el rótulo mostrado es del atlas.",
+    "Coordenadas con 3 decimales (≈ 110 m). No se toma ninguna frontera política (ni países ni provincias)."
+  ],
+  "alcanceGeografico": "Sudamérica continental y sus islas próximas (ventana 82°O–33°O, 58°S–13°N). Zona de detalle: Argentina y su entorno inmediato.",
+  "estadoEditorial": "en_revision_local",
+  "estadoEditorialNota": "Propuesta para revisión local del autor. Nada se aprobó: la unidad component:base-geografica queda sin aprobar en content/aprobaciones.json, y sin esa aprobación no viaja a ninguna compilación pública.",
+  "recursos": [
+    {
+      "id": "ne_10m_land",
+      "capa": "tierra",
+      "urlDescarga": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "urlFicha": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+      "versionNaturalEarth": "5.1.1",
+      "sha256Zip": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc",
+      "sha256Shp": "4cad3a49bc75c1a4c2f3d7efae04f2f8e63151c96764b2658effabf524331fa6",
+      "uso": "Costa y territorio continental e insular.",
+      "cautela": "Natural Earth anota que la precisión de la costa es dudosa para el sur de Chile; no se usa para ninguna medición.",
+      "descargadoEl": "2026-10-15"
+    },
+    {
+      "id": "ne_10m_minor_islands",
+      "capa": "tierra",
+      "urlDescarga": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_minor_islands.zip",
+      "urlFicha": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-minor-islands/",
+      "versionNaturalEarth": "4.1.0",
+      "sha256Zip": "47c0b3ce26df7b4dbabdbb251023918cb2f5c83462a426288f1f253da7284db2",
+      "sha256Shp": "efc446b18c3496c88ccec8cfe937f1af3f3f8c2dd1b63d9722a153b0744f0b48",
+      "uso": "Islas de 2 km² o menos del extremo sur (islas del canal Beagle y de la costa patagónica).",
+      "cautela": "Derivadas de la Línea de Costa Vectorial Mundial 1:250 000; «selective edits» según el proveedor.",
+      "descargadoEl": "2026-10-15"
+    },
+    {
+      "id": "ne_10m_rivers_lake_centerlines",
+      "capa": "rios",
+      "urlDescarga": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_rivers_lake_centerlines.zip",
+      "urlFicha": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/",
+      "versionNaturalEarth": "5.0.0",
+      "sha256Zip": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38",
+      "sha256Shp": "f9a1cf6d9f58c0a6f182a7f25771a03e0a48026253d4484aab782b2586354d78",
+      "uso": "Ejes de los ríos principales (Paraná-Paraguay, Uruguay, Colorado, Negro, Salado, etc.).",
+      "cautela": "Ejes de una sola línea suavizados a mano (derivados de World Data Bank 2). Natural Earth agrupa el Paraguay con el Paraná en un mismo rasgo: los nombres de los rasgos no se usan para rotular. Nunca indican el curso de un río en una época histórica.",
+      "descargadoEl": "2026-10-15"
+    },
+    {
+      "id": "ne_10m_lakes",
+      "capa": "lagos",
+      "urlDescarga": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+      "urlFicha": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/",
+      "versionNaturalEarth": "5.0.0",
+      "sha256Zip": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a",
+      "sha256Shp": "11064fa55ed91b56a0d86733643c1a5bfcc137fdf044e83f471978a5b86617e1",
+      "uso": "Lagos naturales (Titicaca, Mar Chiquita, Argentino, Viedma, Buenos Aires/General Carrera, etc.).",
+      "cautela": "Se excluyen los embalses. La extensión de lagos y lagunas variaba con el clima y las estaciones: se muestra el trazo actual.",
+      "descargadoEl": "2026-10-15"
+    },
+    {
+      "id": "ne_10m_geography_regions_polys",
+      "capa": "referencias",
+      "urlDescarga": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_geography_regions_polys.zip",
+      "urlFicha": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/",
+      "versionNaturalEarth": "5.0.0",
+      "sha256Zip": "cb7b9db200284ed1551f20eacc7f3333e9b5f311c19f7cb2670694529f688682",
+      "sha256Shp": "d7468f7967368ae2180a9d4cd4ed5de302ee53fb3615268a212ffeb3a33bf042",
+      "uso": "Solo la posición del rótulo de cinco regiones físicas (Andes, Patagonia, Pampa, Gran Chaco, Altiplano).",
+      "cautela": "El proveedor advierte que los límites de las regiones físicas deben tomarse «con pinzas» (precisión de escala 1:50 millones): no se copia ni se dibuja ningún polígono, solo el punto del rótulo.",
+      "descargadoEl": "2026-10-15"
+    }
+  ],
+  "inspeccionadosYDescartados": [
+    "ne_10m_geography_regions_points (v5.0.0): se descargó para inspeccionarlo (solo trae islas y cabos); no se usa ni se incorpora."
+  ],
+  "noIncorporado": [
+    "Fronteras políticas (ne_10m_admin_0_*): fuera de esta base; ninguna frontera de países vecinos ni de territorios disputados se dibuja.",
+    "Batimetría, océano como polígono, glaciares, relieve ráster: no son estrictamente necesarios para orientar; el mar es el fondo oscuro del mapa."
+  ]
+}

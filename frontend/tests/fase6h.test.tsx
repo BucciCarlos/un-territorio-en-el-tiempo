@@ -322,7 +322,8 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     await user.click(screen.getByTestId('toggle-limites'));
     await waitFor(() => expect(screen.getByTestId('story-provinces')).toBeInTheDocument());
     const svg = screen.getByTestId('story-svg');
-    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, pattern line')];
+    // 7A: la base geográfica física (costa, lagos y ríos de HOY, sin fronteras) también se dibuja como trazado, siempre como referencia de orientación
+    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line')];
     for (const p of svg.querySelectorAll('path')) expect(allowed.includes(p), p.outerHTML.slice(0, 80)).toBe(true);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-layer-role', 'contemporary_reference');
     expect(container.querySelector('[data-layer-category], [data-layer-id], .marker, .shape--census')).toBeNull();

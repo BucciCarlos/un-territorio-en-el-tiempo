@@ -8,6 +8,7 @@ import type { NarrativePackage } from '../domain/narrative';
 import type { NarrativeGeoPackage } from '../domain/narrativeGeo';
 import type { NarrativeEventsPackage } from '../domain/narrativeEvents';
 import type { NarrativeAreasPackage } from '../domain/narrativeAreas';
+import { validatePlaces, type PlacesPackage } from '../domain/places';
 import type { NarrativeCorrectionsPackage } from '../domain/narrativeCorrections';
 import type { ResourcesPackage } from '../domain/resources';
 import { validateResources } from '../domain/validateResources';
@@ -142,7 +143,12 @@ export async function loadAtlasData(
     resources = await getJSON<ResourcesPackage>(fetchImpl, join(dataBase, f.resources));
     if (!Array.isArray(resources?.recursos)) throw new AtlasLoadError('parse', 'El catálogo de recursos tiene un formato inesperado.');
   }
-  const data: AtlasData = { manifest, periods, layers, events, regions, sources, census, editorial, narrative, narrativeGeo, narrativeEvents, narrativeAreas, narrativeCorrections, resources };
+  let places: PlacesPackage | undefined;
+  if (f.places) {
+    places = await getJSON<PlacesPackage>(fetchImpl, join(dataBase, f.places));
+    if (!Array.isArray(places?.places)) throw new AtlasLoadError('parse', 'El catálogo de localizaciones tiene un formato inesperado.');
+  }
+  const data: AtlasData = { manifest, periods, layers, events, regions, sources, census, editorial, narrative, narrativeGeo, narrativeEvents, narrativeAreas, narrativeCorrections, resources, places };
   // La compilación pública no pasa por los validadores de la vista de revisión (que exigen «en revisión» y «no aprobado»): tiene los suyos,
   // que exigen justo lo contrario (todo aprobado y con su registro) y rechazan cualquier resto de revisión.
   const issues = manifest.build === 'public'
@@ -157,6 +163,7 @@ export async function loadAtlasData(
     ...(narrativeAreas ? validateNarrativeAreas(narrativeAreas, narrative) : []),
     ...(narrativeCorrections ? validateNarrativeCorrections(narrativeCorrections, narrative, narrativeEvents) : []),
     ...(resources ? validateResources(resources, narrative) : []),
+    ...(places ? validatePlaces(places).map((message) => ({ severity: 'error' as const, code: 'places', where: 'localizaciones', message })) : []),
   ];
   if (hasErrors(issues)) {
     throw new AtlasLoadError(

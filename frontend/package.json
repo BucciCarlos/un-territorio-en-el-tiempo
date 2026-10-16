@@ -39,7 +39,9 @@
     "e2e:fase6p": "node scripts/e2e-publicacion.mjs",
     "e2e:fase6q": "node scripts/e2e-fase6q.mjs",
     "e2e:fase6qc": "node scripts/e2e-fase6qc.mjs",
-    "e2e:fase6qd": "node scripts/e2e-fase6qd.mjs"
+    "e2e:fase6qd": "node scripts/e2e-fase6qd.mjs",
+    "e2e:fase7a": "node scripts/e2e-fase7a.mjs",
+    "geobase:check": "node scripts/check-geo-base.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

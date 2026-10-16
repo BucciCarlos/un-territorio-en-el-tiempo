@@ -50,6 +50,7 @@ export const NEVER_PUBLIC_FILES = [
   'narrative/areas-originarias.json', // prototipo interno de diseño, sin respaldo documental
   'narrative/correcciones.json', // las correcciones 6L se funden en el texto de cada escena aprobada; el paquete de revisión no viaja
   'editorial/README.json',
+  'localizaciones/catalogo.json', // localizaciones históricas (7A): sin unidad de aprobación todavía; ningún registro puede incluirlas
 ];
 
 /** Componentes de datos que se aprueban enteros (con los archivos que los forman). */
@@ -65,6 +66,12 @@ const COMPONENTS = {
     required: false,
     match: (rel) => rel === 'geo/referencia/limites-provinciales-actuales.json',
     rights: 'Derivado de la base censal 2010 (CC BY 2.5 AR); no son fronteras de época.',
+  },
+  'component:base-geografica': {
+    title: 'Base geográfica física de Sudamérica (costa, islas, lagos, ríos y rótulos de regiones físicas actuales; Natural Earth 1:10m)',
+    required: false,
+    match: (rel) => rel.startsWith('geo/base/'),
+    rights: 'Natural Earth (v. 5.1.1 tierra, 4.1.0 islas menores, 5.0.0 ríos, lagos y regiones físicas), dominio público declarado por el proveedor; recortada, simplificada y reducida a 3 decimales (cambios declarados). Geografía de HOY: no es la de ninguna época y no contiene fronteras.',
   },
 };
 
@@ -570,6 +577,7 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     narrativeEvents: 'narrative/eventos.json',
     ...(files.has('recursos/catalogo.json') ? { resources: 'recursos/catalogo.json' } : {}),
     ...(files.has('geo/referencia/limites-provinciales-actuales.json') ? { provincialReference: 'geo/referencia/limites-provinciales-actuales.json' } : {}),
+    ...(files.has('geo/base/base-fisica-sudamerica.json') ? { geoBase: 'geo/base/base-fisica-sudamerica.json' } : {}),
   };
   put('manifest.json', {
     schemaVersion: 1,

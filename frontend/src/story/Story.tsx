@@ -24,9 +24,12 @@ import { IndigenousDock, evidenceCardsFor } from './IndigenousInfo';
 import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
 import type { Insets } from './camera';
+import { validateGeoBase, type GeoBase } from '../domain/geoBase';
+import { placeGlyphs } from '../domain/places';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
 const PROVINCES_FILE = 'geo/referencia/limites-provinciales-actuales.json';
+const GEOBASE_FILE = 'geo/base/base-fisica-sudamerica.json';
 
 interface Props {
   data: AtlasData;
@@ -54,6 +57,26 @@ function useProvinceReference(dataBase: string, fetchImpl?: FetchLike, file: str
     };
   }, [dataBase, fetchImpl, file]);
   return ref;
+}
+
+/** Base geográfica FÍSICA (7A): se descarga aparte (≈ 440 KiB) y su ausencia o un formato inválido no impiden leer la historia ni dibujar el contorno. */
+function useGeoBase(dataBase: string, fetchImpl?: FetchLike, file: string | null = GEOBASE_FILE): GeoBase | null {
+  const [base, setBase] = useState<GeoBase | null>(null);
+  useEffect(() => {
+    if (!file) return; // la compilación pública sin el componente aprobado no pide ni dibuja la base
+    let cancelled = false;
+    const f: FetchLike = fetchImpl ?? ((u, i) => fetch(u, i));
+    f(`${dataBase.replace(/\/?$/, '/')}${file}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!cancelled && j && validateGeoBase(j).length === 0) setBase(j as GeoBase);
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [dataBase, fetchImpl, file]);
+  return base;
 }
 
 /**
@@ -128,6 +151,8 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const review = buildKind === 'review';
   const provincesFile = data.manifest.files.provincialReference ?? (review ? PROVINCES_FILE : null);
   const provinces = useProvinceReference(dataBase, fetchImpl, provincesFile);
+  // Base física: en la vista de revisión se pide siempre; en la compilación pública solo si el autor aprobó el componente (el manifiesto la declara).
+  const geoBase = useGeoBase(dataBase, fetchImpl, data.manifest.files.geoBase ?? (review ? GEOBASE_FILE : null));
   // Los límites actuales y la presencia indígena son capas INDEPENDIENTES: cada interruptor solo gobierna la suya, y la elección
   // de la persona se conserva al pasar de una escena a otra. Las líneas actuales comienzan apagadas.
   const showProvinces = temporal.currentReferenceEnabled;
@@ -140,6 +165,8 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   // Fichas de evidencia indígena documentada: solo en la vista de revisión y sin ubicación en el mapa (no se promueven a publicables).
   const evidenceCards = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : []), [review, censusEntry, scene, data.narrativeEvents, data.resources]);
   const settlements = useMemo(() => censusEntry ? [] : settlementsFor(scenes, index), [scenes, index, censusEntry]);
+  // Localizaciones históricas (7A): hoy no hay datos; cuando los haya, solo en la vista local de revisión y solo las de la escena en curso.
+  const places = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? placeGlyphs(data.places, scene?.id ?? null) : []), [review, censusEntry, data.places, scene?.id]);
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
   const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
@@ -383,6 +410,8 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           controlsExtra={wide ? championsSwitch : undefined}
           settlements={settlements}
           obstacles={obstacles}
+          geoBase={geoBase}
+          places={places}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -452,6 +481,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
           <div className="sx-legend__rows" id="sx-legend-rows">
             {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
+            {!selectedCut && geoBase && <p className="sx-legend__row" data-testid="legend-geobase"><i className="sx-sw sx-sw--base" aria-hidden="true" /> <span><strong>Costa y ríos actuales</strong> <span className="sx-legend__desc">(Natural Earth, dominio público): orientan; no son los de la época</span></span></p>}
             {__BUILD_MODE__ !== 'public' && areasOn ? (
               <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-legend__desc"><span className="sx-long">(manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)</span><span className="sx-short">sin respaldo documental</span></span></span></p>
             ) : !selectedCut && (
@@ -488,6 +518,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           {cut && (
             <>
               <span>{cut.fuente.autor} · {cut.licencia.nombre} · geometrías simplificadas, fundidas y derivadas para la web · </span>
+              {geoBase && <span data-testid="attr-geobase">base física: Natural Earth (dominio público), simplificada · </span>}
               {usesPoints && <span data-testid="attr-places">lugares de referencia: Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL) · </span>}
               <button type="button" className="sx-link" onClick={() => openTab(selectedCut ? 'censo' : 'mapa')} data-testid="attr-more">atribución completa y cambios</button>
             </>
@@ -513,6 +544,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           onChampionIdx={setChampionIdx}
           championRequest={championRequest}
           reducedMotion={reduced}
+          geoBase={geoBase}
           geo={data.narrativeGeo}
           dataBase={dataBase}
           cover={cover}

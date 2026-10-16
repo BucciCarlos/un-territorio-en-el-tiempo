@@ -80,6 +80,19 @@
 .sx-ref[data-tone="faint"] .sx-ref__land { fill: #162c38; stroke: rgb(236 225 196); stroke-opacity: 0.34; stroke-width: 1; stroke-dasharray: 2 4; }
 .sx-ref[data-tone="faint"] .sx-ref__land--island { fill: #1a3338; }
 
+/* BASE FÍSICA de Sudamérica (7A): orientación, no dato histórico. Va debajo del contorno de la Argentina, de las manchas, de los marcadores y de los cortes censales:
+   tierra apenas más clara que el mar, lagos como el agua y ríos finos que se ordenan por importancia según el zoom. Sin fronteras políticas. */
+.sx-base { pointer-events: none; }
+.sx-base__land { fill: #112536; fill-rule: evenodd; stroke: rgb(236 225 196 / 0.26); stroke-width: 0.8; stroke-linejoin: round; }
+.sx-base[data-tone="normal"] .sx-base__land { fill: #16303f; stroke-opacity: 0.3; }
+.sx-base__lake { fill: #091521; fill-rule: evenodd; stroke: rgb(143 178 196 / 0.24); stroke-width: 0.6; }
+.sx-base__river { fill: none; stroke: rgb(126 168 190); stroke-linecap: round; stroke-linejoin: round; }
+.sx-base__river--a { stroke-opacity: 0.62; stroke-width: 1.2; }
+.sx-base__river--b { stroke-opacity: 0.52; stroke-width: 0.9; }
+.sx-base__river--c { stroke-opacity: 0.42; stroke-width: 0.7; }
+.sx-baselabels { pointer-events: none; }
+.sx-baselabels text { font: italic 500 13px var(--font-display); letter-spacing: 0.26em; text-transform: uppercase; fill: rgb(236 225 196 / 0.24); }
+
 /* Presencia indígena: ESQUEMA VISUAL PROVISIONAL (manchas sin ubicación validada). Núcleos suaves que llegan a cero, sin bordes; se difuminan
    hacia el contorno actual por composición gráfica (máscara), no por una afirmación histórica. */
 .sx-areas { pointer-events: none; }
@@ -95,6 +108,13 @@
 .sx-census-frame .sx-census-frame__island { stroke-width: 1.1; stroke-dasharray: 4 3; }
 .sx-prov--census { stroke: #f3dc9a; stroke-width: 1.9; stroke-opacity: 0.95; }
 .sx .shape--census { fill-opacity: 0.88; }
+
+/* Localizaciones históricas (7A; sin datos por ahora): la clase decide el trazo. */
+.sx-places { pointer-events: none; }
+.sx-place__dot--site { fill: var(--gold-hi); stroke: #07111d; stroke-width: 1; }
+.sx-place__dot--hyp { fill: none; stroke: var(--gold-hi); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.sx-place[data-status="en_disputa"] .sx-place__dot--hyp { stroke-dasharray: 1 3; stroke-linecap: round; }
+.sx-place__unc { fill: rgb(230 196 119 / 0.08); stroke: rgb(230 196 119 / 0.55); stroke-width: 1; stroke-dasharray: 2 3; }
 
 /* Ciudades de referencia (ubicación de la ciudad ACTUAL) */
 .sx-settlements { pointer-events: none; }
@@ -340,6 +360,7 @@
 .sx-sw--ref { background: #22475a; border: 1px solid rgb(236 225 196 / 0.7); }
 .sx-sw--prov { height: 0; border-top: 2px solid rgb(240 222 170 / 0.9); transform: translateY(-2px); }
 .sx-sw--ref[data-tone="faint"] { background: #17303d; border: 1px dashed rgb(236 225 196 / 0.4); }
+.sx-sw--base { height: 0; border-top: 2px solid rgb(126 168 190 / 0.8); transform: translateY(-2px); }
 .sx-sw--hist { border: 1px dashed rgb(217 138 85 / 0.9); }
 .sx-sw--ind { border: 1px dotted rgb(194 165 111 / 0.85); }
 .sx-sw--areas { height: 12px; background: radial-gradient(ellipse at 50% 50%, rgb(194 165 111 / 0.75), rgb(194 165 111 / 0.28) 55%, transparent 80%); }

@@ -174,6 +174,8 @@ describe('sincronización y trazabilidad', () => {
       'editorial/README.json', 'editorial/events.json', 'editorial/excluded.json', 'editorial/periods.json', 'editorial/sources.json', 'editorial/threads.json',
       // Fase 6H: estructura narrativa 6G (propuesta en revisión) y límites provinciales actuales de referencia (derivados de la base 2010)
       'narrative/story.json', 'narrative/camara.json', 'narrative/eventos.json', 'narrative/areas-originarias.json', 'narrative/correcciones.json', 'recursos/catalogo.json', 'recursos/colton-1855.jpg', 'geo/referencia/limites-provinciales-actuales.json',
+      // Fase 7A: base geográfica física de Sudamérica (Natural Earth, dominio público; sin fronteras políticas)
+      'geo/base/base-fisica-sudamerica.json',
     ].sort());
   });
 });

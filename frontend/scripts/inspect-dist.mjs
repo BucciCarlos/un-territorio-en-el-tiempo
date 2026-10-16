@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildSync } from 'esbuild';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(DIST)) {
@@ -33,6 +34,8 @@ const ALLOWED_DATA = new Set([
   'data/narrative/areas-originarias.json', 'data/narrative/correcciones.json',
   'data/recursos/catalogo.json', 'data/recursos/colton-1855.jpg',
   'data/geo/referencia/limites-provinciales-actuales.json',
+  // Base geográfica física de Sudamérica (Fase 7A; Natural Earth, dominio público): un solo archivo, sin fronteras políticas
+  'data/geo/base/base-fisica-sudamerica.json',
 ]);
 
 for (const f of files) {
@@ -135,6 +138,15 @@ if (files.includes('data/narrative/correcciones.json')) {
 if (files.includes('data/geo/referencia/limites-provinciales-actuales.json')) {
   const r = JSON.parse(readFileSync(join(DIST, 'data/geo/referencia/limites-provinciales-actuales.json'), 'utf8'));
   if (r.role !== 'contemporary_reference' || !/no son fronteras de la época/i.test(r.warning)) bad('referencia provincial: debe declararse contemporánea y no histórica');
+}
+// La base geográfica física (7A) es de HOY, de una fuente declarada y verificable, y no trae fronteras ni embalses.
+if (files.includes('data/geo/base/base-fisica-sudamerica.json')) {
+  const root = resolve(DIST, '..');
+  const bundle = buildSync({ stdin: { contents: "export * from './src/domain/geoBase.ts';", resolveDir: root, loader: 'ts' }, bundle: true, write: false, format: 'esm', platform: 'node' }).outputFiles[0].text;
+  const { validateGeoBase } = await import('data:text/javascript;base64,' + Buffer.from(bundle).toString('base64'));
+  const b = JSON.parse(readFileSync(join(DIST, 'data/geo/base/base-fisica-sudamerica.json'), 'utf8'));
+  for (const m of validateGeoBase(b)) bad(`base geográfica: ${m}`);
+  if (!/no es la de ninguna|no afirma|no (?:contiene|traza)/i.test(b.warning ?? '')) bad('base geográfica: la advertencia debe aclarar que es geografía actual');
 }
 // Los datos publicados no declaran nada «validado».
 for (const f of ['data/layers.json', 'data/periods.json']) {

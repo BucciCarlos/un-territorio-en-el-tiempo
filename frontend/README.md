@@ -34,6 +34,8 @@ npm run corrections # regenera public/data/narrative/correcciones.json desde 6L 
 npm run events      # regenera public/data/narrative/eventos.json desde 6C–6F (solo lectura); events:check verifica
 npm run narrative   # regenera public/data/narrative (6G estructura + 6I destinos de cámara) desde research/ (solo lectura); narrative:check verifica
 npm run provincias  # regenera los límites provinciales actuales de referencia desde la base censal 2010; provincias:check verifica
+npm run geobase:check  # base geográfica física de Sudamérica (7A, Natural Earth): contrato, procedencia y registro; regenerar con scripts/geo-base/build_base_fisica.py (ver FRONTEND-FASE7A.md)
+npm run e2e:fase7a  # E2E de la base geográfica continua (escenas, rendimiento, móvil, compilación pública sintética)
 npm run editorial   # regenera public/data/editorial desde research/contenido-editorial (4C, solo lectura); editorial:check verifica
 ```
 

@@ -126,7 +126,7 @@ describe('registro real de aprobaciones del autor: vacío → la compilación p�
 /* ───────────────────────── Inventario ───────────────────────── */
 
 describe('inventario de unidades aprobables (con el hash de su contenido efectivo)', () => {
-  it('54 escenas, 144 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 2 componentes', () => {
+  it('54 escenas, 144 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 3 componentes', () => {
     const n = (k: string) => inv.units.filter((u) => u.kind === k).length;
     expect(n('scene')).toBe(54);
     expect(n('event')).toBe(144);
@@ -136,7 +136,7 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
     expect(n('paragraph')).toBe(26);
     expect(n('point')).toBe(36);
     expect(n('resource')).toBe(2);
-    expect(n('component')).toBe(2);
+    expect(n('component')).toBe(3);
     expect(new Set(inv.units.map((u) => u.id)).size).toBe(inv.units.length);
   });
 

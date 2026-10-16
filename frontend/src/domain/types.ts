@@ -18,6 +18,7 @@ import type { NarrativePackage } from './narrative';
 import type { NarrativeGeoPackage } from './narrativeGeo';
 import type { NarrativeEventsPackage } from './narrativeEvents';
 import type { NarrativeAreasPackage } from './narrativeAreas';
+import type { PlacesPackage } from './places';
 import type { NarrativeCorrectionsPackage } from './narrativeCorrections';
 import type { ResourcesPackage } from './resources';
 
@@ -352,6 +353,10 @@ export interface AtlasManifest {
     resources?: string;
     /** Límites provinciales actuales de referencia (componente opcional). */
     provincialReference?: string;
+    /** Base geográfica física de Sudamérica (7A; componente opcional): costa, ríos y lagos actuales, sin fronteras. */
+    geoBase?: string;
+    /** Catálogo de localizaciones históricas (7A; todavía sin datos): hipótesis con fuentes, licencias e incertidumbre. Solo vista local de revisión. */
+    places?: string;
   };
 }
 
@@ -378,4 +383,6 @@ export interface AtlasData {
   narrativeCorrections?: NarrativeCorrectionsPackage;
   /** Recursos históricos de 6O (en revisión local, no aprobados). */
   resources?: ResourcesPackage;
+  /** Localizaciones históricas con hipótesis (7A). Ausente mientras no haya datos revisados por el autor. */
+  places?: PlacesPackage;
 }
