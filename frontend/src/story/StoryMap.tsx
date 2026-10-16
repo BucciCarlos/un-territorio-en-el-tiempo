@@ -9,6 +9,8 @@ import { polylinesToPath, type Polyline } from '../map/provinces';
 import { RIVER_TIERS, type GeoBase } from '../domain/geoBase';
 import { PlacesLayer } from './PlacesLayer';
 import { layoutPlaces, type PlaceLayerData } from './placesLayout';
+import { layoutSites, type SiteMarker } from './sitesLayout';
+import { SitesLayer } from './IndigenousSites';
 import { graticulePaths, makeProjection, unionBounds, type Bounds } from '../map/projection';
 import { useElementSize } from '../state/hooks';
 import {
@@ -69,6 +71,14 @@ export interface StoryMapProps {
   geoBase?: GeoBase | null;
   /** Localizaciones históricas de la escena (7B-1): referencias de hoy, fichas de región y el cauce actual resaltado, según su clase. Los datos vienen del catálogo. */
   placeLayer?: PlaceLayerData;
+  /** Lugares indígenas documentados (7B-2): marcadores interactivos y, opcionalmente, el número de registros de comunidades por provincia. Sin polígonos, rutas ni áreas. */
+  sites?: {
+    markers: SiteMarker[];
+    selectedId: string | null;
+    onSelect: (id: string) => void;
+    onCluster: (ids: string[]) => void;
+    badges: Array<{ name: string; total: number; withCoordinates: number }> | null;
+  };
 }
 
 const SEA_LABELS = [
@@ -103,7 +113,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, placeLayer } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, placeLayer, sites } = props;
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -447,6 +457,26 @@ export function StoryMap(props: StoryMapProps) {
     river: riverHL ? { at: at(riverHL.anchor), label: riverHL.label } : undefined,
   });
 
+  /* Lugares indígenas (7B-2): se proyectan, se agrupan los que se superponen y se rotulan sin pisar controles, ciudades ni fichas. Nunca dibujan un área. */
+  const normName = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const siteShown = !sites || census ? null : layoutSites({
+    markers: sites.markers,
+    at,
+    obstacles,
+    boxes: placeShown?.boxes ?? layout.boxes,
+    view: { left: insets.left, top: insets.top, right: width - insets.right, bottom: height - insets.bottom },
+    compact,
+  });
+  const badgeItems = !sites?.badges || !provinces || census || t.k >= 5 ? [] : provinces.labels.flatMap((l) => {
+    const agg = sites.badges!.find((b) => normName(b.name) === normName(l.name));
+    const pt = agg ? at(l.at) : null;
+    if (!agg || !pt || !Number.isFinite(pt[0]) || pt[0] < insets.left || pt[0] > width - insets.right || pt[1] < insets.top || pt[1] > height - insets.bottom) return [];
+    const y = pt[1] + (showProvinces ? 16 : 0);
+    const box: [number, number, number, number] = [pt[0] - 18, y - 10, pt[0] + 18, y + 10];
+    if ((siteShown?.boxes ?? placeShown?.boxes ?? layout.boxes).some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
+    return [{ name: agg.name, x: pt[0], y, total: agg.total, withCoordinates: agg.withCoordinates }];
+  });
+
   /* Rótulos de regiones físicas de la base: tenues, solo en una banda de zoom, nunca con un corte censal y nunca sobre marcadores, rótulos o controles. */
   const baseLabels = !base || census ? [] : base.labels.flatMap((l) => {
     if (t.k < l.minK || t.k > l.maxK) return [];
@@ -620,6 +650,10 @@ export function StoryMap(props: StoryMapProps) {
           )}
           {placeShown && (
             <PlacesLayer compact={compact} markers={placeShown.markers} tags={placeShown.tags} pxPerMeter={(lat) => { const a = projection([0, lat]); const b = projection([0, lat + 0.001]); return a && b ? Math.hypot(b[0] - a[0], b[1] - a[1]) * t.k / 111.32 : 0; }} />
+          )}
+
+          {sites && (siteShown || badgeItems.length > 0) && (
+            <SitesLayer singles={siteShown?.singles ?? []} clusters={siteShown?.clusters ?? []} selectedId={sites.selectedId} onSelect={sites.onSelect} onCluster={sites.onCluster} badges={badgeItems} />
           )}
 
           {malvinasLabelAt && (

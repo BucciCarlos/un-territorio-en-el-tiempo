@@ -160,6 +160,16 @@ if (files.includes('data/localizaciones/catalogo.json')) {
   if (pk.publicable !== false || pk.publicationApproved !== false) bad('localizaciones: declara publicable/aprobado');
   for (const pl of pk.places) for (const h of pl.hypotheses) if (h.coordinates || h.kind === 'sitio_verificado' || h.kind === 'coordenada_propuesta') bad(`localizaciones: ${pl.id}/${h.id} trae un emplazamiento colonial con coordenadas`);
   if (/"(polygon|polygons|geometry|LineString|route|ruta|rutas|trayecto)"\s*:/i.test(JSON.stringify(pk))) bad('localizaciones: trae geometrías o rutas');
+  // Lugares indígenas (7B-2): sin punto = sin coordenadas; comunidades y Arroyo Seco 2 nunca llevan coordenadas; ningún territorio, área ni ruta.
+  for (const pl of pk.places.filter((x) => x.layer === 'indigena')) {
+    const pts = pl.references.filter((r) => r.coordinates);
+    if (pl.indigenous.protection?.sensitive && pl.indigenous.protection.policy === 'retener_coordenada' && (pts.length || pl.hypotheses.some((h) => h.coordinates))) bad(`localizaciones: ${pl.id} es una coordenada retenida y trae coordenadas`);
+    if ((pl.indigenous.category === 'comunidad_actual' || pl.indigenous.category === 'resumen_comunidades_actuales' || pl.indigenous.activation?.mode === 'sin_punto') && pts.length) bad(`localizaciones: ${pl.id} no debe llevar coordenadas`);
+    if (pts.length > 1) bad(`localizaciones: ${pl.id} trae más de una referencia con punto`);
+    if (pl.indigenous.category === 'resumen_comunidades_actuales' && /"(coordinates|lat|lon|centroid|centroide)"/i.test(JSON.stringify(pl.indigenous.aggregate ?? {}))) bad(`localizaciones: ${pl.id} agrega coordenadas o centroides`);
+    if (/\b(territorio|área de influencia|ruta)\b.*\b(dibuja|traza)\b/i.test(pl.indigenous.periodSummary ?? '')) bad(`localizaciones: ${pl.id} sugiere un territorio dibujado`);
+    if (pk.publicable === false && /(?:^|[^a-z])R2-[A-Z0-9]+-[A-Z0-9-]+/.test(JSON.stringify({ ...pl, indigenous: { ...pl.indigenous, r2Findings: undefined, reviewNotes: undefined, provenance: undefined, blockers: undefined } }))) bad(`localizaciones: ${pl.id} cita un hallazgo interno fuera de los campos de revisión`);
+  }
 }
 // Los datos publicados no declaran nada «validado».
 for (const f of ['data/layers.json', 'data/periods.json']) {

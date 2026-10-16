@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "publicable": false,
+  "publicationApproved": false,
+  "source": {
+    "url": "https://datos.jus.gob.ar/dataset/32967733-0d1b-4246-a8ef-e9b84ad33b1f/resource/f9b57566-3e7c-4449-b984-49a26897eb77/download/listado-comunidades-indigenas-20240223.csv",
+    "datasetDate": "2024-02-23",
+    "retrievedDate": "2026-10-16",
+    "sha256": "e61e9b0ada3b19a23015f8a4cf50c8da1af506a416c150711ddf8b32f9769a7b",
+    "bytes": 678357,
+    "license": "CC-BY-4.0",
+    "encoding": "UTF-8 con BOM admitido",
+    "delimiter": ","
+  },
+  "columnCount": 26,
+  "columns": [
+    "comunidad_id",
+    "comunidad_nombre",
+    "comunidad_pueblo",
+    "comunidad_pueblo_referencia",
+    "provincia_id",
+    "comunidad_provincia",
+    "departamento_id",
+    "comunidad_departamento",
+    "localidad_id",
+    "comunidad_localidad_censal",
+    "comunidad_localidad",
+    "comunidad_barrio_paraje",
+    "comunidad_zona",
+    "comunidad_latitud",
+    "comunidad_longitud",
+    "personeria_juridica_estado",
+    "personeria_tipo_inscripcion",
+    "personeria_numero_inscripcion",
+    "personeria_fecha_inscripcion",
+    "personeria_registro_inscripcion",
+    "relevamiento_estado",
+    "relevamiento_fecha",
+    "relevamiento_resolucion_inai",
+    "relevamiento_fecha_resolucion",
+    "comunidad_latitud_decimales",
+    "comunidad_longitud_decimales"
+  ],
+  "physicalLines": 1879,
+  "total": 1878,
+  "sexagesimalAudit": {
+    "comunidad_latitud": {
+      "nonempty": 1020,
+      "zeroMinutesAndSeconds": 1020
+    },
+    "comunidad_longitud": {
+      "nonempty": 1020,
+      "zeroMinutesAndSeconds": 1020
+    }
+  },
+  "coordinateStatus": {
+    "sin_coordenadas": 858,
+    "utilizables": 1020
+  },
+  "rowsWithoutEitherDecimal": 858,
+  "rowsWithoutBothDecimals": 858,
+  "duplicates": {
+    "identicalRowExtraCount": 0,
+    "repeatedIdExtraCount": 0,
+    "emptyIdCount": 0,
+    "sameNormalizedNameProvinceGroups": 4,
+    "sameNormalizedNameProvinceExtraCount": 4,
+    "sharedPointGroups": 1,
+    "rowsAtSharedPoints": 2,
+    "sharedPointExtraCount": 1,
+    "sharedPointGroupSizes": {
+      "2": 1
+    },
+    "sharedPointRecordIds": [
+      [
+        "38023",
+        "38342"
+      ]
+    ],
+    "sameNameProvinceRecordIds": [
+      [
+        "38065",
+        "38114"
+      ],
+      [
+        "66043",
+        "66402"
+      ],
+      [
+        "66056",
+        "66123"
+      ],
+      [
+        "82028",
+        "82112"
+      ]
+    ],
+    "distinctUsablePoints": 1019,
+    "interpretation": "Un punto compartido o nombre coincidente no demuestra duplicación de una comunidad; no deduplicar automáticamente."
+  },
+  "provinces": {
+    "Buenos Aires": {
+      "sin_coordenadas": 5,
+      "total": 70,
+      "utilizables": 65
+    },
+    "Catamarca": {
+      "sin_coordenadas": 9,
+      "total": 11,
+      "utilizables": 2
+    },
+    "Chaco": {
+      "sin_coordenadas": 82,
+      "total": 122,
+      "utilizables": 40
+    },
+    "Chubut": {
+      "sin_coordenadas": 59,
+      "total": 113,
+      "utilizables": 54
+    },
+    "Corrientes": {
+      "sin_coordenadas": 4,
+      "total": 4
+    },
+    "Córdoba": {
+      "sin_coordenadas": 2,
+      "total": 14,
+      "utilizables": 12
+    },
+    "Entre Ríos": {
+      "sin_coordenadas": 1,
+      "total": 3,
+      "utilizables": 2
+    },
+    "Formosa": {
+      "sin_coordenadas": 159,
+      "total": 160,
+      "utilizables": 1
+    },
+    "Jujuy": {
+      "sin_coordenadas": 120,
+      "total": 298,
+      "utilizables": 178
+    },
+    "La Pampa": {
+      "sin_coordenadas": 7,
+      "total": 19,
+      "utilizables": 12
+    },
+    "La Rioja": {
+      "sin_coordenadas": 1,
+      "total": 1
+    },
+    "Mendoza": {
+      "sin_coordenadas": 23,
+      "total": 35,
+      "utilizables": 12
+    },
+    "Misiones": {
+      "sin_coordenadas": 33,
+      "total": 126,
+      "utilizables": 93
+    },
+    "Neuquén": {
+      "sin_coordenadas": 26,
+      "total": 57,
+      "utilizables": 31
+    },
+    "Río Negro": {
+      "sin_coordenadas": 53,
+      "total": 108,
+      "utilizables": 55
+    },
+    "Salta": {
+      "sin_coordenadas": 220,
+      "total": 521,
+      "utilizables": 301
+    },
+    "San Juan": {
+      "sin_coordenadas": 2,
+      "total": 13,
+      "utilizables": 11
+    },
+    "San Luis": {
+      "sin_coordenadas": 3,
+      "total": 3
+    },
+    "Santa Cruz": {
+      "sin_coordenadas": 3,
+      "total": 10,
+      "utilizables": 7
+    },
+    "Santa Fe": {
+      "sin_coordenadas": 33,
+      "total": 67,
+      "utilizables": 34
+    },
+    "Santiago del Estero": {
+      "sin_coordenadas": 10,
+      "total": 103,
+      "utilizables": 93
+    },
+    "Tierra del Fuego": {
+      "sin_coordenadas": 1,
+      "total": 2,
+      "utilizables": 1
+    },
+    "Tucumán": {
+      "sin_coordenadas": 2,
+      "total": 18,
+      "utilizables": 16
+    }
+  },
+  "uncertainties": [
+    "Cobertura administrativa del registro y relevamiento, no censo exhaustivo de pueblos o comunidades.",
+    "Corte 2024-02-23: no expresa situación actual ni presencia precolonial.",
+    "Precisión instrumental y datum no declarados en los metadatos consultados; decimales no equivalen a exactitud métrica.",
+    "Puntos de referencia de comunidades: no centroides legales ni límites catastrales.",
+    "Puntos compartidos y nombres coincidentes requieren revisión; no se alteran coordenadas.",
+    "La ventana de control argentina no comprueba pertenencia a provincia ni exactitud de campo.",
+    "Ausencia de coordenadas significa falta de información espacial en este archivo, no ausencia de comunidad."
+  ],
+  "granularPublication": "pendiente_revision_humana_y_comunitaria; preferir resumen provincial sin centroides"
+}

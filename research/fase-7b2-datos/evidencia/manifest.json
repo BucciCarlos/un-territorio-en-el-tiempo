@@ -1,0 +1,62 @@
+{
+  "retrievedDate": "2026-10-16",
+  "artifacts": [
+    {
+      "id": "argon-r2",
+      "sha256": "892262fdd012f6bcd20a1aa9bd901c78a7a1824e0a6ba6c05e369ec696d136ea",
+      "lines": 307,
+      "bytes": 63026,
+      "readCompletely": true,
+      "committed": false,
+      "role": "investigacion_no_aprobada"
+    },
+    {
+      "id": "inai-meta",
+      "sha256": "8bf5f7faa94770c2d09622e066401dffb55ed01eee8cd7abc24c22d75d2646bf",
+      "bytes": 12652,
+      "committed": false
+    },
+    {
+      "id": "inai-dictionary",
+      "sha256": "6155ab2962d43d8482e37104bdda594702c89c6df4f311a978fd2fc24b3b0681",
+      "bytes": 15486,
+      "committed": false
+    },
+    {
+      "id": "inai-20240223.csv",
+      "sha256": "e61e9b0ada3b19a23015f8a4cf50c8da1af506a416c150711ddf8b32f9769a7b",
+      "bytes": 678357,
+      "committed": false
+    },
+    {
+      "id": "zaburlin.pdf",
+      "sha256": "50fb0dc7262635016476930f4f82f9568e5113ded93467668bda8d7cc0b27a48",
+      "bytes": 839427,
+      "committed": false
+    },
+    {
+      "id": "zaburlin-scielo.html",
+      "sha256": "ac0a9ab0ad7a30f551d9548e0313f9c7c83f642d282dec7cba9ae992860aeed4",
+      "bytes": 104321,
+      "committed": false
+    },
+    {
+      "id": "galarza.pdf",
+      "sha256": "3f21ac04ed6b7cd53c5b7ad30deb57f707313b1d57db4a7368db44e6bffd86a3",
+      "bytes": 2338141,
+      "committed": false
+    },
+    {
+      "id": "galarza-meta.html",
+      "sha256": "8ccb267d15d6b81ac697882ce3d9ce8a831e484d161ac115b0fe5c1daaceca28",
+      "bytes": 27691,
+      "committed": false
+    }
+  ],
+  "webOnly": [
+    "https://whc.unesco.org/en/list/1459/maps/",
+    "https://whc.unesco.org/en/list/936/",
+    "https://whc.unesco.org/en/list/275/maps/"
+  ],
+  "note": "Fuentes UNESCO verificadas mediante lectura web; descarga directa HTTP 403. No se dispone de hash del HTML original: no se inventa. Se conserva transcripción mínima y localizador."
+}

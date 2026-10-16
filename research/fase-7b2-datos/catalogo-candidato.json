@@ -1,0 +1,926 @@
+{
+  "schemaVersion": 1,
+  "status": "preparacion_independiente_7b2a",
+  "publicable": false,
+  "publicationApproved": false,
+  "created": "2026-10-16",
+  "baseCommit": "6e8607094c6300bbd4f05ad6d8d5603e105016e1",
+  "categories": {
+    "A": "sitios_arqueologicos",
+    "B": "asentamientos_historicos_indigenas",
+    "C": "misiones_interaccion_colonial_indigena",
+    "D": "comunidades_contemporaneas",
+    "E": "referencias_linguisticas_regionales_no_territoriales"
+  },
+  "records": [
+    {
+      "id": "tastil",
+      "name": "Santa Rosa de Tastil",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-1459-ficha"
+      ],
+      "geography": {
+        "observationId": "tastil-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S24 27 0",
+          "lon": "W65 57 0"
+        },
+        "decimal": [
+          -65.95,
+          -24.45
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+        "regionDescription": "Segmento patrimonial Santa Rosa de Tastil; no toda la región de Tastil ni el territorio de un pueblo.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Contexto prehispánico e incaico de la red; cronología propia del componente pendiente.",
+        "sourceId": "unesco-1459-ficha",
+        "locator": "Brief synthesis",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-01",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "ranchillos",
+      "name": "Tambo de Ranchillos",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-1459-ficha"
+      ],
+      "geography": {
+        "observationId": "ranchillos-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S32 36 0",
+          "lon": "W69 28 0"
+        },
+        "decimal": [
+          -69.46666666666667,
+          -32.6
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+        "regionDescription": "Segmento patrimonial Ranchillos; no una estructura individual del tambo.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Contexto prehispánico e incaico de la red; cronología propia del componente pendiente.",
+        "sourceId": "unesco-1459-ficha",
+        "locator": "Brief synthesis",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-02",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO",
+          "R2-RANCHILLOS-REDONDEO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-RANCHILLOS-REDONDEO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "ciudacita",
+      "name": "La Ciudacita",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-1459-ficha"
+      ],
+      "geography": {
+        "observationId": "ciudacita-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S27 10 0",
+          "lon": "W66 0 0"
+        },
+        "decimal": [
+          -66.0,
+          -27.166666666666668
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+        "regionDescription": "Complejo arqueológico La Ciudacita; entidad distinta de Pucará del Aconquija.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Contexto prehispánico e incaico de la red; cronología propia del componente pendiente.",
+        "sourceId": "unesco-1459-ficha",
+        "locator": "Brief synthesis",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-03",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "pucara-aconquija",
+      "name": "Pucará del Aconquija",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-1459-ficha"
+      ],
+      "geography": {
+        "observationId": "aconquija-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S27 42 0",
+          "lon": "W66 0 0"
+        },
+        "decimal": [
+          -66.0,
+          -27.7
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+        "regionDescription": "Segmento Pucará del Aconquija; no La Ciudacita ni una jurisdicción indígena.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Contexto prehispánico e incaico de la red; cronología propia del componente pendiente.",
+        "sourceId": "unesco-1459-ficha",
+        "locator": "Brief synthesis",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-03",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "llullaillaco",
+      "name": "Complejo ceremonial de Llullaillaco",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-1459-ficha"
+      ],
+      "geography": {
+        "observationId": "llullaillaco-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S24 42 0",
+          "lon": "W68 31 0"
+        },
+        "decimal": [
+          -68.51666666666667,
+          -24.7
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+        "regionDescription": "Segmento ceremonial del volcán Llullaillaco; no punto de enterramiento ni ruta de acceso.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Contexto prehispánico e incaico de la red; cronología propia del componente pendiente.",
+        "sourceId": "unesco-1459-ficha",
+        "locator": "Brief synthesis",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": true,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-04",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "cueva-manos",
+      "name": "Cueva de las Manos, Río Pinturas",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-936"
+      ],
+      "geography": {
+        "observationId": "manos-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S47 8 60",
+          "lon": "W70 40 0"
+        },
+        "decimal": [
+          -70.66666666666667,
+          -47.15
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_del_bien_patrimonial_no_panel_de_arte",
+        "regionDescription": "Bien patrimonial del río Pinturas; el punto no identifica un panel ni una cueva exacta.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Cronología retenida: discrepancias internas de la ficha UNESCO.",
+        "sourceId": "unesco-936",
+        "locator": "Descripción EN, descripción ES y Brief synthesis; ver discrepancias.",
+        "verified": false,
+        "intervals": [],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": false,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": true,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-05",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO",
+          "UNESCO-936-DMS",
+          "UNESCO-936-CRONOLOGIA"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "UNESCO-936-CRONOLOGIA",
+          "UNESCO-936-DMS",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "san-ignacio-mini",
+      "name": "San Ignacio Miní",
+      "category": "C",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-275-tabla",
+        "unesco-275-ficha"
+      ],
+      "geography": {
+        "observationId": "san-ignacio-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S27 15 20.54",
+          "lon": "W55 31 53.16"
+        },
+        "decimal": [
+          -55.53143333333333,
+          -27.255705555555554
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 0.01,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_del_componente_misional",
+        "regionDescription": "Componente misional colonial; no representa el territorio guaraní precolonial.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Siglos XVII y XVIII; marco de construcción de misiones, sin fechar traslados individuales.",
+        "sourceId": "unesco-275-ficha",
+        "locator": "Descripción y Brief synthesis",
+        "verified": true,
+        "intervals": [
+          {
+            "start": 1601,
+            "end": 1800,
+            "era": "CE",
+            "meaning": "siglos_de_construccion_no_fundacion_o_abandono_exacto"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": true,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-06",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-ID",
+          "R2-MISIONES-COORD"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-COORD",
+          "R2-MISIONES-ID",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "santa-ana",
+      "name": "Nuestra Señora de Santa Ana",
+      "category": "C",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "unesco-275-tabla",
+        "unesco-275-ficha"
+      ],
+      "geography": {
+        "observationId": "santa-ana-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S27 23 26.12",
+          "lon": "W55 34 50.28"
+        },
+        "decimal": [
+          -55.58063333333334,
+          -27.39058888888889
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 0.01,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_del_componente_misional",
+        "regionDescription": "Componente misional colonial; no representa el territorio guaraní precolonial.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Siglos XVII y XVIII; marco de construcción de misiones, sin fechar traslados individuales.",
+        "sourceId": "unesco-275-ficha",
+        "locator": "Descripción y Brief synthesis",
+        "verified": true,
+        "intervals": [
+          {
+            "start": 1601,
+            "end": 1800,
+            "era": "CE",
+            "meaning": "siglos_de_construccion_no_fundacion_o_abandono_exacto"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": false,
+        "period": true,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-06",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-ID",
+          "R2-MISIONES-COORD"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-COORD",
+          "R2-MISIONES-ID",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "arroyo-seco-2",
+      "name": "Arroyo Seco 2",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "politis-2016"
+      ],
+      "geography": {
+        "observationId": null,
+        "original": null,
+        "decimal": null,
+        "conversion": null,
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": null,
+        "uncertaintyMeters": null,
+        "datum": "no_verificado",
+        "nature": "sin_punto_retenido",
+        "regionDescription": "Entorno de Tres Arroyos, región pampeana; sin punto de excavación.",
+        "missingReason": "Coordenada académica retenida por sensibilidad; no crear punto alternativo ni centroide."
+      },
+      "period": {
+        "label": "Episodios tempranos: ca. 12170–11180 años 14C AP y ca. 14064–13068 años cal AP.",
+        "sourceId": "politis-2016",
+        "locator": "Abstract e Introduction",
+        "verified": true,
+        "intervals": [
+          {
+            "start": 14064,
+            "end": 13068,
+            "era": "cal_BP",
+            "meaning": "episodios_tempranos_aproximados_referencia_BP_1950"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": false,
+        "license": true,
+        "period": true,
+        "humanApproval": "pendiente",
+        "coordinatePassageCheckedButWithheld": true
+      },
+      "protection": {
+        "sensitive": true,
+        "officialPublicReference": false,
+        "policy": "retener_coordenada",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-07",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-AS2-ESCALA-TEMPORAL",
+          "R2-AS2-DIFUSION"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-AS2-DIFUSION",
+          "R2-AS2-ESCALA-TEMPORAL",
+          "aprobacion_humana_pendiente",
+          "coordenada_retenida",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "pucara-tilcara",
+      "name": "Pucará de Tilcara",
+      "category": "A",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "zaburlin-2009",
+        "tilcara-oficial"
+      ],
+      "geography": {
+        "observationId": "tilcara-coord",
+        "original": {
+          "format": "DMS",
+          "lat": "S23 35",
+          "lon": "W65 23"
+        },
+        "decimal": [
+          -65.38333333333334,
+          -23.583333333333332
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": 60,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_el_pasaje_consultado",
+        "nature": "referencia_general_del_asentamiento_no_recinto",
+        "regionDescription": "Sector medio de la Quebrada de Humahuaca, al sur de la confluencia Huasamayo–Grande; referencia al minuto.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Secuencia por fases según Zaburlín (2009), sin un único origen étnico ni final absoluto en 1536.",
+        "sourceId": "zaburlin-2009",
+        "locator": "Conclusiones pp.98-100",
+        "verified": true,
+        "intervals": [
+          {
+            "start": 1100,
+            "end": 1300,
+            "era": "CE",
+            "meaning": "asentamientos_iniciales_segun_evidencia_discutida"
+          },
+          {
+            "start": 700,
+            "end": 900,
+            "era": "CE",
+            "meaning": "hipotesis_de_ocupaciones_mas_antiguas"
+          },
+          {
+            "start": 1200,
+            "end": 1430,
+            "era": "CE",
+            "meaning": "Desarrollos_Regionales_II"
+          },
+          {
+            "start": 1430,
+            "end": 1536,
+            "era": "CE",
+            "meaning": "fase_inca_en_la_periodizacion_del_articulo"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": true,
+        "period": true,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": false,
+        "officialPublicReference": true,
+        "policy": "solo_referencia_general_previa_revision",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-08",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-TILCARA-PERIODO"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-TILCARA-PERIODO",
+          "aprobacion_humana_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "quilmes-comunidad-2024",
+      "name": "Comunidad India Quilmes (registro INAI 2024)",
+      "category": "D",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "inai-20240223"
+      ],
+      "geography": {
+        "observationId": "quilmes-actual-coord",
+        "original": {
+          "format": "decimal",
+          "lat": "-26.343906",
+          "lon": "-66.011780"
+        },
+        "decimal": [
+          -66.01178,
+          -26.343906
+        ],
+        "conversion": "grados + minutos/60 + segundos/3600; signo S/O negativo; orden [lon, lat]",
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": null,
+        "uncertaintyMeters": null,
+        "datum": "no_declarado_en_los_metadatos_consultados",
+        "nature": "referencia_comunidad_contemporanea_no_catastro",
+        "regionDescription": "Referencia de comunidad contemporánea en Tucumán; no emplazamiento de la Antigua Ciudad de Quilmes.",
+        "missingReason": null
+      },
+      "period": {
+        "label": "Observación administrativa al 2024-02-23, no fecha de origen o extinción de la comunidad.",
+        "sourceId": "inai-20240223",
+        "locator": "Corte del dataset; ID 90002",
+        "verified": true,
+        "intervals": [
+          {
+            "date": "2024-02-23",
+            "era": "ISO",
+            "meaning": "fecha_del_conjunto"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial.",
+        "datasetDate": "2024-02-23"
+      },
+      "verification": {
+        "source": true,
+        "coordinate": true,
+        "license": true,
+        "period": true,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": true,
+        "officialPublicReference": false,
+        "policy": "evaluar_agregacion_y_consulta_comunitaria",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-09",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-INAI-ARCHIVO",
+          "R2-QUILMES-ENTIDADES",
+          "R2-QUILMES-PRECISION"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "R2-INAI-ARCHIVO",
+          "R2-QUILMES-ENTIDADES",
+          "R2-QUILMES-PRECISION",
+          "aprobacion_humana_pendiente",
+          "precision_y_datum_pendientes"
+        ]
+      }
+    },
+    {
+      "id": "quilmes-asentamiento-historico",
+      "name": "Antigua Ciudad de Quilmes",
+      "category": "B",
+      "editorialStatus": "candidato",
+      "approved": false,
+      "publicable": false,
+      "publicationApproved": false,
+      "sourceIds": [
+        "galarza-2025"
+      ],
+      "geography": {
+        "observationId": null,
+        "original": null,
+        "decimal": null,
+        "conversion": null,
+        "precisionDeclared": null,
+        "sourceResolutionArcSeconds": null,
+        "uncertaintyMeters": null,
+        "datum": "no_verificado",
+        "nature": "asentamiento_historico_sin_coordenada_verificada",
+        "regionDescription": "Margen occidental del sector central del valle de Santa María o Yocavil, piedemonte de la Sierra de Quilmes; descripción del área de estudio p.82.",
+        "missingReason": "No se obtuvo una coordenada textual independiente apropiada para integración. No geocodificar el área de estudio ni copiar el punto INAI."
+      },
+      "period": {
+        "label": "1535–1667: período de resistencia discutido en el estudio, no totalidad de la ocupación del sitio.",
+        "sourceId": "galarza-2025",
+        "locator": "Resumen p.79 y discusión; portada del volumen 2025.",
+        "verified": true,
+        "intervals": [
+          {
+            "start": 1535,
+            "end": 1667,
+            "era": "CE",
+            "meaning": "periodo_analitico_de_resistencia_no_origen_de_la_ciudad"
+          }
+        ],
+        "note": "Intervalo de evidencia, no extinción ni frontera territorial."
+      },
+      "verification": {
+        "source": true,
+        "coordinate": false,
+        "license": false,
+        "period": true,
+        "humanApproval": "pendiente"
+      },
+      "protection": {
+        "sensitive": true,
+        "officialPublicReference": false,
+        "policy": "sin_punto",
+        "humanReview": "pendiente"
+      },
+      "r2": {
+        "id": "PO-09",
+        "comparison": "contraste_realizado",
+        "findings": [
+          "R2-QUILMES-ENTIDADES",
+          "R2-GALARZA-BIBLIOGRAFIA"
+        ]
+      },
+      "integration": {
+        "status": "bloqueado",
+        "blockers": [
+          "coordenada_no_verificada",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "R2-QUILMES-ENTIDADES",
+          "R2-GALARZA-BIBLIOGRAFIA"
+        ]
+      }
+    }
+  ]
+}

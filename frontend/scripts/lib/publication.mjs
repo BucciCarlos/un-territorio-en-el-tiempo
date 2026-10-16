@@ -131,7 +131,9 @@ const unit = (id, kind, title, content, extra = {}) => ({
 /** Rutas internas del repositorio: una fuente que solo se puede verificar con una «copia local» no es verificable públicamente. */
 const INTERNAL_PATH = /research\/|ampliacion-concurso|6O-fuentes/;
 const withPathCheck = (u) => {
-  if (INTERNAL_PATH.test(canonical(u.content))) u.problems.push('su contenido cita una ruta interna del repositorio (p. ej. una «copia local» de una fuente): no es verificable públicamente; hay que citar la fuente pública');
+  // La procedencia en la investigación (7B-2) es interna y no viaja a lo público: no cuenta como cita de una ruta interna.
+  const visible = u.kind === 'place' && u.content?.place?.indigenous ? { ...u.content, place: { ...u.content.place, indigenous: { ...u.content.place.indigenous, provenance: undefined, reviewNotes: undefined, blockers: undefined, r2Findings: undefined } } } : u.content;
+  if (INTERNAL_PATH.test(canonical(visible))) u.problems.push('su contenido cita una ruta interna del repositorio (p. ej. una «copia local» de una fuente): no es verificable públicamente; hay que citar la fuente pública');
   return u;
 };
 
@@ -270,6 +272,9 @@ export function buildInventory(review) {
     }
     if (pl.hypotheses.some((h) => h.status === 'en_disputa')) u.acks.push('estado:en_disputa');
     if ((pl.pending ?? []).length) u.acks.push('pendiente:revision');
+    // Lugares indígenas (7B-2): cada bloqueo de la preparación 7B-2A y la sensibilidad deben reconocerse expresamente; nada se aprueba por haber corregido cifras.
+    for (const b of pl.indigenous?.blockers ?? []) if (b !== 'aprobacion_humana_pendiente') u.acks.push(`bloqueo:${b}`);
+    if (pl.indigenous?.protection?.sensitive) u.acks.push('proteccion:sensible');
     u.warnings.push(`Localización de ${pl.interval.label}: ${pl.hypotheses.length} hipótesis (${pl.hypotheses.map((h) => h.kind).join(', ')}) y ${pl.references.length} referencias de hoy; ningún emplazamiento colonial verificado.`);
     for (const t of pl.pending ?? []) u.warnings.push(`Pendiente: ${t}`);
     add(u);
@@ -581,6 +586,8 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     const places = placeIds.map((id) => {
       const u = inventory.byId.get(`place:${id}`);
       const { pending: _pending, ...pl } = clone(u.content.place);
+      // Lo interno de la revisión (bloqueos, hallazgos de R2, notas y procedencia en la investigación) no viaja: las limitaciones públicas sí.
+      if (pl.indigenous) { const { blockers: _b, r2Findings: _r, reviewNotes: _n, provenance: _p, ...pub } = pl.indigenous; pl.indigenous = pub; }
       Object.assign(sourcesOut, clone(u.content.sources));
       const approved = (r) => ({ ...r, editorialState: 'aprobada' });
       return {
@@ -646,6 +653,8 @@ export const REVIEW_MARKERS = [
   /correcciones_propuestas_en_revision/,
   /areas-originarias/,
   /localizaciones_en_revision_local/,
+  /"(blockers|r2Findings|reviewNotes|provenance)"\s*:/,
+  /\bR2-[A-Z0-9]+-[A-Z0-9-]+\b/,
   /"editorialState"\s*:\s*"en_revision_local"/,
   /prototipo_interno/,
   /correcciones\.json/,

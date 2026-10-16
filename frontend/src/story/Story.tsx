@@ -21,6 +21,9 @@ import { Drawer, drawerTabs, type DrawerTab } from './Drawer';
 import { areasView, settlementsFor } from './layers';
 import { ChampionStars } from './Champions';
 import { IndigenousDock, evidenceCardsFor } from './IndigenousInfo';
+import { SitesDock } from './IndigenousSites';
+import { frameForSites, indigenousPlaces, sitePoint, sitesForScene } from '../domain/indigenous';
+import type { SiteMarker } from './sitesLayout';
 import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
 import type { Insets } from './camera';
@@ -172,6 +175,33 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
     if (!pl) return undefined;
     return { glyphs: placeGlyphs(data.places, scene.id), tags: placeTags(data.places, scene.id), river: pl.view?.highlightRiver ?? null };
   }, [censusEntry, data.places, scene]);
+
+  /* ── Lugares indígenas documentados (7B-2) ──
+     La capa se activa por el período verificado de cada lugar (o al explorar); nunca dibuja áreas. «Localizar» desplaza la cámara con el mismo vuelo que cualquier encuadre
+     y «Volver al encuadre anterior» devuelve la escena a su encuadre. */
+  const [indLayer, setIndLayer] = useState(true);
+  const [indExplore, setIndExplore] = useState(false);
+  const [indBadges, setIndBadges] = useState(false);
+  const [indSelected, setIndSelected] = useState<string | null>(null);
+  const [indFocus, setIndFocus] = useState<ReturnType<typeof frameForSites> | null>(null);
+  const hasIndigenous = useMemo(() => indigenousPlaces(data.places).length > 0, [data.places]);
+  const sceneSites = useMemo(() => sitesForScene(data.places, censusEntry ? null : scene), [data.places, scene, censusEntry]);
+  const siteMarkers = useMemo<SiteMarker[]>(() => {
+    if (!hasIndigenous || censusEntry || !indLayer) return [];
+    const list = [...sceneSites.active.map((p) => ({ p, explore: false })), ...(indExplore ? sceneSites.explorable.map((p) => ({ p, explore: true })) : [])];
+    return list.flatMap(({ p, explore }) => { const pt = sitePoint(p); return pt ? [{ id: p.id, name: p.name, at: pt.coordinates, category: p.indigenous!.category, explore, sensitive: p.indigenous!.protection.sensitive }] : []; });
+  }, [hasIndigenous, censusEntry, indLayer, indExplore, sceneSites]);
+  const selectSite = useCallback((id: string | null) => setIndSelected(id), []);
+  const localizeSite = useCallback((id: string) => {
+    const pl = data.places?.places.find((x) => x.id === id);
+    const pt = pl ? sitePoint(pl) : null;
+    if (pl && pt) setIndFocus(frameForSites([{ id: pl.id, name: pl.name, at: pt.coordinates }]));
+  }, [data.places]);
+  const focusCluster = useCallback((ids: string[]) => {
+    const pts = ids.flatMap((id) => { const m = siteMarkers.find((x) => x.id === id); return m ? [{ id, name: m.name, at: m.at }] : []; });
+    if (pts.length) setIndFocus(frameForSites(pts));
+  }, [siteMarkers]);
+  const badgeData = indBadges && !censusEntry ? sceneSites.summary?.indigenous?.aggregate?.provinces ?? null : null;
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
   const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
@@ -216,8 +246,30 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const activeTab: DrawerTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]!.id;
   // La cámara sigue al acontecimiento en foco si tiene destino 6I; si no, se queda donde está la escena.
   const eventFrame = focusEvent?.frame ?? null;
-  const frame: FrameSpec = eventFrame ?? scene?.frame ?? { kind: 'overview' };
-  const sceneKey = censusEntry ? censusEntry.id : scene ? (eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
+  // En pantallas angostas el chip solo aparece cuando la escena tiene un lugar con punto (o se está explorando): así las escenas sin lugares, como la secuencia del Barco, conservan su encuadre y sus fichas.
+  const showSites = hasIndigenous && !censusEntry && !!data.places && (wide || sceneSites.active.length > 0 || indExplore || !!indSelected || !!indFocus);
+  const sitesDock = showSites && data.places ? (
+    <SitesDock
+      pkg={data.places}
+      sites={sceneSites}
+      layerOn={indLayer}
+      onLayer={(on) => { setIndLayer(on); if (!on) { setIndExplore(false); setIndSelected(null); setIndFocus(null); } }}
+      explore={indExplore}
+      onExplore={setIndExplore}
+      selectedId={indSelected}
+      onSelect={selectSite}
+      localized={!!indFocus && indFocus.pointId === indSelected}
+      focused={!!indFocus}
+      onLocalize={localizeSite}
+      onBack={() => setIndFocus(null)}
+      badgesOn={indBadges}
+      onBadges={setIndBadges}
+      badgesAvailable={!!provinces}
+      review={review}
+    />
+  ) : undefined;
+  const frame: FrameSpec = (!censusEntry ? indFocus : null) ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
+  const sceneKey = censusEntry ? censusEntry.id : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
 
   useEffect(() => {
@@ -229,7 +281,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
     document.title = selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
     setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : scene ? `${scene.position}. Capítulo ${scene.chapterOrder} de ${scene.chapterCount}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}` : '');
   }, [selection, scene, selectedCut, review]);
-  useEffect(() => { setFichaKey(null); setUnitFocus(null); }, [selectedSceneId, censusEntry?.id]);
+  useEffect(() => { setFichaKey(null); setUnitFocus(null); setIndFocus(null); setIndSelected(null); }, [selectedSceneId, censusEntry?.id]);
 
   /* ── Foco y teclado ── */
   const hudRef = useRef<HTMLElement>(null);
@@ -417,6 +469,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           obstacles={obstacles}
           geoBase={geoBase}
           placeLayer={placeLayer}
+          sites={hasIndigenous && !censusEntry ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -480,7 +533,12 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
           </>
         ) : null}
 
-        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn} cards={evidenceCards} />}
+        {/* La capa de lugares indígenas (7B-2) es la misma en revisión y en la compilación pública (solo con lugares aprobados). El prototipo de manchas y la evidencia
+            documentada siguen tras la guarda de compilación: el código público no los contiene. */}
+        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn} cards={evidenceCards} sites={sitesDock} />}
+        {__BUILD_MODE__ === 'public' && sitesDock && (
+          <aside className="sx-dock" data-testid="indigenous-dock" aria-label="Lugares indígenas documentados">{sitesDock}</aside>
+        )}
 
         {/* Leyenda compacta: lo imprescindible en una línea; «Leyenda» despliega la explicación completa. Las atribuciones están abajo. */}
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
@@ -493,6 +551,8 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
                 {placeLayer.glyphs.some((g) => g.kind === 'referencia_contemporanea') && <p className="sx-legend__row" data-testid="legend-place-ref"><i className="sx-sw sx-sw--placeref" aria-hidden="true" /> <span><strong>Referencia actual</strong> <span className="sx-legend__desc"><span className="sx-long">(localidad de hoy): orienta; no es el sitio histórico</span><span className="sx-short">no es el sitio histórico</span></span></span></p>}
               </>
             )}
+            {legendOpen && !selectedCut && siteMarkers.length > 0 && <p className="sx-legend__row" data-testid="legend-sites"><i className="sx-sw sx-sw--site" aria-hidden="true" /> <span><strong>Lugar indígena documentado</strong> <span className="sx-legend__desc">(△ sitio · □ misión): punto de referencia de una fuente; no es un territorio ni el fin de una presencia</span></span></p>}
+            {!selectedCut && badgeData && <p className="sx-legend__row" data-testid="legend-inai"><i className="sx-sw sx-sw--badge" aria-hidden="true" /> <span><strong>Comunidades registradas (INAI)</strong> <span className="sx-legend__desc">por provincia, corte 2024-02-23: un conteo con registros faltantes, no un territorio</span></span></p>}
             {__BUILD_MODE__ !== 'public' && areasOn ? (
               <p className="sx-legend__row" data-mobile="true" data-testid="legend-areas"><i className="sx-sw sx-sw--areas" aria-hidden="true" /> <span><strong>Prototipo interno de diseño</strong> <span className="sx-legend__desc"><span className="sx-long">(manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)</span><span className="sx-short">sin respaldo documental</span></span></span></p>
             ) : !selectedCut && (

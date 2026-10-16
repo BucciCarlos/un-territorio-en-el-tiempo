@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "publicable": false,
+  "review": "pendiente",
+  "scope": "R2 leído completo; sección Barco y Santiago fuera de alcance y no auditada en esta fase.",
+  "findings": [
+    {
+      "id": "R2-LIC-UNESCO",
+      "kind": "alcance_no_verificado",
+      "affected": [
+        "tastil",
+        "ranchillos",
+        "ciudacita",
+        "pucara-aconquija",
+        "llullaillaco",
+        "cueva-manos",
+        "san-ignacio-mini",
+        "santa-ana"
+      ],
+      "r2Claim": "R2 extiende CC BY-SA 3.0 IGO a las tablas y fichas completas.",
+      "primaryObservation": "Las páginas consultadas rotulan la licencia para Description; no se comprobó el mismo permiso para tablas, mapas ni expedientes. La ausencia de prueba no demuestra una prohibición, pero impide marcar licencia de la tabla como verificada.",
+      "sourceIds": [
+        "unesco-1459-tabla",
+        "unesco-936",
+        "unesco-275-tabla"
+      ],
+      "decision": "Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-RANCHILLOS-REDONDEO",
+      "kind": "discrepancia",
+      "affected": [
+        "ranchillos"
+      ],
+      "r2Claim": "Buffer 43,77 ha presentado como literal.",
+      "primaryObservation": "La tabla actual dice 43.768 ha. 43,77 es un redondeo, no la precisión original. Coordenada, ID 1459-012 y propiedad 7.7 ha coinciden.",
+      "sourceIds": [
+        "unesco-1459-tabla"
+      ],
+      "decision": "Conservar 43.768 como cadena decimal; no derivar un polígono ni un radio.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "UNESCO-936-DMS",
+      "kind": "anomalia_primaria_confirmada_en_R2",
+      "affected": [
+        "cueva-manos"
+      ],
+      "r2Claim": "R2 conserva 47°08′60″ y normaliza a 47°09′00″.",
+      "primaryObservation": "La ficha actual mantiene S47 8 60 W70 40 0. Los 60 segundos son una notación no canónica; la conversión aritmética equivale a 47°09′00″ sin desplazar el punto.",
+      "sourceIds": [
+        "unesco-936"
+      ],
+      "decision": "Conservar literal y acarreo explícito; revisión antes de exportar.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "UNESCO-936-CRONOLOGIA",
+      "kind": "discrepancia",
+      "affected": [
+        "cueva-manos"
+      ],
+      "r2Claim": "R2 sintetiza ca.7300 a.C.–700 d.C. y atribución ancestral Tehuelche/Aonikenk.",
+      "primaryObservation": "Ficha: descripción EN 13000–9500 años atrás; ES 13000–9500 a.C.; Brief synthesis 9300–1300 años atrás y posible ascendencia de grupos históricos. También aparecen buffer 2338 ha en síntesis y 2331 ha en metadatos. No son formulaciones equivalentes.",
+      "sourceIds": [
+        "unesco-936"
+      ],
+      "decision": "Retener cronología; no convertir BP relativo a consulta ni asignar pueblo actual a toda la secuencia. Conservar 2331 ha con localizador y advertencia.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-MISIONES-ID",
+      "kind": "discrepancia",
+      "affected": [
+        "san-ignacio-mini",
+        "santa-ana"
+      ],
+      "r2Claim": "Componentes 275-002 y 275-003.",
+      "primaryObservation": "La tabla actual del expediente 275 muestra literalmente 291-002 y 291-003. No se resuelve si es cambio o error del sitio UNESCO.",
+      "sourceIds": [
+        "unesco-275-tabla"
+      ],
+      "decision": "Conservar IDs de R2 y del original por separado; bloquear identidad del componente hasta revisión.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-MISIONES-COORD",
+      "kind": "discrepancia",
+      "affected": [
+        "san-ignacio-mini",
+        "santa-ana"
+      ],
+      "r2Claim": "Segundos enteros: 20/53 y 26/50, descritos como literales.",
+      "primaryObservation": "Original: S27 15 20.54 W55 31 53.16 y S27 23 26.12 W55 34 50.28. R2 elimina fracciones sin declararlo.",
+      "sourceIds": [
+        "unesco-275-tabla"
+      ],
+      "decision": "Mantener fracciones originales y conversión exacta; resolución escrita 0.01 segundos, error instrumental desconocido.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-AS2-ESCALA-TEMPORAL",
+      "kind": "discrepancia",
+      "affected": [
+        "arroyo-seco-2"
+      ],
+      "r2Claim": "Aproximadamente 14000–12170 años cal AP.",
+      "primaryObservation": "El abstract distingue 12170–11180 años radiocarbónicos AP de ca.14064–13068 cal AP. 12170 no se rotula cal AP.",
+      "sourceIds": [
+        "politis-2016"
+      ],
+      "decision": "Separar escalas y conservar aproximación; no transformar en un único intervalo CE.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-AS2-DIFUSION",
+      "kind": "criterio_editorial_no_satisfecho",
+      "affected": [
+        "arroyo-seco-2"
+      ],
+      "r2Claim": "Revista abierta y coordenada publicada bastan para considerar apto el punto de alta precisión.",
+      "primaryObservation": "El artículo documenta coordenada y enterramientos; no se verificó autorización institucional específica para difundir un marcador de precisión de excavación. CC BY 4.0 se comprobó; autorización patrimonial es otra dimensión.",
+      "sourceIds": [
+        "politis-2016"
+      ],
+      "decision": "No almacenar aquí la cadena exacta ni su conversión. Mantener DOI y pasaje para revisión autorizada.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-TILCARA-PERIODO",
+      "kind": "discrepancia",
+      "affected": [
+        "pucara-tilcara"
+      ],
+      "r2Claim": "Un único intervalo aproximado 1000–1536 y adscripción Omaguaca/Tilcara para la secuencia.",
+      "primaryObservation": "Zaburlín pp.98-100 diferencia inicios 1100–1300, hipótesis anteriores 700–900, fase 1200–1430 e inca 1430–1536, además de evidencia hispano-indígena. Coordenada al minuto y licencia NC-SA sí se confirmaron.",
+      "sourceIds": [
+        "zaburlin-2009"
+      ],
+      "decision": "Registrar fases con su carácter hipotético; no usar 1536 como desaparición ni asignar identidad única a la prehistoria.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-INAI-ARCHIVO",
+      "kind": "discrepancia",
+      "affected": [
+        "quilmes-comunidad-2024"
+      ],
+      "r2Claim": "2042 líneas; Quilmes en línea 2007; nombres de encabezado como pueblo_nombre, provincia_nombre, municipio_nombre; diccionario de 13 campos sin coordenadas.",
+      "primaryObservation": "Descarga actual: 1879 líneas físicas, 1878 registros, Quilmes ID90002 en línea1849, 26 columnas cuyo encabezado difiere de R2. Diccionario recuperado: 26 campos, incluidos comunidad_latitud_decimales y comunidad_longitud_decimales. R2 no adjunta hash para determinar si tuvo otra versión.",
+      "sourceIds": [
+        "inai-20240223",
+        "inai-diccionario"
+      ],
+      "decision": "Anclar al SHA256 de la descarga; bloquear selección Quilmes y revisión del dataset, no reemplazar evidencia R2 silenciosamente.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-QUILMES-ENTIDADES",
+      "kind": "discrepancia",
+      "affected": [
+        "quilmes-comunidad-2024",
+        "quilmes-asentamiento-historico"
+      ],
+      "r2Claim": "Una fila PO-09 combina Comunidad India Quilmes / Antigua Ciudad de Quilmes y superficie arqueológica.",
+      "primaryObservation": "El CSV registra una comunidad contemporánea; ese punto y sus metadatos no demuestran emplazamiento ni límites del asentamiento antiguo.",
+      "sourceIds": [
+        "inai-20240223"
+      ],
+      "decision": "Dos entidades e identificadores separados, sin igualdad espacial ni continuidad territorial automática.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-QUILMES-PRECISION",
+      "kind": "discrepancia",
+      "affected": [
+        "quilmes-comunidad-2024"
+      ],
+      "r2Claim": "Precisión aproximada de 10 m para el punto INAI.",
+      "primaryObservation": "Los seis decimales se conservan, pero no se declara error instrumental o datum en los metadatos consultados.",
+      "sourceIds": [
+        "inai-20240223",
+        "inai-diccionario"
+      ],
+      "decision": "uncertaintyMeters=null; no inventar radio ni representar propiedad comunitaria.",
+      "status": "bloqueado_hasta_revision_humana"
+    },
+    {
+      "id": "R2-GALARZA-BIBLIOGRAFIA",
+      "kind": "discrepancia",
+      "affected": [
+        "quilmes-asentamiento-historico"
+      ],
+      "r2Claim": "Título Aplicación de fotogrametría UAV y SIG al análisis arquitectónico... y Galarza J.",
+      "primaryObservation": "El DOI corresponde a un artículo sobre estructuras de almacenaje de Lorena Galarza y colaboradores. Portada: volumen 2025; aceptación: 24/09/2024; metadatos del depósito: 2024. Las 44 ha y los 446/145 recintos aparecen en resultados p.84, no en el resumen como afirma la tabla R2.",
+      "sourceIds": [
+        "galarza-2025"
+      ],
+      "decision": "Corregir referencia con fuente primaria y conservar divergencia de fecha; no geolocalizar con el INAI.",
+      "status": "bloqueado_hasta_revision_humana"
+    }
+  ]
+}

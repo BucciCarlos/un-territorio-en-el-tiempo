@@ -654,6 +654,8 @@ describe('separación revisión / pública en el código', () => {
     expect(story).toMatch(/__BUILD_MODE__ === 'public' \? undefined : data\.narrativeAreas/);
     // 6Q-D: las manchas se activan solas en revisión, pero cada pieza visible (tarjeta, franja de evidencia, fila de leyenda) sigue tras la guarda estática
     expect(story).toMatch(/__BUILD_MODE__ !== 'public' && <IndigenousDock/);
+    // 7B-2: en la compilación pública solo se renderiza la capa de lugares (sin el dock del prototipo) y únicamente si el catálogo aprobado la trae
+    expect(story).toMatch(/__BUILD_MODE__ === 'public' && sitesDock && \(\s*<aside className="sx-dock"/);
     expect(story).toMatch(/__BUILD_MODE__ !== 'public' && areasOn \?/);
     expect(story).toMatch(/__BUILD_MODE__ !== 'public' && review && !censusEntry/);
     const map = readFileSync(join(ROOT, 'src/story/StoryMap.tsx'), 'utf8');

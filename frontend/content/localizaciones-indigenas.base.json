@@ -1,0 +1,1833 @@
+{
+  "schemaVersion": 2,
+  "status": "localizaciones_en_revision_local",
+  "publicable": false,
+  "publicationApproved": false,
+  "note": "Fase 7B-2: lugares indígenas documentados (capa de pueblos originarios) importados de la preparación 7B-2A (research/fase-7b2-datos, cf4f36f). Todo en revisión local y sin aprobar. Cada lugar es un punto de referencia de una fuente oficial o un registro sin punto: ninguno representa el territorio de un pueblo. Se excluyen las coordenadas retenidas o no verificadas.",
+  "sources": {
+    "unesco-1459-tabla": {
+      "cita": "UNESCO World Heritage Centre. Qhapaq Ñan, Andean Road System, expediente 1459 (inscripción 2014), tabla Geographical data.",
+      "url": "https://whc.unesco.org/en/list/1459/maps/",
+      "licencia": "sin licencia específica verificada para la tabla (la CC BY-SA 3.0 IGO se declara para las descripciones): se citan las coordenadas como hechos mínimos; no se copian tablas ni mapas",
+      "nota": "La licencia CC BY-SA 3.0 IGO se declara para descripciones; no se comprobó su alcance a la tabla. No se copian mapas."
+    },
+    "unesco-1459-ficha": {
+      "cita": "UNESCO World Heritage Centre. Qhapaq Ñan, expediente 1459, descripción y valor universal excepcional.",
+      "url": "https://whc.unesco.org/en/list/1459/",
+      "licencia": "CC BY-SA 3.0 IGO (descripciones); no se extiende a mapas ni tablas",
+      "nota": "Descripciones identificadas bajo esta licencia; no extrapolar a mapas de Estados Parte."
+    },
+    "unesco-936": {
+      "cita": "UNESCO World Heritage Centre. Cueva de las Manos, Río Pinturas, expediente 936 (inscripción 1999).",
+      "url": "https://whc.unesco.org/en/list/936/",
+      "licencia": "sin licencia específica verificada para la coordenada y las superficies (la CC BY-SA 3.0 IGO se declara para la descripción): se cita como hecho mínimo",
+      "nota": "Descripción bajo CC BY-SA 3.0 IGO; alcance a coordenada y superficies pendiente."
+    },
+    "unesco-275-tabla": {
+      "cita": "UNESCO World Heritage Centre. Jesuit Missions of the Guaranis, expediente 275, tabla Geographical data.",
+      "url": "https://whc.unesco.org/en/list/275/maps/",
+      "licencia": "sin licencia específica verificada para la tabla: se citan las coordenadas como hechos mínimos; no se copian tablas ni mapas",
+      "nota": "No se extiende a la tabla la licencia declarada para descripciones. No se descargan mapas."
+    },
+    "unesco-275-ficha": {
+      "cita": "UNESCO World Heritage Centre. Jesuit Missions of the Guaranis, expediente 275, descripción y valor universal excepcional.",
+      "url": "https://whc.unesco.org/en/list/275/",
+      "licencia": "CC BY-SA 3.0 IGO (descripciones); no se extiende a mapas ni tablas",
+      "nota": "Descripción rotulada con licencia; no mapas ni otros componentes."
+    },
+    "politis-2016": {
+      "cita": "Politis, G. G., Gutiérrez, M. A., Rafuse, D. J. y Blasi, A. (2016). The Arrival of Homo sapiens into the Southern Cone at 14,000 Years Ago. PLOS ONE 11(9), e0162870. DOI: 10.1371/journal.pone.0162870.",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0162870",
+      "licencia": "CC BY 4.0 (el artículo); la licencia no autoriza difundir un marcador de excavación",
+      "nota": "Copyright del artículo y enlace de licencia comprobados. No se copian figuras ni se deriva autorización ética de la licencia."
+    },
+    "zaburlin-2009": {
+      "cita": "Zaburlín, María Amalia (2009). Historia de ocupación del Pucará de Tilcara (Jujuy, Argentina). Intersecciones en Antropología 10(1), 89-103.",
+      "url": "http://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S1850-373X2009000100007",
+      "licencia": "Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (SciELO): solo extracción factual con cita; sin figuras, planos ni texto expresivo",
+      "nota": "Footer de SciELO verificado; PDF Redalyc conserva copyright. Solo extracción factual con cita; figuras y texto expresivo excluidos."
+    },
+    "tilcara-oficial": {
+      "cita": "Ministerio de Cultura. Sitio arqueológico Pucará de Tilcara.",
+      "url": "https://www.argentina.gob.ar/capital-humano/cultura/monumentos/sitio-arqueologico-pucara-de-tilcara",
+      "licencia": "sin licencia específica verificada: solo referencia bibliográfica (no se reproducen fotografías ni texto)",
+      "nota": "Solo referencia bibliográfica; no reproducir fotografías o texto."
+    },
+    "inai-20240223": {
+      "cita": "Ministerio de Justicia / INAI. Listado de comunidades indígenas - 20240223, recurso f9b57566-3e7c-4449-b984-49a26897eb77.",
+      "url": "https://datos.jus.gob.ar/dataset/32967733-0d1b-4246-a8ef-e9b84ad33b1f/resource/f9b57566-3e7c-4449-b984-49a26897eb77/download/listado-comunidades-indigenas-20240223.csv",
+      "licencia": "CC BY 4.0 (ficha y API del dataset); no autoriza inferencias catastrales ni territoriales",
+      "nota": "Licencia declarada en la ficha y API CKAN del dataset; no autoriza inferencias catastrales."
+    },
+    "inai-diccionario": {
+      "cita": "INAI / Datos Justicia Argentina. Listado-de-comunidades-indigenas-metadata.md, Campos del recurso.",
+      "url": "https://raw.githubusercontent.com/datos-justicia-argentina/Listado-de-comunidades-indigenas/master/Listado-de-comunidades-indigenas-metadata.md",
+      "licencia": "sin licencia específica verificada: se usa una síntesis factual de los campos",
+      "nota": "Se conserva huella y síntesis factual, no una copia completa del documento."
+    },
+    "galarza-2025": {
+      "cita": "Galarza, Lorena; Dip, Alejandra; Peña Monné, José Luis; Sampietro Vattuone, María Marta (2025). Aproximación al conocimiento de las estructuras de almacenaje en el asentamiento semiurbano de la Antigua Ciudad de Quilmes (Tucumán-Argentina). Comechingonia 29(1), 79-97. DOI:10.37603/2250.7728.v.n.44286.",
+      "url": "https://zaguan.unizar.es/record/153671/files/texto_completo.pdf",
+      "licencia": "sin licencia específica verificada en el archivo consultado (R2 la reporta como Creative Commons Atribución-NoComercial 4.0): solo se cita; no se copian figuras ni perímetros",
+      "nota": "R2 y ficha del autor en ResearchGate indican Creative Commons Atribución-NoComercial 4.0; no se encontró declaración en PDF ni vínculo de licencia en el depósito universitario. Editor UNC devuelve acceso denegado. No copiar figuras ni ortomosaicos."
+    }
+  },
+  "places": [
+    {
+      "id": "lugar-ind-tastil",
+      "name": "Santa Rosa de Tastil",
+      "title": "Santa Rosa de Tastil",
+      "layer": "indigena",
+      "interval": {
+        "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La fuente solo da el contexto general de la red; no hay un período verificado para este componente, así que no se activa automáticamente en la cronología."
+        },
+        "periods": [],
+        "periodSummary": "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+          "Un punto de referencia de un segmento patrimonial no representa el territorio de un pueblo ni todos los sitios de la región."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "tastil",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "tastil-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-tastil",
+          "name": "Segmento patrimonial Santa Rosa de Tastil",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Segmento patrimonial Santa Rosa de Tastil (Salta), tal como lo describe la fuente; no toda la región de Tastil.",
+          "reasoning": "Es el componente de la red Qhapaq Ñan inscripto por UNESCO. La fuente lo describe como segmento patrimonial; no define un territorio ni un asentamiento delimitado.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 1459).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "El punto y las hectáreas del bien no son un polígono: no se dibuja ningún área.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-tastil",
+          "name": "Santa Rosa de Tastil (referencia del segmento)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -65.95,
+            -24.45
+          ],
+          "coordinateInfo": {
+            "original": "S24 27 0, W65 57 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia de segmento patrimonial no estructura individual"
+          },
+          "refersTo": "el segmento patrimonial Santa Rosa de Tastil de la red Qhapaq Ñan",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 1459, componente 1459-002 (consultada el 2026-10-16): S24 27 0, W65 57 0 (resolución escrita: al minuto); convertida a [-65.9500, -24.4500] por aritmética, sin cambio de datum.",
+          "precision": "Referencia de un segmento patrimonial, escrita al minuto de arco (≈ 1,8 km en latitud): ubica el bien, no una estructura individual. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de una estructura: es el punto de referencia que UNESCO asigna al segmento patrimonial.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-ranchillos",
+      "name": "Tambo de Ranchillos",
+      "title": "Tambo de Ranchillos",
+      "layer": "indigena",
+      "interval": {
+        "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La fuente solo da el contexto general de la red; no hay un período verificado para este componente, así que no se activa automáticamente en la cronología."
+        },
+        "periods": [],
+        "periodSummary": "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+          "Un punto de referencia de un segmento patrimonial no representa el territorio de un pueblo ni todos los sitios de la región."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-RANCHILLOS-REDONDEO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO",
+          "R2-RANCHILLOS-REDONDEO"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia.",
+          "R2-RANCHILLOS-REDONDEO: Conservar 43.768 como cadena decimal; no derivar un polígono ni un radio."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "ranchillos",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "ranchillos-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-ranchillos",
+          "name": "Segmento patrimonial Tambo de Ranchillos",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Segmento patrimonial Ranchillos (Mendoza); no una estructura individual del tambo.",
+          "reasoning": "Es el componente de la red Qhapaq Ñan inscripto por UNESCO. La fuente lo describe como segmento patrimonial; no define un territorio ni un asentamiento delimitado.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 1459).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "El punto y las hectáreas del bien no son un polígono: no se dibuja ningún área.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-ranchillos",
+          "name": "Tambo de Ranchillos (referencia del segmento)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -69.46666666666667,
+            -32.6
+          ],
+          "coordinateInfo": {
+            "original": "S32 36 0, W69 28 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia de segmento patrimonial no estructura individual"
+          },
+          "refersTo": "el segmento patrimonial Tambo de Ranchillos de la red Qhapaq Ñan",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 1459, componente 1459-012 (consultada el 2026-10-16): S32 36 0, W69 28 0 (resolución escrita: al minuto); convertida a [-69.4667, -32.6000] por aritmética, sin cambio de datum.",
+          "precision": "Referencia de un segmento patrimonial, escrita al minuto de arco (≈ 1,8 km en latitud): ubica el bien, no una estructura individual. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de una estructura: es el punto de referencia que UNESCO asigna al segmento patrimonial.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "R2 redondea la superficie de amortiguación (43,77 ha frente a 43.768 ha de la tabla): se conserva la cifra original; no se deriva ningún polígono.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-ciudacita",
+      "name": "La Ciudacita",
+      "title": "La Ciudacita",
+      "layer": "indigena",
+      "interval": {
+        "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La fuente solo da el contexto general de la red; no hay un período verificado para este componente, así que no se activa automáticamente en la cronología."
+        },
+        "periods": [],
+        "periodSummary": "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+          "Un punto de referencia de un segmento patrimonial no representa el territorio de un pueblo ni todos los sitios de la región."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "ciudacita",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "ciudacita-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-ciudacita",
+          "name": "Segmento patrimonial La Ciudacita",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Complejo arqueológico La Ciudacita (Tucumán); entidad distinta del Pucará del Aconquija.",
+          "reasoning": "Es el componente de la red Qhapaq Ñan inscripto por UNESCO. La fuente lo describe como segmento patrimonial; no define un territorio ni un asentamiento delimitado.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 1459).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "El punto y las hectáreas del bien no son un polígono: no se dibuja ningún área.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-ciudacita",
+          "name": "La Ciudacita (referencia del segmento)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -66.0,
+            -27.166666666666668
+          ],
+          "coordinateInfo": {
+            "original": "S27 10 0, W66 0 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia de segmento patrimonial no estructura individual"
+          },
+          "refersTo": "el segmento patrimonial La Ciudacita de la red Qhapaq Ñan",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 1459, componente 1459-006 (consultada el 2026-10-16): S27 10 0, W66 0 0 (resolución escrita: al minuto); convertida a [-66.0000, -27.1667] por aritmética, sin cambio de datum.",
+          "precision": "Referencia de un segmento patrimonial, escrita al minuto de arco (≈ 1,8 km en latitud): ubica el bien, no una estructura individual. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de una estructura: es el punto de referencia que UNESCO asigna al segmento patrimonial.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-pucara-aconquija",
+      "name": "Pucará del Aconquija",
+      "title": "Pucará del Aconquija",
+      "layer": "indigena",
+      "interval": {
+        "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La fuente solo da el contexto general de la red; no hay un período verificado para este componente, así que no se activa automáticamente en la cronología."
+        },
+        "periods": [],
+        "periodSummary": "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+          "Un punto de referencia de un segmento patrimonial no representa el territorio de un pueblo ni todos los sitios de la región."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "pucara-aconquija",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "aconquija-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-pucara-aconquija",
+          "name": "Segmento patrimonial Pucará del Aconquija",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Segmento Pucará del Aconquija; no es La Ciudacita ni una jurisdicción indígena.",
+          "reasoning": "Es el componente de la red Qhapaq Ñan inscripto por UNESCO. La fuente lo describe como segmento patrimonial; no define un territorio ni un asentamiento delimitado.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 1459).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "El punto y las hectáreas del bien no son un polígono: no se dibuja ningún área.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-pucara-aconquija",
+          "name": "Pucará del Aconquija (referencia del segmento)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -66.0,
+            -27.7
+          ],
+          "coordinateInfo": {
+            "original": "S27 42 0, W66 0 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia de segmento patrimonial no estructura individual"
+          },
+          "refersTo": "el segmento patrimonial Pucará del Aconquija de la red Qhapaq Ñan",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 1459, componente de la red (consultada el 2026-10-16): S27 42 0, W66 0 0 (resolución escrita: al minuto); convertida a [-66.0000, -27.7000] por aritmética, sin cambio de datum.",
+          "precision": "Referencia de un segmento patrimonial, escrita al minuto de arco (≈ 1,8 km en latitud): ubica el bien, no una estructura individual. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de una estructura: es el punto de referencia que UNESCO asigna al segmento patrimonial.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-llullaillaco",
+      "name": "Complejo ceremonial de Llullaillaco",
+      "title": "Complejo ceremonial de Llullaillaco",
+      "layer": "indigena",
+      "interval": {
+        "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La fuente solo da el contexto general de la red; no hay un período verificado para este componente, así que no se activa automáticamente en la cronología."
+        },
+        "periods": [],
+        "periodSummary": "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+        "protection": {
+          "sensitive": true,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Contexto prehispánico e incaico de la red Qhapaq Ñan; el período propio de este componente está pendiente de verificar, por lo que no se activa por época (solo al explorar). Es un intervalo de evidencia: no indica extinción ni límites de ningún pueblo.",
+          "Un punto de referencia de un segmento patrimonial no representa el territorio de un pueblo ni todos los sitios de la región.",
+          "Es un lugar sagrado y sensible: se muestra solo como referencia general del segmento patrimonial; sin lugares de enterramiento ni rutas."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "llullaillaco",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "llullaillaco-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-llullaillaco",
+          "name": "Segmento patrimonial Complejo ceremonial de Llullaillaco",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Segmento ceremonial del volcán Llullaillaco (Salta); no un punto de enterramiento ni una ruta de acceso.",
+          "reasoning": "Es el componente de la red Qhapaq Ñan inscripto por UNESCO. La fuente lo describe como segmento patrimonial; no define un territorio ni un asentamiento delimitado.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 1459).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "El punto y las hectáreas del bien no son un polígono: no se dibuja ningún área.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-llullaillaco",
+          "name": "Complejo ceremonial de Llullaillaco (referencia del segmento)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -68.51666666666667,
+            -24.7
+          ],
+          "coordinateInfo": {
+            "original": "S24 42 0, W68 31 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia de segmento patrimonial no estructura individual"
+          },
+          "refersTo": "el segmento patrimonial Complejo ceremonial de Llullaillaco de la red Qhapaq Ñan",
+          "interval": {
+            "label": "Contexto prehispánico e incaico de la red (período propio por verificar)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 1459, componente de la red (consultada el 2026-10-16): S24 42 0, W68 31 0 (resolución escrita: al minuto); convertida a [-68.5167, -24.7000] por aritmética, sin cambio de datum.",
+          "precision": "Referencia de un segmento patrimonial, escrita al minuto de arco (≈ 1,8 km en latitud): ubica el bien, no una estructura individual. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de una estructura: es el punto de referencia que UNESCO asigna al segmento patrimonial.",
+          "licencia": "Coordenada citada como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-1459-tabla",
+              "aporta": "coordenada de referencia del segmento"
+            },
+            {
+              "ref": "unesco-1459-ficha",
+              "aporta": "contexto de la red (sin cronología individual)"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-cueva-manos",
+      "name": "Cueva de las Manos, río Pinturas",
+      "title": "Cueva de las Manos, río Pinturas",
+      "layer": "indigena",
+      "interval": {
+        "label": "Cronología retenida (la ficha de UNESCO ofrece formulaciones que no coinciden)",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "solo_exploracion",
+          "reason": "La cronología de la ficha es contradictoria y se retiene: no se activa por época."
+        },
+        "periods": [],
+        "periodSummary": "Cronología retenida: la ficha de UNESCO ofrece formulaciones que no coinciden (descripción en inglés: 13000–9500 años atrás; en español: 13000–9500 a. C.; síntesis: 9300–1300 años atrás). No se elige una ni se convierte a una escala común.",
+        "protection": {
+          "sensitive": true,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Cronología retenida: la ficha de UNESCO ofrece formulaciones que no coinciden (descripción en inglés: 13000–9500 años atrás; en español: 13000–9500 a. C.; síntesis: 9300–1300 años atrás). No se elige una ni se convierte a una escala común.",
+          "Lugar patrimonial sensible: se muestra solo como referencia general del bien, sin paneles ni accesos.",
+          "No se atribuye la secuencia completa a un pueblo actual."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "UNESCO-936-CRONOLOGIA",
+          "UNESCO-936-DMS",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "periodo_individual_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO",
+          "UNESCO-936-DMS",
+          "UNESCO-936-CRONOLOGIA"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia.",
+          "UNESCO-936-DMS: Conservar literal y acarreo explícito; revisión antes de exportar.",
+          "UNESCO-936-CRONOLOGIA: Retener cronología; no convertir BP relativo a consulta ni asignar pueblo actual a toda la secuencia. Conservar 2331 ha con localizador y advertencia."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "cueva-manos",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "manos-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-cueva-manos",
+          "name": "Bien patrimonial del río Pinturas",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "Cronología retenida (la ficha de UNESCO ofrece formulaciones que no coinciden)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Bien patrimonial Cueva de las Manos (Santa Cruz); el punto no identifica un panel ni una cueva exacta.",
+          "reasoning": "Es el bien inscripto por UNESCO. La fuente asocia el arte rupestre a una larga secuencia; no se atribuye la secuencia completa a un pueblo ni se la reduce a una fecha.",
+          "evidence": "Ficha de UNESCO (expediente 936).",
+          "precision": "Escala del bien patrimonial; sin límites.",
+          "warning": "No se atribuye identidad étnica a toda la secuencia prehistórica ni se dibuja un área.",
+          "licencia": "Coordenada citada como hecho mínimo (licencia de la coordenada sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-936",
+              "aporta": "coordenada de referencia y formulaciones cronológicas divergentes"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-cueva-manos",
+          "name": "Cueva de las Manos (referencia del bien)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -70.66666666666667,
+            -47.15
+          ],
+          "coordinateInfo": {
+            "original": "S47 8 60, W70 40 0",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia del bien patrimonial no panel de arte"
+          },
+          "refersTo": "el bien patrimonial del río Pinturas",
+          "interval": {
+            "label": "Cronología retenida (la ficha de UNESCO ofrece formulaciones que no coinciden)",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, ficha del bien 936 (consultada el 2026-10-16): S47 8 60, W70 40 0 (60 segundos: notación no canónica que equivale a 47°09′00″); [−70,6667; −47,1500] por aritmética, sin cambio de datum.",
+          "precision": "Referencia del bien patrimonial, escrita al minuto: no identifica un panel ni una cueva. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de un panel: es el punto de referencia general del bien, lugar sensible.",
+          "licencia": "Coordenada citada como hecho mínimo (licencia de la coordenada sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-936",
+              "aporta": "coordenada de referencia y formulaciones cronológicas divergentes"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "La ficha de UNESCO ofrece cronologías que no coinciden entre sí ni con R2: se retiene el período.",
+        "La ficha de UNESCO escribe 47°08′60″ (60 segundos); se conserva literal y equivale a 47°09′00″.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Período propio de este componente sin verificar: no se activa por escena, solo al explorar.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-san-ignacio-mini",
+      "name": "San Ignacio Miní",
+      "title": "San Ignacio Miní",
+      "layer": "indigena",
+      "interval": {
+        "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+        "startYear": 1601,
+        "endYear": 1800,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "mision_colonial",
+        "activation": {
+          "mode": "periodo_verificado",
+          "reason": "Período verificado (siglos XVII y XVIII): se activa en las escenas de esos años."
+        },
+        "periods": [
+          {
+            "start": 1601,
+            "end": 1800,
+            "scale": "CE",
+            "meaning": "siglos de construcción de las misiones, como marco general; no equivale a una fecha de fundación o abandono ni al fin de la presencia guaraní",
+            "text": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Siglos XVII y XVIII (1601–1800 d. C.): marco de construcción de las misiones según la ficha de UNESCO, sin fechar traslados ni abandonos individuales. Es un intervalo de evidencia: no equivale al fin de la presencia guaraní.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Siglos XVII y XVIII (1601–1800 d. C.): marco de construcción de las misiones según la ficha de UNESCO, sin fechar traslados ni abandonos individuales. Es un intervalo de evidencia: no equivale al fin de la presencia guaraní.",
+          "Una misión es un asentamiento colonial de interacción y no representa el territorio guaraní precolonial ni su continuidad actual.",
+          "La identidad numérica del componente en UNESCO tiene una discrepancia pendiente de resolver."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-COORD",
+          "R2-MISIONES-ID",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-ID",
+          "R2-MISIONES-COORD"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia.",
+          "R2-MISIONES-ID: Conservar IDs de R2 y del original por separado; bloquear identidad del componente hasta revisión.",
+          "R2-MISIONES-COORD: Mantener fracciones originales y conversión exacta; resolución escrita 0.01 segundos, error instrumental desconocido."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "san-ignacio-mini",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "san-ignacio-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-lugar-ind-san-ignacio-mini",
+          "name": "Componente misional San Ignacio Miní",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "startYear": 1601,
+            "endYear": 1800,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Componente misional colonial San Ignacio Miní (Misiones); no representa el territorio guaraní precolonial.",
+          "reasoning": "Es un componente de las misiones jesuíticas guaraníes inscripto por UNESCO: un asentamiento colonial de interacción entre jesuitas y guaraníes.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 275).",
+          "precision": "Escala del componente; sin límites.",
+          "warning": "No es el territorio guaraní ni el de las misiones en conjunto.",
+          "licencia": "Coordenadas citadas como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-275-tabla",
+              "aporta": "coordenadas literales de la tabla actual"
+            },
+            {
+              "ref": "unesco-275-ficha",
+              "aporta": "contexto de las misiones de los siglos XVII y XVIII"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-lugar-ind-san-ignacio-mini",
+          "name": "San Ignacio Miní (referencia del componente)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -55.53143333333333,
+            -27.255705555555554
+          ],
+          "coordinateInfo": {
+            "original": "S27 15 20.54, W55 31 53.16",
+            "resolutionArcSeconds": 0.01,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia del componente misional"
+          },
+          "refersTo": "el componente misional San Ignacio Miní",
+          "interval": {
+            "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "startYear": 1601,
+            "endYear": 1800,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 275 (consultada el 2026-10-16): S27 15 20.54, W55 31 53.16 (resolución escrita de 0,01 segundos); [-55.53143, -27.25571] por aritmética, sin cambio de datum. La tabla actual rotula el componente con un identificador distinto del que da R2.",
+          "precision": "Resolución escrita de 0,01 segundos: es la resolución del dato, no una exactitud de campo. Error instrumental desconocido y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio guaraní ni el de las misiones: es el punto de referencia del componente misional.",
+          "licencia": "Coordenadas citadas como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-275-tabla",
+              "aporta": "coordenadas literales de la tabla actual"
+            },
+            {
+              "ref": "unesco-275-ficha",
+              "aporta": "contexto de las misiones de los siglos XVII y XVIII"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "R2 omite las fracciones de segundo de la tabla original: se conservan las originales.",
+        "La tabla actual de UNESCO identifica los componentes como 291-002 y 291-003 (R2: 275-002 y 275-003): identidad del componente sin resolver.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-santa-ana",
+      "name": "Nuestra Señora de Santa Ana",
+      "title": "Nuestra Señora de Santa Ana",
+      "layer": "indigena",
+      "interval": {
+        "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+        "startYear": 1601,
+        "endYear": 1800,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "mision_colonial",
+        "activation": {
+          "mode": "periodo_verificado",
+          "reason": "Período verificado (siglos XVII y XVIII): se activa en las escenas de esos años."
+        },
+        "periods": [
+          {
+            "start": 1601,
+            "end": 1800,
+            "scale": "CE",
+            "meaning": "siglos de construcción de las misiones, como marco general; no equivale a una fecha de fundación o abandono ni al fin de la presencia guaraní",
+            "text": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Siglos XVII y XVIII (1601–1800 d. C.): marco de construcción de las misiones según la ficha de UNESCO, sin fechar traslados ni abandonos individuales. Es un intervalo de evidencia: no equivale al fin de la presencia guaraní.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Siglos XVII y XVIII (1601–1800 d. C.): marco de construcción de las misiones según la ficha de UNESCO, sin fechar traslados ni abandonos individuales. Es un intervalo de evidencia: no equivale al fin de la presencia guaraní.",
+          "Una misión es un asentamiento colonial de interacción y no representa el territorio guaraní precolonial ni su continuidad actual.",
+          "La identidad numérica del componente en UNESCO tiene una discrepancia pendiente de resolver."
+        ],
+        "blockers": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-COORD",
+          "R2-MISIONES-ID",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-LIC-UNESCO",
+          "R2-MISIONES-ID",
+          "R2-MISIONES-COORD"
+        ],
+        "reviewNotes": [
+          "R2-LIC-UNESCO: Conservar hechos mínimos citados en preparación; no exportar mapas, tablas completas ni conceder licencia a sus coordenadas por inferencia.",
+          "R2-MISIONES-ID: Conservar IDs de R2 y del original por separado; bloquear identidad del componente hasta revisión.",
+          "R2-MISIONES-COORD: Mantener fracciones originales y conversión exacta; resolución escrita 0.01 segundos, error instrumental desconocido."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "santa-ana",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "santa-ana-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-lugar-ind-santa-ana",
+          "name": "Componente misional Nuestra Señora de Santa Ana",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "startYear": 1601,
+            "endYear": 1800,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Componente misional colonial Nuestra Señora de Santa Ana (Misiones); no representa el territorio guaraní precolonial.",
+          "reasoning": "Es un componente de las misiones jesuíticas guaraníes inscripto por UNESCO: un asentamiento colonial de interacción entre jesuitas y guaraníes.",
+          "evidence": "Ficha y tabla de UNESCO (expediente 275).",
+          "precision": "Escala del componente; sin límites.",
+          "warning": "No es el territorio guaraní ni el de las misiones en conjunto.",
+          "licencia": "Coordenadas citadas como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-275-tabla",
+              "aporta": "coordenadas literales de la tabla actual"
+            },
+            {
+              "ref": "unesco-275-ficha",
+              "aporta": "contexto de las misiones de los siglos XVII y XVIII"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-lugar-ind-santa-ana",
+          "name": "Nuestra Señora de Santa Ana (referencia del componente)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -55.58063333333334,
+            -27.39058888888889
+          ],
+          "coordinateInfo": {
+            "original": "S27 23 26.12, W55 34 50.28",
+            "resolutionArcSeconds": 0.01,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia del componente misional"
+          },
+          "refersTo": "el componente misional Nuestra Señora de Santa Ana",
+          "interval": {
+            "label": "siglos XVII y XVIII (1601–1800 d. C.)",
+            "startYear": 1601,
+            "endYear": 1800,
+            "precision": "intervalo"
+          },
+          "evidence": "UNESCO, tabla «Geographical data» del expediente 275 (consultada el 2026-10-16): S27 23 26.12, W55 34 50.28 (resolución escrita de 0,01 segundos); [-55.58063, -27.39059] por aritmética, sin cambio de datum. La tabla actual rotula el componente con un identificador distinto del que da R2.",
+          "precision": "Resolución escrita de 0,01 segundos: es la resolución del dato, no una exactitud de campo. Error instrumental desconocido y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio guaraní ni el de las misiones: es el punto de referencia del componente misional.",
+          "licencia": "Coordenadas citadas como hecho mínimo de la tabla de UNESCO (licencia de la tabla sin verificar); elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "unesco-275-tabla",
+              "aporta": "coordenadas literales de la tabla actual"
+            },
+            {
+              "ref": "unesco-275-ficha",
+              "aporta": "contexto de las misiones de los siglos XVII y XVIII"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Licencia de las tablas de UNESCO sin verificar (solo las descripciones declaran CC BY-SA 3.0 IGO): decidir si basta con citar hechos mínimos.",
+        "R2 omite las fracciones de segundo de la tabla original: se conservan las originales.",
+        "La tabla actual de UNESCO identifica los componentes como 291-002 y 291-003 (R2: 275-002 y 275-003): identidad del componente sin resolver.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-arroyo-seco-2",
+      "name": "Arroyo Seco 2",
+      "title": "Arroyo Seco 2",
+      "layer": "indigena",
+      "interval": {
+        "label": "ca. 14064–13068 años cal. AP",
+        "startYear": null,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "sin_punto",
+          "reason": "La coordenada se retiene por sensibilidad patrimonial: se lista en las escenas anteriores a la colonización, sin punto en el mapa."
+        },
+        "periods": [
+          {
+            "start": 12170,
+            "end": 11180,
+            "scale": "14C_BP",
+            "meaning": "edades radiocarbónicas sin calibrar de los episodios tempranos",
+            "text": "12170–11180 años 14C AP (sin calibrar)",
+            "verified": true
+          },
+          {
+            "start": 14064,
+            "end": 13068,
+            "scale": "cal_BP",
+            "meaning": "los mismos episodios en años calibrados, aproximados; escala BP referida a 1950",
+            "text": "ca. 14064–13068 años cal. AP (antes de 1950)",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Episodios tempranos de ocupación humana: ca. 14064–13068 años cal. AP (calibrados, antes de 1950), equivalentes a 12170–11180 años radiocarbónicos 14C AP sin calibrar. No son años d. C. ni a. C.: son escalas distintas y no se unifican.",
+        "protection": {
+          "sensitive": true,
+          "policy": "retener_coordenada"
+        },
+        "limitations": [
+          "Episodios tempranos de ocupación humana: ca. 14064–13068 años cal. AP (calibrados, antes de 1950), equivalentes a 12170–11180 años radiocarbónicos 14C AP sin calibrar. No son años d. C. ni a. C.: son escalas distintas y no se unifican.",
+          "La ubicación detallada se retiene por sensibilidad patrimonial: sin punto, desplazado ni centroide.",
+          "Un sitio no representa el territorio ni la identidad de un pueblo."
+        ],
+        "blockers": [
+          "R2-AS2-DIFUSION",
+          "R2-AS2-ESCALA-TEMPORAL",
+          "aprobacion_humana_pendiente",
+          "coordenada_retenida",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-AS2-ESCALA-TEMPORAL",
+          "R2-AS2-DIFUSION"
+        ],
+        "reviewNotes": [
+          "R2-AS2-ESCALA-TEMPORAL: Separar escalas y conservar aproximación; no transformar en un único intervalo CE.",
+          "R2-AS2-DIFUSION: No almacenar aquí la cadena exacta ni su conversión. Mantener DOI y pasaje para revisión autorizada."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "arroyo-seco-2",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": null
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-arroyo-seco-2",
+          "name": "Entorno de Tres Arroyos, región pampeana",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "ca. 14064–13068 años cal. AP",
+            "startYear": null,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Entorno de Tres Arroyos (región pampeana, provincia de Buenos Aires); sin punto de excavación.",
+          "reasoning": "El artículo documenta un sitio de ocupación humana temprana. La coordenada publicada se retiene por sensibilidad patrimonial: no se muestra un punto, ni uno desplazado, ni un centroide.",
+          "evidence": "Politis et al. 2016, resumen e introducción.",
+          "precision": "Regional; sin punto.",
+          "warning": "No hay marcador: la ubicación detallada se retiene hasta una revisión patrimonial específica.",
+          "licencia": "Cita de un artículo CC BY 4.0; la licencia no autoriza difundir un marcador de excavación",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "politis-2016",
+              "aporta": "fechas radiocarbónicas y calibradas; coordenada académica retenida"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [],
+      "pending": [
+        "No consta autorización para difundir un marcador de precisión de excavación: coordenada retenida.",
+        "R2 mezcla edades radiocarbónicas y calibradas: se distinguen las dos escalas.",
+        "Coordenada retenida por sensibilidad patrimonial.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición.",
+        "Autorización específica para difundir cualquier marcador de la excavación."
+      ]
+    },
+    {
+      "id": "lugar-ind-pucara-tilcara",
+      "name": "Pucará de Tilcara",
+      "title": "Pucará de Tilcara",
+      "layer": "indigena",
+      "interval": {
+        "label": "ca. 1100–1536 d. C. (fases; ver ficha)",
+        "startYear": 1100,
+        "endYear": 1536,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "sitio_arqueologico",
+        "activation": {
+          "mode": "periodo_verificado",
+          "reason": "Períodos verificados (ca. 1100–1536 d. C., por fases): se activa en las escenas de esos años."
+        },
+        "periods": [
+          {
+            "start": 1100,
+            "end": 1300,
+            "scale": "CE",
+            "meaning": "asentamientos iniciales según evidencia discutida",
+            "text": "ca. 1100–1300 d. C.",
+            "verified": true
+          },
+          {
+            "start": 700,
+            "end": 900,
+            "scale": "CE",
+            "meaning": "hipótesis de ocupaciones más antiguas, no verificada",
+            "text": "ca. 700–900 d. C. (hipótesis)",
+            "verified": false
+          },
+          {
+            "start": 1200,
+            "end": 1430,
+            "scale": "CE",
+            "meaning": "Desarrollos Regionales II en la periodización del artículo",
+            "text": "ca. 1200–1430 d. C.",
+            "verified": true
+          },
+          {
+            "start": 1430,
+            "end": 1536,
+            "scale": "CE",
+            "meaning": "fase inca en la periodización del artículo; el corte de 1536 no implica el fin de la presencia indígena en el sitio",
+            "text": "ca. 1430–1536 d. C.",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Fases según Zaburlín (2009): asentamientos iniciales ca. 1100–1300 d. C. (evidencia discutida; hipótesis de ocupaciones desde ca. 700–900 d. C.), Desarrollos Regionales II ca. 1200–1430 d. C. y fase inca ca. 1430–1536 d. C. El artículo registra además evidencia hispano-indígena posterior: 1536 es el corte de una fase, no una desaparición.",
+        "protection": {
+          "sensitive": false,
+          "policy": "solo_referencia_general_previa_revision"
+        },
+        "limitations": [
+          "Fases según Zaburlín (2009): asentamientos iniciales ca. 1100–1300 d. C. (evidencia discutida; hipótesis de ocupaciones desde ca. 700–900 d. C.), Desarrollos Regionales II ca. 1200–1430 d. C. y fase inca ca. 1430–1536 d. C. El artículo registra además evidencia hispano-indígena posterior: 1536 es el corte de una fase, no una desaparición.",
+          "El sitio es patrimonial y sagrado: se muestra una referencia general, no un recinto.",
+          "No se atribuye una única identidad étnica a toda la secuencia ni se usa 1536 como fin de la presencia indígena."
+        ],
+        "blockers": [
+          "R2-TILCARA-PERIODO",
+          "aprobacion_humana_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-TILCARA-PERIODO"
+        ],
+        "reviewNotes": [
+          "R2-TILCARA-PERIODO: Registrar fases con su carácter hipotético; no usar 1536 como desaparición ni asignar identidad única a la prehistoria."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "pucara-tilcara",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "tilcara-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-pucara-tilcara",
+          "name": "Pucará de Tilcara (Quebrada de Humahuaca)",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "ca. 1100–1536 d. C. (fases; ver ficha)",
+            "startYear": 1100,
+            "endYear": 1536,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Sector medio de la Quebrada de Humahuaca, al sur de la confluencia Huasamayo–Grande; referencia al minuto.",
+          "reasoning": "El artículo describe una secuencia de ocupación por fases, con hipótesis sobre inicios más antiguos y una fase inca; no atribuye una única identidad étnica a toda la secuencia.",
+          "evidence": "Zaburlín 2009, pp. 89 y 98–100.",
+          "precision": "Escala del asentamiento; sin límites.",
+          "warning": "La secuencia es hipotética en sus extremos; no se asigna un único pueblo.",
+          "licencia": "Hechos extraídos de un artículo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (sin figuras ni texto expresivo) y de una ficha oficial sin licencia específica; elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "zaburlin-2009",
+              "aporta": "coordenada al minuto (p. 89) y secuencia ocupacional (pp. 98–100)"
+            },
+            {
+              "ref": "tilcara-oficial",
+              "aporta": "existencia y carácter patrimonial y sagrado del sitio"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-pucara-tilcara",
+          "name": "Pucará de Tilcara (referencia general)",
+          "kind": "referencia_patrimonial",
+          "coordinates": [
+            -65.38333333333334,
+            -23.583333333333332
+          ],
+          "coordinateInfo": {
+            "original": "S23 35, W65 23",
+            "resolutionArcSeconds": 60,
+            "datum": "no declarado en el pasaje consultado",
+            "nature": "referencia general del asentamiento no recinto"
+          },
+          "refersTo": "el asentamiento arqueológico del Pucará de Tilcara",
+          "interval": {
+            "label": "ca. 1100–1536 d. C. (fases; ver ficha)",
+            "startYear": 1100,
+            "endYear": 1536,
+            "precision": "intervalo"
+          },
+          "evidence": "Zaburlín (2009), p. 89: S23 35, W65 23 (al minuto); [−65,3833; −23,5833] por aritmética, sin cambio de datum. Confirmada la licencia del artículo en SciELO.",
+          "precision": "Referencia general del asentamiento escrita al minuto (≈ 1,8 km en latitud): no señala un recinto. Error no certificado y datum no declarado; no se asigna radio.",
+          "warning": "No es el territorio de un pueblo ni la ubicación de un recinto: es la referencia general del asentamiento, lugar patrimonial y sagrado.",
+          "licencia": "Hechos extraídos de un artículo Creative Commons Atribución-NoComercial-CompartirIgual 4.0 (sin figuras ni texto expresivo) y de una ficha oficial sin licencia específica; elaboración propia",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "zaburlin-2009",
+              "aporta": "coordenada al minuto (p. 89) y secuencia ocupacional (pp. 98–100)"
+            },
+            {
+              "ref": "tilcara-oficial",
+              "aporta": "existencia y carácter patrimonial y sagrado del sitio"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "R2 reduce la secuencia a un único intervalo 1000–1536; el artículo distingue fases e hipótesis: se registran las fases.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-quilmes-ciudad-antigua",
+      "name": "Antigua Ciudad de Quilmes",
+      "title": "Antigua Ciudad de Quilmes",
+      "layer": "indigena",
+      "interval": {
+        "label": "1535–1667 d. C. (período analítico de resistencia)",
+        "startYear": 1535,
+        "endYear": 1667,
+        "precision": "intervalo"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "asentamiento_historico",
+        "activation": {
+          "mode": "sin_punto",
+          "reason": "No hay una coordenada independiente verificada: se lista en las escenas de su período, sin punto en el mapa."
+        },
+        "periods": [
+          {
+            "start": 1535,
+            "end": 1667,
+            "scale": "CE",
+            "meaning": "período analítico de resistencia discutido en el estudio; no es el origen de la ciudad ni el fin de la presencia",
+            "text": "1535–1667 d. C.",
+            "verified": true
+          }
+        ],
+        "periodSummary": "1535–1667 d. C.: período de resistencia que el estudio de Galarza y colaboradores discute en el asentamiento semiurbano de la Antigua Ciudad de Quilmes. Es un período analítico, no la totalidad de la ocupación del sitio ni el fin de la presencia indígena.",
+        "protection": {
+          "sensitive": true,
+          "policy": "sin_punto"
+        },
+        "limitations": [
+          "1535–1667 d. C.: período de resistencia que el estudio de Galarza y colaboradores discute en el asentamiento semiurbano de la Antigua Ciudad de Quilmes. Es un período analítico, no la totalidad de la ocupación del sitio ni el fin de la presencia indígena.",
+          "Sin punto en el mapa: el punto de la comunidad contemporánea de Quilmes no es la ciudad antigua.",
+          "El asentamiento y la comunidad actual son entidades distintas: no se afirma continuidad territorial automática.",
+          "Sitio sensible: se retiene todo punto hasta contar con una georreferencia independiente y una revisión patrimonial."
+        ],
+        "blockers": [
+          "coordenada_no_verificada",
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes",
+          "R2-QUILMES-ENTIDADES",
+          "R2-GALARZA-BIBLIOGRAFIA"
+        ],
+        "r2Findings": [
+          "R2-QUILMES-ENTIDADES",
+          "R2-GALARZA-BIBLIOGRAFIA"
+        ],
+        "reviewNotes": [
+          "R2-QUILMES-ENTIDADES: Dos entidades e identificadores separados, sin igualdad espacial ni continuidad territorial automática.",
+          "R2-GALARZA-BIBLIOGRAFIA: Corregir referencia con fuente primaria y conservar divergencia de fecha; no geolocalizar con el INAI."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "quilmes-asentamiento-historico",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": null
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-quilmes-antigua",
+          "name": "Margen occidental del valle de Santa María o Yocavil",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1535–1667 d. C. (período analítico de resistencia)",
+            "startYear": 1535,
+            "endYear": 1667,
+            "precision": "intervalo"
+          },
+          "regionDescription": "Margen occidental del sector central del valle de Santa María o Yocavil, piedemonte de la Sierra de Quilmes; descripción del área de estudio p.82.",
+          "reasoning": "El estudio describe el área de estudio del asentamiento en el valle; no se obtuvo una coordenada independiente apropiada. No se geocodifica el área ni se usa el punto de la comunidad contemporánea.",
+          "evidence": "Galarza et al. 2025, pp. 79, 82 y 84.",
+          "precision": "Regional; sin punto.",
+          "warning": "No hay marcador: no se confunde con la comunidad actual ni se dibuja un perímetro.",
+          "licencia": "Hechos citados de un estudio sin licencia específica verificada en el archivo consultado; no se copian figuras ni perímetros",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "galarza-2025",
+              "aporta": "área de estudio (p. 82), resultados (p. 84) y período analítico"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [],
+      "pending": [
+        "No hay una coordenada independiente verificada para la ciudad antigua: no se geolocaliza ni se usa el punto de la comunidad INAI.",
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "R2 combina la comunidad de hoy y la ciudad antigua de Quilmes: son dos entidades distintas.",
+        "La referencia de R2 a Galarza no coincide con el DOI: se corrige con la fuente primaria."
+      ]
+    },
+    {
+      "id": "lugar-ind-quilmes-comunidad",
+      "name": "Comunidad India Quilmes (registro INAI 2024)",
+      "title": "Comunidad India Quilmes (registro INAI 2024)",
+      "layer": "indigena",
+      "interval": {
+        "label": "registro administrativo al 2024-02-23",
+        "startYear": 2024,
+        "endYear": 2024,
+        "precision": "actual"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "comunidad_actual",
+        "activation": {
+          "mode": "sin_punto",
+          "reason": "Las comunidades actuales se resumen por provincia: su punto de referencia no se muestra hasta evaluar pertinencia y consultar a la comunidad."
+        },
+        "periods": [
+          {
+            "start": 2024,
+            "end": 2024,
+            "scale": "CE",
+            "meaning": "fecha del corte del conjunto de datos del INAI; no es la fecha de origen de la comunidad ni expresa su situación actual",
+            "text": "2024-02-23 (corte del conjunto de datos)",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Registro administrativo del INAI al 2024-02-23 (ID 90002, Tucumán). Es la fecha del corte del conjunto de datos, no el origen de la comunidad ni su situación actual.",
+        "protection": {
+          "sensitive": true,
+          "policy": "evaluar_agregacion_y_consulta_comunitaria"
+        },
+        "limitations": [
+          "Registro administrativo del INAI al 2024-02-23 (ID 90002, Tucumán). Es la fecha del corte del conjunto de datos, no el origen de la comunidad ni su situación actual.",
+          "Es una comunidad de hoy: no es la Antigua Ciudad de Quilmes ni demuestra continuidad territorial automática.",
+          "Registro sensible: no se muestra su punto de referencia; el conteo se incluye en el resumen de Tucumán."
+        ],
+        "blockers": [
+          "R2-INAI-ARCHIVO",
+          "R2-QUILMES-ENTIDADES",
+          "R2-QUILMES-PRECISION",
+          "aprobacion_humana_pendiente",
+          "precision_y_datum_pendientes"
+        ],
+        "r2Findings": [
+          "R2-INAI-ARCHIVO",
+          "R2-QUILMES-ENTIDADES",
+          "R2-QUILMES-PRECISION"
+        ],
+        "reviewNotes": [
+          "R2-INAI-ARCHIVO: Anclar al SHA256 de la descarga; bloquear selección Quilmes y revisión del dataset, no reemplazar evidencia R2 silenciosamente.",
+          "R2-QUILMES-ENTIDADES: Dos entidades e identificadores separados, sin igualdad espacial ni continuidad territorial automática.",
+          "R2-QUILMES-PRECISION: uncertaintyMeters=null; no inventar radio ni representar propiedad comunitaria."
+        ],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "quilmes-comunidad-2024",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": "quilmes-actual-coord"
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-quilmes-comunidad",
+          "name": "Comunidad contemporánea registrada en Tucumán",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "registro administrativo al 2024-02-23",
+            "startYear": 2024,
+            "endYear": 2024,
+            "precision": "actual"
+          },
+          "regionDescription": "Comunidad contemporánea registrada en Tucumán (ID 90002); sin punto en el mapa.",
+          "reasoning": "El registro administrativo documenta una comunidad de hoy. No es la Antigua Ciudad de Quilmes y su punto de referencia no se incorpora al mapa hasta revisar su pertinencia y consultar a la comunidad.",
+          "evidence": "INAI, listado de comunidades (corte 2024-02-23).",
+          "precision": "Sin punto; solo el conteo provincial.",
+          "warning": "No es el asentamiento antiguo ni delimita un territorio comunitario.",
+          "licencia": "CC BY 4.0 (dataset del INAI); sin inferencias catastrales ni territoriales",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "inai-20240223",
+              "aporta": "registro de la comunidad (corte 2024-02-23)"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [],
+      "pending": [
+        "El archivo INAI actual difiere de la descripción de R2 (líneas, encabezados): se ancla al SHA-256 de la descarga.",
+        "R2 combina la comunidad de hoy y la ciudad antigua de Quilmes: son dos entidades distintas.",
+        "R2 atribuye 10 m de precisión al punto INAI sin sustento: no se declara radio.",
+        "Precisión instrumental y datum no declarados: la coordenada es una referencia, no una medición."
+      ]
+    },
+    {
+      "id": "lugar-ind-inai-resumen",
+      "name": "Comunidades indígenas registradas por provincia (INAI)",
+      "title": "Comunidades indígenas registradas por provincia (INAI)",
+      "layer": "indigena",
+      "interval": {
+        "label": "registro administrativo al 2024-02-23",
+        "startYear": 2024,
+        "endYear": 2024,
+        "precision": "actual"
+      },
+      "sceneIds": [],
+      "editorialState": "en_revision_local",
+      "indigenous": {
+        "category": "resumen_comunidades_actuales",
+        "activation": {
+          "mode": "sin_punto",
+          "reason": "Resumen provincial opcional: sin puntos individuales."
+        },
+        "periods": [
+          {
+            "start": 2024,
+            "end": 2024,
+            "scale": "CE",
+            "meaning": "fecha del corte del conjunto de datos del INAI; no es la fecha de origen de la comunidad ni expresa su situación actual",
+            "text": "2024-02-23 (corte del conjunto de datos)",
+            "verified": true
+          }
+        ],
+        "periodSummary": "Registro administrativo del INAI al 2024-02-23: conteos por provincia, con sus faltantes. No es un censo ni una distribución territorial.",
+        "protection": {
+          "sensitive": false,
+          "policy": "resumen_provincial_sin_centroides"
+        },
+        "limitations": [
+          "Registro administrativo: no es un censo ni un territorio comunitario.",
+          "Faltan registros y la cobertura espacial es desigual."
+        ],
+        "blockers": [
+          "aprobacion_humana_pendiente",
+          "derechos_por_componente_pendientes"
+        ],
+        "r2Findings": [],
+        "reviewNotes": [],
+        "provenance": {
+          "catalog": "research/fase-7b2-datos/catalogo-candidato.json",
+          "record": "inai-cobertura-20240223",
+          "baseCommit": "cf4f36f7e07ffdf691255b68794fd4ba88e2f097",
+          "observationId": null
+        },
+        "aggregate": {
+          "datasetDate": "2024-02-23",
+          "total": 1878,
+          "withCoordinates": 1020,
+          "withoutCoordinates": 858,
+          "provinces": [
+            {
+              "name": "Buenos Aires",
+              "total": 70,
+              "withCoordinates": 65,
+              "withoutCoordinates": 5
+            },
+            {
+              "name": "Catamarca",
+              "total": 11,
+              "withCoordinates": 2,
+              "withoutCoordinates": 9
+            },
+            {
+              "name": "Chaco",
+              "total": 122,
+              "withCoordinates": 40,
+              "withoutCoordinates": 82
+            },
+            {
+              "name": "Chubut",
+              "total": 113,
+              "withCoordinates": 54,
+              "withoutCoordinates": 59
+            },
+            {
+              "name": "Corrientes",
+              "total": 4,
+              "withCoordinates": 0,
+              "withoutCoordinates": 4
+            },
+            {
+              "name": "Córdoba",
+              "total": 14,
+              "withCoordinates": 12,
+              "withoutCoordinates": 2
+            },
+            {
+              "name": "Entre Ríos",
+              "total": 3,
+              "withCoordinates": 2,
+              "withoutCoordinates": 1
+            },
+            {
+              "name": "Formosa",
+              "total": 160,
+              "withCoordinates": 1,
+              "withoutCoordinates": 159
+            },
+            {
+              "name": "Jujuy",
+              "total": 298,
+              "withCoordinates": 178,
+              "withoutCoordinates": 120
+            },
+            {
+              "name": "La Pampa",
+              "total": 19,
+              "withCoordinates": 12,
+              "withoutCoordinates": 7
+            },
+            {
+              "name": "La Rioja",
+              "total": 1,
+              "withCoordinates": 0,
+              "withoutCoordinates": 1
+            },
+            {
+              "name": "Mendoza",
+              "total": 35,
+              "withCoordinates": 12,
+              "withoutCoordinates": 23
+            },
+            {
+              "name": "Misiones",
+              "total": 126,
+              "withCoordinates": 93,
+              "withoutCoordinates": 33
+            },
+            {
+              "name": "Neuquén",
+              "total": 57,
+              "withCoordinates": 31,
+              "withoutCoordinates": 26
+            },
+            {
+              "name": "Río Negro",
+              "total": 108,
+              "withCoordinates": 55,
+              "withoutCoordinates": 53
+            },
+            {
+              "name": "Salta",
+              "total": 521,
+              "withCoordinates": 301,
+              "withoutCoordinates": 220
+            },
+            {
+              "name": "San Juan",
+              "total": 13,
+              "withCoordinates": 11,
+              "withoutCoordinates": 2
+            },
+            {
+              "name": "San Luis",
+              "total": 3,
+              "withCoordinates": 0,
+              "withoutCoordinates": 3
+            },
+            {
+              "name": "Santa Cruz",
+              "total": 10,
+              "withCoordinates": 7,
+              "withoutCoordinates": 3
+            },
+            {
+              "name": "Santa Fe",
+              "total": 67,
+              "withCoordinates": 34,
+              "withoutCoordinates": 33
+            },
+            {
+              "name": "Santiago del Estero",
+              "total": 103,
+              "withCoordinates": 93,
+              "withoutCoordinates": 10
+            },
+            {
+              "name": "Tierra del Fuego",
+              "total": 2,
+              "withCoordinates": 1,
+              "withoutCoordinates": 1
+            },
+            {
+              "name": "Tucumán",
+              "total": 18,
+              "withCoordinates": 16,
+              "withoutCoordinates": 2
+            }
+          ],
+          "caveats": [
+            "El conjunto es un registro administrativo, no un censo exhaustivo de pueblos ni de comunidades.",
+            "Hay registros faltantes: 858 de los 1878 están sin coordenadas utilizables; la ausencia de coordenadas no es ausencia de comunidad.",
+            "La cobertura espacial es desigual entre provincias (p. ej. Formosa tiene 1 punto utilizable entre 160 registros): los conteos no miden población ni densidad.",
+            "El conteo por provincia no es un territorio comunitario: no se dibujan límites ni áreas de influencia, ni se muestran los puntos individuales.",
+            "El corte del 2024-02-23 no expresa la situación actual ni la presencia precolonial."
+          ]
+        }
+      },
+      "hypotheses": [
+        {
+          "id": "region-inai-resumen",
+          "name": "Comunidades registradas por provincia",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "registro administrativo al 2024-02-23",
+            "startYear": 2024,
+            "endYear": 2024,
+            "precision": "actual"
+          },
+          "regionDescription": "Argentina, por provincia (23 denominaciones presentes en el archivo); sin puntos.",
+          "reasoning": "Se resume el archivo del INAI por provincia, sin importar sus 1020 puntos utilizables: una nube de puntos con cobertura desigual no es una distribución de población.",
+          "evidence": "Auditoría agregada del CSV oficial (SHA-256 e61e9b0a…769a7b).",
+          "precision": "Provincial; sin puntos.",
+          "warning": "El resumen no delimita territorios comunitarios.",
+          "licencia": "CC BY 4.0 (dataset del INAI); sin inferencias catastrales ni territoriales",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "inai-20240223",
+              "aporta": "conteos por provincia (auditoría agregada del corte 2024-02-23)"
+            },
+            {
+              "ref": "inai-diccionario",
+              "aporta": "definición de los campos"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [],
+      "pending": [
+        "Derechos por componente (tablas, mapas, figuras) pendientes de revisión.",
+        "Pertinencia y actualización del corte; perspectivas de las comunidades antes de cualquier publicación granular."
+      ]
+    }
+  ]
+}

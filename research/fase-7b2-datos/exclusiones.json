@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "publicable": false,
+  "items": [
+    {
+      "id": "dplace",
+      "category": "E",
+      "url": "https://github.com/D-PLACE/dplace-cldf",
+      "license": "CC-BY-NC-4.0",
+      "reason": "Dataset completo excluido de datos redistribuibles por instrucción del usuario y licencia NC; no se descargó."
+    },
+    {
+      "id": "glottolog-territorios",
+      "category": "E",
+      "url": "https://glottolog.org/glottolog/glottologinformation",
+      "license": "no_aplicable_a_la_exclusion",
+      "reason": "Puntos lingüísticos excluidos como territorios y asentamientos. La documentación contempla centros geográficos, históricos, demográficos u otros puntos representativos; no son todos centroides tipológicos abstractos como simplifica R2."
+    },
+    {
+      "id": "inai-sexagesimal",
+      "category": "D",
+      "url": "https://datos.jus.gob.ar/dataset/listado-de-comunidades-indigenas",
+      "license": "CC-BY-4.0",
+      "reason": "Se rechazan ambas columnas sexagesimales: las 1020 parejas no vacías tienen minutos y segundos cero."
+    },
+    {
+      "id": "inai-nulos",
+      "category": "D",
+      "url": "https://datos.jus.gob.ar/dataset/listado-de-comunidades-indigenas",
+      "license": "CC-BY-4.0",
+      "reason": "858 registros sin ambos decimales: excluidos de la selección espacial. No inferir puntos desde provincia, localidad o municipio."
+    },
+    {
+      "id": "inai-masivo",
+      "category": "D",
+      "url": "https://datos.jus.gob.ar/dataset/listado-de-comunidades-indigenas",
+      "license": "CC-BY-4.0",
+      "reason": "Sin importación masiva; 1020 filas numéricamente utilizables no son 1020 puntos aprobados."
+    },
+    {
+      "id": "unesco-mapas",
+      "category": "A/C",
+      "url": "https://whc.unesco.org/en/list/1459/documents/",
+      "license": "sin_licencia_especifica_verificada",
+      "reason": "No descargar ni incorporar mapas ni polígonos del expediente; hectáreas no definen geometría."
+    },
+    {
+      "id": "zaburlin-figuras",
+      "category": "A",
+      "url": "http://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S1850-373X2009000100007",
+      "license": "CC-BY-NC-SA-4.0",
+      "reason": "Figuras, planos y texto expresivo fuera del conjunto; solo hechos citados."
+    },
+    {
+      "id": "galarza-figuras",
+      "category": "B",
+      "url": "https://doi.org/10.37603/2250.7728.v.n.44286",
+      "license": "CC-BY-NC-4.0_reportada_por_R2_no_verificada_en_archivo",
+      "reason": "No copiar ni vectorizar figuras, ortomosaicos o perímetros."
+    },
+    {
+      "id": "arroyo-seco-precision",
+      "category": "A",
+      "url": "https://doi.org/10.1371/journal.pone.0162870",
+      "license": "CC-BY-4.0",
+      "reason": "No se exporta coordenada exacta ni punto desplazado; revisión patrimonial pendiente."
+    },
+    {
+      "id": "shincal",
+      "category": "A",
+      "url": null,
+      "license": "no_verificada_en_esta_fase",
+      "reason": "R2 PO-10: coordenada no comprobada en esta fase; excluida de la selección. No geocodificar desde Londres."
+    },
+    {
+      "id": "barco",
+      "category": "fuera_de_alcance",
+      "url": null,
+      "license": "no_aplicable",
+      "reason": "Trabajo de Sonnet 7B-1: no se replica ni se modifica."
+    }
+  ]
+}

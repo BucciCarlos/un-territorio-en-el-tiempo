@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "publicable": false,
+  "note": "El paso angular conserva la resolución escrita; nunca es un radio de error certificado. Las conversiones decimales son aritméticas, sin transformación de datum.",
+  "observations": [
+    {
+      "id": "tastil-coord",
+      "sourceId": "unesco-1459-tabla",
+      "locator": "Geographical data, 1459-002",
+      "original": {
+        "format": "DMS",
+        "lat": "S24 27 0",
+        "lon": "W65 57 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "15.18",
+      "bufferHectares": "423.73",
+      "entityId": "tastil",
+      "category": "A"
+    },
+    {
+      "id": "ranchillos-coord",
+      "sourceId": "unesco-1459-tabla",
+      "locator": "Geographical data, 1459-012",
+      "original": {
+        "format": "DMS",
+        "lat": "S32 36 0",
+        "lon": "W69 28 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "7.7",
+      "bufferHectares": "43.768",
+      "entityId": "ranchillos",
+      "category": "A"
+    },
+    {
+      "id": "ciudacita-coord",
+      "sourceId": "unesco-1459-tabla",
+      "locator": "Geographical data, 1459-006",
+      "original": {
+        "format": "DMS",
+        "lat": "S27 10 0",
+        "lon": "W66 0 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "6.19",
+      "bufferHectares": "27.389",
+      "entityId": "ciudacita",
+      "category": "A"
+    },
+    {
+      "id": "aconquija-coord",
+      "sourceId": "unesco-1459-tabla",
+      "locator": "Geographical data, 1459-007",
+      "original": {
+        "format": "DMS",
+        "lat": "S27 42 0",
+        "lon": "W66 0 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "40.75",
+      "bufferHectares": "379.48",
+      "entityId": "pucara-aconquija",
+      "category": "A"
+    },
+    {
+      "id": "llullaillaco-coord",
+      "sourceId": "unesco-1459-tabla",
+      "locator": "Geographical data, 1459-005",
+      "original": {
+        "format": "DMS",
+        "lat": "S24 42 0",
+        "lon": "W68 31 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_de_segmento_patrimonial_no_estructura_individual",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "261.53",
+      "bufferHectares": "14787.839",
+      "entityId": "llullaillaco",
+      "category": "A"
+    },
+    {
+      "id": "manos-coord",
+      "sourceId": "unesco-936",
+      "locator": "Ficha, bloque Dossier 936 / coordenadas",
+      "original": {
+        "format": "DMS",
+        "lat": "S47 8 60",
+        "lon": "W70 40 0"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_del_bien_patrimonial_no_panel_de_arte",
+      "carrySeconds60": true,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "600",
+      "bufferHectares": "2331",
+      "entityId": "cueva-manos",
+      "category": "A"
+    },
+    {
+      "id": "san-ignacio-coord",
+      "sourceId": "unesco-275-tabla",
+      "locator": "Geographical data, 291-002 (literal actual; R2: 275-002)",
+      "original": {
+        "format": "DMS",
+        "lat": "S27 15 20.54",
+        "lon": "W55 31 53.16"
+      },
+      "resolutionArcSeconds": 0.01,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_del_componente_misional",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "14.59",
+      "bufferHectares": null,
+      "entityId": "san-ignacio-mini",
+      "category": "C"
+    },
+    {
+      "id": "santa-ana-coord",
+      "sourceId": "unesco-275-tabla",
+      "locator": "Geographical data, 291-003 (literal actual; R2: 275-003)",
+      "original": {
+        "format": "DMS",
+        "lat": "S27 23 26.12",
+        "lon": "W55 34 50.28"
+      },
+      "resolutionArcSeconds": 0.01,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_del_componente_misional",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "propertyHectares": "37",
+      "bufferHectares": null,
+      "entityId": "santa-ana",
+      "category": "C"
+    },
+    {
+      "id": "tilcara-coord",
+      "sourceId": "zaburlin-2009",
+      "locator": "Introducción, p.89; no se vectoriza Figura 1",
+      "original": {
+        "format": "DMS",
+        "lat": "S23 35",
+        "lon": "W65 23"
+      },
+      "resolutionArcSeconds": 60,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_el_pasaje_consultado",
+      "nature": "referencia_general_del_asentamiento_no_recinto",
+      "carrySeconds60": false,
+      "sourceDate": null,
+      "accessed": "2026-10-16",
+      "entityId": "pucara-tilcara",
+      "category": "A"
+    },
+    {
+      "sourceId": "inai-20240223",
+      "recordId": "90002",
+      "csvRecordNumberIncludingHeader": 1849,
+      "name": "Comunidad India Quilmes",
+      "province": "Tucumán",
+      "original": {
+        "format": "decimal",
+        "lat": "-26.343906",
+        "lon": "-66.011780"
+      },
+      "decimal": [
+        -66.01178,
+        -26.343906
+      ],
+      "datasetDate": "2024-02-23",
+      "id": "quilmes-actual-coord",
+      "locator": "CSV: ID 90002; registro 1849 incluyendo encabezado",
+      "resolutionArcSeconds": null,
+      "accuracyMeters": null,
+      "datum": "no_declarado_en_los_metadatos_consultados",
+      "nature": "referencia_comunidad_contemporanea_no_catastro",
+      "accessed": "2026-10-16",
+      "sourceDate": "2024-02-23",
+      "carrySeconds60": false,
+      "entityId": "quilmes-comunidad-2024",
+      "category": "D"
+    }
+  ]
+}

@@ -79,10 +79,26 @@ export interface PlaceHypothesis extends PlaceRecordCommon {
   review: PlaceReviewStatus;
 }
 
-/** Lugar de HOY que orienta: nunca es el sitio histórico. */
+/** Cómo está escrita la coordenada en su fuente: lo que se conserva es la cadena original y su resolución, nunca un radio de error inventado. */
+export interface PlaceCoordinateInfo {
+  /** Cadena original de la fuente («S24 27 0, W65 57 0»). */
+  original: string;
+  /** Resolución escrita (60 = al minuto). No es un error certificado. */
+  resolutionArcSeconds: number | null;
+  datum: string;
+  /** Qué designa el punto («referencia del segmento patrimonial, no una estructura individual»). */
+  nature: string;
+}
+
+/**
+ * Referencia de un lugar. `referencia_contemporanea`: un lugar de HOY que orienta (nunca es el sitio histórico). `referencia_patrimonial` (7B-2): el punto de
+ * referencia que una fuente oficial asigna a un bien patrimonial o a un sitio documentado; ubica el bien, no una estructura ni el territorio de un pueblo,
+ * y no lleva radio de incertidumbre porque la fuente no lo certifica.
+ */
 export interface PlaceReference extends PlaceRecordCommon {
-  kind: 'referencia_contemporanea';
+  kind: 'referencia_contemporanea' | 'referencia_patrimonial';
   coordinates: [number, number];
+  coordinateInfo?: PlaceCoordinateInfo;
   /** A qué orienta («la región del Barco I», «el centro urbano histórico consolidado»…). */
   refersTo: string;
   /** Contraste con otra fuente independiente. */
@@ -104,9 +120,58 @@ export interface PlaceView {
   highlightRiver?: { name: string; label: string; near: [number, number]; radiusDeg: number };
 }
 
+/** Categorías de la capa de lugares indígenas (7B-2). Cada registro es de UNA categoría: no se mezclan sitios, asentamientos, misiones y comunidades de hoy. */
+export type IndigenousCategory = 'sitio_arqueologico' | 'asentamiento_historico' | 'mision_colonial' | 'comunidad_actual' | 'resumen_comunidades_actuales';
+export type PeriodScale = 'CE' | 'cal_BP' | '14C_BP';
+export type ActivationMode = 'periodo_verificado' | 'solo_exploracion' | 'sin_punto';
+
+export interface IndigenousPeriod {
+  /** Extremos en la escala indicada (CE: año; BP: años antes de 1950). `null` si no se conocen. */
+  start: number | null;
+  end: number | null;
+  scale: PeriodScale;
+  /** Qué significa el intervalo («fase inca en la periodización del artículo»): siempre un intervalo de evidencia, nunca una desaparición. */
+  meaning: string;
+  /** Texto legible con la escala explícita («700–1536 d. C.», «ca. 14064–13068 años cal. AP»). */
+  text: string;
+  verified: boolean;
+}
+
+/** Resumen provincial de comunidades registradas (un conteo administrativo, no un territorio ni una distribución de población). */
+export interface CommunitiesAggregate {
+  datasetDate: string;
+  total: number;
+  withCoordinates: number;
+  withoutCoordinates: number;
+  provinces: Array<{ name: string; total: number; withCoordinates: number; withoutCoordinates: number }>;
+  caveats: string[];
+}
+
+export interface IndigenousInfo {
+  category: IndigenousCategory;
+  /** Cuándo aparece en el mapa: por el período verificado de la escena, solo al explorar, o nunca como punto. */
+  activation: { mode: ActivationMode; reason: string };
+  periods: IndigenousPeriod[];
+  /** Resumen del período con su escala (para la ficha). */
+  periodSummary: string;
+  protection: { sensitive: boolean; policy: string };
+  /** Limitaciones que el visitante debe poder leer (públicas). */
+  limitations: string[];
+  /** Resumen provincial: solo en `resumen_comunidades_actuales`. */
+  aggregate?: CommunitiesAggregate;
+  /** SOLO REVISIÓN (no viajan a la compilación pública): bloqueos de 7B-2A, hallazgos de R2, notas y procedencia en la investigación. */
+  blockers?: string[];
+  r2Findings?: string[];
+  reviewNotes?: string[];
+  provenance?: { catalog: string; record: string; baseCommit: string; observationId: string | null };
+}
+
 export interface HistoricalPlace {
   id: string;
   name: string;
+  /** `indigena`: lugar de la capa de pueblos originarios (7B-2); sin esto es un lugar de una secuencia con encuadre (7B-1). */
+  layer?: 'indigena';
+  indigenous?: IndigenousInfo;
   /** Título corto de la escena sobre el mapa («El Barco I — Piedemonte tucumano»). */
   title: string;
   interval: PlaceInterval;
@@ -149,6 +214,52 @@ export function distanceMeters(a: [number, number], b: [number, number]): number
   return 2 * 6371008.8 * Math.asin(Math.sqrt(h));
 }
 
+const CATEGORIES: IndigenousCategory[] = ['sitio_arqueologico', 'asentamiento_historico', 'mision_colonial', 'comunidad_actual', 'resumen_comunidades_actuales'];
+const NO_POINT_POLICIES = /^(retener_coordenada|sin_punto|evaluar_agregacion_y_consulta_comunitaria)$/;
+
+/** Reglas propias de la capa de lugares indígenas (7B-2): no inventan precisión, no confunden clases y protegen lo sensible. */
+function validateIndigenous(pl: HistoricalPlace, mode: 'review' | 'public', w: string, out: string[]) {
+  const ind = pl.indigenous;
+  if (!ind) { out.push(`${w}: un lugar de la capa indígena lleva su información («indigenous»).`); return; }
+  if (!CATEGORIES.includes(ind.category)) out.push(`${w}: categoría indígena desconocida.`);
+  if (!['periodo_verificado', 'solo_exploracion', 'sin_punto'].includes(ind.activation?.mode) || !ind.activation?.reason?.trim()) out.push(`${w}: declarar cómo se activa en el mapa y por qué.`);
+  if (!ind.periodSummary?.trim()) out.push(`${w}: falta el resumen del período.`);
+  if (!Array.isArray(ind.limitations) || ind.limitations.length === 0) out.push(`${w}: toda ficha indígena declara sus limitaciones.`);
+  if (typeof ind.protection?.sensitive !== 'boolean' || !ind.protection?.policy?.trim()) out.push(`${w}: declarar la política de protección.`);
+  const periods = Array.isArray(ind.periods) ? ind.periods : [];
+  for (const [i, pr] of periods.entries()) {
+    if (!['CE', 'cal_BP', '14C_BP'].includes(pr.scale)) out.push(`${w}: el período ${i + 1} no declara su escala (d. C., cal. AP o 14C AP).`);
+    if (!pr.text?.trim() || !pr.meaning?.trim()) out.push(`${w}: el período ${i + 1} lleva texto y significado.`);
+    else if (pr.scale === 'CE' ? !/d\. ?C\.|a\. ?C\.|\d{4}-\d{2}-\d{2}/.test(pr.text) : !/AP/.test(pr.text)) out.push(`${w}: el texto del período ${i + 1} escribe la escala (d. C./a. C. o AP).`);
+    if (pr.verified && (pr.start === null || pr.end === null)) out.push(`${w}: un período verificado tiene extremos.`);
+    if (/desaparec|desaparici|extinci|extingu|fin de (la|su) presencia/i.test(pr.meaning ?? '') && !/no (es|implica|equivale)/i.test(pr.meaning ?? '')) out.push(`${w}: un intervalo de evidencia no se presenta como desaparición.`);
+  }
+  const points = pl.references.filter((r) => r.kind === 'referencia_patrimonial');
+  const anyCoord = points.length > 0 || pl.hypotheses.some((h) => h.coordinates !== undefined) || pl.references.some((r) => r.coordinates !== undefined);
+  if (ind.activation?.mode === 'periodo_verificado' && !(periods.some((pr) => pr.verified && pr.scale === 'CE') || (periods.some((pr) => pr.verified) && points.length === 0))) out.push(`${w}: la activación por período exige un período verificado.`);
+  if (ind.activation?.mode === 'periodo_verificado' && points.length > 0 && !periods.some((pr) => pr.verified && pr.scale === 'CE')) out.push(`${w}: un lugar con punto solo se activa por escena con un período verificado en años d. C.`);
+  if (ind.activation?.mode === 'sin_punto' && anyCoord) out.push(`${w}: un registro «sin punto» no lleva coordenadas.`);
+  if (NO_POINT_POLICIES.test(ind.protection?.policy ?? '') && anyCoord) out.push(`${w}: la política de protección «${ind.protection.policy}» impide cualquier coordenada.`);
+  if (ind.protection?.sensitive && !/general|sensib|sagrad|patrimonial/i.test([...ind.limitations, ...points.map((r) => r.warning)].join(' '))) out.push(`${w}: un registro sensible lo advierte (referencia general, sensible o sagrado).`);
+  if (ind.category === 'comunidad_actual' || ind.category === 'resumen_comunidades_actuales') {
+    if (anyCoord) out.push(`${w}: las comunidades actuales no llevan coordenadas en el mapa (se resumen por provincia): su punto no es un sitio arqueológico ni un asentamiento antiguo.`);
+  } else if (ind.aggregate) out.push(`${w}: solo el resumen de comunidades lleva datos agregados.`);
+  if (ind.category !== 'resumen_comunidades_actuales' && ind.category !== 'comunidad_actual' && ind.activation?.mode !== 'sin_punto' && points.length !== 1) out.push(`${w}: un lugar con punto lleva exactamente una referencia patrimonial (una entidad, un punto).`);
+  if (ind.category === 'resumen_comunidades_actuales') {
+    const a = ind.aggregate;
+    if (!a) out.push(`${w}: falta el resumen provincial.`);
+    else {
+      const sum = (k: 'total' | 'withCoordinates' | 'withoutCoordinates') => a.provinces.reduce((n, x) => n + x[k], 0);
+      if (a.total !== a.withCoordinates + a.withoutCoordinates || sum('total') !== a.total || sum('withCoordinates') !== a.withCoordinates || sum('withoutCoordinates') !== a.withoutCoordinates) out.push(`${w}: los conteos del resumen no suman.`);
+      if (a.provinces.some((x) => x.total !== x.withCoordinates + x.withoutCoordinates)) out.push(`${w}: una provincia no suma sus registros.`);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a.datasetDate ?? '')) out.push(`${w}: falta la fecha del corte.`);
+      if (!a.caveats?.some((c) => /faltantes|sin coordenadas/i.test(c)) || !a.caveats?.some((c) => /territorio/i.test(c))) out.push(`${w}: el resumen aclara que faltan registros y que no es un territorio comunitario.`);
+    }
+  }
+  if (mode === 'public' && (ind.blockers !== undefined || ind.r2Findings !== undefined || ind.reviewNotes !== undefined || ind.provenance !== undefined)) out.push(`${w}: la compilación pública no trae bloqueos, hallazgos ni notas internas de revisión.`);
+  if (mode === 'review' && (!Array.isArray(ind.blockers) || !ind.blockers.includes('aprobacion_humana_pendiente'))) out.push(`${w}: en revisión se conserva el bloqueo «aprobacion_humana_pendiente».`);
+}
+
 /** Verifica el contrato de las localizaciones. `mode`: la vista de revisión o la compilación pública (solo lo aprobado). Devuelve los problemas (vacía = correcta). */
 export function validatePlaces(pkg: unknown, mode: 'review' | 'public' = 'review'): string[] {
   const out: string[] = [];
@@ -186,7 +297,9 @@ export function validatePlaces(pkg: unknown, mode: 'review' | 'public' = 'review
     placeIds.add(pl?.id);
     if (!pl?.name?.trim() || !pl?.title?.trim()) out.push(`${w}: falta el nombre o el título.`);
     if (!pl?.interval?.label?.trim()) out.push(`${w}: falta el intervalo temporal.`);
-    if (!Array.isArray(pl?.sceneIds) || pl.sceneIds.length === 0) out.push(`${w}: falta sceneIds.`);
+    if (!Array.isArray(pl?.sceneIds) || (pl.sceneIds.length === 0 && pl.layer !== 'indigena')) out.push(`${w}: falta sceneIds.`);
+    if (pl?.layer === 'indigena') validateIndigenous(pl, mode, w, out);
+    else if (pl?.indigenous) out.push(`${w}: la información indígena solo va en lugares de la capa «indigena».`);
     if (mode === 'review' && !Array.isArray(pl?.pending)) out.push(`${w}: falta la lista «pending» (puede estar vacía).`);
     if (mode === 'public' && pl?.pending !== undefined) out.push(`${w}: la compilación pública no trae notas internas de revisión.`);
     if (mode === 'review' ? pl?.editorialState !== 'en_revision_local' : pl?.editorialState !== 'aprobada') out.push(`${w}: estado editorial inválido para este paquete.`);
@@ -250,12 +363,17 @@ export function validatePlaces(pkg: unknown, mode: 'review' | 'public' = 'review
       checkCommon(r, rw);
       if (!r?.id || refIds.has(r.id) || hyIds.has(r.id)) out.push(`${rw}: id ausente o repetido.`);
       refIds.add(r?.id);
-      if (r?.kind !== 'referencia_contemporanea') out.push(`${rw}: una referencia es de clase «referencia_contemporanea».`);
+      if (r?.kind !== 'referencia_contemporanea' && r?.kind !== 'referencia_patrimonial') out.push(`${rw}: una referencia es de clase «referencia_contemporanea» o «referencia_patrimonial».`);
       if (!isCoord(r?.coordinates)) out.push(`${rw}: una referencia lleva coordenada válida.`);
       else if (!inSouthAmerica(r.coordinates)) out.push(`${rw}: la coordenada cae fuera de Sudamérica (el orden es [longitud, latitud]).`);
       if (!r?.refersTo?.trim()) out.push(`${rw}: una referencia dice a qué orienta.`);
-      if (r?.interval?.precision !== 'actual') out.push(`${rw}: el intervalo de una referencia es «actual»: no es de ninguna época histórica.`);
+      if (r?.kind === 'referencia_contemporanea' && r.interval?.precision !== 'actual') out.push(`${rw}: el intervalo de una referencia contemporánea es «actual»: no es de ninguna época histórica.`);
+      if (r?.kind === 'referencia_patrimonial') {
+        if (!r.coordinateInfo?.original?.trim() || !r.coordinateInfo.datum?.trim() || !r.coordinateInfo.nature?.trim() || !(r.coordinateInfo.resolutionArcSeconds === null || r.coordinateInfo.resolutionArcSeconds > 0)) out.push(`${rw}: una referencia patrimonial conserva la cadena original, la resolución, el datum y qué designa el punto.`);
+        if ('uncertaintyMeters' in (r as object)) out.push(`${rw}: una referencia patrimonial no lleva radio de incertidumbre: la fuente no lo certifica.`);
+      }
       if (!/no es (el|la|un|una)|no son (el|la|los|las)/i.test(r?.warning ?? '')) out.push(`${rw}: una referencia advierte que no es el emplazamiento histórico.`);
+      if (pl.layer === 'indigena' && r?.kind === 'referencia_patrimonial' && !/territorio/i.test(r.warning ?? '')) out.push(`${rw}: una referencia indígena aclara que no es el territorio de un pueblo.`);
       if (r?.crossCheck && (!isCoord(r.crossCheck.coordinates) || !(r.crossCheck.distanceMeters >= 0) || Math.abs(distanceMeters(r.coordinates, r.crossCheck.coordinates) - r.crossCheck.distanceMeters) > 25)) out.push(`${rw}: la distancia de contraste no coincide con las coordenadas.`);
     }
   }

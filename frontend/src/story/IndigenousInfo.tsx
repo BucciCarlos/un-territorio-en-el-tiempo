@@ -136,8 +136,8 @@ function InfoButton({ label, card, testId, className }: { label: ReactNode; card
 }
 
 /** Franja de información de pueblos originarios sobre el mapa: esquema provisional (si está activo) y evidencia documentada de la escena. */
-export function IndigenousDock({ provisional, cards }: { provisional: boolean; cards: EvidenceCard[] }) {
-  if (!provisional && cards.length === 0) return null;
+export function IndigenousDock({ provisional, cards, sites }: { provisional: boolean; cards: EvidenceCard[]; sites?: ReactNode }) {
+  if (!provisional && cards.length === 0 && !sites) return null;
   return (
     <aside className="sx-dock" data-testid="indigenous-dock" aria-label="Pueblos originarios: esquema provisional y evidencia documentada">
       {provisional && (
@@ -156,6 +156,7 @@ export function IndigenousDock({ provisional, cards }: { provisional: boolean; c
           ))}
         </div>
       )}
+      {sites}
     </aside>
   );
 }

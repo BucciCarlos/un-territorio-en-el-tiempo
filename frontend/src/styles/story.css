@@ -129,6 +129,47 @@
 .sx-place-river { fill: none; stroke: rgb(168 205 224); stroke-opacity: 0.7; stroke-width: 2.2; stroke-dasharray: 7 4; stroke-linecap: round; stroke-linejoin: round; }
 .sx-place-river__label { font: italic 500 13px var(--font-display); letter-spacing: 0.08em; fill: rgb(190 220 235 / 0.9); paint-order: stroke; stroke: #07111d; stroke-width: 4px; stroke-linejoin: round; }
 
+/* Lugares indígenas documentados (7B-2). Triángulo = sitio arqueológico, cuadrado = misión colonial; trazo discontinuo = sin período verificado (solo al explorar) y punteado = lugar
+   sensible (referencia general). Son puntos de referencia: ningún trazo representa un territorio, un área ni una ruta. */
+.sx-sites { pointer-events: none; }
+.sx-site, .sx-sitecluster { pointer-events: all; cursor: pointer; outline: none; }
+.sx-site__hit { fill: transparent; stroke: none; }
+.sx-site__mark { fill: rgb(22 13 8 / 0.8); stroke: #dba76f; stroke-width: 1.7; stroke-linejoin: round; transition: fill 0.2s; }
+.sx-site[data-explore] .sx-site__mark { stroke-dasharray: 3 2.2; stroke-opacity: 0.85; }
+.sx-site[data-sensitive] .sx-site__mark { stroke-dasharray: 1.4 2.6; stroke-linecap: round; }
+.sx-site__sel { fill: none; stroke: var(--gold-hi); stroke-width: 1.6; }
+.sx-site:hover .sx-site__mark, .sx-site:focus-visible .sx-site__mark, .sx-site[data-selected="true"] .sx-site__mark { fill: rgb(219 167 111 / 0.45); }
+.sx-site:focus-visible .sx-site__hit, .sx-sitecluster:focus-visible .sx-site__hit { stroke: var(--gold-hi); stroke-width: 2; }
+.sx-site__label { font: 600 12.5px var(--font-ui); fill: #f3dfc4; paint-order: stroke; stroke: #07111d; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.sx-sitecluster__disc { fill: rgb(22 13 8 / 0.88); stroke: #dba76f; stroke-width: 1.6; }
+.sx-sitecluster text { font: 700 11px var(--font-mono); fill: #f3dfc4; pointer-events: none; }
+.sx-prov-badge rect { fill: rgb(7 17 29 / 0.9); stroke: #dba76f; stroke-width: 1; }
+.sx-prov-badge text { font: 600 11px var(--font-mono); fill: #f3dfc4; }
+.sx-sw--site { width: 11px; height: 10px; margin-inline: 5px; background: #dba76f; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.sx-sw--badge { width: 22px; height: 10px; border-radius: 6px; border: 1px solid #dba76f; background: rgb(7 17 29 / 0.9); }
+.sx-sites__panel, .sx-sitesheet { width: min(26rem, 90vw); max-height: min(68vh, 40rem); }
+.sx-sitesheet:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+.sx-sites__count { font-weight: 700; color: #dba76f; }
+.sx-sites__switches { display: grid; gap: 0.1rem; margin: 0.5rem 0 0.2rem; }
+.sx-sites__h { margin: 0.9rem 0 0.2rem; font: 600 0.66rem var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-hi); }
+.sx-sites__list { list-style: none; margin: 0; padding: 0; }
+.sx-sites__item { display: flex; gap: 0.55rem; align-items: baseline; width: 100%; min-height: 40px; padding: 0.3rem 0.1rem; text-align: left; color: var(--parch-hi); background: none; border: 0; border-top: 1px solid rgb(236 225 196 / 0.12); cursor: pointer; font: 500 0.8rem/1.3 var(--font-ui); }
+.sx-sites__item:hover { color: #fff; background: rgb(219 167 111 / 0.12); }
+.sx-sites__item:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: -2px; }
+.sx-sites__glyph { color: #dba76f; width: 1.1em; text-align: center; }
+.sx-sites__meta { display: block; font-weight: 400; font-size: 0.72rem; color: var(--ink-soft); }
+.sx-sites__empty, .sx-sites__more { margin: 0.3rem 0; font-size: 0.78rem; color: var(--ink-soft); }
+.sx-sites__caveats { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.76rem; color: var(--ink-soft); }
+.sx-sites__prov table { width: 100%; margin-top: 0.4rem; border-collapse: collapse; font-size: 0.74rem; }
+.sx-sites__prov th, .sx-sites__prov td { padding: 0.15rem 0.3rem; text-align: left; border-top: 1px solid rgb(236 225 196 / 0.12); }
+.sx-sites__prov td { text-align: right; font-variant-numeric: tabular-nums; }
+.sx-sites__prov summary, .sx-sites__review summary { cursor: pointer; font-size: 0.76rem; color: var(--gold-hi); margin-top: 0.4rem; }
+.sx-sites__review ul { margin: 0.3rem 0; padding-left: 1.1rem; font-size: 0.74rem; color: var(--ink-soft); }
+.sx-sites__actions, .sx-sites__foot { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; margin: 0.7rem 0 0 !important; }
+.sx-sites__panel .sx-switch, .sx-sitesheet .sx-switch { min-height: 36px; }
+.sx[data-wide="false"] .sx-dock { flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { .sx-site__mark { transition: none; } }
+
 /* Ciudades de referencia (ubicación de la ciudad ACTUAL) */
 .sx-settlements { pointer-events: none; }
 .sx-city__dot { fill: none; stroke: rgb(236 225 196 / 0.75); stroke-width: 1.4; transform-box: fill-box; transform-origin: center; }
@@ -422,7 +463,7 @@
 .sx-drawer .sx-card__title { color: var(--ink); font-size: 1.1rem; }
 .sx-drawer .sx-card__warn { color: var(--ink); border-left-color: var(--warn); }
 .sx-drawer .sx-card a { color: var(--accent); }
-.sx[data-wide="false"] .sx-dock { right: auto; left: 10px; top: calc(var(--top-h) + 52px); bottom: auto; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 4px; max-width: calc(100vw - 20px); }
+.sx[data-wide="false"] .sx-dock { right: auto; left: 10px; top: calc(var(--top-h) + 48px); bottom: auto; flex-direction: row; flex-wrap: nowrap; align-items: center; gap: 4px; max-width: calc(100vw - 20px); }
 .sx[data-wide="false"] .sx-dock__cards { flex-wrap: nowrap; justify-content: flex-start; gap: 4px; }
 .sx[data-wide="false"] .sx-info__btn { min-height: 36px; padding: 0 0.6rem; font-size: 0.68rem; }
 .sx[data-wide="false"] .sx-dock__label { font-size: 0.58rem; letter-spacing: 0.06em; }
@@ -544,6 +585,9 @@
   .sx-dock .sx-long { display: none; }
   .sx-dock .sx-short { display: inline; }
   .sx-dock__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* 7B-2: la franja suma el chip de lugares indígenas; en ventanas bajas se compacta un poco más para no tocar los controles */
+  .sx[data-wide="true"] .sx-dock { bottom: calc(var(--rail-h) + var(--legend-real-h, 36px) + 27px); }
+  .sx[data-wide="true"] .sx-dock .sx-info__btn { min-height: 30px; }
 }
 
 /* Pantallas bajas (portátil 1366×768, 1280×720): el texto y la línea temporal se compactan */
@@ -799,3 +843,4 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 .sx[data-wide="false"] .sx-transformation { padding: 0.35rem 0.6rem; font-size: 0.8rem; }
 .sx[data-wide="false"] .sx-thread { margin-top: 0.4rem; }
 .sx[data-wide="false"] .sx-thread button { min-height: 36px; }
+.sx-sites__back { margin-left: 0.4rem; }

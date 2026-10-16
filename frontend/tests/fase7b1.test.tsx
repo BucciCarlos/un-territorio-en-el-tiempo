@@ -24,8 +24,11 @@ const ROOT = resolve(__dirname, '..');
 const BASE = '/data';
 const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
 const real = loadRealData();
-const catalog = readJSON<PlacesPackage>('localizaciones/catalogo.json');
 const source = JSON.parse(readFileSync(resolve(ROOT, 'content/localizaciones.base.json'), 'utf8')) as PlacesPackage;
+// 7B-2: el catálogo publicado fusiona dos fuentes (Barco + lugares indígenas). Este archivo prueba el contrato del Barco, que debe seguir intacto:
+// se aísla su subconjunto (mismos lugares, mismas fuentes, mismo orden) y la fusión se prueba en fase7b2.test.tsx.
+const fullCatalog = readJSON<PlacesPackage>('localizaciones/catalogo.json');
+const catalog: PlacesPackage = { ...fullCatalog, places: fullCatalog.places.filter((p) => p.layer !== 'indigena'), sources: Object.fromEntries(Object.keys(source.sources).map((k) => [k, fullCatalog.sources[k]!])) };
 const STAGES = [
   { scene: 's03', place: 'lugar-barco-i', title: 'El Barco I — Piedemonte tucumano', year: '1550' },
   { scene: 'qc-barco-ii', place: 'lugar-barco-ii', title: 'El Barco II — Valle Calchaquí', year: '1551' },
@@ -65,7 +68,8 @@ const bad = (mut: (p: PlacesPackage) => void, mode: 'review' | 'public' = 'revie
 describe('7B-1 · el contrato de localizaciones (ID, nombre, intervalo, clase, fuentes, evidencia, precisión, advertencia, licencia y estado editorial)', () => {
   it('el catálogo real cumple el contrato y coincide con su fuente de edición (content → public)', () => {
     expect(validatePlaces(catalog)).toEqual([]);
-    expect(catalog).toEqual(source);
+    expect(fullCatalog.note!.startsWith(source.note!)).toBe(true); // la fusión de 7B-2 solo AÑADE una frase a la nota
+    expect({ ...catalog, note: source.note }).toEqual(source);
     expect(catalog.schemaVersion).toBe(2);
     expect(catalog.publicable).toBe(false);
     expect(catalog.publicationApproved).toBe(false);
@@ -604,8 +608,10 @@ describe('7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compi
     expect(createHash('sha256').update(raw).digest('hex')).toBe('d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591');
     expect(JSON.parse(raw.toString('utf8')).aprobaciones).toEqual([]);
     const places = inv.units.filter((u) => u.kind === 'place');
-    expect(places.map((u) => u.id)).toEqual(STAGES.map((s) => `place:${s.place}`));
-    expect(inv.units).toHaveLength(282);
+    // 7B-2 añadió 13 unidades de lugares indígenas (place:lugar-ind-*), también sin aprobar: el Barco conserva sus cuatro, en el mismo orden
+    expect(places.filter((u) => !u.id.startsWith('place:lugar-ind-')).map((u) => u.id)).toEqual(STAGES.map((s) => `place:${s.place}`));
+    expect(places.filter((u) => u.id.startsWith('place:lugar-ind-'))).toHaveLength(13);
+    expect(inv.units).toHaveLength(295);
     expect(REQUIRED_SCOPES.place).toEqual(['geografico', 'historico', 'derechos', 'publicacion']);
     const ev = evaluate(inv, { declaracionPublica: '', aprobaciones: [] });
     expect(ev.ok).toBe(false);
