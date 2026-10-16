@@ -1,3 +1,4 @@
+import { syntheticReview } from './publicationFixture';
 import { describe, it, expect } from 'vitest';
 import { loadRealData, diskFetch } from './helpers';
 import { loadAtlasData } from '../src/data/loader';
@@ -9,7 +10,7 @@ import { resolve } from 'node:path';
 const normalized = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', "import {normalizeHistory,canonicalHistoryKey} from './scripts/lib/history.mjs'; console.log(JSON.stringify({catalog:normalizeHistory(),aliases:['6S:T08','6S:T12','6S:T09'].map(canonicalHistoryKey)}));"], {cwd:resolve(__dirname,'..'),encoding:'utf8'}));
 import { buildScenes } from '../src/story/scenes';
 import { buildUnifiedTimeline, resolveTemporalHash, entryHash } from '../src/temporal/navigation';
-import { buildInventory, loadReview, evaluate, compose, scanLeaks, REQUIRED_SCOPES } from '../scripts/lib/publication.mjs';
+import { buildInventory, evaluate, compose, scanLeaks, REQUIRED_SCOPES } from '../scripts/lib/publication.mjs';
 import { DATA_DIR } from './helpers';
 const data=loadRealData(), pkg=data.narrativeEvents!;
 const scenes=buildScenes(data.editorial!,data.narrative!,data.narrativeGeo,pkg,data.narrativeCorrections,data.resources);
@@ -74,7 +75,7 @@ describe('6Q-C: profundidad histórica y límites documentales',()=>{
   expect(codes).toEqual(expect.arrayContaining(['research-geometry','research-source','research-pin']));
  });
  it('incluye detalles y cámara contextual en hashes; aprobar una escena no aprueba acontecimientos',()=>{
-  const r=loadReview(DATA_DIR),inv=buildInventory(r);
+  const r=syntheticReview(DATA_DIR),inv=buildInventory(r);
   expect(inv.byId.get('event:6S:T34')!.problems.join(' ')).toMatch(/fuente ausente.*6S:S47/);
   const ledger={declaracionPublica:'Prueba sintética',aprobaciones:['component:censos','scene:qc-barco-ii'].map(id=>{const u=inv.byId.get(id)!;return {unidad:id,sha256:u.sha256,alcance:Object.fromEntries(REQUIRED_SCOPES[u.kind]!.map(s=>[s,true])),aprobadoPor:'Prueba sintética',fecha:'2026-10-15',reconoce:u.acks};})};
   const evaluation=evaluate(inv,ledger);expect(evaluation.ok).toBe(true);

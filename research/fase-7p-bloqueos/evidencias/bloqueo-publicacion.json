@@ -1,0 +1,14 @@
+{
+  "npm run publish:check": {
+    "codigo": 1,
+    "bloqueada": true,
+    "sinDistPublic": true,
+    "sinStaging": true
+  },
+  "npm run build:public": {
+    "codigo": 1,
+    "bloqueada": true,
+    "sinDistPublic": true,
+    "sinStaging": true
+  }
+}

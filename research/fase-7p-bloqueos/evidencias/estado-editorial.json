@@ -1,0 +1,3785 @@
+{
+  "fase": "7P-B",
+  "fecha": "2026-10-16",
+  "baseCommit": "67aa23de36b90897b4267529957468fd1c0d54bd",
+  "publicable": false,
+  "unidades": 282,
+  "aprobadas": 0,
+  "excluidas": 6,
+  "defectosOriginales": 31,
+  "resueltosSinAprobacion": 1,
+  "originalesPendientes": 30,
+  "unidadesConProblemasActuales": 32,
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "publicacionPermitida": false,
+  "geometriaCensal": {
+    "archivos": 10,
+    "referenciasVerbatimComprobadas": 12
+  },
+  "decisionesGlobales": [
+    {
+      "id": "REV-csv6c",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Reparar catálogo bibliográfico 6C",
+      "hallazgo": "Diez filas contienen columnas desplazadas por comas no entrecomilladas: S04 S06 S10 S11 S14 S17 S19 S20 S21 S22.",
+      "decisionPropuesta": "Que el autor de 6C reconstruya y valide las filas desde fichas originales. 6I no modifica ese CSV ni inventa campos perdidos.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-licencias",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Derechos por componente",
+      "hallazgo": "Georef/GeoNames son CC BY 4.0; dos puntos son derivados ODbL. La licencia de la base compuesta y la cesión del concurso no están aprobadas.",
+      "decisionPropuesta": "Revisar atribución visible, enlace de licencia y obligaciones ODbL; mantener procedencia por punto. No declarar toda la colección CC BY ni cesión libre de condiciones.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-gates",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Separar validación de aprobación",
+      "hallazgo": "PASS técnico no constituye revisión histórica o humana. La forma 5D no conserva todos los campos de 6I.",
+      "decisionPropuesta": "Adaptador posterior a 6H debe preservar publicable=false, precisión, clase, reserva y fuente; no extraer solo coordenadas ni activar destinos automáticamente.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-cartografia",
+      "prioridad": "P0",
+      "escena": "global",
+      "titulo": "Revisión jurídica y cartográfica",
+      "hallazgo": "No se aprueba mapa final, capas territoriales o lectura de soberanía por disponer de puntos abiertos.",
+      "decisionPropuesta": "Mantener gates de 6B y revisar el producto concreto con responsable jurídico/cartográfico antes de publicar. No iniciar gestiones externas desde esta fase.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-fuentes6d",
+      "prioridad": "P1",
+      "escena": "global",
+      "titulo": "Completar referencias heredadas de 6D",
+      "hallazgo": "Algunas referencias 6D derivadas de 5H/6B tienen localizador o lectura vacíos en su CSV.",
+      "decisionPropuesta": "Consultar ficha original 5H/6B por id antes de aprobar; no equiparar fuente localizada con leída íntegra.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    },
+    {
+      "id": "REV-sinfuentecoordenada",
+      "prioridad": "P1",
+      "escena": "global",
+      "titulo": "No confundir falta de vuelo con hueco factual",
+      "hallazgo": "Hay actos normativos y diplomáticos que no requieren marcador; otros hechos sí conservan laguna espacial.",
+      "decisionPropuesta": "Usar necesidadGeografica por evento: sin_vuelo_documental o localizacion_pendiente; mantener reportes separados.",
+      "bloqueaPublicacion": true,
+      "estado": "pendiente"
+    }
+  ],
+  "defectosOriginalesClasificados": [
+    {
+      "id": "event:5D:pacto-flores-1859",
+      "titulo": "Pacto de San José de Flores entre la Confederación y Buenos Aires",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:sancti-spiritu-1527",
+      "titulo": "Fuerte de Sancti Spiritu",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:buenos-aires-1536",
+      "titulo": "Primer asentamiento de Buenos Aires",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:el-barco-1550",
+      "titulo": "Ciudad del Barco I",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:santiago-del-estero-1553",
+      "titulo": "Santiago del Estero del Nuevo Maestrazgo",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:santa-fe-1573",
+      "titulo": "Santa Fe de la Vera Cruz: Cayastá y traslado",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:mendoza-1561",
+      "titulo": "Mendoza del Nuevo Valle de La Rioja",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:san-juan-1562",
+      "titulo": "San Juan de la Frontera",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:tucuman-ibatín-1565",
+      "titulo": "San Miguel de Tucumán (Ibatín)",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:cordoba-1573",
+      "titulo": "Córdoba de la Nueva Andalucía: acto y traza",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:salta-1582",
+      "titulo": "Ciudad de Lerma en el Valle de Salta",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S14"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S14"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:jujuy-1593",
+      "titulo": "San Salvador de Jujuy",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S17"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S17"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:virreinato-1776",
+      "titulo": "Creación del Virreinato del Río de la Plata",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S22"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S22"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:intendencias-1782-1784",
+      "titulo": "Ordenanza de Intendentes y reorganización administrativa",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S10",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S11"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S10",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S11"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h04-mayo",
+      "titulo": "Mayo: una junta busca obediencia",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h28-dos-organizaciones",
+      "titulo": "Buenos Aires separado; una Constitución federal",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "event:6R:gobernacion-tucuman-1563",
+      "titulo": "Consolidación de la Gobernación del Tucumán",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6C:buenos-aires-1580",
+      "titulo": "Ciudad de la Trinidad en el puerto de Santa María de Buenos Aires",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6R:la-rioja-1591",
+      "titulo": "Todos los Santos de la Nueva Rioja",
+      "causa": "procedencia incompleta: ficha 6C desalineada",
+      "antes": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "ahora": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar edición y campos originales de cada ficha; cotejar afirmaciones. Recurso opcional excluible.",
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T31",
+      "titulo": "Constitución del Estado de Buenos Aires",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T34",
+      "titulo": "Reforma constitucional y reincorporación pactada",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-02:ind-02-2",
+      "titulo": "La crisis abre alternativas (ind-02-2)",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-08:ind-08-1",
+      "titulo": "Las mujeres atraviesan todo el relato (ind-08-1)",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6D:ternavasio-mujeres"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6D:ternavasio-mujeres"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-08:ind-08-2",
+      "titulo": "Las mujeres atraviesan todo el relato (ind-08-2)",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6D:mujeres-independencia"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6D:mujeres-independencia"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-09:ind-09-1",
+      "titulo": "Ser libre podía significar cosas distintas (ind-09-1)",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-09:ind-09-2",
+      "titulo": "Ser libre podía significar cosas distintas (ind-09-2)",
+      "causa": "procedencia incompleta: ficha ausente; fuente no verificable",
+      "antes": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "ahora": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Recuperar ficha y documento, comprobar pasaje y derechos. No inventar título a partir de ID. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-12:ind-12-1",
+      "titulo": "Después de 1816: la organización sigue abierta (ind-12-1)",
+      "causa": "fuente pública disponible; localizador interno",
+      "antes": [
+        "su contenido cita una ruta interna del repositorio (p. ej. una «copia local» de una fuente): no es verificable públicamente; hay que citar la fuente pública"
+      ],
+      "ahora": [],
+      "resultado": "defecto_documental_resuelto_sin_aprobacion",
+      "accionHumana": "Revisar redacción, fuente citada y derechos; aprobación individual pendiente.",
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-i",
+      "titulo": "El Barco I — Piedemonte tucumano",
+      "causa": "fuente no verificable: R2 y bibliografía incompleta; derechos pendientes",
+      "antes": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "ahora": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Cotejar cada hipótesis en originales públicos, precisar edición/pasaje y licencia. No basta reemplazar R2. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-ii",
+      "titulo": "El Barco II — Valle Calchaquí",
+      "causa": "fuente no verificable: R2 y bibliografía incompleta; derechos pendientes",
+      "antes": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "ahora": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: levillier-fortuny",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Cotejar cada hipótesis en originales públicos, precisar edición/pasaje y licencia. No basta reemplazar R2. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-iii",
+      "titulo": "El Barco III — Entorno del río Dulce",
+      "causa": "fuente no verificable: R2 y bibliografía incompleta; derechos pendientes",
+      "antes": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "ahora": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: autores-margen-dulce",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Cotejar cada hipótesis en originales públicos, precisar edición/pasaje y licencia. No basta reemplazar R2. Opcional.",
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-santiago-1553",
+      "titulo": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+      "causa": "fuente no verificable: R2 y bibliografía incompleta; derechos pendientes",
+      "antes": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "ahora": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: doucet",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: igareta",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "resultado": "pendiente",
+      "accionHumana": "Cotejar cada hipótesis en originales públicos, precisar edición/pasaje y licencia. No basta reemplazar R2. Opcional.",
+      "publicable": false
+    }
+  ],
+  "bloqueosAdicionales": [
+    {
+      "id": "component:censos",
+      "sha256": "a0ff0f31cbe8260497e139163587616df1109ecb17d227c662bfb145893a82d6",
+      "problemas": [
+        "sources.json:informe-fase1-periodos: informe interno no sustituye una fuente pública",
+        "sources.json:informe-fase1-periodos: ruta interna no publicable: research/periodos-candidatos.md",
+        "sources.json:informe-fase2b-recomendacion: informe interno no sustituye una fuente pública",
+        "sources.json:informe-fase2b-recomendacion: ruta interna no publicable: research/historia/recomendacion-fase2b.md",
+        "census/SYNC.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/",
+        "layers.json: marcador de contenido de revisión /\"pending\"/",
+        "layers.json[10].license: licencia pendiente o incompleta",
+        "layers.json[11].license: licencia pendiente o incompleta",
+        "layers.json[12].license: licencia pendiente o incompleta",
+        "layers.json[13].license: licencia pendiente o incompleta",
+        "layers.json[14].license: licencia pendiente o incompleta",
+        "periods.json: marcador de contenido de revisión /\"pending\"/",
+        "periods.json[0].license: licencia pendiente o incompleta",
+        "periods.json[1].license: licencia pendiente o incompleta",
+        "periods.json[2].license: licencia pendiente o incompleta",
+        "periods.json[3].license: licencia pendiente o incompleta",
+        "periods.json[14].license: licencia pendiente o incompleta",
+        "sources.json: marcador de contenido de revisión /\"pending\"/",
+        "sources.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/",
+        "sources.json[0].license: licencia pendiente o incompleta",
+        "sources.json[1].license: licencia pendiente o incompleta"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "component:base-geografica",
+      "sha256": "ce71e24ff78415f2dfdb0fa16dad86bf97de111087be8fb37781a0cd457c4b4f",
+      "problemas": [
+        "geo/base/base-fisica-sudamerica.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/"
+      ],
+      "deps": [],
+      "publicable": false
+    }
+  ],
+  "inventario": [
+    {
+      "id": "scene:s01",
+      "sha256": "f25c6445ad107038ee06f9dfa7c49c3ce81ac0ff3274e2e1856e86c6e38a5d5e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente",
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s01"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-solis",
+      "sha256": "d770fae685d6a8e7e7e337715e1930939d4431ad8e6e99f99f54a24b4b840bd8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-san-julian",
+      "sha256": "ee7c2324fb85147b6223e156d027d36ddbe665ad7c4a7fb61e0efd9ea17598df",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-caboto",
+      "sha256": "7afdde956b27037537b68f85da45550b4d5b68b43968478167faa4ee4762341a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s02",
+      "sha256": "1d5cbc628b7f4d255c0ed15e06ad86c58b6822e83db516b0ac3c749435b80795",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s02"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-concesiones",
+      "sha256": "687cfae3a69591831e3671183956c7f75c3e8a80c802b9f75adcc2809693e817",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-peru",
+      "sha256": "dc5e16d10046d13ea087c16a0e6652b60e8593789956b097b08cd7660d98b10d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-entradas",
+      "sha256": "4344832fd4b072aff7bd8b7dc9c4542a9b54f67e1f7c5027c6cb352614b01a13",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s03",
+      "sha256": "70fc626cc997aa437bbe95aa01faec8702f9a1e86101eb0d6732763fdf09bb21",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s03"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-barco-ii",
+      "sha256": "00c117d9e29ddf792a38653102d168a809b74149c8ec9d6187e1cca52c0e7382",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-barco-iii",
+      "sha256": "4d536e96e83ce45bd4cad095c45bdd1e62c566c83007b0891d899de169cae6d7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-santiago",
+      "sha256": "1a91e1d2fbe8bd8cfb1a8e1339ec69ade16cb0ef769feb35a75ed7a7283d47e4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s04",
+      "sha256": "3031279ce54d7e97e5995ce345111b3893ffaf9ce43751019e1d8d007406eb03",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s04"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-tucuman",
+      "sha256": "4175f4bfe4e49b366a45416f154c0545d640797be5073b62e216c479dca564a9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-ibatin",
+      "sha256": "91e75beecfdf0f97478c72f1a2c45be3c58704247bbc24d7084b6476d0f66a43",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-cordoba",
+      "sha256": "5aa05ef214c948f899ff9f265a29033070909c7342860b82cb963d28e1fe39ce",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-red-norte",
+      "sha256": "fee5949c3b98389da50ccee3d0b37c66576601ef2eaec911194bf0d3ec5a99a9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-gobernaciones",
+      "sha256": "0f6ed19c133ca84ed0ecb720a395daed222602b05f35db21734dbd4bf1276154",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-santa-fe-traslado",
+      "sha256": "ce0ce0c8e2a086754ece1ec71242f606278dcb5ae8fe98b31d3e366e1c88223e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-ibatin-traslado",
+      "sha256": "e4d55e5194abd6220aee6de530bc0ec7a450ef1b71495e3c628ad41d11df7a07",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s05",
+      "sha256": "dc634e9079e02e37a0137d886f128204c45a1c3403873a2606505dee2af77278",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente",
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s05"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-intendencias",
+      "sha256": "b3e3554d7768cbe33e4c675864be569ce892fab2ce9e0ce16764ecdaefd894f5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-reforma-intendencias",
+      "sha256": "9607fc97ccd711d169ca13231822ef6448dff8c4c32c592b05a409175b47685c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s06",
+      "sha256": "91c7a2fe090cde4b5a50cfb798856f5b8b36a4361b205431c2bdcad1e7aa9594",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s06"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s07",
+      "sha256": "f75ac3386bb399f644802c697d792e31fe8dd20a3995d0f42c6a57b214b71190",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s07"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-provincias-revolucion",
+      "sha256": "494d65749bbb15fe883e7dc34a26421df47600193e90cc19255d2dacf82e6887",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s08",
+      "sha256": "a355c9ddd23f9eede7404dea22cd8cde5dcc4c3b5f061313f98b5bd83ccf6841",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s08"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s09",
+      "sha256": "d0c3fab5adeb64e7e9b0b0517bbde2ca655bfe114bd3d795ed1692bf000a1103",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s09"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s10",
+      "sha256": "8dbf89b6e5807392f707cf151aba7a1a31eb460b69956c0e60a10a5c09fac320",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s10"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-autonomias",
+      "sha256": "ad14308c1bb8a44b33ed33e4b13fad0fb3e68c0bebfd72f3a345e0cc843c929e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s11",
+      "sha256": "3d43417ac059732467b8300bbcf14eca474e70f51f56786dce634791f135e5f9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s11"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-jujuy",
+      "sha256": "65f9802a405658139ac6be55dad7541ba122ad5723eec82a6494881fd2b255f9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s12",
+      "sha256": "b2a8f4c94b3c5f744926bc758d3cad5591a3ac7a7ef34bb8aee0f605ff450097",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s12"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-estados",
+      "sha256": "6a193272b8f6c6d3fef0245474fdd3151a0b15b66cba2193183d650ccad326b2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-reforma-1860",
+      "sha256": "0475e7e9df31c57d4fd547292aa86a157dfa652bf541c112566e43731d98677d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:qc-antes-censo",
+      "sha256": "b29ab84448ccf7275ec4ef37b38dba368baf13e511415c9fc00f2af5eabbbeca",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s13",
+      "sha256": "43a1709296159c2bf7733a4a82bb75112de99fd953f26d4c4b2509c0cac9ceb6",
+      "exclusion": "6L la excluye de toda propuesta pública (grupo C): no existe una versión aprobable mientras persista su bloqueo.",
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s13"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s14",
+      "sha256": "8b537aa173b3f32b6e7bf1883ff38fa59c2129abb3acdb859900ccfa60f5c623",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s14"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s15",
+      "sha256": "51282b94772ba7c921de43b20c7b42f43a5f603c02efa0d3b077fe0568a26db7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente",
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s15"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s16",
+      "sha256": "f690170b990dbfddeecf6bec822dd1a046b2ab748ddcbd543537cd9ff96e3068",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s16"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:s17",
+      "sha256": "5fc66a48ab155966ac7e52c1a0f0b633527c2fc1e53f28ae8fbe410824432910",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s17"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-01",
+      "sha256": "f48b462c1aa5e3ed137b8d004872e71c9a2f650b9863c9a4b4c7287af2feb5b8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-01"
+      ],
+      "deps": [
+        "scene:s18"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:s18",
+      "sha256": "2a96908e83f4cd47b48f3766a9c71606352b36248ed815ee7c0f712394377e3a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente",
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s18"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-02",
+      "sha256": "861df32e1b36f7332e8f001bb1cef7e948076fd127aef491fff985a348fdd2a9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-02"
+      ],
+      "deps": [
+        "scene:s18"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-03",
+      "sha256": "db84fe2a051a094d7cef5027b4e7125d3784795805acceb87dbeb9d4dca00669",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-03"
+      ],
+      "deps": [
+        "scene:s18"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:s19",
+      "sha256": "affa3e25b6ae955625cf1960ca2c07eda52ac06e5a83db012a71677da7b9ff6b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s19"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-04",
+      "sha256": "0142f25dc76701ed9227dda33c3172d9db04949f03165b8cfc017c7c6c61a642",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-04"
+      ],
+      "deps": [
+        "scene:s19"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:s20",
+      "sha256": "b3503c7ce2ce275074990fe986ce8694083f0446ee9842a97414e6455ba199a2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s20"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-05",
+      "sha256": "256efea72dd41dab3804912df82ecbf0994b28fae0d83d476a9c8cd036c26dc7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-05"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-06",
+      "sha256": "8abc1ef3b35ff574ce3332b034c15ac9d5303f96c4cf4331c07d15ca59f79a7b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-06"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-07",
+      "sha256": "5b8aaba074a728cc130e2291420373cf2360429f3867a406e5e05cf7ea746508",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-07"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-08",
+      "sha256": "4a9f4e1ef7ecb8588893f989bd1b9ce6a48e4cdaab3238f1f52647085bd6c179",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-08"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-09",
+      "sha256": "845266fc6ba23d184bbf20da1496e69c74d6dcee7679192f212fc1ef3dbf48c1",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-09"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "scene:malvinas-10",
+      "sha256": "b58bf087d86bf92fe949f9ec3c73dacde6efe770485ddf0b2d43103fd577f40d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-malvinas-10"
+      ],
+      "deps": [
+        "scene:s20"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:ordenanza-intendentes-1782",
+      "sha256": "cc74006a9d38dd9b3f06d9ee9f2e9beab45acd6193b8e17a6d56e6254b214ca8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:pacto-pilar-1820",
+      "sha256": "75733369037682e5ecde794f23c030451c07eee5b60efbbbe80bd52213cf70f6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:tratado-cuadrilatero-1822",
+      "sha256": "37abe77cf8d36b5f21d28559669d07c84d8ba3adb41a9ccc6e1eacfde70c7656",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:ley-fundamental-1825",
+      "sha256": "17557c69075d5a0a13e4389f49af7b2dcbddc139b5e80ca5be69521aa4ab054a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:acuerdo-san-nicolas-1852",
+      "sha256": "97f255c4d50bc6950025ea899c9927998b4a487adcaa9a3d6895ef402ace3359",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:constitucion-1853",
+      "sha256": "4cbb17b790b5827dcd132bdc0a2b2fc739b9be454ac961dce8c992c9b7dccbca",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:pacto-flores-1859",
+      "sha256": "0b660ac6c7ea9173b6057e8b9df710d593601236aa61706bec749356d23d27f4",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:ley-28-1862",
+      "sha256": "9ec685a30883d60ee468d05ab04d07093c284f48048d925b23f96793c3522dce",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:ret:ley-947-1878",
+      "sha256": "f062859e119c89ad4692b01f261b572c3edb64663b9075d9c68b0d600b5a665b",
+      "exclusion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:ley-1532-1884",
+      "sha256": "a615640c73057c1e406a363a3e6f3de5587e0637742959db420f3d2aea6cfea9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:ret:ley-14037-1951",
+      "sha256": "63f4cd341c24389e2d36b31bbe29eca1c9a0dbeab6438ca7960dfedcd8fb971e",
+      "exclusion": "Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.",
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:5D:ley-14408-1955",
+      "sha256": "60bc1b4fb1081a6da690b2a86add70a320278fc0b161a8366ae739dee3324e56",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:ret:ley-23775-1990",
+      "sha256": "52457b7dc90d2605b0cf459d8ecd2f2980f6ff01c0b6e66f7a7a7d4d88a65ccd",
+      "exclusion": "Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.",
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:precolonial-diversity",
+      "sha256": "ac8ebd8fcba72623984a97b5ff4417417b31f691892024a485845a209d61633c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:sancti-spiritu-1527",
+      "sha256": "ad674dbb822a9529ca76de320241d3ab3b03b58420fb204b32ad54eef2f994ab",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:buenos-aires-1536",
+      "sha256": "acdc71d09f85ea4da3e7028315523a5781a051baf2410645a58bf9e56eb542c2",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:el-barco-1550",
+      "sha256": "1144b4d52d13b5d98e35732bd0166265c84cf3eae646329316b9e57c4da8891d",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:santiago-del-estero-1553",
+      "sha256": "2cc5c6b8fc44caf5ef0c4c7cb7e7e59d32b3c65b6ae54158e660a60775187e9f",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:santa-fe-1573",
+      "sha256": "c6e4832f2d4b8c9435b394727b6a66662b694507f7271e3aa79059f55f465a62",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:mendoza-1561",
+      "sha256": "6d497a1ee94d5512d323b2f0460393e70a696dff77b86ddffc2e0e6104c339f0",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:san-juan-1562",
+      "sha256": "ca3b70f97f8bc29aefdc551d2b594dd0c662f20628bc6ac9e2bb151a770e1c0e",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:tucuman-ibatín-1565",
+      "sha256": "ce1ce4fd35d52bb09720c13ec2a1c37220365a36fe67c20254e5e0dc71e0698e",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:cordoba-1573",
+      "sha256": "6a303cbeb2840bdad92e1deda7569241e31d7060ebf8aceb923fe72d6d5f2a18",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:salta-1582",
+      "sha256": "e005df41d670cf0f1ef1a500a8e17f4b7fb17951948b42feb3df8c07260499bf",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S14"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:corrientes-1588",
+      "sha256": "ef7d1de67d02bb30d2df78810d7143d6c417bcf0078cb6b8c24cf2232d3602db",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:jujuy-1593",
+      "sha256": "1243f9f1d65c58d198bc5b41003c130d84858eacc9de76017e25b0f4cfec3f0d",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S17"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:virreinato-1776",
+      "sha256": "cb1949c11b99726a7642ce9e3812bba0afaed4d123a5b39a94096fa00293071f",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S22"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:intendencias-1782-1784",
+      "sha256": "8be0cfab8e30d6a5e0d1ff238e5c01010e041bb4e006b88fe1d8229bfc3c4eeb",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S10",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S11"
+      ],
+      "reconocimientos": [
+        "6L:pendiente"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:6d-invasiones-britanicas-1806",
+      "sha256": "8d3634a9608aa3579ab6f03dc01c7f7bb141833b80ee28a73167a4ca447b5702",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:6d-defensa-buenos-aires-1807",
+      "sha256": "2fc44d455ac9b2f8f544444e1dbeb192708182e951ed76f62a8a5152a836d44d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h04-mayo",
+      "sha256": "89bccdcd979ea86a735df2fde5f9c47fd0c191160d3aab55ad3c3cc588b4a48c",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h07-exodo",
+      "sha256": "3c36c9614dfb1b8c6e26c7757eb5c8c271557c3a31f8bf40bac4aba880725273",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h08-tucuman",
+      "sha256": "e6de878936773c7bc9224915a8f5e8c941331a2cb103580ad3fa1e0481a55ae6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h08-tucuman:b-tucuman",
+      "sha256": "7d201e15e08a7b25d66c2f0f4ee1a1114170c2de5d4d3621bf2cfe4af5787d4a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [
+        "event:6D:h08-tucuman"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h10-san-lorenzo",
+      "sha256": "b4ad42600b1c452562787faed3cf61062ea17d83e317dd1b094b89058850af25",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h10-san-lorenzo:b-san-lorenzo",
+      "sha256": "233ce5de1eb0183beb4fdaa3f3edc37c2490be22982ee6859f73e30ffc7eb9a4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h10-san-lorenzo"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h11-salta",
+      "sha256": "14650872ead294025769e833f3d3163bc6950bd4861ec693494367c03a38fe0b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h11-salta:b-salta",
+      "sha256": "dee2f66470c1bf3ad0e2527df289deb8b4bb975059c68d05d51b4ff44d36651f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h11-salta"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h12-reveses",
+      "sha256": "1c1cedbd0da848696c22deb7c453b529227eb2b0da739f29b5c998751b2f2efe",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6F:bandera-belgrano-rosario-1812",
+      "sha256": "39e2b242a4c2aa12d1dfd1d05c0ce7aab3ff284aaadd671773b1c46eb521ddeb",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6F:sello-asamblea-1813",
+      "sha256": "f07835e36dd4c0ec4e9c5a251a73930289a239c5c279d0cb0e47920ea1b37f0b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6F:himno-asamblea-1813",
+      "sha256": "7f922f14b4cf6d0c95e609b011dbcb246e6c64ef47b412cbe9017cc1dab50daf",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h16-congreso",
+      "sha256": "ef2ec028cae8d858182ae6205006b640de6d2eaee4900fee9639cf8c93f02b24",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h17-independencia",
+      "sha256": "161da2e8edb3280665dd9f6a57ff54dbf846394d76c02b4e024270f4d1c9f530",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h19-andes",
+      "sha256": "f867c6bfe9bcb8191f81d91955870080ac4ee00dece22c3a98c50ff20ab1e96f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h19-andes:b-chacabuco",
+      "sha256": "594aaea0afe4d27648b0c7abe09d57cd1a570d76ec9ddbb2e7b5593eee592af0",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h19-andes"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h20-maipu",
+      "sha256": "495c553511b2213eb0c84cfa0f0e284f49cb379e9fb5351068c0afa64f9a933a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h20-maipu:b-cancha-rayada",
+      "sha256": "1ee19e2ec996c3124419fb943797f941d40865b0956a542ff66c0f49112f671f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h20-maipu"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h20-maipu:b-maipu",
+      "sha256": "abe2b3637da9d2df1977431c297b759109ed6b7a85ccbf626ffebcd2729827cf",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h20-maipu"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6F:bandera-1816-consagracion",
+      "sha256": "9735a527e174be1fd339300be4d455cea6304470ef180aedf28f32d34bf452c4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h22-autonomias",
+      "sha256": "b3143e64f631c10911c9026e78fdbdb75190b80d9112874deee1d1ac622d6a3c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h14-proyectos-federales",
+      "sha256": "5a0afb08a0f395e266ffda563a9df0d05bf0ca3ccd3208e2217b0b4cefe96112",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h25-pacto-federal",
+      "sha256": "ea6ddbd09f0322637bdeb05d5aaaaeda40884d807d2bf12f4e02a5333d01069c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h28-dos-organizaciones",
+      "sha256": "43f9b6af5903115dcf1102722f67751dc91804bf9b7b6efa67cbbfa743a67705",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h30-pavon-mitre",
+      "sha256": "9a10aa33c760634b1ab2c49a8afd51ed2f9ee8bdd175fd269a06a125f59d1009",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "child:6D:h30-pavon-mitre:b-pavon",
+      "sha256": "804208c483bb36a858906e7a52585a4547a6e4d90b070af5863d6abadaec2b81",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [
+        "event:6D:h30-pavon-mitre"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h31-paraguay",
+      "sha256": "676f8e18af79904ffd7f6f40f5d1231f863f7e56ae3bf381ec631c6826d943a2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h32-conquista",
+      "sha256": "fe2ee007cf4f9cca56a9e0069936429975270cd1f03e551e8153514486106625",
+      "exclusion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h34-chile",
+      "sha256": "0145f5abe8039e638eb539177f245dc58ed19f4da27d641858253c6c225295d9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6D:h33-capital",
+      "sha256": "74bf45d5e72e4e2446b55d3c4416093c995e7062bd25f2052e21e1103f9a06dc",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6F:tierra-del-fuego-territorio-1957",
+      "sha256": "ceb2320299399a45ae04b7271c911f6b8cc9d57c968a90d2e0cdb1c0199bbf85",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2009",
+      "sha256": "f5032b11753e864e4f9fce8e6795ea5554e8c4ba16c4282bd1228ff08c3c68a2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1764",
+      "sha256": "3f7017628d7320dd773e8ab53e33268889d513d01320e3ec4eed7047ae7550f4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1765",
+      "sha256": "afcdc9bcfb97a063fe15da9642207bb3db902f44beb2e40be3ea151b47221388",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1766",
+      "sha256": "0a6f0b967a940fb4ed7f565780f508ac9d65fb1cc60b36f7c3ec986ad431e194",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1767",
+      "sha256": "423bc4e247587560210187d80456d124652947c2f575c1931669cb6aa7a6d06e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1770",
+      "sha256": "895f97c93b4123ce0396ca2f6d9bcb84bc6cbd9b94d43f8e9c8b320aa01b0f5f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1771",
+      "sha256": "eafa65b41adab6309a02f3143e3bee0dc93d902cdd0987bf3352a2a459bac257",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1774",
+      "sha256": "a406ec3e3c76e191a8e83ff1538012f8700b24a563ffc3289ad1924fb2944a24",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1811",
+      "sha256": "705691d41d661be18887a9cd2b21e7f200e104060e5456d9072dfa3b0b80cf4f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1820",
+      "sha256": "24fb8efa7ebdd88281d536a65bca4bf5005a1bd5a38ea5686b1c8c60c819eeaa",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1829",
+      "sha256": "df2648c9b496288c48368fba32fb545d9b478c3042456d27d2a2b6d06dda0380",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1831",
+      "sha256": "92d070490184eef70b86716823f61028dd64deefae0821932d41fabc5cb0ded9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente",
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1833-02",
+      "sha256": "3adced25eb5e2029fa969bfec8dd679dafdb339d4acf291f4a9de156d72af526",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1833-03",
+      "sha256": "287596f0c4952c841d08356bcd2bc48988a63a82d337b6b90216a1df89ba66db",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1833-16",
+      "sha256": "6c8f4b1287ff4b3ced180dc7e180c12c0182d66ac9968bfd80c31d892471b9ca",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1833-protesta",
+      "sha256": "9052b6c412e922a2ce6a67bd44c3cf1d194937336d7567caf6eb9a4bb6b3ee8f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:h1841",
+      "sha256": "1e087e1374d00a46b7ffbb0a13cb3d9ed6861ca3f39b2c1fe40ae4ed6146047a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1965",
+      "sha256": "5b14b04de7befb6afe8048673aba2b23010dcc649b89b7d5553cc364e9713a13",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0402",
+      "sha256": "fb22a7e9fb4a254d02bcc2e8202a17b1de132936976c136e022f10696dc6e278",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0502",
+      "sha256": "0245cba641b7c173948afef3093f44d3597eed26e3ba53e342d92fb50f4a918a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0614",
+      "sha256": "ae19425465f836de8004ccbc36e83f03f6ce8352d4bf315295993996c56e7714",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1982",
+      "sha256": "ee3095ea79496310628232832f5bf217e5c24676de04d3b27ef6caa53da9afd5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1989",
+      "sha256": "e3f7e3d36313ccd88f4440be70ad02b18cc41b3a902855f6ff6087c5fd4fdc05",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2016",
+      "sha256": "0f46c07974918641e5f1c910a610eff45860adcf20525d1d866ce3f9fae82979",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2021",
+      "sha256": "381364708d1771a00bab9d68f91ff3e16921f983333fcf924fec9e7f77f29753",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2024",
+      "sha256": "b324492212903867bf0dbf05c3637a652145ac6889410ce26b4e668a6fd67ce2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1960",
+      "sha256": "01cb39c42fcae85d2e64f2da677d0683378c4722935c244089e031fd0882b10b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1966",
+      "sha256": "0e74a5d5dbec2fa8cad3eef8ad38ecce330ca4924b376db595d89e0b8e6457c5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1971",
+      "sha256": "a66558d8f5d4c5fb8a5495f8d04de062054b53855582c56381bf3e4f4e7bcd61",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1973",
+      "sha256": "6441cfc098baa06cf30edd3b0af6f51f51b09a3747ebeacb4f22542460a92524",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:d1976",
+      "sha256": "ee2160e769a4b8a9e172f707d0c5076f4069d35ec9922419acf8bf56970918ef",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0403-onu",
+      "sha256": "e7df7783aec7c2c8db0e9e201a5c4cad8608f7a73467b12d3c52242dea4953c1",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0403-georgias",
+      "sha256": "01bd27e9c38c3216f550393e3e69208519769610892b8cdf63f9b8fc535909a0",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "6L:pendiente"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0504",
+      "sha256": "241bc8c8a8d3ad6dbdb2a5b4111cf76e8fe0123d323bc142a3f035edf9359ce9",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0521",
+      "sha256": "73301e4a9116c9758f355860911a18c4436a695aeed5e8dbfc1625ed3ee5d771",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0528",
+      "sha256": "2b1d575b092a448baa4ac5556f9091e0edce04213bff3dc4379b2b8dca544a45",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0608",
+      "sha256": "5628a5386f7e272b7d6dc05d0c652370499267866c83290d7866e20040c9ee20",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0611",
+      "sha256": "c882bee2b7a79bb22adc46e70375e3c47d20febb11ec5cc04b1e1aa27e84e15a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0405",
+      "sha256": "f9ef4b3d5ecae07d73d85bb1584b322b215446ad979362871a51cd8a5a09a39c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0425",
+      "sha256": "25675520e1eae2735ab6ba99d7b5851a6cacb10f38cfe5badb123cdb8cf35ad3",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0501",
+      "sha256": "974b1f5706e97e7f51acec5daec8c1c752da09ee1dc8c869576f01d46b23f39a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:g0526",
+      "sha256": "6b85d2919b55a0118070d544d907b9df0005fb4ef3d56b825a1e2e83589dddee",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1982-onu",
+      "sha256": "ca342432432808450682e49c3b026c5acb7d1eb7f65d54d48b510a2d8dca62a6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1983",
+      "sha256": "ec0008c1945b692b62f55a24abac1cb336407f5139ea01f0a1712a177f45c782",
+      "exclusion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1990",
+      "sha256": "94a1ff8a1d7e87d2630a65e193455f80755a4bac83ec1707177b500c5f7bbba0",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1999",
+      "sha256": "b9d10abc32181d53c203080ffc61f538451b58a6cd0f55d694d3c0ba89089a54",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1990-provincia",
+      "sha256": "1d8fdbd43bc0e7262e6c29880a51eaa946f97e485a4d9c5c79c76610aacdf5f7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p1994",
+      "sha256": "765abeb39bbfa37c9bbe02b25f963979a225eb030513e21d48e4fe929eae9d75",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2013",
+      "sha256": "ce23ac680d3f86b5f1b1dcd5b1e418694d9992452801bb63f92234838641f0d5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2026-ar",
+      "sha256": "9783c3551f7ee9351e23ef608cba94abe9d7edb50a72bfcd57a160cbeaa45412",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6E:p2026-uk",
+      "sha256": "d6db0822bb358fb5059bb48110e85c92ffaffbbc8e288dedb82c65804f13c936",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:gobernacion-tucuman-1563",
+      "sha256": "b4aab9f5f01186bd4f03e5c56177db877d947f385114ca8fd43792d0755ed0f6",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6C:buenos-aires-1580",
+      "sha256": "874d651328dc4f486616445e174dd9a759314e864a5d3c71de50342549ce08d9",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:la-rioja-1591",
+      "sha256": "8940cfa8431de7bb6c746563e095eef985b2b04e27008e8d0ba30e0c72a4ee71",
+      "exclusion": null,
+      "problemas": [
+        "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:solis-estuario-1516",
+      "sha256": "2562a0576439298c3c13a56e3a76e68e66135feca9e4177b96b558031cd818ac",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:caboto-garcia-1526-1530",
+      "sha256": "1b5be01c68da3a66d1707ea2677ebb65e08c7653a22e1d047cc686ac827de18e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:magallanes-san-julian-1520",
+      "sha256": "311ebe37461a76995731ac9fe1525bf7a55618a039804168f35f1607e8196ea6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:almagro-noa-1535-1536",
+      "sha256": "6b08a1a14e2dded7f7aaeef7756f9a28106a186c601441ad704d4db951fa4823",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:rojas-entrada-1543-1546",
+      "sha256": "97287b354184a5a307552758153a7abecc11eb53eaea661c6c0c9fc0f447ac94",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:barco-ii-1551",
+      "sha256": "1a56079f04ca81c643df92f82908a0bf9f9fc12c6bcf1aae5d41785a4e258766",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:barco-iii-1552",
+      "sha256": "3f1c27bea300c7a2451d4f8307558387b92154aab6205da8b43dbb73af59c4d2",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T02",
+      "sha256": "9cece9280d7164d3118deaad85d3ddb1bb52919c8005028d5af9ff6d123a85f1",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T01",
+      "sha256": "745ab4eae670aebb7f79bae17bafcf5449e3a133e6b1d9a96d8f7b46c61efcfc",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T03",
+      "sha256": "29c1a1027d317db88cde837fdf9d5860b327d1e9ba150a8491c5ef4ac12bcc03",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T04",
+      "sha256": "dc057990815ba265874dd0072831e73dcf1a845035e3d9a2f164231873f5320f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T05",
+      "sha256": "2b7e3914c6987b452807f58add1ff37dfcd3b2f3fb1a6a178021b93791e798ac",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T07",
+      "sha256": "1b7af46c197d2ee1f1dc3759458e8bca572f5b590cee53eb444e9727b2f08949",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T10",
+      "sha256": "19c62c2a44ec449b1e9a031115b8ae2a8e00fde1eb78dc7119aa2441cf1fcd6a",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T13",
+      "sha256": "30348dda8a0b52b21ec4bcc4e9284cf08d3144a5c30c4b3882f1b1759f9cb842",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T14",
+      "sha256": "1718320409cdddc63cb31363816097c06c27a55832cd148136a55d379f8a9b43",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T15",
+      "sha256": "77694776b21102152752fabfec0bfb390ffbd6247d8f9377f30425c4cdb0efb7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T16",
+      "sha256": "0122b7aab930101b4cbcb0c401359b4cd660275f5f4293e61c240c0e7fc30498",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T17",
+      "sha256": "06b3d19de9e6b89de0134bbca865fa259c9fcca47759f0a7bcace352e24aebed",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T22",
+      "sha256": "f570fd4238f3654276e85beebc14d15b0a373b955af912934fc481bee65e62c3",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T24",
+      "sha256": "38e57e7d735a4465e7bc5a9411f88d1cff44e0397f410e0327bde014d37ef60f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T18",
+      "sha256": "dadbd3fb79a56dd4813fe585701d1e356be8c9a8a4f1ce613ba5bf4ce3daf02c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T20",
+      "sha256": "9fa049da2f950df7ab49ff1a38a7a741e1c597a01b023c6b1f76c5405fa20be6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T19",
+      "sha256": "07c274ba3e19bfbfbb7b60c3d033f263a2275a5c1c3450c585e282e1035c18d6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T21",
+      "sha256": "bf0c712a3e60789d0a8a5f72f1e58fbcb80436b0e0e2ce9990e563fe00d72c0c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T23",
+      "sha256": "e0862325dd4b7dfc8f3df885f71060a9993c059d3786d1568bba3b4491c58286",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T25",
+      "sha256": "2fd5849cc6eb694fb04c3ae7adf7812b798d9edbd42f30cc2d523e166a03df22",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T27",
+      "sha256": "43850935eca9b1f071364933541aaeb5671dd410c01c2fb1dd74e98db526377c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T31",
+      "sha256": "49bc41c711f143ddf7d941973290d4e18102508b0266940073490598b886f25a",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T30",
+      "sha256": "9d192d2cf7d7466f221210fdf62d8583accba54474fa776d94fe6f2b91a572dc",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T32",
+      "sha256": "5488f4a867288b84c2ab75ea20fd43b4e7b49e23ae2f7cd886f75f70e86b162b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T34",
+      "sha256": "61644a81cffc37145cd7f96069b997e40038d3aa9cbcfbdd8759f15438206858",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T36",
+      "sha256": "e44472b1f0be6822970f909dfd7a7611d65e1e45c85a5b4855375c0206ef3045",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6S:T37",
+      "sha256": "132e87a6417be16760cf3fb6d670389531dd56c94e8d50627a16b40df0b3c2c4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:ibatín-to-la-toma-1685",
+      "sha256": "70697fcce9c290ab33278023712b67c35fab3956ed08c774dc5fa0b374520ea1",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "event:6R:santa-fe-old-to-current",
+      "sha256": "68e9560cb262e828c8ef252fdca8c0c65f1324aa642f00aeeb924e259511b188",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "symbol:bandera-nacional",
+      "sha256": "5ca8359a831f0b09d7e1bda3b7664053208fc195fd593b17c33af08a219e368d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "symbol:himno-nacional",
+      "sha256": "6b8da7199aa300b619ffae6e04064ffd3df827b4d88e5f615d4a0e46a1389caa",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "symbol:escudo-nacional",
+      "sha256": "13101620acfe298126c0bd4ef6b6a4d1697983a7d6ff7492d01cc8ca91226483",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "cultural:6F:mundial-futbol-argentina-1978",
+      "sha256": "a8c19a0887c17bc00c1b4334bc0c867807070d66ff03a3fdcc371d914e2fce62",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "cultural:6F:mundial-futbol-mexico-1986",
+      "sha256": "473c3066a90ed9014fb6efc2711088220d3feda82ddb1ba6deb9ea860fff3490",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "cultural:6F:mundial-futbol-qatar-2022",
+      "sha256": "b80020f4e7173460141a33a25d952856558031d2cafe6441f88ef8c04c994a04",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-01:ind-01-1",
+      "sha256": "8474ef4622fad854f3c0d9e8f4d4e232dd5f6d0948498c2e8d820149322e9a28",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-01:ind-01-2",
+      "sha256": "fb50ecc20250441ccbd9b1b56c381879691982bf7c73db783ede9a5027f051a8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-02:ind-02-1",
+      "sha256": "27e69413088196700f8a1973ac567ce250e5dc8454c1a11ebddcf042c9919bc7",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-02:ind-02-2",
+      "sha256": "2698912a605ee1636835dc4761f31644452be7459d89b1c40be58f798ecd879e",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-03:ind-03-1",
+      "sha256": "0072d9607addf7cad6adff38e8725c0fe5fecf0e82a2235d5a00c510e640e79e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-03:ind-03-2",
+      "sha256": "565561bfb09141e804c3365228d45a8f8b387ed8fb017966da4cedfa6d1fa14b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-04:ind-04-1",
+      "sha256": "bac108e2299879c2de1644fd695e70606665d184f0de1feab8fc86dd54e91bd3",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-04:ind-04-2",
+      "sha256": "9bf6c04032b6e96219aa39b0f5af6c3aacf2477ae2b555eb1c09b191a839235b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-05:ind-05-1",
+      "sha256": "1e64a5bf860ccf9ed1793f89e120bfaee71f9229f3656e3bbc4b312e79361dd5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-05:ind-05-2",
+      "sha256": "e6d519f5e36b781a11e1594b8c2fd07041b63fa12385a74c72a5e59bcf25094c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-05:ind-05-3",
+      "sha256": "b2002a7d20eeec26bb1649681600fc3832495f3b5c497da5dbbdbc2338d7f5cd",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-06:ind-06-1",
+      "sha256": "e85e6785b5a0673a8ffc64733bc2af19cc0c3e35ecc5cf744cad8f0eb7204f2d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-06:ind-06-2",
+      "sha256": "3850884c591672ddf69c82fcdf82de6c573e1fe25751cb2710b4783a3ffd5340",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-07:ind-07-1",
+      "sha256": "a3dce731dfb7b424bc50466a2f2136c5385104dd839e68017885d5235ff7be7b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-07:ind-07-2",
+      "sha256": "124eb7df69c968bb078b94934164760ba583f0048fe862dc1502552d1a02def0",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-07:ind-07-3",
+      "sha256": "d0b947c9bc8f779c695d5807a54748389966c7696fe8118b56a410c4d67d822d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-08:ind-08-1",
+      "sha256": "2d1e11ebf08ef639263a807aa3b23a0814ef05e43de1e7e4269692fa63526752",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6D:ternavasio-mujeres"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-08:ind-08-2",
+      "sha256": "e6174cae328c67ab778d3a641a5693daad6e722436bda2dd4bcb55205e398d96",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6D:mujeres-independencia"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-09:ind-09-1",
+      "sha256": "194bb900a388cc71a128844b441e7693e9c606a00a0a06c907c3da10e03198c5",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-09:ind-09-2",
+      "sha256": "4c4d26f6a084c3e32ce5ab05cf74c900dac571139d69bba9d82132cb1b67bd60",
+      "exclusion": null,
+      "problemas": [
+        "fuente ausente del catálogo: 6D:morales-afro"
+      ],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-10:ind-10-1",
+      "sha256": "05d7abea2a431db2e8aa28c7ba91d02affac5b3978da29bb4e68728bdc4f71d0",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-10:ind-10-2",
+      "sha256": "47afdb0de500900d792151d00476afa4c13fd23bd7da742fdcf79f0bb0e2933e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-11:ind-11-1",
+      "sha256": "c83616b418d5c2f5c6c072b17c891f8445febbf53dd7dc7e1dd09f807fb3acfa",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-11:ind-11-2",
+      "sha256": "c212235dc272d79bd9e07799a491dad67821431826f46af35604d795cadfce2e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-12:ind-12-1",
+      "sha256": "6f12b8c00121a415814cda5fee44160b4c6dd5ee321ff7ee8970d594be4a2c1c",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "paragraph:ind-12:ind-12-2",
+      "sha256": "f210978c7b21556bd643128047d13dae2664b3ba7973f909b89db77cd9db336f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [
+        "estado:condicionado"
+      ],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:gaboto",
+      "sha256": "8a7a1f75f7c1779daf5459117fffd6dbe38a6ca995a86ff6e10ad0590c161127",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:santiago",
+      "sha256": "16ff428256a93b2971a965342a70906600211a9c2c0e33994689b302ee2a3065",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:cordoba",
+      "sha256": "989c0ddd6e7e8aa2dda3c652434fb0956b5f97bc72266634e27e2b6b8b71edbe",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:mendoza",
+      "sha256": "07c4e587860d111e510b46ad99f93009ae581683a72ca0b3c457af7373cb7369",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:san-juan",
+      "sha256": "72c63075ef211a674960e6789faabe914735bc6a267e1cb12ebfbe8a54c0c015",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:salta",
+      "sha256": "8c39783c1dcd27b3d2fd778505e5e2ee1bcfceb9f7834d62a370d954d5925a06",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:corrientes",
+      "sha256": "47b290d83a3e09c2820dd8526882ff530b1d2ce2166782f78579403af65b640e",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:jujuy",
+      "sha256": "5950a39f501f30f50dac5bc0e6a254b4455f916a0113be04326fd6a5186916d8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:tucuman",
+      "sha256": "86bcaf1ebe47898fce7da3f9089cb02ce8ee53eeb819d7b669fa6c4036415d32",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:rosario",
+      "sha256": "4b121019c264babffb6301831c4062d091e8687617eb17cba5807833ecf39923",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:san-lorenzo",
+      "sha256": "2251427a43bab43879e8ee7cf2dc08e3aa6d5980bc505f3988e73789a8554b53",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:pilar",
+      "sha256": "c2a55c9324d654215db59498d1d549bd5317520c0e9f1922e10b9cb39ab5564f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:santa-fe",
+      "sha256": "ee758b41797a70fe8d5facf5d720b5486a910bdf656c536291f3ef1fa49d2256",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:san-nicolas",
+      "sha256": "b0f23c8805f977ba88e1ac43a7d2752d737befbfcafb6da4dede0ddae679d998",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:buenos-aires",
+      "sha256": "48bb5df5e08a5e200d67b969fd3d22a7dd31720c4af81fdbe0e641d2752aa164",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:flores",
+      "sha256": "72fe62f8c75b003efe1080dd6816283691e7d96ebedb396c0d286c5619dc76ab",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:ushuaia",
+      "sha256": "3f14a0a45d234002288d719853eed8d1da4228e1fd91105593e7101ff84b668d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:rueda",
+      "sha256": "f0031f17921e88da38b198b17bb980373bd327849f335007e26731e5e0ffc27b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:argentina",
+      "sha256": "fd060117964b97c3e811d59cc52706c196eedd0571d900fe499dffab159e537d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:patagonia",
+      "sha256": "05aeccc397369ab33dc1cb45cb2898deae6d7dc6de62ce4238bfd7faee45f66f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:pampas",
+      "sha256": "ccf09996921b46523fac923f4b21f7f21c711537a0c405084e45d9fa1dc2a871",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:bolivia",
+      "sha256": "00722376a148283b7cb91dcc8ec24772c5217252b3df1c2688670ec8aa5945db",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:paraguay",
+      "sha256": "203ae02f8bf9ed7c59a85b1610555ea42a76ae47147195d9670412be306ce42d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:maipu-chile",
+      "sha256": "b935892b0253e61a7eb92a487fc74f15482d7e3945ed86b78e1229215c1de3e3",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:malvinas",
+      "sha256": "e9c7dc0cd1331132a4f6277dba8657dc70f2e049c04a683f21e30531f7dd178b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:puerto-soledad",
+      "sha256": "e0ba377c8c008acdf9c9bcbdaa857fb43b52b34fc3ec90d57af8f95d392b11a5",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:egmont",
+      "sha256": "a0956c5d73147aa13a00023b5344875f668f1ea1ea8cece659717b9319968f39",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:stanley",
+      "sha256": "84bf30579ae0a0378a67ba60b365d9fbac451b3e7b7d939f130a2cfbc26d961d",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:san-carlos",
+      "sha256": "16dec8d0e115d64ac6027dce8ace9c34fe0892f0b982fc546ec0a83a0847f654",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:darwin",
+      "sha256": "2cc86c7d00ca12c30019021ac5c2ebc1d7a52012866cd0fd005f1fef3feaa3c6",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:goose-green",
+      "sha256": "53cd21f84fa1bbd6d5bcbd51ad2d2d713d6286a18d14992cb13accf0a79b6f69",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:grytviken",
+      "sha256": "b1f650b090d3d66b6f0ccfa51b2f39b2000db0fb39b5130d588f4856e6a27d6f",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:georgia",
+      "sha256": "bb849f8769cb08c9d91610c78a28ee291288f215f6fff5b18be2fe402e05d424",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:sandwich",
+      "sha256": "a55a2324475dfd0c94e851d4c97bc490eb65b76725fac856d3ce7828a86f626b",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:casa-tucuman",
+      "sha256": "82d73946570d987f5d67130a73664d37177fc978e5016ce9c625fc3f45ec9ced",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "point:santa-fe-vieja",
+      "sha256": "b6e72b746fcdcbd4e266a9a436e70d85fd4cfa675a34df22acf4ea605fcaf5c8",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "resource:colton-1855",
+      "sha256": "b6f8d9405db07a6be8b4e58a52734f83c0fed2248f30c72796f95599e0cc6200",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "resource:aguadita",
+      "sha256": "7eeea6c7691206c9650ad6e5883dee9a4f9486860040880e85b5ef3ccdce2cc4",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-i",
+      "sha256": "7fe2dc1a2cc931eb81400094f8ba4e39bafdf6b575375580ca9323811a94787a",
+      "exclusion": null,
+      "problemas": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "reconocimientos": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "deps": [
+        "scene:s03"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-ii",
+      "sha256": "c3197e62817086120ba2bef0bba5df352b6865f6094cccdaa5caa47aea18ab58",
+      "exclusion": null,
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: levillier-fortuny",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "reconocimientos": [
+        "pendiente:revision"
+      ],
+      "deps": [
+        "scene:qc-barco-ii"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-barco-iii",
+      "sha256": "8e51c54442e2ff19ec25eba1447fb641e430f42db583752e5b1575063fce46fd",
+      "exclusion": null,
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: autores-margen-dulce",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "reconocimientos": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "deps": [
+        "scene:qc-barco-iii"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "place:lugar-santiago-1553",
+      "sha256": "1426aa4e09e9881a17e4599bf27315150a67d3843065a582e2b8a1b56cbeea19",
+      "exclusion": null,
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: doucet",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: igareta",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica"
+      ],
+      "reconocimientos": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "deps": [
+        "scene:qc-santiago"
+      ],
+      "publicable": false
+    },
+    {
+      "id": "component:censos",
+      "sha256": "a0ff0f31cbe8260497e139163587616df1109ecb17d227c662bfb145893a82d6",
+      "exclusion": null,
+      "problemas": [
+        "sources.json:informe-fase1-periodos: informe interno no sustituye una fuente pública",
+        "sources.json:informe-fase1-periodos: ruta interna no publicable: research/periodos-candidatos.md",
+        "sources.json:informe-fase2b-recomendacion: informe interno no sustituye una fuente pública",
+        "sources.json:informe-fase2b-recomendacion: ruta interna no publicable: research/historia/recomendacion-fase2b.md",
+        "census/SYNC.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/",
+        "layers.json: marcador de contenido de revisión /\"pending\"/",
+        "layers.json[10].license: licencia pendiente o incompleta",
+        "layers.json[11].license: licencia pendiente o incompleta",
+        "layers.json[12].license: licencia pendiente o incompleta",
+        "layers.json[13].license: licencia pendiente o incompleta",
+        "layers.json[14].license: licencia pendiente o incompleta",
+        "periods.json: marcador de contenido de revisión /\"pending\"/",
+        "periods.json[0].license: licencia pendiente o incompleta",
+        "periods.json[1].license: licencia pendiente o incompleta",
+        "periods.json[2].license: licencia pendiente o incompleta",
+        "periods.json[3].license: licencia pendiente o incompleta",
+        "periods.json[14].license: licencia pendiente o incompleta",
+        "sources.json: marcador de contenido de revisión /\"pending\"/",
+        "sources.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/",
+        "sources.json[0].license: licencia pendiente o incompleta",
+        "sources.json[1].license: licencia pendiente o incompleta"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "component:limites-actuales",
+      "sha256": "92848a1c41df87a0b8a8bf16c9ada7adf6ae4b6388fa20a962eba18bfb6df021",
+      "exclusion": null,
+      "problemas": [],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    },
+    {
+      "id": "component:base-geografica",
+      "sha256": "ce71e24ff78415f2dfdb0fa16dad86bf97de111087be8fb37781a0cd457c4b4f",
+      "exclusion": null,
+      "problemas": [
+        "geo/base/base-fisica-sudamerica.json: marcador de contenido de revisión /research\\/|ampliacion-concurso|6O-fuentes/"
+      ],
+      "reconocimientos": [],
+      "deps": [],
+      "publicable": false
+    }
+  ]
+}
