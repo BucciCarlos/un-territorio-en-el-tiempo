@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publicationSandbox } from './testing/publication-fixture.mjs';
 /**
  * Fase 7A — base geográfica continua. Navegador real (Chrome headless).
  *
@@ -356,7 +357,8 @@ try {
   await p.close();
 
   /* ───────── 10. Compilación pública REAL con aprobaciones sintéticas ───────── */
-  const review = loadReview(defaultPaths(ROOT).data);
+  const PUBLIC_ROOT = publicationSandbox(ROOT);
+  const review = loadReview(defaultPaths(PUBLIC_ROOT).data);
   const inv = buildInventory(review);
   const realLedger = defaultPaths(ROOT).ledger;
   const ledgerBefore = readFileSync(realLedger, 'utf8');
@@ -369,7 +371,7 @@ try {
       aprobaciones: ids.map((id) => { const u = inv.byId.get(id); return { unidad: id, sha256: u.sha256, alcance: Object.fromEntries(REQUIRED_SCOPES[u.kind].map((s) => [s, true])), aprobadoPor: 'Prueba sintética', fecha: '2026-10-20', reconoce: u.acks }; }),
     }, null, 2));
     const out = join(tmp, 'dist-public');
-    const r = spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, 'staging')], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+    const r = spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, 'staging')], { cwd: PUBLIC_ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
     return { tmp, out, r };
   };
   const serve = (dir) => {
@@ -391,7 +393,7 @@ try {
     if (b.r.status === 0) {
       const has = existsSync(join(b.out, BASE_FILE));
       const manifest = JSON.parse(readFileSync(join(b.out, 'data/manifest.json'), 'utf8'));
-      ok(`pública ${tag} base aprobada: ${withBase ? 'el archivo viaja idéntico y el manifiesto lo declara' : 'el archivo NO viaja ni se declara en el manifiesto'}`, withBase ? has && manifest.files.geoBase === 'geo/base/base-fisica-sudamerica.json' && readFileSync(join(b.out, BASE_FILE)).equals(readFileSync(join(ROOT, 'public', BASE_FILE))) : !has && manifest.files.geoBase === undefined);
+      ok(`pública ${tag} base aprobada: ${withBase ? 'el archivo viaja idéntico y el manifiesto lo declara' : 'el archivo NO viaja ni se declara en el manifiesto'}`, withBase ? has && manifest.files.geoBase === 'geo/base/base-fisica-sudamerica.json' && readFileSync(join(b.out, BASE_FILE)).equals(readFileSync(join(PUBLIC_ROOT, 'public', BASE_FILE))) : !has && manifest.files.geoBase === undefined);
       const { srv, url } = serve(b.out);
       const q = await open('#h=s02', { base: url });
       const pub = await q.evaluate(() => ({ geobase: document.querySelector('[data-testid=story-map]').dataset.geobase, status: !!document.querySelector('[data-testid=build-status]'), land: !!document.querySelector('[data-base=tierra]'), text: document.body.innerText }));

@@ -383,7 +383,7 @@ describe('portada y recorrido guiado', () => {
     const user = userEvent.setup();
     renderApp('#h=s10');
     await screen.findByTestId('hud');
-    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 7.*Provincias, pactos y dos organizaciones.*Escena 29 de 44/);
+    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 6.*Provincias, pactos y dos organizaciones.*Escena 29 de 44/);
     expect(screen.getByTestId('hud-display')).toHaveTextContent('1820–1825');
     expect(screen.getByTestId('hud-title')).toHaveTextContent('Después de 1820, las provincias negocian');
     expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/Tras la crisis de 1820, las provincias concertaron pactos/);
@@ -425,7 +425,7 @@ describe('portada y recorrido guiado', () => {
     expect(sceneId()).toBe('malvinas-10');
     await user.keyboard('{Home}');
     expect(sceneId()).toBe('s01');
-    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 44.*Capítulo 1 de 7/));
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 44.*Capítulo 1 de 6/));
     screen.getByTestId('story-svg').focus();
     await user.keyboard('{ArrowRight}');
     expect(sceneId()).toBe('s01');

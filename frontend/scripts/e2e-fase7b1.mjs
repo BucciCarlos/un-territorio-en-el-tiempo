@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publicationSandbox } from './testing/publication-fixture.mjs';
 /**
  * Fase 7B-1 — Ciudad del Barco sobre el mapa único. Navegador real (Chrome headless).
  *
@@ -299,7 +300,8 @@ try {
   await p.close();
 
   /* ───────── 8. Compilación pública REAL con aprobaciones sintéticas (sin aprobar el lugar) ───────── */
-  const review = loadReview(defaultPaths(ROOT).data);
+  const PUBLIC_ROOT = publicationSandbox(ROOT);
+  const review = loadReview(defaultPaths(PUBLIC_ROOT).data);
   const inv = buildInventory(review);
   const realLedger = defaultPaths(ROOT).ledger;
   const ledgerBefore = readFileSync(realLedger, 'utf8');
@@ -308,7 +310,7 @@ try {
   const ids = ['component:censos', 'scene:qc-barco-ii'];
   writeFileSync(ledgerPath, JSON.stringify({ schemaVersion: 1, declaracionPublica: 'Compilación de PRUEBA con unidades sintéticas; no es un contenido aprobado por el autor.', aprobaciones: ids.map((id) => { const u = inv.byId.get(id); return { unidad: id, sha256: u.sha256, alcance: Object.fromEntries(REQUIRED_SCOPES[u.kind].map((s) => [s, true])), aprobadoPor: 'Prueba sintética', fecha: '2026-10-20', reconoce: u.acks }; }) }, null, 2));
   const out = join(tmp, 'dist-public');
-  const built = spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, 'staging')], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
+  const built = spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, 'staging')], { cwd: PUBLIC_ROOT, encoding: 'utf8', maxBuffer: 1 << 26 });
   ok('pública con la escena del Barco II aprobada y SIN aprobar su lugar: «publish build» genera la compilación y pasa el inspector', built.status === 0 && /Inspección pública superada/.test(built.stdout), built.status ? built.stderr.slice(-300) : '');
   if (built.status === 0) {
     const files = readFileSync(join(out, 'data/manifest.json'), 'utf8');

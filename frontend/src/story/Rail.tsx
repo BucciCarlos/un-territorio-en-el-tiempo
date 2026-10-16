@@ -16,8 +16,7 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
   /* Agrupación de la regla.
      · Con la cronología unificada (historia + censos + hilo de Malvinas) los segmentos son los capítulos principales, cada uno UNA vez y en orden (I, II, III…).
        Los cortes censales, el hilo de Malvinas y los hitos de un capítulo anterior que caen dentro del tramo de otro se muestran como TRAMOS rotulados dentro de
-       ese segmento («Censos», «Malvinas», «IV Pactos»), sin cortar la línea ni repetir numerales. Si un tramo cae a más de un siglo del último hito principal
-       (p. ej. solo los censos de una compilación pública) forma su propio segmento.
+       ese segmento («Censos», «Malvinas», «Pactos»), sin cortar la línea ni repetir numerales, incluso en una selección pública reducida.
      · Sin cronología unificada (solo escenas) se conserva el agrupamiento por capítulo. */
   const segments = useMemo(() => {
     type Item = (typeof items)[number];
@@ -42,6 +41,7 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
       }
       return out;
     }
+    const firstMain = items.find((it) => it.entryKind !== 'census' && it.chapterId !== 'cap-7');
     for (const it of items) {
       const census = it.entryKind === 'census';
       const thread = !census && it.chapterId === 'cap-7';
@@ -49,9 +49,12 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
       let seg = out.at(-1);
       if (!census && !thread) {
         if (!seg || it.chapterOrder > seg.order) seg = open(it, it.chapterOrder);
-      } else if (!seg || y - seg.lastYear > 100) seg = open(it, 0);
+      } else if (!seg) {
+        const head = firstMain ?? { ...it, chapterId: 'historia', chapterTitle: 'Historia', chapterShort: 'Historia', roman: '', chapterOrder: 0 };
+        seg = open(head, head.chapterOrder);
+      }
       const kind: Run['kind'] = census ? 'census' : thread ? 'thread' : it.chapterId === seg.head.chapterId ? 'main' : 'other';
-      const caption = census ? 'Censos' : thread ? 'Malvinas' : kind === 'other' ? `${it.roman} ${it.chapterShort}` : '';
+      const caption = census ? 'Censos' : thread ? 'Malvinas' : kind === 'other' ? it.chapterShort : '';
       const key = kind === 'other' ? `other:${it.chapterId}` : kind;
       let run = seg.runs.at(-1);
       if (!run || run.key !== key) { run = { key, kind, caption, tone: census ? 6 : it.tone, items: [] }; seg.runs.push(run); }
@@ -77,12 +80,12 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
   return <nav className="sx-rail" id="timeline" ref={setRefs} aria-label="Línea de tiempo histórica y censal" data-testid="rail" data-unified={entries ? 'true' : undefined}>
     {tip && <div className="sx-rail__tip" role="presentation" aria-hidden="true" data-testid="rail-tip" style={{ left: Math.max(tipHalf + 8, Math.min(vw - tipHalf - 8, tip.x)), bottom: (typeof window === 'undefined' ? 0 : window.innerHeight) - (railRef.current?.getBoundingClientRect().top ?? 0) + 6, maxWidth: tipHalf * 2 }}>{tip.text}</div>}
     <div role="radiogroup" aria-label="Períodos históricos y cortes censales"><ol className="sx-rail__list">
-    {segments.map((segment) => { const head = segment.head; const all = segment.runs.flatMap((r) => r.items); const last = all.at(-1)!; const active = activeIndex >= head.index && activeIndex <= last.index;
+    {segments.map((segment) => { const head = segment.head; const all = segment.runs.flatMap((r) => r.items); const last = all.at(-1)!; const active = activeIndex >= all[0]!.index && activeIndex <= last.index;
       const headW = head.chapterShort.length * 8 + 44;
       const runW = (r: (typeof segment.runs)[number]) => Math.max(r.items.length * 44, r.caption ? r.caption.length * 6.6 + 16 : 0);
       return <li className="sx-seg" key={segment.key} data-active={active} data-passed={activeIndex > last.index} data-chapter={head.chapterId} data-tone={head.tone}
         style={{ minWidth: Math.max(headW, segment.runs.reduce((n, r) => n + runW(r), 0)), flexGrow: 1.5 + segment.count * 0.8, ['--fill' as string]: activeIndex > last.index ? 1 : active ? (all.findIndex((x) => x.index === activeIndex) + 1) / all.length : 0 }}>
-        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle} aria-label={head.entryKind === 'census' ? head.chapterTitle : `Capítulo ${head.chapterOrder}: ${head.chapterTitle}`} {...tipProps(head.entryKind === 'census' ? head.chapterTitle : `Capítulo ${head.chapterOrder} de ${head.chapterCount}: ${head.chapterTitle}`)}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
+        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle} aria-label={head.chapterOrder === 0 ? head.chapterTitle : `Capítulo ${head.chapterOrder}: ${head.chapterTitle}`} {...tipProps(head.chapterOrder === 0 ? head.chapterTitle : `Capítulo ${head.chapterOrder} de ${head.chapterCount}: ${head.chapterTitle}`)}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
         <ol className="sx-seg__ticks">{segment.runs.map((run) => <li className="sx-run" key={run.key + ':' + run.items[0]!.id} data-run={run.kind} data-tone={run.tone} style={{ minWidth: runW(run), flexGrow: run.items.length }}>
           <p className="sx-run__cap" aria-hidden="true">{run.caption}</p>
           <ol>{run.items.map((item) => <li key={item.id}><button type="button" className="sx-tick" ref={item.index === activeIndex ? activeTick : undefined}

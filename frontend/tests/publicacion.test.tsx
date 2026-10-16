@@ -511,6 +511,11 @@ describe('la aplicación muestra la compilación pública: solo lo aprobado, sin
     await waitReady(container);
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's02');
     expect(screen.getByTestId('rail').querySelectorAll('.sx-tick[data-entry-kind=scene]')).toHaveLength(2);
+    // Una selección pública reducida cuenta sus capítulos visibles igual en HUD y regla.
+    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 1 de 2/);
+    await user.hover(screen.getByTestId('rail-cap-2'));
+    expect(await screen.findByTestId('rail-tip')).toHaveTextContent(/Capítulo 1 de 2/);
+    await user.unhover(screen.getByTestId('rail-cap-2'));
     await user.click(screen.getByTestId('nav-next'));
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's11');
     expect(document.querySelectorAll('.sx-tick[data-entry-kind=census]')).toHaveLength(10); // sólo censos del componente aprobado además de las dos escenas

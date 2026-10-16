@@ -1,0 +1,74 @@
+{
+  "tipos": {
+    "comando": "npm run typecheck",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "events": {
+    "comando": "npm run events:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "narrative": {
+    "comando": "npm run narrative:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "corrections": {
+    "comando": "npm run corrections:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "editorial": {
+    "comando": "npm run editorial:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "resources": {
+    "comando": "npm run resources:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "provincias": {
+    "comando": "npm run provincias:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "lugares": {
+    "comando": "npm run lugares:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "geobase": {
+    "comando": "npm run geobase:check",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "inspectDist": {
+    "comando": "npm run inspect:dist",
+    "codigo": 0,
+    "codigoEsperado": 0
+  },
+  "publishCheck": {
+    "comando": "npm run publish:check",
+    "codigo": 1,
+    "codigoEsperado": 1
+  },
+  "buildPublic": {
+    "comando": "npm run build:public",
+    "codigo": 1,
+    "codigoEsperado": 1
+  },
+  "unitarias": {
+    "total": 631,
+    "archivos": 23,
+    "fallos": 0,
+    "logTemporal": "/tmp/7i1-unit-final.log"
+  },
+  "preparacionIndigena": {
+    "pruebasPython": 34,
+    "fallos": 0,
+    "integrationCheckCodigoEsperado": 2
+  },
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591"
+}

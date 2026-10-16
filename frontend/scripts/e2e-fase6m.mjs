@@ -111,7 +111,7 @@ const sc1 = await page.evaluate(() => ({
   kicker: document.querySelector('[data-testid=hud-kicker]').textContent, badge: document.querySelector('[data-testid=hud-badge]').textContent,
   prov: !!document.querySelector('[data-testid=story-provinces]'), pressed: document.querySelector('[data-testid=toggle-limites]').getAttribute('aria-checked'),
 }));
-ok('6G: la escena 1 declara capítulo, «propuesta en revisión · no aprobada» y los límites actuales parten ocultos (interruptor «Mostrar límites actuales» apagado)', /Capítulo 1 de 7/.test(sc1.kicker) && /(propuesta en revisión|borrador pendiente) · no aprobada/i.test(sc1.badge) && !sc1.prov && sc1.pressed === 'false', JSON.stringify(sc1));
+ok('6G: la escena 1 declara capítulo, «propuesta en revisión · no aprobada» y los límites actuales parten ocultos (interruptor «Mostrar límites actuales» apagado)', /Capítulo 1 de 6/.test(sc1.kicker) && /(propuesta en revisión|borrador pendiente) · no aprobada/i.test(sc1.badge) && !sc1.prov && sc1.pressed === 'false', JSON.stringify(sc1));
 
 /* ───────── 3. Límites actuales de referencia: interruptor propio ───────── */
 await click(page, '[data-testid=rail-s16]'); // capítulo 6: vista general y límites actuales encendidos por defecto

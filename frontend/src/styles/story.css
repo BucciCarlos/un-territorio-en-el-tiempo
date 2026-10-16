@@ -589,6 +589,8 @@
 
 /* Escritorio de poca altura (≤ 700 px): la columna de controles y la franja de evidencia se compactan para no cruzarse con la leyenda */
 @media (min-width: 900px) and (max-height: 700px) {
+  /* 7-I1: compensar los 9 px de la fila de tramos sin reducir letras ni botones. */
+  .sx[data-wide="true"] .sx-rail { padding-top: 1px; }
   .sx-map__controls { top: calc(var(--top-h) + 8px); gap: 4px; }
   .sx-map__nav { gap: 4px; }
   .sx[data-wide="true"] .sx-ctl { min-width: 40px; min-height: 40px; }

@@ -1,3 +1,4 @@
+import { syntheticReview } from './publicationFixture';
 /**
  * Fase 7B-2 — integración visual de lugares indígenas documentados.
  * Cubre en jsdom: coherencia del catálogo con los datos de 7B-2A (coordenadas, fuentes, licencias, períodos con escala), la protección de lo sensible
@@ -16,7 +17,7 @@ import { CATEGORY_LABEL, PRECOLONIAL_END, activationYears, clusterPoints, frameF
 import { distanceMeters, validatePlaces, type HistoricalPlace, type PlacesPackage } from '../src/domain/places';
 import { buildScenes } from '../src/story/scenes';
 import { layoutSites } from '../src/story/sitesLayout';
-import { REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, loadReview, scanLeaks, type Ledger } from '../scripts/lib/publication.mjs';
+import { REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, scanLeaks, type Ledger } from '../scripts/lib/publication.mjs';
 import { diskFetch, loadRealData, memoryFetch, readJSON } from './helpers';
 
 const ROOT = resolve(__dirname, '..');
@@ -467,7 +468,7 @@ describe('7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y
 /* ───────────────────────── 6. Publicación (6P) ───────────────────────── */
 
 describe('7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilación pública sin aprobación real', () => {
-  const review = loadReview(defaultPaths(ROOT).data);
+  const review = syntheticReview(defaultPaths(ROOT).data);
   const inv = buildInventory(review);
   const approve = (i: typeof inv, id: string) => {
     const u = i.byId.get(id)!;

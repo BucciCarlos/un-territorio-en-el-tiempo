@@ -279,7 +279,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   }, [entries, scenes, navigate]);
   useEffect(() => {
     document.title = selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
-    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : scene ? `${scene.position}. Capítulo ${scene.chapterOrder} de ${scene.chapterCount}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}` : '');
+    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : scene ? `${scene.position}. ${scene.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${scene.chapterOrder} de ${scene.chapterCount}`}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}` : '');
   }, [selection, scene, selectedCut, review]);
   useEffect(() => { setFichaKey(null); setUnitFocus(null); setIndFocus(null); setIndSelected(null); }, [selectedSceneId, censusEntry?.id]);
 

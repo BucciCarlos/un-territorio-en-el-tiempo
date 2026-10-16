@@ -1,0 +1,98 @@
+[
+  {
+    "suite": "e2e:cronologia",
+    "codigo": 0,
+    "segundos": 21.92,
+    "log": "/tmp/7i1-e2e-cronologia-final.log",
+    "intentos": [
+      {
+        "suite": "e2e:cronologia",
+        "codigo": 0,
+        "segundos": 21.48,
+        "log": "/tmp/7i1-e2e-cronologia.log"
+      },
+      {
+        "suite": "e2e:cronologia",
+        "codigo": 0,
+        "segundos": 21.51,
+        "log": "/tmp/7i1-e2e-cronologia-final.log"
+      },
+      {
+        "suite": "e2e:cronologia",
+        "codigo": 0,
+        "segundos": 29.22,
+        "log": "/tmp/7i1-e2e-cronologia-final.log"
+      }
+    ]
+  },
+  {
+    "suite": "e2e:fase7b2",
+    "codigo": 0,
+    "segundos": 86.63,
+    "log": "/tmp/7i1-e2e-fase7b2.log"
+  },
+  {
+    "suite": "e2e:fase7b1",
+    "codigo": 0,
+    "segundos": 50.01,
+    "log": "/tmp/7i1-e2e-fase7b1.log"
+  },
+  {
+    "suite": "e2e:fase7a",
+    "codigo": 0,
+    "segundos": 187.95,
+    "log": "/tmp/7i1-e2e-fase7a.log"
+  },
+  {
+    "suite": "e2e:fase6p",
+    "codigo": 0,
+    "segundos": 29.25,
+    "log": "/tmp/7i1-e2e-fase6p-final.log",
+    "intentos": [
+      {
+        "suite": "e2e:fase6p",
+        "codigo": 0,
+        "segundos": 29.5,
+        "log": "/tmp/7i1-e2e-fase6p.log"
+      }
+    ]
+  },
+  {
+    "suite": "e2e:campeones",
+    "codigo": 0,
+    "segundos": 80.29,
+    "log": "/tmp/7i1-e2e-campeones.log"
+  },
+  {
+    "suite": "e2e",
+    "codigo": 0,
+    "segundos": 23.88,
+    "log": "/tmp/7i1-e2e-principal.log"
+  },
+  {
+    "suite": "e2e:fase6qc",
+    "codigo": 0,
+    "segundos": 13.08,
+    "log": "/tmp/7i1-e2e-fase6qc.log"
+  },
+  {
+    "suite": "e2e:fase6qd",
+    "codigo": 0,
+    "segundos": 103.62,
+    "log": "/tmp/7i1-e2e-fase6qd-final.log",
+    "intentos": [
+      {
+        "suite": "e2e:fase6qd",
+        "codigo": 1,
+        "segundos": 94.31,
+        "log": "/tmp/7i1-e2e-fase6qd.log"
+      },
+      {
+        "suite": "e2e:fase6qd",
+        "codigo": 1,
+        "segundos": 106.35,
+        "log": "/tmp/7i1-e2e-fase6qd-final.log"
+      }
+    ]
+  }
+]

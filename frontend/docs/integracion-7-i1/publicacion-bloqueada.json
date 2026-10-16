@@ -1,0 +1,15 @@
+{
+  "npm run publish:check": {
+    "codigo": 1,
+    "bloqueada": true,
+    "sinDistPublic": true,
+    "sinStaging": true
+  },
+  "npm run build:public": {
+    "codigo": 1,
+    "bloqueada": true,
+    "sinDistPublic": true,
+    "sinStaging": true
+  },
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591"
+}

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publicationSandbox } from './testing/publication-fixture.mjs';
 /**
  * Pruebas de la separación revisión / pública (Fase 6P) con compilaciones REALES y navegador real.
  *
@@ -55,7 +56,8 @@ const ledgerBefore = readFileSync(realLedger, 'utf8');
 }
 
 /* ───────── B. Compilación pública con aprobaciones SINTÉTICAS ───────── */
-const review = loadReview(defaultPaths(ROOT).data);
+const PUBLIC_ROOT = publicationSandbox(ROOT);
+const review = loadReview(defaultPaths(PUBLIC_ROOT).data);
 const inv = buildInventory(review);
 const SAMPLE = [
   'component:censos', 'component:limites-actuales', 'scene:s02', 'scene:s11', 'event:5D:acuerdo-san-nicolas-1852', 'event:5D:constitucion-1853', 'point:gaboto',
@@ -71,7 +73,7 @@ writeFileSync(ledgerPath, JSON.stringify({
 const out = join(tmp, 'dist-public');
 const staging = join(tmp, 'staging');
 const t0 = Date.now();
-const built = node(['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', staging], { maxBuffer: 1 << 26 });
+const built = node(['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', staging], { cwd: PUBLIC_ROOT, maxBuffer: 1 << 26 });
 ok('B: con un registro sintético válido «publish build» genera la compilación pública (vite --mode public) y pasa el inspector público', built.status === 0 && existsSync(join(out, 'index.html')) && /Inspección pública superada/.test(built.stdout), `${built.status} · ${Math.round((Date.now() - t0) / 1000)} s${built.status ? ' · ' + built.stderr.slice(-400) : ''}`);
 if (built.status !== 0) {
   console.log(built.stdout.slice(-1500));
@@ -162,21 +164,21 @@ await server.close();
 const tamper = join(tmp, 'tamper');
 cpSync(out, tamper, { recursive: true });
 writeFileSync(join(tamper, 'data/narrative/areas-originarias.json'), '{}');
-const t1 = node(['scripts/inspect-public.mjs', '--dist', tamper, '--ledger', ledgerPath]);
+const t1 = node(['scripts/inspect-public.mjs', '--dist', tamper, '--ledger', ledgerPath], { cwd: PUBLIC_ROOT });
 ok('B: el inspector público rechaza un bundle al que se le coló el prototipo de manchas', t1.status === 1 && /NO aprobado en la compilación pública|nunca viaja/.test(t1.stderr), t1.stderr.slice(0, 200));
 const tamper2 = join(tmp, 'tamper2');
 cpSync(out, tamper2, { recursive: true });
 const story = JSON.parse(readFileSync(join(tamper2, 'data/narrative/story.json'), 'utf8'));
 story.scenes.push({ ...story.scenes[0], id: 's05', title: inv.byId.get('scene:s05').title });
 writeFileSync(join(tamper2, 'data/narrative/story.json'), JSON.stringify(story, null, 2) + '\n');
-const t2 = node(['scripts/inspect-public.mjs', '--dist', tamper2, '--ledger', ledgerPath]);
+const t2 = node(['scripts/inspect-public.mjs', '--dist', tamper2, '--ledger', ledgerPath], { cwd: PUBLIC_ROOT });
 ok('B: el inspector público rechaza un bundle con una escena no aprobada añadida (aunque estuviera «oculta»)', t2.status === 1 && /scene:s05|hash distinto/.test(t2.stderr), t2.stderr.slice(0, 200));
 const ledgerAfter = JSON.parse(readFileSync(ledgerPath, 'utf8'));
 ledgerAfter.aprobaciones.find((a) => a.unidad === 'scene:s02').sha256 = '0'.repeat(64);
 writeFileSync(join(tmp, 'ledger-viejo.json'), JSON.stringify(ledgerAfter));
-const t3 = node(['scripts/inspect-public.mjs', '--dist', out, '--ledger', join(tmp, 'ledger-viejo.json')]);
+const t3 = node(['scripts/inspect-public.mjs', '--dist', out, '--ledger', join(tmp, 'ledger-viejo.json')], { cwd: PUBLIC_ROOT });
 ok('B: si el registro de aprobaciones deja de respaldar lo publicado (hash desactualizado), el inspector público falla', t3.status === 1 && /NO permite una compilación pública/.test(t3.stderr));
-const t4 = node(['scripts/inspect-public.mjs', '--dist', out, '--ledger', ledgerPath]);
+const t4 = node(['scripts/inspect-public.mjs', '--dist', out, '--ledger', ledgerPath], { cwd: PUBLIC_ROOT });
 ok('B: y con el registro original el inspector público pasa', t4.status === 0);
 ok('B: el registro real de aprobaciones sigue vacío tras toda la prueba', readFileSync(realLedger, 'utf8') === ledgerBefore);
 rmSync(tmp, { recursive: true, force: true });

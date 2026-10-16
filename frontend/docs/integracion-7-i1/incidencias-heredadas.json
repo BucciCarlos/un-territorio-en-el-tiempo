@@ -1,0 +1,31 @@
+{
+  "syncCheck": {
+    "baselineCommit": "90e1764",
+    "baselineExit": 1,
+    "candidateExit": 1,
+    "diagnosticosIdenticos": true,
+    "diagnostico": "✗ El paquete de origen no pasa la verificación:\n  - sources.json: contiene un marcador de material restringido\n  - division-censal-1869: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1895: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1914: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1947: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1960: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1970: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1980: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-1991: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-2001: categoría de origen inesperada (census_division_reconstruction)\n  - division-censal-2010: categoría de origen inesperada (census_division_reconstruction)\n"
+  },
+  "propuesta7AV1": {
+    "rechazadaPorContratoV2": true,
+    "contratoPropuestaYVerificadorIdenticosABaseline": true,
+    "uso": "Investigación histórica, fuera del catálogo servido y de la batería de integración v2"
+  },
+  "e2e6m": {
+    "baseline": "90e1764",
+    "exitBaseline": 1,
+    "exitIntegrada": 1,
+    "fallosAntesDeInterrupcion": [
+      "navegación: «Siguiente» recorre las 30 escenas (7 capítulos: 20 escenas + 10 pasos de Malvinas) en orden y se deshabilita en la última",
+      "límites actuales: donde se cuenta el paso de territorios a provincias (cap. 6) vienen encendidos, con rótulos y leyenda «divisiones actuales / nunca las de la época»; el control es un interruptor accesible",
+      "límites actuales: «Mostrar límites actuales» los apaga por completo (línea, rótulos y leyenda)",
+      "límites actuales: se vuelven a mostrar"
+    ],
+    "mismosCuatroFallos": true,
+    "interrupcionEnAmbas": {
+      "selector": "chip-6C:tucuman-ibatín-1565",
+      "causa": "Selector histórico ausente en la escena actual de Ibatín; no se completó la batería ni se emitió su informe final."
+    },
+    "expectativaAdaptada": "Solo el rótulo 7 → 6 capítulos en el script integrado. La copia baseline ejecutó el script original."
+  }
+}

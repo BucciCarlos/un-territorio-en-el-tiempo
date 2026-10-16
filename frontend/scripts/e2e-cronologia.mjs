@@ -156,6 +156,8 @@ try {
   await shot(p, '08-movil-390-malvinas-regla', 200);
   const mv = await p.evaluate(() => ({ cap: document.querySelector('.sx-tick[aria-current=step]').closest('.sx-run').querySelector('.sx-run__cap').textContent, seg: document.querySelector('.sx-seg[data-active=true] .sx-seg__label').textContent }));
   ok('Malvinas: su paso activo está en el tramo «Malvinas» del capítulo en curso (la regla no lo trata como otro mapa ni otra cronología)', mv.cap === 'Malvinas' && mv.seg === 'Revolución', JSON.stringify(mv));
+  const hilo = await p.evaluate(() => ({ hud: document.querySelector('[data-testid=hud-kicker]').textContent, anuncio: document.querySelector('[data-testid=announcer]').textContent }));
+  ok('el encabezado y el anuncio accesible identifican Malvinas como hilo, sin capítulo VII', /Hilo de Malvinas/.test(hilo.hud) && /Hilo de Malvinas/.test(hilo.anuncio) && !/Capítulo 7|Cap\. 7/.test(hilo.hud), JSON.stringify(hilo));
   await p.close();
 } catch (e) {
   ok('el E2E terminó sin excepciones', false, e.stack ?? e);

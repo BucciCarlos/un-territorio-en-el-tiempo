@@ -47,16 +47,16 @@ describe('cronología · una sola línea con capítulos continuos', () => {
   it('los censos, el hilo de Malvinas y los hitos de otro capítulo son tramos rotulados DENTRO de la misma línea, con su nombre completo', () => {
     const { container } = renderRail();
     const caps = [...container.querySelectorAll('.sx-run__cap')].map((c) => c.textContent).filter(Boolean);
-    expect(new Set(caps)).toEqual(new Set(['Censos', 'Malvinas', 'IV Pactos']));
+    expect(new Set(caps)).toEqual(new Set(['Censos', 'Malvinas', 'Pactos']));
     // cada hito censal está en un tramo de censos y cada paso de Malvinas en el del hilo
     for (const t of container.querySelectorAll('.sx-tick[data-entry-kind="census"]')) expect(t.closest('.sx-run')!.getAttribute('data-run')).toBe('census');
     for (const t of container.querySelectorAll('.sx-tick[data-nested="true"]')) expect(t.closest('.sx-run')!.getAttribute('data-run')).toBe('thread');
     expect(container.querySelectorAll('.sx-tick[data-entry-kind="census"]')).toHaveLength(10);
     expect(container.querySelectorAll('.sx-tick[data-nested="true"]')).toHaveLength(10); // los diez pasos de Malvinas
     expect(container.querySelectorAll('.sx-run[data-run="thread"] .sx-tick')).toHaveLength(13); // todo el capítulo VII: diez pasos y tres escenas maestras (s18, s19 y s20)
-    // el hito de Pactos que cae dentro del tramo de Estado se rotula «IV Pactos» y vive en el segmento V
+    // el hito de Pactos que cae dentro del tramo de Estado se rotula «Pactos» y vive en el segmento V
     const s12 = screen.getByTestId('rail-s12');
-    expect(s12.closest('.sx-run')!.querySelector('.sx-run__cap')!.textContent).toBe('IV Pactos');
+    expect(s12.closest('.sx-run')!.querySelector('.sx-run__cap')!.textContent).toBe('Pactos');
     expect(s12.closest('.sx-seg')!.getAttribute('data-chapter')).toBe('cap-5');
     // los tramos de censos y de Malvinas no repiten numerales ni crean segmentos
     expect(container.querySelectorAll('.sx-seg')).toHaveLength(6);
@@ -71,12 +71,27 @@ describe('cronología · una sola línea con capítulos continuos', () => {
     expect(years.every((y, i) => i === 0 || y >= years[i - 1]!)).toBe(true);
   });
 
-  it('un tramo de censos lejos de los hitos principales (p. ej. solo dos escenas y los censos) forma su propio segmento «◷ Censos»', () => {
+  it('los censos siguen internos aunque estén lejos de la única escena aprobada', () => {
     const subset = entries.filter((e) => e.kind === 'census' || (e.kind === 'scene' && e.sceneId === 's02'));
     const { container } = renderRail(subset);
-    expect(heads(container).map((h) => `${h.num} ${h.label}`)).toEqual(['II Fundar', '◷ Censos']);
-    expect(screen.getByTestId('rail-censos')).toBeInTheDocument();
+    expect(heads(container).map((h) => `${h.num} ${h.label}`)).toEqual(['II Fundar']);
+    expect(screen.queryByTestId('rail-censos')).toBeNull();
     expect(container.querySelectorAll('.sx-tick')).toHaveLength(11);
+    expect(container.querySelectorAll('.sx-run[data-run="census"] .sx-tick')).toHaveLength(10);
+  });
+
+  it('censos previos a la primera escena y una selección solo de Malvinas nunca crean capítulos propios', () => {
+    const subset = entries.filter((e) => e.kind === 'census' || (e.kind === 'scene' && e.sceneId === 's17'));
+    const view = renderRail(subset);
+    expect(heads(view.container).map((h) => h.chapter)).toEqual(['cap-6']);
+    expect(view.container.querySelectorAll('.sx-tick')).toHaveLength(subset.length);
+    expect(view.container.querySelectorAll('.sx-seg[data-active="true"]')).toHaveLength(1);
+    view.unmount();
+    const malvinas = entries.filter((e) => e.kind === 'census' || (e.kind === 'scene' && e.sceneId === 'malvinas-03'));
+    const { container } = renderRail(malvinas);
+    expect(heads(container).map((h) => h.chapter)).toEqual(['historia']);
+    expect(container.querySelectorAll('.sx-run[data-run="thread"] .sx-tick')).toHaveLength(1);
+    expect(container.querySelectorAll('.sx-run[data-run="census"] .sx-tick')).toHaveLength(10);
   });
 
   it('sin cronología unificada (solo escenas) se conserva el agrupamiento histórico por capítulo', () => {
@@ -147,9 +162,9 @@ describe('cronología · los nombres no se cortan y se ven completos al pasar o 
     expect(await screen.findByTestId('rail-tip')).toHaveTextContent(/1895/);
     fireEvent.blur(screen.getByTestId('rail-corte-1895'));
     expect(screen.queryByTestId('rail-tip')).toBeNull();
-    // el encabezado del capítulo dice «Capítulo n de 7: …» con su título completo
+    // el encabezado del capítulo dice «Capítulo n de 6: …» con su título completo
     fireEvent.focus(screen.getByTestId('rail-cap-2'));
-    expect(await screen.findByTestId('rail-tip')).toHaveTextContent(/^Capítulo 2 de 7: .+/);
+    expect(await screen.findByTestId('rail-tip')).toHaveTextContent(/^Capítulo 2 de 6: .+/);
     expect(screen.getByTestId('rail-tip')).toHaveAttribute('aria-hidden', 'true'); // los nombres accesibles ya están en los botones
   });
 
@@ -167,6 +182,17 @@ describe('cronología · los nombres no se cortan y se ven completos al pasar o 
 });
 
 describe('cronología · integrada en la aplicación', () => {
+  it('el encabezado y el anuncio accesible comparten seis capítulos; Malvinas es un hilo interno', async () => {
+    window.history.replaceState(null, '', '#h=s01');
+    render(<App dataBase="/data" fetchImpl={diskFetch() as never} />);
+    await waitFor(() => expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 1 de 6/));
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Capítulo 1 de 6/));
+    await userEvent.setup().click(screen.getByTestId('rail-malvinas-03'));
+    await waitFor(() => expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Hilo de Malvinas/));
+    expect(screen.getByTestId('hud-kicker')).not.toHaveTextContent(/Capítulo 7|Cap\. 7/);
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Hilo de Malvinas/));
+  });
+
   it('la aplicación muestra la línea continua, sincronizada con la escena activa, y al cambiar de escena el segmento activo sigue a su capítulo', async () => {
     window.history.replaceState(null, '', '#h=qc-santiago');
     const { container } = render(<App dataBase="/data" fetchImpl={diskFetch() as never} />);

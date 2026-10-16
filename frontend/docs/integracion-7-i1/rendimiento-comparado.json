@@ -1,0 +1,450 @@
+{
+  "browser": "Chrome/155.0.8059.84",
+  "baselineCommit": "90e1764",
+  "baseline": "http://localhost:4397/",
+  "candidate": "http://localhost:4396/",
+  "method": "3 repeticiones por versión y escenario; orden alternado; medianas; umbrales fijados antes de medir. Sin E2E simultáneos.",
+  "scenarios": [
+    {
+      "name": "escritorio-lugares",
+      "hash": "#h=s01",
+      "width": 1440,
+      "height": 900,
+      "explore": true,
+      "cpu": 1
+    },
+    {
+      "name": "escritorio-barco",
+      "hash": "#h=qc-barco-iii",
+      "width": 1440,
+      "height": 900,
+      "explore": false,
+      "cpu": 1
+    },
+    {
+      "name": "movil-lugares-cpu4",
+      "hash": "#h=s01",
+      "width": 390,
+      "height": 844,
+      "explore": true,
+      "cpu": 4
+    }
+  ],
+  "samples": [
+    {
+      "scenario": "escritorio-lugares",
+      "version": "baseline",
+      "repeat": 0,
+      "readyMs": 1208,
+      "frames": 133,
+      "meanMs": 17.16766917293233,
+      "p95Ms": 16.800000000000182,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "version": "candidate",
+      "repeat": 0,
+      "readyMs": 1148,
+      "frames": 148,
+      "meanMs": 18.016891891891888,
+      "p95Ms": 33.30000000000018,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "version": "candidate",
+      "repeat": 1,
+      "readyMs": 1139,
+      "frames": 135,
+      "meanMs": 17.282962962962962,
+      "p95Ms": 16.799999999999272,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "version": "baseline",
+      "repeat": 1,
+      "readyMs": 1130,
+      "frames": 152,
+      "meanMs": 17.543421052631583,
+      "p95Ms": 16.800000000000182,
+      "over50Fraction": 0.006578947368421052,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "version": "baseline",
+      "repeat": 2,
+      "readyMs": 1116,
+      "frames": 151,
+      "meanMs": 17.437748344370863,
+      "p95Ms": 16.800000000000182,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "version": "candidate",
+      "repeat": 2,
+      "readyMs": 1151,
+      "frames": 130,
+      "meanMs": 17.435384615384613,
+      "p95Ms": 16.800000000000182,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "baseline",
+      "repeat": 0,
+      "readyMs": 951,
+      "frames": 171,
+      "meanMs": 21.63625730994152,
+      "p95Ms": 66.69999999999982,
+      "over50Fraction": 0.07602339181286549,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "candidate",
+      "repeat": 0,
+      "readyMs": 963,
+      "frames": 172,
+      "meanMs": 20.54186046511628,
+      "p95Ms": 66.69999999999982,
+      "over50Fraction": 0.05813953488372093,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "candidate",
+      "repeat": 1,
+      "readyMs": 933,
+      "frames": 167,
+      "meanMs": 21.356287425149702,
+      "p95Ms": 66.69999999999982,
+      "over50Fraction": 0.0718562874251497,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "baseline",
+      "repeat": 1,
+      "readyMs": 969,
+      "frames": 170,
+      "meanMs": 21.273529411764706,
+      "p95Ms": 66.69999999999982,
+      "over50Fraction": 0.07647058823529412,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "baseline",
+      "repeat": 2,
+      "readyMs": 993,
+      "frames": 172,
+      "meanMs": 20.73546511627907,
+      "p95Ms": 66.69999999999982,
+      "over50Fraction": 0.05813953488372093,
+      "errors": []
+    },
+    {
+      "scenario": "escritorio-barco",
+      "version": "candidate",
+      "repeat": 2,
+      "readyMs": 970,
+      "frames": 172,
+      "meanMs": 21.026162790697672,
+      "p95Ms": 66.59999999999991,
+      "over50Fraction": 0.06395348837209303,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "baseline",
+      "repeat": 0,
+      "readyMs": 2248,
+      "frames": 73,
+      "meanMs": 16.665753424657535,
+      "p95Ms": 16.700000000000728,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "candidate",
+      "repeat": 0,
+      "readyMs": 2241,
+      "frames": 73,
+      "meanMs": 16.664383561643834,
+      "p95Ms": 16.700000000000728,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "candidate",
+      "repeat": 1,
+      "readyMs": 2331,
+      "frames": 73,
+      "meanMs": 16.665753424657538,
+      "p95Ms": 16.799999999999272,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "baseline",
+      "repeat": 1,
+      "readyMs": 2256,
+      "frames": 73,
+      "meanMs": 16.66712328767123,
+      "p95Ms": 16.799999999999272,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "baseline",
+      "repeat": 2,
+      "readyMs": 2266,
+      "frames": 73,
+      "meanMs": 16.66712328767123,
+      "p95Ms": 16.700000000000728,
+      "over50Fraction": 0,
+      "errors": []
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "version": "candidate",
+      "repeat": 2,
+      "readyMs": 2269,
+      "frames": 73,
+      "meanMs": 16.66712328767123,
+      "p95Ms": 16.799999999999272,
+      "over50Fraction": 0,
+      "errors": []
+    }
+  ],
+  "results": [
+    {
+      "scenario": "escritorio-lugares",
+      "before": {
+        "meanMs": 17.437748344370863,
+        "p95Ms": 16.800000000000182,
+        "over50Fraction": 0
+      },
+      "after": {
+        "meanMs": 17.435384615384613,
+        "p95Ms": 16.800000000000182,
+        "over50Fraction": 0
+      },
+      "limits": {
+        "meanMs": 21.437748344370863,
+        "p95Ms": 33.500000000000185,
+        "over50Fraction": 0.05
+      },
+      "pass": true
+    },
+    {
+      "scenario": "escritorio-barco",
+      "before": {
+        "meanMs": 21.273529411764706,
+        "p95Ms": 66.69999999999982,
+        "over50Fraction": 0.07602339181286549
+      },
+      "after": {
+        "meanMs": 21.026162790697672,
+        "p95Ms": 66.69999999999982,
+        "over50Fraction": 0.06395348837209303
+      },
+      "limits": {
+        "meanMs": 25.528235294117646,
+        "p95Ms": 83.39999999999982,
+        "over50Fraction": 0.12602339181286548
+      },
+      "pass": true
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "before": {
+        "meanMs": 16.66712328767123,
+        "p95Ms": 16.700000000000728,
+        "over50Fraction": 0
+      },
+      "after": {
+        "meanMs": 16.665753424657538,
+        "p95Ms": 16.799999999999272,
+        "over50Fraction": 0
+      },
+      "limits": {
+        "meanMs": 20.66712328767123,
+        "p95Ms": 33.40000000000073,
+        "over50Fraction": 0.05
+      },
+      "pass": true
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1440,
+      "scene": "s16",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 1342,
+        "contentWidth": 1342,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 6 de 6 · Territorios que cambian de estatuto · Escena 40 de 44Cap. 6 de 6 · Escena 40 de 44",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "qc-barco-ii",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 1342,
+        "contentWidth": 1521,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 2 de 6 · Fundar, trasladar, organizar · Escena 10 de 44Cap. 2 de 6 · Escena 10 de 44",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scene": "malvinas-03",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 1342,
+        "contentWidth": 1521,
+        "overflowX": "hidden"
+      },
+      "kicker": "Hilo de Malvinas · Malvinas: historia, territorio y soberanía · Paso 3 de 10Hilo de Malvinas · Paso 3 de 10",
+      "pass": true
+    },
+    {
+      "width": 900,
+      "scene": "s16",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 839,
+        "contentWidth": 1009,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 6 de 6 · Territorios que cambian de estatuto · Escena 40 de 44Cap. 6 de 6 · Escena 40 de 44",
+      "pass": true
+    },
+    {
+      "width": 900,
+      "scene": "qc-barco-ii",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 839,
+        "contentWidth": 1521,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 2 de 6 · Fundar, trasladar, organizar · Escena 10 de 44Cap. 2 de 6 · Escena 10 de 44",
+      "pass": true
+    },
+    {
+      "width": 900,
+      "scene": "malvinas-03",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 839,
+        "contentWidth": 1521,
+        "overflowX": "hidden"
+      },
+      "kicker": "Hilo de Malvinas · Malvinas: historia, territorio y soberanía · Paso 3 de 10Hilo de Malvinas · Paso 3 de 10",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "s16",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 366,
+        "contentWidth": 918,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 6 de 6 · Territorios que cambian de estatuto · Escena 40 de 44Cap. 6 de 6 · Escena 40 de 44",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "qc-barco-ii",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 366,
+        "contentWidth": 1384,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 2 de 6 · Fundar, trasladar, organizar · Escena 10 de 44Cap. 2 de 6 · Escena 10 de 44",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scene": "malvinas-03",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 366,
+        "contentWidth": 1384,
+        "overflowX": "hidden"
+      },
+      "kicker": "Hilo de Malvinas · Malvinas: historia, territorio y soberanía · Paso 3 de 10Hilo de Malvinas · Paso 3 de 10",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "s16",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 296,
+        "contentWidth": 918,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 6 de 6 · Territorios que cambian de estatuto · Escena 40 de 44Cap. 6 de 6 · Escena 40 de 44",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "qc-barco-ii",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 296,
+        "contentWidth": 1384,
+        "overflowX": "hidden"
+      },
+      "kicker": "Capítulo 2 de 6 · Fundar, trasladar, organizar · Escena 10 de 44Cap. 2 de 6 · Escena 10 de 44",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scene": "malvinas-03",
+      "controlsDockOverlap": false,
+      "pageOverflow": 0,
+      "attribution": {
+        "width": 296,
+        "contentWidth": 1384,
+        "overflowX": "hidden"
+      },
+      "kicker": "Hilo de Malvinas · Malvinas: historia, territorio y soberanía · Paso 3 de 10Hilo de Malvinas · Paso 3 de 10",
+      "pass": true
+    }
+  ]
+}

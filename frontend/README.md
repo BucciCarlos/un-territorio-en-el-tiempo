@@ -5,6 +5,8 @@ Atlas histórico interactivo: un mapa que cambia al recorrer una línea de tiemp
 > **Estado: en desarrollo.** Los cortes censales 1869–2010 están integrados en su versión derivada y simplificada (paquete 3B), pendientes de revisión histórica humana. Hay una vista local de revisión (`npm run build`) y una compilación pública (`npm run build:public`) que permanece **bloqueada** hasta que el autor apruebe unidades en `content/aprobaciones.json`. Todo el contenido es provisional y `publicable=false`.
 > **No es un atlas históricamente completo.** Los cortes son reconstrucciones censales retrospectivas, simplificadas para la web; no son fronteras de época, no prueban control efectivo y no representan territorios indígenas. No hay cartografía de períodos anteriores a 1869: esos períodos muestran «Cartografía pendiente de validación». Nada está marcado como «validado».
 
+> **Base integrada candidata 7-I1:** [informe de integración y revisión local](FRONTEND-FASE7-I1.md). Incluye 7A, 7B-1, 7B-2, cronología continua y protecciones 7P-B; pendiente de aprobación visual del autor.
+
 ## Comandos
 
 Requiere Node ≥ 18.

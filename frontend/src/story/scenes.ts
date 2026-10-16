@@ -62,7 +62,7 @@ export interface Scene {
   /** Orden del capítulo (1–7): decide la atmósfera visual. */
   tone: number;
   roman: string;
-  /** «Capítulo 3 de 7 · …» (largo) y su versión corta para pantallas angostas. */
+  /** «Capítulo 3 de 6 · …» (largo) y su versión corta para pantallas angostas. */
   kicker: string;
   kickerShort: string;
   /** Posición: «Escena 8 de 20» o «Paso 3 de 10». */
@@ -350,6 +350,8 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
     const events = keys.map((k) => evPkg!.events[k]).filter((e): e is EventRecord => !!e).map((rec) => sceneEvent(rec, ed, geoPkg, corr?.chips[rec.key]));
     const text = sc?.propuesto ?? null;
     const correction: SceneCorrectionInfo | null = sc ? { grupo: sc.grupo, status: sc.status, label: CORRECTION_LABEL[sc.grupo], pending: sc.grupo === 'A' ? null : sc.problema } : null;
+    const chapterCount = narrative.chapters.filter((c) => c.id !== 'cap-7').length;
+    const chapterLabel = s.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${ch.order} de ${chapterCount}`;
     const position = s.kind === 'master' ? `Escena ${masters.findIndex((m) => m.id === s.id) + 1} de ${masters.length}` : `Paso ${s.stepNumber} de ${nested.length}`;
     const place = g6i?.place ?? { label: null, note: 'Sin localización respaldada en el mapa: la escena se cuenta con texto y documentos (el detalle de la evidencia está en «Mapa y límites»).', noteShort: 'Sin localización respaldada en el mapa.', framed: false };
     return {
@@ -360,12 +362,12 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
       chapterOrder: ch.order,
       chapterTitle: ch.title,
       chapterShort: CHAPTER_SHORT[ch.id] ?? ch.title,
-      chapterCount: narrative.chapters.length,
+      chapterCount,
       periodId: s.periodId,
       tone: ch.toneOrder ?? ch.order,
       roman: romanOf(ch.order),
-      kicker: `Capítulo ${ch.order} de ${narrative.chapters.length} · ${ch.title} · ${position}`,
-      kickerShort: `Cap. ${ch.order} de ${narrative.chapters.length} · ${position}`,
+      kicker: `${chapterLabel} · ${ch.title} · ${position}`,
+      kickerShort: `${s.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Cap. ${ch.order} de ${chapterCount}`} · ${position}`,
       position,
       display: bigDisplay(text?.date.display ?? s.date.display).display,
       displaySize: bigDisplay(text?.date.display ?? s.date.display).size,

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { publicationSandbox } from './testing/publication-fixture.mjs';
 /**
  * Fase 7B-2 — lugares indígenas documentados sobre el mapa único. Navegador real (Chrome headless).
  *
@@ -359,7 +360,8 @@ try {
   await p.close();
 
   /* ───────── 10. Compilación pública REAL con aprobaciones sintéticas ───────── */
-  const review = loadReview(defaultPaths(ROOT).data);
+  const PUBLIC_ROOT = publicationSandbox(ROOT);
+  const review = loadReview(defaultPaths(PUBLIC_ROOT).data);
   const inv = buildInventory(review);
   const realLedger = defaultPaths(ROOT).ledger;
   const ledgerBefore = readFileSync(realLedger, 'utf8');
@@ -376,7 +378,7 @@ try {
     const ledgerPath = join(tmp, `${name}.json`);
     writeFileSync(ledgerPath, JSON.stringify({ schemaVersion: 1, declaracionPublica: 'Compilación de PRUEBA con unidades sintéticas; no es un contenido aprobado por el autor.', aprobaciones: ids.map((id) => { const u = inv.byId.get(id); return { unidad: id, sha256: u.sha256, alcance: Object.fromEntries(REQUIRED_SCOPES[u.kind].map((s) => [s, true])), aprobadoPor: 'Persona de prueba', fecha: '2026-10-20', reconoce: [...u.acks], version: 'prueba' }; }) }));
     const out = join(tmp, name);
-    return { out, run: spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, `${name}-staging`)], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }) };
+    return { out, run: spawnSync(process.execPath, ['scripts/publish.mjs', 'build', '--ledger', ledgerPath, '--out', out, '--staging', join(tmp, `${name}-staging`)], { cwd: PUBLIC_ROOT, encoding: 'utf8', maxBuffer: 1 << 26 }) };
   };
   const tmp = mkdtempSync(join(tmpdir(), 'pub7b2-'));
   const a = build(tmp, ['component:censos', 'scene:s01'], 'sin-lugares');
