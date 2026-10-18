@@ -1,0 +1,1867 @@
+{
+  "baseCommit": "4dc915c4d1854394fef2c7b472740dc3c75f37b4",
+  "date": "2026-10-18",
+  "scope": "Diagnóstico y propuesta, sin cambios de catálogos ni aprobación",
+  "counts": {
+    "identity": {
+      "A": 3,
+      "D": 1,
+      "B": 3,
+      "C": 1
+    },
+    "manifestation": {
+      "B": 4,
+      "A": 5,
+      "C": 5
+    }
+  },
+  "cases": [
+    {
+      "caseId": "I01",
+      "kind": "identity",
+      "alias": "6D:morales-afro",
+      "category": "A",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:morales-afro",
+      "document": "La Revolución de los esclavos mendocinos",
+      "authorOrInstitution": "Gabriel Morales; INCIHUSA-CONICET",
+      "date": "2016-05-27",
+      "evidence": [
+        "E01"
+      ],
+      "problem": "Ficha exacta recuperada en 5F; perdida en 6D. No confundir ensayo con tesis, expediente de 1812 o artículo Bragoni/Morales.",
+      "possibleDuplicates": "Sin duplicado demostrado en el catálogo central; 5F es antecedente de la misma ficha.",
+      "uses": [
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-02:ind-02-2",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        },
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-09:ind-09-1",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        },
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-09:ind-09-2",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        }
+      ],
+      "urls": [
+        "https://incihusa.conicet.gov.ar/la-revolucion-de-los-esclavos-mendocinos/"
+      ],
+      "directUnits": [
+        "paragraph:ind-02:ind-02-2",
+        "paragraph:ind-09:ind-09-1",
+        "paragraph:ind-09:ind-09-2"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-02:ind-02-2",
+          "kind": "paragraph",
+          "title": "La crisis abre alternativas (ind-02-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        },
+        {
+          "id": "paragraph:ind-09:ind-09-1",
+          "kind": "paragraph",
+          "title": "Ser libre podía significar cosas distintas (ind-09-1)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        },
+        {
+          "id": "paragraph:ind-09:ind-09-2",
+          "kind": "paragraph",
+          "title": "Ser libre podía significar cosas distintas (ind-09-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "I02",
+      "kind": "identity",
+      "alias": "6D:mujeres-independencia",
+      "category": "A",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:mujeres-independencia",
+      "document": "Las mujeres en la Independencia",
+      "authorOrInstitution": "Argentina.gob.ar; 5F atribuye Ministerio de Cultura; sin firma personal comprobada",
+      "date": "2021-07-09",
+      "evidence": [
+        "E03"
+      ],
+      "problem": "Identidad de página recuperada en 5F; no reconstruir biografías ni autor personal.",
+      "possibleDuplicates": "Mismo título genérico en otros portales no prueba duplicación.",
+      "uses": [
+        {
+          "alias": "6D:mujeres-independencia",
+          "unit": "paragraph:ind-08:ind-08-2",
+          "locators": [
+            "apartado María Remedios del Valle"
+          ],
+          "note": "extracto_buscador"
+        }
+      ],
+      "urls": [
+        "https://www.argentina.gob.ar/noticias/las-mujeres-en-la-independencia"
+      ],
+      "directUnits": [
+        "paragraph:ind-08:ind-08-2"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-08:ind-08-2",
+          "kind": "paragraph",
+          "title": "Las mujeres atraviesan todo el relato (ind-08-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:mujeres-independencia",
+            "Ficha bibliográfica ausente o desalineada: 6D:mujeres-independencia"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "I03",
+      "kind": "identity",
+      "alias": "6D:ternavasio-mujeres",
+      "category": "A",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:ternavasio-mujeres",
+      "document": "Las princesas de la Independencia",
+      "authorOrInstitution": "Marcela Ternavasio; CONICET",
+      "date": "2019-07-09",
+      "evidence": [
+        "E02"
+      ],
+      "problem": "Ensayo firmado recuperado en 5F; no es el libro sobre Carlota Joaquina ni otras investigaciones de la autora.",
+      "possibleDuplicates": "5F conserva la misma URL exacta; no otro original.",
+      "uses": [
+        {
+          "alias": "6D:ternavasio-mujeres",
+          "unit": "paragraph:ind-08:ind-08-1",
+          "locators": [
+            "párrafos iniciales sobre diversidad de experiencias femeninas y pasajes de diplomacia dinástica de 1816"
+          ],
+          "note": "parcial"
+        }
+      ],
+      "urls": [
+        "https://www.conicet.gov.ar/las-princesas-de-la-independencia-2/"
+      ],
+      "directUnits": [
+        "paragraph:ind-08:ind-08-1"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-08:ind-08-1",
+          "kind": "paragraph",
+          "title": "Las mujeres atraviesan todo el relato (ind-08-1)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:ternavasio-mujeres",
+            "Ficha bibliográfica ausente o desalineada: 6D:ternavasio-mujeres"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "I04",
+      "kind": "identity",
+      "alias": "lugares:autores-margen-dulce",
+      "category": "D",
+      "currentCode": null,
+      "technicalId": "unresolved:lugares:autores-margen-dulce",
+      "document": "Agrupación de interpretaciones sobre la margen del Dulce; obra no individualizada",
+      "authorOrInstitution": "Gargaro, Alfredo; Palacio, Eudoxio de Jesús; Christensen, Juan; Castiglione, Antonio Virgilio (declarados por catálogo)",
+      "date": "No comprobada",
+      "evidence": [],
+      "problem": "R2 completo no disponible; no se verificaron obras ni posiciones individuales. No repartir posiciones ni fechas desde apellidos.",
+      "possibleDuplicates": "Castiglione se solapa nominalmente con I05; no demuestra misma obra/edición.",
+      "uses": [
+        {
+          "alias": "lugares:autores-margen-dulce",
+          "unit": "place:lugar-barco-iii",
+          "locators": [
+            "autores de las interpretaciones enfrentadas"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "place:lugar-barco-iii"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "place:lugar-barco-iii",
+          "kind": "place",
+          "title": "El Barco III — Entorno del río Dulce",
+          "deps": [
+            "scene:qc-barco-iii"
+          ],
+          "problems": [
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: autores-margen-dulce",
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione",
+            "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+            "Fuente interna no publicable: lugares:r2-auditoria"
+          ],
+          "acks": [
+            "estado:en_disputa",
+            "pendiente:revision"
+          ]
+        }
+      ],
+      "placeScenes": [
+        "qc-barco-iii"
+      ]
+    },
+    {
+      "caseId": "I05",
+      "kind": "identity",
+      "alias": "lugares:castiglione",
+      "category": "B",
+      "currentCode": null,
+      "technicalId": "unresolved:lugares:castiglione",
+      "document": "Estudio sobre Barco III (actual); candidato: Historia de Santiago del Estero: Muy noble ciudad - Madre de ciudades (Siglos XVI, XVII y XVIII)",
+      "authorOrInstitution": "Antonio Virgilio Castiglione",
+      "date": "2012 para el libro candidato; fecha del recurso actual desconocida",
+      "evidence": [
+        "E14"
+      ],
+      "problem": "Catálogo verifica libro, edición e ISBN; falta R2 y pasaje que permita identificar ese libro como obra utilizada.",
+      "possibleDuplicates": "Posible relación con I04, sin equivalencia acreditada.",
+      "uses": [
+        {
+          "alias": "lugares:castiglione",
+          "unit": "place:lugar-barco-iii",
+          "locators": [
+            "estudio sobre Barco III"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [
+        "https://www.bfa.fcnym.unlp.edu.ar/id/38624"
+      ],
+      "directUnits": [
+        "place:lugar-barco-iii"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "place:lugar-barco-iii",
+          "kind": "place",
+          "title": "El Barco III — Entorno del río Dulce",
+          "deps": [
+            "scene:qc-barco-iii"
+          ],
+          "problems": [
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: autores-margen-dulce",
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione",
+            "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+            "Fuente interna no publicable: lugares:r2-auditoria"
+          ],
+          "acks": [
+            "estado:en_disputa",
+            "pendiente:revision"
+          ]
+        }
+      ],
+      "placeScenes": [
+        "qc-barco-iii"
+      ]
+    },
+    {
+      "caseId": "I06",
+      "kind": "identity",
+      "alias": "lugares:doucet",
+      "category": "B",
+      "currentCode": null,
+      "technicalId": "unresolved:lugares:doucet",
+      "document": "Investigaciones sobre documentos capitulares (actual); candidato: Alguaciles mayores y oficiales reales en el cabildo de la ciudad de El Barco, Santiago del Estero (1550-1590): apuntes para un estudio",
+      "authorOrInstitution": "Gastón Gabriel Doucet para el candidato; actual abrevia Gastón Doucet",
+      "date": "1984 para actas; 1590 es fecha documental, no publicación",
+      "evidence": [
+        "E15"
+      ],
+      "problem": "Registro de contribución localizado; falta texto y extracto capitular concreto, edición y archivo de procedencia.",
+      "possibleDuplicates": "Artículo de 1984 y acta de 1590 son objetos distintos; no unificarlos.",
+      "uses": [
+        {
+          "alias": "lugares:doucet",
+          "unit": "place:lugar-santiago-1553",
+          "locators": [
+            "documentos capitulares"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [
+        "https://dialnet.unirioja.es/servlet/libro?codigo=341814"
+      ],
+      "directUnits": [
+        "place:lugar-santiago-1553"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "place:lugar-santiago-1553",
+          "kind": "place",
+          "title": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+          "deps": [
+            "scene:qc-santiago"
+          ],
+          "problems": [
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: doucet",
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: igareta",
+            "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+            "Fuente interna no publicable: lugares:r2-auditoria"
+          ],
+          "acks": [
+            "estado:en_disputa",
+            "pendiente:revision"
+          ]
+        }
+      ],
+      "placeScenes": [
+        "qc-santiago"
+      ]
+    },
+    {
+      "caseId": "I07",
+      "kind": "identity",
+      "alias": "lugares:igareta",
+      "category": "B",
+      "currentCode": null,
+      "technicalId": "unresolved:lugares:igareta",
+      "document": "Investigación arqueológica (actual); candidatos distintos: capítulo Arqueología de Santiago del Estero colonial: historia de varias ciudades (2012), artículo Urbanismo colonial temprano... (2010)",
+      "authorOrInstitution": "Ana Igareta",
+      "date": "2012 y 2010 son publicaciones diferentes",
+      "evidence": [
+        "E12",
+        "E13"
+      ],
+      "problem": "Artículo 2010 cotejado; capítulo 2012 identificado por catálogo pero PDF antiguo 404. R2 no permite elegir cuál era la fuente.",
+      "possibleDuplicates": "No fusionar 2010/2012; tampoco con estudios de 2019/2021 citados por buscadores.",
+      "uses": [
+        {
+          "alias": "lugares:igareta",
+          "unit": "place:lugar-santiago-1553",
+          "locators": [
+            "arqueología colonial de Santiago del Estero"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [
+        "https://www.unse.edu.ar/trabajoysociedad/15%20IGARETA%20Urbanismo%20Colonial.pdf",
+        "https://www.bfa.fcnym.unlp.edu.ar/catalogo/index.php?lvl=more_results&mode=keyword&tags=ok&user_query=Santiago+del+Estero"
+      ],
+      "directUnits": [
+        "place:lugar-santiago-1553"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "place:lugar-santiago-1553",
+          "kind": "place",
+          "title": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+          "deps": [
+            "scene:qc-santiago"
+          ],
+          "problems": [
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: doucet",
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: igareta",
+            "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+            "Fuente interna no publicable: lugares:r2-auditoria"
+          ],
+          "acks": [
+            "estado:en_disputa",
+            "pendiente:revision"
+          ]
+        }
+      ],
+      "placeScenes": [
+        "qc-santiago"
+      ]
+    },
+    {
+      "caseId": "I08",
+      "kind": "identity",
+      "alias": "lugares:levillier-fortuny",
+      "category": "C",
+      "currentCode": null,
+      "technicalId": "unresolved:lugares:levillier-fortuny",
+      "document": "Agrupación de hipótesis sobre Barco II, no una obra individual",
+      "authorOrInstitution": "Levillier y Fortuny (tal como declara el catálogo)",
+      "date": "No comprobada",
+      "evidence": [],
+      "problem": "Requiere decidir descomposición por obras originales y atribuir pasajes separados; proximidad de San Carlos no acredita coautoría.",
+      "possibleDuplicates": "No obra conjunta demostrada. Carmignani 2018 es otra autora, no alias de este grupo.",
+      "uses": [
+        {
+          "alias": "lugares:levillier-fortuny",
+          "unit": "place:lugar-barco-ii",
+          "locators": [
+            "hipótesis"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "place:lugar-barco-ii"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "place:lugar-barco-ii",
+          "kind": "place",
+          "title": "El Barco II — Valle Calchaquí",
+          "deps": [
+            "scene:qc-barco-ii"
+          ],
+          "problems": [
+            "fuente de localización sin documento público o ficha bibliográfica enlazada: levillier-fortuny",
+            "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+            "Fuente interna no publicable: lugares:r2-auditoria"
+          ],
+          "acks": [
+            "pendiente:revision"
+          ]
+        }
+      ],
+      "placeScenes": [
+        "qc-barco-ii"
+      ]
+    },
+    {
+      "caseId": "M01",
+      "kind": "manifestation",
+      "alias": "6C:S04",
+      "category": "B",
+      "currentCode": "HIS-044",
+      "technicalId": "bib:HIS-044",
+      "evidence": [
+        "E04"
+      ],
+      "manifestation": "PDF Maeder 2018, Cuadernos Docentes 10, 333 páginas; pp.72–73 impresas (PDF 73–74).",
+      "correspondence": "La URL actual representa obra distinta del título del CSV. Coincide el pasaje regional pero no avala todos los acontecimientos: Salta 1580 y Santiago 1554 discrepan del atlas.",
+      "rights": "Aviso restrictivo de PDF 3; sin CC comprobada. No reproducir ni licenciar con el pie general CONICET.",
+      "uses": [
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:sancti-spiritu-1527",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:buenos-aires-1536",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:el-barco-1550",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:santiago-del-estero-1553",
+          "locators": [
+            "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:santa-fe-1573",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:mendoza-1561",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:san-juan-1562",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:tucuman-ibatín-1565",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:tucuman-ibatín-1565",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:cordoba-1573",
+          "locators": [
+            "ID heredado; UNNE p. 73 es contexto"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:cordoba-1573",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:salta-1582",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:salta-1582",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:jujuy-1593",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:jujuy-1593",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6R:gobernacion-tucuman-1563",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6C:buenos-aires-1580",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6R:la-rioja-1591",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "event:6R:la-rioja-1591",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:s02",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-concesiones",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:s03",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-santiago",
+          "locators": [
+            "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:s04",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-tucuman",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-ibatin",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-cordoba",
+          "locators": [
+            "ID heredado; UNNE p. 73 es contexto"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-cordoba",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S04",
+          "unit": "scene:qc-red-norte",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [
+        "https://repositorio.unne.edu.ar/server/api/core/bitstreams/3c6f5426-7f15-4d17-966f-858a7105c71c/content"
+      ],
+      "directUnits": [
+        "event:6C:buenos-aires-1536",
+        "event:6C:buenos-aires-1580",
+        "event:6C:cordoba-1573",
+        "event:6C:el-barco-1550",
+        "event:6C:jujuy-1593",
+        "event:6C:mendoza-1561",
+        "event:6C:salta-1582",
+        "event:6C:san-juan-1562",
+        "event:6C:sancti-spiritu-1527",
+        "event:6C:santa-fe-1573",
+        "event:6C:santiago-del-estero-1553",
+        "event:6C:tucuman-ibatín-1565",
+        "event:6R:gobernacion-tucuman-1563",
+        "event:6R:la-rioja-1591"
+      ],
+      "contextScenes": [
+        "scene:qc-concesiones",
+        "scene:qc-cordoba",
+        "scene:qc-ibatin",
+        "scene:qc-red-norte",
+        "scene:qc-santiago",
+        "scene:qc-tucuman",
+        "scene:s02",
+        "scene:s03",
+        "scene:s04"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:buenos-aires-1536",
+          "kind": "event",
+          "title": "Primer asentamiento de Buenos Aires",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:buenos-aires-1580",
+          "kind": "event",
+          "title": "Ciudad de la Trinidad en el puerto de Santa María de Buenos Aires",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:cordoba-1573",
+          "kind": "event",
+          "title": "Córdoba de la Nueva Andalucía: acto y traza",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:el-barco-1550",
+          "kind": "event",
+          "title": "Ciudad del Barco I",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:jujuy-1593",
+          "kind": "event",
+          "title": "San Salvador de Jujuy",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S17",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S17"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:mendoza-1561",
+          "kind": "event",
+          "title": "Mendoza del Nuevo Valle de La Rioja",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S06"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:salta-1582",
+          "kind": "event",
+          "title": "Ciudad de Lerma en el Valle de Salta",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S14",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S14"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:san-juan-1562",
+          "kind": "event",
+          "title": "San Juan de la Frontera",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S06"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:sancti-spiritu-1527",
+          "kind": "event",
+          "title": "Fuerte de Sancti Spiritu",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:santa-fe-1573",
+          "kind": "event",
+          "title": "Santa Fe de la Vera Cruz: Cayastá y traslado",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:santiago-del-estero-1553",
+          "kind": "event",
+          "title": "Santiago del Estero del Nuevo Maestrazgo",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:tucuman-ibatín-1565",
+          "kind": "event",
+          "title": "San Miguel de Tucumán (Ibatín)",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6R:gobernacion-tucuman-1563",
+          "kind": "event",
+          "title": "Consolidación de la Gobernación del Tucumán",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6R:la-rioja-1591",
+          "kind": "event",
+          "title": "Todos los Santos de la Nueva Rioja",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M02",
+      "kind": "manifestation",
+      "alias": "6C:S06",
+      "category": "A",
+      "currentCode": "HIS-116",
+      "technicalId": "bib:HIS-116",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "manifestation": "Artículo TEFROS 12(2), 2014, pp.25–46; PDF 22 páginas. Mendoza p.37 (PDF13); refundación p.38 (PDF14); San Juan p.39 (PDF15).",
+      "correspondence": "Recuperación de título partido, autora completa y fechas; los pasajes coinciden con fundaciones citadas. No transforma jurisdicción textual en geometría.",
+      "rights": "CC BY-NC-SA 4.0 declarada en ficha; compatibilidad de reproducción/derivados y concurso pendiente de responsable.",
+      "uses": [
+        {
+          "alias": "6C:S06",
+          "unit": "event:6C:mendoza-1561",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S06",
+          "unit": "event:6C:san-juan-1562",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S06",
+          "unit": "scene:s04",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [
+        "https://www2.hum.unrc.edu.ar/ojs/index.php/tefros/article/view/288",
+        "https://www2.hum.unrc.edu.ar/ojs/index.php/tefros/article/download/288/269"
+      ],
+      "directUnits": [
+        "event:6C:mendoza-1561",
+        "event:6C:san-juan-1562"
+      ],
+      "contextScenes": [
+        "scene:s04"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:mendoza-1561",
+          "kind": "event",
+          "title": "Mendoza del Nuevo Valle de La Rioja",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S06"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6C:san-juan-1562",
+          "kind": "event",
+          "title": "San Juan de la Frontera",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S06",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S06"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M03",
+      "kind": "manifestation",
+      "alias": "6C:S10",
+      "category": "B",
+      "currentCode": "HIS-041",
+      "technicalId": "bib:HIS-041",
+      "evidence": [
+        "E07"
+      ],
+      "manifestation": "HTML Estudios del ISHIR 12(33), 2022; introducción/apartado de Real Ordenanza, párrafo que enumera ocho intendencias.",
+      "correspondence": "Identidad/autor/fecha y párrafo verificables. Para alcance normativo falta cotejo de Ordenanza 1782 y disposiciones 1783/1784.",
+      "rights": "CC BY-NC-ND 4.0 explícita. Contrato v2 mantiene restricción para respaldo factual de obra ND; decidir fuente normativa y uso, sin ocultar ND.",
+      "uses": [
+        {
+          "alias": "6C:S10",
+          "unit": "event:6C:intendencias-1782-1784",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [
+        "https://portal.amelica.org/ameli/journal/422/4223444015/html/"
+      ],
+      "directUnits": [
+        "event:6C:intendencias-1782-1784"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "event:6C:intendencias-1782-1784",
+          "kind": "event",
+          "title": "Ordenanza de Intendentes y reorganización administrativa",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S10",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S11",
+            "Ficha bibliográfica ausente o desalineada: 6C:S10",
+            "Ficha bibliográfica ausente o desalineada: 6C:S11"
+          ],
+          "acks": [
+            "6L:pendiente"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M04",
+      "kind": "manifestation",
+      "alias": "6C:S11",
+      "category": "A",
+      "currentCode": "HIS-083",
+      "technicalId": "bib:HIS-083",
+      "evidence": [
+        "E08"
+      ],
+      "manifestation": "Volumen 1, 1a edición AGN 2011; créditos PDF5; pp.28 y 61 impresas (PDF29 y 62), también pp.27–32 para 6D:agn-colonia.",
+      "correspondence": "Título del CSV es descripción temática; identificar obra real. Misma URL y bytes que 6D:agn-colonia, pero conservar sus localizadores diferentes.",
+      "rights": "Permiso de reproducción parcial con mención de fuente. No licencia CC ni autorización de todos los documentos/ilustraciones.",
+      "uses": [
+        {
+          "alias": "6C:S11",
+          "unit": "event:6C:intendencias-1782-1784",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        }
+      ],
+      "urls": [
+        "https://www.argentina.gob.ar/sites/default/files/librocolonia_1.pdf"
+      ],
+      "directUnits": [
+        "event:6C:intendencias-1782-1784"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "event:6C:intendencias-1782-1784",
+          "kind": "event",
+          "title": "Ordenanza de Intendentes y reorganización administrativa",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S10",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S11",
+            "Ficha bibliográfica ausente o desalineada: 6C:S10",
+            "Ficha bibliográfica ausente o desalineada: 6C:S11"
+          ],
+          "acks": [
+            "6L:pendiente"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M05",
+      "kind": "manifestation",
+      "alias": "6C:S14",
+      "category": "B",
+      "currentCode": "HIS-047",
+      "technicalId": "bib:HIS-047",
+      "evidence": [
+        "E09",
+        "E19"
+      ],
+      "manifestation": "Página Colegio San José, cuerpo inicial Salta, Fundación Necesaria; fecha de publicación no comprobada. Acta oficial candidata en E19, sin signatura/lectura.",
+      "correspondence": "Apoya conmemoración 16-IV-1582; no resuelve por sí sola divergencia con Maeder ni emplazamiento. Hace falta original/copia auténtica y valoración editorial.",
+      "rights": "Licencia de la página no comprobada. Portal de Escribanía declara derechos reservados; imágenes no autorizadas por esta auditoría.",
+      "uses": [
+        {
+          "alias": "6C:S14",
+          "unit": "event:6C:salta-1582",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S14",
+          "unit": "event:6C:salta-1582",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S14",
+          "unit": "scene:qc-red-norte",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [
+        "https://sanjosesalta.edu.ar/?p=1075",
+        "https://escribaniadegobierno.salta.gob.ar/acta-fundacional-de-la-provincia-de-salta/"
+      ],
+      "directUnits": [
+        "event:6C:salta-1582"
+      ],
+      "contextScenes": [
+        "scene:qc-red-norte"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:salta-1582",
+          "kind": "event",
+          "title": "Ciudad de Lerma en el Valle de Salta",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S14",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S14"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M06",
+      "kind": "manifestation",
+      "alias": "6C:S17",
+      "category": "A",
+      "currentCode": "HIS-089",
+      "technicalId": "bib:HIS-089",
+      "evidence": [
+        "E10",
+        "E11"
+      ],
+      "manifestation": "Carrizo, edición digital BVMC 2003 basada en Tucumán 1934; cap.III, título II, secciones I–III, pp.romanas LXXVI–LXXXII.",
+      "correspondence": "El rótulo del CSV no es título de obra. Fragmento y ficha enlazan mismo identificador ffea72c4; comisión y fundación deben citarse separadamente.",
+      "rights": "Licencia de edición digital no determinada; antigüedad del original no acredita permiso de la copia.",
+      "uses": [
+        {
+          "alias": "6C:S17",
+          "unit": "event:6C:jujuy-1593",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S17",
+          "unit": "event:6C:jujuy-1593",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6C:S17",
+          "unit": "scene:qc-red-norte",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [
+        "https://www.cervantesvirtual.com/s3/BVMC_OBRAS/ffe/a72/c48/2b1/11d/fac/c70/021/85c/e60/64/mimes/ffea72c4-82b1-11df-acc7-002185ce6064_144.html",
+        "https://www.cervantesvirtual.com/obra/cancionero-popular-de-jujuy--0/"
+      ],
+      "directUnits": [
+        "event:6C:jujuy-1593"
+      ],
+      "contextScenes": [
+        "scene:qc-red-norte"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:jujuy-1593",
+          "kind": "event",
+          "title": "San Salvador de Jujuy",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S04",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S17",
+            "Ficha bibliográfica ausente o desalineada: 6C:S04",
+            "Ficha bibliográfica ausente o desalineada: 6C:S17"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M07",
+      "kind": "manifestation",
+      "alias": "6C:S19",
+      "category": "C",
+      "currentCode": "INT-001",
+      "technicalId": "bib:INT-001",
+      "evidence": [],
+      "manifestation": "FASE5F Historia argentina ampliada; research/relato-historico-ampliado/FASE5F.md; 2026-10-14; Historia y mapa / Fuentes y rigor.",
+      "correspondence": "Archivo existente y delimitación recuperable. Es informe interno, no fuente pública histórica para Mayo. Decidir citas públicas por afirmación o retención.",
+      "rights": "Sin licencia pública comprobada; no convertir ruta interna en URL de fuente histórica.",
+      "uses": [
+        {
+          "alias": "6C:S19",
+          "unit": "event:6D:h04-mayo",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S19",
+          "unit": "scene:s06",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "event:6D:h04-mayo"
+      ],
+      "contextScenes": [
+        "scene:s06"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6D:h04-mayo",
+          "kind": "event",
+          "title": "Mayo: una junta busca obediencia",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+            "Ficha bibliográfica ausente o desalineada: 6C:S19",
+            "Ficha bibliográfica ausente o desalineada: 6C:S20",
+            "Ficha bibliográfica ausente o desalineada: 6C:S21"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M08",
+      "kind": "manifestation",
+      "alias": "6C:S20",
+      "category": "C",
+      "currentCode": "INT-002",
+      "technicalId": "bib:INT-002",
+      "evidence": [],
+      "manifestation": "FASE5H Consolidación editorial histórica; research/contenido-editorial-v2/FASE5H.md; 2026-10-14; resumen, fuentes/licencias y pendientes (etiqueta heredada, cotejar encabezados reales).",
+      "correspondence": "Archivo existe; informe de método y preparación editorial. No atribuirle evidencia primaria de Mayo.",
+      "rights": "Interno; derechos de fuentes subyacentes no se heredan.",
+      "uses": [
+        {
+          "alias": "6C:S20",
+          "unit": "event:6D:h04-mayo",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S20",
+          "unit": "scene:s06",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "event:6D:h04-mayo"
+      ],
+      "contextScenes": [
+        "scene:s06"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6D:h04-mayo",
+          "kind": "event",
+          "title": "Mayo: una junta busca obediencia",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+            "Ficha bibliográfica ausente o desalineada: 6C:S19",
+            "Ficha bibliográfica ausente o desalineada: 6C:S20",
+            "Ficha bibliográfica ausente o desalineada: 6C:S21"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M09",
+      "kind": "manifestation",
+      "alias": "6C:S21",
+      "category": "C",
+      "currentCode": "INT-003",
+      "technicalId": "bib:INT-003",
+      "evidence": [],
+      "manifestation": "FASE6B Preparación de integración; research/integracion-historica-concurso/FASE6B.md; 2026-10-15; Resultado ejecutivo, riesgos y cartografía.",
+      "correspondence": "Informe existente, no original sobre virreinato/Mayo. Elegir fuentes públicas o retener los acontecimientos.",
+      "rights": "Interno; ningún permiso trasladable a hechos, imágenes o mapas.",
+      "uses": [
+        {
+          "alias": "6C:S21",
+          "unit": "event:6C:virreinato-1776",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S21",
+          "unit": "event:6D:h04-mayo",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S21",
+          "unit": "scene:s05",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6C:S21",
+          "unit": "scene:s06",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "event:6C:virreinato-1776",
+        "event:6D:h04-mayo"
+      ],
+      "contextScenes": [
+        "scene:s05",
+        "scene:s06"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:virreinato-1776",
+          "kind": "event",
+          "title": "Creación del Virreinato del Río de la Plata",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S22",
+            "Ficha bibliográfica ausente o desalineada: 6C:S21",
+            "Ficha bibliográfica ausente o desalineada: 6C:S22"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6D:h04-mayo",
+          "kind": "event",
+          "title": "Mayo: una junta busca obediencia",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S19",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S20",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+            "Ficha bibliográfica ausente o desalineada: 6C:S19",
+            "Ficha bibliográfica ausente o desalineada: 6C:S20",
+            "Ficha bibliográfica ausente o desalineada: 6C:S21"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M10",
+      "kind": "manifestation",
+      "alias": "6C:S22",
+      "category": "C",
+      "currentCode": "INT-004",
+      "technicalId": "bib:INT-004",
+      "evidence": [],
+      "manifestation": "FASE5G Formación territorial; research/cartografia-historica-3/FASE5G.md; 2026-10-14; §1, §5 y §8.",
+      "correspondence": "Informe cartográfico existente; documenta límites y rechazos, no fundación del virreinato. Reconstrucción CSV no soluciona uso histórico.",
+      "rights": "Interno; no autoriza geometrías OHM ni convierte capas descartadas en publicables.",
+      "uses": [
+        {
+          "alias": "6C:S22",
+          "unit": "event:6C:virreinato-1776",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6C:S22",
+          "unit": "scene:s05",
+          "locators": [
+            "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [],
+      "directUnits": [
+        "event:6C:virreinato-1776"
+      ],
+      "contextScenes": [
+        "scene:s05"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:6C:virreinato-1776",
+          "kind": "event",
+          "title": "Creación del Virreinato del Río de la Plata",
+          "deps": [],
+          "problems": [
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S21",
+            "ficha de fuente con campos desalineados en el paquete de origen: 6C:S22",
+            "Ficha bibliográfica ausente o desalineada: 6C:S21",
+            "Ficha bibliográfica ausente o desalineada: 6C:S22"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M11",
+      "kind": "manifestation",
+      "alias": "6D:morales-afro",
+      "category": "B",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:morales-afro",
+      "evidence": [
+        "E01"
+      ],
+      "manifestation": "HTML firmado 2016-05-27; pasajes mayo 1812/Fretes/Bernardo, final sobre demandas judiciales y Ejército de los Andes.",
+      "correspondence": "Ficha recuperable A en I01. Correspondencia suficiente para ind-02-2 e ind-09-1 como ensayo mediador; ind-09-2 afirma nacidos en África y condiciones de servicio no demostradas íntegramente por este ensayo. Requiere cotejar otra fuente/expedientes.",
+      "rights": "Pie general CC BY 2.5 AR: anotar declaración y alcance textual; no incluir ilustración ni expediente bajo esa licencia.",
+      "uses": [
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-02:ind-02-2",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        },
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-09:ind-09-1",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        },
+        {
+          "alias": "6D:morales-afro",
+          "unit": "paragraph:ind-09:ind-09-2",
+          "locators": [
+            "párrafos de mayo de 1812: Joaquín Fretes, Bernardo, expediente criminal; párrafo final sobre demandas de mujeres esclavizadas"
+          ],
+          "note": "parcial"
+        }
+      ],
+      "urls": [
+        "https://incihusa.conicet.gov.ar/la-revolucion-de-los-esclavos-mendocinos/"
+      ],
+      "directUnits": [
+        "paragraph:ind-02:ind-02-2",
+        "paragraph:ind-09:ind-09-1",
+        "paragraph:ind-09:ind-09-2"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-02:ind-02-2",
+          "kind": "paragraph",
+          "title": "La crisis abre alternativas (ind-02-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        },
+        {
+          "id": "paragraph:ind-09:ind-09-1",
+          "kind": "paragraph",
+          "title": "Ser libre podía significar cosas distintas (ind-09-1)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        },
+        {
+          "id": "paragraph:ind-09:ind-09-2",
+          "kind": "paragraph",
+          "title": "Ser libre podía significar cosas distintas (ind-09-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:morales-afro",
+            "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M12",
+      "kind": "manifestation",
+      "alias": "6D:mujeres-independencia",
+      "category": "A",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:mujeres-independencia",
+      "evidence": [
+        "E03"
+      ],
+      "manifestation": "HTML 2021-07-09; apartados María Remedios del Valle y Juana Azurduy, sin páginas.",
+      "correspondence": "Restaura manifestación institucional exactamente recuperada de 5F. Es apertura de investigación; no acredita nuevos servicios, grados, cifras ni reconocimientos sin originales.",
+      "rights": "Licencia individual no determinada; conservar pending. Sin permiso inferido de imágenes.",
+      "uses": [
+        {
+          "alias": "6D:mujeres-independencia",
+          "unit": "paragraph:ind-08:ind-08-2",
+          "locators": [
+            "apartado María Remedios del Valle"
+          ],
+          "note": "extracto_buscador"
+        }
+      ],
+      "urls": [
+        "https://www.argentina.gob.ar/noticias/las-mujeres-en-la-independencia"
+      ],
+      "directUnits": [
+        "paragraph:ind-08:ind-08-2"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-08:ind-08-2",
+          "kind": "paragraph",
+          "title": "Las mujeres atraviesan todo el relato (ind-08-2)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:mujeres-independencia",
+            "Ficha bibliográfica ausente o desalineada: 6D:mujeres-independencia"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M13",
+      "kind": "manifestation",
+      "alias": "6D:ternavasio-mujeres",
+      "category": "A",
+      "currentCode": null,
+      "technicalId": "unresolved:6D:ternavasio-mujeres",
+      "evidence": [
+        "E02"
+      ],
+      "manifestation": "HTML firmado, 2019-07-09; párrafos iniciales sobre experiencias femeninas y desarrollo dinástico de 1816.",
+      "correspondence": "Respalda la atribución a la autora y diversidad de experiencias. No equivale a lectura de sus libros ni documentos dinásticos citados.",
+      "rights": "Declaración general CC BY 2.5 AR; alcance sobre texto, sin extenderlo a foto/video y sin autorización editorial.",
+      "uses": [
+        {
+          "alias": "6D:ternavasio-mujeres",
+          "unit": "paragraph:ind-08:ind-08-1",
+          "locators": [
+            "párrafos iniciales sobre diversidad de experiencias femeninas y pasajes de diplomacia dinástica de 1816"
+          ],
+          "note": "parcial"
+        }
+      ],
+      "urls": [
+        "https://www.conicet.gov.ar/las-princesas-de-la-independencia-2/"
+      ],
+      "directUnits": [
+        "paragraph:ind-08:ind-08-1"
+      ],
+      "contextScenes": [],
+      "editorialUnits": [
+        {
+          "id": "paragraph:ind-08:ind-08-1",
+          "kind": "paragraph",
+          "title": "Las mujeres atraviesan todo el relato (ind-08-1)",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6D:ternavasio-mujeres",
+            "Ficha bibliográfica ausente o desalineada: 6D:ternavasio-mujeres"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        }
+      ],
+      "placeScenes": []
+    },
+    {
+      "caseId": "M14",
+      "kind": "manifestation",
+      "alias": "6S:S47",
+      "category": "C",
+      "currentCode": "INT-007",
+      "technicalId": "bib:INT-007",
+      "evidence": [
+        "E16",
+        "E17",
+        "E18",
+        "E20"
+      ],
+      "manifestation": "Ruteo interno 5H; requiere manifestaciones separadas: pacto 1859, convenio/ley 1860, Constitución original 1853, Constitución BA 1854 y reforma 1860.",
+      "correspondence": "E17 permite artículos del pacto, no sustituye cinco actos por uno ni acredita cuatro acontecimientos completos. Constitución BA y reforma auténtica siguen sin cotejo.",
+      "rights": "Derechos de cada copia/transcripción pendientes. La norma y el PDF editorial no son idéntico objeto jurídico.",
+      "uses": [
+        {
+          "alias": "6S:S47",
+          "unit": "event:5D:pacto-flores-1859",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "reincorporacion_pactada"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:5D:pacto-flores-1859",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6D:h28-dos-organizaciones",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "cambio_estado_institucional"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6D:h28-dos-organizaciones",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6S:T31",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados"
+          ],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6S:T31",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6S:T34",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "Continuidad de identidad provincial; no desplazamiento demostrado de límite."
+          ],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "event:6S:T34",
+          "locators": [],
+          "note": null
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "scene:s11",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "cambio_estado_institucional"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "scene:s12",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "reincorporacion_pactada"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "scene:qc-estados",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados"
+          ],
+          "note": null,
+          "relation": "context"
+        },
+        {
+          "alias": "6S:S47",
+          "unit": "scene:qc-reforma-1860",
+          "locators": [
+            "Ver fuentes y acontecimientos asociados",
+            "Continuidad de identidad provincial; no desplazamiento demostrado de límite."
+          ],
+          "note": null,
+          "relation": "context"
+        }
+      ],
+      "urls": [
+        "https://biblioteca-digital.bue.edu.ar/frontend/politica-actualidad-y-documentos-historicos/7730/5650/download",
+        "https://biblioteca-digital.bue.edu.ar/descargar/3d29c9-pacto-de-san-jose-de-flores-1859.pdf",
+        "https://backend.educ.ar/refactor_resource/get-attachment/22700",
+        "https://www.argentina.gob.ar/sites/default/files/constitucionalismo_en_argentina.pdf"
+      ],
+      "directUnits": [
+        "event:5D:pacto-flores-1859",
+        "event:6D:h28-dos-organizaciones",
+        "event:6S:T31",
+        "event:6S:T34"
+      ],
+      "contextScenes": [
+        "scene:qc-estados",
+        "scene:qc-reforma-1860",
+        "scene:s11",
+        "scene:s12"
+      ],
+      "editorialUnits": [
+        {
+          "id": "event:5D:pacto-flores-1859",
+          "kind": "event",
+          "title": "Pacto de San José de Flores entre la Confederación y Buenos Aires",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6S:S47",
+            "Ficha bibliográfica ausente o desalineada: 6S:S47"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6D:h28-dos-organizaciones",
+          "kind": "event",
+          "title": "Buenos Aires separado; una Constitución federal",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6S:S47",
+            "Ficha bibliográfica ausente o desalineada: 6S:S47"
+          ],
+          "acks": [
+            "estado:condicionado"
+          ]
+        },
+        {
+          "id": "event:6S:T31",
+          "kind": "event",
+          "title": "Constitución del Estado de Buenos Aires",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6S:S47",
+            "Ficha bibliográfica ausente o desalineada: 6S:S47"
+          ],
+          "acks": []
+        },
+        {
+          "id": "event:6S:T34",
+          "kind": "event",
+          "title": "Reforma constitucional y reincorporación pactada",
+          "deps": [],
+          "problems": [
+            "fuente ausente del catálogo: 6S:S47",
+            "Ficha bibliográfica ausente o desalineada: 6S:S47"
+          ],
+          "acks": []
+        }
+      ],
+      "placeScenes": []
+    }
+  ]
+}
