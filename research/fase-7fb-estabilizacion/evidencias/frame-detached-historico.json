@@ -1,0 +1,13 @@
+{
+  "source": "frontend/docs/medicion-fase7fb.json",
+  "preservedInCommit": "4dc915c4d1854394fef2c7b472740dc3c75f37b4",
+  "sourceSHA256": "d416b7e80be01953c548669d08a186081b56e2a9ef3589f02091c0ffb95b6d35",
+  "caveat": "Evidencia histórica preservada: no acredita ejecución sobre todos los bytes finales del checkpoint.",
+  "failures": [
+    {
+      "name": "ejecución completa",
+      "pass": false,
+      "detail": "Error: Navigating frame was detached\n    at #onFrameDetached (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/LifecycleWatcher.js:100:47)\n    at file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/third_party/mitt/mitt.js:36:7\n    at Array.map (<anonymous>)\n    at Object.emit (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/third_party/mitt/mitt.js:35:20)\n    at CdpFrame.emit (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/common/EventEmitter.js:77:23)\n    at #removeFramesRecursively (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/FrameManager.js:448:15)\n    at #onClientDisconnect (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/FrameManager.js:91:42)"
+    }
+  ]
+}

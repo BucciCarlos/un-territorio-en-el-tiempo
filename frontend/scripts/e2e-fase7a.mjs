@@ -59,7 +59,7 @@ async function open(hash, { w = 1440, h = 900, touch = false, reduce = true, noB
   return p;
 }
 const click = (p, id) => p.$eval(`[data-testid="${id}"]`, (e) => e.click());
-const go = async (p, id) => { await click(p, 'rail-' + id); await p.waitForFunction((i) => document.querySelector('[data-testid=hud]')?.dataset.sceneId === i, { timeout: 8000 }, id); await sleep(220); };
+const go = async (p, id) => { await click(p, 'rail-' + id); await p.waitForFunction((i) => i.startsWith('corte-') ? document.querySelector('[data-testid=story]')?.dataset.period === i : document.querySelector('[data-testid=hud]')?.dataset.sceneId === i, { timeout: 8000 }, id); await sleep(220); };
 const state = (p) => p.evaluate(() => {
   const m = document.querySelector('[data-testid=story-map]');
   const land = document.querySelector('[data-base=tierra]');

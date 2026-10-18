@@ -1,0 +1,378 @@
+{
+  "phase": "7F-B",
+  "base": "http://127.0.0.1:4188/",
+  "browser": "Chrome/155.0.8059.84",
+  "stage": "open 390x844 #h=s11",
+  "lifecycle": [
+    {
+      "event": "page-closed",
+      "stage": "desktop citations",
+      "at": "2026-10-18T19:39:48.146Z"
+    },
+    {
+      "event": "frame-detached",
+      "stage": "open 1440x900 #h=s14&fuente=biblioteca",
+      "at": "2026-10-18T19:39:48.245Z",
+      "url": "http://127.0.0.1:4188/#h=s14&fuente=LEG-012",
+      "pageClosed": true
+    },
+    {
+      "event": "page-closed",
+      "stage": "open 1440x900 #h=s14&fuente=biblioteca",
+      "at": "2026-10-18T19:39:49.403Z"
+    },
+    {
+      "event": "frame-detached",
+      "stage": "open 390x844 #h=s14",
+      "at": "2026-10-18T19:39:49.502Z",
+      "url": "http://127.0.0.1:4188/#h=s14",
+      "pageClosed": true
+    },
+    {
+      "event": "page-closed",
+      "stage": "mobile 390x844",
+      "at": "2026-10-18T19:39:54.314Z"
+    },
+    {
+      "event": "frame-detached",
+      "stage": "open 320x640 #h=s14",
+      "at": "2026-10-18T19:39:54.414Z",
+      "url": "http://127.0.0.1:4188/#h=s14",
+      "pageClosed": true
+    },
+    {
+      "event": "page-closed",
+      "stage": "mobile 320x640",
+      "at": "2026-10-18T19:39:59.279Z"
+    },
+    {
+      "event": "frame-detached",
+      "stage": "open 1440x900 #h=s14",
+      "at": "2026-10-18T19:39:59.378Z",
+      "url": "http://127.0.0.1:4188/#h=s14",
+      "pageClosed": true
+    },
+    {
+      "event": "page-closed",
+      "stage": "open 1440x900 #h=s14",
+      "at": "2026-10-18T19:40:01.000Z"
+    },
+    {
+      "event": "frame-detached",
+      "stage": "open 390x844 #h=s11",
+      "at": "2026-10-18T19:40:07.828Z",
+      "url": "http://127.0.0.1:4188/#p=corte-1895",
+      "pageClosed": true
+    },
+    {
+      "event": "page-closed",
+      "stage": "open 390x844 #h=s11",
+      "at": "2026-10-18T19:40:09.062Z"
+    },
+    {
+      "event": "browser-disconnected",
+      "stage": "open 390x844 #h=s11",
+      "at": "2026-10-18T19:40:09.092Z",
+      "expected": true
+    }
+  ],
+  "browserExitCode": 0,
+  "results": [
+    {
+      "name": "escritorio: vista previa dentro del viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: hover textual sin URL ni acción adicional",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover no desplaza ni redimensiona la interfaz",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover cierra al retirar cursor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab alcanza el código bibliográfico con foco visible",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter abre ficha exacta, resaltada y enfocada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "posicionamiento de la ficha dentro de pantalla",
+      "pass": true,
+      "detail": "{\"top\":185.125,\"bottom\":200.125}"
+    },
+    {
+      "name": "flechas de biblioteca no cambian escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab desde la ficha exacta alcanza su desplegable, sin volver al encabezado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado recorre desplegables y alcanza el enlace de la fuente elegida",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "foco de teclado permanece dentro de biblioteca",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe biblioteca escritorio",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "búsqueda por autor o institución",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regreso conserva escena, hash, desplazamiento y foco de la cita",
+      "pass": true,
+      "detail": "{\"hash\":\"#h=s14\",\"scene\":\"s14\",\"scroll\":0,\"focused\":true}"
+    },
+    {
+      "name": "clic directo restablece filtros y encuentra exactamente la fuente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Atrás restaura la escena y el foco de la cita",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Adelante recupera la ficha exacta y su foco",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "enlaces externos seguros desde la biblioteca",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retorno restaura un desplazamiento no nulo del cajón y su cita exacta",
+      "pass": true,
+      "detail": "{\"before\":837,\"after\":837}"
+    },
+    {
+      "name": "ancla bibliográfica estable sobre ruta histórica al recargar",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "recarga de biblioteca general sin falso error de referencia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "enlace general retorna el foco al acceso bibliográfico del mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: navegación nueva sin overflow",
+      "pass": true,
+      "detail": "{\"width\":390,\"doc\":390,\"header\":[{\"l\":14,\"r\":103.75,\"w\":89.75},{\"l\":111.75,\"r\":201.328125,\"w\":89.578125},{\"l\":209.328125,\"r\":295.125,\"w\":85.796875},{\"l\":303.125,\"r\":376,\"w\":72.875}]}"
+    },
+    {
+      "name": "390: tocar abre tarjeta sin simular hover",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: tarjeta táctil dentro del viewport y separada del borde inferior",
+      "pass": true,
+      "detail": "{\"t\":247.84375,\"b\":527.15625,\"w\":366}"
+    },
+    {
+      "name": "axe vista previa 390",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: cierre tocando fuera devuelve foco a la cita",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: control accesible de cierre devuelve el foco",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: Ver fuente completa posiciona y resalta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: fichas verticales sin overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe biblioteca 390",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "390: vuelve a la misma escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390: dispositivo híbrido admite hover real de ratón",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: navegación nueva sin overflow",
+      "pass": true,
+      "detail": "{\"width\":320,\"doc\":320,\"header\":[{\"l\":14,\"r\":59.390625,\"w\":45.390625},{\"l\":67.390625,\"r\":156.96875,\"w\":89.578125},{\"l\":164.96875,\"r\":225.125,\"w\":60.15625},{\"l\":233.125,\"r\":306,\"w\":72.875}]}"
+    },
+    {
+      "name": "320: tocar abre tarjeta sin simular hover",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: tarjeta táctil dentro del viewport y separada del borde inferior",
+      "pass": true,
+      "detail": "{\"t\":130.84375,\"b\":440.15625,\"w\":296}"
+    },
+    {
+      "name": "axe vista previa 320",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: cierre tocando fuera devuelve foco a la cita",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: control accesible de cierre devuelve el foco",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: Ver fuente completa posiciona y resalta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: fichas verticales sin overflow",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe biblioteca 320",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "320: vuelve a la misma escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320: dispositivo híbrido admite hover real de ratón",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cronología I–VI y censos/Malvinas como hitos internos",
+      "pass": true,
+      "detail": "[\"IAntes\",\"IIFundar\",\"IIIRevolución\",\"IVPactos\",\"VEstado\",\"VIEstatutos\"]"
+    },
+    {
+      "name": "regresión escena s03: mapa SVG y Natural Earth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regresión escena qc-barco-ii: mapa SVG y Natural Earth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regresión escena qc-santiago: mapa SVG y Natural Earth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regresión escena s01: mapa SVG y Natural Earth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regresión escena malvinas-03: mapa SVG y Natural Earth",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "censo 1895 conserva modo y entidades",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Vite público sintético real en copia aislada",
+      "pass": true,
+      "detail": " de despliegue: la publicación sigue siendo una decisión del autor.\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\n"
+    },
+    {
+      "name": "inspector público conserva controles y hashes",
+      "pass": true,
+      "detail": "Contenido de dist-public: 33 archivos, 28 de datos.\n✓ Inspección pública superada: lo publicado es exactamente lo aprobado; no hay contenido de revisión ni prototipos.\n"
+    },
+    {
+      "name": "biblioteca pública excluye fuentes indígenas y documentos internos no aprobados",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "proyección 5D conserva código de obra existente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe compilación sintética móvil",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "consola JavaScript sin errores",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "ledger real byte por byte intacto",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "metrics": {
+    "desktopOpenMilliseconds": 99.79876900091767
+  },
+  "errors": [],
+  "passed": 58,
+  "failed": 0
+}

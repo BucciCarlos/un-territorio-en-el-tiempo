@@ -50,10 +50,16 @@ export function BibliographyProvider({ data, geoBase, dataBase = `${import.meta.
   const scrolls = useRef<Array<[Element, number]>>([]);
   const panel = useRef<HTMLElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const close = useCallback(() => {
-    setOpened(false); replaceHash(returnHash.current);
-    requestAnimationFrame(() => { for (const [el,top] of scrolls.current) el.scrollTop = top; (returnFocus.current ?? document.querySelector<HTMLElement>('[data-testid=bibliography-access]'))?.focus({ preventScroll: true }); });
+  const restoreFocus = useCallback(() => {
+    requestAnimationFrame(() => {
+      for (const [el,top] of scrolls.current) if (el.isConnected) el.scrollTop = top;
+      const target = returnFocus.current?.isConnected ? returnFocus.current : document.querySelector<HTMLElement>('[data-testid=bibliography-access]');
+      target?.focus({ preventScroll: true });
+    });
   }, []);
+  const close = useCallback(() => {
+    setOpened(false); replaceHash(returnHash.current); restoreFocus();
+  }, [restoreFocus]);
   const open = useCallback((entry?: BibliographyEntry, trigger?: HTMLElement, citationOrigin?: CitationOrigin) => {
     if (!opened) {
       returnHash.current = withoutSource(); returnFocus.current = trigger ?? document.activeElement as HTMLElement;
@@ -66,10 +72,10 @@ export function BibliographyProvider({ data, geoBase, dataBase = `${import.meta.
   const service = useMemo(() => ({ model, open }), [model, open]);
   useModal(opened, panel, close);
   useEffect(() => {
-    const on = () => { const id = sourceParam(); setOpened(!!id); setSelected(id === 'biblioteca' ? null : id); if (id) { setSearch(''); setFilter(''); } };
+    const on = () => { const id = sourceParam(); if (!id && opened) restoreFocus(); setOpened(!!id); setSelected(id === 'biblioteca' ? null : id); if (id) { setSearch(''); setFilter(''); } };
     window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
-  }, []);
+  }, [opened, restoreFocus]);
   useLayoutEffect(() => {
     if (!opened) return;
     const entry = model.entries.find(e => e.code === selected || e.id === selected);
@@ -81,7 +87,7 @@ export function BibliographyProvider({ data, geoBase, dataBase = `${import.meta.
   const selectedEntry = model.entries.find(e => e.code === selected || e.id === selected);
   return <BibliographyContext.Provider value={service}>
     {children}
-    {opened && createPortal(<div className="bib-overlay" data-testid="bibliography-overlay" onPointerDown={e => { if (e.target === e.currentTarget) close(); }}>
+    {opened && createPortal(<div className="bib-overlay" data-testid="bibliography-overlay" onPointerDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); e.stopPropagation(); close(); } }}>
       <section ref={panel} className="bib-library" role="dialog" aria-modal="true" aria-labelledby="bibliography-title" data-testid="bibliography">
         <header className="bib-header"><div><p className="bib-eyebrow">Procedencia y lectura crítica</p><h1 id="bibliography-title">Fuentes y metodología</h1></div><button type="button" onClick={close} className="bib-close">Volver al mapa</button></header>
         <p className="bib-method">Los códigos identifican obras y recursos, no aprobaciones. Disponibilidad del enlace, cotejo documental, licencia y autorización editorial son comprobaciones distintas. Las geometrías censales son reconstrucciones retrospectivas; las referencias actuales no prueban un emplazamiento histórico.</p>
@@ -145,7 +151,7 @@ export function Citation({ alias, locators = [], label }: { alias: string; locat
       onFocus={() => { if (suppressReturnPreview.current) { suppressReturnPreview.current = false; return; } if (input.current !== 'touch') setHover(true); }} onBlur={() => setHover(false)}
       onKeyDown={e => { if (e.key === 'Escape' && hover) { e.stopPropagation(); setHover(false); } }}
       onClick={e => { if (input.current === 'touch' && e.detail !== 0) { setHover(false); setCard(true); } else open(); }}>[{code}]</button>
-    {hover && !card && createPortal(<span ref={tooltip} id={id} role="tooltip" className="bib-tooltip" style={position}><strong>{code} — {previewText(title).slice(0,130)}</strong><span>{previewText(locators.join(' · ')) || 'Pasaje específico no consignado'}</span><span>Hacé clic para consultar la fuente completa.</span></span>, document.body)}
-    {card && createPortal(<div className="bib-overlay bib-overlay--preview" onPointerDown={e => { if (e.target === e.currentTarget) closeCard(); }}><section ref={dialog} className="bib-preview" role="dialog" aria-modal="true" aria-labelledby={`${id}-card`}><button type="button" className="bib-close" onClick={closeCard}>Cerrar vista previa</button><h2 id={`${id}-card`}>{code} — {previewText(title).slice(0,130)}</h2><p>{author ?? 'Autor o institución no consignados'}</p><p>{date ?? 'Fecha documental no consignada'}</p><p>{previewText(locators.join(' · ')) || 'Referencia específica no consignada'}</p><button type="button" className="bib-primary" onClick={open}>Ver fuente completa</button></section></div>, document.body)}
+    {hover && !card && createPortal(<aside aria-label="Vista previa bibliográfica"><span ref={tooltip} id={id} role="tooltip" className="bib-tooltip" style={position}><strong>{code} — {previewText(title).slice(0,130)}</strong><span>{previewText(locators.join(' · ')) || 'Pasaje específico no consignado'}</span><span>Hacé clic para consultar la fuente completa.</span></span></aside>, document.body)}
+    {card && createPortal(<div className="bib-overlay bib-overlay--preview" onPointerDown={e => { if (e.target === e.currentTarget) { e.preventDefault(); e.stopPropagation(); closeCard(); } }}><section ref={dialog} className="bib-preview" role="dialog" aria-modal="true" aria-labelledby={`${id}-card`}><button type="button" className="bib-close" onClick={closeCard}>Cerrar vista previa</button><h2 id={`${id}-card`}>{code} — {previewText(title).slice(0,130)}</h2><p>{author ?? 'Autor o institución no consignados'}</p><p>{date ?? 'Fecha documental no consignada'}</p><p>{previewText(locators.join(' · ')) || 'Referencia específica no consignada'}</p><button type="button" className="bib-primary" onClick={open}>Ver fuente completa</button></section></div>, document.body)}
   </span>;
 }

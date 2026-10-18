@@ -1,0 +1,24 @@
+{
+  "checkpoint": "4dc915c4d1854394fef2c7b472740dc3c75f37b4",
+  "mobile390": {
+    "steps": [
+      "abrir Contexto/Fuentes",
+      "tocar una cita",
+      "tocar fondo exterior 3,3"
+    ],
+    "focusSequence": [
+      "cita",
+      "botón Cerrar vista previa",
+      "cita",
+      "main#map-region"
+    ],
+    "rootInertAfter": false,
+    "result": "timeout esperando el foco de la cita; E2E inicial 23 pass/1 fail"
+  },
+  "browserBack": {
+    "hashAfter": "#h=s14",
+    "activeElement": "BODY",
+    "rootInert": false
+  },
+  "notes": "Trazas observadas mediante focusin/focusout/pointerdown en Chrome local. La secuencia se registró antes de modificar el comportamiento."
+}

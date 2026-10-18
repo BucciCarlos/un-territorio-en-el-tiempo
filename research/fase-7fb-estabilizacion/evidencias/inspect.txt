@@ -1,0 +1,49 @@
+
+> atlas-territorio-en-el-tiempo@0.9.0-fase6p inspect:dist
+> node scripts/inspect-dist.mjs
+
+Contenido de dist/:
+      23 KiB  assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2
+      23 KiB  assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2
+     499 KiB  assets/index-Br-FmHjM.js
+     102 KiB  assets/index-DYbjAgFd.css
+       5 KiB  data/census/SYNC.json
+       8 KiB  data/census/integrity.json
+      28 KiB  data/census/viewer-metadata.json
+       1 KiB  data/editorial/README.json
+      58 KiB  data/editorial/events.json
+       3 KiB  data/editorial/excluded.json
+       9 KiB  data/editorial/periods.json
+      18 KiB  data/editorial/sources.json
+       3 KiB  data/editorial/threads.json
+       0 KiB  data/events.json
+       1 KiB  data/geo/README.md
+     394 KiB  data/geo/base/base-fisica-sudamerica.json
+     683 KiB  data/geo/censos/1869.geojson
+     839 KiB  data/geo/censos/1895.geojson
+     869 KiB  data/geo/censos/1914.geojson
+    1087 KiB  data/geo/censos/1947.geojson
+    1104 KiB  data/geo/censos/1960.geojson
+    1105 KiB  data/geo/censos/1970.geojson
+    1113 KiB  data/geo/censos/1980.geojson
+    1117 KiB  data/geo/censos/1991.geojson
+    1124 KiB  data/geo/censos/2001.geojson
+    1122 KiB  data/geo/censos/2010.geojson
+      70 KiB  data/geo/referencia/limites-provinciales-actuales.json
+      30 KiB  data/layers.json
+     132 KiB  data/localizaciones/catalogo.json
+       2 KiB  data/manifest.json
+       8 KiB  data/narrative/areas-originarias.json
+      62 KiB  data/narrative/camara.json
+      53 KiB  data/narrative/correcciones.json
+     478 KiB  data/narrative/eventos.json
+     126 KiB  data/narrative/story.json
+      30 KiB  data/periods.json
+       7 KiB  data/recursos/catalogo.json
+    3775 KiB  data/recursos/colton-1855.jpg
+       0 KiB  data/regions.json
+       3 KiB  data/sources.json
+       1 KiB  index.html
+   16118 KiB  TOTAL (41 archivos) · GeoJSON  10164 KiB · 4770 unidades
+
+✓ Inspección superada: solo contenido autorizado, hashes y conteos coinciden, nada restringido ni «validado».

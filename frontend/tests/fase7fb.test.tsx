@@ -160,7 +160,7 @@ const code = () => document.querySelector<HTMLButtonElement>('[data-citation="ed
 describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
   it('hover y foco muestran solo texto y localizador, sin URL ni otro botón', async()=>{
     setupUI(); const user=userEvent.setup(); await user.hover(code());
-    const tip=await screen.findByRole('tooltip');expect(tip).toHaveTextContent('LEG-002');expect(tip).toHaveTextContent('artículo 1.º');
+    const tip=await screen.findByRole('tooltip');expect(tip).toHaveTextContent('LEG-002');expect(tip).toHaveTextContent('artículo 1.º');expect(tip.closest('aside')).toHaveAccessibleName('Vista previa bibliográfica');
     expect(tip.textContent).not.toMatch(/https?:\/\//);expect(tip.querySelector('button,a')).toBeNull();
     await user.unhover(code());expect(screen.queryByRole('tooltip')).toBeNull();
     code().focus();expect(await screen.findByRole('tooltip')).toBeInTheDocument();
@@ -198,6 +198,11 @@ describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
     const links=within(document.getElementById('fuente-LEG-002')!).getAllByRole('link');expect(links[0]).toHaveAttribute('href','https://example.org/ley');expect(links[0]).toHaveAttribute('rel','noreferrer noopener');
     expect(screen.getAllByText(/catalogar la fuente no autoriza/).length).toBeGreaterThan(0);
   });
+  it('Atrás cierra la biblioteca sin reemplazar la ruta y restaura el foco de la cita', async()=>{
+    setupUI();const button=code();await userEvent.setup().click(button);await screen.findByRole('dialog');
+    window.history.replaceState(null,'','/#h=s14');fireEvent.popState(window);
+    expect(screen.queryByRole('dialog')).toBeNull();await waitFor(()=>expect(button).toHaveFocus());expect(location.hash).toBe('#h=s14');
+  });
   it('un ancla estable abre la ficha correcta después de recargar', async()=>{
     window.history.replaceState(null,'','/#h=s14&fuente=LEG-002');setupUI();expect(await screen.findByRole('dialog')).toBeInTheDocument();expect(document.getElementById('fuente-LEG-002')).toHaveAttribute('data-highlighted','true');
   });
@@ -207,6 +212,19 @@ describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
   });
   it('un enlace a una fuente excluida no recupera datos ajenos al paquete', async()=>{
     window.history.replaceState(null,'','/#h=s14&fuente=HIS-999');setupUI();expect(await screen.findByRole('alert')).toHaveTextContent('no está en este paquete');
+  });
+  it('el cierre exterior cancela el gesto que podría reenviarse al mapa y conserva el foco', async()=>{
+    setupUI(); const button=code();
+    // jsdom no define PointerEvent: fijar el tipo de entrada explícitamente.
+    const touch=new Event('pointerdown',{bubbles:true});Object.defineProperty(touch,'pointerType',{value:'touch'});fireEvent(button,touch);
+    fireEvent.click(button,{detail:1});await screen.findByRole('dialog');
+    const outside=new Event('pointerdown',{bubbles:true,cancelable:true});
+    fireEvent(document.querySelector('.bib-overlay--preview')!,outside);
+    expect(outside.defaultPrevented).toBe(true);await waitFor(()=>expect(button).toHaveFocus());
+    await userEvent.setup().click(button);await screen.findByRole('dialog');
+    const libraryOutside=new Event('pointerdown',{bubbles:true,cancelable:true});
+    fireEvent(screen.getByTestId('bibliography-overlay'),libraryOutside);
+    expect(libraryOutside.defaultPrevented).toBe(true);await waitFor(()=>expect(button).toHaveFocus());
   });
   it('la vista previa táctil ofrece el segundo paso y puede cerrarse fuera o con Escape', async()=>{
     setupUI(); const button=code(); const event=new Event('pointerdown',{bubbles:true});Object.defineProperty(event,'pointerType',{value:'touch'});fireEvent(button,event);fireEvent.click(button,{detail:1});

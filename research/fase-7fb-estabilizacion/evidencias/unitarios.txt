@@ -1,0 +1,9 @@
+npm test -- --maxWorkers=1 --minWorkers=1
+Exit 0
+ ✓ tests/editorial.test.ts (6 tests) 137ms
+ ✓ tests/temporal-navigation.test.ts (8 tests) 15ms
+
+ Test Files  24 passed (24)
+      Tests  663 passed (663)
+   Start at  16:51:02
+   Duration  274.04s (transform 1.45s, setup 1.53s, collect 8.89s, tests 245.70s, environment 11.10s, prepare 1.49s)
