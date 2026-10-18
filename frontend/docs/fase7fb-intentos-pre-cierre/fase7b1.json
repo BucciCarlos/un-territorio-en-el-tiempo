@@ -1,0 +1,379 @@
+{
+  "total": 59,
+  "failed": 1,
+  "metrics": {
+    "zoom_por_estado": [
+      {
+        "id": "s03",
+        "zoom": 11.584,
+        "tags": 4,
+        "marks": [
+          "San Miguel de Tucumán",
+          "Monteros",
+          "Concepción",
+          "Ibatín (yacimiento actual)"
+        ]
+      },
+      {
+        "id": "qc-barco-ii",
+        "zoom": 13.1,
+        "tags": 1,
+        "marks": [
+          "San Carlos",
+          "Angastaco",
+          "Cafayate"
+        ]
+      },
+      {
+        "id": "qc-barco-iii",
+        "zoom": 13.204,
+        "tags": 2,
+        "marks": [
+          "Santiago del Estero",
+          "La Banda",
+          "Termas de Río Hondo"
+        ]
+      },
+      {
+        "id": "qc-santiago",
+        "zoom": 20.773,
+        "tags": 1,
+        "marks": [
+          "Plaza Libertad",
+          "La Banda"
+        ]
+      }
+    ],
+    "vuelo_I_a_II": {
+      "muestras": 20,
+      "enVuelo": 13,
+      "zoomInicial": 11.584,
+      "zoomMinimo": 11.049,
+      "zoomFinal": 13.1
+    },
+    "fluidez_escritorio_barco_iii": {
+      "frames": 388,
+      "meanMs": 40.5,
+      "p95Ms": 283.3,
+      "maxMs": 366.7,
+      "over50ms": 36,
+      "fps": 24.7,
+      "duracionS": 15.8
+    },
+    "fluidez_escritorio_s05_referencia": {
+      "frames": 359,
+      "meanMs": 36.8,
+      "p95Ms": 233.3,
+      "maxMs": 350,
+      "over50ms": 32,
+      "fps": 27.2,
+      "duracionS": 13.2
+    },
+    "fluidez_movil_cpu4x_barco_iii": {
+      "frames": 72,
+      "meanMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 16.8,
+      "over50ms": 0,
+      "fps": 60,
+      "duracionS": 1.2
+    }
+  },
+  "results": [
+    {
+      "name": "El Barco I — Piedemonte tucumano: la cámara encuadra la región (foco, 11.6× la vista general), sin anillo, en el mismo SVG, con la base de Natural Earth debajo",
+      "pass": true,
+      "detail": "{\"frame\":\"focus\",\"zoom\":11.584,\"svgs\":1,\"sameNode\":true,\"land\":163340}"
+    },
+    {
+      "name": "s03: ficha de región «Piedemonte tucumano» (1550 · región documentada · sin límites medidos) y rótulo del lugar en el HUD",
+      "pass": true,
+      "detail": "Piedemonte tucumano1550 · región documentada · sin límites medidos | ◎El Barco I — Piedemonte tucumano. Encuadre regional del piedemonte del sur de Tucumán: valle de Gualán y entorno de Mon"
+    },
+    {
+      "name": "s03: sin rutas, flechas, polígonos, anillos ni pines históricos: solo referencias de hoy rotuladas «actual» y fichas de texto",
+      "pass": true,
+      "detail": "4 referencias"
+    },
+    {
+      "name": "s03: las referencias de hoy están donde corresponde (orden norte → sur: San Miguel de Tucumán > Monteros > Ibatín (yacimiento actual) > Concepción)",
+      "pass": true,
+      "detail": "[338.1799621582031,428.9652404785156,444.14013671875,477.6858825683594]"
+    },
+    {
+      "name": "s03: leyenda separa «región documentada» y «referencia actual (no es el sitio histórico)»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s03: las fichas y referencias no pisan controles, leyenda, texto de la escena ni cronología",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "s03: no se resalta ningún río",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "El Barco II — Valle Calchaquí: la cámara encuadra la región (foco, 13.1× la vista general), sin anillo, en el mismo SVG, con la base de Natural Earth debajo",
+      "pass": true,
+      "detail": "{\"frame\":\"focus\",\"zoom\":13.1,\"svgs\":1,\"sameNode\":true,\"land\":163340}"
+    },
+    {
+      "name": "qc-barco-ii: ficha de región «Valle Calchaquí» (1551 · región documentada · sin límites medidos) y rótulo del lugar en el HUD",
+      "pass": true,
+      "detail": "Valle Calchaquí1551 · región documentada · sin límites medidos | ◎El Barco II — Valle Calchaquí. Encuadre regional del valle Calchaquí (Salta): valle de Quiriquiri y corredor entre San "
+    },
+    {
+      "name": "qc-barco-ii: sin rutas, flechas, polígonos, anillos ni pines históricos: solo referencias de hoy rotuladas «actual» y fichas de texto",
+      "pass": true,
+      "detail": "3 referencias"
+    },
+    {
+      "name": "qc-barco-ii: las referencias de hoy están donde corresponde (orden norte → sur: Angastaco > San Carlos > Cafayate)",
+      "pass": true,
+      "detail": "[318.3817443847656,378.349365234375,433.3544006347656]"
+    },
+    {
+      "name": "qc-barco-ii: leyenda separa «región documentada» y «referencia actual (no es el sitio histórico)»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-barco-ii: las fichas y referencias no pisan controles, leyenda, texto de la escena ni cronología",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-barco-ii: no se resalta ningún río",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "El Barco III — Entorno del río Dulce: la cámara encuadra la región (foco, 13.2× la vista general), sin anillo, en el mismo SVG, con la base de Natural Earth debajo",
+      "pass": true,
+      "detail": "{\"frame\":\"focus\",\"zoom\":13.204,\"svgs\":1,\"sameNode\":true,\"land\":163340}"
+    },
+    {
+      "name": "qc-barco-iii: ficha de región «Entorno del río Dulce» (1552 · región documentada · sin límites medidos) y rótulo del lugar en el HUD",
+      "pass": true,
+      "detail": "Entorno del río Dulce1552 · región documentada · sin límites medidos | ◎El Barco III — Entorno del río Dulce. Encuadre regional de la cuenca del río Dulce, en el entorno de Santiago del Ester"
+    },
+    {
+      "name": "qc-barco-iii: sin rutas, flechas, polígonos, anillos ni pines históricos: solo referencias de hoy rotuladas «actual» y fichas de texto",
+      "pass": true,
+      "detail": "3 referencias"
+    },
+    {
+      "name": "qc-barco-iii: las referencias de hoy están donde corresponde (orden norte → sur: Termas de Río Hondo > La Banda > Santiago del Estero)",
+      "pass": true,
+      "detail": "[350.93768310546875,420.4638977050781,437.8263244628906]"
+    },
+    {
+      "name": "qc-barco-iii: leyenda separa «región documentada» y «referencia actual (no es el sitio histórico)»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-barco-iii: las fichas y referencias no pisan controles, leyenda, texto de la escena ni cronología",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-barco-iii: el cauce del Dulce se resalta como «cauce actual» (discontinuo) y solo en las escenas del Dulce",
+      "pass": true,
+      "detail": "Río Dulce · cauce actual"
+    },
+    {
+      "name": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento: la cámara encuadra la región (foco, 20.8× la vista general), sin anillo, en el mismo SVG, con la base de Natural Earth debajo",
+      "pass": true,
+      "detail": "{\"frame\":\"focus\",\"zoom\":20.773,\"svgs\":1,\"sameNode\":true,\"land\":163340}"
+    },
+    {
+      "name": "qc-santiago: ficha de región «Santiago del Estero y el río Dulce» (1553 · región documentada · sin límites medidos) y rótulo del lugar en el HUD",
+      "pass": true,
+      "detail": "Santiago del Estero y el río Dulce1553 · región documentada · sin límites medidos | ◎Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento. Encuadre regional del entorno de la ac"
+    },
+    {
+      "name": "qc-santiago: sin rutas, flechas, polígonos, anillos ni pines históricos: solo referencias de hoy rotuladas «actual» y fichas de texto",
+      "pass": true,
+      "detail": "2 referencias"
+    },
+    {
+      "name": "qc-santiago: las referencias de hoy están donde corresponde (orden norte → sur: La Banda > Plaza Libertad)",
+      "pass": true,
+      "detail": "[392.446044921875,419.7509460449219]"
+    },
+    {
+      "name": "qc-santiago: leyenda separa «región documentada» y «referencia actual (no es el sitio histórico)»",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-santiago: las fichas y referencias no pisan controles, leyenda, texto de la escena ni cronología",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "qc-santiago: el cauce del Dulce se resalta como «cauce actual» (discontinuo) y solo en las escenas del Dulce",
+      "pass": true,
+      "detail": "Río Dulce · cauce actual"
+    },
+    {
+      "name": "las cuatro regiones tienen encuadres propios (zoom y posición de las referencias distintos), siempre en el mismo mapa",
+      "pass": true,
+      "detail": "11.58 · 13.10 · 13.20 · 20.77"
+    },
+    {
+      "name": "consola sin errores tras recorrer los cuatro estados",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "La Banda aparece en el estado III y en Santiago pero en otra posición de pantalla: la cámara se movió sobre el mismo mapa (no son dos mapas)",
+      "pass": true,
+      "detail": "885,420 → 849,392 · zoom 13.2 → 20.8"
+    },
+    {
+      "name": "en el estado I se ven, tenues, las fichas de los estados II, III y Santiago dentro del mismo mapa (continuidad sin rutas)",
+      "pass": true,
+      "detail": "Piedemonte tucumano1550 · región documentada · sin límites medidos | El Barco II · 1551 | El Barco III · 1552 | Santiago del Estero · 1553"
+    },
+    {
+      "name": "el paso del Barco I al II es un VUELO continuo de la cámara (el zoom baja y sube a lo largo del vuelo), no un salto ni una ruta: la base y las fichas siguen dibujadas todo el tiempo",
+      "pass": true,
+      "detail": "13 muestras en vuelo · zoom 11.6 → mín. 11.0 → 13.1"
+    },
+    {
+      "name": "movimiento reducido: la cámara salta de región (nunca vuela)",
+      "pass": true,
+      "detail": "framed"
+    },
+    {
+      "name": "zoom y arrastre manual: la cámara queda libre, la base y la ficha siguen dibujadas y «Volver al encuadre» se habilita",
+      "pass": true,
+      "detail": "zoom 13.2 → 160.0"
+    },
+    {
+      "name": "«Volver al encuadre» restaura exactamente el encuadre histórico (mismo zoom y misma posición de las referencias)",
+      "pass": true,
+      "detail": "zoom 13.204 (13.204) · Δ 0.00 px"
+    },
+    {
+      "name": "«Vista general» muestra Sudamérica y la Argentina con la base de Natural Earth; luego se vuelve al encuadre",
+      "pass": true,
+      "detail": "zoom 0.85"
+    },
+    {
+      "name": "tras la vista general se restaura otra vez el encuadre de la región",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "navegación guiada (siguiente/anterior) y cronología (regla temporal) llevan la cámara de región en región y sincronizan el HUD y la URL",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "selección manual del acontecimiento del estado: la cámara permanece en la región y el HUD pasa a «acontecimiento en foco»",
+      "pass": true,
+      "detail": "{\"focus\":\"event\",\"frame\":\"focus\",\"tag\":\"true\"}"
+    },
+    {
+      "name": "interacciones: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Barco I: el cajón lista 3 hipótesis, 4 referencias de hoy aparte, fuentes enlazadas, licencias y lo pendiente; avisa que el encuadre es una ayuda de navegación",
+      "pass": true,
+      "detail": "3 hipótesis · 4 referencias · 11 citas"
+    },
+    {
+      "name": "7F-B: la cita del Barco lleva a su ficha y conserva el enlace público",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe Barco I con el cajón de fuentes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: sin scroll horizontal, controles dentro de pantalla, enlace a fuentes, ficha y referencias dibujadas dentro de pantalla",
+      "pass": true,
+      "detail": "{\"hscroll\":false,\"ctlInside\":true,\"tag\":true,\"marks\":3,\"link\":true,\"legendRows\":2}"
+    },
+    {
+      "name": "móvil 390×844: las fichas y referencias no quedan bajo controles ni texto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: la secuencia cambia de región con el mismo mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe Barco móvil con fichas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 390×844: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640: sin scroll horizontal, controles dentro de pantalla, enlace a fuentes (la zona libre del mapa es mínima: la ficha y los rótulos se omiten antes que pisar el texto)",
+      "pass": true,
+      "detail": "{\"hscroll\":false,\"ctlInside\":true,\"tag\":false,\"marks\":0,\"link\":true,\"legendRows\":2}"
+    },
+    {
+      "name": "móvil 320×640: las fichas y referencias no quedan bajo controles ni texto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640: la secuencia cambia de región con el mismo mapa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil 320×640: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fluidez al acercar y arrastrar sobre el Barco III (render por software): media a lo sumo 4 ms mayor que en una escena sin fichas y menos del 12 % de fotogramas largos",
+      "pass": false,
+      "detail": "media 40.5 vs 36.8 ms · p95 283.3 vs 233.3 ms · largos 36/388"
+    },
+    {
+      "name": "rendimiento: consola sin errores",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "móvil con CPU ×4: zoom con botones y restauración del encuadre con p95 ≤ 50 ms",
+      "pass": true,
+      "detail": "{\"frames\":72,\"meanMs\":16.7,\"p95Ms\":16.8,\"maxMs\":16.8,\"over50ms\":0,\"fps\":60,\"duracionS\":1.2}"
+    },
+    {
+      "name": "pública con la escena del Barco II aprobada y SIN aprobar su lugar: «publish build» genera la compilación y pasa el inspector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "pública sin lugar aprobado: no viaja catálogo ni encuadre regional, el mapa queda en la vista general y no hay rastro del Barco II geográfico",
+      "pass": true,
+      "detail": "{\"frame\":\"overview\",\"noPlaces\":true}"
+    },
+    {
+      "name": "el registro real de aprobaciones no se modificó (sigue vacío)",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

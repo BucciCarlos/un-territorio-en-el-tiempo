@@ -96,8 +96,11 @@ try {
   ok('Escape cierra la explicación del esquema', await p.evaluate(() => document.querySelector('[data-testid=provisional-badge]').getAttribute('aria-expanded') === 'false'));
   ok('teclado: se llega a la ficha de evidencia documentada (Aguadita) y se abre al enfocar', await tabTo(p, 'button[data-testid^="evidence-"]') && await p.evaluate(() => document.activeElement.getAttribute('aria-expanded') === 'true'));
   const card = await p.evaluate(() => document.querySelector('[data-testid=evidence-card]')?.textContent ?? '');
-  ok('ficha de evidencia: nombre, región, período, precisión, descripción, reserva y fuente enlazada', /Aguadita/.test(card) && /Región/.test(card) && /Período/.test(card) && /Precisión/.test(card) && /Reserva metodológica/.test(card) && /Fuente:/.test(card) && /La fuente no atribuye una identidad/.test(card) && await p.evaluate(() => !!document.querySelector('[data-testid=evidence-card] a[href^="https://zenodo.org"]')));
+  ok('ficha de evidencia: nombre, región, período, precisión, descripción, reserva y fuente enlazada', /Aguadita/.test(card) && /Región/.test(card) && /Período/.test(card) && /Precisión/.test(card) && /Reserva metodológica/.test(card) && /Fuente:/.test(card) && /La fuente no atribuye una identidad/.test(card) && await p.evaluate(() => !!document.querySelector('[data-testid=evidence-card] [data-code="ARQ-011"]')));
   ok('ficha de evidencia: declara que no se ubica en el mapa y no inventa pueblo ni coordenadas', /Sin ubicación en el mapa/.test(card) && !/-?\d{2}\.\d{3,}/.test(card) && !/diaguita|calchaqu/i.test(card.split('Fuente:')[0].replace(/valle Calchaquí central/i, '')));
+  await p.click('[data-testid=evidence-card] [data-code="ARQ-011"]');await p.waitForSelector('.bib-library');
+  ok('7F-B: evidencia de Aguadita abre su ficha exacta con el enlace Zenodo',await p.$eval('#fuente-ARQ-011',e=>e.dataset.highlighted==='true'&&!!e.querySelector('a[href="https://zenodo.org/records/13285470"]')));
+  await p.click('.bib-library .bib-close');
   await shot(p, '03-ficha-evidencia');
   await p.keyboard.press('Escape'); await sleep(100);
 

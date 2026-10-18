@@ -178,7 +178,10 @@ describe('6Q-D · fichas de evidencia indígena: solo lo documentado, sin ubicac
     expect(chip).toHaveAttribute('aria-expanded', 'true');
     const card = screen.getByTestId('evidence-card');
     expect(card).toHaveTextContent(/La fuente no atribuye una identidad étnica/);
-    expect(within(card).getByRole('link', { name: /Sprovieri y D\. Rampa/ })).toHaveAttribute('href', 'https://zenodo.org/records/13285470');
+    await user.click(within(card).getByRole('button', { name: /ARQ-011/ }));
+    const library = await screen.findByRole('dialog', { name: 'Fuentes y metodología' });
+    expect(library.querySelector('#fuente-ARQ-011 a[href="https://zenodo.org/records/13285470"]')).not.toBeNull();
+    await user.click(within(library).getByRole('button', { name: 'Volver al mapa' }));
     expect(container.querySelector('[data-testid^="settlement-"]')).toBeNull(); // la evidencia no agrega marcadores
     await user.keyboard('{Escape}');
     expect(chip).toHaveAttribute('aria-expanded', 'false');
@@ -360,7 +363,7 @@ describe('6Q-D · jerarquía del relato, censos y una sola instancia cartográfi
 
   it('el código nuevo no importa nada del paquete de investigación ni de data/ y no agrega dependencias', () => {
     const info = readFileSync(resolve(ROOT, 'src/story/IndigenousInfo.tsx'), 'utf8');
-    expect([...info.matchAll(/from '([^']+)'/g)].map((m) => m[1]).every((from) => /^(react|\.\.\/domain\/|\.\/)/.test(from!))).toBe(true); // solo tipos de dominio y componentes propios
+    expect([...info.matchAll(/from '([^']+)'/g)].map((m) => m[1]).every((from) => /^(react|\.\.\/domain\/|\.\/)/.test(from!) || from === '../bibliography/Bibliography')).toBe(true); // solo tipos de dominio y componentes propios
     const pkg = JSON.parse(readFileSync(resolve(ROOT, 'package.json'), 'utf8'));
     expect(Object.keys(pkg.dependencies).sort()).toEqual(['@fontsource/cormorant-garamond', 'd3-geo', 'd3-selection', 'd3-zoom', 'react', 'react-dom']);
   });

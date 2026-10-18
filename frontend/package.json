@@ -48,7 +48,8 @@
     "e2e:fase7b2": "node scripts/e2e-fase7b2.mjs",
     "e2e:cronologia": "node scripts/e2e-cronologia.mjs",
     "integracion:check": "node scripts/check-integration-7-i1.mjs",
-    "e2e:integracion": "node scripts/e2e-integracion-7-i1.mjs"
+    "e2e:integracion": "node scripts/e2e-integracion-7-i1.mjs",
+    "e2e:fase7fb": "node scripts/e2e-fase7fb.mjs"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

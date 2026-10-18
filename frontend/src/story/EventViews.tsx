@@ -1,4 +1,5 @@
 import { HistoricalEvidence } from './HistoricalEvidence';
+import { Citation, useBibliography } from '../bibliography/Bibliography';
 import type { ChipCorrection } from '../domain/narrativeCorrections';
 import { useBuildKind } from './buildMode';
 import type { EventRecord, EventSourceRef, EventState, NarrativeEventsPackage, SourceEntry, SymbolRecord } from '../domain/narrativeEvents';
@@ -27,7 +28,19 @@ const PKG_LABEL: Record<string, string> = { '5D': 'Paquete editorial 5D', '6C': 
  * bloques grandes en el relato: van agrupadas al final (ver `EventNotes`).
  */
 export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; catalog: Record<string, SourceEntry>; testid?: string }) {
+  const bibliography = useBibliography();
   if (refs.length === 0) return <p className="muted refs__empty">Sin fuentes registradas en el paquete.</p>;
+  if (bibliography) return <ol className="refs" data-testid={testid}>{refs.map(r => {
+    const s = catalog[r.ref];
+    return <li key={r.ref} className="refs__item" data-source-ref={r.ref}><Citation alias={r.ref} locators={r.locators} />
+      {r.locators.length > 0 && <span className="refs__notes"> Localizador: {r.locators.join(' · ')}</span>}
+      {(r.lectura || s?.lectura) && <span className="refs__notes"> Lectura: {String(r.lectura ?? s?.lectura).replace(/_/g, ' ')}</span>}
+      {s?.licencia && <span className="refs__notes"> Licencia / derechos: {s.licencia}</span>}
+      {s?.cautela && <span className="refs__notes"> {s.cautela}</span>}
+      {s?.malformed && <span className="refs__warn"> La ficha de esta fuente tiene campos desalineados en el paquete de origen; solo se conserva su identificador. No se interpreta.</span>}
+      {(!s || s.missing) && <span className="refs__warn"> Sin ficha de fuente en el catálogo del paquete.</span>}
+    </li>;
+  })}</ol>;
   return (
     <ol className="refs" data-testid={testid}>
       {refs.map((r) => {

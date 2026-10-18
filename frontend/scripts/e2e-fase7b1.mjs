@@ -230,9 +230,15 @@ try {
   await sleep(250);
   const dr = await p.evaluate(() => {
     const n = document.querySelector('[data-testid=notes-place]');
-    return { text: n.textContent, hyps: n.querySelectorAll('[data-testid^=place-hypothesis-]').length, refs: n.querySelectorAll('[data-testid^=place-reference-]').length, links: [...n.querySelectorAll('a[href]')].map((a) => a.href), pending: n.querySelectorAll('[data-testid=notes-place-pending] li').length, aid: document.querySelector('[data-testid=notes-place-aid]')?.textContent ?? '' };
+    return { text: n.textContent, hyps: n.querySelectorAll('[data-testid^=place-hypothesis-]').length, refs: n.querySelectorAll('[data-testid^=place-reference-]').length, codes: [...n.querySelectorAll('[data-citation][data-code]')].map(e => e.dataset.code), pending: n.querySelectorAll('[data-testid=notes-place-pending] li').length, aid: document.querySelector('[data-testid=notes-place-aid]')?.textContent ?? '' };
   });
-  ok('Barco I: el cajón lista 3 hipótesis, 4 referencias de hoy aparte, fuentes enlazadas, licencias y lo pendiente; avisa que el encuadre es una ayuda de navegación', dr.hyps === 3 && dr.refs === 4 && dr.links.some((l) => /wikipedia|edisalta/.test(l)) && /Licencia/.test(dr.text) && dr.pending >= 1 && /ayuda de navegación: no es un perímetro histórico medido/.test(dr.aid) && /no se coloca ningún marcador de 1550 sobre Ibatín/.test(dr.text), `${dr.hyps} hipótesis · ${dr.refs} referencias · ${dr.links.length} enlaces`);
+  ok('Barco I: el cajón lista 3 hipótesis, 4 referencias de hoy aparte, fuentes enlazadas, licencias y lo pendiente; avisa que el encuadre es una ayuda de navegación', dr.hyps === 3 && dr.refs === 4 && dr.codes.length > 0 && /Licencia/.test(dr.text) && dr.pending >= 1 && /ayuda de navegación: no es un perímetro histórico medido/.test(dr.aid) && /no se coloca ningún marcador de 1550 sobre Ibatín/.test(dr.text), `${dr.hyps} hipótesis · ${dr.refs} referencias · ${dr.codes.length} citas`);
+  const sourceSelector = '[data-testid=notes-place] [data-citation="lugares:wikipedia-el-barco"]';
+  await p.$eval(sourceSelector, e => { const d=e.closest('details'); if(d)d.open=true; e.scrollIntoView({block:'center'}); });
+  const sourceCode=await p.$eval(sourceSelector,e=>e.dataset.code);
+  await p.click(sourceSelector);await p.waitForSelector('.bib-library');
+  ok('7F-B: la cita del Barco lleva a su ficha y conserva el enlace público',await p.$eval(`[id="fuente-${sourceCode}"]`,e=>e.dataset.highlighted==='true'&&[...e.querySelectorAll('a')].some(a=>/wikipedia/.test(a.href))));
+  await p.click('.bib-library .bib-close');
   await shot(p, '07-cajon-fuentes-barco-i');
   await axe(p, 'Barco I con el cajón de fuentes');
   await p.close();

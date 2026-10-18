@@ -26,6 +26,7 @@ import { frameForSites, indigenousPlaces, sitePoint, sitesForScene } from '../do
 import type { SiteMarker } from './sitesLayout';
 import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
+import { BibliographyProvider, BibliographyAccess } from '../bibliography/Bibliography';
 import type { Insets } from './camera';
 import { validateGeoBase, type GeoBase } from '../domain/geoBase';
 import { placeForScene, placeGlyphs, placeTags } from '../domain/places';
@@ -104,7 +105,8 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const selection = temporal.selection;
   useEffect(() => {
     // Canonicaliza también enlaces antiguos o un corte inexistente al cargar/recargar.
-    const canonical = entryHash(temporal.selection);
+    const source = new URLSearchParams(window.location.hash.slice(1)).get('fuente');
+    const canonical = entryHash(temporal.selection) + (source ? `${entryHash(temporal.selection) ? '&' : '#'}fuente=${encodeURIComponent(source)}` : '');
     if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical || window.location.pathname + window.location.search);
     // Sólo inicial: los cambios posteriores pertenecen a navigate/popstate.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -116,12 +118,13 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const index = scene?.index ?? -1;
   const activeIndex = entries.findIndex((e) => e.id === selection?.id || (e.kind === 'scene' && e.sceneId === selectedSceneId));
   const focusKey = selection?.kind === 'event' ? selection.eventId : null;
-  const navigate = useCallback((entry: TimelineEntry | null, push = true) => {
+  const navigate = useCallback((entry: TimelineEntry | null, push = true, preserveSource = false) => {
     if (entry?.publication.status === 'excluded' && entry.kind === 'scene') {
       if (__BUILD_MODE__ === 'public') return;
       dispatch({ type: 'inspect-excluded-scene', entry });
     } else dispatch(entry ? { type: 'select', entry } : { type: 'cover' });
-    const want = entryHash(entry);
+    const source = preserveSource ? new URLSearchParams(window.location.hash.slice(1)).get('fuente') : null;
+    const want = entryHash(entry) + (source ? `${entryHash(entry) ? '&' : '#'}fuente=${encodeURIComponent(source)}` : '');
     if (window.location.hash !== want) window.history[push ? 'pushState' : 'replaceState'](null, '', want || window.location.pathname + window.location.search);
   }, []);
   const setFocusKey = useCallback((key: string | null) => {
@@ -273,7 +276,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const usesPoints = frame.kind === 'point';
 
   useEffect(() => {
-    const on = () => navigate(resolveTemporalHash(window.location.hash, entries, scenes), false);
+    const on = () => navigate(resolveTemporalHash(window.location.hash, entries, scenes), false, true);
     window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
   }, [entries, scenes, navigate]);
@@ -438,6 +441,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   ) : null;
 
   return (
+    <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
     <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
@@ -488,6 +492,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
             Malvinas
           </button>
           {!wide && championsSwitch}
+          <BibliographyAccess />
           <button type="button" className="sx-btn sx-btn--ghost sx-top__census" onClick={onOpenCensos} data-testid="census-switch">
             <span className="sx-long">Explorar divisiones censales</span>
             <span className="sx-short">Censos</span>
@@ -626,5 +631,6 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
       </main>
     </div>
     </BuildKindContext.Provider>
+    </BibliographyProvider>
   );
 }

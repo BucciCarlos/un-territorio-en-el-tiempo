@@ -372,8 +372,21 @@ describe('7B-1 · se distingue el lugar histórico del de hoy y se pueden consul
         expect(li.textContent).toContain(r.precision);
       }
       expect(screen.getByTestId('notes-place').textContent).toMatch(/Referencias de hoy \(orientan; no son el sitio histórico\)/);
-      // fuentes enlazadas a la fuente pública cuando existe
-      expect(notes.querySelectorAll('a[href^="https://"]').length).toBeGreaterThan(0);
+      // 7F-B: el código abre la ficha; el enlace externo vive en la biblioteca.
+      const code = notes.querySelector<HTMLButtonElement>('[data-citation][data-code]')!;
+      expect(code).not.toBeNull();
+      await user.click(code);
+      const library = await screen.findByRole('dialog', { name: 'Fuentes y metodología' });
+      const sceneCodes = new Set([...notes.querySelectorAll<HTMLButtonElement>('[data-citation][data-code]')].map(citation=>citation.dataset.code));
+      const links=[];
+      for(const sourceCode of sceneCodes) {
+        const entry=library.querySelector(`[id="fuente-${sourceCode}"]`)!;
+        expect(entry).not.toBeNull();
+        links.push(...entry.querySelectorAll('a[href^="https://"]'));
+      }
+      expect(library.querySelector(`[id="fuente-${code.dataset.code}"]`)).toHaveAttribute('data-highlighted','true');
+      expect(links.length).toBeGreaterThan(0);
+      await user.click(within(library).getByRole('button', { name: 'Volver al mapa' }));
       // lo pendiente de verificar se muestra en la vista de revisión
       expect(screen.getByTestId('notes-place-pending').querySelectorAll('li').length).toBeGreaterThan(0);
       expect(notes.textContent).toMatch(/en revisión local, sin aprobar/);

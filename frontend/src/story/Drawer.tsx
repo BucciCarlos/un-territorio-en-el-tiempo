@@ -4,6 +4,7 @@ import type { AtlasData } from '../domain/types';
 import type { PanelTab } from '../state/atlasReducer';
 import { HistoryPanel } from '../components/HistoryPanel';
 import { SourceList } from '../components/SourceList';
+import { Citation } from '../bibliography/Bibliography';
 import { censusByLayer } from '../state/selectors';
 import { REFERENCE_LAYER_ID, type HistoryStop } from '../history/model';
 import type { Scene, SceneEvent } from './scenes';
@@ -208,10 +209,10 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
         <section data-testid="notes-geobase" aria-label="Base geográfica física">
           <h3>Base geográfica física (orientación)</h3>
           <p>{geoBase.warning}</p>
-          <p className="muted"><strong>Licencia:</strong> <a href={geoBase.licencia.url} target="_blank" rel="noreferrer noopener">{geoBase.licencia.nombre}</a>. {geoBase.atribucion}</p>
+          <p className="muted"><strong>Licencia:</strong> {geoBase.licencia.nombre}. {geoBase.atribucion}</p>
           <ul className="warning-list" data-testid="notes-geobase-sources">
             {geoBase.fuentes.map((f) => (
-              <li key={f.id}><strong>{f.capa}:</strong> <a href={f.urlFicha} target="_blank" rel="noreferrer noopener">{f.id}</a> (Natural Earth v. {f.versionNaturalEarth}). {f.uso} <em>{f.cautela}</em></li>
+              <li key={f.id}><strong>{f.capa}:</strong> <Citation alias={`naturalearth:${f.id}`} locators={[f.capa]} /> (Natural Earth v. {f.versionNaturalEarth}). {f.uso} <em>{f.cautela}</em></li>
             ))}
           </ul>
         </section>
@@ -274,8 +275,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
       {cut && (
         <p className="source__attr" data-testid="notes-attribution">
           <strong>Contorno y límites provinciales:</strong> {cut.licencia.atribucion}{' '}
-          <a href={cut.fuente.url} rel="noreferrer noopener" target="_blank">Fuente original</a> ·{' '}
-          <a href={cut.licencia.url} rel="noreferrer noopener" target="_blank">{cut.licencia.nombre}</a>. Las geometrías se simplificaron, recortaron y fundieron en un solo contorno
+          <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre}. Las geometrías se simplificaron, recortaron y fundieron en un solo contorno
           para la web, y los límites provinciales se derivaron de las unidades de 2010 (cambios respecto del original).
         </p>
       )}
@@ -305,6 +305,7 @@ function frameDetails(scene: Scene, geo: NarrativeGeoPackage) {
             <p className="source__note"><strong>Clase:</strong> {p.clase.replace(/_/g, ' ')} · <strong>precisión:</strong> {p.precision.replace(/_/g, ' ')} · <strong>confianza:</strong> {p.confianza}{p.errorMetros === null ? ' · error no certificado por la fuente' : ` · error ≈ ${p.errorMetros} m`}</p>
             <p className="source__note"><strong>Método:</strong> {p.metodo.replace(/_/g, ' ')}. {p.justificacion}</p>
             <p className="source__attr"><strong>Atribución ({p.licencia}):</strong> {p.atribucion}</p>
+            <Citation alias={`6I:${p.fuenteCoordenadas}@${p.id}`} locators={[p.metodo, p.precision]} />
           </li>
         );
       })}
@@ -347,7 +348,7 @@ function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
         const s = pkg.sources[r.ref];
         return s ? (
           <li key={r.ref} className="source">
-            <p className="source__title">{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener">{s.cita}</a> : s.cita}</p>
+            <p className="source__title"><Citation alias={`lugares:${r.ref}`} locators={[r.aporta]} /></p>
             <p className="source__note"><strong>Aporta:</strong> {r.aporta}. <strong>Licencia:</strong> {s.licencia}.{s.nota ? ` ${s.nota}` : ''}</p>
           </li>
         ) : null;

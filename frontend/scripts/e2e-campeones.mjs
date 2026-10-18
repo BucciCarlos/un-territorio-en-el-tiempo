@@ -182,14 +182,20 @@ const hier = await page.evaluate(() => {
     const kids = [...a.children];
     const notes = a.querySelector('.notes');
     const sum = a.querySelector('[data-testid=record-summary]');
-    return { year: a.dataset.championYear, first: kids[0].tagName, last: kids.at(-1).tagName, order: !!(sum.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING), refsInNotes: [...a.querySelectorAll('[data-source-ref]')].every((n) => notes.contains(n)), nrefs: a.querySelectorAll('[data-source-ref]').length, fs: parseFloat(getComputedStyle(notes).fontSize), bodyFs: parseFloat(getComputedStyle(sum).fontSize), noteH: Math.round(notes.getBoundingClientRect().height), articleH: Math.round(a.getBoundingClientRect().height), links: [...a.querySelectorAll('.refs a')].map((l) => ({ href: l.getAttribute('href'), t: l.textContent.trim().length })) };
+    return { year: a.dataset.championYear, first: kids[0].tagName, last: kids.at(-1).tagName, order: !!(sum.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING), refsInNotes: [...a.querySelectorAll('[data-source-ref]')].every((n) => notes.contains(n)), nrefs: a.querySelectorAll('[data-source-ref]').length, fs: parseFloat(getComputedStyle(notes).fontSize), bodyFs: parseFloat(getComputedStyle(sum).fontSize), noteH: Math.round(notes.getBoundingClientRect().height), articleH: Math.round(a.getBoundingClientRect().height), codes: [...a.querySelectorAll('.refs [data-citation][data-code]')].map(e=>e.dataset.code) };
   });
 });
 ok('cada campeonato: año y título → relato → fuentes y notas al final; el bloque de fuentes es chico y agrupado (no intercalado)', hier.length === 3 && hier.every((h) => h.first === 'H3' && h.last === 'FOOTER' && h.order && h.refsInNotes && h.nrefs >= 1 && h.fs < h.bodyFs - 2 && h.noteH < h.articleH * 0.6), JSON.stringify(hier.map((h) => ({ y: h.year, fs: h.fs, bodyFs: h.bodyFs, noteH: h.noteH, articleH: h.articleH }))));
-ok('fuentes verificables: enlaces con URL y texto descriptivo', hier.every((h) => h.links.length >= 1 && h.links.every((l) => /^https?:/.test(l.href) && l.t > 8)), JSON.stringify(hier.map((h) => h.links.length)));
-await page.evaluate(() => document.querySelector('.refs a').focus());
-const linkFocus = await page.evaluate(() => ({ tag: document.activeElement.tagName, outline: getComputedStyle(document.activeElement).outlineStyle }));
-ok('enlaces de fuentes alcanzables por teclado con foco visible', linkFocus.tag === 'A' && linkFocus.outline !== 'none', JSON.stringify(linkFocus));
+ok('fuentes verificables: códigos bibliográficos estables y descriptivos', hier.every(h=>h.codes.length>=1&&h.codes.every(c=>/^[A-Z]{3}-\d{3}$/.test(c))), JSON.stringify(hier.map(h=>h.codes)));
+await page.click('.champ-article .refs .bib-code');await page.waitForSelector('.bib-library');
+const bibliographicCodes=[...new Set(hier.flatMap(h=>h.codes))];
+const verified=await page.evaluate(codes=>codes.every(code=>{const e=document.getElementById('fuente-'+code);return e&&[...e.querySelectorAll('a')].some(a=>/^https?:/.test(a.href)&&a.rel.includes('noopener'))&&/Licencia y condiciones/.test(e.textContent);}),bibliographicCodes);
+ok('los códigos de Campeones conservan enlace, licencia y ficha completa en la biblioteca',verified);
+await page.click('.bib-library .bib-close');
+await page.evaluate(() => document.querySelector('.refs .bib-code').focus());
+await page.keyboard.press('Tab'); // Navegación de teclado real: el foco programático tras un clic no exige :focus-visible.
+const linkFocus = await page.evaluate(() => ({ tag: document.activeElement.tagName, citation: document.activeElement.matches('.bib-code'), keyboard: document.activeElement.matches(':focus-visible'), outline: getComputedStyle(document.activeElement).outlineStyle }));
+ok('enlaces de fuentes alcanzables por teclado con foco visible', linkFocus.tag === 'BUTTON' && linkFocus.citation && linkFocus.keyboard && linkFocus.outline !== 'none', JSON.stringify(linkFocus));
 await axe(page, 'escritorio, estrellas y panel de lectura');
 await shot(page, '04-campeones-lectura-fuentes-al-final');
 // ficha general: fuentes al final

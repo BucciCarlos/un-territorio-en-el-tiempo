@@ -1,0 +1,27 @@
+.bib-access { min-height:44px; font-size:.76rem; white-space:nowrap; }
+.bib-access-short { display:none; }
+.bib-citation { display:inline; }
+.bib-code { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:4px 7px; border:0; background:transparent; color:inherit; font:600 .78rem var(--font-mono); text-decoration:underline; text-underline-offset:3px; cursor:pointer; vertical-align:middle; }
+.bib-code:focus-visible { outline:3px solid var(--focus); outline-offset:2px; border-radius:3px; }
+.bib-tooltip { max-height:calc(100dvh - 24px); overflow:hidden; position:fixed; z-index:1200; display:grid; gap:7px; padding:12px 14px; border:1px solid #b9ae94; border-radius:6px; background:#fbf7ec; color:#1c2a33; box-shadow:0 8px 28px #050b1540; font:400 .8rem/1.5 var(--font-ui); pointer-events:none; overflow-wrap:anywhere; }
+.bib-tooltip strong { font-size:.83rem; }.bib-tooltip span:last-child { color:#46555e; }
+.bib-overlay { position:fixed; inset:0; z-index:1300; display:flex; justify-content:center; align-items:stretch; padding:24px; background:#050b15b8; color:#1c2a33; font:400 .9rem/1.55 var(--font-ui); }
+.bib-library { width:min(1180px,100%); min-width:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; background:#efe8d6; border:1px solid #b9ae94; border-radius:8px; padding:24px; box-shadow:0 12px 64px #0007; }
+.bib-header { display:flex; gap:18px; justify-content:space-between; align-items:flex-start; border-bottom:1px solid #b9ae94; padding-bottom:16px; }
+.bib-header h1 { margin:0; font:600 2.1rem/1.1 var(--font-display); }.bib-eyebrow { margin:0 0 8px; font-size:.7rem; text-transform:uppercase; letter-spacing:.12em; }
+.bib-close,.bib-primary { flex-shrink:0; min-height:44px; padding:9px 13px; border:1px solid #46555e; border-radius:4px; color:#1c2a33; background:#fbf7ec; font:600 .8rem var(--font-ui); cursor:pointer; }
+.bib-primary { background:#1f4e68; color:white; }.bib-library :focus-visible,.bib-preview :focus-visible { outline:3px solid #b3350f; outline-offset:3px; }
+.bib-method { max-width:90ch; color:#46555e; }.bib-tools { display:grid; grid-template-columns:2fr 1fr; gap:18px; margin:20px 0 12px; }.bib-tools label { display:grid; gap:6px; font-size:.8rem; font-weight:600; }
+.bib-tools input,.bib-tools select { width:100%; min-width:0; min-height:44px; padding:9px; border:1px solid #82785f; border-radius:4px; background:#fbf7ec; color:#1c2a33; font:inherit; }
+.bib-count { font-size:.8rem; }.bib-column-head,.bib-entry { display:grid; grid-template-columns:100px minmax(0,1fr) 150px; gap:20px; }.bib-column-head { font-size:.75rem; text-transform:uppercase; padding:12px 16px; background:#e6dec8; }
+.bib-entry { padding:20px 16px; border-bottom:1px solid #b9ae94; scroll-margin:20px; overflow-wrap:anywhere; }.bib-entry[data-highlighted="true"] { background:#fbf7ec; box-shadow:inset 4px 0 #977215; }.bib-entry:focus { outline:2px solid #977215; outline-offset:-2px; }
+.bib-entry-code { font:600 .83rem var(--font-mono); }.bib-entry-code small { display:block; font:400 .7rem/1.4 var(--font-ui); margin-top:7px; }.bib-entry h2 { font:600 1.28rem/1.25 var(--font-display); margin:0 0 8px; }.bib-entry p { margin:8px 0; }.bib-entry-links { display:flex; align-items:flex-start; flex-direction:column; gap:14px; font-size:.8rem; }.bib-entry a { color:#145372; min-height:44px; display:inline-flex; align-items:center; }.bib-warnings,.bib-warning { font-size:.8rem; color:#75421f; }.bib-resource,.bib-uses { margin-top:10px; font-size:.8rem; }.bib-resource summary,.bib-uses summary { cursor:pointer; min-height:44px; padding:10px 0; }.bib-resource dt { font-weight:600; margin-top:10px; }.bib-resource dd { margin:3px 0 10px; }.bib-uses ul { padding-left:18px; }.bib-uses li { margin:8px 0; }
+.bib-overlay--preview { z-index:1400; align-items:center; padding:20px 16px 90px; }.bib-preview { width:min(440px,100%); max-height:calc(100dvh - 110px); overflow:auto; padding:20px; border-radius:8px; border:1px solid #b9ae94; background:#fbf7ec; box-shadow:0 12px 48px #0008; }.bib-preview h2 { font:600 1.5rem/1.25 var(--font-display); overflow-wrap:anywhere; }.bib-preview .bib-close { display:block; margin-left:auto; }
+@media(max-width:899px) { .bib-access-long { display:none; }.bib-access-short { display:inline; }.bib-access { padding:0 7px; }.bib-overlay { padding:10px; }.bib-library { padding:16px 12px; }.bib-header { gap:10px; flex-wrap:wrap; }.bib-header h1 { font-size:1.7rem; }.bib-tools { grid-template-columns:1fr; gap:12px; }.bib-column-head { display:none; }.bib-entry { grid-template-columns:1fr; gap:10px; padding:20px 10px; }.bib-entry-links { gap:6px; }.bib-entry-code small { display:inline; margin-left:12px; }.bib-overlay--preview { padding:16px 12px 85px; } }
+@media(prefers-reduced-motion:reduce) { .bib-library { scroll-behavior:auto; } }
+
+@media(max-width:430px) { .sx[data-wide="false"] .sx-top { gap:5px; padding:0 10px; }.sx[data-wide="false"] .sx-wordmark { min-width:0; flex:1 1 85px; font-size:.9rem; }.sx[data-wide="false"] .sx-top__census { padding:0 6px; }.bib-access { padding:0 5px; min-width:44px; font-size:.7rem; } }
+
+
+.bib-header { position:sticky; top:-24px; z-index:3; padding-top:16px; background:#efe8d6; }.bib-entry { scroll-margin-top:140px; }.bib-selected-use { padding:10px; border-left:3px solid #977215; background:#e6dec8; }
+@media(max-width:899px) { .bib-header { top:-16px; }.bib-entry { scroll-margin-top:190px; } }

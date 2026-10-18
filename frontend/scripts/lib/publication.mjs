@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { componentDependencies } from './publicationDependencies.mjs';
+import { buildBibliography, bibliographyForUnit, validateBibliography } from '../../src/bibliography/catalog.mjs';
 
 export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -302,6 +303,29 @@ export function buildInventory(review) {
     u.problems.push(...check.problems);
     u.deps.push(...check.deps);
   }
+  // 7F-B: resolver compartido. Los códigos son presentación; la aprobación sigue en
+  // las unidades originales. Toda edición de la ficha/código/localizador invalida sus usos.
+  let bibliography = null, bibliographyFailure = null;
+  try { bibliography = buildBibliography({
+    manifest: review.manifest, sources: review.json('sources.json'), editorial: review.ed,
+    narrativeEvents: review.events, narrativeGeo: review.camera, places: review.places, resources: review.resources,
+    geoBase: review.json('geo/base/base-fisica-sudamerica.json'),
+  }); } catch (error) { bibliographyFailure = String(error); }
+  const bibliographyErrors = bibliography ? validateBibliography(bibliography, 'public') : [];
+  for (const u of units) {
+    u.bibliography = bibliography ? bibliographyForUnit(bibliography, u.id) : [];
+    // Una URL relativa no elude la propiedad editorial de 7P-B: también para
+    // citas narrativas debe existir y pertenecer a una unidad aprobable.
+    for(const entry of u.bibliography) for(const variant of entry.variants) if(variant.localAsset) {
+      const owner=units.find(other=>other.componentFiles?.includes(variant.localAsset)||other.fileOf?.path===variant.localAsset);
+      if(!review.bytes.has(variant.localAsset)||!owner) u.problems.push(`Archivo bibliográfico ausente o sin unidad editorial: ${variant.alias}`);
+      else if(owner.id!==u.id&&!u.deps.includes(owner.id)) u.deps.push(owner.id);
+    }
+    if (bibliographyFailure) u.problems.push(`Catálogo bibliográfico inválido: ${bibliographyFailure}`);
+    for (const item of u.bibliography) for (const error of bibliographyErrors.filter(e => e.entry === item.id && item.uses.some(use => use.alias === e.alias))) u.problems.push(error.message);
+    // No se altera u.content ni los catálogos: compose solo emite las proyecciones autorizadas.
+    u.sha256 = hashOf({ content: u.content, bibliography: u.bibliography });
+  }
   const byId = new Map(units.map((u) => [u.id, u]));
   return { units, byId };
 }
@@ -499,6 +523,14 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
   for (const key of eventKeys) {
     const u = inventory.byId.get(`event:${key}`);
     const rec = clone(u.content.record);
+    // 7F-B: las evidencias históricas de 6Q-C tienen referencias propias además de
+    // rec.sources. Conservar sus fichas SOLO para este acontecimiento aprobado.
+    const keepHistoricalSources = value => {
+      if (!value || typeof value !== 'object') return;
+      if (Array.isArray(value.sourceIds)) keepSources(value.sourceIds);
+      for (const child of Object.values(value)) if (child && typeof child === 'object') keepHistoricalSources(child);
+    };
+    keepHistoricalSources(rec.history);
     const chip = u.content.correccion6L;
     if (chip?.date) rec.date = chip.date;
     if (chip?.summary) rec.summary = chip.summary;
@@ -654,6 +686,19 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     generatedOn: now,
     files: fileMap,
   });
+  // 7F-B: la biblioteca se deriva SOLO del paquete compuesto; no importa el catálogo
+  // completo ni variantes de unidades excluidas. Un recurso interno o una cita rota falla.
+  const publishedJSON = rel => files.has(rel) ? JSON.parse(files.get(rel).toString('utf8')) : undefined;
+  const publicBibliography = buildBibliography({
+    manifest: publishedJSON('manifest.json'), sources: publishedJSON('sources.json'),
+    editorial: { sources: publishedJSON('editorial/sources.json'), events: publishedJSON('editorial/events.json') },
+    narrativeEvents: publishedJSON('narrative/eventos.json'), narrativeGeo: publishedJSON('narrative/camara.json'),
+    places: publishedJSON('localizaciones/catalogo.json'), resources: publishedJSON('recursos/catalogo.json'),
+    geoBase: publishedJSON('geo/base/base-fisica-sudamerica.json'),
+  });
+  for(const entry of publicBibliography.entries) for(const variant of entry.variants) if(variant.localAsset&&!files.has(variant.localAsset)) throw new Error(`Publicación bloqueada: archivo bibliográfico excluido o ausente: ${variant.alias}`);
+  const bibliographyIssues = validateBibliography(publicBibliography, 'public');
+  if (bibliographyIssues.length) throw new Error('Publicación bloqueada: ' + bibliographyIssues.map(e => e.message).join('; '));
   return { files, record, componentsIncluded };
 }
 

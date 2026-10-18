@@ -1,3 +1,4 @@
+import { buildBibliography, validateBibliography } from '../bibliography/catalog.mjs';
 import type { AtlasData } from './types';
 import type { IntegrityIssue } from './validate';
 import { validatePlaces } from './places';
@@ -66,5 +67,8 @@ export function validatePublicBundle(data: AtlasData): IntegrityIssue[] {
     if (!isSha((r as unknown as { approval?: { sha256: string } }).approval?.sha256)) err('pub-approval', `resource:${r.id}`, 'El recurso no trae su registro de aprobación.');
   }
   if (/"(routes?|rutas?|polygons?|LineString)"\s*:/i.test(JSON.stringify(g ?? {}))) err('pub-geometry', 'camara', 'No se admiten rutas ni geometrías en los destinos de cámara.');
+  try {
+    for (const problem of validateBibliography(buildBibliography(data), 'public')) err('pub-bibliography', problem.entry, problem.message);
+  } catch (error) { err('pub-bibliography', 'bibliografia', String(error)); }
   return issues;
 }

@@ -173,8 +173,17 @@ try {
   const tabs = await p.$$('[role=tab]');
   for (const t of tabs) if ((await t.evaluate((e) => e.textContent)) === 'Mapa y límites') await t.click();
   await sleep(250);
-  const notes = await p.evaluate(() => ({ t: document.querySelector('[data-testid=notes-geobase]')?.textContent ?? '', n: document.querySelectorAll('[data-testid=notes-geobase-sources] li').length, links: [...document.querySelectorAll('[data-testid=notes-geobase] a')].map((a) => a.href) }));
-  ok('cajón «Mapa y límites»: procedencia de los 5 recursos (versión, licencia, cautelas) con enlaces a Natural Earth', notes.n === 5 && /Dominio público/.test(notes.t) && /geografía física de HOY/.test(notes.t) && notes.links.length >= 6 && notes.links.every((l) => /^https:\/\/(www\.naturalearthdata\.com|naturalearth)/.test(l)), `${notes.n} fuentes`);
+  const notes = await p.evaluate(() => ({ t: document.querySelector('[data-testid=notes-geobase]')?.textContent ?? '', n: document.querySelectorAll('[data-testid=notes-geobase-sources] li').length, codes: [...document.querySelectorAll('[data-testid=notes-geobase-sources] .bib-code')].map(e=>e.dataset.code) }));
+  ok('cajón «Mapa y límites»: procedencia de los 5 recursos (versión, licencia, cautelas) con códigos de Natural Earth', notes.n === 5 && /Dominio público/.test(notes.t) && /geografía física de HOY/.test(notes.t) && notes.codes.length === 5 && notes.codes.every(Boolean), `${notes.n} fuentes`);
+  const codes=[...new Set(notes.codes)];let libraryLinks=[];
+  for(const code of codes) {
+    await p.$eval(`[data-testid=notes-geobase-sources] [data-code="${code}"]`, e=>e.click());
+    await p.waitForSelector(`#fuente-${code}[data-highlighted=true]`);
+    libraryLinks.push(...await p.$$eval(`#fuente-${code} a`, aa=>aa.map(a=>a.href)));
+    await p.$eval('.bib-close',e=>e.click());
+    await p.waitForSelector('[data-testid=bibliography]',{hidden:true});
+  }
+  ok('los códigos de los cinco recursos llevan a fichas con los enlaces originales y la licencia de Natural Earth', libraryLinks.length >= 6 && libraryLinks.every(l=>/^https:\/\/(www\.naturalearthdata\.com|naturalearth)/.test(l)), `${libraryLinks.length} enlaces`);
   await shot(p, '05-procedencia-cajon');
   await p.close();
 

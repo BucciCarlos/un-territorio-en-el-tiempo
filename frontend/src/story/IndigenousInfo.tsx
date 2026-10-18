@@ -12,6 +12,7 @@ import { useId, useState, type ReactNode } from 'react';
 import type { NarrativeEventsPackage } from '../domain/narrativeEvents';
 import type { ResourcesPackage } from '../domain/resources';
 import type { Scene } from './scenes';
+import { Citation, useBibliography } from '../bibliography/Bibliography';
 
 export interface EvidenceCard {
   id: string;
@@ -22,7 +23,7 @@ export interface EvidenceCard {
   region: string;
   period: string;
   description: string;
-  source: { label: string; url?: string };
+  source: { label: string; url?: string; aliases?: string[] };
   /** Precisión de la representación: qué tan localizada está la evidencia. */
   precision: string;
   /** Advertencia metodológica (relato mediado, identidad no atribuida, etc.). */
@@ -36,7 +37,7 @@ export function evidenceCardsFor(scene: Scene | null, events: NarrativeEventsPac
   const sourceOf = (ids: string[]) => {
     const refs = ids.map((id) => events?.fuentes?.[id]).filter((x): x is NonNullable<typeof x> => !!x && !x.missing && !x.malformed);
     const first = refs[0];
-    return { label: first ? [first.title, first.author].filter(Boolean).join(' · ') : 'Fuente documental en revisión', url: first?.url };
+    return { label: first ? [first.title, first.author].filter(Boolean).join(' · ') : 'Fuente documental en revisión', url: first?.url, aliases: ids };
   };
   for (const e of scene.events) {
     e.record.history?.presence?.forEach((p, i) => {
@@ -64,7 +65,7 @@ export function evidenceCardsFor(scene: Scene | null, events: NarrativeEventsPac
       region: tail,
       period: r.fecha,
       description: r.explicacion,
-      source: { label: r.autoria, url: r.fuente.url },
+      source: { label: r.autoria, url: r.fuente.url, aliases: [`recurso:${r.id}`] },
       precision: r.ubicacion ? `Sin ubicación en el mapa. ${r.ubicacion.superficieDescrita}.` : 'Sin ubicación en el mapa.',
       warning: r.limites.slice(0, 2).join(' '),
     });
@@ -86,6 +87,7 @@ export function ProvisionalCard() {
 
 /** Contenido de una ficha de evidencia documentada. Se usa en la ventana flotante del mapa y en la pestaña «Mapa» del contexto. */
 export function EvidenceCardView({ card, headingLevel = 3 }: { card: EvidenceCard; headingLevel?: 3 | 4 }) {
+  const bibliography = useBibliography();
   const H = `h${headingLevel}` as 'h3' | 'h4';
   return (
     <div className="sx-card" data-testid="evidence-card" data-card-id={card.id}>
@@ -100,7 +102,7 @@ export function EvidenceCardView({ card, headingLevel = 3 }: { card: EvidenceCar
       </dl>
       <p>{card.description}</p>
       <p className="sx-card__warn"><strong>Reserva metodológica.</strong> {card.warning}</p>
-      <p className="sx-card__source">Fuente: {card.source.url ? <a href={card.source.url} target="_blank" rel="noreferrer">{card.source.label}</a> : card.source.label}</p>
+      <p className="sx-card__source">Fuente: {bibliography && card.source.aliases?.length ? card.source.aliases.map(alias => <Citation key={alias} alias={alias} />) : card.source.url ? <a href={card.source.url} target="_blank" rel="noreferrer">{card.source.label}</a> : card.source.label}</p>
     </div>
   );
 }
@@ -116,7 +118,7 @@ function InfoButton({ label, card, testId, className }: { label: ReactNode; card
   const [pinned, setPinned] = useState(false);
   const open = hover || keyboard || pinned;
   return (
-    <div className={`sx-info ${className ?? ''}`} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(true); }} onPointerLeave={() => setHover(false)}>
+    <div className={`sx-info ${className ?? ''}`} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setHover(true); }} onPointerLeave={() => setHover(false)} onFocusCapture={e => { if ((e.target as HTMLElement).closest('.bib-code')) setPinned(true); }} onKeyDown={e => { if (e.key === 'Escape' && open) { e.stopPropagation(); e.currentTarget.querySelector<HTMLButtonElement>('.sx-info__btn')?.focus({ preventScroll: true }); setHover(false); setKeyboard(false); setPinned(false); } }}>
       <button
         type="button"
         className="sx-info__btn"
@@ -124,7 +126,7 @@ function InfoButton({ label, card, testId, className }: { label: ReactNode; card
         aria-controls={id}
         data-testid={testId}
         onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) setKeyboard(true); }}
-        onBlur={() => { setKeyboard(false); setPinned(false); }}
+        onBlur={e => { if (e.relatedTarget instanceof Node && e.currentTarget.closest('.sx-info')?.contains(e.relatedTarget)) return; setKeyboard(false); setPinned(false); }}
         onClick={() => { setKeyboard(false); setPinned((p) => !p); }}
         onKeyDown={(e) => { if (e.key === 'Escape' && open) { e.stopPropagation(); setHover(false); setKeyboard(false); setPinned(false); } }}
       >

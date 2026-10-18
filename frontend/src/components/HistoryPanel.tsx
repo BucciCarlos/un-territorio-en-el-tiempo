@@ -2,6 +2,7 @@ import type { EditorialData, EditorialEvent, GrandPeriod, ThreadPackage } from '
 import type { PanelTab } from '../state/atlasReducer';
 import { romanOf, type HistoryStop } from '../history/model';
 import { SourceList } from './SourceList';
+import { Citation, useBibliography } from '../bibliography/Bibliography';
 import { UncertaintyBlock } from './UncertaintyBlock';
 
 interface Props {
@@ -31,6 +32,7 @@ function Pending({ items, title }: { items: string[]; title: string }) {
 }
 
 function EventCard({ e, ed }: { e: EditorialEvent; ed: EditorialData }) {
+  const bibliography = useBibliography();
   const src = (id: string) => ed.sources.find((s) => s.id === id);
   const ed_ = e.editorial;
   return (
@@ -66,10 +68,10 @@ function EventCard({ e, ed }: { e: EditorialEvent; ed: EditorialData }) {
           const s = src(f.sourceId);
           return (
             <li key={i} className="source">
-              <p className="source__title">{s?.title ?? f.sourceId}</p>
+              <p className="source__title">{bibliography ? <Citation alias={`editorial:${f.sourceId}`} locators={[f.locator]} /> : s?.title ?? f.sourceId}</p>
               <p className="source__note"><strong>Localizador:</strong> {f.locator}</p>
               <p className="source__note"><strong>Respalda:</strong> {f.soporta}</p>
-              {s?.url && <p className="muted"><a href={s.url} target="_blank" rel="noreferrer noopener">Abrir fuente<span className="sr-only"> (se abre en una pestaña nueva)</span></a></p>}
+              {!bibliography && s?.url && <p className="muted"><a href={s.url} target="_blank" rel="noreferrer noopener">Abrir fuente<span className="sr-only"> (se abre en una pestaña nueva)</span></a></p>}
             </li>
           );
         })}

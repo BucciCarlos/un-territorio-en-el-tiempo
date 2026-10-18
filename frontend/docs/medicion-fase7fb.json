@@ -1,0 +1,97 @@
+{
+  "phase": "7F-B",
+  "base": "http://127.0.0.1:4175/",
+  "results": [
+    {
+      "name": "escritorio: vista previa dentro del viewport",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "escritorio: hover textual sin URL ni acción adicional",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover no desplaza ni redimensiona la interfaz",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "hover cierra al retirar cursor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Enter abre ficha exacta, resaltada y enfocada",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "posicionamiento de la ficha dentro de pantalla",
+      "pass": true,
+      "detail": "{\"top\":185.125,\"bottom\":200.125}"
+    },
+    {
+      "name": "flechas de biblioteca no cambian escena",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Tab desde la ficha exacta alcanza su desplegable, sin volver al encabezado",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "teclado recorre desplegables y alcanza el enlace de la fuente elegida",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "foco de teclado permanece dentro de biblioteca",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "axe biblioteca escritorio",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "name": "búsqueda por autor o institución",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "regreso conserva escena, hash, desplazamiento y foco de la cita",
+      "pass": true,
+      "detail": "{\"hash\":\"#h=s14\",\"scene\":\"s14\",\"scroll\":0,\"focused\":true}"
+    },
+    {
+      "name": "clic directo restablece filtros y encuentra exactamente la fuente",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "enlaces externos seguros desde la biblioteca",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "retorno restaura un desplazamiento no nulo del cajón y su cita exacta",
+      "pass": true,
+      "detail": "{\"before\":837,\"after\":837}"
+    },
+    {
+      "name": "ejecución completa",
+      "pass": false,
+      "detail": "Error: Navigating frame was detached\n    at #onFrameDetached (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/LifecycleWatcher.js:100:47)\n    at file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/third_party/mitt/mitt.js:36:7\n    at Array.map (<anonymous>)\n    at Object.emit (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/third_party/mitt/mitt.js:35:20)\n    at CdpFrame.emit (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/common/EventEmitter.js:77:23)\n    at #removeFramesRecursively (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/FrameManager.js:448:15)\n    at #onClientDisconnect (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-7f-bibliografia/frontend/node_modules/puppeteer-core/lib/esm/puppeteer/cdp/FrameManager.js:91:42)"
+    }
+  ],
+  "metrics": {
+    "desktopOpenMilliseconds": 245.94928099999925
+  },
+  "errors": [],
+  "passed": 16,
+  "failed": 1
+}

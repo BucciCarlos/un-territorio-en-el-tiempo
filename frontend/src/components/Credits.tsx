@@ -1,4 +1,5 @@
 import type { AtlasData } from '../domain/types';
+import { Citation } from '../bibliography/Bibliography';
 
 /** Cierre del recorrido: alcance, atribución y estado de revisión. Nada se declara validado. */
 export function Credits({ data, onTop, onSources }: { data: AtlasData; onTop: () => void; onSources: () => void }) {
@@ -11,8 +12,7 @@ export function Credits({ data, onTop, onSources }: { data: AtlasData; onTop: ()
         {cut && (
           <p className="credits__attr">
             <strong>Cartografía de los cortes:</strong> {cut.licencia.atribucion}{' '}
-            <a href={cut.fuente.url} rel="noreferrer noopener" target="_blank">Fuente original</a> ·{' '}
-            <a href={cut.licencia.url} rel="noreferrer noopener" target="_blank">{cut.licencia.nombre}</a>. Las geometrías
+            <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre}. Las geometrías
             se simplificaron y recortaron para la web.
           </p>
         )}

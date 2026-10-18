@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import type { HistoricalResource, ResourcesPackage } from '../domain/resources';
+import { Citation } from '../bibliography/Bibliography';
 import { useBuildKind } from './buildMode';
 
 const ZOOMS = [1, 1.6, 2.4, 3.6];
@@ -82,7 +83,7 @@ function ResourceCard({ r, dataBase }: { r: HistoricalResource; dataBase: string
         </p>
       )}
       <h4>Autoría y fuente</h4>
-      <p>{r.autoria}. <a href={r.fuente.url} target="_blank" rel="noreferrer noopener">Ficha de origen<span className="sr-only"> (se abre en una pestaña nueva)</span></a></p>
+      <p>{r.autoria}. <Citation alias={`recurso:${r.id}`} /></p>
       <h4>Qué no es</h4>
       <ul className="warning-list" data-testid="resource-limits">{r.limites.map((l) => <li key={l}>{l}</li>)}</ul>
       <footer className="notes" data-testid="resource-rights">

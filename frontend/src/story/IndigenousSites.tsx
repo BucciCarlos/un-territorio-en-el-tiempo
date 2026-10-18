@@ -7,6 +7,7 @@
  * no el fin de una presencia.
  */
 import { useEffect, useId, useRef, useState } from 'react';
+import { Citation } from '../bibliography/Bibliography';
 import type { HistoricalPlace, PlacesPackage } from '../domain/places';
 import { CATEGORY_LABEL, pointlessPlaces, sitePoint, type SceneSites } from '../domain/indigenous';
 import type { PlacedCluster, PlacedSite } from './sitesLayout';
@@ -261,7 +262,7 @@ export function SiteSheet({ pl, pkg, review, localized, onLocalize, onBack, onCl
       <ul className="sx-sites__caveats" aria-label="Limitaciones">{ind.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
       <p className="sx-card__source" data-testid="site-sources">Fuentes: {refs.map((r, i) => {
         const s = pkg.sources[r.ref];
-        return s ? <span key={r.ref}>{i > 0 && '; '}{s.url ? <a href={s.url} target="_blank" rel="noreferrer noopener">{s.cita}</a> : s.cita} <em>({s.licencia})</em></span> : null;
+        return s ? <span key={r.ref}>{i > 0 && '; '}<Citation alias={`lugares:${r.ref}`} locators={[r.aporta]} /> <em>({s.licencia})</em></span> : null;
       })}</p>
       <p className="sx-card__source" data-testid="site-state">Estado editorial: {pl.editorialState === 'aprobada' ? 'aprobado por el autor' : 'en revisión local, sin aprobar'}.</p>
       {review && (pl.pending?.length ?? 0) > 0 && (

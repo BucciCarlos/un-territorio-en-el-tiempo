@@ -393,7 +393,11 @@ describe('7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y
     expect(screen.getByTestId('site-period')).toHaveTextContent(/d\. C\./);
     expect(screen.getByTestId('site-coord')).toHaveTextContent(/al minuto/);
     expect(screen.getByTestId('site-warning')).toBeInTheDocument();
-    expect(screen.getByTestId('site-sources')).toHaveTextContent(/Zaburlín|Tilcara/);
+    const cite = within(screen.getByTestId('site-sources')).getByRole('button', { name: /ARQ-008/ });
+    await user.click(cite);
+    const library = await screen.findByRole('dialog', { name: 'Fuentes y metodología' });
+    expect(library.querySelector('#fuente-ARQ-008')).toHaveTextContent(/Zaburlín|Tilcara/);
+    await user.click(within(library).getByRole('button', { name: 'Volver al mapa' }));
     expect(screen.getByTestId('site-state')).toHaveTextContent(/sin aprobar/);
     expect(screen.getByTestId('site-pending')).toBeInTheDocument(); // en revisión local se ve lo pendiente
     expect(container.querySelectorAll('[data-testid="story-svg"]')).toHaveLength(1);

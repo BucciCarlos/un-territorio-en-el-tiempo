@@ -473,14 +473,25 @@ describe('relato primero, fuentes y notas al final', () => {
     const { container } = renderApp('#h=s10');
     await waitReady(container);
     await openPanel(user);
-    const links = [...container.querySelectorAll<HTMLAnchorElement>('.champ-article .refs a')];
-    expect(links.length).toBeGreaterThan(3);
-    for (const a of links) {
-      expect(a.getAttribute('href')).toMatch(/^https?:\/\//);
-      expect(a.textContent!.trim().length).toBeGreaterThan(8); // texto descriptivo, no «aquí»
-      expect(a.getAttribute('rel')).toMatch(/noopener/);
-      expect(a.querySelector('.sr-only')).toHaveTextContent(/pestaña nueva/);
+    const citations = [...container.querySelectorAll<HTMLButtonElement>('.champ-article .refs [data-citation][data-code]')];
+    expect(citations.length).toBeGreaterThan(3);
+    const first = citations[0]!;
+    await user.click(first);
+    const library = await screen.findByRole('dialog', { name: 'Fuentes y metodología' });
+    for (const citation of citations) {
+      const entry = library.querySelector(`[id="fuente-${citation.dataset.code}"]`)!;
+      expect(entry).not.toBeNull();
+      const links = [...entry.querySelectorAll<HTMLAnchorElement>('a')];
+      expect(links.length).toBeGreaterThan(0);
+      for (const a of links) {
+        expect(a.getAttribute('href')).toMatch(/^https?:\/\//);
+        expect(a.textContent!.trim().length).toBeGreaterThan(8);
+        expect(a.getAttribute('rel')).toMatch(/noopener/);
+        expect(a.querySelector('.sr-only')).toHaveTextContent(/otra pestaña/);
+      }
+      expect(entry.textContent).toMatch(/Licencia y condiciones/);
     }
+    await user.click(within(library).getByRole('button', { name: 'Volver al mapa' }));
     expect(container.querySelector('[data-champion-year="1978"] .notes')).toHaveTextContent(/Derechos:/);
     expect(container.querySelector('.notes')).toHaveTextContent(/Fuentes y notas documentales/);
     const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
