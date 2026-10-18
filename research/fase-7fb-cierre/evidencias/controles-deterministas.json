@@ -1,0 +1,38 @@
+[
+  {
+    "command": "npm run sync:check",
+    "exitCode": 1
+  },
+  {
+    "command": "npm run editorial:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run narrative:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run corrections:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run resources:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run lugares:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run provincias:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run geobase:check",
+    "exitCode": 0
+  },
+  {
+    "command": "npm run integracion:check",
+    "exitCode": 0
+  }
+]

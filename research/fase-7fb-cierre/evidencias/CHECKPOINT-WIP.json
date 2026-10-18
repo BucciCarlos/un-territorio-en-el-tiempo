@@ -1,0 +1,37 @@
+{
+  "status": "WIP detenido por solicitud del autor",
+  "unitTestsFinal": 668,
+  "unitFiles": 24,
+  "e2eChecksFinal": 583,
+  "e2eFailuresFinal": 0,
+  "previousMetadataChecks": 28,
+  "previousPerformanceSamples": 18,
+  "pending": [
+    "Repetir verificar-fichas.mjs actualizado tras la limpieza de origin",
+    "Repetir comparacion de rendimiento sobre el ultimo cambio",
+    "Revision visual humana",
+    "I01 y M02 no aplicados; siete B, seis C y un D conservados"
+  ],
+  "repetitions": {
+    "fullUnitSuites": 3,
+    "fullE2ESeries": 2,
+    "reasons": [
+      "M02 activaba el control de material restringido; aplicacion retirada sin cambiar validador",
+      "Contexto de cita cruzado reproducido con hashchange/popstate y corregido con dos tests"
+    ]
+  },
+  "blockedProcesses": false,
+  "testServersStopped": true,
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "realApprovals": 0,
+  "modifiedTrackedPaths": [
+    "frontend/public/data/narrative/eventos.json",
+    "frontend/scripts/build-events.mjs",
+    "frontend/src/bibliography/Bibliography.tsx",
+    "frontend/src/bibliography/identities.mjs",
+    "frontend/src/domain/narrativeEvents.ts",
+    "frontend/tests/fase7fb.test.tsx",
+    "research/ampliacion-concurso/6C-origenes-colonias/fuentes.csv",
+    "research/ampliacion-concurso/6D-conflictos-territorio/fuentes.csv"
+  ]
+}

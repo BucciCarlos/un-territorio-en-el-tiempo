@@ -425,7 +425,7 @@ export const identities = [
   },
   {
     "id": "unresolved:6D:mujeres-independencia",
-    "code": null,
+    "code": "HIS-118",
     "aliases": [
       "6D:mujeres-independencia"
     ]
@@ -503,7 +503,7 @@ export const identities = [
   },
   {
     "id": "unresolved:6D:ternavasio-mujeres",
-    "code": null,
+    "code": "HIS-119",
     "aliases": [
       "6D:ternavasio-mujeres"
     ]

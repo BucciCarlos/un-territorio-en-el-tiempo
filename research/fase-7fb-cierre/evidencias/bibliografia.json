@@ -1,0 +1,3994 @@
+{
+  "baseCommit": "05bb89162d1a1bee2113232da5332ba3980db958",
+  "method": "Derivación local de catálogos originales. Sin consulta HTTP ni nuevo cotejo histórico o de derechos.",
+  "counts": {
+    "identities": 201,
+    "codes": 195,
+    "unresolvedIdentities": 6,
+    "aliases": 256,
+    "uses": 1056,
+    "contextUses": 332,
+    "consolidatedEntries": 17,
+    "registryAliases": 271,
+    "entriesWithStructuralWarnings": 23,
+    "variantsMissingAuthor": 157,
+    "variantsMissingDate": 247,
+    "malformedOrMissingVariants": 10,
+    "realApprovals": 0
+  },
+  "integrityErrors": [],
+  "validationMode": "La revisión admite fichas incompletas identificadas; las citas incompletas o internas bloquean su unidad en el control público.",
+  "strictPublicationCitationErrors": [
+    {
+      "entry": "bib:HIS-041",
+      "alias": "6C:S10",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S10"
+    },
+    {
+      "entry": "bib:HIS-044",
+      "alias": "6C:S04",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S04"
+    },
+    {
+      "entry": "bib:HIS-047",
+      "alias": "6C:S14",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S14"
+    },
+    {
+      "entry": "bib:HIS-116",
+      "alias": "6C:S06",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S06"
+    },
+    {
+      "entry": "bib:INT-001",
+      "alias": "6C:S19",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S19"
+    },
+    {
+      "entry": "bib:INT-002",
+      "alias": "6C:S20",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S20"
+    },
+    {
+      "entry": "bib:INT-003",
+      "alias": "6C:S21",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S21"
+    },
+    {
+      "entry": "bib:INT-004",
+      "alias": "6C:S22",
+      "message": "Ficha bibliográfica ausente o desalineada: 6C:S22"
+    },
+    {
+      "entry": "bib:INT-007",
+      "alias": "6S:S47",
+      "message": "Ficha bibliográfica ausente o desalineada: 6S:S47"
+    },
+    {
+      "entry": "bib:INT-008",
+      "alias": "general:informe-fase1-periodos",
+      "message": "Fuente interna no publicable: general:informe-fase1-periodos"
+    },
+    {
+      "entry": "bib:INT-009",
+      "alias": "general:informe-fase2b-recomendacion",
+      "message": "Fuente interna no publicable: general:informe-fase2b-recomendacion"
+    },
+    {
+      "entry": "bib:INT-010",
+      "alias": "lugares:r2-auditoria",
+      "message": "Fuente interna no publicable: lugares:r2-auditoria"
+    },
+    {
+      "entry": "unresolved:6D:morales-afro",
+      "alias": "6D:morales-afro",
+      "message": "Ficha bibliográfica ausente o desalineada: 6D:morales-afro"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "unresolved:6D:morales-afro",
+      "aliases": [
+        "6D:morales-afro"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ]
+    },
+    {
+      "id": "unresolved:lugares:autores-margen-dulce",
+      "aliases": [
+        "lugares:autores-margen-dulce"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ]
+    },
+    {
+      "id": "unresolved:lugares:castiglione",
+      "aliases": [
+        "lugares:castiglione"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ]
+    },
+    {
+      "id": "unresolved:lugares:doucet",
+      "aliases": [
+        "lugares:doucet"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ]
+    },
+    {
+      "id": "unresolved:lugares:igareta",
+      "aliases": [
+        "lugares:igareta"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ]
+    },
+    {
+      "id": "unresolved:lugares:levillier-fortuny",
+      "aliases": [
+        "lugares:levillier-fortuny"
+      ],
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ]
+    }
+  ],
+  "humanReview": [
+    {
+      "code": "ARQ-003",
+      "id": "bib:ARQ-003",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:piantoni-pierucci-2021",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-004",
+      "id": "bib:ARQ-004",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S02",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Resumen y ficha leídos; PDF disponible pero texto completo no cotejado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-005",
+      "id": "bib:ARQ-005",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:unesco-1459-ficha",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:unesco-1459-tabla",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-006",
+      "id": "bib:ARQ-006",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:unesco-275-ficha",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:unesco-275-tabla",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-007",
+      "id": "bib:ARQ-007",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:unesco-936",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-009",
+      "id": "bib:ARQ-009",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S03",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Ficha y resumen leídos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "ARQ-010",
+      "id": "bib:ARQ-010",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:tilcara-oficial",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "CEN-001",
+      "id": "bib:CEN-001",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "general:conicet-deptos-censales",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "DAT-001",
+      "id": "bib:DAT-001",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:inai-20240223",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:inai-diccionario",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-001",
+      "id": "bib:GEO-001",
+      "issues": [
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6I:GEOREF@buenos-aires",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@cordoba",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@corrientes",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@flores",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@gaboto",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@jujuy",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@mendoza",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@pilar",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@rosario",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@rueda",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@salta",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@san-juan",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@san-lorenzo",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@san-nicolas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@santa-fe",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@santiago",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@tucuman",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GEOREF@ushuaia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:georef-localidades",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-002",
+      "id": "bib:GEO-002",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S01",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Parcial PDF abierto; pasajes del cap. población y conclusiones leídos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-003",
+      "id": "bib:GEO-003",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:natural-earth-7a",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "naturalearth:ne_10m_geography_regions_polys",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "naturalearth:ne_10m_lakes",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "naturalearth:ne_10m_land",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "naturalearth:ne_10m_minor_islands",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "naturalearth:ne_10m_rivers_lake_centerlines",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-004",
+      "id": "bib:GEO-004",
+      "issues": [
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6I:OSM-CASA@casa-tucuman",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:OSM-SFV@santa-fe-vieja",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:osm-ibatin-museo",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "lugares:osm-plaza-libertad",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-005",
+      "id": "bib:GEO-005",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S03",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "pdf_descargado_mapa_inspeccionado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-006",
+      "id": "bib:GEO-006",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UK-2013",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-007",
+      "id": "bib:GEO-007",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S08",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Capítulo leído en PDF",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-008",
+      "id": "bib:GEO-008",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "general:ign-capas-sig",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "GEO-011",
+      "id": "bib:GEO-011",
+      "issues": [
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6I:GN-AR@argentina",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-AR@pampas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-AR@patagonia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-BO@bolivia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-CL@maipu-chile",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@darwin",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@egmont",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@goose-green",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@malvinas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@puerto-soledad",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@san-carlos",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-FK@stanley",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-GS@georgia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-GS@grytviken",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-GS@sandwich",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        },
+        {
+          "alias": "6I:GN-PY@paraguay",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-001",
+      "id": "bib:HIS-001",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R14",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Contexto de Solís y fortaleza temporal posterior",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-002",
+      "id": "bib:HIS-002",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S59",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-003",
+      "id": "bib:HIS-003",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R6",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Yacimiento arqueológico extenso; visibilidad condicionada por cobertura vegetal",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-004",
+      "id": "bib:HIS-004",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R2",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Cerca de Monteros; secuencia de traslados 1551/52 y renombramiento impreciso 1553; pérdida documental anterior a 1727",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-005",
+      "id": "bib:HIS-005",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:mata-salta",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-006",
+      "id": "bib:HIS-006",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R12",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Mandatos diferentes; rutas y destrucción del fuerte en 1529",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-007",
+      "id": "bib:HIS-007",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R1",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Secuencia Barco I-III; Aguirre/Santiago 1553; autoridades y perspectivas sobre motivos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-008",
+      "id": "bib:HIS-008",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S31",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-009",
+      "id": "bib:HIS-009",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S15",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado_descarga_fallida_SSL",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-010",
+      "id": "bib:HIS-010",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S61",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-011",
+      "id": "bib:HIS-011",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:bcn-actas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-012",
+      "id": "bib:HIS-012",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S55",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha_5H_leida_no_nuevo_cotejo",
+          "internal": false
+        },
+        {
+          "alias": "editorial:acuerdo-san-nicolas-1852",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-013",
+      "id": "bib:HIS-013",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-2026",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-014",
+      "id": "bib:HIS-014",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-MADRID",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-015",
+      "id": "bib:HIS-015",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S34",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-016",
+      "id": "bib:HIS-016",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S11",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Registro archivístico consultado; no se reproducen documentos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-017",
+      "id": "bib:HIS-017",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S12",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Sección de fundación leída",
+          "internal": false
+        },
+        {
+          "alias": "6R:R9",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Resumen del debate fundacional y referencia a dictamen posterior",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-018",
+      "id": "bib:HIS-018",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:confederacion-educar",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-019",
+      "id": "bib:HIS-019",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:williams-castellanos-2020",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-021",
+      "id": "bib:HIS-021",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:ruffini-2012",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-022",
+      "id": "bib:HIS-022",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:ceriani-lavazza-2013",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-023",
+      "id": "bib:HIS-023",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S12",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Resumen bibliográfico; no se usa para cifras ni detalles no leídos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-024",
+      "id": "bib:HIS-024",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S15",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Fragmento de búsqueda leído; archivo no cotejado de punta a punta",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-025",
+      "id": "bib:HIS-025",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:wikipedia-el-barco",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-026",
+      "id": "bib:HIS-026",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S29",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-027",
+      "id": "bib:HIS-027",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S14",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-028",
+      "id": "bib:HIS-028",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-2013",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-029",
+      "id": "bib:HIS-029",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S16",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Fragmento textual del PDF leído",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-030",
+      "id": "bib:HIS-030",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S13",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; fuente FIFA directa y fecha 29/06",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-031",
+      "id": "bib:HIS-031",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S11",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado_no_pagina_completa",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-032",
+      "id": "bib:HIS-032",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R4",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Coordenada publicada para área arqueológica Puerto Gaboto: 32°26′31.79″S 60°48′25.32″W; sitio identificado arqueológicamente en 2010",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-033",
+      "id": "bib:HIS-033",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-505",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-034",
+      "id": "bib:HIS-034",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S12",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-035",
+      "id": "bib:HIS-035",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:mhn-catalogo",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-036",
+      "id": "bib:HIS-036",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:ACTAS-1982",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-037",
+      "id": "bib:HIS-037",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S30",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-038",
+      "id": "bib:HIS-038",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S09",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Fragmento del artículo abierto leído",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-039",
+      "id": "bib:HIS-039",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S19",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "pagina_leida",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-040",
+      "id": "bib:HIS-040",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S13",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-041",
+      "id": "bib:HIS-041",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S10",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-042",
+      "id": "bib:HIS-042",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R3",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Diferencia César, Almagro y Rojas; límites de extrapolación y mediación documental",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-043",
+      "id": "bib:HIS-043",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S46",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-044",
+      "id": "bib:HIS-044",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S04",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-045",
+      "id": "bib:HIS-045",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:vilarino-2024",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "resumen",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-046",
+      "id": "bib:HIS-046",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S07",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Resumen completo de ficha leído; artículo no descargado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-047",
+      "id": "bib:HIS-047",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S14",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-048",
+      "id": "bib:HIS-048",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S37",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-049",
+      "id": "bib:HIS-049",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S39",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-050",
+      "id": "bib:HIS-050",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:hayes",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-051",
+      "id": "bib:HIS-051",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:ARMADA",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-052",
+      "id": "bib:HIS-052",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AGN-INTRO",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-053",
+      "id": "bib:HIS-053",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:organizacion-estado",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-054",
+      "id": "bib:HIS-054",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S06",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; confirmar norma primaria y número antes de citar textualmente",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-055",
+      "id": "bib:HIS-055",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:autonomia-santiago",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-056",
+      "id": "bib:HIS-056",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S07",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; fuente institucional",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-057",
+      "id": "bib:HIS-057",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S05",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; dice que no dejó mención escrita del estreno",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-058",
+      "id": "bib:HIS-058",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R13",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Escala y contacto con Aónikenk",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-059",
+      "id": "bib:HIS-059",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:pavon",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-060",
+      "id": "bib:HIS-060",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:exodo",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-061",
+      "id": "bib:HIS-061",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:web-invasiones-1806",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "web search result content read",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-062",
+      "id": "bib:HIS-062",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-ROSARIO",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-063",
+      "id": "bib:HIS-063",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S08",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; atribución del grabador de fuente oficial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-064",
+      "id": "bib:HIS-064",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:salta",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-065",
+      "id": "bib:HIS-065",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S02",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; cita la carta; atribución de textiles debe mantenerse cauta",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-066",
+      "id": "bib:HIS-066",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:belgrano-campanas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-067",
+      "id": "bib:HIS-067",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:tucuman",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-068",
+      "id": "bib:HIS-068",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:mayo-miembros",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-069",
+      "id": "bib:HIS-069",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S01",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; divulgación institucional",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-070",
+      "id": "bib:HIS-070",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:web-defensa-1807",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto institucional leído",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-071",
+      "id": "bib:HIS-071",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:suipacha",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-072",
+      "id": "bib:HIS-072",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:FAA-MAYO",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-073",
+      "id": "bib:HIS-073",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:san-lorenzo",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-074",
+      "id": "bib:HIS-074",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S10",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; fuente estatal de memoria",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-075",
+      "id": "bib:HIS-075",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S05",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "pdf_descargado_mapa_inspeccionado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-076",
+      "id": "bib:HIS-076",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S04",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "pdf_descargado_mapa_inspeccionado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-077",
+      "id": "bib:HIS-077",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AGN",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-078",
+      "id": "bib:HIS-078",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:agn-privados",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-079",
+      "id": "bib:HIS-079",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:web-agn-invasiones",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto institucional localizado; el PDF y los originales enumerados no se consultaron en 6D",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-080",
+      "id": "bib:HIS-080",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S25",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-081",
+      "id": "bib:HIS-081",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S62",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado_no_pdf_inspeccionado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-082",
+      "id": "bib:HIS-082",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:agn-ba",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-083",
+      "id": "bib:HIS-083",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S11",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": false,
+          "hasLink": true,
+          "declaredVerification": "Pasajes del libro leídos parcialmente",
+          "internal": false
+        },
+        {
+          "alias": "6D:agn-colonia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-084",
+      "id": "bib:HIS-084",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-HIST",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-085",
+      "id": "bib:HIS-085",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:AR-1971",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-086",
+      "id": "bib:HIS-086",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:derqui",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-087",
+      "id": "bib:HIS-087",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:rivadavia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-088",
+      "id": "bib:HIS-088",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:presidentes",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-090",
+      "id": "bib:HIS-090",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:pehuenches-conicet",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-091",
+      "id": "bib:HIS-091",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S05",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Pasaje completo del artículo abierto y leído",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-092",
+      "id": "bib:HIS-092",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:edisalta-barco",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-093",
+      "id": "bib:HIS-093",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S14",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; fuente FIFA",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-094",
+      "id": "bib:HIS-094",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S15",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; fuente FIFA",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-095",
+      "id": "bib:HIS-095",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S09",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; página oficial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-096",
+      "id": "bib:HIS-096",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:ayacucho",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-097",
+      "id": "bib:HIS-097",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UK-HIST",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-098",
+      "id": "bib:HIS-098",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UK-2024",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_principal_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-099",
+      "id": "bib:HIS-099",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UK-2026",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-100",
+      "id": "bib:HIS-100",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S35",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-101",
+      "id": "bib:HIS-101",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:CICR-2021",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-102",
+      "id": "bib:HIS-102",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:CICR-2017",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-103",
+      "id": "bib:HIS-103",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:chile-batallas",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-104",
+      "id": "bib:HIS-104",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S16",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-105",
+      "id": "bib:HIS-105",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S17",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-106",
+      "id": "bib:HIS-106",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:agn-nacional",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-107",
+      "id": "bib:HIS-107",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:NAM",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-108",
+      "id": "bib:HIS-108",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:NAVAL-ABRIL",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-109",
+      "id": "bib:HIS-109",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S28",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-110",
+      "id": "bib:HIS-110",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R7",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Fundación de Garay 1573; traslado progresivo; recuperación arqueológica 1949",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-111",
+      "id": "bib:HIS-111",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S38",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-112",
+      "id": "bib:HIS-112",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6R:R5",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Ibatín como sitio de San Miguel 1565; traslado a La Toma 1685",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-113",
+      "id": "bib:HIS-113",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:navarro-floria-1999",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-114",
+      "id": "bib:HIS-114",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S13",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Texto completo corto leído",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-115",
+      "id": "bib:HIS-115",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "lugares:wikidata-ibatin",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-116",
+      "id": "bib:HIS-116",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S06",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-117",
+      "id": "bib:HIS-117",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S18",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "HIS-118",
+      "id": "unresolved:6D:mujeres-independencia",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:mujeres-independencia",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": false,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-001",
+      "id": "bib:INT-001",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S19",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-002",
+      "id": "bib:INT-002",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S20",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-003",
+      "id": "bib:INT-003",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S21",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-004",
+      "id": "bib:INT-004",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6C:S22",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-005",
+      "id": "bib:INT-005",
+      "issues": [
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6D:5c-calfucura",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": "informe_previo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-006",
+      "id": "bib:INT-006",
+      "issues": [
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6D:5c-constitucion",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": "informe_previo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-007",
+      "id": "bib:INT-007",
+      "issues": [
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6S:S47",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": "registros_seleccionados_leidos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "INT-008",
+      "id": "bib:INT-008",
+      "issues": [
+        "Recurso sin enlace público identificado.",
+        "Metodología interna; no equivale a una fuente histórica pública."
+      ],
+      "variants": [
+        {
+          "alias": "general:informe-fase1-periodos",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": true
+        }
+      ]
+    },
+    {
+      "code": "INT-009",
+      "id": "bib:INT-009",
+      "issues": [
+        "Recurso sin enlace público identificado.",
+        "Metodología interna; no equivale a una fuente histórica pública."
+      ],
+      "variants": [
+        {
+          "alias": "general:informe-fase2b-recomendacion",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": true
+        }
+      ]
+    },
+    {
+      "code": "INT-010",
+      "id": "bib:INT-010",
+      "issues": [
+        "Recurso sin enlace público identificado.",
+        "Metodología interna; no equivale a una fuente histórica pública."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:r2-auditoria",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": true
+        }
+      ]
+    },
+    {
+      "code": "LEG-001",
+      "id": "bib:LEG-001",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:ley-14408-1955",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-002",
+      "id": "bib:LEG-002",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:ley-1532-1884",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-003",
+      "id": "bib:LEG-003",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:LEY-23775",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-004",
+      "id": "bib:LEG-004",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:LEY-26552",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_principal_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-005",
+      "id": "bib:LEG-005",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S17",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Norma sancionada 16/11 y publicada 23/11; revisar anexos antes de reproducir patrón",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-006",
+      "id": "bib:LEG-006",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:ley-chile",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-007",
+      "id": "bib:LEG-007",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S29",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Texto legal; art. 2 deroga la restricción del art. 3 del Decreto 10.302/44",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-008",
+      "id": "bib:LEG-008",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S42",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha_leida_no_texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-009",
+      "id": "bib:LEG-009",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S45",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha_leida",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-010",
+      "id": "bib:LEG-010",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S28",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Texto actualizado; trata territorios insulares y antárticos, aquí solo se usa para describir régimen institucional sin duplicar Malvinas",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-011",
+      "id": "bib:LEG-011",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:DEC-905",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_principal_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-012",
+      "id": "bib:LEG-012",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:ley-capital",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-013",
+      "id": "bib:LEG-013",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S16",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Texto normativo completo consultado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-014",
+      "id": "bib:LEG-014",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S21",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "metadatos_leidos_ocr_adquirido_no_cotejo_integral",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-015",
+      "id": "bib:LEG-015",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S60",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-016",
+      "id": "bib:LEG-016",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:tratado-cuadrilatero-1822",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-017",
+      "id": "bib:LEG-017",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "editorial:ley-fundamental-1825",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-018",
+      "id": "bib:LEG-018",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:pacto-federal",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        },
+        {
+          "alias": "6S:S58",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "registro_6D_leido_no_nuevo_cotejo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-019",
+      "id": "bib:LEG-019",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:pacto-pilar-1820",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "",
+          "internal": false
+        },
+        {
+          "alias": "6S:S63",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "registro_5H_leido_no_nuevo_cotejo",
+          "internal": false
+        },
+        {
+          "alias": "editorial:pacto-pilar-1820",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-020",
+      "id": "bib:LEG-020",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S57",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha_5H_leida_no_nuevo_cotejo",
+          "internal": false
+        },
+        {
+          "alias": "editorial:pacto-flores-1859",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-021",
+      "id": "bib:LEG-021",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-3160",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-022",
+      "id": "bib:LEG-022",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S32",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-023",
+      "id": "bib:LEG-023",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S56",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "ficha_5H_leida_no_nuevo_cotejo",
+          "internal": false
+        },
+        {
+          "alias": "editorial:constitucion-1853",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-024",
+      "id": "bib:LEG-024",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S23",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_leido",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-025",
+      "id": "bib:LEG-025",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S24",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_leido",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-026",
+      "id": "bib:LEG-026",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S44",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_leido_copia_local",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-027",
+      "id": "bib:LEG-027",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S43",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_leido_copia_local",
+          "internal": false
+        },
+        {
+          "alias": "editorial:ley-28-1862",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-028",
+      "id": "bib:LEG-028",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S22",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_leido",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-029",
+      "id": "bib:LEG-029",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S20",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "articulos_seleccionados_leidos",
+          "internal": false
+        },
+        {
+          "alias": "editorial:ordenanza-intendentes-1782",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-030",
+      "id": "bib:LEG-030",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6C:S18",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Registro y descripción leídos; no imagen/documento completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-031",
+      "id": "bib:LEG-031",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S36",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-032",
+      "id": "bib:LEG-032",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S40",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-033",
+      "id": "bib:LEG-033",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6F:S03",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Leída; página institucional",
+          "internal": false
+        },
+        {
+          "alias": "6F:S04",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "Transcripción citada en fuente oficial; facsímil no descargado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-034",
+      "id": "bib:LEG-034",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S26",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-035",
+      "id": "bib:LEG-035",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S41",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "arts_1_2_leidos",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-036",
+      "id": "bib:LEG-036",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-502",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-037",
+      "id": "bib:LEG-037",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S33",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-038",
+      "id": "bib:LEG-038",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-1514",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-039",
+      "id": "bib:LEG-039",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-2065",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-040",
+      "id": "bib:LEG-040",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-3149",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-041",
+      "id": "bib:LEG-041",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:UN-379",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "texto_completo",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-042",
+      "id": "bib:LEG-042",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6S:S27",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_indexado",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-043",
+      "id": "bib:LEG-043",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6D:peru-proclamacion",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "extracto_buscador",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": "LEG-044",
+      "id": "bib:LEG-044",
+      "issues": [],
+      "variants": [
+        {
+          "alias": "6E:CN",
+          "incomplete": false,
+          "missingAuthor": false,
+          "missingDate": true,
+          "hasLink": true,
+          "declaredVerification": "parcial",
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:6D:morales-afro",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Ficha ausente o desalineada; no se reconstruyó.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "6D:morales-afro",
+          "incomplete": true,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:lugares:autores-margen-dulce",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:autores-margen-dulce",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:lugares:castiglione",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:castiglione",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:lugares:doucet",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:doucet",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:lugares:igareta",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:igareta",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    },
+    {
+      "code": null,
+      "id": "unresolved:lugares:levillier-fortuny",
+      "issues": [
+        "Identidad documental pendiente; no se asignó código de obra.",
+        "Recurso sin enlace público identificado."
+      ],
+      "variants": [
+        {
+          "alias": "lugares:levillier-fortuny",
+          "incomplete": false,
+          "missingAuthor": true,
+          "missingDate": true,
+          "hasLink": false,
+          "declaredVerification": null,
+          "internal": false
+        }
+      ]
+    }
+  ],
+  "consolidated": [
+    {
+      "code": "ARQ-005",
+      "id": "bib:ARQ-005",
+      "aliases": [
+        "lugares:unesco-1459-ficha",
+        "lugares:unesco-1459-tabla"
+      ]
+    },
+    {
+      "code": "ARQ-006",
+      "id": "bib:ARQ-006",
+      "aliases": [
+        "lugares:unesco-275-ficha",
+        "lugares:unesco-275-tabla"
+      ]
+    },
+    {
+      "code": "DAT-001",
+      "id": "bib:DAT-001",
+      "aliases": [
+        "lugares:inai-20240223",
+        "lugares:inai-diccionario"
+      ]
+    },
+    {
+      "code": "GEO-001",
+      "id": "bib:GEO-001",
+      "aliases": [
+        "6I:GEOREF@buenos-aires",
+        "6I:GEOREF@cordoba",
+        "6I:GEOREF@corrientes",
+        "6I:GEOREF@flores",
+        "6I:GEOREF@gaboto",
+        "6I:GEOREF@jujuy",
+        "6I:GEOREF@mendoza",
+        "6I:GEOREF@pilar",
+        "6I:GEOREF@rosario",
+        "6I:GEOREF@rueda",
+        "6I:GEOREF@salta",
+        "6I:GEOREF@san-juan",
+        "6I:GEOREF@san-lorenzo",
+        "6I:GEOREF@san-nicolas",
+        "6I:GEOREF@santa-fe",
+        "6I:GEOREF@santiago",
+        "6I:GEOREF@tucuman",
+        "6I:GEOREF@ushuaia",
+        "lugares:georef-localidades"
+      ]
+    },
+    {
+      "code": "GEO-003",
+      "id": "bib:GEO-003",
+      "aliases": [
+        "lugares:natural-earth-7a",
+        "naturalearth:ne_10m_geography_regions_polys",
+        "naturalearth:ne_10m_lakes",
+        "naturalearth:ne_10m_land",
+        "naturalearth:ne_10m_minor_islands",
+        "naturalearth:ne_10m_rivers_lake_centerlines"
+      ]
+    },
+    {
+      "code": "GEO-004",
+      "id": "bib:GEO-004",
+      "aliases": [
+        "6I:OSM-CASA@casa-tucuman",
+        "6I:OSM-SFV@santa-fe-vieja",
+        "lugares:osm-ibatin-museo",
+        "lugares:osm-plaza-libertad"
+      ]
+    },
+    {
+      "code": "GEO-011",
+      "id": "bib:GEO-011",
+      "aliases": [
+        "6I:GN-AR@argentina",
+        "6I:GN-AR@pampas",
+        "6I:GN-AR@patagonia",
+        "6I:GN-BO@bolivia",
+        "6I:GN-CL@maipu-chile",
+        "6I:GN-FK@darwin",
+        "6I:GN-FK@egmont",
+        "6I:GN-FK@goose-green",
+        "6I:GN-FK@malvinas",
+        "6I:GN-FK@puerto-soledad",
+        "6I:GN-FK@san-carlos",
+        "6I:GN-FK@stanley",
+        "6I:GN-GS@georgia",
+        "6I:GN-GS@grytviken",
+        "6I:GN-GS@sandwich",
+        "6I:GN-PY@paraguay"
+      ]
+    },
+    {
+      "code": "HIS-012",
+      "id": "bib:HIS-012",
+      "aliases": [
+        "6S:S55",
+        "editorial:acuerdo-san-nicolas-1852"
+      ]
+    },
+    {
+      "code": "HIS-017",
+      "id": "bib:HIS-017",
+      "aliases": [
+        "6C:S12",
+        "6R:R9"
+      ]
+    },
+    {
+      "code": "HIS-083",
+      "id": "bib:HIS-083",
+      "aliases": [
+        "6C:S11",
+        "6D:agn-colonia"
+      ]
+    },
+    {
+      "code": "LEG-018",
+      "id": "bib:LEG-018",
+      "aliases": [
+        "6D:pacto-federal",
+        "6S:S58"
+      ]
+    },
+    {
+      "code": "LEG-019",
+      "id": "bib:LEG-019",
+      "aliases": [
+        "6D:pacto-pilar-1820",
+        "6S:S63",
+        "editorial:pacto-pilar-1820"
+      ]
+    },
+    {
+      "code": "LEG-020",
+      "id": "bib:LEG-020",
+      "aliases": [
+        "6S:S57",
+        "editorial:pacto-flores-1859"
+      ]
+    },
+    {
+      "code": "LEG-023",
+      "id": "bib:LEG-023",
+      "aliases": [
+        "6S:S56",
+        "editorial:constitucion-1853"
+      ]
+    },
+    {
+      "code": "LEG-027",
+      "id": "bib:LEG-027",
+      "aliases": [
+        "6S:S43",
+        "editorial:ley-28-1862"
+      ]
+    },
+    {
+      "code": "LEG-029",
+      "id": "bib:LEG-029",
+      "aliases": [
+        "6S:S20",
+        "editorial:ordenanza-intendentes-1782"
+      ]
+    },
+    {
+      "code": "LEG-033",
+      "id": "bib:LEG-033",
+      "aliases": [
+        "6F:S03",
+        "6F:S04"
+      ]
+    }
+  ],
+  "caution": "La consolidación sigue las correspondencias de 7F-A; conserva manifestaciones, derechos y localizadores distintos. Revisar la equivalencia documental y cada afirmación antes de aprobar. Una ficha catalogada no equivale a una obra cotejada ni a una licencia comprobada."
+}

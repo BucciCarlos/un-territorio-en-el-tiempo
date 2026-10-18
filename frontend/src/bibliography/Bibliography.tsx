@@ -72,7 +72,8 @@ export function BibliographyProvider({ data, geoBase, dataBase = `${import.meta.
   const service = useMemo(() => ({ model, open }), [model, open]);
   useModal(opened, panel, close);
   useEffect(() => {
-    const on = () => { const id = sourceParam(); if (!id && opened) restoreFocus(); setOpened(!!id); setSelected(id === 'biblioteca' ? null : id); if (id) { setSearch(''); setFilter(''); } };
+    // La navegación por URL no hereda el localizador de una cita abierta antes.
+    const on = () => { const id = sourceParam(); if (!id && opened) restoreFocus(); setOrigin(null); setOpened(!!id); setSelected(id === 'biblioteca' ? null : id); if (id) { setSearch(''); setFilter(''); } };
     window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
   }, [opened, restoreFocus]);

@@ -1,0 +1,20 @@
+
+> atlas-territorio-en-el-tiempo@0.9.0-fase6p build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 362 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                   1.03 kB │ gzip:   0.59 kB
+dist/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2   23.40 kB
+dist/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2   23.92 kB
+dist/assets/index-DYbjAgFd.css                                  104.31 kB │ gzip:  21.94 kB
+dist/assets/index-XRwn16IA.js                                   509.43 kB │ gzip: 162.83 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.01s

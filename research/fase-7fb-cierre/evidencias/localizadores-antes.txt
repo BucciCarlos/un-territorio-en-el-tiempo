@@ -1,0 +1,47 @@
+
+> atlas-territorio-en-el-tiempo@0.9.0-fase6p test
+> vitest run tests/fase7fb.test.tsx --maxWorkers=1 --minWorkers=1 -t no arrastra
+
+
+ RUN  v2.1.9 /home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend
+
+ ❯ tests/fase7fb.test.tsx (37 tests | 2 failed | 35 skipped) 247ms
+   × 7F-B · escritorio, teclado y navegación bibliográfica > no arrastra el localizador de otra obra al navegar con hashchange 189ms
+     → expected <p class="bib-selected-use">…(1)</p> to be null
+   × 7F-B · escritorio, teclado y navegación bibliográfica > no arrastra el localizador de otra obra al navegar con popstate 56ms
+     → expected <p class="bib-selected-use">…(1)</p> to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/fase7fb.test.tsx > 7F-B · escritorio, teclado y navegación bibliográfica > no arrastra el localizador de otra obra al navegar con hashchange
+ FAIL  tests/fase7fb.test.tsx > 7F-B · escritorio, teclado y navegación bibliográfica > no arrastra el localizador de otra obra al navegar con popstate
+AssertionError: expected <p class="bib-selected-use">…(1)</p> to be null
+
+- Expected:
+null
+
++ Received:
+<p
+  class="bib-selected-use"
+>
+  <strong>
+    Referencia de esta cita:
+  </strong>
+
+  artículo 1.º
+</p>
+
+ ❯ tests/fase7fb.test.tsx:244:57
+    242|     const selected=document.querySelector('.bib-entry[data-highlighted…
+    243|     expect(selected).toHaveTextContent('Referencia auxiliar');expect(s…
+    244|     expect(document.querySelector('.bib-selected-use')).toBeNull();
+       |                                                         ^
+    245|     expect(selected).not.toHaveTextContent('artículo 1.º');
+    246|     await user.click(screen.getByRole('button',{name:'Volver al mapa'}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 35 skipped (37)
+   Start at  17:39:35
+   Duration  1.51s (transform 312ms, setup 79ms, collect 425ms, tests 247ms, environment 459ms, prepare 67ms)

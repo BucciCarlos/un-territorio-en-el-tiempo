@@ -60,6 +60,11 @@ export interface EventRecord {
 }
 
 export interface SourceEntry {
+  /** Metadatos explícitos del catálogo; fecha de obra y edición se conservan por separado. */
+  date?: string;
+  version?: string;
+  urlFicha?: string;
+  urlDescarga?: string;
   title: string | null;
   author?: string;
   url?: string;

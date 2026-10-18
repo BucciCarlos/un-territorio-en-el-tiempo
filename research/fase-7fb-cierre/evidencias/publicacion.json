@@ -1,0 +1,158 @@
+{
+  "fecha": "2026-10-18T20:54:13.730Z",
+  "base": "http://127.0.0.1:4190/",
+  "total": 30,
+  "fallos": 0,
+  "resultados": [
+    {
+      "name": "A: «publish check» con el registro real (vacío) sale con código 1, dice BLOQUEADA y qué falta",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A: «publish build» con el registro real NO genera nada y elimina un resultado previo (no se puede publicar por error un bundle viejo)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A: «vite build --mode public» directo falla a propósito (no copia public/ como si fuera público)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "A: el registro real de aprobaciones no se modificó",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: con un registro sintético válido «publish build» genera la compilación pública (vite --mode public) y pasa el inspector público",
+      "pass": true,
+      "detail": "0 · 5 s"
+    },
+    {
+      "name": "B: dist-public/data contiene SOLO lo aprobado: sin prototipo de manchas, sin correcciones, sin ficha de Aguadita ni recursos sin aprobar",
+      "pass": true,
+      "detail": "census/SYNC.json, census/integrity.json, census/viewer-metadata.json, editorial/events.json, editorial/excluded.json, editorial/periods.json, editorial/sources.json, editorial/threads.json, events.json, geo/README.md, geo/referencia/limites-provinciales-actuales.json, layers.json, manifest.json, narrative/camara.json, narrative/eventos.json, narrative/story.json, periods.json, publicacion.json, recursos/catalogo.json, recursos/colton-1855.jpg, regions.json, sources.json"
+    },
+    {
+      "name": "B: el facsímil aprobado es idéntico al original de 6O (SHA-256)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: ningún título de escena, acontecimiento, símbolo o recurso no aprobado, ni marcador de revisión, en ningún archivo del bundle (datos, JS, CSS, HTML)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: la compilación pública abre la escena aprobada y su recorrido tiene SOLO 2 escenas",
+      "pass": true,
+      "detail": "s02 · 2 marcas · "
+    },
+    {
+      "name": "B: sin rótulos ni controles de revisión: sin «en revisión», sin insignia de estado, sin prototipo de manchas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: los límites actuales (componente aprobado) y «Campeones del mundo» (apagado) siguen disponibles",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: la segunda escena conserva sólo sus 2 acontecimientos aprobados y documento; siguen los censos del componente aprobado",
+      "pass": true,
+      "detail": "{\"scene\":\"s11\",\"next\":false,\"chips\":[\"chip-5D:acuerdo-san-nicolas-1852\",\"chip-5D:constitucion-1853\"],\"docs\":true}"
+    },
+    {
+      "name": "B: el facsímil aprobado se consulta en la pública, sin insignias de revisión y con su explicación y atribución",
+      "pass": true,
+      "detail": "3276px"
+    },
+    {
+      "name": "B: una escena NO aprobada no se puede abrir ni por enlace (no existe en el bundle)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: la red de la página pública pidió solo archivos aprobados (ni el prototipo, ni las correcciones, ni nada de revisión)",
+      "pass": true,
+      "detail": "/data/manifest.json, /data/periods.json, /data/layers.json, /data/events.json, /data/regions.json, /data/sources.json, /data/census/viewer-metadata.json, /data/editorial/events.json, /data/editorial/periods.json, /data/editorial/sources.json, /data/editorial/excluded.json, /data/editorial/threads.js"
+    },
+    {
+      "name": "B: el inspector público rechaza un bundle al que se le coló el prototipo de manchas",
+      "pass": true,
+      "detail": "\n✗ La compilación pública NO pasa la inspección:\n  - archivo NO aprobado en la compilación pública: data/narrative/areas-originarias.json\n  - archivo que nunca viaja a la compilación pública: narrativ"
+    },
+    {
+      "name": "B: el inspector público rechaza un bundle con una escena no aprobada añadida (aunque estuviera «oculta»)",
+      "pass": true,
+      "detail": "\n✗ La compilación pública NO pasa la inspección:\n  - data/narrative/story.json no coincide con lo aprobado (hash distinto)\n  - narrative/story.json: aparece «\"s05\"» de la unidad no aprobada scene:s05\n"
+    },
+    {
+      "name": "B: si el registro de aprobaciones deja de respaldar lo publicado (hash desactualizado), el inspector público falla",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: y con el registro original el inspector público pasa",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "B: el registro real de aprobaciones sigue vacío tras toda la prueba",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C: la vista local de revisión se declara como tal («Vista local de revisión · contenido provisional») y rotula cada escena como no aprobada",
+      "pass": true,
+      "detail": "{\"status\":\"◌ Vista local de revisión · contenido provisional\",\"badge\":\"◌ PROPUESTA EN REVISIÓN · NO APROBADA\",\"docs\":true}"
+    },
+    {
+      "name": "C: el facsímil de Colton 1855 se ve íntegro (3276×4000), con su explicación («representación de su autor, no una frontera verificada») y rotulado «en revisión local · no aprobado»",
+      "pass": true,
+      "detail": "3276×4000"
+    },
+    {
+      "name": "C: es un documento consultable, NO una capa: no se georreferencia ni se superpone (ningún elemento nuevo en el mapa) y dice que no convierte sus líneas en fronteras",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "C: el visor acerca (×1,6) y se desplaza con el teclado (región enfocable)",
+      "pass": true,
+      "detail": "375→599 px · scrollTop 80"
+    },
+    {
+      "name": "C: el archivo servido en la revisión es el original de 6O (SHA-256 idéntico)",
+      "pass": true,
+      "detail": "4bd6b7b7651e54d1"
+    },
+    {
+      "name": "C: Aguadita es una ficha de evidencia SIN ubicación en el mapa (la fuente no trae coordenadas) y dice que no se amplía a una región indígena",
+      "pass": true,
+      "detail": "Sin ubicación en el mapa. La fuente describe el sitio como un asentamiento de unas 15 hectáreas en el tramo inferior del"
+    },
+    {
+      "name": "C (6Q-D): en la revisión las manchas aparecen solas en s01 y no existe el interruptor «Prototipo: manchas»",
+      "pass": true,
+      "detail": "{\"ctl\":false,\"text\":false,\"lobes\":20,\"legend\":\" Prototipo interno de diseño (manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)sin respaldo documental\",\"badge\":true}"
+    },
+    {
+      "name": "C (6Q-D): la leyenda y la insignia dicen «prototipo interno de diseño… sin respaldo documental… no son evidencia»",
+      "pass": true,
+      "detail": " Prototipo interno de diseño (manchas sin respaldo documental: no son evidencia ni indican pueblos, regiones o épocas)sin respaldo documental"
+    },
+    {
+      "name": "C: desde s02 el prototipo no se activa ni se dibuja, y las ciudades aparecen sin ocultar ninguna zona (la presencia colonial no «reemplaza» a nadie)",
+      "pass": true,
+      "detail": "{\"ctl\":false,\"lobes\":0,\"legend\":false,\"mapCities\":1}"
+    },
+    {
+      "name": "C: el registro real de aprobaciones sigue vacío",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

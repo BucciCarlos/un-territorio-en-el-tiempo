@@ -1,0 +1,24 @@
+
+> atlas-territorio-en-el-tiempo@0.9.0-fase6p publish:check
+> node scripts/publish.mjs check
+
+Compilación pública · contenido de revisión: 295 unidades aprobables · registro: /home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/content/aprobaciones.json
+
+Unidades por tipo (aprobadas / total · excluidas sin remedio · con problemas pendientes):
+  scene        0 / 54  · 1 excluidas · 0 con problemas
+  event        0 / 144 · 5 excluidas · 21 con problemas
+  child        0 / 7   · 0 excluidas · 0 con problemas
+  symbol       0 / 3   · 0 excluidas · 0 con problemas
+  cultural     0 / 3   · 0 excluidas · 0 con problemas
+  paragraph    0 / 26  · 0 excluidas · 3 con problemas
+  point        0 / 36  · 0 excluidas · 0 con problemas
+  resource     0 / 2   · 0 excluidas · 0 con problemas
+  place        0 / 17  · 0 excluidas · 4 con problemas
+  component    0 / 3   · 0 excluidas · 2 con problemas
+
+La compilación pública está BLOQUEADA. Qué falta:
+  - El registro de aprobaciones está vacío: el autor no aprobó ninguna unidad.
+  - Falta: Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse).
+  - Falta: aprobar al menos una escena (unidad «scene:<id>»), con sus alcances completos y los reconocimientos que pida.
+  - Falta: la «declaracionPublica» del autor (el texto de alcance que acompaña a la compilación pública).
+  (Este mecanismo nunca aprueba por su cuenta: las aprobaciones las escribe el autor en content/aprobaciones.json, por unidad y sobre su versión exacta.)

@@ -1,0 +1,138 @@
+{
+  "integratedBaseline": "334f25c3af877cfa6a6737af93bb4553d02bc816",
+  "files": [
+    {
+      "path": "frontend/public/data/narrative/eventos.json",
+      "sha256": "d7fa2011951e7f50d6e8f42fa504e5b634e4abfa83ac734781ac938df6f6e5f0",
+      "baselineSha256": "f5a7cba0cae4269b8673cac59c4c684e62c83a9324e71cd8d08313312ec36f5e",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "frontend/scripts/build-events.mjs",
+      "sha256": "a9842727329f6dc41c4489a04927b0d0d6c672edab03d37b2e5d8894660b39b1",
+      "baselineSha256": "24f73f2933dbe6d58116f5ea94cf9f04cb5c043b73bdc4068acf6cf2ef8c87c5",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "frontend/src/bibliography/identities.mjs",
+      "sha256": "34229ee13302845948f917439da53ac66e174e99ef799be20daa97068009257a",
+      "baselineSha256": "16f56ade43c58cbbbaa2472c7e5ba49f8ce71cb2e69794f2f4d488cf82ed809d",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "frontend/src/domain/narrativeEvents.ts",
+      "sha256": "7d812f8e11faec005c693bfb2f617c5c270181d15b5723f8d6b6b1ad81b874d6",
+      "baselineSha256": "2d4cf655cb6442b58fa9201bd27b451209f24ef063713b590e65ab1e6ff1f780",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "frontend/src/bibliography/Bibliography.tsx",
+      "sha256": "dbba171b8782c82d3f8378c6c6b84cf38e979d1cbbe3fec618590e51cd5ed1de",
+      "baselineSha256": "43cf45a15132e9c21a8a6ddf7a723f86498361b1b293df97970ffa05844b0901",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "frontend/scripts/lib/publication.mjs",
+      "sha256": "7f9c7181a76f0a3c76b6360babac86bc549db4ca6b6046c672a329b81d8a0ce4",
+      "baselineSha256": "7f9c7181a76f0a3c76b6360babac86bc549db4ca6b6046c672a329b81d8a0ce4",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/scripts/lib/publicationDependencies.mjs",
+      "sha256": "5edd16c255d744c1e2c003fe8ba3b1282a622e40f481ebd1d646af430bae400c",
+      "baselineSha256": "5edd16c255d744c1e2c003fe8ba3b1282a622e40f481ebd1d646af430bae400c",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/src/domain/validate.ts",
+      "sha256": "155f7edd30aafdf614fab050e87890ee0719e7eeaca3e4857fd3c603c8c3f141",
+      "baselineSha256": "155f7edd30aafdf614fab050e87890ee0719e7eeaca3e4857fd3c603c8c3f141",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/src/domain/validatePublic.ts",
+      "sha256": "b6aaa8e096fb529c9c66ee90794e8c363f55c504a84a972438fa74749b18f643",
+      "baselineSha256": "b6aaa8e096fb529c9c66ee90794e8c363f55c504a84a972438fa74749b18f643",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/scripts/inspect-dist.mjs",
+      "sha256": "b9af8b8330bc02b31f1b7d520ce72114a4e1005eb42ecc61293c49cf515f702a",
+      "baselineSha256": "b9af8b8330bc02b31f1b7d520ce72114a4e1005eb42ecc61293c49cf515f702a",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/scripts/inspect-public.mjs",
+      "sha256": "c19b07a8a0ffa587fd9cf5d405a95351a73bb65ef6211da1cfc75756e4dea565",
+      "baselineSha256": "c19b07a8a0ffa587fd9cf5d405a95351a73bb65ef6211da1cfc75756e4dea565",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/scripts/publish.mjs",
+      "sha256": "439e2b19241c8fdcaf65ab763cdbda80a3764cf46731a8e4e871eb1e5dbf5214",
+      "baselineSha256": "439e2b19241c8fdcaf65ab763cdbda80a3764cf46731a8e4e871eb1e5dbf5214",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/scripts/performance-fase7fb.mjs",
+      "sha256": "3ab00f36ad0e0ee8a7b8c62db824cbaa10515e59c1153aded0d95c5cbcc411a9",
+      "baselineSha256": "3ab00f36ad0e0ee8a7b8c62db824cbaa10515e59c1153aded0d95c5cbcc411a9",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/public/data/narrative/story.json",
+      "sha256": "69bbb510567253e270d1c1bc152c3f2e031d67ffdccce8117f815297f281847e",
+      "baselineSha256": "69bbb510567253e270d1c1bc152c3f2e031d67ffdccce8117f815297f281847e",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/public/data/narrative/camara.json",
+      "sha256": "886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b",
+      "baselineSha256": "886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/public/data/localizaciones/catalogo.json",
+      "sha256": "2fc71bc3fe2ffba166f2325ffe5b762cafd5aa6480f221f37eff88f4a77ac667",
+      "baselineSha256": "2fc71bc3fe2ffba166f2325ffe5b762cafd5aa6480f221f37eff88f4a77ac667",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/src/bibliography/catalog.mjs",
+      "sha256": "4138c44af14aaa1ee530684966672a63aae225cccbcee86c3e6c09d49c436f87",
+      "baselineSha256": "4138c44af14aaa1ee530684966672a63aae225cccbcee86c3e6c09d49c436f87",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/content/aprobaciones.json",
+      "sha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+      "baselineSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "6f5971885dbe4928c28b492c2bab0bf3e5b3033fe45e6da0d79894fe3147feb4",
+      "baselineSha256": "6f5971885dbe4928c28b492c2bab0bf3e5b3033fe45e6da0d79894fe3147feb4",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "3e730c9ef6bb5ef944c390abc78e6a8d784d69e2118470133fad854f4094c235",
+      "baselineSha256": "3e730c9ef6bb5ef944c390abc78e6a8d784d69e2118470133fad854f4094c235",
+      "identicalToIntegratedB1B2": true
+    },
+    {
+      "path": "research/ampliacion-concurso/6C-origenes-colonias/fuentes.csv",
+      "sha256": "89e280343e02476ebbfdb43eb4bebbdba1a4ac811c2ff2cff6179eadcf820c60",
+      "baselineSha256": "4d4a4321ba51098cd45530ea0b26dc565bb3bad4ff1307623352de5674a25ffd",
+      "identicalToIntegratedB1B2": false
+    },
+    {
+      "path": "research/ampliacion-concurso/6D-conflictos-territorio/fuentes.csv",
+      "sha256": "ab93533baccdae5e3a5281c0377f9895022b2c10b8df21c64db033280411bdae",
+      "baselineSha256": "61b261e95aba75a4decfa2f691f4d4d24c2bd4e7111c707300d024878c122824",
+      "identicalToIntegratedB1B2": false
+    }
+  ],
+  "b2SevenFilesByteIdentical": true
+}

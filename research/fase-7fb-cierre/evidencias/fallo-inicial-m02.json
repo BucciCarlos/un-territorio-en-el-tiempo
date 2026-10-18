@@ -1,0 +1,8 @@
+{
+  "command": "npm test -- --maxWorkers=1 --minWorkers=1",
+  "result": "665 aprobadas, 1 fallida de 666; 23 archivos aprobados y 1 fallido",
+  "durationSeconds": 276.14,
+  "failure": "tests/data-integrity.test.ts:202, regla /anida|nc-nd|by-nc|ipums|departamentos_2022|indec_2022/i, detectó declaración CC BY-NC-SA 4.0 de 6C:S06",
+  "resolution": "Aplazada aplicación íntegra de M02; fila S06 sigue desalineada y bloqueada. Ningún test ni inspector de integridad/editorial fue relajado. Segunda batería completa 666/666.",
+  "rawLogTemporary": "/tmp/7fc-unitarios-iniciales.txt"
+}

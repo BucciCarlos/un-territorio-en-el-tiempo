@@ -16,11 +16,11 @@ const ledgerBefore = readFileSync(defaultPaths(ROOT).ledger);
 afterEach(() => { expect(readFileSync(defaultPaths(ROOT).ledger)).toEqual(ledgerBefore); });
 
 describe('7F-B · identidad y procedencia sin una segunda copia editable de metadatos', () => {
-  it('fija 193 códigos y ocho identidades pendientes sobre 256 aliases, sin colisiones', () => {
+  it('fija 195 códigos y seis identidades pendientes sobre 256 aliases, sin colisiones', () => {
     const m = buildBibliography(input());
     expect(validateIdentities()).toEqual([]); expect(m.entries).toHaveLength(201);
-    expect(m.entries.filter(e => e.code)).toHaveLength(193); expect(m.byAlias.size).toBe(256);
-    expect(m.entries.filter(e => !e.code)).toHaveLength(8); expect(validateBibliography(m)).toEqual([]);
+    expect(m.entries.filter(e => e.code)).toHaveLength(195); expect(m.byAlias.size).toBe(256);
+    expect(m.entries.filter(e => !e.code)).toHaveLength(6); expect(validateBibliography(m)).toEqual([]);
   });
   it('reordenar entradas y catálogos no renumera códigos ni mezcla namespaces', () => {
     const d = input(), a = buildBibliography(d), b = buildBibliography({ ...d, sources: [...d.sources].reverse() }, [...identityRegistry].reverse());
@@ -44,11 +44,42 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(e.variants.some(v => v.alias === 'lugares:unesco-1459-tabla')).toBe(true);
     expect(e.variants.find(v => v.alias === 'lugares:unesco-1459-tabla')!.license).not.toEqual(e.variants.find(v => v.alias === 'lugares:unesco-1459-ficha')!.license);
   });
-  it('retiene las tres fichas 6D ausentes y cinco referencias nominales sin inventar obras', () => {
+  it('retiene Morales sin ficha y cinco referencias nominales sin inventar obras', () => {
     const m = buildBibliography(input());
-    for (const alias of ['6D:morales-afro', '6D:mujeres-independencia', '6D:ternavasio-mujeres', 'lugares:igareta', 'lugares:doucet', 'lugares:castiglione', 'lugares:levillier-fortuny', 'lugares:autores-margen-dulce']) {
+    for (const alias of ['6D:morales-afro', 'lugares:igareta', 'lugares:doucet', 'lugares:castiglione', 'lugares:levillier-fortuny', 'lugares:autores-margen-dulce']) {
       expect(m.byAlias.get(alias)?.code).toBeNull(); expect(m.byAlias.get(alias)?.issues.length).toBeGreaterThan(0);
     }
+  });
+  it('restaura I02/I03 sin cambiar ids técnicos, inventar autoría ni aprobar derechos', () => {
+    const m=buildBibliography(input());
+    const mujeres=m.byAlias.get('6D:mujeres-independencia')!, ternavasio=m.byAlias.get('6D:ternavasio-mujeres')!;
+    expect(mujeres).toMatchObject({id:'unresolved:6D:mujeres-independencia',code:'HIS-118'});
+    expect(mujeres.variants[0]).toMatchObject({title:'Las mujeres en la Independencia',author:null,date:'2021-07-09',incomplete:false});
+    expect(ternavasio).toMatchObject({id:'unresolved:6D:ternavasio-mujeres',code:'HIS-119'});
+    expect(ternavasio.variants[0]).toMatchObject({title:'Las princesas de la Independencia',author:'Marcela Ternavasio',date:'2019-07-09',incomplete:false});
+    for (const entry of [mujeres,ternavasio]) expect(entry.variants[0]!.license).toMatch(/pendiente|pending/);
+  });
+  it('conserva M02 bloqueada e identifica M04/M06 distinguiendo obra de edición digital', () => {
+    const m=buildBibliography(input());
+    expect(m.byAlias.get('6C:S06')).toMatchObject({id:'bib:HIS-116',code:'HIS-116'});
+    const michieli=m.byAlias.get('6C:S06')!.variants.find(v=>v.alias==='6C:S06')!;
+    expect(michieli.incomplete).toBe(true);
+    expect(real().events.fuentes['6C:S06']).toMatchObject({malformed:true,title:null});
+    const agn=m.byAlias.get('6C:S11')!;
+    expect(agn.id).toBe('bib:HIS-083'); expect(agn.id).toBe(m.byAlias.get('6D:agn-colonia')!.id);
+    expect(agn.variants.find(v=>v.alias==='6C:S11')).toMatchObject({title:'Fondos Documentales del Departamento Documentos Escritos. Período Colonial',author:'Archivo General de la Nación',date:'2011',edition:'1a edición; volumen 1',incomplete:false});
+    const carrizo=m.byAlias.get('6C:S17')!.variants.find(v=>v.alias==='6C:S17')!;
+    expect(carrizo).toMatchObject({title:'Cancionero Popular de Jujuy',author:'Juan Alfonso Carrizo',date:'1934',incomplete:false});
+    expect(carrizo.edition).toContain('2003'); expect(carrizo.urls).toHaveLength(2);
+    expect(carrizo.license).toMatch(/pending/);
+  });
+  it('conserva el bloqueo de M11 y las fuentes B/C/D sin sustituir afirmaciones ni unidades', () => {
+    const r=real(), i=buildInventory(r), m=buildBibliography(input(r));
+    expect(r.events.fuentes['6D:morales-afro']).toMatchObject({missing:true});
+    expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems.join(' ')).toMatch(/morales-afro/);
+    for(const alias of ['6C:S04','6C:S10','6C:S14','6C:S19','6C:S20','6C:S21','6C:S22','6S:S47']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(true);
+    expect(i.byId.get('event:6C:mendoza-1561')!.problems.join(' ')).toMatch(/6C:S04/);
+    expect(i.units).toHaveLength(295); expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
   });
   it('no deduce fecha o autor de años y apellidos presentes en el título', () => {
     const m = buildBibliography({ sources: [{ id:'sin-identidad',title:'Apellido, Ley 1532 (1884)', license:{name:'Sin cotejar'} }] });
@@ -202,6 +233,18 @@ describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
     setupUI();const button=code();await userEvent.setup().click(button);await screen.findByRole('dialog');
     window.history.replaceState(null,'','/#h=s14');fireEvent.popState(window);
     expect(screen.queryByRole('dialog')).toBeNull();await waitFor(()=>expect(button).toHaveFocus());expect(location.hash).toBe('#h=s14');
+  });
+  it.each(['hashchange','popstate'])('no arrastra el localizador de otra obra al navegar con %s', async(event) => {
+    setupUI();const user=userEvent.setup();await user.click(code());
+    expect(document.querySelector('.bib-selected-use')).toHaveTextContent('artículo 1.º');
+    window.history.replaceState(null,'','/#h=s14&fuente=unresolved%3Alugares%3Aunused');
+    fireEvent(window,new Event(event));
+    const selected=document.querySelector('.bib-entry[data-highlighted="true"]')!;
+    expect(selected).toHaveTextContent('Referencia auxiliar');expect(selected).toHaveFocus();
+    expect(document.querySelector('.bib-selected-use')).toBeNull();
+    expect(selected).not.toHaveTextContent('artículo 1.º');
+    await user.click(screen.getByRole('button',{name:'Volver al mapa'}));
+    await waitFor(()=>expect(code()).toHaveFocus());expect(location.hash).toBe('#h=s14');
   });
   it('un ancla estable abre la ficha correcta después de recargar', async()=>{
     window.history.replaceState(null,'','/#h=s14&fuente=LEG-002');setupUI();expect(await screen.findByRole('dialog')).toBeInTheDocument();expect(document.getElementById('fuente-LEG-002')).toHaveAttribute('data-highlighted','true');

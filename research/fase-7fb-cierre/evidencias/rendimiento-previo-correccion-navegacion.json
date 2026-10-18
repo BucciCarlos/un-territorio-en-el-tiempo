@@ -1,0 +1,266 @@
+{
+  "referenceCommit": "334f25c3af877cfa6a6737af93bb4553d02bc816",
+  "reference": "http://127.0.0.1:4191/",
+  "current": "http://127.0.0.1:4190/",
+  "browser": "Chrome/155.0.8059.84",
+  "method": "Tres repeticiones por versión y escenario, orden alternado, medianas. Sin otro test simultáneo. Mismos umbrales comparativos documentados antes de esta fase en FRONTEND-FASE7-I1.md; los E2E originales conservan sus umbrales absolutos.",
+  "samples": [
+    {
+      "scenario": "escritorio-lugares",
+      "round": 1,
+      "version": "reference",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 301,
+      "meanMs": 25.303654485049837,
+      "p95Ms": 50,
+      "longFrameFraction": 0.04983388704318937
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "round": 1,
+      "version": "current",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 305,
+      "meanMs": 25.90098360655738,
+      "p95Ms": 50,
+      "longFrameFraction": 0.04918032786885246
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "round": 2,
+      "version": "current",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 294,
+      "meanMs": 25.509523809523806,
+      "p95Ms": 50.099999999999454,
+      "longFrameFraction": 0.05102040816326531
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "round": 2,
+      "version": "reference",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 287,
+      "meanMs": 27.46689895470383,
+      "p95Ms": 66.59999999999945,
+      "longFrameFraction": 0.05574912891986063
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "round": 3,
+      "version": "reference",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 321,
+      "meanMs": 26.37507788161994,
+      "p95Ms": 50,
+      "longFrameFraction": 0.04984423676012461
+    },
+    {
+      "scenario": "escritorio-lugares",
+      "round": 3,
+      "version": "current",
+      "initialZoom": 0.847,
+      "peakZoom": 124.466,
+      "frames": 287,
+      "meanMs": 27.292682926829272,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.06620209059233449
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 1,
+      "version": "reference",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 223,
+      "meanMs": 21.67354260089686,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.07623318385650224
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 1,
+      "version": "current",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 220,
+      "meanMs": 21.89318181818182,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.06818181818181818
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 2,
+      "version": "current",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 226,
+      "meanMs": 21.680973451327432,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.07964601769911504
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 2,
+      "version": "reference",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 225,
+      "meanMs": 21.55511111111111,
+      "p95Ms": 66.60000000000036,
+      "longFrameFraction": 0.07555555555555556
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 3,
+      "version": "reference",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 219,
+      "meanMs": 21.764383561643832,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.0776255707762557
+    },
+    {
+      "scenario": "escritorio-barco",
+      "round": 3,
+      "version": "current",
+      "initialZoom": 13.204,
+      "peakZoom": 160,
+      "frames": 222,
+      "meanMs": 21.770720720720718,
+      "p95Ms": 66.69999999999982,
+      "longFrameFraction": 0.07657657657657657
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 1,
+      "version": "reference",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 157,
+      "meanMs": 16.666878980891717,
+      "p95Ms": 16.700000000000728,
+      "longFrameFraction": 0
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 1,
+      "version": "current",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 157,
+      "meanMs": 16.6656050955414,
+      "p95Ms": 16.800000000000182,
+      "longFrameFraction": 0
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 2,
+      "version": "current",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 156,
+      "meanMs": 16.666666666666668,
+      "p95Ms": 16.700000000000728,
+      "longFrameFraction": 0
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 2,
+      "version": "reference",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 156,
+      "meanMs": 16.666025641025644,
+      "p95Ms": 16.700000000000728,
+      "longFrameFraction": 0
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 3,
+      "version": "reference",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 157,
+      "meanMs": 16.66624203821656,
+      "p95Ms": 16.799999999999727,
+      "longFrameFraction": 0
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "round": 3,
+      "version": "current",
+      "initialZoom": 0.387,
+      "peakZoom": 4.414,
+      "frames": 156,
+      "meanMs": 16.666025641025644,
+      "p95Ms": 16.700000000000728,
+      "longFrameFraction": 0
+    }
+  ],
+  "comparisons": [
+    {
+      "scenario": "escritorio-lugares",
+      "before": {
+        "meanMs": 26.37507788161994,
+        "p95Ms": 50,
+        "longFrameFraction": 0.04984423676012461
+      },
+      "after": {
+        "meanMs": 25.90098360655738,
+        "p95Ms": 50.099999999999454,
+        "longFrameFraction": 0.05102040816326531
+      },
+      "limits": {
+        "meanMs": 31.650093457943928,
+        "p95Ms": 66.7,
+        "longFrameFraction": 0.0998442367601246
+      },
+      "pass": true
+    },
+    {
+      "scenario": "escritorio-barco",
+      "before": {
+        "meanMs": 21.67354260089686,
+        "p95Ms": 66.69999999999982,
+        "longFrameFraction": 0.07623318385650224
+      },
+      "after": {
+        "meanMs": 21.770720720720718,
+        "p95Ms": 66.69999999999982,
+        "longFrameFraction": 0.07657657657657657
+      },
+      "limits": {
+        "meanMs": 26.00825112107623,
+        "p95Ms": 83.39999999999982,
+        "longFrameFraction": 0.12623318385650223
+      },
+      "pass": true
+    },
+    {
+      "scenario": "movil-lugares-cpu4",
+      "before": {
+        "meanMs": 16.66624203821656,
+        "p95Ms": 16.700000000000728,
+        "longFrameFraction": 0
+      },
+      "after": {
+        "meanMs": 16.666025641025644,
+        "p95Ms": 16.700000000000728,
+        "longFrameFraction": 0
+      },
+      "limits": {
+        "meanMs": 20.66624203821656,
+        "p95Ms": 33.40000000000073,
+        "longFrameFraction": 0.05
+      },
+      "pass": true
+    }
+  ]
+}

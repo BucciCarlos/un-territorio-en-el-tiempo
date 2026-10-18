@@ -57,7 +57,7 @@ const edById = new Map(editorial.map((e) => [e.id, e]));
 /* ── Catálogos de fuentes por paquete (solo se publican las citadas) ── */
 const SRC_CFG = {
   '6C': { file: '6C-origenes-colonias/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor_editor, url: r.url, lectura: r.lectura_efectiva, licencia: r.licencia, cautela: r.observaciones }) },
-  '6D': { file: '6D-conflictos-territorio/fuentes.csv', map: (r) => ({ title: r.title, author: '', url: r.url, lectura: r.reading_status, licencia: r.rights, cautela: '' }) },
+  '6D': { file: '6D-conflictos-territorio/fuentes.csv', map: (r) => ({ title: r.title, author: r.author ?? '', url: r.url, lectura: r.reading_status, licencia: r.rights, cautela: '' }) },
   '6E': { file: '6E-malvinas/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor, url: r.url, lectura: r.lectura, licencia: r.licencia, cautela: r.cautela }) },
   '6F': { file: '6F-simbolos-cultura/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor_o_institucion, url: r.URL, lectura: r.lectura_y_limite, licencia: '', cautela: '' }) },
 };
@@ -71,7 +71,9 @@ for (const [pkg, cfg] of Object.entries(SRC_CFG)) {
     const r = Object.fromEntries(head.map((h, i) => [h, cells[i] ?? '']));
     // Una fila con más o menos columnas que el encabezado está desalineada (6I lo registra): NO se interpreta; solo se conserva el id.
     if (cells.length !== head.length) { malformed[pkg].push(cells[0]); catalog[pkg].set(cells[0], { title: null, malformed: true }); continue; }
-    const m = cfg.map(r);
+    // Campos bibliográficos explícitos opcionales; no inferir autor/fecha del título.
+    const metadata = Object.fromEntries(['date', 'version', 'urlFicha', 'urlDescarga'].filter(k => r[k]).map(k => [k, r[k]]));
+    const m = { ...cfg.map(r), ...metadata };
     catalog[pkg].set(r.id, { ...m, url: /^https?:\/\//.test(m.url) ? m.url : '' });
   }
 }

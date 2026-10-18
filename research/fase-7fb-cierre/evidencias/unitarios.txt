@@ -1,0 +1,1604 @@
+
+> atlas-territorio-en-el-tiempo@0.9.0-fase6p test
+> vitest run --maxWorkers=1 --minWorkers=1
+
+
+ RUN  v2.1.9 /home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend
+
+stderr | tests/fase7b1.test.tsx > 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > el cauce del río Dulce resaltado es el ACTUAL, discontinuo, rotulado «cauce actual» y solo en las escenas del Dulce; la nota lo aclara
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase7b1.test.tsx > 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > las fichas de los otros estados son tenues y de texto; el estado actual es el único destacado
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase7b1.test.tsx > 7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública > aprobado por el autor (prueba sintética) viaja solo ese lugar, resuelto y sin notas internas, y la compilación pública encuadra su región
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/fase7b1.test.tsx (52 tests) 19020ms
+   ✓ 7B-1 · cada escena del Barco encuadra su región en el MISMO mapa > s03: la cámara encuadra la región (foco, sin anillo), muestra su ficha y las referencias de hoy, y no abre otro mapa 745ms
+   ✓ 7B-1 · cada escena del Barco encuadra su región en el MISMO mapa > qc-barco-ii: la cámara encuadra la región (foco, sin anillo), muestra su ficha y las referencias de hoy, y no abre otro mapa 504ms
+   ✓ 7B-1 · cada escena del Barco encuadra su región en el MISMO mapa > qc-barco-iii: la cámara encuadra la región (foco, sin anillo), muestra su ficha y las referencias de hoy, y no abre otro mapa 487ms
+   ✓ 7B-1 · cada escena del Barco encuadra su región en el MISMO mapa > qc-santiago: la cámara encuadra la región (foco, sin anillo), muestra su ficha y las referencias de hoy, y no abre otro mapa 431ms
+   ✓ 7B-1 · cada escena del Barco encuadra su región en el MISMO mapa > el Barco I no coloca ningún pin sobre Ibatín: Ibatín es una referencia actual y arqueológica distinta, rotulada como tal 530ms
+   ✓ 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > s03: sin rutas, flechas, polígonos de asentamiento, anillo de sitio ni marcadores de acontecimiento; solo referencias de hoy y fichas de texto 412ms
+   ✓ 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > qc-barco-ii: sin rutas, flechas, polígonos de asentamiento, anillo de sitio ni marcadores de acontecimiento; solo referencias de hoy y fichas de texto 411ms
+   ✓ 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > qc-barco-iii: sin rutas, flechas, polígonos de asentamiento, anillo de sitio ni marcadores de acontecimiento; solo referencias de hoy y fichas de texto 393ms
+   ✓ 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > qc-santiago: sin rutas, flechas, polígonos de asentamiento, anillo de sitio ni marcadores de acontecimiento; solo referencias de hoy y fichas de texto 379ms
+   ✓ 7B-1 · ni pines históricos falsamente precisos ni rutas inventadas > el cauce del río Dulce resaltado es el ACTUAL, discontinuo, rotulado «cauce actual» y solo en las escenas del Dulce; la nota lo aclara 423ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > la leyenda separa «Región documentada» de «Referencia actual (no es el sitio histórico)» 386ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > s03: «Localización: fuentes e incertidumbres» abre las hipótesis con su estado, precisión, advertencia, fuentes enlazadas y licencia; las referencias de hoy van aparte 1291ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > qc-barco-ii: «Localización: fuentes e incertidumbres» abre las hipótesis con su estado, precisión, advertencia, fuentes enlazadas y licencia; las referencias de hoy van aparte 1095ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > qc-barco-iii: «Localización: fuentes e incertidumbres» abre las hipótesis con su estado, precisión, advertencia, fuentes enlazadas y licencia; las referencias de hoy van aparte 1138ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > qc-santiago: «Localización: fuentes e incertidumbres» abre las hipótesis con su estado, precisión, advertencia, fuentes enlazadas y licencia; las referencias de hoy van aparte 1035ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > Barco III: las hipótesis contrapuestas sobre la margen no se resuelven, nombran a los autores y no se dibujan 429ms
+   ✓ 7B-1 · se distingue el lugar histórico del de hoy y se pueden consultar fuentes e incertidumbres > Santiago del Estero: distingue el solar fundacional (desconocido, afectado por la erosión) del centro urbano de hoy (Plaza Libertad) y no reincorpora la coordenada de R1 423ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > al pasar por los cuatro estados desde la secuencia, el mismo SVG conserva la base de Natural Earth debajo de las fichas y los marcadores 567ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > las fichas de los otros estados son tenues y de texto; el estado actual es el único destacado 400ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > cronología, navegación guiada y retroceso: siguiente/anterior y la regla temporal llevan la cámara de región en región 615ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > selección manual de un acontecimiento: la cámara permanece en la región (el acontecimiento no tiene destino propio) y «Volver a la escena» lo restablece 425ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > zoom y encuadre manual: la cámara queda libre y «Volver al encuadre» restaura exactamente el encuadre histórico 562ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > el encuadre se mantiene al recargar el enlace y la ficha del estado sigue con su fecha anual 370ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > con un corte censal las localizaciones no se dibujan y la capa censal sigue funcionando 496ms
+   ✓ 7B-1 · la geografía de 7A persiste y la cronología, el recorrido y el encuadre manual siguen funcionando > móvil: la ficha y las referencias se dibujan, la leyenda breve se mantiene y el enlace a fuentes e incertidumbres está disponible 355ms
+   ✓ 7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública > cada lugar depende de su escena, exige reconocer lo disputado y lo pendiente, y no se puede aprobar mientras cite la auditoría interna R2 como fuente 375ms
+   ✓ 7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública > sin aprobar los lugares, una escena aprobada viaja SIN encuadre regional, sin catálogo y sin rastro de los lugares 942ms
+   ✓ 7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública > aprobado por el autor (prueba sintética) viaja solo ese lugar, resuelto y sin notas internas, y la compilación pública encuadra su región 1420ms
+   ✓ 7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compilación pública > un lugar aprobado sobre una versión anterior, o cuya escena no está aprobada, no entra; y la segunda barrera rechaza restos de revisión 381ms
+   ✓ 7B-1 · regresiones: Malvinas, Campeones, controles y cortes censales > Malvinas conserva su resaltado, su rótulo y no recibe fichas de región 393ms
+   ✓ 7B-1 · regresiones: Malvinas, Campeones, controles y cortes censales > Campeones sigue siendo independiente: se enciende sobre una escena del Barco sin tocar el encuadre ni las fichas 421ms
+   ✓ 7B-1 · regresiones: Malvinas, Campeones, controles y cortes censales > los límites actuales siguen apagados por defecto en las escenas del Barco y son independientes de las fichas 398ms
+stderr | tests/publicacion.test.tsx > la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > carga y valida el paquete público; el recorrido tiene solo las 2 escenas aprobadas; una escena no aprobada no se puede abrir ni por enlace
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/publicacion.test.tsx > la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > el camino a las escenas, eventos o puntos no aprobados no existe: ni siquiera se piden sus paquetes
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/publicacion.test.tsx (51 tests) 60594ms
+   ✓ registro real de aprobaciones del autor: vacío → la compilación pública se BLOQUEA > «publish check» sale con código 1 e imprime el bloqueo; «publish build» no escribe NADA y borra cualquier resultado previo 1061ms
+   ✓ inventario de unidades aprobables (con el hash de su contenido efectivo) > el hash es determinista y sensible: un cambio mínimo de texto invalida la aprobación de esa versión 765ms
+   ✓ evaluación: una unidad entra solo con su aprobación válida, sobre su versión exacta y con alcances completos > el conjunto sintético válido compila 412ms
+   ✓ composición del paquete público: contiene EXCLUSIVAMENTE lo aprobado > el análisis de fugas no encuentra nada: ni ids ni títulos de unidades no aprobadas, ni marcadores de revisión 393ms
+   ✓ composición del paquete público: contiene EXCLUSIVAMENTE lo aprobado > sin aprobar el componente de límites actuales no viaja su archivo ni se declara en el manifiesto; sin recursos aprobados no hay carpeta de recursos 412ms
+   ✓ composición del paquete público: contiene EXCLUSIVAMENTE lo aprobado > un recurso aprobado cuya escena no está aprobada no nombra esa escena (no se filtra su id) 804ms
+   ✓ propiedad: para cualquier subconjunto aprobado, nada de lo no aprobado aparece en ningún archivo generado > 40 subconjuntos aleatorios de escenas, acontecimientos, puntos, símbolos, campeones, párrafos y recursos 31034ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > línea base limpia 385ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > una escena no aprobada dentro del bundle (aunque estuviera «oculta») se detecta por su id y por su título 377ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > un acontecimiento no aprobado en eventos.json se detecta; también si solo trae su título 755ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > el prototipo de manchas, las correcciones y los archivos de revisión se detectan por nombre y por marcador 1497ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > un marcador de «no publicable» o de estado pendiente dentro de un archivo generado se detecta 2200ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > un recurso sin aprobación (su archivo o su ficha) o una imagen cualquiera se detectan 1114ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > una decisión de revisión o una instrucción interna de 6I en la cámara se detectan 390ms
+   ✓ el detector de fugas atrapa lo que un error de composición dejaría pasar > un punto de cámara no aprobado (p. ej. Santa Fe) referido desde un acontecimiento se detecta 395ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > carga y valida el paquete público; el recorrido tiene solo las 2 escenas aprobadas; una escena no aprobada no se puede abrir ni por enlace 922ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > 6Q-D: la compilación pública no dibuja manchas, ni franja de evidencia indígena, ni esquema provisional; declara «presencia indígena sin áreas validadas» 652ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > no aparece NINGÚN rótulo ni control de revisión: sin «en revisión», sin insignias, sin estados de revisión, sin prototipo de manchas 666ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > acontecimientos aprobados: se ven con su relato y sus fuentes, sin la maquinaria de 5D; el recurso aprobado se consulta como documento de época 729ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > «Campeones del mundo» sigue apagado por defecto y funciona con las unidades aprobadas 655ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > los límites actuales solo se ofrecen si el autor aprobó ese componente; sin él ni se pide el archivo 1101ms
+   ✓ la aplicación muestra la compilación pública: solo lo aprobado, sin rótulos ni controles de revisión > el camino a las escenas, eventos o puntos no aprobados no existe: ni siquiera se piden sus paquetes 7690ms
+   ✓ segunda barrera en la aplicación: un paquete «público» con restos de revisión no se muestra > el paquete compuesto es válido 437ms
+   ✓ segunda barrera en la aplicación: un paquete «público» con restos de revisión no se muestra > se rechaza: prototipo de manchas, correcciones, escena sin aprobación, retenido, decisiones, capa cultural encendida, imagen de símbolo, recurso sin aprobar 4480ms
+   ✓ separación revisión / pública en el código > el CLI de revisión (inventario de unidades) imprime el hash exacto que el autor debe usar 522ms
+ ✓ tests/fase7b2.test.tsx (48 tests) 10147ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > «Antes» muestra el chip con el conteo de la escena y un solo SVG; el panel explica que no son territorios 847ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > el panel de INAI muestra los conteos y la aclaración de que la localización es referencial; no hay 1.020 marcadores 511ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > «Explorar todos» muestra los nueve con punto, también los de otras épocas, y se puede apagar la capa 560ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > elegir un lugar abre su ficha (denominación, período con escala, tipo, fuente, incertidumbre, estado) y se cierra con Escape devolviendo el foco 1251ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > Localizar con la cámara encuadra el punto en el mismo mapa (foco, sin anillo) y «Volver al encuadre anterior» restituye la vista general 514ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > un lugar sin punto no ofrece «Localizar» y explica por qué; la ficha de Quilmes comunidad no muestra coordenadas 490ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > en una escena sin lugar activo el panel lo dice sin afirmar que no hubo presencia; en 1550 no hay marcadores y Barco sigue intacto 398ms
+   ✓ 7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y volver > móvil: el chip y el panel existen con el texto corto y no hay un segundo mapa 403ms
+   ✓ 7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilación pública sin aprobación real > los hashes de las unidades del Barco no cambian por la capa nueva (compatibilidad con el contrato v2) 360ms
+   ✓ 7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilación pública sin aprobación real > una compilación pública con otras unidades aprobadas NO lleva ningún lugar indígena ni su catálogo 790ms
+   ✓ 7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilación pública sin aprobación real > aprobado por el autor (prueba sintética) viaja SOLO ese lugar, sin bloqueos, hallazgos de R2, notas ni procedencia; las fuentes se podan 767ms
+   ✓ 7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilación pública sin aprobación real > en una compilación pública real con un lugar aprobado la capa funciona y no trae el prototipo ni la información interna 534ms
+   ✓ 7B-2 · regresiones: Barco, censos, Malvinas y Campeones > las escenas del Barco conservan encuadre, orden y fichas 370ms
+   ✓ 7B-2 · regresiones: Barco, censos, Malvinas y Campeones > Malvinas no muestra la capa y conserva su rótulo 367ms
+   ✓ 7B-2 · regresiones: Barco, censos, Malvinas y Campeones > un corte censal conserva su mapa y no ofrece la capa de lugares 570ms
+   ✓ 7B-2 · regresiones: Barco, censos, Malvinas y Campeones > Campeones sigue siendo independiente de la capa: se enciende sin tocar el encuadre ni los lugares 479ms
+   ✓ 7B-2 · regresiones: Barco, censos, Malvinas y Campeones > los controles de la columna siguen siendo los de antes: no se agregó ningún interruptor de lugares 373ms
+stderr | tests/fase6h.test.tsx > datos y accesibilidad > axe: sin violaciones en portada, escena con provincias, escena con cajón abierto, Malvinas con aviso y versión angosta
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6h.test.tsx > datos y accesibilidad > axe: sin violaciones en portada, escena con provincias, escena con cajón abierto, Malvinas con aviso y versión angosta
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6h.test.tsx > datos y accesibilidad > axe: sin violaciones en portada, escena con provincias, escena con cajón abierto, Malvinas con aviso y versión angosta
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6h.test.tsx > divisiones censales: recorrido guiado como modo principal > seleccionar una unidad no permite que el texto cambie el censo elegido
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/fase6h.test.tsx (39 tests) 25016ms
+   ✓ estructura narrativa 6G integrada (propuesta en revisión) > el paquete publicado coincide con lo que generaría 6G, y los límites provinciales con la base de 2010 1179ms
+   ✓ límites provinciales actuales de referencia (derivados, sin geometría nueva) > en la historia los límites actuales están ocultos por defecto, se muestran con «Mostrar límites actuales» rotulados como divisiones de HOY y se apagan 847ms
+   ✓ límites provinciales actuales de referencia (derivados, sin geometría nueva) > también en el capítulo 6 la referencia actual requiere elección explícita 518ms
+   ✓ límites provinciales actuales de referencia (derivados, sin geometría nueva) > en la apertura precolonial los límites actuales están ocultos; la elección de la persona se conserva entre escenas 540ms
+   ✓ límites provinciales actuales de referencia (derivados, sin geometría nueva) > lo único que se dibuja como trazado sigue siendo referencia: contorno, retícula y límites actuales (las manchas indígenas son elipses, no trazados) 445ms
+   ✓ límites provinciales actuales de referencia (derivados, sin geometría nueva) > la referencia actual optativa se dibuja sobre las unidades del mismo SVG 620ms
+   ✓ portada y recorrido guiado > la portada ofrece el recorrido guiado como acción principal y declara la propuesta en revisión 393ms
+   ✓ portada y recorrido guiado > Siguiente recorre las 64 estaciones sin perder ninguna escena ni censo 4799ms
+   ✓ portada y recorrido guiado > cada escena muestra capítulo, posición, fecha, título, síntesis de 6G y la etiqueta de revisión 430ms
+   ✓ portada y recorrido guiado > la línea de tiempo integra los 7 capítulos y las 54 escenas; elegir un capítulo cambia atmósfera y marca 480ms
+   ✓ portada y recorrido guiado > teclado: ← → navegan, Inicio y Fin saltan; con el mapa enfocado las flechas mueven la cámara 471ms
+   ✓ portada y recorrido guiado > enlaces: una escena, un hito 5D antiguo (abre su escena con el hito en foco) y un período 5D 1017ms
+   ✓ Malvinas > acceso propio, cámara a su destino 6I, posiciones por separado y aviso antes de la guerra 576ms
+   ✓ contexto de la escena (cajón) > «Escena» muestra qué comprender, ampliación, hechos con sus fuentes por id y el estado de revisión; nada aprobado 390ms
+   ✓ contexto de la escena (cajón) > desde la lista se abre la ficha 5D (fechas con estado, fuentes con localizador); un hecho retenido no tiene ficha 542ms
+   ✓ contexto de la escena (cajón) > «Mapa y límites»: provincias actuales como referencia, evidencia de la escena, intención de cámara 6G y atribución 407ms
+   ✓ contexto de la escena (cajón) > 6I en el cajón: clase y atribución de cada coordenada, decisiones humanas pendientes (no resueltas) y bloqueos registrados 439ms
+   ✓ contexto de la escena (cajón) > una escena sin destino no muestra atribución de lugares ni punto; explica que es una pausa 439ms
+   ✓ contexto de la escena (cajón) > en Malvinas el cajón recuerda los tres planos que no se mezclan 399ms
+   ✓ datos y accesibilidad > solo se piden los paquetes 5D/6G publicados, la silueta de 1869 y la referencia provincial; nada de research/ ni de 5G 348ms
+   ✓ datos y accesibilidad > si falla la referencia provincial la historia se lee igual y el botón queda deshabilitado 348ms
+   ✓ datos y accesibilidad > axe: sin violaciones en portada, escena con provincias, escena con cajón abierto, Malvinas con aviso y versión angosta 4388ms
+   ✓ datos y accesibilidad > movimiento permitido: la cámara vuela de la vista general al destino 6I de la escena (zoom intermedio) y termina encuadrada 2773ms
+   ✓ divisiones censales: recorrido guiado como modo principal > la estación censal abre con lectura guiada y un único control explícito de exploración 482ms
+   ✓ divisiones censales: recorrido guiado como modo principal > exploración libre conserva su elección al cambiar de corte y permite volver a leerlo 816ms
+   ✓ divisiones censales: recorrido guiado como modo principal > seleccionar una unidad no permite que el texto cambie el censo elegido 561ms
+stderr | tests/campeones.test.tsx > interruptor «Campeones del mundo» > desactivarlo oculta estrellas y pestaña sin alterar el recorrido; reactivarlo conserva el estado de lectura
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > estrellas por desplazamiento del panel > al abrir el panel las tres siguen apagadas; 1978 → 1 estrella, 1986 → 2, 2022 → 3
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > estrellas por desplazamiento del panel > hacia arriba se apagan en orden inverso: 2022 → 1986 → 1978 → ninguna
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > estrellas por desplazamiento del panel > una fluctuación mínima del desplazamiento no enciende ni apaga repetidamente
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > estrellas por desplazamiento del panel > desplazar la página (no el panel) no cambia nada; el cálculo está acotado a un cuadro y usa oyentes pasivos
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > estrellas por desplazamiento del panel > no hay año de campeonato en el recorrido territorial: el año y la escena del recorrido no cambian al leer
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > selección manual y desplazamiento comparten un único estado > clic en un año del panel: desplaza hasta su sección, enciende acumulativamente y el desplazamiento programático no lo contradice
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > selección manual y desplazamiento comparten un único estado > las estrellas del mapa son años seleccionables: 2022 enciende las tres y 1978 deja una; mismo estado que el panel
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > selección manual y desplazamiento comparten un único estado > con el panel cerrado se puede elegir un año; al abrirlo el panel muestra esa sección (sin animar)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > selección manual y desplazamiento comparten un único estado > el teclado en el panel (Fin, flechas) devuelve el control al desplazamiento tras una selección manual
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > la capa no altera el recorrido histórico principal > navegar entre escenas con la capa activa conserva las estrellas y no cambia el recorrido
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > relato primero, fuentes y notas al final > cada campeonato: año y título → relato breve → fuentes y notas al final, sin intercalar bloques de fuentes
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > relato primero, fuentes y notas al final > las fuentes siguen verificables y accesibles: enlaces descriptivos, que abren en pestaña nueva avisando, con su licencia y localizador
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > relato primero, fuentes y notas al final > también en la ficha general de un acontecimiento: relato → contexto → reservas próximas → fuentes al final
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > móvil, movimiento reducido y accesibilidad > móvil: el interruptor usa la etiqueta corta «Campeones», las estrellas se ven y el panel (hoja inferior) las activa
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > móvil, movimiento reducido y accesibilidad > teclado: estrellas y años son botones con nombre; el panel es una región enfocable que se desplaza con el teclado
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > móvil, movimiento reducido y accesibilidad > axe: sin violaciones con las estrellas, el panel de lectura y el interruptor (ancho y angosto)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > móvil, movimiento reducido y accesibilidad > axe: sin violaciones con las estrellas, el panel de lectura y el interruptor (ancho y angosto)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/campeones.test.tsx > fuentes del panel general: compactas y agrupadas > la pestaña «Fuentes» de una escena lista las fuentes en forma compacta (una línea de notas por fuente)
+Warning: An update to StoryMap inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/campeones.test.tsx (30 tests) 16106ms
+   ✓ interruptor «Campeones del mundo» > arranca desactivado, es pequeño y de menor jerarquía que «Malvinas», y no usa el nombre «Hitos culturales» 819ms
+   ✓ interruptor «Campeones del mundo» > activarlo muestra tres estrellas apagadas con «0 de 3 títulos» y nombre accesible; no abre nada ni cambia la escena 623ms
+   ✓ interruptor «Campeones del mundo» > desactivarlo oculta estrellas y pestaña sin alterar el recorrido; reactivarlo conserva el estado de lectura 712ms
+   ✓ interruptor «Campeones del mundo» > se opera con el teclado (Espacio) y es independiente de «Mostrar límites actuales» y del esquema provisional de manchas 539ms
+   ✓ estrellas por desplazamiento del panel > al abrir el panel las tres siguen apagadas; 1978 → 1 estrella, 1986 → 2, 2022 → 3 683ms
+   ✓ estrellas por desplazamiento del panel > hacia arriba se apagan en orden inverso: 2022 → 1986 → 1978 → ninguna 722ms
+   ✓ estrellas por desplazamiento del panel > una fluctuación mínima del desplazamiento no enciende ni apaga repetidamente 716ms
+   ✓ estrellas por desplazamiento del panel > desplazar la página (no el panel) no cambia nada; el cálculo está acotado a un cuadro y usa oyentes pasivos 490ms
+   ✓ estrellas por desplazamiento del panel > no hay año de campeonato en el recorrido territorial: el año y la escena del recorrido no cambian al leer 507ms
+   ✓ selección manual y desplazamiento comparten un único estado > clic en un año del panel: desplaza hasta su sección, enciende acumulativamente y el desplazamiento programático no lo contradice 598ms
+   ✓ selección manual y desplazamiento comparten un único estado > las estrellas del mapa son años seleccionables: 2022 enciende las tres y 1978 deja una; mismo estado que el panel 500ms
+   ✓ selección manual y desplazamiento comparten un único estado > con el panel cerrado se puede elegir un año; al abrirlo el panel muestra esa sección (sin animar) 513ms
+   ✓ selección manual y desplazamiento comparten un único estado > el teclado en el panel (Fin, flechas) devuelve el control al desplazamiento tras una selección manual 510ms
+   ✓ la capa no altera el recorrido histórico principal > navegar entre escenas con la capa activa conserva las estrellas y no cambia el recorrido 730ms
+   ✓ la capa no altera el recorrido histórico principal > las estrellas son vectoriales propias: sin imágenes ni escudo; posición fija de la composición, no ligada al zoom 408ms
+   ✓ relato primero, fuentes y notas al final > cada campeonato: año y título → relato breve → fuentes y notas al final, sin intercalar bloques de fuentes 435ms
+   ✓ relato primero, fuentes y notas al final > las fuentes siguen verificables y accesibles: enlaces descriptivos, que abren en pestaña nueva avisando, con su licencia y localizador 1135ms
+   ✓ relato primero, fuentes y notas al final > también en la ficha general de un acontecimiento: relato → contexto → reservas próximas → fuentes al final 455ms
+   ✓ móvil, movimiento reducido y accesibilidad > móvil: el interruptor usa la etiqueta corta «Campeones», las estrellas se ven y el panel (hoja inferior) las activa 605ms
+   ✓ móvil, movimiento reducido y accesibilidad > teclado: estrellas y años son botones con nombre; el panel es una región enfocable que se desplaza con el teclado 484ms
+   ✓ móvil, movimiento reducido y accesibilidad > movimiento reducido: el desplazamiento programático es instantáneo y las animaciones y transiciones de las estrellas se anulan 458ms
+   ✓ móvil, movimiento reducido y accesibilidad > axe: sin violaciones con las estrellas, el panel de lectura y el interruptor (ancho y angosto) 2905ms
+   ✓ fuentes del panel general: compactas y agrupadas > la pestaña «Fuentes» de una escena lista las fuentes en forma compacta (una línea de notas por fuente) 430ms
+stderr | tests/fase6m.test.tsx > prototipo interno de manchas (6P): sin respaldo documental, solo en la vista local de revisión > 6Q-D: en s01 las manchas aparecen solas (sin interruptor), son elipses suaves, sin nombres ni rótulos de región y rotuladas como esquema provisional
+Warning: `NaN` is an invalid value for the `left` css style property.
+    at div
+    at div
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase6m.test.tsx > Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/fase6m.test.tsx (32 tests) 17587ms
+   ✓ prototipo interno de manchas (6P): sin respaldo documental, solo en la vista local de revisión > 6Q-D: en s01 las manchas aparecen solas (sin interruptor), son elipses suaves, sin nombres ni rótulos de región y rotuladas como esquema provisional 829ms
+   ✓ prototipo interno de manchas (6P): sin respaldo documental, solo en la vista local de revisión > desde s02 el prototipo no se ofrece ni se dibuja: las ciudades fundadas no ocultan ninguna zona ni «reemplazan» a nadie 488ms
+   ✓ prototipo interno de manchas (6P): sin respaldo documental, solo en la vista local de revisión > 6Q-D: las manchas se retiran al salir de s01, no se reactivan sobre escenas posteriores y vuelven solas al regresar a s01 880ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > es un interruptor accesible: rol switch, nombre, estado, teclado (Espacio y Enter) y objetivo táctil de 44 px en el CSS 450ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > muestra solo líneas finas y tenues rotuladas «divisiones actuales», nunca las de la época 401ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > es INDEPENDIENTE de las capas históricas: encender o apagar los límites actuales no toca las manchas ni las ciudades 428ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > las ciudades no dependen de los límites actuales: se ven con y sin ellos 410ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > la elección de la persona sobre los límites actuales se conserva al pasar de escena en escena, también hacia atrás 731ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > en el CSS y los datos no hay una referencia compartida: los límites actuales no se usan como sustituto de jurisdicciones de época 360ms
+   ✓ «Mostrar límites actuales»: capa de referencia independiente de las capas históricas > si falla la referencia provincial, el interruptor queda deshabilitado y las capas históricas siguen 347ms
+   ✓ historia temprana: más visual, menos referencia actual > en los capítulos 1–4 el contorno actual es tenue; en los demás, normal 690ms
+   ✓ historia temprana: más visual, menos referencia actual > las fundaciones con puntos de referencia se encuadran como conjunto sin dibujar un territorio: la vista de conjunto no lleva anillo 353ms
+   ✓ historia temprana: más visual, menos referencia actual > la leyenda declara las categorías distintas y que no se dibujan jurisdicciones sin geometría verificada; el prototipo se rotula aparte 405ms
+   ✓ historia temprana: más visual, menos referencia actual > red: el prototipo y las correcciones se cargan como paquetes de la vista de revisión; nada de research/ 358ms
+   ✓ correcciones de 6L integradas en textos y chips (nada aprobado) > en la escena una pendiente se ve claramente pendiente (aviso y «Qué falta») y s13 está excluida, sin romper la navegación 833ms
+   ✓ correcciones de 6L integradas en textos y chips (nada aprobado) > la ficha de un chip corregido muestra la propuesta de 6L como no aprobada y conserva el texto anterior 445ms
+   ✓ guiado como modo principal; libre retira el texto; la historia pesa más que los censos > en libre se retira el HUD censal y se conserva el mapa, sin desconectar la cronología 630ms
+   ✓ guiado como modo principal; libre retira el texto; la historia pesa más que los censos > la capa «Campeones del mundo» sigue apagada por defecto y no cambia la historia territorial 362ms
+   ✓ Malvinas conserva su bloque prudente; móvil y accesibilidad > Malvinas: aviso de guerra, reservas y vista regional intactos; sus lugares actuales se rotulan como referencia 412ms
+   ✓ Malvinas conserva su bloque prudente; móvil y accesibilidad > móvil: las capas y el interruptor funcionan en la versión angosta 387ms
+   ✓ Malvinas conserva su bloque prudente; móvil y accesibilidad > axe: sin violaciones con manchas, ciudades, límites actuales y la escena pendiente (ancha y angosta) 7021ms
+stderr | tests/fase7a.test.tsx > 7A · no se crean mapas adicionales > hay un único SVG de mapa, y es el mismo nodo de la portada a la historia, al censo y de vuelta
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase7a.test.tsx > 7A · no se crean mapas adicionales > hay un único SVG de mapa, y es el mismo nodo de la portada a la historia, al censo y de vuelta
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase7a.test.tsx > 7A · los límites políticos modernos no se activan por error > los rótulos de regiones físicas son de HOY, pocos y no aparecen con un corte censal
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+stderr | tests/fase7a.test.tsx > 7A · los marcadores y las capas históricas mantienen su prioridad visual sobre la base > orden de dibujo: base (tierra) → contorno actual → agua de la base → manchas → provincias → marcadores y rótulos de pantalla
+Warning: An update to Story inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/fase7a.test.tsx (33 tests) 11917ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena s01: costa, territorio y ríos de Sudamérica dibujados (sin censo) 754ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena s03: costa, territorio y ríos de Sudamérica dibujados (sin censo) 494ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena s05: costa, territorio y ríos de Sudamérica dibujados (sin censo) 458ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena s10: costa, territorio y ríos de Sudamérica dibujados (sin censo) 408ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena qc-santiago: costa, territorio y ríos de Sudamérica dibujados (sin censo) 378ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > escena malvinas-03: costa, territorio y ríos de Sudamérica dibujados (sin censo) 379ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > la portada y las 54 escenas comparten la misma base: se carga una sola vez y no depende de la escena 609ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > una base con formato inválido (p. ej. con fronteras) se descarta sin romper el mapa 399ms
+   ✓ 7A · la base geográfica permanece visible en las escenas sin censos > los ríos se muestran por escalones de importancia según el zoom (los menores solo al acercarse) 758ms
+   ✓ 7A · no se crean mapas adicionales > hay un único SVG de mapa, y es el mismo nodo de la portada a la historia, al censo y de vuelta 676ms
+   ✓ 7A · los límites políticos modernos no se activan por error > con el interruptor apagado por defecto no se dibuja ninguna línea política; al encenderlo solo aparecen las provincias actuales, con la base intacta 402ms
+   ✓ 7A · los límites políticos modernos no se activan por error > la base declara en pantalla que es geografía actual (leyenda, pie y cajón) y no la presenta como época 454ms
+   ✓ 7A · los límites políticos modernos no se activan por error > los rótulos de regiones físicas son de HOY, pocos y no aparecen con un corte censal 519ms
+   ✓ 7A · las capas censales siguen funcionando sobre la base > los diez cortes se dibujan con la base debajo de las unidades, del contorno y de los límites actuales 486ms
+   ✓ 7A · los marcadores y las capas históricas mantienen su prioridad visual sobre la base > orden de dibujo: base (tierra) → contorno actual → agua de la base → manchas → provincias → marcadores y rótulos de pantalla 411ms
+   ✓ 7A · los marcadores y las capas históricas mantienen su prioridad visual sobre la base > la base no capta el puntero ni el foco, no anima y no se anuncia (no estorba a los marcadores ni al teclado) 374ms
+   ✓ 7A · los marcadores y las capas históricas mantienen su prioridad visual sobre la base > los rótulos físicos no se dibujan sobre marcadores ni rótulos de ciudades (se omiten si chocan) 389ms
+   ✓ 7A · Malvinas y Campeones no sufren regresiones > Malvinas: el resaltado sigue siendo del atlas (unidad del contorno, sin color de soberanía); la base no nombra ni colorea territorios 374ms
+   ✓ 7A · Malvinas y Campeones no sufren regresiones > Campeones: el interruptor sigue siendo independiente y no toca la base 397ms
+   ✓ 7A · las restricciones editoriales de 6P permanecen intactas > sin aprobarla, la base NO viaja a la compilación pública ni se declara en su manifiesto 782ms
+   ✓ 7A · las restricciones editoriales de 6P permanecen intactas > aprobada por el autor, viaja idéntica (mismo hash) y el manifiesto la declara; la compilación pública carga y dibuja la base 970ms
+   ✓ 7A · las restricciones editoriales de 6P permanecen intactas > en la compilación pública sin la base, el mapa no la pide y funciona como antes 546ms
+ ✓ tests/fase6j.test.tsx (28 tests) 12675ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > elegir un acontecimiento lleva la cámara a su destino 6I, muestra fecha, título y síntesis, y se puede soltar 969ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > un acontecimiento sin destino no mueve la cámara y lo dice sin inventar un lugar 506ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > lo condicionado se rotula en la escena, en la ficha y en la lista; «corroborado» aclara que no es aprobación 696ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > la ficha reúne síntesis, contexto, consecuencia, reservas, fuentes con localizador y derechos; las batallas son episodios sin ubicar 483ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > una fuente con ficha desalineada se declara en la ficha (no se interpreta) 463ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > muchos acontecimientos: se muestran los primeros y el resto se expande («+N más») 433ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > Fuentes del cajón: títulos, lectura y licencia de todas las fuentes de la escena 438ms
+   ✓ acontecimientos en la escena: cámara, síntesis, contexto y fuentes bajo demanda > un enlace con un acontecimiento abre su escena con el acontecimiento en foco (también ids de 5D antiguos) 747ms
+   ✓ símbolos patrios en la cronología (sin imágenes) > la pestaña «Símbolos» cuenta creación, reconocimiento y evolución con tipografía; no usa imágenes y explica por qué 433ms
+   ✓ símbolos patrios en la cronología (sin imágenes) > las lecturas ampliadas de 6D (independencia) son opcionales, provisionales y con estado por párrafo 403ms
+   ✓ Malvinas, provincias y capas fuera de producción > malvinas-10: vista regional honesta (sin puntos en mar abierto) que dice qué queda fuera del encuadre 424ms
+   ✓ Malvinas, provincias y capas fuera de producción > los límites actuales están ocultos por defecto en las escenas históricas (también en el capítulo 6); la capa de 1884 no está en producción 731ms
+   ✓ Malvinas, provincias y capas fuera de producción > red: solo paquetes publicados; nada de research/, 5G (gobernaciones, Georef) ni imágenes 381ms
+   ✓ accesibilidad de la nueva interfaz > axe: escena con acontecimiento en foco, ficha, símbolos, capa «Campeones del mundo» y móvil 4606ms
+   ✓ accesibilidad de la nueva interfaz > teclado: los acontecimientos son botones con estado (aria-pressed) y Escape cierra el cajón devolviendo el foco 451ms
+stderr | tests/fase7fb.test.tsx > 7F-B · escritorio, teclado y navegación bibliográfica > hover y foco muestran solo texto y localizador, sin URL ni otro botón
+Warning: An update to Citation inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Citation (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:547:21)
+    at main
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+
+stderr | tests/fase7fb.test.tsx > 7F-B · escritorio, teclado y navegación bibliográfica > Enter abre la biblioteca y Escape retorna, sin navegar la escena con flechas del diálogo
+Warning: An update to Citation inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Citation (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:547:21)
+    at main
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+
+ ✓ tests/fase7fb.test.tsx (37 tests) 9222ms
+   ✓ 7F-B · identidad y procedencia sin una segunda copia editable de metadatos > conserva el bloqueo de M11 y las fuentes B/C/D sin sustituir afirmaciones ni unidades 459ms
+   ✓ 7F-B · identidad y procedencia sin una segunda copia editable de metadatos > conserva las fichas históricas anidadas únicamente si el acontecimiento fue aprobado 1477ms
+   ✓ 7F-B · identidad y procedencia sin una segunda copia editable de metadatos > detecta fichas anidadas incompletas sin bloquear otra manifestación válida de la obra 758ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > conserva 295 unidades, los seis reconocimientos globales y el bloqueo real 364ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > las citas de acontecimientos excluidos no se convierten en aprobaciones implícitas de su escena 433ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > cambiar solo un código invalida hashes de sus unidades, sin tocar el ledger 673ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > un cambio de licencia altera los hashes de los usos, manteniendo los localizadores 717ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > una cita narrativa de archivo local necesita su propietario aprobado y no admite archivos huérfanos 691ms
+   ✓ 7F-B · dependencias 6P y compilación pública aislada > solo deriva bibliografía de unidades aprobadas en el positivo sintético; no copia otras fichas 1096ms
+stderr | tests/fase6qd.test.tsx > 6Q-D · pueblos originarios: activación automática y límites del prototipo > la tarjeta del esquema es general: no nombra pueblos ni ubicaciones y admite puntero, tacto y teclado
+Warning: `NaN` is an invalid value for the `left` css style property.
+    at div
+    at div
+    at StoryMap (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/StoryMap.tsx:55:11)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/fase6qd.test.tsx (25 tests) 8541ms
+   ✓ 6Q-D · pueblos originarios: activación automática y límites del prototipo > en revisión, s01 muestra las manchas sin interruptor; al avanzar se retiran y no vuelven en escenas posteriores 956ms
+   ✓ 6Q-D · pueblos originarios: activación automática y límites del prototipo > las manchas son elipses uniformes: sin región, sin pueblo, sin nombres y con la intensidad fija (no codifica población) 502ms
+   ✓ 6Q-D · pueblos originarios: activación automática y límites del prototipo > la tarjeta del esquema es general: no nombra pueblos ni ubicaciones y admite puntero, tacto y teclado 533ms
+   ✓ 6Q-D · pueblos originarios: activación automática y límites del prototipo > la leyenda de las escenas posteriores declara ausencia de datos, no ausencia de pueblos 401ms
+   ✓ 6Q-D · fichas de evidencia indígena: solo lo documentado, sin ubicaciones ni nombres inventados > en la interfaz: botón con aria-expanded, abre con foco/clic, muestra fuente enlazada y se cierra con Escape; no se ubica en el mapa 1170ms
+   ✓ 6Q-D · fichas de evidencia indígena: solo lo documentado, sin ubicaciones ni nombres inventados > también se consultan en la pestaña «Mapa y límites» (alternativa accesible para móvil y lectores de pantalla) 471ms
+   ✓ 6Q-D · columna de controles del mapa > orden: Campeones, límites actuales, acercar, alejar, vista general, volver al encuadre; cada uno con nombre accesible 366ms
+   ✓ 6Q-D · columna de controles del mapa > no hay interruptor del prototipo ni botones duplicados; el estado de cada control se conserva 488ms
+   ✓ 6Q-D · columna de controles del mapa > en pantallas angostas «Campeones» vuelve a la barra superior y los controles forman una fila compacta de íconos 376ms
+   ✓ 6Q-D · columna de controles del mapa > la leyenda es compacta y se despliega a pedido; las atribuciones obligatorias siguen visibles 388ms
+   ✓ 6Q-D · secuencias sin rutas ni pines: Ciudad del Barco y Malvinas > los cuatro estados se presentan como una secuencia con indicador, progreso, fechas y un mismo componente montado 551ms
+   ✓ 6Q-D · secuencias sin rutas ni pines: Ciudad del Barco y Malvinas > Malvinas: diez pasos, el actual nombrado, navegación por indicador y el aviso de guerra conservado 443ms
+   ✓ 6Q-D · jerarquía del relato, censos y una sola instancia cartográfica > cada escena muestra como máximo tres acontecimientos y un principal; el resto, por divulgación progresiva 388ms
+   ✓ 6Q-D · jerarquía del relato, censos y una sola instancia cartográfica > las precisiones de una transformación administrativa quedan plegadas en la escena y completas en la evidencia 357ms
+   ✓ 6Q-D · jerarquía del relato, censos y una sola instancia cartográfica > los diez censos siguen en la cronología y entrar a uno conserva el mismo SVG; la jerarquía de líneas distingue contorno y unidades 565ms
+   ✓ 6Q-D · jerarquía del relato, censos y una sola instancia cartográfica > Campeones conserva su interruptor, sus tres estrellas y su independencia de la historia 417ms
+ ✓ tests/temporal.test.ts (47 tests) 43ms
+stderr | tests/cronologia.test.tsx > cronología · los nombres no se cortan y se ven completos al pasar o enfocar > accesibilidad: cada hito conserva su nombre accesible (fecha y título) y el recorrido con flechas sigue el orden de la línea a través de los tramos
+Warning: An update to ForwardRef(Rail2) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Rail2 (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Rail.tsx:7:64)
+
+ ✓ tests/cronologia.test.tsx (15 tests) 2506ms
+   ✓ cronología · integrada en la aplicación > el encabezado y el anuncio accesible comparten seis capítulos; Malvinas es un hilo interno 763ms
+   ✓ cronología · integrada en la aplicación > la aplicación muestra la línea continua, sincronizada con la escena activa, y al cambiar de escena el segmento activo sigue a su capítulo 759ms
+stderr | tests/app.test.tsx > una sola aplicación, mapa y cronología > las flechas de la regla navegan por historia y censos sin una segunda regla
+Warning: An update to ForwardRef(Rail2) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at Rail2 (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Rail.tsx:7:64)
+    at main
+    at div
+    at BibliographyProvider (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/bibliography/Bibliography.tsx:63:33)
+    at Story (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/story/Story.tsx:86:18)
+    at Atlas (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:57:18)
+    at App (/home/bucci/Proyectos/un-territorio-en-el-tiempo-7fb-cierre/frontend/src/App.tsx:13:16)
+
+ ✓ tests/app.test.tsx (23 tests) 17865ms
+   ✓ una sola aplicación, mapa y cronología > abre portada, enlace histórico o estación censal sin un visor complementario 1656ms
+   ✓ una sola aplicación, mapa y cronología > incorpora diez censos y treinta escenas a una única cronología 656ms
+   ✓ una sola aplicación, mapa y cronología > historia → censo → censo → historia preserva el mismo SVG y descarta unidades incompatibles 809ms
+   ✓ una sola aplicación, mapa y cronología > el año de la URL cambia con la cronología y popstate recupera la selección 695ms
+   ✓ una sola aplicación, mapa y cronología > enlaces antiguos y recargas resuelven sólo estaciones existentes 457ms
+   ✓ una sola aplicación, mapa y cronología > las flechas de la regla navegan por historia y censos sin una segunda regla 522ms
+   ✓ datos censales en el visor compartido > sólo carga el contexto y el corte solicitado 504ms
+   ✓ datos censales en el visor compartido > carga los diez cortes con el número exacto de unidades, sin acumular capas 2476ms
+   ✓ datos censales en el visor compartido > cada trazado es la geometría de su unidad, con la proyección común 557ms
+   ✓ datos censales en el visor compartido > expresa todas las advertencias esenciales y la licencia del corte 538ms
+   ✓ datos censales en el visor compartido > conserva unidades insulares y declara excluidas sin inventar Montecarlo 644ms
+   ✓ datos censales en el visor compartido > colorea exclusivamente atributos disponibles y actualiza la leyenda al cambiar de corte 917ms
+   ✓ datos censales en el visor compartido > ocultar las divisiones mantiene la fecha, las fuentes y la referencia actual independientes 703ms
+   ✓ datos censales en el visor compartido > los límites actuales empiezan apagados y son independientes del censo 513ms
+   ✓ selección, filtros, ficha y exploración > seleccionar una unidad resalta exactamente su geometría y alterna la selección 536ms
+   ✓ selección, filtros, ficha y exploración > la ficha sólo muestra campos reales y advierte IDs no estables y ausencia de superficies 855ms
+   ✓ selección, filtros, ficha y exploración > Malvinas 1869 conserva código derivado y reservas de administración 720ms
+   ✓ selección, filtros, ficha y exploración > busca sin acentos, filtra por provincia actual y selecciona desde una lista accesible 1065ms
+   ✓ selección, filtros, ficha y exploración > Escape en el SVG limpia selección y la lista no hereda filtros de otro corte 1031ms
+   ✓ selección, filtros, ficha y exploración > la exploración libre retira el HUD y vuelve al mismo censo y SVG 552ms
+   ✓ red, errores y contenido sin geometría > 1895 retrasada no reemplaza 1914 y no se usa la geometría previa como relleno 535ms
+   ✓ red, errores y contenido sin geometría > error de carga permite reintento sin desmontar mapa ni cambiar la fecha 550ms
+   ✓ red, errores y contenido sin geometría > en 1816 y 1853 no representa censo ni frontera histórica inventada 372ms
+ ✓ tests/data-integrity.test.ts (19 tests) 759ms
+ ✓ tests/fase7pb.test.ts (30 tests) 26450ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > el caso real antes omitido se rechaza incluso con reconocimientos y aprobaciones sintéticas completos 1795ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > referencias por ID y documento local cubierto por la misma aprobación son válidas en un fixture 1256ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza sourceIds sin destino 697ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza layerIds sin destino 705ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza periodIds sin destino 693ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida https:// 365ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida research/interno.md 399ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida ../oculto.json 359ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida %2e%2e/oculto.json 354ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida javascript:alert(1) 377ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza URL interna o inválida census/no-existe.json 366ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza licencia incompatible CC BY-NC 4.0 aunque se declare verificada 688ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza licencia incompatible CC BY-ND 4.0 aunque se declare verificada 707ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > no confunde citar una obra NC con redistribuir sus mapas o datos 362ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > rechaza fuentes sin licencia, URL, ficha o con IDs repetidos y archivos JSON inválidos 1673ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > un archivo presente sin propietario editorial tampoco sirve de dependencia 359ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > una dependencia de otro componente necesita su propia aprobación, vigente y no excluida 714ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > no se puede ocultar una referencia documental en propiedades de un GeoJSON 699ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > sustituir solo R2 no hace verificables las otras fichas incompletas del Barco 375ms
+   ✓ 7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim > el escáner detecta marcadores y alteraciones en los archivos copiados, y el compositor rechaza inventarios viejos 1425ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-csv6c no puede omitirse en el reconocimiento de una escena 379ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-licencias no puede omitirse en el reconocimiento de una escena 357ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-gates no puede omitirse en el reconocimiento de una escena 362ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-cartografia no puede omitirse en el reconocimiento de una escena 360ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-fuentes6d no puede omitirse en el reconocimiento de una escena 376ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > REV-sinfuentecoordenada no puede omitirse en el reconocimiento de una escena 360ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > todas las escenas incluyen las seis, no crea unidades duplicadas y cambiar la decisión invalida el hash 695ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > quitar una decisión o duplicarla bloquea las escenas 738ms
+   ✓ 7P-B · las seis decisiones globales de 6I tienen propietario y hash > el Pilar usa el documento público cotejado, conserva texto y permanece sin aprobar 338ms
+   ✓ 7P-B · Vite público e inspector reales en copia temporal sintética; adulteraciones bloqueadas y ledger real intacto 8116ms
+ ✓ tests/contract.test.ts (23 tests) 226ms
+ ✓ tests/geometry.test.ts (72 tests) 3220ms
+   ✓ encuadre y proyección > en pantallas angostas el continente queda libre de la zona de rótulos superpuestos y cabe entero 1046ms
+ ✓ tests/fase6a.test.tsx (9 tests) 227ms
+ ✓ tests/fase6qc.test.tsx (9 tests) 1957ms
+   ✓ 6Q-C: profundidad histórica y límites documentales > incluye detalles y cámara contextual en hashes; aprobar una escena no aprueba acontecimientos 1888ms
+ ✓ tests/fase5a.test.tsx (12 tests) 769ms
+   ✓ página única con el recorrido > el censo explica su naturaleza dentro de la misma cronología histórica 756ms
+ ✓ tests/state.test.ts (12 tests) 37ms
+ ✓ tests/geometryStore.test.ts (8 tests) 1009ms
+   ✓ GeometryStore: carga diferida, carreras, caché y errores > la caché es limitada: tras visitar los diez cortes quedan como máximo maxReady + el visible 425ms
+ ✓ tests/editorial.test.ts (6 tests) 135ms
+ ✓ tests/temporal-navigation.test.ts (8 tests) 15ms
+
+ Test Files  24 passed (24)
+      Tests  668 passed (668)
+   Start at  17:40:16
+   Duration  274.35s (transform 1.42s, setup 1.53s, collect 8.92s, tests 246.04s, environment 11.12s, prepare 1.48s)
