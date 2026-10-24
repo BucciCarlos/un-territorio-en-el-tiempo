@@ -279,6 +279,12 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
           para la web, y los límites provinciales se derivaron de las unidades de 2010 (cambios respecto del original).
         </p>
       )}
+      {(scene.frame.kind === 'point' || scene.events.some((e) => e.frame?.kind === 'point')) && (
+        <p className="source__attr" data-testid="notes-places-credits">
+          <strong>Lugares de referencia (puntos y localidades de hoy):</strong> Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL, © colaboradores de OpenStreetMap) y Wikidata (CC0).
+          Orientan; no son el sitio histórico.{scene.placeId ? ' El detalle y la licencia de cada referencia están en «Localización de esta escena».' : ''}
+        </p>
+      )}
       {src && <SourceList sources={[src]} empty="" />}
       <h3>Alcance</h3>
       <p className="notice notice--warn" data-testid="completeness-note">{data.manifest.statement}</p>

@@ -72,15 +72,17 @@ describe('7D-S1 · atribuciones: completas, sin recorte y con enlace visible', (
     await waitFor(() => expect(attr.textContent).toMatch(/CC BY 2\.5 AR/), { timeout: 8000 });
     expect(attr.textContent).toMatch(/Rodríguez/);
     expect(attr.textContent).toMatch(/Natural Earth/);
-    expect(screen.getByTestId('attr-more')).toHaveTextContent('atribución completa y cambios');
+    expect(screen.getByTestId('attr-more')).toHaveAttribute('aria-label', expect.stringMatching(/atribución completa/));
   });
 
-  it('la regla de CSS ya no recorta con elipsis ni oculta el desborde, y amplía el área táctil del enlace', () => {
+  it('la regla de CSS ya no recorta con elipsis ni oculta el desborde, y el botón de créditos mide 44×44', () => {
     const attr = css.match(/\.sx-attr \{[^}]*\}/)?.[0] ?? '';
     expect(attr).not.toMatch(/text-overflow/);
     expect(attr).not.toMatch(/white-space:\s*nowrap/);
     expect(attr).not.toMatch(/overflow:\s*hidden/);
-    expect(css).toMatch(/\.sx-attr \.sx-link::after \{[^}]*inset: -9px/);
+    const more = css.match(/\.sx-attr__more \{[^}]*\}/)?.[0] ?? '';
+    expect(more).toMatch(/width: 44px/);
+    expect(more).toMatch(/height: 44px/);
     // la línea de tiempo cede la altura extra de la atribución en varias líneas
     expect(css).toContain('var(--attr-x, 0px)');
   });

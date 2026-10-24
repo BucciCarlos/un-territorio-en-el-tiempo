@@ -94,6 +94,8 @@ const AREA_TINTS = ['#c2a56f', '#b58a74', '#88a68f', '#8199ad'];
 const BLOB_SPREAD = 1.2;
 
 /** Rótulos de regiones físicas de la base (7A): orientan, no son datos históricos. Rotación en grados según la proyección cónica; visibles en una banda de zoom. */
+/** Alto que ocupan el rótulo y el subtítulo bajo el anillo de foco (y 62–78 del grupo del anillo, más el cuerpo de la letra). */
+const RING_LABEL_RESERVE = 44;
 const BASE_LABEL_VIEW: Record<string, { rot: number; minK: number; maxK: number }> = {
   'andes': { rot: -83, minK: 0.8, maxK: 3.2 },
   'patagonia': { rot: 0, minK: 0.8, maxK: 3.2 },
@@ -235,8 +237,9 @@ export function StoryMap(props: StoryMapProps) {
     [shapes.bounds, width, height, insets, compact],
   );
   const sceneTransform = useCallback(
-    (): Transform => (focus ? focusTransform(focus, projection, width, height, insets) : overviewTransform()),
-    [focus, projection, width, height, insets, overviewTransform],
+    // 7D-S2: el rótulo del anillo cuelga ~80 px bajo el punto; en composición apilada se reserva ese alto para que no pise el texto de abajo.
+    (): Transform => (focus ? focusTransform(focus, projection, width, height, compact ? { ...insets, bottom: insets.bottom + RING_LABEL_RESERVE } : insets) : overviewTransform()),
+    [focus, projection, width, height, insets, overviewTransform, compact],
   );
 
   /* ── Zoom y desplazamiento del usuario (d3-zoom) ── */

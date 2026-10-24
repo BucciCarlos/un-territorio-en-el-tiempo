@@ -602,10 +602,16 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
         <p className="sx-attr" ref={attrRef} data-testid="map-attribution">
           {cut && (
             <>
-              <span>{cut.fuente.autor} · {cut.licencia.nombre} · geometrías simplificadas, fundidas y derivadas para la web · </span>
-              {geoBase && <span data-testid="attr-geobase">base física: Natural Earth (dominio público), simplificada · </span>}
-              {usesPoints && <span data-testid="attr-places">lugares de referencia: Servicio Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL), Wikidata (CC0) · </span>}
-              <button type="button" className="sx-link" onClick={() => openTab(selectedCut ? 'censo' : 'mapa')} data-testid="attr-more">atribución completa y cambios</button>
+              {/* 7D-S2: atribución breve (autoría, licencia, cambios y, si se usan, los lugares de referencia) en una línea en cualquier ancho;
+                  la completa (con la descripción de los cambios, Natural Earth y Wikidata) se abre con el botón «Créditos». La base física (dominio público) se suma
+                  a la línea solo en pantallas anchas. */}
+              <span>{cut.fuente.autor} · {cut.licencia.nombre} · con cambios</span>
+              {geoBase && <span className="sx-attr__ne" data-testid="attr-geobase">base física: Natural Earth (dominio público), simplificada</span>}
+              {usesPoints && <span data-testid="attr-places">Georef y GeoNames (CC BY 4.0), OpenStreetMap (ODbL)</span>}
+              <button type="button" className="sx-attr__more" onClick={() => openTab(selectedCut ? 'censo' : 'mapa')} data-testid="attr-more" aria-label="Créditos: atribución completa, licencias y cambios realizados">
+                <span className="sx-attr__mark" aria-hidden="true">©</span>
+                <span className="sx-attr__label" aria-hidden="true">Créditos</span>
+              </button>
             </>
           )}
         </p>
