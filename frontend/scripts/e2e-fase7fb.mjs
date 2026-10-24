@@ -64,6 +64,8 @@ try{
  await click(p,'.bib-tools input');await p.type('.bib-tools input','Rodríguez');ok('búsqueda por autor o institución',await p.$$eval('.bib-entry',es=>es.length)>0);
  await p.$eval('.bib-tools input',e=>{e.value='';e.dispatchEvent(new Event('input',{bubbles:true}));});
  await p.select('.bib-tools select','ARQ');await click(p,'.bib-library .bib-close');await p.waitForFunction(()=>!document.querySelector('.bib-library'));
+ // El cierre restaura el foco en requestAnimationFrame, después de retirar el diálogo.
+ await p.waitForFunction(selector=>document.activeElement?.matches(selector),{},c.selector);
  const restored=await p.evaluate(()=>({hash:location.hash,scene:document.querySelector('[data-testid=story]').dataset.scene,scroll:document.querySelector('[data-testid=drawer-panel]').scrollTop,focused:!!document.activeElement.matches('[data-citation]')}));
  ok('regreso conserva escena, hash, desplazamiento y foco de la cita',original.hash===restored.hash&&original.scene===restored.scene&&Math.abs(original.scroll-restored.scroll)<2&&restored.focused,JSON.stringify(restored));
  const start=performance.now();await click(p,c.selector);await p.waitForSelector(`[id="fuente-${c.code}"]`);metrics.desktopOpenMilliseconds=performance.now()-start;

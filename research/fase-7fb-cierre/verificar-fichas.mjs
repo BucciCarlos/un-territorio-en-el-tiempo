@@ -31,6 +31,30 @@ try {
   await page.waitForFunction(selector=>!document.querySelector('[data-testid=bibliography]')&&document.activeElement?.matches(selector),{},citation);
   results.push({name:`${width}: LEG-001 regresa a escena y restaura foco`,pass:await page.evaluate(()=>location.hash==='#h=s16'&&document.querySelector('[data-testid=story]').dataset.scene==='s16')});
 
+  // Cobertura 7F-C2: cambio de obra y escena con una cita activa, y reapertura al volver.
+  if(width>=900){await page.focus(citation);await page.keyboard.press('Enter');}
+  else{await page.tap(citation);await page.tap('.bib-preview .bib-primary');}
+  await page.waitForSelector('#fuente-LEG-001 .bib-selected-use');
+  const originalContext=await page.$eval('#fuente-LEG-001 .bib-selected-use',e=>e.textContent);
+  await page.evaluate(()=>{location.hash='h=s14&fuente=HIS-118'});
+  await page.waitForFunction(()=>document.querySelector('[data-testid=story]')?.dataset.scene==='s14'&&document.getElementById('fuente-HIS-118')===document.activeElement);
+  results.push({name:`${width}: cambio de escena y obra sin contexto heredado`,pass:await page.$eval('#fuente-HIS-118',e=>e.dataset.highlighted==='true'&&!e.querySelector('.bib-selected-use')&&e.textContent.includes('Las mujeres en la Independencia'))});
+  if(width>=900)await page.keyboard.press('Escape');else await page.tap('[data-testid=bibliography] .bib-close');
+  await page.waitForFunction(()=>!document.querySelector('[data-testid=bibliography]')&&location.hash==='#h=s16');
+  const returned=await page.evaluate(()=>({hash:location.hash,scene:document.querySelector('[data-testid=story]')?.dataset.scene}));
+  const returnedCorrectly=returned.hash==='#h=s16'&&returned.scene==='s16';
+  results.push({name:`${width}: retorno desde otra escena conserva escena de origen`,pass:returnedCorrectly,actual:returned});
+  // Aislar las comprobaciones siguientes si el retorno dejó URL y escena desincronizadas.
+  if(!returnedCorrectly){
+   await page.reload({waitUntil:'networkidle0'});
+   await page.waitForSelector('[data-testid=story]');await page.click('[data-testid=open-context]');await page.click('#sx-tab-fuentes');
+  }
+  await page.waitForSelector(citation,{visible:true});await page.$eval(citation,e=>e.scrollIntoView({block:'center'}));
+  if(width>=900){await page.focus(citation);await page.keyboard.press('Enter');}
+  else{await page.tap(citation);await page.tap('.bib-preview .bib-primary');}
+  await page.waitForSelector('#fuente-LEG-001 .bib-selected-use');
+  results.push({name:`${width}: reabrir cita recupera su propio localizador`,pass:await page.$eval('#fuente-LEG-001 .bib-selected-use',e=>e.textContent)===originalContext});
+
   for(const [code,word] of [['HIS-118','Las mujeres en la Independencia'],['HIS-119','Las princesas de la Independencia'],['HIS-083','Fondos Documentales'],['HIS-089','Cancionero Popular de Jujuy']]){
    await page.evaluate(code=>{location.hash='h=s16&fuente='+code},code);
    await page.waitForFunction(code=>{const e=document.getElementById('fuente-'+code);return e?.dataset.highlighted==='true'&&document.activeElement===e},{timeout:10000},code);
