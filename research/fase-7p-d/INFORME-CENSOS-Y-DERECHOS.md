@@ -2,6 +2,8 @@
 
 Corte documental: 24-10-2026, rama `integracion-7-i2`, HEAD inicial `7d57de0c89ab52af997ccde6062e225e930e3c20`, árbol limpio. Informe de investigación; ninguna aprobación ni modificación del producto.
 
+**Rectificación verificada en 7P-E:** los diez GeoJSON y dos metadatos copiados del frontend coinciden con `data/derived/fase5b/baseline-3b/`, y difieren de los correspondientes archivos actuales de `data/` (5B.1). El sincronizador en `--check` contra ese baseline reproduce las salidas actuales. Por tanto, las atribuciones al procesamiento 5B.1 de §§2.1–2.2 y la recomendación de describirlo como adaptación incorporada son incorrectas: la aplicación conserva el procesamiento **3B**, con sus reservas de generalización y cuatro decimales. Ver [7P-E: trazabilidad, hashes y pruebas](../fase-7p-e/INFORME-TRAZABILIDAD-CENSAL.md). La comprobación anterior de SYNC acreditaba identidad con el registro, pero no demostraba incorporación de 5B.1. Se mantiene el cuerpo histórico del informe y esta rectificación prevalece sobre esas atribuciones; no se modificó ningún dato ni aprobación.
+
 ## Resultado recuperable
 
 El componente obligatorio contiene 19 archivos y diez reconstrucciones cartográficas censales, sin tabulados de población. Hay evidencia de licencia CC BY 2.5 AR declarada por el depósito CONICET, pero no una genealogía jurídica completa de sus insumos. La salida requiere dos trabajos distintos: preparar metadatos públicos con fuentes y derechos propios determinados, y decidir con evidencia suficiente el uso del dataset y las condiciones del concurso. Este informe no cierra esas decisiones.
