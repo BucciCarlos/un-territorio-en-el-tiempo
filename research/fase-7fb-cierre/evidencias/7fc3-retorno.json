@@ -1,0 +1,1928 @@
+{
+  "phase": "7F-C3",
+  "baseCommit": "8ae5c10d48b555f0f29733109603538c277623e5",
+  "before": {
+    "results": [
+      {
+        "name": "1440: retorno sincroniza URL, React y escena",
+        "pass": false,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s14",
+            "kind": "scene",
+            "sceneId": "s14"
+          },
+          "renderedScene": "s14",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "390: retorno sincroniza URL, React y escena",
+        "pass": false,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s14",
+            "kind": "scene",
+            "sceneId": "s14"
+          },
+          "renderedScene": "s14",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "320: retorno sincroniza URL, React y escena",
+        "pass": false,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s14",
+            "kind": "scene",
+            "sceneId": "s14"
+          },
+          "renderedScene": "s14",
+          "foreignContext": false
+        }
+      }
+    ],
+    "traces": [
+      {
+        "width": 1440,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "foreignContext": false
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "failed": 3
+  },
+  "after": {
+    "results": [
+      {
+        "name": "1440: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "390: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "320: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      }
+    ],
+    "traces": [
+      {
+        "width": 1440,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "failed": 0
+  },
+  "historyAndDirectLinks": {
+    "results": [
+      {
+        "name": "1440: Atrás recupera s16 y LEG-001 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "1440: Adelante recupera s14 y HIS-118 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "1440: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "1440: foco de retorno accesible",
+        "pass": true
+      },
+      {
+        "name": "1440: Atrás y Adelante tras cierre mantienen s16",
+        "pass": true
+      },
+      {
+        "name": "1440: enlace directo y cierre conservan s14",
+        "openedDirect": {
+          "hash": "#h=s14&fuente=HIS-118",
+          "scene": "s14",
+          "temporal": "scene:s14"
+        },
+        "pass": true
+      },
+      {
+        "name": "390: Atrás recupera s16 y LEG-001 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "390: Adelante recupera s14 y HIS-118 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "390: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "390: foco de retorno accesible",
+        "pass": true
+      },
+      {
+        "name": "390: Atrás y Adelante tras cierre mantienen s16",
+        "pass": true
+      },
+      {
+        "name": "390: enlace directo y cierre conservan s14",
+        "openedDirect": {
+          "hash": "#h=s14&fuente=HIS-118",
+          "scene": "s14",
+          "temporal": "scene:s14"
+        },
+        "pass": true
+      },
+      {
+        "name": "320: Atrás recupera s16 y LEG-001 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "320: Adelante recupera s14 y HIS-118 sin contexto ajeno",
+        "pass": true
+      },
+      {
+        "name": "320: retorno sincroniza URL, React y escena",
+        "pass": true,
+        "actual": {
+          "hash": "#h=s16",
+          "reactSelection": {
+            "id": "scene:s16",
+            "kind": "scene",
+            "sceneId": "s16"
+          },
+          "renderedScene": "s16",
+          "foreignContext": false
+        }
+      },
+      {
+        "name": "320: foco de retorno accesible",
+        "pass": true
+      },
+      {
+        "name": "320: Atrás y Adelante tras cierre mantienen s16",
+        "pass": true
+      },
+      {
+        "name": "320: enlace directo y cierre conservan s14",
+        "openedDirect": {
+          "hash": "#h=s14&fuente=HIS-118",
+          "scene": "s14",
+          "temporal": "scene:s14"
+        },
+        "pass": true
+      }
+    ],
+    "traces": [
+      {
+        "width": 1440,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-other-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-after-close",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-after-close",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-other-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-after-close",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-after-close",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "events": [
+          {
+            "event": "initial-direct-s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "pushState",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "open-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "other-scene-and-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-original-source",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-other-source",
+            "hash": "#h=s14&fuente=HIS-118",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "replaceState",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s14&fuente=HIS-118",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s14",
+              "kind": "scene",
+              "sceneId": "s14"
+            },
+            "renderedScene": "s14",
+            "source": "HIS-118",
+            "foreignContext": false
+          },
+          {
+            "event": "closed-return",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16",
+            "newURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "back-after-close",
+            "hash": "#h=s16&fuente=LEG-001",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "popstate",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "source": "LEG-001",
+            "foreignContext": false
+          },
+          {
+            "event": "hashchange",
+            "oldURL": "http://127.0.0.1:4190/#h=s16&fuente=LEG-001",
+            "newURL": "http://127.0.0.1:4190/#h=s16",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          },
+          {
+            "event": "forward-after-close",
+            "hash": "#h=s16",
+            "reactSelection": {
+              "id": "scene:s16",
+              "kind": "scene",
+              "sceneId": "s16"
+            },
+            "renderedScene": "s16",
+            "foreignContext": false
+          }
+        ]
+      }
+    ],
+    "errors": [],
+    "failed": 0
+  },
+  "expandedQuery": {
+    "results": [
+      {
+        "name": "1440: LEG-001 hover textual sin botón adicional",
+        "pass": true
+      },
+      {
+        "name": "1440: LEG-001 abre entrada exacta con foco",
+        "pass": true
+      },
+      {
+        "name": "1440: LEG-001 regresa a escena y restaura foco",
+        "pass": true
+      },
+      {
+        "name": "1440: cambio de escena y obra sin contexto heredado",
+        "pass": true
+      },
+      {
+        "name": "1440: retorno desde otra escena conserva escena de origen",
+        "pass": true
+      },
+      {
+        "name": "1440: reabrir cita recupera su propio localizador",
+        "pass": true
+      },
+      {
+        "name": "1440 HIS-118: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "1440 HIS-119: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "1440 HIS-083: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "1440 HIS-089: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "1440: buscar código nuevo",
+        "pass": true
+      },
+      {
+        "name": "1440: axe ficha corregida",
+        "pass": true,
+        "violations": []
+      },
+      {
+        "name": "390: LEG-001 primer toque y acción contextual",
+        "pass": true
+      },
+      {
+        "name": "390: LEG-001 abre entrada exacta con foco",
+        "pass": true
+      },
+      {
+        "name": "390: LEG-001 regresa a escena y restaura foco",
+        "pass": true
+      },
+      {
+        "name": "390: cambio de escena y obra sin contexto heredado",
+        "pass": true
+      },
+      {
+        "name": "390: retorno desde otra escena conserva escena de origen",
+        "pass": true
+      },
+      {
+        "name": "390: reabrir cita recupera su propio localizador",
+        "pass": true
+      },
+      {
+        "name": "390 HIS-118: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "390 HIS-119: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "390 HIS-083: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "390 HIS-089: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "390: buscar código nuevo",
+        "pass": true
+      },
+      {
+        "name": "390: axe ficha corregida",
+        "pass": true,
+        "violations": []
+      },
+      {
+        "name": "320: LEG-001 primer toque y acción contextual",
+        "pass": true
+      },
+      {
+        "name": "320: LEG-001 abre entrada exacta con foco",
+        "pass": true
+      },
+      {
+        "name": "320: LEG-001 regresa a escena y restaura foco",
+        "pass": true
+      },
+      {
+        "name": "320: cambio de escena y obra sin contexto heredado",
+        "pass": true
+      },
+      {
+        "name": "320: retorno desde otra escena conserva escena de origen",
+        "pass": true
+      },
+      {
+        "name": "320: reabrir cita recupera su propio localizador",
+        "pass": true
+      },
+      {
+        "name": "320 HIS-118: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "320 HIS-119: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "320 HIS-083: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "320 HIS-089: ficha exacta, enlace, foco, resaltado y anchura",
+        "pass": true
+      },
+      {
+        "name": "320: buscar código nuevo",
+        "pass": true
+      },
+      {
+        "name": "320: axe ficha corregida",
+        "pass": true,
+        "violations": []
+      },
+      {
+        "name": "sin errores de página",
+        "pass": true,
+        "errors": []
+      }
+    ],
+    "failed": 0
+  },
+  "existingDesktopReturn": {
+    "results": [
+      {
+        "name": "escritorio: vista previa dentro del viewport",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "escritorio: hover textual sin URL ni acción adicional",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "hover no desplaza ni redimensiona la interfaz",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "axe vista previa escritorio",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "hover cierra al retirar cursor",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Escape retira la vista previa sin cerrar el contexto ni cambiar escena",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab alcanza el código bibliográfico con foco visible",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Enter abre ficha exacta, resaltada y enfocada",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "posicionamiento de la ficha dentro de pantalla",
+        "pass": true,
+        "detail": "{\"top\":184.65625,\"bottom\":199.65625}"
+      },
+      {
+        "name": "flechas de biblioteca no cambian escena",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "Tab desde la ficha exacta alcanza su desplegable, sin volver al encabezado",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "teclado recorre desplegables y alcanza el enlace de la fuente elegida",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "foco de teclado permanece dentro de biblioteca",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "axe biblioteca escritorio",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "búsqueda por autor o institución",
+        "pass": true,
+        "detail": ""
+      },
+      {
+        "name": "regreso conserva escena, hash, desplazamiento y foco de la cita",
+        "pass": true,
+        "detail": "{\"hash\":\"#h=s14\",\"scene\":\"s14\",\"scroll\":0,\"focused\":true}"
+      },
+      {
+        "name": "consola JavaScript sin errores",
+        "pass": true,
+        "detail": "[]"
+      },
+      {
+        "name": "ledger real byte por byte intacto",
+        "pass": true,
+        "detail": ""
+      }
+    ],
+    "errors": [],
+    "failed": 0
+  },
+  "unitTests": {
+    "passed": 38,
+    "files": 1,
+    "durationSeconds": 11.22,
+    "newTestFailedBeforeFix": true
+  },
+  "typeScriptAndBuild": "PASS",
+  "bibliography": {
+    "integrityErrors": [],
+    "codes": 195,
+    "identities": 201,
+    "aliases": 256
+  },
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "approvals": 0
+}

@@ -14,7 +14,12 @@ const previewText = (s: string) => s.replace(/https?:\/\/\S+/g, '(enlace en la f
 export const sourceAnchor = (entry: Pick<BibliographyEntry, 'code' | 'id'>) => `fuente-${entry.code ?? encodeURIComponent(entry.id)}`;
 const sourceParam = () => new URLSearchParams(window.location.hash.slice(1)).get('fuente');
 const withoutSource = () => { const p = new URLSearchParams(window.location.hash.slice(1)); p.delete('fuente'); return p.size ? `#${p}` : ''; };
-const replaceHash = (hash: string) => window.history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+const replaceHash = (hash: string) => {
+  const oldURL = window.location.href;
+  window.history.replaceState(null, '', hash || window.location.pathname + window.location.search);
+  // replaceState no emite hashchange: la escena también debe procesar el retorno.
+  if (window.location.href !== oldURL) window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL: window.location.href }));
+};
 
 function useModal(active: boolean, ref: React.RefObject<HTMLElement>, onClose: () => void) {
   useEffect(() => {

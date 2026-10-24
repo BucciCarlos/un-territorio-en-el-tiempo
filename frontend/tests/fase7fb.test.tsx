@@ -234,6 +234,23 @@ describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
     window.history.replaceState(null,'','/#h=s14');fireEvent.popState(window);
     expect(screen.queryByRole('dialog')).toBeNull();await waitFor(()=>expect(button).toHaveFocus());expect(location.hash).toBe('#h=s14');
   });
+  it('el retorno notifica la URL restaurada a la escena sin añadir historial', async()=>{
+    setupUI();const user=userEvent.setup();await user.click(code());
+    window.history.replaceState(null,'','/#h=s16&fuente=unresolved%3Alugares%3Aunused');
+    fireEvent(window,new HashChangeEvent('hashchange'));
+    const events: HashChangeEvent[]=[];
+    const onHash=(event: HashChangeEvent)=>events.push(event);
+    window.addEventListener('hashchange',onHash);
+    const oldURL=location.href, length=history.length;
+    try {
+      await user.click(screen.getByRole('button',{name:'Volver al mapa'}));
+      expect(location.hash).toBe('#h=s14');expect(history.length).toBe(length);
+      expect(events).toHaveLength(1);
+      expect(events[0]!.oldURL).toBe(oldURL);expect(events[0]!.newURL).toBe(location.href);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      await waitFor(()=>expect(code()).toHaveFocus());
+    } finally { window.removeEventListener('hashchange',onHash); }
+  });
   it.each(['hashchange','popstate'])('no arrastra el localizador de otra obra al navegar con %s', async(event) => {
     setupUI();const user=userEvent.setup();await user.click(code());
     expect(document.querySelector('.bib-selected-use')).toHaveTextContent('artículo 1.º');
