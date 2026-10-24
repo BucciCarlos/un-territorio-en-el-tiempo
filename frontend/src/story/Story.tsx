@@ -356,6 +356,9 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   const [railH, setRailH] = useState(0);
   const legendRef = useRef<HTMLDivElement>(null);
   const [legendH, setLegendH] = useState(0);
+  // 7D-S1: la atribución se parte en varias líneas (nunca se recorta); la línea de tiempo cede esa altura extra.
+  const attrRef = useRef<HTMLParagraphElement>(null);
+  const [attrX, setAttrX] = useState(0);
   const champRef = useRef<HTMLDivElement>(null);
   const [champBox, setChampBox] = useState({ top: 56, left: 40, right: 72 });
   const [obstacles, setObstacles] = useState<Array<[number, number, number, number]>>([]);
@@ -404,6 +407,12 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
     if (rail && rail.height > 0) setRailH((cur) => (Math.round(rail.height) === cur ? cur : Math.round(rail.height)));
     const lg = legendRef.current?.getBoundingClientRect();
     if (lg) setLegendH((cur) => (Math.round(lg.height) === cur ? cur : Math.round(lg.height)));
+    const at = attrRef.current;
+    if (at) {
+      const line = parseFloat(getComputedStyle(at).lineHeight) || 12;
+      const extra = Math.max(0, Math.round(at.getBoundingClientRect().height - line));
+      setAttrX((cur) => (cur === extra ? cur : extra));
+    }
   }, [wide, drawer, cover, guided]);
   useLayoutEffect(() => {
     measure();
@@ -417,7 +426,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
     window.addEventListener('resize', measure);
     if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const ro = new ResizeObserver(measure);
-    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, champRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
+    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, attrRef.current, champRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
     return () => {
       window.removeEventListener('resize', measure);
       ro.disconnect();
@@ -443,7 +452,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
@@ -590,7 +599,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
 
         <Rail ref={railRef} scenes={scenes} entries={entries} activeIndex={activeIndex} onGo={goTo} />
 
-        <p className="sx-attr" data-testid="map-attribution">
+        <p className="sx-attr" ref={attrRef} data-testid="map-attribution">
           {cut && (
             <>
               <span>{cut.fuente.autor} · {cut.licencia.nombre} · geometrías simplificadas, fundidas y derivadas para la web · </span>

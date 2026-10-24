@@ -80,17 +80,35 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
   // Si el texto no cabe, se desplaza dentro de la escena: entonces debe poder recorrerse con teclado (y solo entonces).
   const [scrollable, setScrollable] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  useEffect(() => setShowAll(false), [scene.id]);
+  // 7D-S1: señal explícita de que hay más texto debajo del área visible (el desvanecido solo no basta).
+  const [more, setMore] = useState(false);
+  // 7D-S1: en pantallas apilada y baja el HUD arranca compacto (fecha y título); «Leer el resumen» despliega el resto en el mismo lugar.
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => { setShowAll(false); setExpanded(false); }, [scene.id]);
   useEffect(() => {
     const el = textRef.current;
     if (!el) return;
-    const check = () => setScrollable(el.scrollHeight > el.clientHeight + 2);
+    const check = () => {
+      setScrollable(el.scrollHeight > el.clientHeight + 2);
+      setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 6);
+    };
     check();
-    if (typeof ResizeObserver === 'undefined') return;
+    el.addEventListener('scroll', check, { passive: true });
+    if (typeof ResizeObserver === 'undefined') return () => el.removeEventListener('scroll', check);
     const ro = new ResizeObserver(check);
     ro.observe(el);
-    return () => ro.disconnect();
-  }, [scene.id, focusEvent?.key, showAll]);
+    return () => {
+      el.removeEventListener('scroll', check);
+      ro.disconnect();
+    };
+  }, [scene.id, focusEvent?.key, showAll, expanded]);
+  const readMore = () => {
+    const el = textRef.current;
+    if (!el) return;
+    // El botón desaparece al llegar al final: el foco pasa al propio texto (ya desplazable con teclado) para no perderlo.
+    el.focus({ preventScroll: true });
+    if (typeof el.scrollBy === 'function') el.scrollBy({ top: Math.max(60, Math.round(el.clientHeight * 0.8)), behavior: reducedMotion ? 'auto' : 'smooth' });
+  };
   const first = scene.index === 0;
   const last = scene.index === total - 1;
   const events = scene.events;
@@ -98,7 +116,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
   const many = events.length > limit;
   const visible = many && !showAll ? events.slice(0, limit) : events;
   return (
-    <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="hud" data-kind={scene.kind} data-scene-id={scene.id} data-chapter={scene.chapterId} data-focus={focusEvent ? 'event' : 'scene'} data-continuity={scene.continuitySteps ? 'true' : undefined}>
+    <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="hud" data-kind={scene.kind} data-expanded={expanded ? 'true' : 'false'} data-scene-id={scene.id} data-chapter={scene.chapterId} data-focus={focusEvent ? 'event' : 'scene'} data-continuity={scene.continuitySteps ? 'true' : undefined}>
       <p className="sx-hud__kicker" data-testid="hud-kicker">
         <span className="sx-long">{scene.kicker}</span>
         <span className="sx-short">{scene.kickerShort}</span>
@@ -214,6 +232,16 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         </div>
       </div>
 
+      <div className="sx-hud__tools" data-testid="hud-tools">
+        <button type="button" className="sx-hud__expand" aria-expanded={expanded} onClick={() => { setExpanded(!expanded); textRef.current?.scrollTo?.({ top: 0 }); }} data-testid="hud-expand">
+          {expanded ? <><span aria-hidden="true">↑</span> Ocultar el resumen</> : <><span aria-hidden="true">↓</span> Leer el resumen</>}
+        </button>
+        {more && (
+          <button type="button" className="sx-hud__more-btn" onClick={readMore} aria-label="Seguir leyendo: hay más texto de la escena debajo" data-testid="hud-more">
+            <span aria-hidden="true">↓</span> Seguir leyendo
+          </button>
+        )}
+      </div>
       <div className="sx-hud__nav" role="group" aria-label="Navegación de la historia">
         <button type="button" className="sx-btn" onClick={onPrev} disabled={first} data-testid="nav-prev" aria-keyshortcuts="ArrowLeft">
           <span aria-hidden="true">←</span> <span>Anterior</span>
