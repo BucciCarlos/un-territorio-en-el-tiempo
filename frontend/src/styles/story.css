@@ -106,8 +106,12 @@
    unidades estadísticas son líneas tenues. */
 .sx-census-frame path { fill: none; stroke: rgb(236 225 196 / 0.85); stroke-width: 1.6; stroke-linejoin: round; }
 .sx-census-frame .sx-census-frame__island { stroke-width: 1.1; stroke-dasharray: 4 3; }
-.sx-prov--census { stroke: #f3dc9a; stroke-width: 1.9; stroke-opacity: 0.95; }
-.sx .shape--census { fill-opacity: 0.88; }
+.sx-prov--census { stroke: #f3dc9a; stroke-width: 1.9; stroke-opacity: 0.78; stroke-dasharray: 7 3; }
+.sx .shape--census { fill-opacity: 0.3; }
+.sx .shape--census:hover { fill-opacity: 0.5; }
+.sx .shape--census[data-marco="insular_o_antartico"] { fill-opacity: 0.3; }
+.sx .shape--census[data-approx="true"] { fill-opacity: 0.16; }
+.sx-census-swatch { opacity: 0.55; }
 
 /* Localizaciones históricas (7A y 7B-1): la clase decide el trazo. Las referencias de HOY son círculos huecos de línea continua (parchment, sin dorado: no son el sitio);
    las coordenadas propuestas, anillos discontinuos; las regiones, fichas de texto (nunca puntos ni polígonos). */
@@ -181,7 +185,7 @@
 .sx-city__year { font: 600 11px var(--font-mono); letter-spacing: 0.02em; fill: var(--gold-hi); }
 @keyframes sxCityIn { from { opacity: 0; transform: scale(0.3); } }
 .sx-provlabels { pointer-events: none; }
-.sx-provlabels text { font: 500 10.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; fill: rgb(236 225 196 / 0.62); paint-order: stroke; stroke: #0a1a26; stroke-width: 3px; }
+.sx-provlabels text { font: 600 10.5px var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; fill: rgb(246 238 214 / 0.86); paint-order: stroke; stroke: #0a1a26; stroke-width: 3.6px; stroke-linejoin: round; }
 
 /* Anillo de enfoque: tamaño fijo en pantalla; no es un marcador de sitio ni un área */
 .sx-ring { transition: opacity 0.5s ease 0.1s; }

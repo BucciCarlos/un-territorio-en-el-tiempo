@@ -95,6 +95,25 @@ const BLOB_SPREAD = 1.2;
 
 /** Rótulos de regiones físicas de la base (7A): orientan, no son datos históricos. Rotación en grados según la proyección cónica; visibles en una banda de zoom. */
 /** Alto que ocupan el rótulo y el subtítulo bajo el anillo de foco (y 62–78 del grupo del anillo, más el cuerpo de la letra). */
+/** Rótulos provinciales visibles: se conserva la prioridad existente (la provincia más grande en pantalla gana) y se descartan los que pisarían
+ *  a uno ya colocado. Estimación del ancho por carácter (mono 10.5 px + tracking), sin medir el DOM. */
+export function visibleProvLabels(boxes: Array<{ name: string; at: [number, number]; size: number }>, t: { k: number; applyX: (x: number) => number; applyY: (y: number) => number }, compact: boolean | undefined, insets: { top: number; right: number; bottom: number; left: number }, width: number, height: number) {
+  const placed: Array<{ name: string; x: number; y: number }> = [];
+  const rects: Array<[number, number, number, number]> = [];
+  for (const b of [...boxes].sort((a, c) => c.size - a.size)) {
+    if (b.size * t.k < (compact ? 80 : 64)) continue;
+    const x = t.applyX(b.at[0]);
+    const y = t.applyY(b.at[1]);
+    if (!(x > insets.left + 24 && x < width - insets.right - 24 && y > insets.top + 8 && y < height - insets.bottom - 8)) continue;
+    const hw = b.name.length * 4.2 + 6;
+    const r: [number, number, number, number] = [x - hw, y - 9, x + hw, y + 5];
+    if (rects.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) continue;
+    rects.push(r);
+    placed.push({ name: b.name, x, y });
+  }
+  return placed;
+}
+
 const RING_LABEL_RESERVE = 44;
 const BASE_LABEL_VIEW: Record<string, { rot: number; minK: number; maxK: number }> = {
   'andes': { rot: -83, minK: 0.8, maxK: 3.2 },
@@ -614,12 +633,7 @@ export function StoryMap(props: StoryMapProps) {
           )}
           {showProvinces && t.k < 6 && settlements.length < 3 && !areasOn && (
             <g className="sx-provlabels" aria-hidden="true" data-testid="story-province-labels">
-              {provBoxes.map((b) => {
-                if (b.size * t.k < (compact ? 80 : 64)) return null;
-                const x = t.applyX(b.at[0]);
-                const y = t.applyY(b.at[1]);
-                return x > insets.left + 24 && x < width - insets.right - 24 && y > insets.top + 8 && y < height - insets.bottom - 8 ? <text key={b.name} x={x} y={y} textAnchor="middle">{b.name}</text> : null;
-              })}
+              {visibleProvLabels(provBoxes, t, compact, insets, width, height).map((l) => <text key={l.name} x={l.x} y={l.y} textAnchor="middle">{l.name}</text>)}
             </g>
           )}
           <g className="sx-geo" aria-hidden="true">
