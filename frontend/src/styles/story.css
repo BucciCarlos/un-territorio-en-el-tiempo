@@ -756,14 +756,14 @@
 .sx[data-champions="true"][data-wide="false"] .sx-hud, .sx[data-champions="true"][data-wide="false"] .sx-cover { display: none; }
 
 /* Lectura: cabecera pegada con progreso y años; relato breve; fuentes plegadas */
-.champ-head { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; margin: 0 -0.85rem; padding: 0.55rem 0.85rem 0.45rem; background: rgb(6 14 25 / 0.96); border-bottom: 1px solid rgb(236 225 196 / 0.16); }
+.champ-head { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; margin: 0 -0.85rem; padding: 0.55rem 0.85rem 0.45rem; background: rgb(6 14 25); border-bottom: 1px solid rgb(236 225 196 / 0.16); }
 .champ-head__title { margin: 0; font: 600 1.02rem/1.2 var(--font-display); color: var(--parch-hi); }
 .champ-head__count { margin: 0; font: 700 0.7rem var(--font-mono); color: var(--gold-hi); }
 .champ-head__nav { display: flex; gap: 0.3rem; margin-left: auto; }
 .champ-chip { min-width: 44px; min-height: 36px; padding: 0 0.45rem; cursor: pointer; font: 700 0.72rem var(--font-mono); color: var(--ink); background: transparent; border: 1px solid rgb(236 225 196 / 0.3); border-radius: 4px; }
 .champ-chip:hover { border-color: var(--gold-hi); }
 .champ-chip[aria-pressed="true"] { color: var(--night-0); background: var(--gold-hi); border-color: var(--gold-hi); }
-.champ-intro { padding-top: 0.6rem; }
+.champ-intro { padding-top: 0.6rem; min-height: 26vh; }
 .champ-intro .notice details { display: block; }
 .champ-intro .notice { margin: 0 0 0.4rem; padding: 0; background: none; border: 0; color: var(--ink-soft); font-size: 0.74rem; }
 .champ-intro__hint { margin: 0 0 0.3rem; color: var(--ink-soft); font-size: 0.74rem; font-style: italic; }

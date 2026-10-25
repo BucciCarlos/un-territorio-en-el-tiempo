@@ -415,7 +415,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     if (champMode && wide) ins.right += panelW + 12;
     const panelTop = Math.round(ins.top + 40);
     setChampBox((cur) => {
-      const nb = { top: Math.round(ins.top), left: Math.round(ins.left), right: Math.round(ins.right), panelRight, panelTop, panelW, panelMaxH: Math.max(160, Math.min(300, Math.round(lgTop - panelTop - 12))) };
+      const nb = { top: Math.round(ins.top), left: Math.round(ins.left), right: Math.round(ins.right), panelRight, panelTop, panelW, panelMaxH: Math.max(160, Math.min(510, Math.round(lgTop - panelTop - 12))) };
       return (Object.keys(nb) as Array<keyof typeof nb>).every((k) => cur[k] === nb[k]) ? cur : nb;
     });
     // Lo que la interfaz superpone al mapa (controles, evidencia y leyenda): ni marcadores ni rótulos se dibujan debajo

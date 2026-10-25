@@ -111,7 +111,7 @@ describe('7T-E · estrellas flotantes y panel compacto', () => {
     await user.click(screen.getByTestId('champions-toggle'));
     const el = await screen.findByTestId('champions-panel');
     expect(el.style.maxHeight).not.toBe('');
-    expect(parseInt(el.style.maxHeight, 10)).toBeLessThanOrEqual(300);
+    expect(parseInt(el.style.maxHeight, 10)).toBeLessThanOrEqual(510);
     expect(parseInt(el.style.width, 10)).toBeLessThanOrEqual(330);
   });
 

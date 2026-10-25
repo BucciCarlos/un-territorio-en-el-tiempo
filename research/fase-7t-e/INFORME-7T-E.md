@@ -10,7 +10,7 @@
 | 1. Capa autónoma, Argentina completa | Al activarla la cámara pasa a la vista general de todo el territorio y compone entre el texto de la escena, las estrellas (arriba) y el panel (derecha). Se retira del mapa todo lo que cuenta la escena (ciudades y marcadores, ficha de región, lugares indígenas, esquema de manchas, territorio de época, resalte de Malvinas, malla censal). El contorno del país se ve con su trazo normal (no el tenue de los capítulos coloniales). La URL, la escena y la cronología no cambian. Al desactivar vuelve el encuadre de la escena. |
 | 2. Estrellas flotantes | Tres estrellas sueltas, **sin cápsula, fondo ni borde**: 54 px en escritorio y 34 px en móvil (antes 26 px y 18 px), con el año debajo, un halo oscuro para leerse sobre el mapa y un leve arco (la de 1986 un poco más alta). Forma vectorial propia: no se usa el escudo de AFA ni imagen alguna. Se encienden y apagan como antes; siguen siendo botones con nombre accesible y el estado «n de 3 títulos» se anuncia con un `role=status` oculto visualmente. |
 | 3. Sin «Leer los campeonatos» | El botón se eliminó. Al activar la capa el panel aparece solo y reutiliza el estado de lectura que ya existía. La pestaña «Campeones» del cajón se retiró para no duplicar la lectura; el interruptor queda en «Mapa y límites». |
-| 4. Panel compacto | Oscuro, integrado, de 300 px por unos 300 px de alto como máximo (antes un cajón claro de ~350 px de ancho y alto completo). Muestra: título, «n de 3 títulos», años 1978/1986/2022, el texto del campeonato activo y las fuentes y notas plegadas («Fuentes y notas»). La advertencia «fuera de la historia territorial» queda visible, con el contexto y la reserva en un desplegable. |
+| 4. Panel compacto | Oscuro, integrado, de 330 px de ancho por hasta 510 px de alto (se limita para no tocar la leyenda); antes un cajón claro de ~350 px de ancho y alto completo. Muestra: título, «n de 3 títulos», años 1978/1986/2022, el texto del campeonato activo y las fuentes y notas plegadas («Fuentes y notas»). La advertencia «fuera de la historia territorial» queda visible, con el contexto y la reserva en un desplegable. |
 | 5. Lógica de encendido | Sin cambios: 1978 → 1 estrella, 1986 → 2, 2022 → 3, y al subir se apagan en orden inverso. Clic en estrella o año, teclado y movimiento reducido igual que antes. |
 
 ## 2. Composición
@@ -26,7 +26,7 @@ Chrome headless, 1440×900, 390×844 y 320×640, sobre `#h=s10`, `#h=s01` y `#p=
 |---|---|
 | Se abre sola: estrellas y panel; sin botón «Leer…» | ✓ |
 | Estrellas sin fondo ni cápsula; tamaño ≥ 50 px (escritorio) / ≥ 32 px (móvil) | ✓ (54 y 34 px) |
-| Panel a la derecha, ≤ 340×330 px, sin pisar la leyenda (escritorio) | ✓ (330×300 px en 1440; sobre el Atlántico, a la derecha del mapa) |
+| Panel a la derecha, ≤ 340×520 px, sin pisar la leyenda (escritorio) | ✓ (330×510 px en 1440; sobre el Atlántico, a la derecha del mapa) |
 | Móvil: panel ≤ 30 % del alto, texto de la escena retirado, sin desborde | ✓ |
 | Lectura: 1978 → 1, 1986 → 2, 2022 → 3 estrellas | ✓ |
 | Hacia arriba: 2 → 1 → 0 | ✓ |
