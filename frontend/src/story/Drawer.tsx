@@ -6,7 +6,7 @@ import { HistoryPanel } from '../components/HistoryPanel';
 import { SourceList } from '../components/SourceList';
 import { Citation } from '../bibliography/Bibliography';
 import { censusByLayer } from '../state/selectors';
-import { REFERENCE_LAYER_ID, type HistoryStop } from '../history/model';
+import { CURRENT_REFERENCE_LAYER_ID, type HistoryStop } from '../history/model';
 import type { Scene, SceneEvent } from './scenes';
 import type { NarrativeGeoPackage } from '../domain/narrativeGeo';
 import type { EventSourceRef } from '../domain/narrativeEvents';
@@ -185,7 +185,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
   const review = useBuildKind() === 'review';
   const areasNote = __BUILD_MODE__ === 'public' ? null : (data.narrativeAreas?.regimes[scene.id]?.note ?? null);
   const cards = __BUILD_MODE__ !== 'public' && review ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : [];
-  const cut = censusByLayer(data)[REFERENCE_LAYER_ID];
+  const cut = censusByLayer(data)[CURRENT_REFERENCE_LAYER_ID];
   const src = cut ? data.sources.find((s) => s.id === cut.fuente.id) : undefined;
   const framed = scene.frame.kind === 'point';
   return (
@@ -193,9 +193,9 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
       <h2 className="panel__title">Mapa y límites</h2>
       <h3>Qué dibuja este mapa: cuatro categorías distintas</h3>
       <ul className="warning-list" data-testid="notes-layers">
-        <li><strong>Referencia actual.</strong> El contorno actual del país (siempre, tenue) y, solo si se activa «Mostrar límites actuales», las divisiones provinciales de hoy. Ninguno es una frontera de ninguna época ni muestra control efectivo.</li>
+        <li><strong>Referencia actual.</strong> Contorno y divisiones provinciales aproximados, derivados de la base 2010. Las divisiones se muestran solo al activar «Mostrar límites actuales»; no son límites oficiales IGN ni describen la organización de una época anterior o el control efectivo.</li>
         {data.narrativeAreas && __BUILD_MODE__ !== 'public' && <li><strong>Prototipo interno de diseño (manchas).</strong> Solo en la vista local de revisión, y de forma automática en la escena inicial: manchas difusas dibujadas por el frontend <em>sin respaldo documental</em>; no son evidencia ni representan a ningún pueblo en ninguna fecha, no se retiran por la presencia colonial y quedan excluidas de toda compilación pública. {data.narrativeAreas.basis} Se activa con «Prototipo: manchas de pueblos».</li>}
-        <li><strong>Jurisdicción colonial o división de época.</strong> <em>No se dibuja ninguna:</em> los insumos integrados no traen geometría verificada y autorizada de virreinatos, gobernaciones, intendencias ni provincias de época (la capa provisional de gobernaciones de 1884 está excluida). No se reemplaza con las provincias actuales; cuando exista una capa respaldada se dibujará aparte.</li>
+        <li><strong>Jurisdicción colonial o división de época.</strong> <em>No se dibuja ninguna en la compilación pública:</em> los insumos integrados no traen geometría verificada y autorizada de virreinatos, gobernaciones, intendencias ni provincias de época. La vista local puede mostrar documentos históricos de investigación, con fecha y reservas en su leyenda; no acreditan vigencia posterior ni se reemplazan con provincias actuales.</li>
         <li><strong>Ciudades.</strong> Puntos en la ubicación de la ciudad <em>actual</em>: orientan, no marcan el sitio de la fundación ni del hecho.</li>
       </ul>
       {geoBase && (
@@ -268,8 +268,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
       {cut && (
         <p className="source__attr" data-testid="notes-attribution">
           <strong>Contorno y límites provinciales:</strong> {cut.licencia.atribucion}{' '}
-          <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre}. Las geometrías se simplificaron, recortaron y fundieron en un solo contorno
-          para la web, y los límites provinciales se derivaron de las unidades de 2010 (cambios respecto del original).
+          <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre} (declarada en la fuente; correspondencia del paquete 3B y versión remota pendientes). El contorno se fundió a partir de las unidades de 2010 procesadas para la web y los límites provinciales se derivaron de sus lados compartidos, sin recortarlos a un contorno anterior (cambios respecto del original).
         </p>
       )}
       {(scene.frame.kind === 'point' || scene.events.some((e) => e.frame?.kind === 'point')) && (

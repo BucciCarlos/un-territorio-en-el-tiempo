@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import type { AtlasData } from '../domain/types';
 import type { FetchLike } from '../data/loader';
-import { REFERENCE_LAYER_ID } from '../history/model';
+import { REFERENCE_LAYER_ID, CURRENT_REFERENCE_LAYER_ID } from '../history/model';
 import { buildUnifiedTimeline, entryHash, focusEntry, resolveTemporalHash } from '../temporal/navigation';
 import { initialTemporalState, temporalReducer } from '../temporal/state';
 import type { TimelineEntry } from '../temporal/model';
@@ -225,15 +225,18 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const refTone: 'faint' | 'normal' = !champMode && scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
   /* ── Geometría de REFERENCIA (única capa histórica-neutral que se dibuja) ── */
-  const refLayer = useMemo(() => data.layers.find((l) => l.id === REFERENCE_LAYER_ID && l.geometry), [data.layers]);
+  const refLayer = useMemo(() => data.layers.find((l) => l.id === CURRENT_REFERENCE_LAYER_ID && l.geometry), [data.layers]);
   const selectedCut = data.census?.cortes.find((c) => c.layerId === censusEntry?.layerId) ?? null;
+  // Conserva el marcador insular y la máscara gráfica provisional de Antes; no son el contorno actual.
+  const legacyContextLayer = scene?.chapterId === 'cap-7' || areasOn ? data.layers.find(l => l.id === REFERENCE_LAYER_ID && l.geometry) : undefined;
   const censusLayer = data.layers.find((l) => l.id === selectedCut?.layerId);
-  const refLayers = useMemo(() => [...new Map([refLayer, censusLayer].filter((l): l is NonNullable<typeof l> => !!l).map((l) => [l.id, l])).values()], [refLayer, censusLayer]);
+  const refLayers = useMemo(() => [...new Map([refLayer, censusLayer, legacyContextLayer].filter((l): l is NonNullable<typeof l> => !!l).map((l) => [l.id, l])).values()], [refLayer, censusLayer, legacyContextLayer]);
   const { geometries, retry } = useLayerGeometries(dataBase, refLayers, data, fetchImpl);
   const g = refLayer ? geometries[refLayer.id] : undefined;
   const features = g?.status === 'ready' ? g.fc.features : null;
   const loadState = !refLayer ? 'error' : g?.status === 'ready' ? 'ready' : g?.status === 'error' ? 'error' : 'loading';
   const cut = selectedCut ?? censusByLayer(data)[REFERENCE_LAYER_ID];
+  const legacyContextGeometry = legacyContextLayer ? geometries[legacyContextLayer.id] : undefined;
   const censusGeometry = censusLayer ? geometries[censusLayer.id] : undefined;
   const censusFC = censusGeometry?.status === 'ready' ? censusGeometry.fc : null;
   const unitRows = useMemo(() => censusFC ? censusUnitRows(censusFC) : [], [censusFC]);
@@ -485,6 +488,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           freeExploration={!guided}
           onToggleGuided={() => setGuided((value) => !value)}
           features={features}
+          legacyContextFeatures={legacyContextGeometry?.status === 'ready' ? legacyContextGeometry.fc.features : undefined}
           loadState={loadState}
           errorMessage={g?.status === 'error' ? g.message : undefined}
           onRetry={() => refLayer && retry(refLayer.id)}
@@ -578,7 +582,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         {/* Leyenda compacta: lo imprescindible en una línea; «Leyenda» despliega la explicación completa. Las atribuciones están abajo. */}
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
           <div className="sx-legend__rows" id="sx-legend-rows">
-            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
+            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
             {!selectedCut && geoBase && <p className="sx-legend__row" data-testid="legend-geobase"><i className="sx-sw sx-sw--base" aria-hidden="true" /> <span><strong>Costa y ríos actuales</strong> <span className="sx-legend__desc">(Natural Earth, dominio público): orientan; no son los de la época</span></span></p>}
             {!selectedCut && placeLayer && (
               <>
@@ -597,9 +601,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
               <p className="sx-legend__row" data-testid="legend-cities"><i className="sx-sw sx-sw--city" aria-hidden="true" /> <span><strong>Ciudades</strong> <span className="sx-legend__desc">(ubicación actual, no el sitio histórico){settlements.some((c) => c.clase === 'emplazamiento_comprobado') ? '; el rombo marca un emplazamiento histórico identificado' : ''}</span></span></p>
             )}
             {showProvinces && provinces && (
-              <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
+              <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
             )}
-            <TerritorialLegend drawings={champMode ? [] : territory.drawings} />
+            <TerritorialLegend drawings={champMode ? [] : territory.drawings} currentReferenceEnabled={showProvinces} />
             {territory.error && <p role="status">{territory.error}</p>}
             {(champMode || !territory.drawings.length) && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}

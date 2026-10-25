@@ -1,0 +1,63 @@
+{
+  "total": 121,
+  "passed": 121,
+  "failed": 0,
+  "files": [
+    {
+      "file": "fase6h.test.tsx",
+      "tests": 39,
+      "status": "passed"
+    },
+    {
+      "file": "fase7a.test.tsx",
+      "tests": 33,
+      "status": "passed"
+    },
+    {
+      "file": "fase7tb1.test.tsx",
+      "tests": 11,
+      "status": "passed"
+    },
+    {
+      "file": "fase7tb2.test.tsx",
+      "tests": 5,
+      "status": "passed"
+    },
+    {
+      "file": "fase7tb3.test.tsx",
+      "tests": 3,
+      "status": "passed"
+    },
+    {
+      "file": "fase7td.test.tsx",
+      "tests": 19,
+      "status": "passed"
+    },
+    {
+      "file": "fase7te.test.tsx",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "file": "norte7te2.test.tsx",
+      "tests": 3,
+      "status": "passed"
+    }
+  ],
+  "typecheck": "passed",
+  "followups": [
+    {
+      "reason": "composición Antes y regresiones",
+      "total": 30,
+      "passed": 30,
+      "failed": 0
+    },
+    {
+      "reason": "textos y atribución de referencia 2010",
+      "total": 42,
+      "passed": 42,
+      "failed": 0
+    }
+  ],
+  "sandboxNote": "La primera repetición 6H falló en spawnSync node EPERM; la repetición con subprocesos habilitados pasó. No se cambiaron aserciones por ese fallo."
+}

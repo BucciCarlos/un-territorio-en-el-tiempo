@@ -577,12 +577,12 @@ describe('contexto de la escena (cajón)', () => {
 /* ───────────────────────── Red y accesibilidad ───────────────────────── */
 
 describe('datos y accesibilidad', () => {
-  it('solo se piden los paquetes 5D/6G publicados, la silueta de 1869 y la referencia provincial; nada de research/ ni de 5G', async () => {
+  it('solo se piden los paquetes 5D/6G publicados, la silueta contemporánea de 2010 y la referencia provincial; nada de research/ ni de 5G', async () => {
     const f = controlledFetch();
     const { container } = renderApp('#h=s10', f.fn);
     await waitFor(() => expect(container.querySelector('[data-ref="land"]')).not.toBeNull(), { timeout: 8000 });
     await waitFor(() => expect(f.calls).toContain('geo/referencia/limites-provinciales-actuales.json'));
-    expect(f.calls.filter((c) => /\.geojson$/.test(c))).toEqual(['geo/censos/1869.geojson']);
+    expect(f.calls.filter((c) => /\.geojson$/.test(c))).toEqual(['geo/censos/2010.geojson']);
     expect(f.calls).toContain('narrative/story.json');
     expect(f.calls).toContain('narrative/camara.json');
     expect(f.calls.some((c) => /research|cartografia-historica|editorial-v2|territorios-1884|provincias-actuales\.geojson|georef/i.test(c))).toBe(false);

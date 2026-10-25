@@ -39,8 +39,10 @@ export interface StoryMapProps {
   census?: CensusMapView;
   freeExploration?: boolean;
   onToggleGuided?: () => void;
-  /** Unidades de la capa de REFERENCIA (contorno actual, base censal de 1869). `null` mientras no hay geometría. */
+  /** Unidades de la capa de REFERENCIA (contorno contemporáneo aproximado, base censal de 2010). `null` mientras no hay geometría. */
   features: Feature[] | null;
+  /** Referencia anterior solo para marcador insular y máscara provisional; separada del contorno actual. */
+  legacyContextFeatures?: Feature[];
   loadState: 'loading' | 'ready' | 'error';
   errorMessage?: string;
   onRetry: () => void;
@@ -171,16 +173,22 @@ export function StoryMap(props: StoryMapProps) {
     let malvinas = '';
     let malvinasBox: Bounds | null = null;
     const boxes: Bounds[] = [];
+    // Encuadre general continental/próximo: no se amplía al polo por la referencia 2010.
+    // Todas las geometrías siguen dibujables; esto solo establece la cámara inicial.
     for (const f of features ?? []) {
-      const b = path.bounds(f) as Bounds;
-      boxes.push(b);
-      if ((f.properties as { nombre?: string } | null)?.nombre === 'Islas Malvinas') {
+      if (f.properties?.marco !== 'insular_o_antartico') boxes.push(path.bounds(f) as Bounds);
+    }
+    for (const f of props.legacyContextFeatures ?? features ?? []) {
+      if (f.properties?.nombre === 'Islas Malvinas') {
         malvinas = path(f) ?? '';
-        malvinasBox = b;
+        malvinasBox = path.bounds(f) as Bounds;
       }
     }
     return { land, island, malvinas, bounds: unionBounds(boxes), malvinasBox };
-  }, [features, projection]);
+  }, [features, projection, props.legacyContextFeatures]);
+
+  // No cambiar el recorte gráfico de las sombras indígenas al corregir la referencia actual.
+  const areasMask = useMemo(() => ringsToPath(outerRings(props.legacyContextFeatures ?? []).filter(r => r.marco !== 'insular_o_antartico'), p => projection(p) as [number,number] | null), [props.legacyContextFeatures, projection]);
 
   const provPath = useMemo(
     () => (provinces ? polylinesToPath(provinces.lines, (p) => projection(p) as [number, number] | null) : ''),
@@ -251,8 +259,8 @@ export function StoryMap(props: StoryMapProps) {
   const blurStd = Math.max(5, Math.min(width, height) * 0.014);
   // Imagen precalculada del esquema (núcleos suaves con borde difuminado): el zoom solo la transforma. Sin canvas, se dibuja en vectorial.
   const areasImage = useMemo(
-    () => renderAreasImage(lobes.map((l) => ({ cx: l.cx, cy: l.cy, rx: l.rx, ry: l.ry, rot: l.rot, tint: l.gi })), shapes.land, width, height, blurStd, AREA_TINTS),
-    [lobes, shapes.land, width, height, blurStd],
+    () => renderAreasImage(lobes.map((l) => ({ cx: l.cx, cy: l.cy, rx: l.rx, ry: l.ry, rot: l.rot, tint: l.gi })), areasMask, width, height, blurStd, AREA_TINTS),
+    [lobes, areasMask, width, height, blurStd],
   );
   const focus = useMemo(() => resolveFocus(frame), [frame]);
   const ready = loadState === 'ready' && !!features && !!shapes.bounds;
@@ -554,7 +562,7 @@ export function StoryMap(props: StoryMapProps) {
               <>
                 <filter id="sx-areas-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={blurStd} /></filter>
                 <mask id="sx-areas-mask" maskUnits="userSpaceOnUse" x={-width} y={-height} width={width * 3} height={height * 3}>
-                  <g filter="url(#sx-areas-soft)"><path d={shapes.land} fill="#fff" fillRule="evenodd" /></g>
+                  <g filter="url(#sx-areas-soft)"><path d={areasMask} fill="#fff" fillRule="evenodd" data-source-year="1869" /></g>
                 </mask>
               </>
             )}
@@ -570,7 +578,7 @@ export function StoryMap(props: StoryMapProps) {
                 <path d={base.land} className="sx-base__land" vectorEffect="non-scaling-stroke" data-base="tierra" />
               </g>
             )}
-            {/* Capa de REFERENCIA: el contorno actual (base censal de 1869 fundida). No es ninguna frontera de época. */}
+            {/* Capa de REFERENCIA: el contorno contemporáneo aproximado (base 2010 fundida). No es ninguna frontera de época. */}
             <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-tone={refTone} data-emphasis={emphasizeReference ? 'theme' : showProvinces ? 'requested' : 'none'}>
               {/* El resplandor es decorativo y el trazo ancho es lo más caro de pintar: solo se dibuja en la vista general. */}
               {emphasizeReference && t.k < 2.5 && <path d={shapes.land + shapes.island} className="sx-ref__halo" vectorEffect="non-scaling-stroke" data-ref="halo" />}
@@ -624,7 +632,7 @@ export function StoryMap(props: StoryMapProps) {
             {census?.fc && !showProvinces && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
             {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
             {/* Política de época independiente del censo: siempre encima de sus subdivisiones. */}
-            {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} scale={t.k} />}
+            {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} scale={t.k} currentReferenceEnabled={showProvinces} />}
           </g>
 
           <g className="sx-seas" aria-hidden="true" style={{ opacity: seaOpacity }}>

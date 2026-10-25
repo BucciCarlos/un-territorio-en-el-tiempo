@@ -2,7 +2,7 @@
 /**
  * Límites provinciales ACTUALES de referencia (Fase 6H) → public/data/geo/referencia/limites-provinciales-actuales.json
  *
- * Se derivan de la base censal de 2010 ya incorporada (public/data/geo/censos/2010.geojson, CC BY 2.5 AR): un lado compartido por
+ * Se derivan de la base censal de 2010 ya incorporada (public/data/geo/censos/2010.geojson, licencia declarada CC BY 2.5 AR; correspondencia remota pendiente): un lado compartido por
  * dos unidades de provincias ACTUALES distintas es un tramo del límite provincial actual (ver src/map/provinces.ts, la misma
  * función que usa el modo censal). No hay fuente nueva ni geometría nueva. NO son fronteras de ninguna época.
  * Determinista. `--check` verifica que lo publicado coincide con lo que se generaría.
@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
-import { geoArea, geoBounds, geoCentroid } from 'd3-geo';
+import { geoArea, geoBounds, geoCentroid, geoContains } from 'd3-geo';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const IN = join(ROOT, 'public/data/geo/censos/2010.geojson');
@@ -21,38 +21,17 @@ const CHECK = process.argv.includes('--check');
 const fail = (m) => { console.error('✗ ' + m); process.exit(1); };
 
 const bundle = buildSync({
-  stdin: { contents: "export * from './src/map/provinces.ts'; export * from './src/story/outline.ts';", resolveDir: ROOT, loader: 'ts' },
+  stdin: { contents: "export * from './src/map/provinces.ts';", resolveDir: ROOT, loader: 'ts' },
   bundle: true, write: false, format: 'esm', platform: 'node',
 }).outputFiles[0].text;
-const { provincialLines, outerRings } = await import('data:text/javascript;base64,' + Buffer.from(bundle).toString('base64'));
+const { provincialLines } = await import('data:text/javascript;base64,' + Buffer.from(bundle).toString('base64'));
 
 const raw = readFileSync(IN);
 const fc = JSON.parse(raw.toString('utf8'));
-/* Se recortan al contorno de referencia (base de 1869, la que dibuja la escena): los tramos de la Puna que quedan fuera de él no se muestran. */
-const base1869 = JSON.parse(readFileSync(join(ROOT, 'public/data/geo/censos/1869.geojson'), 'utf8'));
-const rings = outerRings(base1869.features).map((r) => r.coords);
-const inRings = (x, y) => {
-  let inside = false;
-  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, yi] = r[i], [xj, yj] = r[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
-  }
-  return inside;
-};
-const distSeg = (x, y, [ax, ay], [bx, by]) => {
-  const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
-  return Math.hypot(x - (ax + t * dx), y - (ay + t * dy));
-};
-const nearEdge = (x, y, tol) => rings.some((r) => r.some((p, i) => i > 0 && distSeg(x, y, r[i - 1], p) < tol));
-const TOL = 0.06; // ≈ 6 km: lo que cae sobre el borde por diferencias de simplificación sigue dentro
-const keep = (p) => inRings(p[0], p[1]) || nearEdge(p[0], p[1], TOL);
-const clipped = [];
-for (const l of provincialLines(fc.features)) {
-  let cur = [];
-  for (const p of l) { if (keep(p)) cur.push(p); else { if (cur.length > 1) clipped.push(cur); cur = []; } }
-  if (cur.length > 1) clipped.push(cur);
-}
-const lines = clipped.map((l) => l.map(([x, y]) => [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4]));
+/* 7T-E2: conservar todos los lados interprovinciales de 2010. Nunca recortarlos
+   con la extensión de un censo anterior: ese recorte eliminaba parte de la Puna. */
+const complete = provincialLines(fc.features);
+const lines = complete.map((l) => l.map(([x, y]) => [Math.round(x * 1e4) / 1e4, Math.round(y * 1e4) / 1e4]));
 /* Rótulos: nombre ACTUAL de la provincia (atributo de la base), centroide ponderado por área de sus unidades y caja geográfica. */
 const byProv = new Map();
 for (const f of fc.features) {
@@ -73,19 +52,30 @@ const labels = [...byProv.entries()]
     let w = 0, x = 0, y = 0;
     for (const f of feats) { const a = geoArea(f); const [cx, cy] = geoCentroid(f); w += a; x += cx * a; y += cy * a; }
     const [[x0, y0], [x1, y1]] = geoBounds({ type: 'FeatureCollection', features: feats });
-    return { code, name, at: [r4(x / w), r4(y / w)], bbox: [[r4(x0), r4(y0)], [r4(x1), r4(y1)]] };
+    const ideal = [x / w, y / w];
+    const inside = p => feats.some(f => geoContains(f, p));
+    let at = ideal;
+    // El centroide de una provincia cóncava (Salta) puede caer en otra provincia.
+    if (!inside(at)) {
+      const candidates = feats.map(f => geoCentroid(f)).filter(inside);
+      candidates.sort((a,b) => Math.hypot(a[0]-ideal[0],a[1]-ideal[1])-Math.hypot(b[0]-ideal[0],b[1]-ideal[1]));
+      if (!candidates.length) fail('No hay ancla interior comprobable para '+name);
+      at = candidates[0];
+    }
+    return { code, name, at: [r4(at[0]), r4(at[1])], anchorMethod: at===ideal ? 'centroide ponderado interior' : 'centroide interior de unidad de la provincia, próximo al centroide ponderado', bbox: [[r4(x0), r4(y0)], [r4(x1), r4(y1)]] };
   });
 if (lines.length < 10) fail('Se esperaban decenas de tramos provinciales.');
 const doc = {
   schemaVersion: 1,
   role: 'contemporary_reference',
   label: 'Límites provinciales actuales (referencia)',
-  warning: 'Son los límites provinciales de HOY, aproximados por las unidades de la base censal de 2010. No son fronteras de la época de ningún hecho ni de ningún corte censal.',
+  warning: 'Referencia contemporánea aproximada derivada de unidades de 2010 (procesamiento 3B), sin recorte a 1869. No equivale a delimitación oficial IGN actual. No son fronteras de la época de ningún hecho ni de ningún corte censal.',
   derivedFrom: 'geo/censos/2010.geojson',
   inputSha256: createHash('sha256').update(raw).digest('hex'),
-  clippedTo: { file: 'geo/censos/1869.geojson', sha256: createHash('sha256').update(readFileSync(join(ROOT, 'public/data/geo/censos/1869.geojson'))).digest('hex') },
-  method: 'lados compartidos por unidades de provincias actuales distintas (prov_cod), recortados al contorno de referencia; sin geometría nueva',
-  attribution: 'Rodríguez, G. M. (2022; v. 2026v2). Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET. CC BY 2.5 AR. Geometrías simplificadas, recortadas y derivadas para la web (cambios respecto del original).',
+  clippedTo: null,
+  method: 'todos los lados compartidos por unidades 2010 de provincias distintas (prov_cod), sin recorte temporal; coordenadas redondeadas a cuatro decimales; sin geometría nueva',
+  attribution: 'Rodríguez, G. M. Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET, http://hdl.handle.net/11336/149867. Archivo 2010 del procesamiento local 3B; versión remota no verificada. Derivado de lados interprovinciales, redondeo y anclas de rótulo (cambios declarados). Licencia declarada en el registro: CC BY 2.5 AR; cobertura de los archivos 3B pendiente de aclaración.',
+  license: { name: 'CC BY 2.5 AR declarada en el registro; correspondencia de archivos 3B y versión remota pendiente', status: 'pending', url: 'https://creativecommons.org/licenses/by/2.5/ar/' },
   labels,
   counts: { lines: lines.length, labels: labels.length, vertices: lines.reduce((n, l) => n + l.length, 0) },
   lines,

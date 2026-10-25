@@ -1,0 +1,164 @@
+{
+  "files": [
+    {
+      "file": "provincia.geojson",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Aprovincia&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=50000",
+      "sha256": "60225d67f860612590e14320d15e8f9759468058f04ad0110a1d5c54d2c2c047",
+      "bytes": 111718447,
+      "acquiredAtUTC": "2026-10-25T04:59:58.145645+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "provincia-schema.xml",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ign%3Aprovincia",
+      "sha256": "19d33b8d39b5b9ce90864bf6f073cb6d053ee194e3993294bb3f44feee7eaa13",
+      "bytes": 1592,
+      "acquiredAtUTC": "2026-10-25T04:59:58.741176+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/xml",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "provincia-metadata.pdf",
+      "url": "https://www.ign.gob.ar/capas-sig/metadata/provincia.pdf",
+      "sha256": "dbcb0a64e48a41595b9529db1f42d11a95bb4e7d8410022502bb583fdbed4355",
+      "bytes": 182186,
+      "acquiredAtUTC": "2026-10-25T04:59:59.087280+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/pdf",
+        "Last-Modified": "Mon, 14 Mar 2022 17:10:34 GMT",
+        "ETag": "\"2c7aa-5da30c227b921\""
+      }
+    },
+    {
+      "file": "pais.geojson",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Apais&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=50000",
+      "sha256": "83764d7f1cfb0820787ff796dda5818e00eb5d51b26401499a6b47c2be7634d2",
+      "bytes": 113130004,
+      "acquiredAtUTC": "2026-10-25T05:00:35.698197+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "pais-schema.xml",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ign%3Apais",
+      "sha256": "c67bc21d03c6fcdd89f037d3ed2d6d0b62b8db362e7e87b0a762d1ad2fd41116",
+      "bytes": 1580,
+      "acquiredAtUTC": "2026-10-25T05:00:36.287900+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/xml",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "pais-metadata.pdf",
+      "url": "https://www.ign.gob.ar/capas-sig/metadata/pais.pdf",
+      "sha256": "2dfbc04f78180f92760a6406384da2661d735d7e3da77186e6fed66e61fbed35",
+      "bytes": 191521,
+      "acquiredAtUTC": "2026-10-25T05:00:36.553244+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/pdf",
+        "Last-Modified": "Mon, 14 Mar 2022 17:10:33 GMT",
+        "ETag": "\"2ec21-5da30c2236b91\""
+      }
+    },
+    {
+      "file": "linea_de_limite_FA004.geojson",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Alinea_de_limite_FA004&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=50000",
+      "sha256": "4317d9646fa4607f76439619914f236fcf631a2ee6a98fe0f43ba1a448b63f71",
+      "bytes": 5723466,
+      "acquiredAtUTC": "2026-10-25T05:00:38.138138+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "linea_de_limite_FA004-schema.xml",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ign%3Alinea_de_limite_FA004",
+      "sha256": "3fb77cbf0ebe328d736a212f8edd96ff905ff5b97945092dec9289fd2d2ee241",
+      "bytes": 1631,
+      "acquiredAtUTC": "2026-10-25T05:00:38.325806+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/xml",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "linea_de_limite_FA004-metadata.pdf",
+      "url": "https://www.ign.gob.ar/capas-sig/metadata/linea_de_limite_FA004.pdf",
+      "sha256": "eca02a4652281b7c2d7478b4ce62c73e63a249e08b0dce37315ab6075785dd92",
+      "bytes": 263943,
+      "acquiredAtUTC": "2026-10-25T05:00:38.618510+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/pdf",
+        "Last-Modified": "Thu, 05 Jan 2023 15:09:57 GMT",
+        "ETag": "\"40707-5f185b1aca7f9\""
+      }
+    },
+    {
+      "file": "linea_de_limite_070111.geojson",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=ign%3Alinea_de_limite_070111&outputFormat=application%2Fjson&srsName=EPSG%3A4326&maxFeatures=50000",
+      "sha256": "e0190e6d1a571d04b9d02935ae2bb632c75894a187b779c3368776eff4af5bb4",
+      "bytes": 2558223,
+      "acquiredAtUTC": "2026-10-25T05:00:39.644513+00:00",
+      "responseHeaders": {
+        "Content-Type": "application/json;charset=UTF-8",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "linea_de_limite_070111-schema.xml",
+      "url": "https://wms.ign.gob.ar/geoserver/ign/ows?service=WFS&version=1.0.0&request=DescribeFeatureType&typeName=ign%3Alinea_de_limite_070111",
+      "sha256": "b189a64dc0b14c3f104f013786b39a816d5ed27238efe3e65d3265e2c5dd34dd",
+      "bytes": 1733,
+      "acquiredAtUTC": "2026-10-25T05:00:39.794896+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/xml",
+        "Last-Modified": null,
+        "ETag": null
+      }
+    },
+    {
+      "file": "condiciones.html",
+      "url": "https://www.ign.gob.ar/descargas/tyc1.html",
+      "sha256": "702e96596719d95c773d67112f43f8e19c304e5036a8d3941b357393436fde31",
+      "bytes": 6422,
+      "acquiredAtUTC": "2026-10-25T05:00:39.939163+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/html",
+        "Last-Modified": "Thu, 25 Feb 2021 14:06:40 GMT",
+        "ETag": "\"1916-5bc29a91db5eb\""
+      }
+    },
+    {
+      "file": "catalogo.html",
+      "url": "https://www.ign.gob.ar/NuestrasActividades/InformacionGeoespacial/CapasSIG",
+      "sha256": "4babfbb94d6a240406fd1babb1e577f980607458ab20bdd825328e1f77809022",
+      "bytes": 387293,
+      "acquiredAtUTC": "2026-10-25T05:00:40.423012+00:00",
+      "responseHeaders": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Last-Modified": "Sun, 25 Oct 2026 05:00:38 GMT",
+        "ETag": null
+      }
+    }
+  ],
+  "verifiedAtUTC": "2026-10-25T05:00:40.423648+00:00",
+  "source": "IGN Capas SIG / WFS ign",
+  "publicable": false,
+  "note": "Snapshot de cotejo; fecha de adquisición no acredita edición o vigencia histórica"
+}

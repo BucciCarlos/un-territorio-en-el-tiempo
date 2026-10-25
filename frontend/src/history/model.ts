@@ -41,8 +41,10 @@ export const grandOf = (ed: EditorialData, grandId: string): GrandPeriod | undef
 export const eventOf = (ed: EditorialData, id: string): EditorialEvent | undefined => ed.events.find((e) => e.id === id);
 export const threadOf = (ed: EditorialData, id: string): ThreadPackage | undefined => ed.threads.find((t) => t.id === id);
 
-/** Id de capa que se usa SOLO como silueta de referencia (el contorno actual, común a todos los cortes). */
+/** Corte inicial del explorador censal; no identifica un contorno actual. */
 export const REFERENCE_LAYER_ID = 'division-censal-1869';
+/** Referencia contemporánea aproximada: misma base 2010 de las líneas opcionales. */
+export const CURRENT_REFERENCE_LAYER_ID = 'division-censal-2010';
 
 export function readStopFromHash(valid: string[]): string | null {
   const m = /[#&]h=([^&]+)/.exec(window.location.hash);
