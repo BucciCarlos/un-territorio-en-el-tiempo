@@ -323,8 +323,12 @@ try {
   await explore(p);
   const nBefore = (await markers(p)).singles.length + (await markers(p)).clusters.length;
   await click(p, 'champions-toggle');
-  await sleep(500);
-  ok('Campeones sigue siendo independiente: se enciende sin alterar los lugares ni el SVG', await has(p, 'champions') && (await markers(p)).singles.length + (await markers(p)).clusters.length === nBefore && (await map(p)).svgs === 1);
+  await sleep(700);
+  // 7T-E: Campeones es autónoma: mientras está activa el mapa queda limpio (sin lugares) y al apagarla vuelven los mismos lugares sobre el mismo SVG
+  const limpio = (await markers(p)).singles.length + (await markers(p)).clusters.length === 0 && !(await has(p, 'sites-dock'));
+  await click(p, 'champions-toggle');
+  await sleep(700);
+  ok('Campeones sigue siendo independiente: se enciende con el mapa limpio de lugares, el mismo SVG, y al apagarla vuelven los mismos lugares', limpio && (await has(p, 'sites-dock')) && (await markers(p)).singles.length + (await markers(p)).clusters.length === nBefore && (await map(p)).svgs === 1);
   await shot(p, '12-campeones-con-lugares');
   await click(p, 'champions-toggle');
   ok('los controles de la columna de mapa siguen siendo los mismos (sin interruptor de lugares)', await p.evaluate(() => !document.querySelector('.sx-map__controls [data-testid=sites-layer-switch]') && !!document.querySelector('[data-testid=toggle-limites]')));

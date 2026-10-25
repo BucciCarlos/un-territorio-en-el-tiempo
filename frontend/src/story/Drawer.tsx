@@ -11,11 +11,9 @@ import type { Scene, SceneEvent } from './scenes';
 import type { NarrativeGeoPackage } from '../domain/narrativeGeo';
 import type { EventSourceRef } from '../domain/narrativeEvents';
 import { CorrectionNote, EventCard, RefSources, STATE_SHORT, SymbolsView } from './EventViews';
-import { ChampionsView } from './Champions';
 import { ResourcesView } from './Resources';
 import { useBuildKind } from './buildMode';
 import { EvidenceCardView, evidenceCardsFor } from './IndigenousInfo';
-import type { Champion } from './champions';
 import type { GeoBase } from '../domain/geoBase';
 
 export type DrawerTab = 'censo' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
@@ -42,18 +40,14 @@ interface Props {
   /** Capa opcional «Campeones del mundo» (apagada por defecto) y su estado de lectura compartido con las estrellas del mapa. */
   championsOn: boolean;
   onToggleChampions: () => void;
-  champions: Champion[];
-  championIdx: number;
-  onChampionIdx: (i: number) => void;
-  championRequest: { i: number; n: number } | null;
-  reducedMotion: boolean;
   /** Base geográfica física (7A), para mostrar su procedencia y licencia. */
   geoBase?: GeoBase | null;
 }
 
+/** 7T-E: «Campeones del mundo» ya no es una pestaña: su lectura es un panel propio sobre el mapa (`cultural` se conserva por compatibilidad de la llamada). */
 export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: boolean; resources?: boolean; period?: boolean; cultural: boolean; cover: boolean; census?: boolean }): Array<{ id: DrawerTab; label: string }> =>
-  o.census ? [{ id: 'censo', label: 'Censo' }, ...(o.cultural ? [{ id: 'campeones' as const, label: 'Campeones' }] : [])] : o.cover
-    ? [{ id: 'mapa', label: 'Mapa y límites' }, ...(o.cultural ? [{ id: 'campeones' as const, label: 'Campeones' }] : [])]
+  o.census ? [{ id: 'censo', label: 'Censo' }] : o.cover
+    ? [{ id: 'mapa', label: 'Mapa y límites' }]
     : [
         { id: 'escena', label: 'Escena' },
         ...(o.fichaOpen ? [{ id: 'ficha' as const, label: 'Ficha' }] : []),
@@ -62,7 +56,6 @@ export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: 
         ...(o.resources ? [{ id: 'documentos' as const, label: 'Documentos' }] : []),
         ...(o.period === false ? [] : [{ id: 'periodo' as const, label: 'Período' }]),
         { id: 'fuentes', label: 'Fuentes' },
-        ...(o.cultural ? [{ id: 'campeones' as const, label: 'Campeones' }] : []),
         { id: 'mapa', label: 'Mapa y límites' },
       ];
 
@@ -412,13 +405,13 @@ function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
 }
 
 export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
-  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, champions, championIdx, onChampionIdx, championRequest, reducedMotion, censusMode, geoBase },
+  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, censusMode, geoBase },
   ref,
 ) {
   const ed = data.editorial!;
   const review = useBuildKind() === 'review';
   const evPkg = data.narrativeEvents;
-  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: scene.symbols && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover, census: censusMode });
+  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: scene.symbols && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode });
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const idx = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const periodStop: HistoryStop = { id: scene.periodId, kind: 'period', grandId: scene.periodId, label: '', title: '', year: null };
@@ -512,9 +505,6 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
               </>
             )}
           </section>
-        )}
-        {tab === 'campeones' && evPkg && champions.length > 0 && (
-          <ChampionsView champions={champions} pkg={evPkg} idx={championIdx} onIdx={onChampionIdx} request={championRequest} reducedMotion={reducedMotion} />
         )}
         {tab === 'mapa' && (
           <>

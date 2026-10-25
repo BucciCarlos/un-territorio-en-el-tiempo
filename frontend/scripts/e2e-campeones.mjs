@@ -39,7 +39,7 @@ async function open(w, h, { touch = false, hash = '#h=s10', reduced = false } = 
 const shot = async (page, name) => SHOTS && (await page.screenshot({ path: join(SHOTS, name + '.png') }));
 const click = (page, sel) => page.$eval(sel, (e) => e.click());
 const stars = (page) => page.evaluate(() => ({ n: Number(document.querySelector('[data-testid=champions]')?.dataset.count ?? -1), lit: [1978, 1986, 2022].map((y) => document.querySelector(`[data-testid=star-${y}]`)?.dataset.lit), text: document.querySelector('[data-testid=champions-count]')?.textContent }));
-const panel = (page) => page.evaluate(() => { const b = document.querySelector('.sx-drawer__body'); return { top: Math.round(b.scrollTop), max: b.scrollHeight - b.clientHeight, h: b.clientHeight }; });
+const panel = (page) => page.evaluate(() => { const b = document.querySelector('[data-champ-scroller]'); return { top: Math.round(b.scrollTop), max: b.scrollHeight - b.clientHeight, h: b.clientHeight }; });
 const story = (page) => page.evaluate(() => ({ scene: document.querySelector('[data-testid=hud]').dataset.sceneId, hash: location.hash, display: document.querySelector('[data-testid=hud-display]').textContent, cam: document.querySelector('[data-testid=story-map]').dataset.scene, ticks: document.querySelectorAll('.sx-tick').length, pageY: scrollY }));
 const axe = async (page, label) => {
   await page.evaluate(AXE);
@@ -49,7 +49,7 @@ const axe = async (page, label) => {
 };
 const rectsOverlap = (a, b) => a && b && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
 async function wheelPanel(page, delta) {
-  const box = await page.$eval('.sx-drawer__body', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const box = await page.$eval('[data-champ-scroller]', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await page.mouse.move(box.x, box.y);
   await page.mouse.wheel({ deltaY: delta });
   await sleep(180);
@@ -79,13 +79,13 @@ ok('al activar: tres estrellas apagadas (contorno), «0 de 3 títulos» y nombre
 const geo = await page.evaluate(() => {
   const r = (s) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom }; };
   const poly = getComputedStyle(document.querySelector('[data-testid=star-1978] polygon'));
-  return { champ: r('.sx-champ__bar'), hud: r('[data-testid=hud]'), top: r('.sx-top'), controls: r('[data-testid=story-controls]'), legend: r('[data-testid=map-reference-note]'), rail: r('[data-testid=rail]'), vw: innerWidth, fill: poly.fill, stroke: poly.stroke, group: document.querySelector('[data-testid=champions] [role=group]')?.getAttribute('aria-label') };
+  return { champ: r('.sx-champ__bar'), hud: r('[data-testid=hud]'), top: r('.sx-top'), controls: r('[data-testid=story-controls]'), legend: r('[data-testid=map-reference-note]'), rail: r('[data-testid=rail]'), panel: r('[data-testid=champions-panel]'), vw: innerWidth, fill: poly.fill, stroke: poly.stroke, group: document.querySelector('[data-testid=champions] [role=group]')?.getAttribute('aria-label') };
 });
-ok('las estrellas no tapan título, fechas, botones ni leyenda y quedan dentro de la pantalla, centradas en la zona libre del mapa', geo.champ && !['hud', 'top', 'controls', 'legend', 'rail'].some((k) => rectsOverlap(geo.champ, geo[k])) && geo.champ.left >= 0 && geo.champ.right <= geo.vw && Math.abs((geo.champ.left + geo.champ.right) / 2 - (geo.hud.right + 16 + (geo.controls.left - 14)) / 2) < 40, JSON.stringify({ champ: geo.champ, hudRight: geo.hud.right }));
+ok('las estrellas no tapan título, fechas, botones ni leyenda y quedan dentro de la pantalla, centradas en la zona libre del mapa', geo.champ && !['hud', 'top', 'controls', 'legend', 'rail', 'panel'].some((k) => rectsOverlap(geo.champ, geo[k])) && geo.champ.left >= 0 && geo.champ.right <= geo.vw && Math.abs((geo.champ.left + geo.champ.right) / 2 - (geo.hud.right + 16 + (geo.panel.left - 12)) / 2) < 40, JSON.stringify({ champ: geo.champ, hudRight: geo.hud.right }));
 ok('estrella apagada = contorno tenue con relleno oscuro; el grupo se anuncia con su estado', /rgba?\(10, 20, 32/.test(geo.fill) && /rgba?\(236, 225, 196/.test(geo.stroke) && /Campeones del mundo: 0 de 3 títulos/.test(geo.group), JSON.stringify({ fill: geo.fill, stroke: geo.stroke, group: geo.group }));
 await shot(page, '01-campeones-activado-apagadas');
 // Abrir el panel
-await click(page, '[data-testid=champions-open]');
+// 7T-E: el panel se abre solo al activar la capa (no hay botón «Leer los campeonatos»)
 await sleep(900);
 const p0 = await panel(page);
 ok('el panel abre con las estrellas aún apagadas (antes del primer campeonato) y su cabecera muestra «0 de 3 títulos»', (await stars(page)).n === 0 && p0.top === 0 && /0 de 3 títulos/.test(await page.$eval('[data-testid=champions-view-count]', (e) => e.textContent)), JSON.stringify(p0));
@@ -123,10 +123,10 @@ for (let i = 0; i < 60; i++) {
 const seqUp = up.map((d) => d.n);
 ok('rueda hacia arriba: 3 → 2 → 1 → 0 en orden inverso, una por vez', seqUp.every((n, i) => i === 0 || (n <= seqUp[i - 1] && seqUp[i - 1] - n <= 1)) && seqUp.at(-1) === 0 && seqUp.includes(2) && seqUp.includes(1), JSON.stringify(up.map((d) => `${d.top}:${d.n}`)));
 // histéresis: temblor mínimo del desplazamiento en el cruce no parpadea
-await page.evaluate(() => { document.querySelector('.sx-drawer__body').scrollTop = 0; });
+await page.evaluate(() => { document.querySelector('[data-champ-scroller]').scrollTop = 0; });
 await sleep(200);
 const flick = await page.evaluate(async () => {
-  const b = document.querySelector('.sx-drawer__body');
+  const b = document.querySelector('[data-champ-scroller]');
   const h = document.querySelector('.champ-article__title');
   const line = Math.max(72, Math.round(b.clientHeight * 0.35));
   const target = h.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - line;
@@ -155,7 +155,7 @@ let resumed = 0;
 for (let i = 0; i < 20 && resumed < 2; i++) { await wheelPanel(page, 90); resumed = (await stars(page)).n; }
 ok('al volver a desplazar con la rueda, el desplazamiento retoma el control (llega a 2 al alcanzar 1986)', resumed >= 2, JSON.stringify(await stars(page)));
 const sMid = await story(page);
-ok('el recorrido histórico principal no cambió en toda la lectura (escena, hash, año grande, cámara y línea de tiempo)', sMid.scene === s0.scene && sMid.hash === s0.hash && sMid.display === s0.display && sMid.cam === s0.cam && sMid.ticks === 64 && sMid.pageY === 0, JSON.stringify({ s0, sMid }));
+ok('el recorrido histórico principal no cambió en toda la lectura (escena, hash, año grande, cámara y línea de tiempo)', sMid.scene === s0.scene && sMid.hash === s0.hash && sMid.display === s0.display && sMid.cam === 'campeones' /* 7T-E: la capa encuadra todo el territorio */ && sMid.ticks === 64 && sMid.pageY === 0, JSON.stringify({ s0, sMid }));
 // desactivar y reactivar
 await click(page, '[data-testid=champions-toggle]');
 await sleep(500);
@@ -176,6 +176,10 @@ await click(page, '[data-testid=toggle-limites]');
 ok('independiente de «Mostrar límites actuales»: encender y apagar esos límites no cambia las estrellas (y viceversa)', before.n === afterLim.n && lineOn, JSON.stringify({ before, afterLim }));
 
 /* ───────── 5. Relato primero, fuentes al final ───────── */
+// 7T-E: las fuentes y notas van plegadas por defecto («Fuentes y notas»); se despliegan para medirlas y verificarlas
+const closedByDefault = await page.$$eval('.champ-notes:not(.champ-notes--ctx)', (ds) => ds.length === 3 && ds.every((d) => !d.open));
+await page.$$eval('.champ-notes', (ds) => ds.forEach((d) => { d.open = true; }));
+await sleep(200);
 const hier = await page.evaluate(() => {
   const arts = [...document.querySelectorAll('[data-champion-year]')];
   return arts.map((a) => {
@@ -185,7 +189,7 @@ const hier = await page.evaluate(() => {
     return { year: a.dataset.championYear, first: kids[0].tagName, last: kids.at(-1).tagName, order: !!(sum.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING), refsInNotes: [...a.querySelectorAll('[data-source-ref]')].every((n) => notes.contains(n)), nrefs: a.querySelectorAll('[data-source-ref]').length, fs: parseFloat(getComputedStyle(notes).fontSize), bodyFs: parseFloat(getComputedStyle(sum).fontSize), noteH: Math.round(notes.getBoundingClientRect().height), articleH: Math.round(a.getBoundingClientRect().height), codes: [...a.querySelectorAll('.refs [data-citation][data-code]')].map(e=>e.dataset.code) };
   });
 });
-ok('cada campeonato: año y título → relato → fuentes y notas al final; el bloque de fuentes es chico y agrupado (no intercalado)', hier.length === 3 && hier.every((h) => h.first === 'H3' && h.last === 'FOOTER' && h.order && h.refsInNotes && h.nrefs >= 1 && h.fs < h.bodyFs - 2 && h.noteH < h.articleH * 0.6), JSON.stringify(hier.map((h) => ({ y: h.year, fs: h.fs, bodyFs: h.bodyFs, noteH: h.noteH, articleH: h.articleH }))));
+ok('cada campeonato: año y título → relato → fuentes y notas al final; el bloque de fuentes es chico y agrupado (no intercalado)', hier.length === 3 && hier.every((h) => h.first === 'H3' && h.last === 'DETAILS' && h.order && h.refsInNotes && h.nrefs >= 1 && h.fs < h.bodyFs - 2) && closedByDefault, JSON.stringify(hier.map((h) => ({ y: h.year, fs: h.fs, bodyFs: h.bodyFs, noteH: h.noteH, articleH: h.articleH }))));
 ok('fuentes verificables: códigos bibliográficos estables y descriptivos', hier.every(h=>h.codes.length>=1&&h.codes.every(c=>/^[A-Z]{3}-\d{3}$/.test(c))), JSON.stringify(hier.map(h=>h.codes)));
 await page.click('.champ-article .refs .bib-code');await page.waitForSelector('.bib-library');
 const bibliographicCodes=[...new Set(hier.flatMap(h=>h.codes))];
@@ -213,13 +217,13 @@ await page.close();
 /* ───────── 6. Movimiento reducido ───────── */
 page = await open(1600, 900, { reduced: true });
 await click(page, '[data-testid=champions-toggle]');
-await click(page, '[data-testid=champions-open]');
+// 7T-E: el panel se abre solo al activar la capa (no hay botón «Leer los campeonatos»)
 await sleep(800);
 const rm = await page.evaluate(() => ({ reduced: document.querySelector('[data-testid=story]').dataset.reduced, name: getComputedStyle(document.querySelector('[data-testid=star-1978] svg')).animationName, trans: getComputedStyle(document.querySelector('[data-testid=star-1978] polygon')).transitionDuration }));
 await click(page, '[data-testid=champ-year-1986]');
 await sleep(120);
 const instant = await panel(page);
-const target = await page.evaluate(() => { const b = document.querySelector('.sx-drawer__body'); const h = document.querySelector('[data-champion-year="1986"] h3'); return Math.round(h.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop); });
+const target = await page.evaluate(() => { const b = document.querySelector('[data-champ-scroller]'); const h = document.querySelector('[data-champion-year="1986"] h3'); return Math.round(h.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop); });
 ok('prefers-reduced-motion: sin animaciones ni transiciones en las estrellas y el panel salta de inmediato a la sección elegida', rm.reduced === 'true' && rm.name === 'none' && /^0s/.test(rm.trans) && Math.abs(instant.top - Math.max(0, target - 90)) < 200 && (await stars(page)).n === 2, JSON.stringify({ rm, instant, target }));
 await page.close();
 
@@ -236,13 +240,13 @@ const mg = await page.evaluate(() => {
 });
 ok('móvil: las estrellas se ven completas, bajo la barra y los controles, sin tapar el encabezado, el texto ni los botones', mg.champ && mg.champ.left >= 0 && mg.champ.right <= mg.vw && !['hud', 'top', 'controls'].some((k) => rectsOverlap(mg.champ, mg[k])) && mg.small.every((h) => h >= 40), JSON.stringify(mg));
 await shot(page, '05-campeones-movil-activado');
-await page.tap('[data-testid=champions-open]');
+// 7T-E: el panel se abre solo
 await sleep(1000);
-const sheet = await page.evaluate(() => { const b = document.querySelector('.sx-drawer__body').getBoundingClientRect(); const d = document.querySelector('[data-testid=drawer]').getBoundingClientRect(); const c = document.querySelector('.sx-champ__bar').getBoundingClientRect(); return { sheetTop: Math.round(d.top), bodyH: Math.round(b.height), champBottom: Math.round(c.bottom) }; });
+const sheet = await page.evaluate(() => { const b = document.querySelector('[data-champ-scroller]').getBoundingClientRect(); const d = document.querySelector('[data-testid=drawer]').getBoundingClientRect(); const c = document.querySelector('.sx-champ__bar').getBoundingClientRect(); return { sheetTop: Math.round(d.top), bodyH: Math.round(b.height), champBottom: Math.round(c.bottom) }; });
 ok('móvil: el panel es una hoja inferior y las estrellas siguen visibles encima mientras se lee', sheet.champBottom <= sheet.sheetTop + 1, JSON.stringify(sheet));
 // Tacto real: arrastre del dedo sobre el panel (puppeteer.touchscreen); `dy` > 0 desplaza el contenido hacia abajo
 const touchScroll = async (dy) => {
-  const box = await page.$eval('.sx-drawer__body', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  const box = await page.$eval('[data-champ-scroller]', (e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   await page.touchscreen.touchStart(box.x, box.y + (dy > 0 ? Math.min(dy, 120) / 2 : -Math.min(-dy, 120) / 2));
   const y0 = box.y + (dy > 0 ? Math.min(dy, 120) / 2 : -Math.min(-dy, 120) / 2);
   const d = Math.sign(dy) * Math.min(Math.abs(dy), 120);

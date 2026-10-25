@@ -756,9 +756,12 @@ describe('7B-1 · regresiones: Malvinas, Campeones, controles y cortes censales'
     const k = zoomOf();
     await user.click(screen.getByTestId('champions-toggle'));
     expect(screen.getByTestId('champions')).toBeInTheDocument();
-    expect(zoomOf()).toBe(k);
-    expect(screen.getByTestId('region-tag-lugar-barco-iii')).toBeInTheDocument();
+    // 7T-E: Campeones es autónoma: lleva la cámara a Argentina completa y retira la ficha de región de la escena; al apagarla se restituye el encuadre
+    expect(screen.queryByTestId('region-tag-lugar-barco-iii')).toBeNull();
     expect(container.querySelector('[data-base="tierra"]')).not.toBeNull();
+    await user.click(screen.getByTestId('champions-toggle'));
+    await waitFor(() => expect(zoomOf()).toBe(k));
+    expect(screen.getByTestId('region-tag-lugar-barco-iii')).toBeInTheDocument();
   });
 
   it('los límites actuales siguen apagados por defecto en las escenas del Barco y son independientes de las fichas', async () => {

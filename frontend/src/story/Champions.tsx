@@ -16,17 +16,15 @@ interface StarsProps {
   /** Campeonato activo (−1: ninguno todavía). */
   idx: number;
   onSelect: (i: number) => void;
-  onOpen: () => void;
-  open: boolean;
   style: CSSProperties;
 }
 
 /**
- * Indicador de los tres campeonatos sobre el mapa: tres estrellas iguales, en horizontal, con posición ESTABLE en la composición (no
- * son una localización ni siguen el zoom). Encendida = dorado con brillo; apagada = solo contorno. El estado no depende del color:
- * además de la forma (relleno vs. contorno) hay un texto «n de 3 títulos» y nombres accesibles.
+ * Las tres estrellas de «Campeones del mundo», sueltas sobre el mapa (sin cápsula ni recuadro): «tres estrellas sobre Argentina, como símbolo de los tres
+ * títulos». Posición ESTABLE en la composición (no son una localización ni siguen el zoom). Encendida = dorado con brillo; apagada = solo contorno. El estado
+ * no depende del color: además de la forma (relleno vs. contorno) hay un texto «n de 3 títulos» (lectores de pantalla) y nombres accesibles.
  */
-export const ChampionStars = forwardRef<HTMLDivElement, StarsProps>(function ChampionStars({ champions, idx, onSelect, onOpen, open, style }, ref) {
+export const ChampionStars = forwardRef<HTMLDivElement, StarsProps>(function ChampionStars({ champions, idx, onSelect, style }, ref) {
   const lit = starsLit(idx, champions.length);
   const label = titlesText(lit, champions.length);
   return (
@@ -45,7 +43,7 @@ export const ChampionStars = forwardRef<HTMLDivElement, StarsProps>(function Cha
           {champions.map((c, i) => {
             const on = i <= idx;
             return (
-              <li key={c.key}>
+              <li key={c.key} data-star-slot={i}>
                 <button
                   type="button"
                   className="sx-star"
@@ -64,12 +62,7 @@ export const ChampionStars = forwardRef<HTMLDivElement, StarsProps>(function Cha
             );
           })}
         </ol>
-        <p className="sx-champ__count" role="status" data-testid="champions-count">{label}</p>
-        {!open && (
-          <button type="button" className="sx-champ__open" onClick={onOpen} data-testid="champions-open">
-            Leer<span className="sx-long"> los campeonatos</span>
-          </button>
-        )}
+        <p className="sx-champ__count sx-sr" role="status" data-testid="champions-count">{label}</p>
       </div>
     </div>
   );
@@ -102,7 +95,7 @@ export function ChampionsView({ champions, pkg, idx, onIdx, request, reducedMoti
   const reducedRef = useRef(reducedMotion);
   reducedRef.current = reducedMotion;
 
-  const scroller = () => rootRef.current?.closest<HTMLElement>('.sx-drawer__body') ?? null;
+  const scroller = () => rootRef.current?.closest<HTMLElement>('[data-champ-scroller], .sx-drawer__body') ?? null;
   const headerH = () => rootRef.current?.querySelector<HTMLElement>('.champ-head')?.getBoundingClientRect().height ?? 0;
 
   const tops = useCallback(() => {
@@ -215,10 +208,11 @@ export function ChampionsView({ champions, pkg, idx, onIdx, request, reducedMoti
         </nav>
       </header>
       <div className="champ-intro" data-testid="champions-intro">
-        <p className="notice notice--info" data-testid="cultural-note">
-          Capa opcional, <strong>fuera de la historia territorial</strong>: no cambia el recorrido ni el mapa y no tiene relación territorial. {pkg.cultural.contexto}
-        </p>
-        <p className="champ-intro__hint">Desplazá este panel: las estrellas del mapa se encienden al llegar a cada campeonato.</p>
+        <div className="notice notice--info" data-testid="cultural-note">
+          <p>Capa opcional, <strong>fuera de la historia territorial</strong>: no cambia el recorrido ni el mapa.</p>
+          <details className="champ-notes champ-notes--ctx"><summary>Contexto y reserva</summary><p>No tiene relación territorial. {pkg.cultural.contexto}</p></details>
+        </div>
+        <p className="champ-intro__hint">Desplazá este panel: las estrellas se encienden al llegar a cada campeonato.</p>
       </div>
       {champions.map((c, i) => (
         <article key={c.key} className="champ-article" data-champion-year={c.year} data-active={i === idx} data-cultural-key={c.key}>
@@ -229,9 +223,20 @@ export function ChampionsView({ champions, pkg, idx, onIdx, request, reducedMoti
             {review && <><span className="badge badge--neutral">{STATE_LABEL[c.record.state]}</span> <span className="badge badge--warn">En revisión · no aprobado</span></>}
           </p>
           <EventBody rec={c.record} />
-          <EventNotes rec={c.record} pkg={pkg} />
+          <details className="champ-notes"><summary>Fuentes y notas</summary><EventNotes rec={c.record} pkg={pkg} /></details>
         </article>
       ))}
     </section>
   );
 }
+
+/** Panel compacto de lectura sobre el mapa (zona libre del Atlántico en pantallas anchas; franja inferior en las angostas). Aparece solo al activar la capa. */
+export const ChampionsPanel = forwardRef<HTMLElement, ViewProps & { style: CSSProperties }>(function ChampionsPanel({ style, ...view }, ref) {
+  return (
+    <aside className="sx-champ-panel" ref={ref} style={style} data-testid="champions-panel" aria-label="Campeones del mundo: lectura de los tres campeonatos">
+      <div className="sx-champ-panel__body" data-champ-scroller tabIndex={0}>
+        <ChampionsView {...view} />
+      </div>
+    </aside>
+  );
+});

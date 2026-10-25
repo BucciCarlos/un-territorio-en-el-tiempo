@@ -19,7 +19,7 @@ import { Rail } from './Rail';
 import { Cover } from './Cover';
 import { Drawer, drawerTabs, type DrawerTab } from './Drawer';
 import { areasView, settlementsFor } from './layers';
-import { ChampionStars } from './Champions';
+import { ChampionStars, ChampionsPanel } from './Champions';
 import { IndigenousDock, evidenceCardsFor } from './IndigenousInfo';
 import { SitesDock } from './IndigenousSites';
 import { frameForSites, indigenousPlaces, sitePoint, sitesForScene } from '../domain/indigenous';
@@ -148,6 +148,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const setChampionIdx = useCallback((index: number) => dispatch({ type: 'champion-reading', index }), []);
   const [championRequest, setChampionRequest] = useState<{ i: number; n: number } | null>(null);
   const champions = useMemo(() => championsFrom(data.narrativeEvents), [data.narrativeEvents]);
+  // 7T-E: «Campeones del mundo» es una capa autónoma: encuadra todo el territorio, no depende del año ni de la escena y retira lo que cuenta la escena (marcadores, lugares, cartografía de época).
+  const champMode = championsOn && champions.length > 0;
   const [drawer, setDrawer] = useState(false);
   const [legendOpen, setLegendOpen] = useState(false);
   const [tab, setTab] = useState<DrawerTab>('escena');
@@ -220,7 +222,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   }, [siteMarkers]);
   const badgeData = indBadges && !censusEntry ? sceneSites.summary?.indigenous?.aggregate?.provinces ?? null : null;
   // Contorno actual: tenue mientras se cuenta la época colonial y las provincias; no debe dominar la escena.
-  const refTone: 'faint' | 'normal' = scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
+  const refTone: 'faint' | 'normal' = !champMode && scene && scene.chapterOrder <= 4 ? 'faint' : 'normal';
 
   /* ── Geometría de REFERENCIA (única capa histórica-neutral que se dibuja) ── */
   const refLayer = useMemo(() => data.layers.find((l) => l.id === REFERENCE_LAYER_ID && l.geometry), [data.layers]);
@@ -265,7 +267,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const eventFrame = focusEvent?.frame ?? null;
   // En pantallas angostas el chip solo aparece cuando la escena tiene un lugar con punto (o se está explorando): así las escenas sin lugares, como la secuencia del Barco, conservan su encuadre y sus fichas.
   const showSites = hasIndigenous && inAntes && !!data.places;
-  const sitesDock = showSites && data.places ? (
+  const sitesDock = showSites && data.places && !champMode ? (
     <SitesDock
       pkg={data.places}
       sites={sceneSites}
@@ -285,8 +287,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       review={review}
     />
   ) : undefined;
-  const frame: FrameSpec = (!censusEntry ? indFocus : null) ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
-  const sceneKey = censusEntry ? censusEntry.id : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
+  const frame: FrameSpec = champMode ? { kind: 'overview' } : (!censusEntry ? indFocus : null) ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
+  const sceneKey = champMode ? 'campeones' : censusEntry ? censusEntry.id : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
 
   useEffect(() => {
@@ -374,7 +376,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const attrRef = useRef<HTMLParagraphElement>(null);
   const [attrX, setAttrX] = useState(0);
   const champRef = useRef<HTMLDivElement>(null);
-  const [champBox, setChampBox] = useState({ top: 56, left: 40, right: 72 });
+  const champPanelRef = useRef<HTMLElement>(null);
+  const [champBox, setChampBox] = useState({ top: 56, left: 40, right: 72, panelRight: 72, panelTop: 120, panelW: 300, panelMaxH: 420 });
   const [obstacles, setObstacles] = useState<Array<[number, number, number, number]>>([]);
   const measure = useCallback(() => {
     const vw = window.innerWidth;
@@ -382,7 +385,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     const top = topRef.current?.getBoundingClientRect().bottom ?? 0;
     const rail = railRef.current?.getBoundingClientRect();
     const railTop = rail && rail.height > 0 ? rail.top : vh - 110;
-    const text = (!guided ? null : cover ? coverRef.current : hudRef.current)?.getBoundingClientRect();
+    // En pantallas angostas el panel de Campeones ocupa el lugar del texto de la escena (que se retira mientras la capa está activa)
+    const text = (champMode && !wide && champPanelRef.current ? champPanelRef.current : !guided ? null : cover ? coverRef.current : hudRef.current)?.getBoundingClientRect();
     // offsetWidth/offsetHeight no dependen de la transformación de entrada del cajón: sirven aunque aún esté deslizándose
     const drawerW = drawerRef.current?.offsetWidth ?? 0;
     const sheetH = drawerRef.current?.offsetHeight ?? 0;
@@ -402,11 +406,17 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           right: 8,
           bottom: drawer ? Math.round((rail?.height ?? 0) + sheetH + 8) : text && text.height > 0 ? Math.max(0, vh - text.top + 4) : Math.max(0, vh - railTop + 8),
         };
-    // Las estrellas de «Campeones del mundo» ocupan una franja fija arriba de la zona libre; la cámara compone por debajo (no tapan el mapa)
+    // Las estrellas de «Campeones del mundo» flotan arriba de la zona libre; en pantallas anchas el panel de lectura ocupa el Atlántico, a la derecha del mapa.
+    // La cámara compone Argentina completa entre el texto de la escena, las estrellas (arriba) y el panel (derecha).
     const champH = champRef.current ? Math.round(champRef.current.getBoundingClientRect().height) : 0;
+    const panelW = Math.round(Math.min(330, Math.max(250, vw * 0.23)));
+    const panelRight = Math.round(ins.right);
+    const lgTop = legendRef.current?.getBoundingClientRect().top ?? vh;
+    if (champMode && wide) ins.right += panelW + 12;
+    const panelTop = Math.round(ins.top + 40);
     setChampBox((cur) => {
-      const nb = { top: Math.round(ins.top), left: Math.round(ins.left), right: Math.round(ins.right) };
-      return cur.top === nb.top && cur.left === nb.left && cur.right === nb.right ? cur : nb;
+      const nb = { top: Math.round(ins.top), left: Math.round(ins.left), right: Math.round(ins.right), panelRight, panelTop, panelW, panelMaxH: Math.max(160, Math.min(300, Math.round(lgTop - panelTop - 12))) };
+      return (Object.keys(nb) as Array<keyof typeof nb>).every((k) => cur[k] === nb[k]) ? cur : nb;
     });
     // Lo que la interfaz superpone al mapa (controles, evidencia y leyenda): ni marcadores ni rótulos se dibujan debajo
     const covers: Array<[number, number, number, number]> = [];
@@ -427,7 +437,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       const extra = Math.max(0, Math.round(at.getBoundingClientRect().height - line));
       setAttrX((cur) => (cur === extra ? cur : extra));
     }
-  }, [wide, drawer, cover, guided]);
+  }, [wide, drawer, cover, guided, champMode]);
   useLayoutEffect(() => {
     measure();
   }, [measure, index, scene?.id, championsOn]);
@@ -440,7 +450,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     window.addEventListener('resize', measure);
     if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const ro = new ResizeObserver(measure);
-    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, attrRef.current, champRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
+    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, attrRef.current, champRef.current, champPanelRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
     return () => {
       window.removeEventListener('resize', measure);
       ro.disconnect();
@@ -466,12 +476,12 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
-          territory={territory.drawings}
-          census={censusView}
+          territory={champMode ? [] : territory.drawings}
+          census={champMode ? undefined : censusView}
           freeExploration={!guided}
           onToggleGuided={() => setGuided((value) => !value)}
           features={features}
@@ -483,7 +493,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           insets={insets}
           reducedMotion={reduced}
           description={description}
-          highlightMalvinas={!!scene && scene.chapterId === 'cap-7' && frame.kind !== 'overview'}
+          highlightMalvinas={!champMode && !!scene && scene.chapterId === 'cap-7' && frame.kind !== 'overview'}
           compact={!wide}
           provinces={provinces}
           provincesOffered={!!provincesFile}
@@ -491,13 +501,13 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           onToggleProvinces={() => dispatch({ type: 'current-reference', enabled: !showProvinces })}
           refTone={refTone}
           areas={areas}
-          areasOn={areasOn}
+          areasOn={areasOn && !champMode}
           controlsExtra={wide ? championsSwitch : undefined}
-          settlements={settlements}
+          settlements={champMode ? [] : settlements}
           obstacles={obstacles}
           geoBase={geoBase}
-          placeLayer={placeLayer}
-          sites={hasIndigenous && inAntes ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
+          placeLayer={champMode ? undefined : placeLayer}
+          sites={hasIndigenous && inAntes && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -560,7 +570,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
 
         {/* La capa de lugares indígenas (7B-2) es la misma en revisión y en la compilación pública (solo con lugares aprobados). El prototipo de manchas y la evidencia
             documentada siguen tras la guarda de compilación: el código público no los contiene. */}
-        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn} cards={evidenceCards} sites={sitesDock} />}
+        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn && !champMode} cards={champMode ? [] : evidenceCards} sites={champMode ? undefined : sitesDock} />}
         {__BUILD_MODE__ === 'public' && sitesDock && (
           <aside className="sx-dock" data-testid="indigenous-dock" aria-label="Lugares indígenas documentados">{sitesDock}</aside>
         )}
@@ -589,24 +599,36 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             {showProvinces && provinces && (
               <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
             )}
-            <TerritorialLegend drawings={territory.drawings} />
+            <TerritorialLegend drawings={champMode ? [] : territory.drawings} />
             {territory.error && <p role="status">{territory.error}</p>}
-            {!territory.drawings.length && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {(champMode || !territory.drawings.length) && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
           </div>
           <button type="button" className="sx-legend__more" aria-expanded={legendOpen} aria-controls="sx-legend-rows" onClick={() => setLegendOpen((o) => !o)} data-testid="legend-toggle">{legendOpen ? 'Menos' : 'Leyenda completa'}</button>
         </div>
 
-        {championsOn && champions.length > 0 && (
-          <ChampionStars
-            ref={champRef}
-            champions={champions}
-            idx={championIdx}
-            onSelect={pickChampion}
-            onOpen={() => openTab('campeones')}
-            open={drawer && activeTab === 'campeones'}
-            style={{ top: champBox.top, left: champBox.left, right: champBox.right }}
-          />
+        {champMode && (
+          <>
+            <ChampionStars
+              ref={champRef}
+              champions={champions}
+              idx={championIdx}
+              onSelect={pickChampion}
+              style={{ top: champBox.top, left: champBox.left, right: champBox.right }}
+            />
+            {data.narrativeEvents && (
+              <ChampionsPanel
+                ref={champPanelRef}
+                champions={champions}
+                pkg={data.narrativeEvents}
+                idx={championIdx}
+                onIdx={setChampionIdx}
+                request={championRequest}
+                reducedMotion={reduced}
+                style={wide ? { right: champBox.panelRight, top: champBox.panelTop, width: champBox.panelW, maxHeight: champBox.panelMaxH } : {}}
+              />
+            )}
+          </>
         )}
 
 
@@ -630,7 +652,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         </p>
 
         {selectedCut && activeTab !== 'campeones' ? <CensusPanel ref={drawerRef} open={drawer} data={data} cut={selectedCut} view={censusView!}
-          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} onCultural={championsOn ? () => setTab('campeones') : undefined} /> : drawerScene && <Drawer
+          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} /> : drawerScene && <Drawer
           ref={drawerRef}
           open={drawer}
           data={data}
@@ -643,11 +665,6 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           onFocusEvent={(k) => { setFocusKey(k); setDrawer(false); }}
           championsOn={championsOn}
           onToggleChampions={toggleChampions}
-          champions={champions}
-          championIdx={championIdx}
-          onChampionIdx={setChampionIdx}
-          championRequest={championRequest}
-          reducedMotion={reduced}
           geoBase={geoBase}
           geo={data.narrativeGeo}
           dataBase={dataBase}

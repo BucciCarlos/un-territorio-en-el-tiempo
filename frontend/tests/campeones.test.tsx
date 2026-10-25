@@ -37,9 +37,9 @@ function installLayout() {
   scrollToCalls.length = 0;
   Element.prototype.getBoundingClientRect = function (this: Element) {
     const el = this as HTMLElement;
-    const root = el.closest?.('.sx-drawer__body') as HTMLElement | null;
+    const root = el.closest?.('[data-champ-scroller]') as HTMLElement | null;
     const rect = (top: number, height = 20) => ({ top, bottom: top + height, left: 0, right: 100, width: 100, height, x: 0, y: top, toJSON: () => ({}) }) as DOMRect;
-    if (el.classList?.contains('sx-drawer__body')) return rect(0, CLIENT_H);
+    if (el.hasAttribute?.('data-champ-scroller')) return rect(0, CLIENT_H);
     if (root && el.classList.contains('champ-article__title')) {
       const i = [...root.querySelectorAll('.champ-article__title')].indexOf(el);
       return rect(TOPS[i]! - root.scrollTop);
@@ -47,8 +47,8 @@ function installLayout() {
     if (root && el.classList.contains('champ-head')) return rect(-root.scrollTop, 80);
     return realRect.call(this);
   };
-  Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get() { return (this as HTMLElement).classList?.contains('sx-drawer__body') ? CLIENT_H : 0; } });
-  Object.defineProperty(HTMLElement.prototype, 'scrollHeight', { configurable: true, get() { return (this as HTMLElement).classList?.contains('sx-drawer__body') ? SCROLL_H : 0; } });
+  Object.defineProperty(HTMLElement.prototype, 'clientHeight', { configurable: true, get() { return (this as HTMLElement).hasAttribute?.('data-champ-scroller') ? CLIENT_H : 0; } });
+  Object.defineProperty(HTMLElement.prototype, 'scrollHeight', { configurable: true, get() { return (this as HTMLElement).hasAttribute?.('data-champ-scroller') ? SCROLL_H : 0; } });
   // scrollTo del contenedor: registra la llamada y mueve el desplazamiento (el navegador además emite 'scroll')
   (Element.prototype as { scrollTo: unknown }).scrollTo = function (this: HTMLElement, o: { top?: number; behavior?: string }) {
     scrollToCalls.push(o);
@@ -85,7 +85,8 @@ const waitReady = async (c: HTMLElement) => {
   await waitFor(() => expect(c.querySelector('[data-ref="land"]')).not.toBeNull(), { timeout: 8000 });
   await waitFor(() => expect(map().dataset.camera).toBe('framed'), { timeout: 8000 });
 };
-const body = () => document.querySelector('.sx-drawer__body') as HTMLElement;
+// 7T-E: el panel de lectura es propio (no el cajón) y se abre solo al activar la capa
+const body = () => document.querySelector('[data-champ-scroller]') as HTMLElement;
 const count = () => Number(screen.getByTestId('champions').getAttribute('data-count'));
 const lit = () => [1978, 1986, 2022].map((y) => screen.getByTestId(`star-${y}`).getAttribute('data-lit') === 'true');
 /** Desplaza el panel a `y` como lo haría una persona (rueda + desplazamiento) y espera el cálculo. */
@@ -97,7 +98,7 @@ async function scrollTo(y: number) {
 }
 async function openPanel(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByTestId('champions-toggle'));
-  await user.click(screen.getByTestId('champions-open'));
+  expect(screen.queryByTestId('champions-open')).toBeNull(); // sin botón «Leer los campeonatos»
   await screen.findByTestId('champions-view');
 }
 
@@ -187,8 +188,13 @@ describe('interruptor «Campeones del mundo»', () => {
     expect(screen.getByTestId('hud').getAttribute('data-scene-id')).toBe(before.scene);
     expect(window.location.hash).toBe(before.hash);
     expect(screen.getByTestId('rail').querySelectorAll('.sx-tick')).toHaveLength(before.ticks);
-    // el recorrido territorial sigue ahí: su cámara sigue siendo la de la escena
-    expect(map().dataset.scene).toBe(before.cam);
+    // 7T-E: la capa es autónoma: la cámara pasa a la vista general de todo el territorio (no depende de la escena) y el recorrido sigue intacto debajo
+    expect(map().dataset.scene).toBe('campeones');
+    expect(map().dataset.frame).toBe('overview');
+    expect(before.cam).toBe('s10');
+    expect(screen.getByTestId('champions-panel')).toBeInTheDocument(); // el panel aparece solo
+    await user.click(screen.getByTestId('champions-toggle'));
+    await waitFor(() => expect(map().dataset.scene).toBe(before.cam)); // al desactivar vuelve el flujo normal
   });
 
   it('desactivarlo oculta estrellas y pestaña sin alterar el recorrido; reactivarlo conserva el estado de lectura', async () => {
@@ -213,11 +219,12 @@ describe('interruptor «Campeones del mundo»', () => {
     const { container } = renderApp('#h=s01');
     await waitReady(container);
     const sw = screen.getByTestId('champions-toggle');
+    const layers = () => ({ lim: screen.getByTestId('toggle-limites').getAttribute('aria-checked'), manchas: container.querySelectorAll('.sx-area[data-state="full"]').length, line: !!screen.queryByTestId('story-provinces') });
+    const before = layers();
     sw.focus();
     await user.keyboard(' ');
     expect(sw).toBeChecked();
-    const layers = () => ({ lim: screen.getByTestId('toggle-limites').getAttribute('aria-checked'), manchas: container.querySelectorAll('.sx-area[data-state="full"]').length, line: !!screen.queryByTestId('story-provinces') });
-    const before = layers();
+    expect(layers().manchas).toBe(0); // 7T-E: mientras la capa está activa, el mapa queda limpio (sin el esquema de la escena)
     await user.click(screen.getByTestId('toggle-limites'));
     expect(count()).toBe(0);
     expect(screen.getByTestId('champions')).toBeInTheDocument();
@@ -368,14 +375,12 @@ describe('selección manual y desplazamiento comparten un único estado', () => 
     const { container } = renderApp('#h=s10');
     await waitReady(container);
     await user.click(screen.getByTestId('champions-toggle'));
+    await screen.findByTestId('champions-view'); // 7T-E: el panel ya está abierto; elegir una estrella lo lleva a esa sección
     await user.click(screen.getByTestId('star-1986'));
     expect(count()).toBe(2);
-    expect(screen.getByTestId('drawer')).toHaveAttribute('data-open', 'false');
-    await user.click(screen.getByTestId('champions-open'));
-    await screen.findByTestId('champions-view');
-    expect(scrollToCalls.at(-1)).toMatchObject({ behavior: 'auto' });
+    expect(screen.getByTestId('drawer')).toHaveAttribute('data-open', 'false'); // no abre el cajón
     expect(scrollToCalls.at(-1)!.top).toBeGreaterThan(900);
-    expect(count()).toBe(2); // no se pierde la selección al abrir
+    expect(count()).toBe(2);
     // sigue la lectura desde ahí
     await scrollTo(TOPS[2]! - line + 1);
     expect(count()).toBe(3);
@@ -455,7 +460,8 @@ describe('relato primero, fuentes y notas al final', () => {
       const kids = [...art.children];
       expect(kids[0]!.tagName).toBe('H3');
       expect(kids[0]!.textContent).toContain(String(year));
-      expect(kids.at(-1)!.tagName).toBe('FOOTER'); // las notas son lo último de la sección
+      expect(kids.at(-1)!.tagName).toBe('DETAILS'); // las notas (plegadas en «Fuentes y notas») son lo último de la sección
+      expect(kids.at(-1)!.querySelector('footer')).not.toBeNull();
       const summary = art.querySelector('[data-testid="record-summary"]')!;
       const notes = art.querySelector('[data-testid="record-notes"]')!;
       expect(summary.compareDocumentPosition(notes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -544,8 +550,8 @@ describe('móvil, movimiento reducido y accesibilidad', () => {
     await scrollTo(TOPS[1]! - readingLine(CLIENT_H) + 1);
     expect(count()).toBe(2);
     const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
-    expect(css).toMatch(/\.sx\[data-wide="false"\] \.sx-star \{ min-width: 40px; min-height: 40px; \}/);
-    expect(css).toMatch(/\.sx-star \{[^}]*min-width: 44px; min-height: 44px;/);
+    expect(css).toMatch(/\.sx\[data-wide="false"\] \.sx-star \{ min-width: 48px; min-height: 48px; \}/);
+    expect(css).toMatch(/\.sx-star \{[^}]*min-width: 56px; min-height: 56px;/);
     // el desplazamiento táctil (touchstart) devuelve el control al desplazamiento
     await user.click(screen.getByTestId('champ-year-1978'));
     fireEvent.touchStart(body());
@@ -562,9 +568,8 @@ describe('móvil, movimiento reducido y accesibilidad', () => {
       expect(screen.getByTestId(`star-${y}`).tagName).toBe('BUTTON');
       expect(screen.getByTestId(`champ-year-${y}`).tagName).toBe('BUTTON');
     }
-    expect(screen.getByTestId('drawer-panel')).toHaveAttribute('tabindex', '0');
-    // al abrir el cajón el foco entra en su pestaña activa; recién entonces la persona pasa a la estrella
-    await waitFor(() => expect(document.activeElement).toHaveAttribute('role', 'tab'));
+    expect(body()).toHaveAttribute('tabindex', '0'); // el panel de lectura se enfoca y se desplaza con el teclado
+    expect(screen.getByTestId('champions-panel')).toHaveAccessibleName(/campeones del mundo/i);
     screen.getByTestId('star-1986').focus();
     await user.keyboard('{Enter}');
     expect(count()).toBe(2);

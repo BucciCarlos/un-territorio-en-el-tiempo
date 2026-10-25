@@ -614,6 +614,11 @@ describe('7B-2 · regresiones: Barco, censos, Malvinas y Campeones', () => {
     const before = within(screen.getByTestId('sites-explore-list')).getAllByRole('button').length;
     await user.click(screen.getByTestId('champions-toggle'));
     expect(screen.getByTestId('champions')).toBeInTheDocument();
+    // 7T-E: mientras Campeones está activa el mapa queda limpio (sin la franja ni los marcadores de lugares); al apagarla vuelve todo como estaba
+    expect(screen.queryByTestId('sites-dock')).toBeNull();
+    expect(container.querySelectorAll('.sx-site, .sx-sitecluster')).toHaveLength(0);
+    await user.click(screen.getByTestId('champions-toggle'));
+    await user.click(screen.getByTestId('sites-toggle'));
     expect(within(screen.getByTestId('sites-explore-list')).getAllByRole('button')).toHaveLength(before);
     expect(container.querySelectorAll('[data-testid="story-svg"]')).toHaveLength(1);
   });

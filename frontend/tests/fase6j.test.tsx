@@ -441,7 +441,7 @@ describe('accesibilidad de la nueva interfaz', () => {
     await user.click(screen.getByRole('tab', { name: 'Símbolos' }));
     expect(await run(container)).toEqual([]);
     await user.click(screen.getByTestId('champions-toggle'));
-    await user.click(screen.getByTestId('champions-open'));
+    expect(screen.queryByTestId('champions-open')).toBeNull(); // 7T-E: el panel se abre solo
     await screen.findByTestId('champions-view');
     expect(await run(container)).toEqual([]);
     unmount();

@@ -589,7 +589,7 @@ describe('la aplicación muestra la compilación pública: solo lo aprobado, sin
     expect(screen.queryByTestId('champions')).toBeNull();
     await user.click(sw);
     expect(screen.getByTestId('champions')).toBeInTheDocument();
-    await user.click(screen.getByTestId('champions-open'));
+    expect(screen.queryByTestId('champions-open')).toBeNull(); // 7T-E: el panel se abre solo
     expect(await screen.findByTestId('champions-view')).toBeInTheDocument();
     expect(screen.getByTestId('champions-view').textContent).not.toMatch(/en revisión|no aprobado/i);
   });
