@@ -1,3 +1,4 @@
+import '../styles/mapBase.css';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
@@ -138,6 +139,8 @@ interface Shapes {
 
 export function StoryMap(props: StoryMapProps) {
   const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, placeLayer, sites } = props;
+  // El modo temático ya llega con esta clave desde Story; no se modifica Campeones.
+  const emphasizeReference = sceneKey === 'campeones';
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
   const svgRef = useRef<SVGSVGElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -568,13 +571,13 @@ export function StoryMap(props: StoryMapProps) {
               </g>
             )}
             {/* Capa de REFERENCIA: el contorno actual (base censal de 1869 fundida). No es ninguna frontera de época. */}
-            <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-tone={refTone}>
+            <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-tone={refTone} data-emphasis={emphasizeReference ? 'theme' : showProvinces ? 'requested' : 'none'}>
               {/* El resplandor es decorativo y el trazo ancho es lo más caro de pintar: solo se dibuja en la vista general. */}
-              {refTone === 'normal' && t.k < 2.5 && <path d={shapes.land + shapes.island} className="sx-ref__halo" vectorEffect="non-scaling-stroke" data-ref="halo" />}
+              {emphasizeReference && t.k < 2.5 && <path d={shapes.land + shapes.island} className="sx-ref__halo" vectorEffect="non-scaling-stroke" data-ref="halo" />}
               <path d={shapes.land} className="sx-ref__land" vectorEffect="non-scaling-stroke" data-ref="land" />
               <path d={shapes.island} className="sx-ref__land sx-ref__land--island" vectorEffect="non-scaling-stroke" data-ref="island" />
-              {refTone === 'normal' && <path d={shapes.land} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
-              {refTone === 'normal' && <path d={shapes.island} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
+              {emphasizeReference && <path d={shapes.land} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
+              {emphasizeReference && <path d={shapes.island} fill="url(#sx-hatch)" stroke="none" data-ref="hatch" />}
               {/* BASE FÍSICA (7A), agua: lagos naturales y ríos principales, sobre el relleno del contorno y bajo marcadores, manchas y capas temáticas. Los ríos se
                   muestran por escalones de importancia según el zoom. Trazo actual: no indica el curso de un río en ninguna época. */}
               {base && (
@@ -618,7 +621,7 @@ export function StoryMap(props: StoryMapProps) {
             {census?.fc && <CensusLayer key={census.layerId} view={census} projection={projection} />}
             {/* Jerarquía del corte censal: 1) contorno de referencia del país, 2) límites provinciales ACTUALES (opcionales), 3) unidades estadísticas
                 en trazo fino y tenue. Ninguna línea de este grupo es una frontera política de la época. */}
-            {census?.fc && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
+            {census?.fc && !showProvinces && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
             {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
             {/* Política de época independiente del censo: siempre encima de sus subdivisiones. */}
             {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} scale={t.k} />}

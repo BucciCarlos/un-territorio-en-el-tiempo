@@ -1,0 +1,8 @@
+/* 7T-E: base estable. La capa temática Campeones conserva íntegro su estilo previo.
+   Mayor especificidad para no depender del orden de carga del CSS narrativo. */
+.sx:not([data-champions="true"]) .sx-ref .sx-ref__land { fill: none; stroke: none; }
+.sx:not([data-champions="true"]) .sx-ref[data-emphasis="requested"] .sx-ref__land { stroke: rgb(167 193 207 / 0.5); stroke-opacity: 1; stroke-dasharray: 2 4; }
+.sx:not([data-champions="true"]) .sx-base .sx-base__land { fill: #112536; stroke-opacity: 1; }
+/* Un solo marco tenue del corte estadístico; no una frontera política histórica. */
+.sx:not([data-champions="true"]) .sx-census-frame path { stroke: rgb(143 178 196 / 0.28); }
+.sx-territorial-generalization { display: block; font-size: .7rem; opacity: .8; }

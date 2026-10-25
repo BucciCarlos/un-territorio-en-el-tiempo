@@ -305,7 +305,7 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
 /* ───────────────────────── Contorno tenue, ciudades y escenas tempranas ───────────────────────── */
 
 describe('historia temprana: más visual, menos referencia actual', () => {
-  it('en los capítulos 1–4 el contorno actual es tenue; en los demás, normal', async () => {
+  it('el tono narrativo no enciende la referencia actual: solo el usuario o la capa temática la resaltan', async () => {
     const { container, unmount } = renderApp('#h=s06');
     await waitReady(container);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-tone', 'faint');
@@ -314,8 +314,10 @@ describe('historia temprana: más visual, menos referencia actual', () => {
     const r2 = renderApp('#h=s16');
     await waitReady(r2.container);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-tone', 'normal');
-    const css = readFileSync(resolve(ROOT, 'src/styles/story.css'), 'utf8');
-    expect(css).toMatch(/\.sx-ref\[data-tone="faint"\] \.sx-ref__land \{[^}]*stroke-opacity: 0\.34/);
+    const css = readFileSync(resolve(ROOT, 'src/styles/mapBase.css'), 'utf8');
+    expect(screen.getByTestId('story-reference')).toHaveAttribute('data-emphasis', 'none');
+    expect(r2.container.querySelector('[data-ref="hatch"]')).toBeNull();
+    expect(css).toMatch(/\.sx-ref__land \{ fill: none;[^}]*stroke: none/);
   });
 
   it('las ciudades de las fundaciones se acumulan (avance de la organización) y salen solo de destinos 6I de acontecimientos', () => {
