@@ -814,6 +814,11 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 
 /* La regla larga se desplaza dentro de su propio contenedor, nunca bajo el recorte del escenario. */
 .sx-rail { overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+/* 7T-C: la regla se arrastra como un carrusel (mouse: pulsar y mover; dedo: desplazamiento nativo). Un arrastre no es una selección. */
+.sx-rail { touch-action: pan-x; cursor: grab; scrollbar-width: thin; scrollbar-color: rgb(236 225 196 / 0.4) transparent; }
+.sx-rail { background: rgb(4 9 16 / 0.97); border-top: 1px solid rgb(236 225 196 / 0.14); } /* franja reservada: el mapa no se transparenta bajo los hitos ni los créditos */
+.sx-rail[data-dragging="true"] { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.sx-rail[data-dragging="true"] .sx-tick, .sx-rail[data-dragging="true"] .sx-seg__head { cursor: grabbing; pointer-events: none; }
 .sx[data-wide="false"] .sx-seg:not([data-active="true"]) .sx-seg__ticks { display: flex; }
 
 /* 6Q-C / 6Q-D: estados y relaciones documentales, sin trayectorias sobre el mapa. */

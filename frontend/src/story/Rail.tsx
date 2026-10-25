@@ -1,6 +1,49 @@
-import { forwardRef, useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { shortYear, type Scene } from './scenes';
 import type { TimelineEntry } from '../temporal/model';
+/** Distancia (px) a partir de la cual un gesto con el mouse deja de ser un clic y pasa a ser un arrastre. */
+export const DRAG_THRESHOLD = 6;
+/** Arrastre horizontal de la regla con el mouse (mantener pulsado y mover). El dedo ya desplaza la regla de forma nativa (`touch-action: pan-x`).
+ *  Un arrastre nunca activa un hito: el clic que lo cierra se descarta. Con un gesto sin desplazamiento (≤ umbral) el clic pasa tal cual. */
+function useDragScroll(onDragStart: () => void) {
+  const state = useRef<{ id: number; x0: number; left0: number; dragging: boolean; el: HTMLElement } | null>(null);
+  const swallow = useRef(false);
+  return {
+    onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
+      e.stopPropagation(); // la regla no es el mapa: el gesto no llega a él
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      state.current = { id: e.pointerId, x0: e.clientX, left0: e.currentTarget.scrollLeft, dragging: false, el: e.currentTarget };
+    },
+    onPointerMove: (e: ReactPointerEvent<HTMLElement>) => {
+      const st = state.current;
+      if (!st || st.id !== e.pointerId) return;
+      const dx = e.clientX - st.x0;
+      if (!st.dragging) {
+        if (Math.abs(dx) <= DRAG_THRESHOLD) return;
+        st.dragging = true;
+        st.el.setPointerCapture?.(e.pointerId);
+        st.el.setAttribute('data-dragging', 'true');
+        onDragStart();
+      }
+      st.el.scrollLeft = st.left0 - dx;
+    },
+    onPointerUp: (e: ReactPointerEvent<HTMLElement>) => {
+      const st = state.current;
+      if (!st || st.id !== e.pointerId) return;
+      state.current = null;
+      st.el.removeAttribute('data-dragging');
+      if (!st.dragging) return;
+      st.el.releasePointerCapture?.(e.pointerId);
+      swallow.current = true; // el «click» que el navegador emite al soltar no es una elección
+      setTimeout(() => { swallow.current = false; }, 0);
+    },
+    onPointerCancel: (e: ReactPointerEvent<HTMLElement>) => {
+      const st = state.current;
+      if (st?.id === e.pointerId) { state.current = null; st.el.removeAttribute('data-dragging'); }
+    },
+    onClickCapture: (e: ReactMouseEvent<HTMLElement>) => { if (swallow.current) { swallow.current = false; e.preventDefault(); e.stopPropagation(); } },
+  };
+}
 interface Props { scenes: Scene[]; entries?: TimelineEntry[]; activeIndex: number; onGo: (index: number) => void }
 /** Una sola secuencia temporal. Los intervalos de escena pueden superponerse; el espaciado no mide duración. */
 export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entries, activeIndex, onGo }, ref) {
@@ -74,10 +117,11 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
     onBlur: () => setTip(null),
   });
   const railRef = useRef<HTMLElement | null>(null);
+  const drag = useDragScroll(() => setTip(null));
   const setRefs = (el: HTMLElement | null) => { railRef.current = el; if (typeof ref === 'function') ref(el); else if (ref) (ref as { current: HTMLElement | null }).current = el; };
   const vw = typeof window === 'undefined' ? 1200 : window.innerWidth;
   const tipHalf = Math.min(300, vw * 0.45);
-  return <nav className="sx-rail" id="timeline" ref={setRefs} aria-label="Línea de tiempo histórica y censal" data-testid="rail" data-unified={entries ? 'true' : undefined}>
+  return <nav className="sx-rail" id="timeline" ref={setRefs} aria-label="Línea de tiempo histórica y censal" data-testid="rail" data-unified={entries ? 'true' : undefined} {...drag}>
     {tip && <div className="sx-rail__tip" role="presentation" aria-hidden="true" data-testid="rail-tip" style={{ left: Math.max(tipHalf + 8, Math.min(vw - tipHalf - 8, tip.x)), bottom: (typeof window === 'undefined' ? 0 : window.innerHeight) - (railRef.current?.getBoundingClientRect().top ?? 0) + 6, maxWidth: tipHalf * 2 }}>{tip.text}</div>}
     <div role="radiogroup" aria-label="Períodos históricos y cortes censales"><ol className="sx-rail__list">
     {segments.map((segment) => { const head = segment.head; const all = segment.runs.flatMap((r) => r.items); const last = all.at(-1)!; const active = activeIndex >= all[0]!.index && activeIndex <= last.index;
