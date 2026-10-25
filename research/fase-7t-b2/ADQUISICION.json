@@ -1,0 +1,402 @@
+{
+  "verifiedAtUTC": "2026-10-25T03:00:50.691827+00:00",
+  "source": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer",
+  "acquisitions": [
+    {
+      "file": "layer-18-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/18?f=pjson",
+      "sha256": "81fee3146617925a7d8cf8b963300e61709df0830ea3e603f21f9392bc055d41",
+      "bytes": 11113,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:13.990299+00:00"
+    },
+    {
+      "file": "layer-18-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/18/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "a801e3865bd6b93fa0f4735ca65ca39157d0351f446ccecbb37ba7501a2e8faf",
+      "bytes": 12,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:17.084820+00:00"
+    },
+    {
+      "file": "layer-18-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/18/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "082934091f508e7a0e0ef2f1f1bc70f2884022deac3f83121463edd701a7acec",
+      "bytes": 35914912,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:45.207859+00:00"
+    },
+    {
+      "file": "layer-17-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/17?f=pjson",
+      "sha256": "15bcb8884a5d410dca781cee7da7ccc70ca2e96869488e5cc2b5cbe48520a72a",
+      "bytes": 4039,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:46.242080+00:00"
+    },
+    {
+      "file": "layer-17-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/17/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "81e7972eb2be9ceb0f0c0cd1033ecf2d83bde6263214d506951274e6221965ab",
+      "bytes": 14,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:46.435180+00:00"
+    },
+    {
+      "file": "layer-17-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/17/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1",
+      "sha256": "1673af598aa5694fceeae460020d329410a4a2aa41fc2cb4ab850a853a0f6766",
+      "bytes": 22750,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:46.647202+00:00"
+    },
+    {
+      "file": "layer-15-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/15?f=pjson",
+      "sha256": "2bf53e7a46525315f73e0169f0ec1ba491ae0e898fbcaadad80b9d17dfdba51b",
+      "bytes": 14975,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:46.810106+00:00"
+    },
+    {
+      "file": "layer-15-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/15/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "d3b8577e55040f9d0e1b8503df146d9d20cbe6ca96c6bcd7ebdb204458838640",
+      "bytes": 12,
+      "fileAcquiredAtUTC": "2026-10-25T02:50:47.006267+00:00"
+    },
+    {
+      "file": "layer-15-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/15/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "89e63a16a75a3ff377f5eb37ab9f313f5326e0a9327fc96c59372aa14ed97dd1",
+      "bytes": 39917573,
+      "fileAcquiredAtUTC": "2026-10-25T02:51:12.235913+00:00"
+    },
+    {
+      "file": "layer-14-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/14?f=pjson",
+      "sha256": "cb9faa78d47467b446420feffbef0ac8e213325d338314b899fcd2183f0572b1",
+      "bytes": 4172,
+      "fileAcquiredAtUTC": "2026-10-25T02:51:13.401772+00:00"
+    },
+    {
+      "file": "layer-14-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/14/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "4e49da97b6f551eb3211d5d642b4375704b9668570f7020694750e25701d5797",
+      "bytes": 12,
+      "fileAcquiredAtUTC": "2026-10-25T02:51:13.608803+00:00"
+    },
+    {
+      "file": "layer-14-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/14/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "83c9529344b9026d2d3fe49339840d76fc9e4a8ea8a6518f14a29cc674453030",
+      "bytes": 479046,
+      "fileAcquiredAtUTC": "2026-10-25T02:51:14.204435+00:00"
+    },
+    {
+      "file": "service-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer?f=pjson",
+      "sha256": "d55ac161db4c33dd81aa8823bbfd8dd89741d6fd3b8ad1a77704e10848875243",
+      "bytes": 9559,
+      "fileAcquiredAtUTC": "2026-10-25T02:52:57.478906+00:00"
+    }
+  ],
+  "previewSHA256": "d288ae25388c09644f00fca8f18880e64d4861682ec356348d678570e13d1f63",
+  "previewBytes": 2069110,
+  "selected": [
+    {
+      "layer": 18,
+      "ids": [
+        1,
+        7,
+        8,
+        9,
+        12
+      ],
+      "count": 5
+    },
+    {
+      "layer": 15,
+      "ids": [
+        3,
+        4,
+        7,
+        8,
+        9,
+        10
+      ],
+      "count": 6
+    }
+  ],
+  "selection": [
+    {
+      "layer": 18,
+      "objectid": 1,
+      "name": "Intendencia de Buenos Aires",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 18,
+      "objectid": 2,
+      "name": "Capitanía General de Chile",
+      "selected": false,
+      "reason": "Chile: unidad externa al subconjunto virreinal elegido; no completar un contorno argentino"
+    },
+    {
+      "layer": 18,
+      "objectid": 3,
+      "name": "Gobernación de Montevideo",
+      "selected": false,
+      "reason": "Montevideo: dependencia y solapamiento jurisdiccional pendientes"
+    },
+    {
+      "layer": 18,
+      "objectid": 4,
+      "name": "Intendencia de Córdoba del Tucumán",
+      "selected": false,
+      "reason": "Córdoba del Tucumán: reorganización de 1783, no corte de 1782"
+    },
+    {
+      "layer": 18,
+      "objectid": 5,
+      "name": "Intendencia de Salta del Tucumán",
+      "selected": false,
+      "reason": "Salta del Tucumán: reorganización de 1783, no corte de 1782"
+    },
+    {
+      "layer": 18,
+      "objectid": 6,
+      "name": "Gobernación de Misiones",
+      "selected": false,
+      "reason": "Misiones: dependencia y alcance territorial pendientes"
+    },
+    {
+      "layer": 18,
+      "objectid": 7,
+      "name": "Intendencia del Potosí",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 18,
+      "objectid": 8,
+      "name": "Intendencia de Charcas",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 18,
+      "objectid": 9,
+      "name": "Intendencia del Paraguay",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 18,
+      "objectid": 10,
+      "name": "Intendencia de Cochabamba",
+      "selected": false,
+      "reason": "Cochabamba: reorganización de 1783, no corte de 1782"
+    },
+    {
+      "layer": 18,
+      "objectid": 11,
+      "name": "Gobernación de Chiquitos",
+      "selected": false,
+      "reason": "Chiquitos: alcance geométrico y dependencia no cotejados"
+    },
+    {
+      "layer": 18,
+      "objectid": 12,
+      "name": "Intendencia de La Paz",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 18,
+      "objectid": 13,
+      "name": "Gobernación de Moxos",
+      "selected": false,
+      "reason": "Moxos: alcance geométrico y dependencia no cotejados"
+    },
+    {
+      "layer": 15,
+      "objectid": 1,
+      "name": "Intendencia de Buenos Aires (1823)",
+      "selected": false,
+      "reason": "Buenos Aires: anotación explícita de 1823; no corte homogéneo de 1820"
+    },
+    {
+      "layer": 15,
+      "objectid": 2,
+      "name": "Intendencia de Buenos Aires (1823)",
+      "selected": false,
+      "reason": "Buenos Aires: anotación explícita de 1823; no corte homogéneo de 1820"
+    },
+    {
+      "layer": 15,
+      "objectid": 3,
+      "name": "Mendoza",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 4,
+      "name": "San Luis",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 5,
+      "name": "Santa Fe",
+      "selected": false,
+      "reason": "Santa Fe: autonomía y límites no cotejados en este subconjunto"
+    },
+    {
+      "layer": 15,
+      "objectid": 6,
+      "name": "Provincia Cisplatina",
+      "selected": false,
+      "reason": "Cisplatina: denominación y cronología posteriores/en disputa; no representar como 1820"
+    },
+    {
+      "layer": 15,
+      "objectid": 7,
+      "name": "Córdoba",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 8,
+      "name": "San Juan",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 9,
+      "name": "La Rioja",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 10,
+      "name": "Santiago del Estero",
+      "selected": true,
+      "reason": "Referencia nominal; reproducción contextual sin vigencia geométrica certificada"
+    },
+    {
+      "layer": 15,
+      "objectid": 11,
+      "name": "Territorio ocupado por Brasil",
+      "selected": false,
+      "reason": "Ocupación por Brasil: sin fecha geométrica específica"
+    },
+    {
+      "layer": 15,
+      "objectid": 12,
+      "name": "Tucumán",
+      "selected": false,
+      "reason": "Tucumán: cambios de 1820-1821 y separación de Catamarca sin deslinde fechado"
+    },
+    {
+      "layer": 15,
+      "objectid": 13,
+      "name": "Catamarca",
+      "selected": false,
+      "reason": "Catamarca: autonomía de 1821, posterior al título 1820"
+    },
+    {
+      "layer": 15,
+      "objectid": 14,
+      "name": "Gran Chaco (territorio bajo dominio indígena)",
+      "selected": false,
+      "reason": "Gran Chaco: dominio indígena sin fecha ni metodología específica; no polígono étnico"
+    },
+    {
+      "layer": 15,
+      "objectid": 15,
+      "name": "Salta",
+      "selected": false,
+      "reason": "Salta: deslinde y separación de Jujuy no cotejados"
+    },
+    {
+      "layer": 15,
+      "objectid": 16,
+      "name": "República de Entre Ríos (1820-1821)",
+      "selected": false,
+      "reason": "República de Entre Ríos: vigencia 1820-1821 y distritos pendientes"
+    },
+    {
+      "layer": 15,
+      "objectid": 17,
+      "name": "Potosí",
+      "selected": false,
+      "reason": "Potosí: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 18,
+      "name": "Paraguay",
+      "selected": false,
+      "reason": "Paraguay: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 19,
+      "name": "Charcas",
+      "selected": false,
+      "reason": "Charcas: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 20,
+      "name": "Gobernación de Chiquitos",
+      "selected": false,
+      "reason": "Chiquitos: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 21,
+      "name": "Cochabamba",
+      "selected": false,
+      "reason": "Cochabamba: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 22,
+      "name": "Gobernación de Chiquitos",
+      "selected": false,
+      "reason": "Chiquitos: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 23,
+      "name": "La Paz",
+      "selected": false,
+      "reason": "La Paz: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 15,
+      "objectid": 24,
+      "name": "Gobernación de Moxos",
+      "selected": false,
+      "reason": "Moxos: fuera del subconjunto provincial documentado elegido"
+    },
+    {
+      "layer": 17,
+      "objectid": "*",
+      "name": "Límites de la fuente",
+      "selected": false,
+      "reason": "Sin identificación semántica por segmento; no se certifica qué bordes pertenecen al subconjunto"
+    },
+    {
+      "layer": 14,
+      "objectid": "*",
+      "name": "Límites de la fuente",
+      "selected": false,
+      "reason": "Mezcla frontera indígena y límites 1820–1825; no fechas por segmento. Se usan solo contornos originales de polígonos seleccionados."
+    }
+  ],
+  "line17SampleOnly": true,
+  "visualTransformation": "Douglas–Peucker 0.005 degrees, vertices selected from original, rings preserved; topology not certified",
+  "publicable": false
+}

@@ -157,6 +157,8 @@ export interface TerritorialSnapshot {
   cartographicDate: TemporalDate;
   layerIds: string[];
   allowEarlierReference: boolean;
+  /** Reproducción documental contextual: nunca certifica vigencia geométrica. */
+  referenceOnly?: boolean;
   limitations: string[];
 }
 export type TimelineEntry = {

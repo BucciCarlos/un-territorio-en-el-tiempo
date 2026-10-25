@@ -620,7 +620,7 @@ export function StoryMap(props: StoryMapProps) {
             {census?.fc && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
             {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
             {/* Política de época independiente del censo: siempre encima de sus subdivisiones. */}
-            {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} />}
+            {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} scale={t.k} />}
           </g>
 
           <g className="sx-seas" aria-hidden="true" style={{ opacity: seaOpacity }}>

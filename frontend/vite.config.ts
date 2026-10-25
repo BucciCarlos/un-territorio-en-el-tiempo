@@ -1,5 +1,5 @@
 /// <reference types="vitest" />
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { territorialPreviewPlugin } from './territorialPreviewPlugin';
 
@@ -16,7 +16,8 @@ export default defineConfig(({ mode, command }) => {
   if (isPublic && !staging) {
     throw new Error('La compilación pública solo se genera con «npm run build:public»: verifica las aprobaciones del autor y arma el paquete con lo aprobado. No se admite «vite build --mode public» directo.');
   }
-  const preview = command === 'serve' && !isPublic ? territorialPreviewPlugin(__dirname, process.env.TERRITORIAL_PREVIEW_FILE) : null;
+  const preview = command === 'serve' && !isPublic && mode !== 'test' ? territorialPreviewPlugin(__dirname,
+    process.env.TERRITORIAL_PREVIEW_FILE ?? loadEnv(mode, __dirname, 'TERRITORIAL_PREVIEW_FILE').TERRITORIAL_PREVIEW_FILE) : null;
   return {
     // base relativa: la publicación estática puede vivir en cualquier subruta.
     base: './',

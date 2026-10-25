@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { TimelineEntry } from './model';
 import { createTerritorialProvider, type TerritorialProvider } from './territory';
 import type { TerritorialDrawing } from '../map/TerritorialLayer';
+import { parseDate } from './time';
 
 /** Un cambio temporal oculta inmediatamente cualquier respuesta anterior. */
 export function useTerritory(selection: TimelineEntry | null, revision: number, review: boolean, supplied?: TerritorialProvider) {
@@ -19,7 +20,15 @@ export function useTerritory(selection: TimelineEntry | null, revision: number, 
     return () => ctrl.abort();
   }, [allowed, supplied]);
   const provider = supplied ?? local;
-  const plans = useMemo(() => allowed && selection && provider ? provider.plan({ selection, revision, buildMode: 'review', enabledLayerIds: [], currentReferenceEnabled: false }) : [], [allowed, selection, revision, provider]);
+  // Inspector dev para fechas sin hito propio. Queda rotulado y no cambia la cronología ni el relato.
+  const requestedDate = allowed && import.meta.env.DEV && __TERRITORIAL_PREVIEW__ ? new URLSearchParams(window.location.search).get('fechaTerritorial') : null;
+  const plans = useMemo(() => {
+    if (!allowed || !selection || !provider) return [];
+    let anchor;
+    try { anchor = requestedDate ? parseDate(requestedDate) : null; } catch { return []; }
+    return provider.plan({ selection: anchor ? { ...selection, anchor } : selection, revision, buildMode: 'review', enabledLayerIds: [], currentReferenceEnabled: false })
+      .map(plan => anchor ? { ...plan, storyDate: selection.anchor.label, consultationDate: anchor.label } : plan);
+  }, [allowed, selection, revision, provider, requestedDate]);
   const [loaded, setLoaded] = useState<{ plans: typeof plans; drawings: TerritorialDrawing[]; error: string }>();
   useEffect(() => {
     if (!provider || !plans.length) return;

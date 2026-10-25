@@ -1,0 +1,25 @@
+{
+  "emptyStaging": true,
+  "files": [
+    "/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+    "/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+    "/assets/index-CpbwDJNc.css",
+    "/assets/index-De2EBQ8_.js",
+    "/index.html"
+  ],
+  "leaks": [],
+  "requests": [
+    {
+      "route": "/__territorial-preview",
+      "status": 200,
+      "type": "text/html",
+      "exposesGeometry": false
+    },
+    {
+      "route": "/@fs/home/bucci/.local/share/un-territorio-en-el-tiempo/7t-b2/preview.json",
+      "status": 200,
+      "type": "text/html",
+      "exposesGeometry": false
+    }
+  ]
+}

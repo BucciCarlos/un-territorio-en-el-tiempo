@@ -1,0 +1,411 @@
+{
+  "base": "http://127.0.0.1:5199/",
+  "atUTC": "2026-10-25T03:00:17.527Z",
+  "failures": 0,
+  "results": [
+    {
+      "name": "fecha 1776: 0 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1776#h=s05",
+        "layers": [],
+        "paths": 0,
+        "census": false,
+        "legend": "",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1782: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1782#h=qc-intendencias",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "documentary-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1782. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1782 (inspector local; no cambia la fecha del relato). Referencia documental del año; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1782: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "documentary-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1782",
+      "pass": true,
+      "detail": {
+        "file": "1782.png",
+        "sha256": "4e53dfcedabf1717bd269d6bea3ba5aa4c3762ae85758d573f74874060057c6a"
+      }
+    },
+    {
+      "name": "fecha 1810: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1810#h=s06",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1806. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1810 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1810: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1820: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1820#h=s10",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1820. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1820 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1820: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1825: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1825#h=s10",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1820. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1825 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1825: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1852: 6 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1852#h=s11",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-15",
+            "mode": "earlier-reference",
+            "ids": [
+              "3",
+              "4",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        ],
+        "paths": 6,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1831. Cartografía: 1820–1825 · referencia IGN parcial. Consulta de investigación: 1852 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Primeras provincias: subconjunto: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 15; referencia documental, derechos pendientes.Subconjunto: Mendoza; San Luis; Córdoba; San Juan; La Rioja; Santiago del Estero. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. La ventana 1820–1825 es conservadora: la capa lineal declara ese intervalo; no es un corte exacto de 1820. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1852: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-15",
+          "mode": "earlier-reference",
+          "ids": [
+            "3",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1852",
+      "pass": true,
+      "detail": {
+        "file": "1852.png",
+        "sha256": "a69958e7ef51c53f2556926d85cfcc91efd0239ae8322b2c5e6697fd16ba69c8"
+      }
+    },
+    {
+      "name": "fecha 1869: 6 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1869#p=corte-1869",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-15",
+            "mode": "earlier-reference",
+            "ids": [
+              "3",
+              "4",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        ],
+        "paths": 6,
+        "census": true,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1869. Cartografía: 1820–1825 · referencia IGN parcial. Consulta de investigación: 1869 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Primeras provincias: subconjunto: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 15; referencia documental, derechos pendientes.Subconjunto: Mendoza; San Luis; Córdoba; San Juan; La Rioja; Santiago del Estero. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. La ventana 1820–1825 es conservadora: la capa lineal declara ese intervalo; no es un corte exacto de 1820. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1869: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-15",
+          "mode": "earlier-reference",
+          "ids": [
+            "3",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1869",
+      "pass": true,
+      "detail": {
+        "file": "1869.png",
+        "sha256": "c6dba383b87f568b904f8b9b465f7393354f905726e42e96370c3fa57989ca8b"
+      }
+    },
+    {
+      "name": "cronología normal 1810: capa colonial anterior",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1810-05-25. Cartografía: 1782 · referencia IGN parcial. Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "navegación SPA al censo conserva territorio y añade estadística",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-15",
+            "mode": "earlier-reference",
+            "ids": [
+              "3",
+              "4",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        ],
+        "paths": 6,
+        "census": true,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1869. Cartografía: 1820–1825 · referencia IGN parcial. Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Primeras provincias: subconjunto: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 15; referencia documental, derechos pendientes.Subconjunto: Mendoza; San Luis; Córdoba; San Juan; La Rioja; Santiago del Estero. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. La ventana 1820–1825 es conservadora: la capa lineal declara ese intervalo; no es un corte exacto de 1820. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "historial hacia atrás recupera las entidades anteriores",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "abandonar el censo no elimina las fronteras",
+      "pass": true
+    },
+    {
+      "name": "enlace censal directo y recarga reproducen las mismas entidades",
+      "pass": true
+    },
+    {
+      "name": "390 px: mapa real, reserva visible y sin desbordamiento horizontal",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "documentary-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1782. Cartografía: 1782 · referencia IGN parcial. Referencia documental del año; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "captura móvil",
+      "pass": true,
+      "detail": {
+        "file": "1782-mobile.png",
+        "sha256": "9e00e743289af56cd96a48cf5bdacd668d7b7cfee7a62347d56179e1ea924521"
+      }
+    },
+    {
+      "name": "sin errores JavaScript en el navegador",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

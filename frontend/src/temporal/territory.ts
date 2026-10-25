@@ -7,8 +7,10 @@ import { prepareForD3 } from '../map/prepare';
 
 export interface TerritorialPlan extends LayerPlan {
   snapshot: TerritorialSnapshot;
-  temporalMode: 'supported' | 'earlier-reference';
+  temporalMode: 'supported' | 'earlier-reference' | 'documentary-reference';
   storyDate: string;
+  /** Solo inspector dev explícito; no reemplaza ni refecha la escena narrativa. */
+  consultationDate?: string;
   sources: string[];
 }
 export interface TerritorialPreview {
@@ -38,14 +40,15 @@ export function createTerritorialProvider(input: TerritorialPreview): Territoria
     dates.add(key);
     for (const id of s.layerIds) {
       const l = catalog.layers.find(x => x.id === id);
-      if (!l || !POLITICAL.includes(l.kind) || !l.geometryIds.length) errors.push('Capa territorial incompatible: ' + id);
+      if (!l || !POLITICAL.includes(l.kind) || !l.geometryIds.length || (s.referenceOnly && l.kind !== 'nominal-jurisdiction')) errors.push('Capa territorial incompatible: ' + id);
     }
   }
   if (errors.length) throw new Error(errors.join('\n'));
   const layersOf = (s: TerritorialSnapshot) => s.layerIds.map(id => catalog.layers.find(l => l.id === id)!);
   const geometriesOf = (s: TerritorialSnapshot) => layersOf(s).flatMap(l => l.geometryIds.map(id => catalog.geometries.find(g => g.id === id)!));
   const usable = (s: TerritorialSnapshot) => layersOf(s).every(l => l.publication.status !== 'excluded')
-    && geometriesOf(s).every(g => g.publication.status !== 'excluded' && g.quality === 'verified');
+    && geometriesOf(s).every(g => g.publication.status !== 'excluded' && (s.referenceOnly
+      ? g.quality === 'contextual' && g.role === 'contextual-region' : g.quality === 'verified'));
   return {
     id: 'territorial-local-review',
     plan(query) {
@@ -55,8 +58,10 @@ export function createTerritorialProvider(input: TerritorialPreview): Territoria
       const selected = new Map<string, TerritorialSnapshot>();
       for (const s of snapshots) {
         // Un año de cartografía no anticipa el 31/12 en una consulta del 1/1 de ese año.
-        if (!usable(s) || dayOrder(s.cartographicDate.latest!) > dayOrder(date.earliest)
-          || geometriesOf(s).some(g => !g.validity?.start.latest || dayOrder(g.validity.start.latest) > dayOrder(date.earliest!))
+        const sameDocumentYear = s.referenceOnly && s.cartographicDate.precision === 'year' && date.precision === 'year'
+          && s.cartographicDate.earliest?.year === date.earliest.year;
+        if (!usable(s) || (!sameDocumentYear && dayOrder(s.cartographicDate.latest!) > dayOrder(date.earliest))
+          || geometriesOf(s).some(g => g.validity ? !g.validity.start.latest || dayOrder(g.validity.start.latest) > dayOrder(date.earliest!) : !s.referenceOnly)
           || layersOf(s).some(l => l.time.geometryValidity && (!l.time.geometryValidity.start.latest
             || dayOrder(l.time.geometryValidity.start.latest) > dayOrder(date.earliest!)))) continue;
         const previous = selected.get(s.seriesId);
@@ -64,17 +69,17 @@ export function createTerritorialProvider(input: TerritorialPreview): Territoria
       }
       return [...selected.values()].sort((a,b) => a.seriesId.localeCompare(b.seriesId)).flatMap(s => {
         const layers = layersOf(s);
-        const supported = geometriesOf(s).every(g => g.validity && relationToInterval(date, g.validity) === 'within')
+        const supported = !s.referenceOnly && geometriesOf(s).every(g => g.validity && relationToInterval(date, g.validity) === 'within')
           && layers.every(l => !l.time.geometryValidity || relationToInterval(date, l.time.geometryValidity) === 'within');
         if (!supported && !s.allowEarlierReference) return [];
         return layers.map(layer => ({
           layer, snapshot: s, geometries: layer.geometryIds.map(id => catalog.geometries.find(g => g.id === id)!),
-          temporalMode: supported ? 'supported' as const : 'earlier-reference' as const,
+          temporalMode: supported ? 'supported' as const : dayOrder(s.cartographicDate.latest!) > dayOrder(date.earliest!) ? 'documentary-reference' as const : 'earlier-reference' as const,
           storyDate: date.label, mode: 'geometry' as const, revision: query.revision,
           sources: [...new Set([...layer.evidence, ...geometriesOf(s).flatMap(g => g.evidence)].map(e => catalog.sources.find(src => src.id === e.sourceId)!.title))],
           warnings: [...s.limitations, layer.interpretation.doesNotRepresent, layer.precision.note,
             ...layer.geometryIds.map(id => catalog.geometries.find(g => g.id === id)!.precision.note),
-            ...(!supported ? ['Referencia cartográfica anterior; no acredita vigencia jurídica ni control efectivo para la fecha del relato.'] : [])],
+            ...(!supported ? [s.referenceOnly ? 'Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.' : 'Referencia cartográfica anterior; no acredita vigencia jurídica ni control efectivo para la fecha del relato.'] : [])],
         }));
       });
     },
