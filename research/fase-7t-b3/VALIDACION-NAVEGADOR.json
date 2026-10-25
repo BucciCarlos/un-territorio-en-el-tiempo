@@ -1,0 +1,603 @@
+{
+  "base": "http://127.0.0.1:5199/",
+  "atUTC": "2026-10-25T03:25:28.174Z",
+  "failures": 0,
+  "results": [
+    {
+      "name": "fecha 1776: 0 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1776#h=s05",
+        "layers": [],
+        "paths": 0,
+        "census": false,
+        "legend": "",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1782: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1782#h=qc-intendencias",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "documentary-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1782. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1782 (inspector local; no cambia la fecha del relato). Referencia documental del año; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1782: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "documentary-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1782",
+      "pass": true,
+      "detail": {
+        "file": "1782.png",
+        "sha256": "4e53dfcedabf1717bd269d6bea3ba5aa4c3762ae85758d573f74874060057c6a"
+      }
+    },
+    {
+      "name": "fecha 1810: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1810#h=s06",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1806. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1810 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1810: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1820: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1820#h=s10",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1820. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1820 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1820: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1825: 5 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1825#h=s10",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1820. Cartografía: 1782 · referencia IGN parcial. Consulta de investigación: 1825 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1825: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1852: 2 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1852#h=s11&e=6D%3Ah28-dos-organizaciones",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "documentary-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1852-09. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Consulta de investigación: 1852 (inspector local; no cambia la fecha del relato). Referencia documental del año; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1852: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-11",
+          "mode": "documentary-reference",
+          "ids": [
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1852",
+      "pass": true,
+      "detail": {
+        "file": "1852.png",
+        "sha256": "d4f2ac74287286332267a25a92296ba483758bbc6ecd7b09b460ef339595a77d"
+      }
+    },
+    {
+      "name": "fecha 1869: 2 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1869#p=corte-1869",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "earlier-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": true,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1869. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Consulta de investigación: 1869 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1869: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-11",
+          "mode": "earlier-reference",
+          "ids": [
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1869",
+      "pass": true,
+      "detail": {
+        "file": "1869.png",
+        "sha256": "84a9e6a2c7e2c85573629ce1181ea443bffa6cca862d1bec237ca9786fd31fda"
+      }
+    },
+    {
+      "name": "fecha 1880: 2 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1880#h=s12",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "earlier-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1859. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Consulta de investigación: 1880 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1880: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-11",
+          "mode": "earlier-reference",
+          "ids": [
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "captura 1880",
+      "pass": true,
+      "detail": {
+        "file": "1880.png",
+        "sha256": "c5529e4b2e58bee67b948ef4e8a69e39809ead0007afb5e309cbb9f49baf679a"
+      }
+    },
+    {
+      "name": "fecha 1884: 2 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1884#h=s12",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "earlier-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1859. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Consulta de investigación: 1884 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1884: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-11",
+          "mode": "earlier-reference",
+          "ids": [
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1852-01-01: 6 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1852-01-01#h=s11",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-15",
+            "mode": "earlier-reference",
+            "ids": [
+              "3",
+              "4",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        ],
+        "paths": 6,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1831. Cartografía: 1820–1825 · referencia IGN parcial. Consulta de investigación: 1852-01-01 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Primeras provincias: subconjunto: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 15; referencia documental, derechos pendientes.Subconjunto: Mendoza; San Luis; Córdoba; San Juan; La Rioja; Santiago del Estero. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. La ventana 1820–1825 es conservadora: la capa lineal declara ese intervalo; no es un corte exacto de 1820. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1852-01-01: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-15",
+          "mode": "earlier-reference",
+          "ids": [
+            "3",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fecha 1852-09-11: 6 polígonos reales, sin corte futuro",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:5199/?fechaTerritorial=1852-09-11#h=s11",
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-15",
+            "mode": "earlier-reference",
+            "ids": [
+              "3",
+              "4",
+              "7",
+              "8",
+              "9",
+              "10"
+            ]
+          }
+        ],
+        "paths": 6,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1831. Cartografía: 1820–1825 · referencia IGN parcial. Consulta de investigación: 1852-09-11 (inspector local; no cambia la fecha del relato). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Primeras provincias: subconjunto: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 15; referencia documental, derechos pendientes.Subconjunto: Mendoza; San Luis; Córdoba; San Juan; La Rioja; Santiago del Estero. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. La ventana 1820–1825 es conservadora: la capa lineal declara ese intervalo; no es un corte exacto de 1820. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "fecha 1852-09-11: estado documental y reserva visibles",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-15",
+          "mode": "earlier-reference",
+          "ids": [
+            "3",
+            "4",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "escena normal posterior a 1852: nueva referencia sin inspector",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "earlier-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1854. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "captura escena normal 1854",
+      "pass": true,
+      "detail": {
+        "file": "1854-normal.png",
+        "sha256": "934589506ac94cf6852066d8742a23def30cbabbc788b857df5b9568fcc8fa75"
+      }
+    },
+    {
+      "name": "cronología normal 1810: capa colonial anterior",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-18",
+            "mode": "earlier-reference",
+            "ids": [
+              "1",
+              "7",
+              "8",
+              "9",
+              "12"
+            ]
+          }
+        ],
+        "paths": 5,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1810-05-25. Cartografía: 1782 · referencia IGN parcial. Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Jurisdicciones coloniales: Jurisdicciones administrativas nominales, como referencia documental. Fuente: IGN ANIDA, capa 18; referencia documental, derechos pendientes.Subconjunto: Intendencia de Buenos Aires; Intendencia del Potosí; Intendencia de Charcas; Intendencia del Paraguay; Intendencia de La Paz. Sin cartografía homogénea para la fecha del relato; se conserva un documento anterior, no su vigencia. No se dibujan divisiones menores ni se completan huecos. 1782: excluidas reorganizaciones de 1783; solo referencia anual. No representa frontera nacional argentina, control efectivo, reclamaciones verificadas ni territorios indígenas exhaustivos. Derivado visual IGN: Douglas–Peucker 0,005 grados, conserva anillos y vértices de origen. Sin precisión histórica ni vigencia certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "1852 reemplaza provincias anteriores y no agrega interiores",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-11",
+          "mode": "earlier-reference",
+          "ids": [
+            "2",
+            "4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "navegación SPA al censo conserva territorio y añade estadística",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "earlier-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": true,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1869. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Referencia histórica anterior; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "historial hacia atrás recupera las entidades anteriores",
+      "pass": true,
+      "detail": [
+        {
+          "id": "ign-jurisdicciones-18",
+          "mode": "earlier-reference",
+          "ids": [
+            "1",
+            "7",
+            "8",
+            "9",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "abandonar el censo no elimina las fronteras",
+      "pass": true
+    },
+    {
+      "name": "salir del censo a una escena posterior a 1852 mantiene el mismo corte",
+      "pass": true
+    },
+    {
+      "name": "enlace censal directo y recarga reproducen las mismas entidades",
+      "pass": true
+    },
+    {
+      "name": "390 px: mapa real, reserva visible y sin desbordamiento horizontal",
+      "pass": true,
+      "detail": {
+        "layers": [
+          {
+            "id": "ign-jurisdicciones-11",
+            "mode": "documentary-reference",
+            "ids": [
+              "2",
+              "4"
+            ]
+          }
+        ],
+        "paths": 2,
+        "census": false,
+        "legend": "Cartografía territorial · NO APROBADA · revisión localFecha del relato: 1852-09. Cartografía: 1852 · dos organizaciones nominales (secesión de septiembre). Consulta de investigación: 1852 (inspector local; no cambia la fecha del relato). Referencia documental del año; vigencia no acreditada.Jurisdicciones, fuente y limitacionesIntervalo geométrico documentado: no acreditado.Dos organizaciones nominales: referencia parcial IGN: Contornos del documento IGN asociados a Confederación Argentina y Estado de Buenos Aires tras la secesión de septiembre de 1852; referencia parcial nominal. Fuente: IGN ANIDA, Confederación Argentina y Estado de Buenos Aires (1852), capa 11, OBJECTID 2 y 4; Investigación 6S: secesión de septiembre de 1852, Constitución 1853 y cambios de 1854–1860; fuentes S41/S55/S56/S57.Subconjunto del documento IGN: OBJECTID 2 y 4; excluidos los polígonos adicionales 1 y 5. No es un contorno nacional completo. El título 1852 no fecha cada borde. La división política corresponde a la secesión de septiembre, no al comienzo del año. El inspector anual muestra un documento del año, no una instantánea de enero. No se muestra este documento en un día/mes concreto de 1852: desde 1853 solo referencia anterior. No acredita continuidad jurídica después de los cambios de 1859–1860. Extensiones nominales pueden involucrar territorios reclamados o de presencia indígena: no interpretar la forma como ocupación/control estatal ni ausencia de pueblos indígenas. No se agregan provincias internas ni segmentos sin tipología; las líneas son los contornos de los polígonos fuente seleccionados. Licencia de redistribución/adaptación de estos vectores no acreditada. SOLO investigación local, NO APROBADO. No demuestra control efectivo, vigencia jurídica de cada borde, límites provinciales interiores ni territorio nacional contemporáneo. No delimita pueblos indígenas. Derivado visual IGN 11/2 y 11/4: Douglas–Peucker 0,005 grados, vértices y anillos de origen. Topología, exactitud histórica y vigencia no certificadas. Referencia documental contextual; no acredita vigencia jurídica ni control efectivo para la fecha consultada.",
+        "currentReference": false,
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "captura móvil",
+      "pass": true,
+      "detail": {
+        "file": "1852-mobile.png",
+        "sha256": "6653f10e7d82c770747d1b0b49af3e5dde7269473336ad64ebc3fc1c9e70cb99"
+      }
+    },
+    {
+      "name": "sin errores JavaScript en el navegador",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

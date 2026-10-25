@@ -1,0 +1,164 @@
+{
+  "verifiedAtUTC": "2026-10-25T03:28:31.320173+00:00",
+  "acquisitions": [
+    {
+      "file": "layer-11-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/11?f=pjson",
+      "sha256": "4356dc340b8e68d1092abc484e25df7b0a995dd11d49de046746902349e7ce20",
+      "bytes": 6689,
+      "acquiredAtUTC": "2026-10-25T03:16:07.684921+00:00"
+    },
+    {
+      "file": "layer-11-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/11/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "a5fb8eb97856970b61d9f466deb64f7659e835ee8ec5497003b78438fe888cad",
+      "bytes": 11,
+      "acquiredAtUTC": "2026-10-25T03:16:07.866082+00:00"
+    },
+    {
+      "file": "layer-11-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/11/query?where=1%3D1&outFields=%2A&returnGeometry=True&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "6a2618c5e346c3b24171285ea5f166c7d5a6b64f955998fe9c8f856c5a537512",
+      "bytes": 27642086,
+      "acquiredAtUTC": "2026-10-25T03:16:28.542928+00:00"
+    },
+    {
+      "file": "layer-9-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/9?f=pjson",
+      "sha256": "2c11ed042e6ac701f751fecd1f1fed1f92066b10afebc0cf696b8408ba747099",
+      "bytes": 4064,
+      "acquiredAtUTC": "2026-10-25T03:16:29.419590+00:00"
+    },
+    {
+      "file": "layer-9-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/9/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "8a5c7f0a249309a0a490436246d7e4c75abc97488ad2da0c6e85a517ac13cdd2",
+      "bytes": 12,
+      "acquiredAtUTC": "2026-10-25T03:16:29.683322+00:00"
+    },
+    {
+      "file": "layer-9-original.geojson",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/9/query?where=1%3D1&outFields=%2A&returnGeometry=True&outSR=4326&f=geojson&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "1725b6a10627de346e3b1db7c81f2a8ade36a8e7048b5a0ef911fae64006fb8c",
+      "bytes": 213325,
+      "acquiredAtUTC": "2026-10-25T03:16:30.089647+00:00"
+    },
+    {
+      "file": "layer-5-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/5?f=pjson",
+      "sha256": "c4007c049587acdde622c1999255b3d3b2664a4e9ce27bab4496ed6b082dd41d",
+      "bytes": 7177,
+      "acquiredAtUTC": "2026-10-25T03:16:30.510639+00:00"
+    },
+    {
+      "file": "layer-5-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/5/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "d79e56c6f5cdd06304e4d430c72c4929de1c1231cdc6a25d9ef3d87280df906a",
+      "bytes": 12,
+      "acquiredAtUTC": "2026-10-25T03:16:30.786465+00:00"
+    },
+    {
+      "file": "layer-5-attributes.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/5/query?where=1%3D1&outFields=%2A&returnGeometry=False&outSR=4326&f=json&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "d0a45e32fe26bfe3fcb248f874a4aafe1b4c820046eb47ad35c2e4bfda626112",
+      "bytes": 2686,
+      "acquiredAtUTC": "2026-10-25T03:16:30.999481+00:00"
+    },
+    {
+      "file": "layer-7-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/7?f=pjson",
+      "sha256": "0c137528f7b5ca5bbf0275c55241c93d410053edb451ae19de29c24c01ef3244",
+      "bytes": 4497,
+      "acquiredAtUTC": "2026-10-25T03:16:31.187097+00:00"
+    },
+    {
+      "file": "layer-7-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/7/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "4c9caa2c9fbb5e5f0099ac08ff7a74fd9c6711d307d1e88705cb791b157d3404",
+      "bytes": 12,
+      "acquiredAtUTC": "2026-10-25T03:16:31.386344+00:00"
+    },
+    {
+      "file": "layer-7-attributes.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/7/query?where=1%3D1&outFields=%2A&returnGeometry=False&outSR=4326&f=json&orderByFields=OBJECTID_1&resultRecordCount=1000",
+      "sha256": "aa84b4b857d38d08d7e1aa52fcc08173b2ef3cc0bf15900599ebe4508340a653",
+      "bytes": 1425,
+      "acquiredAtUTC": "2026-10-25T03:16:31.585856+00:00"
+    },
+    {
+      "file": "layer-8-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/8?f=pjson",
+      "sha256": "5ddc3e96b074140709677018b9975515ba1e6f5a6e227884d268424ac33bdb17",
+      "bytes": 4494,
+      "acquiredAtUTC": "2026-10-25T03:16:31.771353+00:00"
+    },
+    {
+      "file": "layer-8-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/8/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "6ee8a36b3a4c997cf095a065def85314b843303c136e2a9b281fe6e130575905",
+      "bytes": 12,
+      "acquiredAtUTC": "2026-10-25T03:16:31.973516+00:00"
+    },
+    {
+      "file": "layer-8-attributes.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/8/query?where=1%3D1&outFields=%2A&returnGeometry=False&outSR=4326&f=json&orderByFields=OBJECTID_1&resultRecordCount=1000",
+      "sha256": "f0c15504ca812c765e46561a78f3dd54ea6e0c7c80a28029f1a0937ac7de2666",
+      "bytes": 1462,
+      "acquiredAtUTC": "2026-10-25T03:16:32.172338+00:00"
+    },
+    {
+      "file": "layer-4-metadata.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/4?f=pjson",
+      "sha256": "86516ff70f43a026a38547c5a10fe359316ec793e2624b624e427c09cb0b64c5",
+      "bytes": 4001,
+      "acquiredAtUTC": "2026-10-25T03:16:32.356088+00:00"
+    },
+    {
+      "file": "layer-4-count.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/4/query?where=1%3D1&returnCountOnly=true&f=json",
+      "sha256": "e5f3b31f25e58eff3aea01aa246d3551dbf9913f66f5a4dd5cce59e46a2bf210",
+      "bytes": 13,
+      "acquiredAtUTC": "2026-10-25T03:16:32.598121+00:00"
+    },
+    {
+      "file": "layer-4-attributes.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/4/query?where=1%3D1&outFields=%2A&returnGeometry=False&outSR=4326&f=json&orderByFields=OBJECTID&resultRecordCount=1000",
+      "sha256": "2ed9422164d4334c43ace2de9c7d473f3252e351cd0b7b45fbdf69fe0d956597",
+      "bytes": 6705,
+      "acquiredAtUTC": "2026-10-25T03:16:32.882215+00:00"
+    },
+    {
+      "file": "layer-7-id-1-extent.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/7/query?where=OBJECTID_1%3D1&returnExtentOnly=true&outSR=4326&f=json",
+      "sha256": "443ca53a05b9b452401a17769c491242b740206963d9c22f46bbc948db11d2e2",
+      "bytes": 170,
+      "acquiredAtUTC": "2026-10-25T03:16:33.132966+00:00"
+    },
+    {
+      "file": "layer-7-id-9-extent.json",
+      "url": "https://ide.ign.gob.ar/geoservicios/rest/services/ANIDA/argymundo_formterrit/MapServer/7/query?where=OBJECTID_1%3D9&returnExtentOnly=true&outSR=4326&f=json",
+      "sha256": "281d303367eefa305c85d85b7a1aefb0902ffdab5817c0fdab8673788ee1e480",
+      "bytes": 171,
+      "acquiredAtUTC": "2026-10-25T03:16:33.501487+00:00"
+    }
+  ],
+  "publicable": false,
+  "license": "Reutilización de vectores específicos no acreditada; solo investigación local",
+  "baseSHA256": "d288ae25388c09644f00fca8f18880e64d4861682ec356348d678570e13d1f63",
+  "previewSHA256": "437278156a6f77664c5c575af3e118878336eee37d7afd23a314e3bc9bc1a783",
+  "previewBytes": 2189765,
+  "selected": [
+    {
+      "layer": 11,
+      "ids": [
+        2,
+        4
+      ],
+      "originalVertices": 390119,
+      "derivedVertices": 2829
+    }
+  ],
+  "transformation": "Mismo simplificador visual B2, Douglas–Peucker 0.005 grados; sin certificación topológica ni deslinde histórico",
+  "activationFile": "/home/bucci/.local/share/un-territorio-en-el-tiempo/7t-b2/preview.json",
+  "activatedSHA256": "437278156a6f77664c5c575af3e118878336eee37d7afd23a314e3bc9bc1a783"
+}

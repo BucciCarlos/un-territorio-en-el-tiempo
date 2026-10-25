@@ -16,13 +16,13 @@ try{
  await build({root,configFile:join(root,'vite.config.ts'),mode:'public',logLevel:'silent'});
  const walk=d=>readdirSync(d).flatMap(n=>{const p=join(d,n);return statSync(p).isDirectory()?walk(p):[p];});
  const files=walk(join(temp,'out'));const body=files.map(p=>readFileSync(p,'utf8')).join('\n');
- const forbidden=['/__territorial-preview','fechaTerritorial',file,'ign-local-18','ign-local-15','1782 · referencia IGN parcial','1820–1825 · referencia IGN parcial'];
+ const forbidden=['/__territorial-preview','fechaTerritorial',file,'ign-local-18','ign-local-15','ign-local-11','ign-jurisdicciones-11','ign-referencia-11','1852 · dos organizaciones nominales','1782 · referencia IGN parcial','1820–1825 · referencia IGN parcial'];
  const leaks=forbidden.filter(s=>body.includes(s));
  server=await preview({root,configFile:join(root,'vite.config.ts'),mode:'public',logLevel:'silent',preview:{host:'127.0.0.1',port:0,strictPort:true}});
  const port=server.httpServer.address().port, requests=[];
  for(const route of ['/__territorial-preview','/@fs'+file]){
   const response=await fetch(`http://127.0.0.1:${port}${route}`);const text=await response.text();
-  requests.push({route,status:response.status,type:response.headers.get('content-type'),exposesGeometry:text.includes('FeatureCollection')||text.includes('ign-local-18')});
+  requests.push({route,status:response.status,type:response.headers.get('content-type'),exposesGeometry:text.includes('FeatureCollection')||['ign-local-18','ign-local-15','ign-local-11'].some(id=>text.includes(id))});
  }
  const result={emptyStaging:true,files:files.map(p=>p.replace(join(temp,'out'),'')),leaks,requests};
  console.log(JSON.stringify(result,null,2));if(leaks.length||requests.some(r=>r.exposesGeometry))process.exitCode=1;
