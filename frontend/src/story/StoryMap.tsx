@@ -3,6 +3,7 @@ import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
 import { geoPath } from 'd3-geo';
 import type { Feature } from 'geojson';
+import { EventGlyph } from './EventIcons';
 import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
 import { TerritorialLayer, type TerritorialDrawing } from '../map/TerritorialLayer';
 import { outerRings, ringsToPath } from './outline';
@@ -653,8 +654,8 @@ export function StoryMap(props: StoryMapProps) {
                 const lab = layout.labelled.get(c.pointId);
                 const site = c.clase === 'emplazamiento_comprobado';
                 return (
-                  <g key={c.pointId} className="sx-city" data-kind={c.kind} data-class={site ? 'emplazamiento' : 'referencia'} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
-                    {site ? <rect className="sx-city__dot" x={-4} y={-4} width={8} height={8} transform="rotate(45)" /> : <circle className="sx-city__dot" r={c.kind === 'scene' ? 4.2 : 3} />}
+                  <g key={c.pointId} className="sx-city" data-kind={c.kind} data-class={site ? 'emplazamiento' : 'referencia'} data-icon={c.icon ?? undefined} data-testid={`settlement-${c.pointId}`} transform={`translate(${p[0]} ${p[1]})`}>
+                    {c.icon ? <EventGlyph kind={c.icon} /> : site ? <rect className="sx-city__dot" x={-4} y={-4} width={8} height={8} transform="rotate(45)" /> : <circle className="sx-city__dot" r={c.kind === 'scene' ? 4.2 : 3} />}
                     {lab && (
                       <text x={lab.dx} y={lab.dy} textAnchor={lab.anchor}>
                         {c.name}{c.year && <><tspan className="sx-city__sep">{' · '}</tspan><tspan className="sx-city__year">{c.year}</tspan></>}

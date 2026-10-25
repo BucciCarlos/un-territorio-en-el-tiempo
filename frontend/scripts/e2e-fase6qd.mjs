@@ -202,7 +202,7 @@ try {
       await go(c, id); await sleep(150);
       const r = await c.evaluate(() => {
         const rs = (s) => [...document.querySelectorAll(s)].map((e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; });
-        const important = [...rs('[data-testid=story-ring]'), ...[...document.querySelectorAll('.sx-city[data-kind=scene]')].map((e) => { const b = e.querySelector('.sx-city__dot').getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; })];
+        const important = [...rs('[data-testid=story-ring]'), ...[...document.querySelectorAll('.sx-city[data-kind=scene]')].map((e) => { const b = e.querySelector('.sx-city__dot, .sx-evicon__bg').getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; })];
         const ui = [...rs('[data-testid=story-controls]'), ...rs('[data-testid=map-reference-note]'), ...rs('[data-testid=indigenous-dock]'), ...rs('[data-testid=hud]'), ...rs('.sx-champ__bar')];
         return { n: important.length, over: important.some((m) => ui.some((u) => m.l < u.r && m.r > u.l && m.t < u.b && m.b > u.t)) };
       });

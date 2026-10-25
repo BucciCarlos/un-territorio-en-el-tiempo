@@ -35,7 +35,7 @@ export function syntheticReview(dataDir) {
 export function publicationSandbox(frontendRoot) {
   const root = mkdtempSync(join(tmpdir(), 'territorio-public-fixture-'));
   process.once('exit', () => rmSync(root, { recursive: true, force: true }));
-  for (const name of ['src', 'scripts', 'public', 'content', 'index.html', 'vite.config.ts', 'package.json', 'package-lock.json', 'tsconfig.json']) {
+  for (const name of ['src', 'scripts', 'public', 'content', 'index.html', 'vite.config.ts', 'territorialPreviewPlugin.ts', 'package.json', 'package-lock.json', 'tsconfig.json']) {
     cpSync(join(frontendRoot, name), join(root, name), { recursive: true });
   }
   symlinkSync(join(frontendRoot, 'node_modules'), join(root, 'node_modules'), 'dir');

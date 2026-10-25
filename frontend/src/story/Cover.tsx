@@ -34,7 +34,7 @@ export const Cover = forwardRef<HTMLElement, Props>(function Cover({ chapters, s
       </div>
       <p className="sx-cover__fine">
         {chapters} capítulos · {scenes} escenas · {steps} pasos sobre Malvinas · avanzás vos, a tu ritmo (← →).{review && ' Propuesta en revisión histórica: nada está aprobado para publicar.'}{' '}
-        <button type="button" className="sx-link" onClick={onCensos} data-testid="cover-censos">Explorar las divisiones censales</button>
+        <button type="button" className="sx-link" onClick={onCensos} data-testid="cover-censos">Ver los cortes censales</button>
       </p>
     </section>
   );

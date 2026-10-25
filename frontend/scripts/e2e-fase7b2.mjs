@@ -40,7 +40,7 @@ const WITH_POINT = ['tastil', 'ranchillos', 'ciudacita', 'pucara-aconquija', 'll
 // latitudes verificadas en 7B-2A (para comprobar el orden norte → sur en pantalla)
 const LAT = { [P('pucara-tilcara')]: -23.5833, [P('tastil')]: -24.45, [P('llullaillaco')]: -24.7, [P('ciudacita')]: -27.1667, [P('san-ignacio-mini')]: -27.2557, [P('pucara-aconquija')]: -27.7, [P('santa-ana')]: -27.3906, [P('ranchillos')]: -32.6, [P('cueva-manos')]: -47.15 };
 
-async function open(hash, { w = 1440, h = 900, touch = false, reduce = true, cpu = 1, base = BASE } = {}) {
+async function open(hash, { w = 1440, h = 900, touch = false, reduce = true, cpu = 1, base = BASE, layer = true } = {}) {
   const p = await browser.newPage();
   p.errors = [];
   p.on('pageerror', (e) => p.errors.push(String(e)));
@@ -53,6 +53,8 @@ async function open(hash, { w = 1440, h = 900, touch = false, reduce = true, cpu
   await p.goto(base + hash, { waitUntil: 'networkidle0' });
   await p.waitForSelector('[data-ref=land]', { timeout: 20000 });
   await sleep(500);
+  // 7T-D: «Antes» entra con la capa de lugares apagada; las secciones que prueban los marcadores la encienden como lo haría la persona
+  if (layer && hash === '#h=s01' && (await p.$('[data-testid=sites-toggle]'))) { await p.$eval('[data-testid=sites-toggle]', (e) => e.click()); await sleep(120); await p.$eval('[data-testid=sites-layer-switch]', (e) => { if (!e.checked) e.click(); }); await sleep(150); await p.focus('[data-testid=sites-toggle]'); await p.keyboard.press('Escape'); await sleep(250); }
   return p;
 }
 const click = (p, id) => p.$eval(`[data-testid="${id}"]`, (e) => e.click());
@@ -93,9 +95,14 @@ const explore = async (p) => { await openPanel(p); if (!(await p.$eval('[data-te
 
 try {
   /* ───────── 1. Capa, chip, panel y marcadores de «Antes» ───────── */
-  let p = await open('#h=s01');
+  let p = await open('#h=s01', { layer: false });
   await p.evaluate(() => { window.__svg = document.querySelector('[data-testid=story-svg]'); });
   let m = await map(p);
+  // 7T-D: «Antes» entra con la capa apagada; aquí se enciende como lo haría la persona
+  await openPanel(p);
+  ok('7T-D: «Antes» entra con «Mostrar los lugares en el mapa» y «Explorar todos» apagados y sin marcadores', await p.evaluate(() => !document.querySelector('[data-testid=sites-layer-switch]').checked && !document.querySelector('[data-testid=sites-explore-switch]').checked && document.querySelectorAll('.sx-site').length === 0));
+  await click(p, 'sites-layer-switch');
+  await p.focus('[data-testid=sites-toggle]'); await p.keyboard.press('Escape'); await sleep(250);
   let mk = await markers(p);
   ok('«Antes»: un solo SVG, vista general y el chip «Lugares indígenas documentados · 2» (Tilcara con punto + Arroyo Seco 2 sin punto)', m.svgs === 1 && m.frame === 'overview' && /Lugares indígenas documentados/.test(await text(p, 'sites-toggle')) && (await text(p, 'sites-count')).includes('2'), await text(p, 'sites-toggle'));
   ok('«Antes»: un único marcador (Pucará de Tilcara, triángulo) y ningún trazo de área, ruta o línea', mk.singles.length === 1 && mk.singles[0].id === P('pucara-tilcara') && mk.singles[0].shape === 'triangle' && mk.bad === 0 && mk.otherPaths === 0 && mk.clusters.length === 0, JSON.stringify(mk.singles.map((s) => s.id)));
@@ -232,7 +239,9 @@ try {
   }
   metrics.recorrido = stops.map((s) => [s.scene, s.chapter, s.ids.concat(s.clusters).join(',')]);
   const mis = stops.filter((s) => s.ids.concat(s.clusters).some((id) => /san-ignacio|santa-ana/.test(id)));
-  ok(`recorrido de ${stops.length} estaciones: las misiones jesuíticas aparecen solo en escenas de su período verificado (${mis.length} escenas) y nunca antes de la colonización`, mis.length >= 1 && mis.every((s) => s.scene !== 's01') && stops[0].ids.every((id) => !/san-ignacio|santa-ana/.test(id)), mis.map((s) => s.scene).join(','));
+  // 7T-D: la capa de lugares es una herramienta exclusiva de «Antes»: ninguna estación posterior dibuja marcadores ni ofrece el panel (los datos no se tocan)
+  const fuera = stops.filter((s) => s.scene !== 's01' && (s.ids.length || s.clusters.length));
+  ok(`recorrido de ${stops.length} estaciones: fuera de «Antes» no queda ningún marcador de lugares indígenas (${fuera.length} estaciones con marcadores)`, fuera.length === 0 && stops[0].ids.every((id) => !/san-ignacio|santa-ana/.test(id)), fuera.map((s) => s.scene).join(','));
   ok('ningún marcador indígena en las escenas del Barco ni en las de Malvinas (cap-7)', stops.filter((s) => ['s03', 'qc-barco-ii', 'qc-barco-iii', 'qc-santiago'].includes(s.scene) || s.chapter === 'cap-7').every((s) => s.ids.length + s.clusters.length === 0));
   ok('Tilcara solo en «Antes» y escenas que cubren 1100–1536; ningún marcador de exploración aparece sin pedirlo', stops.every((s) => s.ids.concat(s.clusters).every((id) => ![P('tastil'), P('ranchillos'), P('ciudacita'), P('pucara-aconquija'), P('llullaillaco'), P('cueva-manos')].includes(id))));
   ok('en los cortes censales no hay chip ni marcadores de lugares', stops.filter((s) => s.census).every((s) => !s.chip && s.ids.length === 0));

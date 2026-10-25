@@ -181,6 +181,9 @@
 .sx-city[data-class="emplazamiento"] .sx-city__dot { fill: var(--gold-hi); stroke: #07111d; stroke-width: 1.5; }
 .sx-city text { font: 500 12.5px var(--font-ui); fill: rgb(236 225 196 / 0.72); paint-order: stroke; stroke: #07111d; stroke-width: 3px; }
 .sx-city[data-kind="scene"] text { fill: #fff6d8; font-weight: 600; animation: sxIn 0.6s 0.15s ease-out both; }
+.sx-evicon__bg { fill: rgb(7 17 29 / 0.82); stroke: rgb(240 222 170 / 0.55); stroke-width: 1; }
+.sx-evicon__mark { fill: none; stroke: #f0deaa; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transform: scale(0.82); }
+.sx-evicon[data-icon="politico"] .sx-evicon__mark { fill: rgb(240 222 170 / 0.28); }
 .sx-city__sep { fill: rgb(236 225 196 / 0.5); }
 .sx-city__year { font: 600 11px var(--font-mono); letter-spacing: 0.02em; fill: var(--gold-hi); }
 @keyframes sxCityIn { from { opacity: 0; transform: scale(0.3); } }

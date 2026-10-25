@@ -181,7 +181,7 @@ export function SitesDock(p: SitesDockProps) {
           <p>Cada marcador es el punto de referencia de un lugar documentado por una fuente. <strong>No representa el territorio de un pueblo ni un área de influencia.</strong> El período de cada lugar es el intervalo de su evidencia, no el fin de una presencia: la presencia indígena continúa hasta hoy.</p>
           <div className="sx-sites__switches">
             <label className="sx-switch"><input type="checkbox" role="switch" checked={p.layerOn} onChange={(e) => p.onLayer(e.target.checked)} data-testid="sites-layer-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Mostrar los lugares en el mapa</span></label>
-            <label className="sx-switch"><input type="checkbox" role="switch" checked={p.explore} onChange={(e) => p.onExplore(e.target.checked)} disabled={!p.layerOn} data-testid="sites-explore-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Explorar todos ({total}), también los de otras épocas</span></label>
+            <label className="sx-switch"><input type="checkbox" role="switch" checked={p.explore} onChange={(e) => p.onExplore(e.target.checked)} data-testid="sites-explore-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Explorar todos ({total}), también los de otras épocas</span></label>
           </div>
 
           <h3 className="sx-sites__h">En esta escena</h3>

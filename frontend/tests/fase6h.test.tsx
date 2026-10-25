@@ -323,7 +323,8 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     await waitFor(() => expect(screen.getByTestId('story-provinces')).toBeInTheDocument());
     const svg = screen.getByTestId('story-svg');
     // 7A: la base geográfica física (costa, lagos y ríos de HOY, sin fronteras) también se dibuja como trazado, siempre como referencia de orientación
-    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line')];
+    // 7T-D: los símbolos del piloto de iconografía (bandera, monumento, espadas) son marcas de 14 px, no trazados territoriales
+    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line, .sx-evicon path')];
     for (const p of svg.querySelectorAll('path')) expect(allowed.includes(p), p.outerHTML.slice(0, 80)).toBe(true);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-layer-role', 'contemporary_reference');
     expect(container.querySelector('[data-layer-category], [data-layer-id], .marker, .shape--census')).toBeNull();
@@ -367,7 +368,9 @@ describe('portada y recorrido guiado', () => {
     expect(screen.getByTestId('cover')).toHaveTextContent(/nada está aprobado para publicar/i);
     expect(screen.queryByTestId('hud')).toBeNull();
     expect(screen.getByTestId('malvinas-access')).toBeInTheDocument();
-    expect(screen.getByTestId('census-switch')).toBeInTheDocument();
+    // 7T-D: el botón «Explorar divisiones censales» se retiró (los cortes siguen en la cronología y en la portada)
+    expect(screen.queryByTestId('census-switch')).toBeNull();
+    expect(screen.getByTestId('cover-censos')).toBeInTheDocument();
     expect(window.location.hash).toBe('');
   });
 
@@ -387,7 +390,9 @@ describe('portada y recorrido guiado', () => {
     expect(screen.getByTestId('hud-display')).toHaveTextContent('1820–1825');
     expect(screen.getByTestId('hud-title')).toHaveTextContent('Después de 1820, las provincias negocian');
     expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/Tras la crisis de 1820, las provincias concertaron pactos/);
-    expect(screen.getByTestId('hud-badge')).toHaveTextContent(/propuesta en revisión · no aprobada/i);
+    // 7T-D: la declaración general vive en la barra superior; el estado por defecto ya no se repite en cada escena (el dato `scene.badge` se conserva)
+    expect(screen.getByTestId('build-status')).toHaveTextContent(/vista local de revisión/i);
+    expect(screen.queryByTestId('hud-badge')).toBeNull();
     expect(screen.getByTestId('hud-place')).toHaveTextContent(/Referencia actual: Pilar.*no es el emplazamiento histórico/);
     expect(screen.getByTestId('open-hechos')).toHaveTextContent(/5 acontecimientos/);
     await user.click(screen.getByTestId('rail-s05'));

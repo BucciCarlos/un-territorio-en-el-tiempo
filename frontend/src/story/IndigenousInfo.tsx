@@ -80,6 +80,7 @@ export function ProvisionalCard() {
       <p className="sx-card__kicker">Esquema visual provisional</p>
       <p className="sx-card__title">Sin validación territorial</p>
       <p>Estas manchas son una ilustración de diseño de la vista local de revisión. <strong>No indican qué pueblo vivió en cada lugar, hasta dónde llegaba su presencia ni en qué época.</strong> El color solo separa zonas y la intensidad no mide población ni influencia.</p>
+      <p data-testid="provisional-pointer">Para saber qué pueblos tienen presencia documentada, con su fuente, consultá la «Evidencia documentada» y los «Lugares indígenas documentados»: ninguna mancha se asocia a un pueblo.</p>
       <p className="sx-card__warn">Se difuminan hacia el contorno actual por composición gráfica; eso no significa que la presencia indígena terminara en las fronteras de hoy. Quedan fuera de la versión pública.</p>
     </div>
   );

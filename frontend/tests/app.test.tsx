@@ -78,21 +78,26 @@ describe('datos censales en el visor compartido', () => {
     expect(screen.getAllByTestId('excluded-units')[0]).toHaveTextContent(/Montecarlo/);
     expect(readCensusGeo(1947).features.some((f)=>f.properties!.nombre==='Montecarlo')).toBe(false);
   });
-  it('colorea exclusivamente atributos disponibles y actualiza la leyenda al cambiar de corte', async () => {
-    const user=userEvent.setup(); renderReal(); await ready();
-    await user.selectOptions(screen.getByLabelText('Atributo censal'),'flags');
-    expect(screen.getByTestId('census-layer')).toHaveAttribute('data-indicator','flags');
-    await details(); expect(screen.getByTestId('census-legend')).toHaveTextContent('Con advertencias');
-    await go('corte-1914'); await ready(454); expect(screen.getByTestId('census-layer')).toHaveAttribute('data-indicator','flags');
+  it('7T-D: el mapa no dibuja la malla censal: sin casilla ni selector de color, y las unidades siguen consultables por corte', async () => {
+    renderReal(); await ready();
+    expect(screen.queryByLabelText('Atributo censal')).toBeNull();
+    expect(screen.queryByLabelText('Mostrar divisiones estadísticas')).toBeNull();
+    // en reposo ninguna unidad tiene relleno ni trazo: las áreas siguen en el DOM solo como puntos de consulta
+    for (const el of shapes()) { const st = (el as SVGElement).style; expect(st.fill).toBe('transparent'); expect(st.stroke).toBe('none'); }
+    await details(); expect(screen.getByTestId('census-no-mesh')).toHaveTextContent(/no dibuja las divisiones internas/);
+    await go('corte-1914'); await ready(454);
     expect(screen.getByTestId('drawer')).toHaveTextContent(/1914/);
   });
-  it('ocultar las divisiones mantiene la fecha, las fuentes y la referencia actual independientes', async () => {
-    const user=userEvent.setup(); renderReal(); await ready();
-    await user.click(screen.getByLabelText('Mostrar divisiones estadísticas'));
-    expect(shapes()).toHaveLength(0); expect(location.hash).toBe('#p=corte-1869');
-    expect(screen.getByTestId('legend-census')).toHaveTextContent('ocultas');
-    await user.click(screen.getByLabelText('Mostrar divisiones estadísticas')); await ready();
+  it('7T-D: señalar una unidad la muestra solo mientras se la señala, y las fuentes y la referencia actual siguen independientes', async () => {
+    renderReal(); await ready();
+    const unit = shapes()[0] as SVGElement;
+    fireEvent.pointerMove(unit);
+    expect(unit.style.stroke).not.toBe('none');
+    fireEvent.pointerLeave(screen.getByTestId('census-layer'));
+    expect(unit.style.stroke).toBe('none');
+    expect(location.hash).toBe('#p=corte-1869');
     expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked','false');
+    expect(screen.getByTestId('legend-census')).toBeInTheDocument();
   });
   it('los límites actuales empiezan apagados y son independientes del censo', async () => {
     const user=userEvent.setup(); renderReal(); await ready(); const paths=[...shapes()].map((p)=>p.getAttribute('d'));

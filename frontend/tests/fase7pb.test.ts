@@ -127,7 +127,7 @@ describe('7P-B · las seis decisiones globales de 6I tienen propietario y hash',
 it('7P-B · Vite público e inspector reales en copia temporal sintética; adulteraciones bloqueadas y ledger real intacto', () => {
   const before = readFileSync(defaultPaths(ROOT).ledger); const tmp = mkdtempSync(join(tmpdir(), '7pb-public-'));
   try {
-    for (const name of ['src', 'scripts', 'public', 'index.html', 'vite.config.ts', 'package.json', 'tsconfig.json']) cpSync(join(ROOT, name), join(tmp, name), { recursive: true });
+    for (const name of ['src', 'scripts', 'public', 'index.html', 'vite.config.ts', 'territorialPreviewPlugin.ts', 'package.json', 'tsconfig.json']) cpSync(join(ROOT, name), join(tmp, name), { recursive: true });
     symlinkSync(join(ROOT, 'node_modules'), join(tmp, 'node_modules'), 'dir');
     const r = syntheticReview(DATA);
     for (const [path, bytes] of r.bytes) writeFileSync(join(tmp, 'public/data', path), bytes);

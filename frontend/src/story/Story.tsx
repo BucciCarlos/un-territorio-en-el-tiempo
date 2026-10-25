@@ -137,8 +137,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     navigate(key ? focusEntry(scene, key) : entries.find((e) => e.kind === 'scene' && e.sceneId === scene.id) ?? null);
   }, [scene, entries, navigate]);
   const [guided, setGuided] = useState(true);
-  const [indicator, setIndicator] = useState<CensusIndicator>('division');
-  const [censusVisible, setCensusVisible] = useState(true);
+  const indicator: CensusIndicator = 'division';
   const [unitFocus, setUnitFocus] = useState<{ id: string | null; nonce: number } | null>(null);
   const focusNonce = useRef(0);
   const [fichaKey, setFichaKey] = useState<string | null>(null);
@@ -188,11 +187,20 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   /* ── Lugares indígenas documentados (7B-2) ──
      La capa se activa por el período verificado de cada lugar (o al explorar); nunca dibuja áreas. «Localizar» desplaza la cámara con el mismo vuelo que cualquier encuadre
      y «Volver al encuadre anterior» devuelve la escena a su encuadre. */
-  const [indLayer, setIndLayer] = useState(true);
-  const [indExplore, setIndExplore] = useState(false);
-  const [indBadges, setIndBadges] = useState(false);
-  const [indSelected, setIndSelected] = useState<string | null>(null);
-  const [indFocus, setIndFocus] = useState<ReturnType<typeof frameForSites> | null>(null);
+  /* 7T-D: la herramienta de lugares es EXCLUSIVA de «Antes» (capítulo 1). Entra apagada, se reinicia al entrar y al salir por cualquier vía (cronología, enlace,
+     historial, botones de escena) y no se arrastra a otras épocas. Los valores efectivos se derivan de `inAntes` para que no haya un cuadro con marcadores fuera de lugar. */
+  const inAntes = !censusEntry && scene?.chapterId === 'cap-1';
+  const [indLayerSel, setIndLayer] = useState(false);
+  const [indExploreSel, setIndExplore] = useState(false);
+  const [indBadgesSel, setIndBadges] = useState(false);
+  const [indSelectedSel, setIndSelected] = useState<string | null>(null);
+  const [indFocusSel, setIndFocus] = useState<ReturnType<typeof frameForSites> | null>(null);
+  const indLayer = inAntes && indLayerSel;
+  const indExplore = inAntes && indExploreSel;
+  const indBadges = inAntes && indBadgesSel;
+  const indSelected = inAntes ? indSelectedSel : null;
+  const indFocus = inAntes ? indFocusSel : null;
+  useEffect(() => { setIndLayer(false); setIndExplore(false); setIndBadges(false); setIndSelected(null); setIndFocus(null); }, [inAntes]);
   const hasIndigenous = useMemo(() => indigenousPlaces(data.places).length > 0, [data.places]);
   const sceneSites = useMemo(() => sitesForScene(data.places, censusEntry ? null : scene), [data.places, scene, censusEntry]);
   const siteMarkers = useMemo<SiteMarker[]>(() => {
@@ -217,7 +225,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   /* ── Geometría de REFERENCIA (única capa histórica-neutral que se dibuja) ── */
   const refLayer = useMemo(() => data.layers.find((l) => l.id === REFERENCE_LAYER_ID && l.geometry), [data.layers]);
   const selectedCut = data.census?.cortes.find((c) => c.layerId === censusEntry?.layerId) ?? null;
-  const censusLayer = censusVisible ? data.layers.find((l) => l.id === selectedCut?.layerId) : undefined;
+  const censusLayer = data.layers.find((l) => l.id === selectedCut?.layerId);
   const refLayers = useMemo(() => [...new Map([refLayer, censusLayer].filter((l): l is NonNullable<typeof l> => !!l).map((l) => [l.id, l])).values()], [refLayer, censusLayer]);
   const { geometries, retry } = useLayerGeometries(dataBase, refLayers, data, fetchImpl);
   const g = refLayer ? geometries[refLayer.id] : undefined;
@@ -232,7 +240,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     if (focus) setUnitFocus({ id, nonce: ++focusNonce.current });
   }, []);
   const censusView: CensusMapView | undefined = selectedCut ? {
-    hidden: !censusVisible, layerId: selectedCut.layerId, fc: censusFC, status: !censusVisible ? 'ready' : censusGeometry?.status ?? 'loading',
+    layerId: selectedCut.layerId, fc: censusFC, status: censusGeometry?.status ?? 'loading',
     error: censusGeometry?.status === 'error' ? censusGeometry.message : undefined,
     selectedId: temporal.selectedUnitId, indicator, focusRequest: unitFocus,
     onSelect: (id) => selectUnit(id), onOpen: () => { setDrawer(true); setTab('censo'); }, onRetry: () => retry(selectedCut.layerId),
@@ -256,7 +264,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // La cámara sigue al acontecimiento en foco si tiene destino 6I; si no, se queda donde está la escena.
   const eventFrame = focusEvent?.frame ?? null;
   // En pantallas angostas el chip solo aparece cuando la escena tiene un lugar con punto (o se está explorando): así las escenas sin lugares, como la secuencia del Barco, conservan su encuadre y sus fichas.
-  const showSites = hasIndigenous && !censusEntry && !!data.places && (wide || sceneSites.active.length > 0 || indExplore || !!indSelected || !!indFocus);
+  const showSites = hasIndigenous && inAntes && !!data.places;
   const sitesDock = showSites && data.places ? (
     <SitesDock
       pkg={data.places}
@@ -264,7 +272,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       layerOn={indLayer}
       onLayer={(on) => { setIndLayer(on); if (!on) { setIndExplore(false); setIndSelected(null); setIndFocus(null); } }}
       explore={indExplore}
-      onExplore={setIndExplore}
+      onExplore={(on) => { setIndExplore(on); if (on) setIndLayer(true); }}
       selectedId={indSelected}
       onSelect={selectSite}
       localized={!!indFocus && indFocus.pointId === indSelected}
@@ -489,7 +497,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           obstacles={obstacles}
           geoBase={geoBase}
           placeLayer={placeLayer}
-          sites={hasIndigenous && !censusEntry ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
+          sites={hasIndigenous && inAntes ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
         />
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
@@ -509,10 +517,6 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           </button>
           {!wide && championsSwitch}
           <BibliographyAccess />
-          <button type="button" className="sx-btn sx-btn--ghost sx-top__census" onClick={onOpenCensos} data-testid="census-switch">
-            <span className="sx-long">Explorar divisiones censales</span>
-            <span className="sx-short">Censos</span>
-          </button>
         </header>
 
         {cover ? (
@@ -527,7 +531,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             onCensos={onOpenCensos}
           />
         ) : selectedCut ? (
-          <CensusHud ref={hudRef} cut={selectedCut} indicator={indicator} onIndicator={setIndicator} visible={censusVisible} onVisible={(visible) => { setCensusVisible(visible); dispatch({ type: 'unit', id: null }); }} count={unitRows.length}
+          <CensusHud ref={hudRef} cut={selectedCut} count={unitRows.length}
             first={activeIndex === 0} last={activeIndex === total - 1} onPrev={prev} onNext={next} onOpen={() => { setTab('censo'); setDrawer(true); }}
             onViewAll={() => setUnitFocus({ id: null, nonce: ++focusNonce.current })} />
         ) : scene ? (
@@ -588,7 +592,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             <TerritorialLegend drawings={territory.drawings} />
             {territory.error && <p role="status">{territory.error}</p>}
             {!territory.drawings.length && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
-            {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{censusFC ? selectedCut.etiquetaCorta : censusVisible ? 'Sin divisiones cargadas' : 'Divisiones censales ocultas'}</p>}
+            {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
           </div>
           <button type="button" className="sx-legend__more" aria-expanded={legendOpen} aria-controls="sx-legend-rows" onClick={() => setLegendOpen((o) => !o)} data-testid="legend-toggle">{legendOpen ? 'Menos' : 'Leyenda completa'}</button>
         </div>
@@ -626,7 +630,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         </p>
 
         {selectedCut && activeTab !== 'campeones' ? <CensusPanel ref={drawerRef} open={drawer} data={data} cut={selectedCut} view={censusView!}
-          rows={unitRows} onSelect={selectUnit} indicator={indicator} onIndicator={setIndicator} onClose={() => setDrawer(false)} onCultural={championsOn ? () => setTab('campeones') : undefined} /> : drawerScene && <Drawer
+          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} onCultural={championsOn ? () => setTab('campeones') : undefined} /> : drawerScene && <Drawer
           ref={drawerRef}
           open={drawer}
           data={data}

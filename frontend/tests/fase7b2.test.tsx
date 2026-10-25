@@ -376,7 +376,8 @@ describe('7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y
     expect(within(screen.getByTestId('sites-explore-list')).getAllByRole('button')).toHaveLength(8);
     expect(screen.getByTestId('sites-layer-switch')).toBeChecked();
     await user.click(screen.getByTestId('sites-layer-switch'));
-    expect(screen.getByTestId('sites-explore-switch')).toBeDisabled();
+    // 7T-D: ambos interruptores son independientes dentro de «Antes»; apagar la capa apaga también la exploración
+    expect(screen.getByTestId('sites-explore-switch')).not.toBeChecked();
     expect(container.querySelectorAll('.sx-site')).toHaveLength(0);
   });
 
@@ -438,6 +439,10 @@ describe('7B-2 · la capa vive en el MISMO mapa: chip, panel, ficha, localizar y
     await user.click(screen.getByTestId('site-item-lugar-ind-quilmes-comunidad'));
     expect(screen.queryByTestId('site-localize')).toBeNull();
     expect(screen.getByTestId('site-card')).not.toHaveTextContent(/-26\.34|-66\.01/);
+    // 7T-D: «Antes» entra con la capa apagada; al encenderla aparece el único lugar con período verificado
+    expect(container.querySelectorAll('.sx-site')).toHaveLength(0);
+    await user.click(screen.getByTestId('site-list'));
+    await user.click(screen.getByTestId('sites-layer-switch'));
     expect(container.querySelectorAll('.sx-site')).toHaveLength(1);
   });
 
@@ -585,7 +590,8 @@ describe('7B-2 · regresiones: Barco, censos, Malvinas y Campeones', () => {
     await waitReady(container);
     expect(container.querySelector('.sx-malvinas-label')!.textContent).toBe('Islas Malvinas');
     expect(container.querySelectorAll('.sx-site, .sx-sitecluster')).toHaveLength(0);
-    expect(screen.getByTestId('sites-empty')).toBeInTheDocument();
+    // 7T-D: la herramienta de lugares es exclusiva de «Antes»: fuera de él no hay chip ni panel
+    expect(screen.queryByTestId('sites-dock')).toBeNull();
   });
 
   it('un corte censal conserva su mapa y no ofrece la capa de lugares', async () => {

@@ -252,7 +252,8 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         <button type="button" className="sx-btn sx-btn--quiet" onClick={onToggleDrawer} aria-expanded={drawerOpen} aria-controls="sx-drawer" data-testid="open-context">
           {drawerOpen ? 'Cerrar contexto' : (<><span className="sx-long">Fuentes y reservas</span><span className="sx-short">Contexto</span></>)}
         </button>
-        {review && scene.badge && <p className="sx-hud__badge" data-testid="hud-badge"><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction?.grupo === 'B' ? 'Pendiente · no aprobada' : scene.correction?.grupo === 'C' ? 'Excluida · no aprobada' : 'En revisión · no aprobada'}</span></p>}
+        {/* 7T-D: la declaración general («Vista local de revisión · contenido provisional») ya está en la barra superior y en la portada; aquí solo se repite un estado ESPECÍFICO (borrador pendiente o excluida). */}
+        {review && scene.badge && (scene.correction?.grupo === 'B' || scene.correction?.grupo === 'C') && <p className="sx-hud__badge" data-testid="hud-badge"><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction?.grupo === 'B' ? 'Pendiente · no aprobada' : scene.correction?.grupo === 'C' ? 'Excluida · no aprobada' : 'En revisión · no aprobada'}</span></p>}
       </div>
     </section>
   );

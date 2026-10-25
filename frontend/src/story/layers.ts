@@ -13,6 +13,7 @@
  */
 import type { AreaGroup, AreaState, NarrativeAreasPackage } from '../domain/narrativeAreas';
 import type { Scene } from './scenes';
+import { eventIconFor, type EventIconKind } from './EventIcons';
 
 export interface AreasView {
   /** La escena tiene régimen de presencia indígena (si no, el interruptor no se ofrece). */
@@ -45,6 +46,8 @@ export interface Settlement {
   /** `scene`: la nombra un acontecimiento de ESTA escena; `earlier`: viene de escenas anteriores del recorrido. */
   kind: 'scene' | 'earlier';
   clase: string;
+  /** Símbolo del piloto de iconografía (solo acontecimientos de la escena en curso con tipo verificable). */
+  icon: EventIconKind | null;
 }
 
 const FOUNDATION_CHAPTER = 'cap-2';
@@ -73,6 +76,7 @@ export function settlementsFor(scenes: Scene[], index: number): Settlement[] {
         year: withYear && /^\d{4}$/.test(e.year) ? e.year : (prev?.year ?? null),
         kind,
         clase: f.clase,
+        icon: kind === 'scene' ? eventIconFor(e.record.history?.kind, f.clase) : null,
       });
     }
   };
