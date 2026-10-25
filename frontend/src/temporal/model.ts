@@ -148,6 +148,17 @@ export interface TemporalCatalog {
   geometries: GeometryRecord[];
   layers: LayerDefinition[];
 }
+
+/** Cortes elegidos documentalmente, nunca inferidos del título de una capa. Solo revisión local. */
+export interface TerritorialSnapshot {
+  id: string;
+  /** Una serie reemplaza su propio corte; control y jurisdicción pueden usar series independientes. */
+  seriesId: string;
+  cartographicDate: TemporalDate;
+  layerIds: string[];
+  allowEarlierReference: boolean;
+  limitations: string[];
+}
 export type TimelineEntry = {
   id: string;
   title: string;

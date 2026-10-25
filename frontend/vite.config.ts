@@ -1,6 +1,7 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { territorialPreviewPlugin } from './territorialPreviewPlugin';
 
 /**
  * Dos compilaciones con propósitos distintos (Fase 6P):
@@ -9,18 +10,19 @@ import react from '@vitejs/plugin-react';
  *    primero verifica las aprobaciones del autor y arma una carpeta con SOLO lo aprobado (PUBLIC_STAGING). Lanzarla a mano, sin esa
  *    carpeta, falla a propósito: de lo contrario copiaría `public/` (el contenido de revisión) a un bundle «público».
  */
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   const isPublic = mode === 'public';
   const staging = process.env.PUBLIC_STAGING;
   if (isPublic && !staging) {
     throw new Error('La compilación pública solo se genera con «npm run build:public»: verifica las aprobaciones del autor y arma el paquete con lo aprobado. No se admite «vite build --mode public» directo.');
   }
+  const preview = command === 'serve' && !isPublic ? territorialPreviewPlugin(__dirname, process.env.TERRITORIAL_PREVIEW_FILE) : null;
   return {
     // base relativa: la publicación estática puede vivir en cualquier subruta.
     base: './',
-    plugins: [react()],
+    plugins: [react(), ...(preview ? [preview] : [])],
     publicDir: isPublic ? staging! : 'public',
-    define: { __BUILD_MODE__: JSON.stringify(isPublic ? 'public' : 'review') },
+    define: { __BUILD_MODE__: JSON.stringify(isPublic ? 'public' : 'review'), __TERRITORIAL_PREVIEW__: JSON.stringify(!!preview) },
     build: { sourcemap: false, target: 'es2020', outDir: isPublic ? (process.env.PUBLIC_OUT ?? 'dist-public') : 'dist', emptyOutDir: true },
     test: {
       environment: 'jsdom',

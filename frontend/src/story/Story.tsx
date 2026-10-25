@@ -30,6 +30,9 @@ import { BibliographyProvider, BibliographyAccess } from '../bibliography/Biblio
 import type { Insets } from './camera';
 import { validateGeoBase, type GeoBase } from '../domain/geoBase';
 import { placeForScene, placeGlyphs, placeTags } from '../domain/places';
+import { useTerritory } from '../temporal/useTerritory';
+import type { TerritorialProvider } from '../temporal/territory';
+import { TerritorialLegend } from '../map/TerritorialLayer';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
 const PROVINCES_FILE = 'geo/referencia/limites-provinciales-actuales.json';
@@ -39,6 +42,8 @@ interface Props {
   data: AtlasData;
   dataBase: string;
   fetchImpl?: FetchLike;
+  /** Proveedor local; nunca agrega datos al paquete publicable. */
+  territorialProvider?: TerritorialProvider;
 }
 
 const sameInsets = (a: Insets, b: Insets) => a.top === b.top && a.right === b.right && a.bottom === b.bottom && a.left === b.left;
@@ -87,7 +92,7 @@ function useGeoBase(dataBase: string, fetchImpl?: FetchLike, file: string | null
  * Experiencia inmersiva (Fases 6A y 6H): el mapa ocupa la escena y las escenas de 6G son el eje de navegación.
  * Escena −1 = portada. El recorrido es GUIADO (se avanza a mano, escena por escena); no hay reproducción automática.
  */
-export function Story({ data, dataBase, fetchImpl }: Props) {
+export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props) {
   const ed = data.editorial;
   const narrative = data.narrative;
   const reduced = useReducedMotion();
@@ -155,6 +160,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
   // Vista local de revisión (contenido provisional con sus rótulos) o compilación pública (solo lo aprobado, sin la maquinaria de revisión)
   const buildKind = data.manifest.build ?? 'review';
   const review = buildKind === 'review';
+  const territory = useTerritory(selection, temporal.revision, review, territorialProvider);
   const provincesFile = data.manifest.files.provincialReference ?? (review ? PROVINCES_FILE : null);
   const provinces = useProvinceReference(dataBase, fetchImpl, provincesFile);
   // Base física: en la vista de revisión se pide siempre; en la compilación pública solo si el autor aprobó el componente (el manifiesto la declara).
@@ -456,6 +462,7 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
+          territory={territory.drawings}
           census={censusView}
           freeExploration={!guided}
           onToggleGuided={() => setGuided((value) => !value)}
@@ -578,7 +585,9 @@ export function Story({ data, dataBase, fetchImpl }: Props) {
             {showProvinces && provinces && (
               <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
             )}
-            {!selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            <TerritorialLegend drawings={territory.drawings} />
+            {territory.error && <p role="status">{territory.error}</p>}
+            {!territory.drawings.length && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{censusFC ? selectedCut.etiquetaCorta : censusVisible ? 'Sin divisiones cargadas' : 'Divisiones censales ocultas'}</p>}
           </div>
           <button type="button" className="sx-legend__more" aria-expanded={legendOpen} aria-controls="sx-legend-rows" onClick={() => setLegendOpen((o) => !o)} data-testid="legend-toggle">{legendOpen ? 'Menos' : 'Leyenda completa'}</button>

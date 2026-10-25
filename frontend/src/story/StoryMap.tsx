@@ -4,6 +4,7 @@ import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } f
 import { geoPath } from 'd3-geo';
 import type { Feature } from 'geojson';
 import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
+import { TerritorialLayer, type TerritorialDrawing } from '../map/TerritorialLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
 import { RIVER_TIERS, type GeoBase } from '../domain/geoBase';
@@ -32,6 +33,7 @@ export interface ProvinceReference {
 export type CameraState = 'idle' | 'flying' | 'framed' | 'free';
 
 export interface StoryMapProps {
+  territory?: TerritorialDrawing[];
   census?: CensusMapView;
   freeExploration?: boolean;
   onToggleGuided?: () => void;
@@ -617,6 +619,8 @@ export function StoryMap(props: StoryMapProps) {
                 en trazo fino y tenue. Ninguna línea de este grupo es una frontera política de la época. */}
             {census?.fc && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
             {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
+            {/* Política de época independiente del censo: siempre encima de sus subdivisiones. */}
+            {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} />}
           </g>
 
           <g className="sx-seas" aria-hidden="true" style={{ opacity: seaOpacity }}>
