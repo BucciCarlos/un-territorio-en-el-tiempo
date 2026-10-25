@@ -1,5 +1,7 @@
 # Licencias y procedencia — Fase 5B
 
+Esta documentación describe el candidato **5B.1 de `data/`** y su expediente de origen. La aplicación conserva el procesamiento **3B**, identificado por hashes en [7P-E](../research/fase-7p-e/INFORME-TRAZABILIDAD-CENSAL.md): las transformaciones y métricas de 5B.1 no deben atribuirse al paquete servido. La distinción no cambia la licencia declarada ni resuelve las reservas de derechos de este documento.
+
 ## Alcance demostrado
 
 La [ficha del depósito CONICET 11336/149867](https://datosdeinvestigacion.conicet.gov.ar/handle/11336/149867?show=full) declara **CC BY 2.5 Argentina**, con [texto legal](https://creativecommons.org/licenses/by/2.5/ar/legalcode). La respuesta HTTP preservada por 4B identifica la versión **2026 v2**; el índice web todavía muestra metadatos anteriores. Se trabaja con el ZIP fijado por SHA-256 `5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594`, de 155.302.403 bytes, y sus **62 archivos seleccionados** (diez bases SHP/SHX/DBF/PRJ/CPG/XML y dos notas). Sus hashes están en `original/MANIFEST.json`; no se han modificado ni reextraído en 5B.

@@ -19,8 +19,7 @@ npm test            # Vitest (contratos, integridad de datos, estado, interacci�
 npm run build       # typecheck + build estático en dist/
 npm run verify      # typecheck + test + build
 npm run preview     # sirve dist/
-npm run sync        # sincroniza public/data desde ../data (paquete 3B); idempotente
-npm run sync:check  # falla si public/data difiere de lo que generaría la sincronización
+ATLAS_DATA_DIR="$PWD/../data/derived/fase5b/baseline-3b" npm run sync:check # verifica el paquete 3B activo sin escribir
 npm run inspect:dist  # inspecciona dist/: solo contenido autorizado, hashes y conteos
 npm run serve:dist  # sirve dist/ con gzip en :4173 (para medir como un hosting real)
 npm run e2e         # regresión de la Fase 4A en Chrome real (requiere serve:dist; ver «Verificación en navegador»)
@@ -57,7 +56,7 @@ React 18 · TypeScript · Vite · D3 (`d3-geo`, `d3-zoom`, `d3-selection`, solo 
 
 ```
 content/                narrativa 3A (períodos, ranuras de capas, fuentes, manifiesto): entrada de la sincronización
-scripts/sync-data.mjs  sincronización reproducible ../data → public/data (verifica hashes y conteos)
+scripts/sync-data.mjs  sincronizador con ATLAS_DATA_DIR; baseline-3b reproduce los censos activos
 scripts/inspect-dist.mjs · serve-dist.mjs · e2e-browser.mjs · e2e-fase5a.mjs · e2e-fase6a.mjs
 public/data/           datos estáticos publicados (GENERADOS por sync, salvo events.json y regions.json)
   manifest.json        declaración de completitud + índice de archivos
@@ -146,19 +145,20 @@ La **referencia geográfica contemporánea** es una capa propia, apagada por def
 
 ## Datos de los cortes censales (Fase 4A)
 
-Origen: paquete `../data` (Fase 3B): `layers/{año}.geojson`, `layers.json`, `periods.json`, `sources.json`, `viewer-metadata.json`, `integrity.json`. **Solo se leen esos archivos** (lista cerrada en `scripts/sync-data.mjs`); nunca se modifica `../data`.
+Origen activo comprobado: `../data/derived/fase5b/baseline-3b` (procesamiento 3B): `layers/{año}.geojson`, `layers.json`, `periods.json`, `sources.json`, `viewer-metadata.json`, `integrity.json`. La lista cerrada está en `scripts/sync-data.mjs`; sus entradas se leen sin modificarlas. El directorio `../data` contiene 5B.1 y no es la copia que reproduce los archivos servidos. Ver [trazabilidad 7P-E](../research/fase-7p-e/INFORME-TRAZABILIDAD-CENSAL.md).
 
 ```bash
-npm run sync          # verifica sha256, tamaños y conteos contra integrity.json / viewer-metadata.json,
-                      # copia los GeoJSON del paquete sin reescribirlos y regenera periods/layers/sources/manifest
-npm run sync:check    # lo mismo sin escribir; falla ante cualquier diferencia
+ATLAS_DATA_DIR="$PWD/../data/derived/fase5b/baseline-3b" npm run sync:check
+# Desde frontend/: verifica hashes, tamaños, conteos y salidas generadas; no escribe.
 ```
+
+El valor predeterminado del sincronizador sigue siendo `../data`; su comprobación falla con el paquete actual. No ejecutar `npm run sync` en modo escritura ni usarlo para migrar a 5B.1 sin una tarea autorizada de integración. La comprobación contra baseline acredita reproducibilidad técnica, no derechos ni aprobación editorial.
 
 **Estado de las capas publicadas (comprobado con hashes y conteos):**
 
 - `public/data/geo/censos/*.geojson` **no son copias de `../data/layers/`**. Coinciden con el paquete 3B registrado en `census/integrity.json`. Por ejemplo, 1869: 699 502 bytes, SHA-256 `0a2ac3ca…`, 124 272 vértices.
 - `../data/layers/` contiene el candidato 5B.1 (1869: 3 362 932 bytes, SHA-256 `89bca263…`, 551 372 vértices). `data/FASE5B.md` indica que todavía no debe sincronizarse.
-- El 3B aplicó simplificación topológica con mapshaper a 500 m (`data/FASE3B.md`). La diferencia de vértices es coherente con eso, aunque no se midió la causa exacta.
+- Los diez GeoJSON y dos metadatos son copias exactas del baseline 3B preservado; las fusiones y SYNC se reproducen con el comando anterior. El script 3B archivado documenta snap, Visvalingam a 500 m, restauraciones/recortes, reparaciones y cuatro decimales. Las garantías de simplificación adaptativa y seis decimales de 5B.1 no corresponden a esta salida. Los hallazgos 4B sobre unidades pequeñas siguen pendientes de decisión editorial para el procesamiento servido.
 - `npm run sync:check` falla hoy al validar el paquete `../data`: `sources.json` contiene un marcador de material restringido y las capas tienen una categoría de origen no esperada. Es un fallo preexistente; no se corrigió en esta revisión.
 
 Transformaciones (registradas en `public/data/census/SYNC.json`): la categoría de las capas pasa de `administrative_jurisdiction` a `census_division_reconstruction`; los períodos se fusionan por `id` con la narrativa 3A (`content/*.base.json`); `conicet-deptos-censales` pasa de «candidata» a «incorporada». `validation`/`dataStatus` se conservan (`in_review` / `pending_validation`); el script **rechaza** un paquete que llegue marcado «validado».
