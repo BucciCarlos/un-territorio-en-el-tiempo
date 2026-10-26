@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "note": "Generado por scripts/sync-data.mjs. No editar a mano.",
   "sourcePackage": {
-    "dir": "../data",
+    "dir": "../data/derived/fase5b/baseline-3b",
     "generatedOn": "2026-10-14",
     "integritySha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12",
     "originalZipSha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594"
@@ -155,23 +155,37 @@
     "periods.json": {
       "source": "periods.json",
       "sha256": "a6fa9a6e6397c1fd7293ab866c55c8d091b987e046697d7cb5db9c83b87539d8",
-      "base": "content/periods.base.json"
+      "base": "content/periods.base.json",
+      "baseSha256": "859e302b0184a1d5c9d12fcd48111e1c0028b02ef4fd88af5d95d4f7c129f88e",
+      "summaries": {
+        "path": "content/censos-resumenes.base.json",
+        "sha256": "ae558573cd3a36128041ba5363e86b96d62cfc8363cf797c17c2ed05678fa85f"
+      }
     },
     "layers.json": {
       "source": "layers.json",
       "sha256": "2e33c93b4d1241681d1b4b519afc405e91fbc502378826921b2e7bec00f0533c",
-      "base": "content/layers.base.json"
+      "base": "content/layers.base.json",
+      "baseSha256": "349d98e93b510e071e895c7f40fa4a056148013eded0a6586c1728c623a99b68"
     },
     "sources.json": {
       "source": "sources.json",
       "sha256": "6ef54dc4a4a6ac154bef8239a534aadb978d5b7be89679b174e11cc5360635ef",
-      "base": "content/sources.base.json"
+      "base": "content/sources.base.json",
+      "baseSha256": "129ff79b875b9ae02c7f3260a32f6f1aa7f8ca4b229d8c5d73761e7d173f4955"
     }
+  },
+  "documentaryEvidence": {
+    "path": "content/censos-expediente-e7p2b.json",
+    "sha256": "4ebd8c16a31eaa4d803dfe00f5ee3fc4409c1534f5727c704e8de2bf80ab1942"
   },
   "transformations": [
     "layers.json: category «administrative_jurisdiction» → «census_division_reconstruction» en las 10 capas censales (el resto de los campos, sin cambios)",
     "periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [census_division_reconstruction, …categorías de 3A]",
     "sources.json: la fuente conicet-deptos-censales (verbatim del paquete) pasa de candidata a incorporada; se retira de candidateSourceIds",
+    "periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad",
+    "periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva",
+    "layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras",
     "Los GeoJSON no se reescriben: copia byte a byte verificada con sha256",
     "validation / dataStatus se conservan como en el origen: in_review / pending_validation (no se eleva ninguno)"
   ],
@@ -182,7 +196,7 @@
     "IPUMS",
     "INDEC 2022",
     "capas ANIDA",
-    "research/cartografia-abierta/**"
+    "Investigación cartográfica interna (no distribuida)"
   ],
   "totals": {
     "geojsonFiles": 10,

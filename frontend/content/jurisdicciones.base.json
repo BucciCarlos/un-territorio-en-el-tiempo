@@ -1,0 +1,5677 @@
+{
+ "schemaVersion": 1,
+ "titulo": "Atribución administrativa por corte censal (tabla de equivalencias)",
+ "leyenda": "Atribución administrativa sobre geometría censal retrospectiva, dentro del contorno actual. No es frontera política de la época ni control efectivo.",
+ "categorias": {
+  "provincia": {
+   "etiqueta": "Provincia",
+   "definicion": "Entidad con existencia legal como provincia al corte."
+  },
+  "territorio_nacional": {
+   "etiqueta": "Territorio nacional",
+   "definicion": "Jurisdicción federal sin autonomía provincial, creada o reconocida por norma."
+  },
+  "jurisdiccion_especial": {
+   "etiqueta": "Jurisdicción especial",
+   "definicion": "Capital Federal u otra jurisdicción con régimen propio (por ejemplo, una zona militar)."
+  },
+  "territorio_reclamado": {
+   "etiqueta": "Espacio reclamado o sin organización",
+   "definicion": "Espacio atribuido o reclamado por el Estado argentino sin organización como provincia ni como territorio. No indica control efectivo."
+  },
+  "referencia_estadistica": {
+   "etiqueta": "Referencia estadística",
+   "definicion": "Unidad censal sin atribución jurisdiccional comprobable."
+  }
+ },
+ "certezas": {
+  "alta": "Un documento oficial leído lo establece o lo acredita directamente en esa fecha.",
+  "media": "Evidencia oficial parcial o indirecta: una ficha sin articulado, un documento de otro momento o un listado que no nombra a la jurisdicción.",
+  "baja": "Sin documento oficial comprobado que lo establezca en esa fecha: inferencia, reclamo o fuente citada sin comprobar.",
+  "sin_dato": "No se atribuye."
+ },
+ "tiposEvidencia": {
+  "norma_verificada": "Documento oficial con texto leído (norma o volumen del censo).",
+  "norma_verificada_ficha": "Documento oficial del que solo se leyó la ficha, sin articulado.",
+  "norma_no_verificada": "Norma citada sin comprobar en fuente oficial.",
+  "inferencia": "Clasificación inferida por el proyecto.",
+  "reclamo": "Atribución como espacio reclamado, sin norma de la época.",
+  "estadistica": "Referencia estadística, sin atribución."
+ },
+ "relaciones": {
+  "constitutiva": "La norma establece el estatus y es anterior al censo.",
+  "marco": "Marco general anterior que no establece por sí solo el estatus.",
+  "posterior": "Norma posterior al censo: contexto, no fundamento.",
+  "acredita": "El documento del propio censo (o una nota institucional sobre él) registra el estatus o la existencia en ese corte."
+ },
+ "limitaciones": {
+  "inferencia-1869": "Ninguna norma de 1869 clasifica este espacio: la clasificación es una inferencia del proyecto a partir de normas posteriores y de la falta de organización estatal.",
+  "reclamo-no-es-control": "Se registra como espacio reclamado o atribuido por el Estado argentino; no indica administración ni control efectivo.",
+  "malvinas-administracion-britanica": "El Reino Unido administra las islas desde 1833; la Argentina reclama la soberanía.",
+  "ciudad-1869": "La ciudad de Buenos Aires forma parte de la provincia de Buenos Aires hasta su federalización en 1880 (Ley 1029): no se representa una jurisdicción especial anterior.",
+  "puna-1895": "La unidad abarca la Puna de Atacama, cuya delimitación estaba en disputa y se resolvió después (1899–1900, Ley 3906): no se atribuye a una sola jurisdicción.",
+  "chaco-limite-sur": "Parte del área hoy de Santiago del Estero figura en el Chaco en 1869; el cambio de límite no se atribuye a una norma comprobada.",
+  "zona-militar": "Sus límites se modificaron por otra norma (Decreto-ley 27.773/1944, no comprobada): las doce unidades censales pueden no coincidir con la zona legal. Su fecha de extinción no se verificó.",
+  "periodo-1955-1957": "Entre 1955 y 1957 hubo cambios transitorios (Ley 14.408, Decreto-ley 2191/1957) que ningún corte representa.",
+  "limites-por-paralelos": "La Ley 14.408 define a Chubut y Santa Cruz por paralelos (42° y 46°) sin nombrarlas.",
+  "ley-23775-art1": "El artículo 1 de la Ley 23.775 (límites e islas) fue observado por el Decreto 905/1990 y no se promulgó: la provincia está creada, pero sin delimitación legal promulgada.",
+  "tdf-1991-transicion": "Provincia recién creada: la fecha de asunción de sus autoridades no se verificó.",
+  "colonia-chubut": "Colonia galesa de 1865 dentro del espacio patagónico: sin estatus jurisdiccional propio comprobado.",
+  "limites-capital": "Los límites de la Capital se fijaron por una ley posterior (Ley 1585, 1884) no comprobada en fuente oficial.",
+  "martin-garcia": "La fuente la codifica con la Capital y la generalización de la base le quita parte de la superficie: sin norma comprobada para 1895, no se atribuye.",
+  "los-andes-candidatas": "Las unidades del Territorio de Los Andes son candidatas (reparto según un fascículo del IGN); sin validar.",
+  "constitucion-1853-texto": "El texto de la Constitución que se leyó es el de 1853; el reformado de 1860 no se pudo comprobar en fuente oficial.",
+  "censo-1869-no-abierto": "El volumen oficial del censo de 1869 no pudo abrirse: el número de provincias censadas (catorce) consta en una nota del Archivo General de la Nación, que no las nombra.",
+  "censo-1895-no-abierto": "No se pudo abrir el volumen oficial del censo de 1895: la condición de provincia se apoya en la Constitución de 1853 y en el listado del censo de 1947, que coinciden en las catorce.",
+  "agn-1869-control": "El Archivo General de la Nación informa que estas áreas no se censaron en 1869 porque «no estaban bajo el control del Estado Nacional». Se cita como evidencia; el mapa no representa control.",
+  "censo-1947-comodoro": "El censo de 1947 la tabula como «Territorio Nacional de Comodoro Rivadavia»; la norma citada la crea como zona militar con un gobernador militar.",
+  "censo-1960-exclusion": "El volumen del censo de 1960 distingue Capital Federal, provincias y el Territorio Nacional de la Tierra del Fuego, pero no rotula una por una a estas provincias."
+ },
+ "geometria": {
+  "tipo": "unidades_censales_retrospectivas",
+  "descripcion": "Las unidades de la base censal de Rodríguez (CEUR-CONICET) se agrupan por unión, sin vértices nuevos. Son reconstrucciones retrospectivas recortadas al contorno actual del país.",
+  "fronterasHistoricasAcreditadas": false,
+  "controlEfectivo": false,
+  "fuente": {
+   "id": "censos-rodriguez",
+   "cita": "Rodríguez, G. M. Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET, http://hdl.handle.net/11336/149867. Archivos del procesamiento local 3B; versión remota no verificada. Unidades agrupadas por el proyecto con una tabla de equivalencias (cambio declarado); sin geometría nueva.",
+   "license": {
+    "name": "CC BY 2.5 AR declarada en el registro; correspondencia con los archivos 3B y cadena de derechos de los insumos pendientes de decisión del autor",
+    "status": "pending",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/"
+   }
+  }
+ },
+ "invariantes": [
+  {
+   "tipo": "cortes_habilitados",
+   "cortes": [
+    "1869",
+    "1895",
+    "1947",
+    "1960",
+    "1991"
+   ],
+   "motivo": "Decisión del autor: 1914 queda condicionado a la validación de Los Andes."
+  },
+  {
+   "tipo": "categoria_prohibida",
+   "corte": "1869",
+   "categoria": "jurisdiccion_especial",
+   "motivo": "La federalización de Buenos Aires es de 1880 (Ley 1029)."
+  },
+  {
+   "tipo": "fila_sin_celdas_antes_de",
+   "fila": "ciudad-de-buenos-aires",
+   "anio": 1880
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1869",
+   "fila": "buenos-aires",
+   "categoria": "provincia"
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1947",
+   "fila": "chaco",
+   "categoria": "territorio_nacional"
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1947",
+   "fila": "zona-militar-comodoro-rivadavia",
+   "categoria": "jurisdiccion_especial"
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1960",
+   "fila": "chaco",
+   "categoria": "provincia"
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1960",
+   "fila": "tierra-del-fuego",
+   "categoria": "territorio_nacional"
+  },
+  {
+   "tipo": "categoria_esperada",
+   "corte": "1991",
+   "fila": "tierra-del-fuego",
+   "categoria": "provincia"
+  },
+  {
+   "tipo": "requiere_limitacion",
+   "corte": "1991",
+   "fila": "tierra-del-fuego",
+   "limitacion": "ley-23775-art1"
+  },
+  {
+   "tipo": "requiere_limitacion",
+   "corte": "1991",
+   "fila": "antartida-islas",
+   "limitacion": "ley-23775-art1"
+  },
+  {
+   "tipo": "requiere_limitacion",
+   "corte": "1960",
+   "fila": "tierra-del-fuego",
+   "limitacion": "periodo-1955-1957"
+  }
+ ],
+ "dimensiones": {
+  "existencia": "Si la jurisdicción existía como tal en esa fecha.",
+  "condicion": "Qué condición administrativa tenía (provincia, territorio nacional, jurisdicción especial, espacio reclamado).",
+  "limites": "Qué tan bien la geometría representa su extensión: siempre una reconstrucción retrospectiva dentro del contorno actual, nunca una frontera acreditada de la época.",
+  "control": "El control territorial efectivo no se evalúa ni se representa."
+ },
+ "normas": {
+  "ley-28-1862": {
+   "titulo": "Ley 28 (1862): los territorios fuera de los límites o posesión de las provincias son nacionales",
+   "tipo": "ley",
+   "fecha": "1862-10-13",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/norma-281019",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial (sanción 13-10-1862); el texto no pudo comprobarse."
+  },
+  "ley-215-1867": {
+   "titulo": "Ley 215 (1867): ocupación hasta las riberas de los ríos Negro y Neuquén",
+   "tipo": "ley",
+   "fecha": "1867-08-13",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/norma-281173",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial; el texto no pudo comprobarse."
+  },
+  "ley-576-1872": {
+   "titulo": "Ley 576 (1872): gobierno y administración del Territorio Nacional del Chaco",
+   "tipo": "ley",
+   "fecha": "1872-10-11",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-576-281520",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial; el texto no pudo comprobarse."
+  },
+  "ley-954-1878": {
+   "titulo": "Ley 954 (1878): Territorio Nacional de la Patagonia",
+   "tipo": "ley",
+   "fecha": "1878-10-09",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-954-283647",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial (sanción 09-10-1878); otras fuentes dan el 11-10-1878; el texto no pudo comprobarse."
+  },
+  "ley-1029-1880": {
+   "titulo": "Ley 1029 (1880): capitalización de la ciudad de Buenos Aires",
+   "tipo": "ley",
+   "fecha": "1880-09-20",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-1029-48865/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 8 condiciona la vigencia a la cesión por la Legislatura de Buenos Aires.",
+   "fechaDetalle": "Sancionada el 20-09-1880; promulgada el 21-09-1880."
+  },
+  "ley-1149-1881": {
+   "titulo": "Ley 1149 (1881): límites de Corrientes y Gobernación General en la parte de Misiones",
+   "tipo": "ley",
+   "fecha": "1881-12-20",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/norma-234919/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "La fecha del texto es 20-12-1881; otra fuente dice 22-12-1881."
+  },
+  "ley-1265-1882": {
+   "titulo": "Ley 1265 (1882): citada por el IGN para las gobernaciones de La Pampa y Patagonia",
+   "tipo": "ley",
+   "fecha": "1882-10-24",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-1265-283779",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "La ficha oficial titula la norma «Tierras fiscales»: no se pudo confirmar que cree las gobernaciones."
+  },
+  "ley-1532-1884": {
+   "titulo": "Ley 1532 (1884): organización y límites de los Territorios Nacionales",
+   "tipo": "ley",
+   "fecha": "1884-10-01",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-1532-48923",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial; el articulado no pudo comprobarse."
+  },
+  "ley-3906-1900": {
+   "titulo": "Ley 3906 (1900): denomina «Territorio de Los Andes»",
+   "tipo": "ley",
+   "fecha": "1900-01-09",
+   "url_oficial": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=285053",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial (Boletín Oficial 17-01-1900); el texto no pudo comprobarse. Denomina «Territorio de Los Andes» al incorporado por la delimitación del 24-03-1899."
+  },
+  "decreto-9375-1943": {
+   "titulo": "Decreto 9375/1943: divide el Territorio de Los Andes en tres fracciones",
+   "tipo": "decreto",
+   "fecha": "1943-09-21",
+   "fechaDetalle": "Fechado el 21-09-1943; publicado en el Boletín Oficial el 30-09-1943.",
+   "url_oficial": "https://www.boletinoficial.gob.ar/detalleAviso/primera/11131893/19430930",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 divide el territorio entre Jujuy (Susques), Salta (Pastos Grandes, San Antonio de los Cobres) y Catamarca (Antofagasta de la Sierra); su art. 3 deroga la Ley 3906. Texto leído en el Boletín Oficial (escaneado)."
+  },
+  "decreto-ley-13941-1944": {
+   "titulo": "Decreto-ley 13.941/1944: crea la Zona Militar de Comodoro Rivadavia",
+   "tipo": "decreto_ley",
+   "fecha": "1944-05-31",
+   "url_oficial": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=294925",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial (31-05-1944); el texto no pudo comprobarse. Lo modificó el Decreto-ley 27.773/1944."
+  },
+  "decreto-15035-1945": {
+   "titulo": "Decreto 15.035/1945: gobierno militar de la Zona de Comodoro Rivadavia",
+   "tipo": "decreto",
+   "fecha": "1945",
+   "url_oficial": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=295224",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Afirma que la zona se creó por Decreto 13.941/44 y que sus límites se modificaron por Decreto 27.773/44.",
+   "fechaDetalle": "La ficha oficial lo fecha el 12-07-1945; el texto copiado en la Ley 12.913 dice 26-06-1945."
+  },
+  "ley-14037-1951": {
+   "titulo": "Ley 14.037 (1951): Chaco y La Pampa pasan a ser provincias",
+   "tipo": "ley",
+   "fecha": "1951-07-20",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 2 les asigna los límites de los territorios."
+  },
+  "ley-14294-1953": {
+   "titulo": "Ley 14.294 (1953): Misiones pasa a ser provincia",
+   "tipo": "ley",
+   "fecha": "1953-12-10",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-14294-195561/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 declara provincia a Misiones.",
+   "fechaDetalle": "Sancionada el 10-12-1953; promulgada el 22-12-1953 (Decreto 24.976/53); Boletín Oficial n.º 17558 del 04-01-1954."
+  },
+  "ley-14408-1955": {
+   "titulo": "Ley 14.408 (1955): provincialización de los territorios nacionales",
+   "tipo": "ley",
+   "fecha": "1955-06-16",
+   "fechaDetalle": "Sancionada el 16-06-1955 (encabezado del texto y ficha oficial); la línea de firma del texto lleva fecha 15-06-1955; promulgada el 28-06-1955 (Decreto 9947/55); Boletín Oficial n.º 17930 del 30-06-1955.",
+   "url_oficial": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=197786",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Define a Chubut y Santa Cruz por paralelos (42° y 46°) sin nombrarlas."
+  },
+  "decreto-ley-2191-1957": {
+   "titulo": "Decreto-ley 2191/1957: restablece el Territorio Nacional de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+   "tipo": "decreto_ley",
+   "fecha": "1957-02-28",
+   "url_oficial": "https://servicios.infoleg.gob.ar/infolegInternet/verNorma.do?id=297138",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 restablece el Territorio Nacional; su art. 2 incluye las islas y el Sector Antártico.",
+   "fechaDetalle": "Fechado el 28-02-1957; Boletín Oficial n.º 18358 del 19-03-1957."
+  },
+  "ley-23775-1990": {
+   "titulo": "Ley 23.775 (1990): provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+   "tipo": "ley",
+   "fecha": "1990-04-26",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/ley-23775-176/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 (límites e islas) fue observado y no se promulgó."
+  },
+  "decreto-905-1990": {
+   "titulo": "Decreto 905/1990: promulga parcialmente la Ley 23.775 y observa su art. 1",
+   "tipo": "decreto",
+   "fecha": "1990-05-10",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/decreto-905-1990-3364/texto",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": null
+  },
+  "ley-19-1862": {
+   "titulo": "Ley 19 (1862): residencia de las autoridades nacionales en la ciudad de Buenos Aires («ley de compromiso»)",
+   "tipo": "ley",
+   "fecha": "1862-10-01",
+   "url_oficial": "https://www.argentina.gob.ar/normativa/nacional/norma-281012",
+   "leida": "ficha",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Se consultó la ficha oficial; el texto no pudo comprobarse. No hay norma entre 1862 y 1880 que dé jurisdicción federal a la ciudad."
+  },
+  "constitucion-1853": {
+   "titulo": "Constitución de la Nación Argentina (texto de 1853)",
+   "tipo": "constitucion",
+   "fecha": "1853-05-01",
+   "url_oficial": "https://www.infoleg.gob.ar/?page_id=3873",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 34 nombra a catorce provincias (y a la Capital) al fijar los diputados de la primera legislatura. Es el texto de 1853: el reformado de 1860 no se pudo comprobar en fuente oficial."
+  },
+  "agn-censo-1869": {
+   "titulo": "Archivo General de la Nación: «Los primeros dos censos nacionales argentinos se conservan en el Archivo General»",
+   "tipo": "nota_institucional",
+   "corte": "1869",
+   "fecha": "1869",
+   "fechaDetalle": "Nota institucional actual sobre el censo de 1869; no es el volumen del censo.",
+   "url_oficial": "https://www.argentina.gob.ar/noticias/los-primeros-dos-censos-nacionales-argentinos-se-conservan-en-el-archivo-general",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Dice que se censaron únicamente 14 provincias (sin nombrarlas) y que nueve áreas no estaban bajo el control del Estado Nacional."
+  },
+  "censo-1947-resultados-generales": {
+   "titulo": "Censo General de la Nación 1947: resultados generales de población (INDEC)",
+   "tipo": "censo",
+   "corte": "1947",
+   "fecha": "1947",
+   "fechaDetalle": "Volumen publicado por el INDEC; su Cuadro 1 separa la Capital Federal, las provincias y los territorios nacionales.",
+   "url_oficial": "https://biblioteca.indec.gob.ar/bases/minde/1c1947_5.pdf",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Texto reconocido por OCR, con tildes deformadas; las filas de las jurisdicciones son legibles."
+  },
+  "censo-1960-tomo-1": {
+   "titulo": "Censo Nacional de Población 1960, Tomo I: total del país (INDEC)",
+   "tipo": "censo",
+   "corte": "1960",
+   "fecha": "1960",
+   "fechaDetalle": "Volumen publicado por el INDEC; distingue Capital Federal, provincias y el Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur. Indica el 4-11-1960 como fecha del censo en Río Negro, Neuquén, Chubut, Santa Cruz y Tierra del Fuego.",
+   "url_oficial": "https://biblioteca.indec.gob.ar/bases/minde/1c1960_1.pdf",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Volumen escaneado, leído visualmente."
+  },
+  "censo-1991-localidades": {
+   "titulo": "Censo Nacional de Población y Vivienda 1991: localidades de 500 y más habitantes por provincias y partidos (INDEC)",
+   "tipo": "censo",
+   "corte": "1991",
+   "fecha": "1991",
+   "fechaDetalle": "Volumen publicado por el INDEC; encabeza cada una de las 23 provincias. Sobre Tierra del Fuego dice que es provincia por la Ley 23.775.",
+   "url_oficial": "https://biblioteca.indec.gob.ar/bases/minde/1c1991_5.pdf",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Volumen escaneado, leído visualmente."
+  },
+  "censo-1991-capital-federal": {
+   "titulo": "Censo Nacional de Población y Vivienda 1991: Capital Federal (INDEC)",
+   "tipo": "censo",
+   "corte": "1991",
+   "fecha": "1991",
+   "fechaDetalle": "Volumen publicado por el INDEC; la Capital Federal figura en un capítulo aparte de las provincias.",
+   "url_oficial": "https://biblioteca.indec.gob.ar/bases/minde/1c1991_2.pdf",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Volumen escaneado, leído visualmente."
+  },
+  "decreto-ley-27773-1944": {
+   "titulo": "Decreto-ley 27.773/1944: amplía la Zona Militar de Comodoro Rivadavia",
+   "tipo": "decreto_ley",
+   "fecha": "1944-10-10",
+   "fechaDetalle": "Fechado el 10-10-1944; Boletín Oficial n.º 15.022 del 17-10-1944.",
+   "url_oficial": "https://www.boletinoficial.gob.ar/detalleAviso/primera/7022510/19441017",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 amplía la zona creada por el Decreto 13.941/44 y modifica sus límites. Texto leído en el Boletín Oficial (escaneado)."
+  },
+  "decreto-11429-1955": {
+   "titulo": "Decreto 11.429/1955: denominación provisoria de las provincias creadas por la Ley 14.408",
+   "tipo": "decreto",
+   "fecha": "1955-07-20",
+   "fechaDetalle": "Fechado el 20-07-1955; Boletín Oficial n.º 17.949 del 27-07-1955.",
+   "url_oficial": "https://www.boletinoficial.gob.ar/detalleAviso/primera/10913895/19550727",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Las denomina provisoriamente Formosa, Neuquén, Río Negro, Chubut y Patagonia. No menciona ni disuelve la Zona Militar de Comodoro Rivadavia."
+  },
+  "decreto-ley-21178-1956": {
+   "titulo": "Decreto-ley 21.178/1956: sustituye el inciso c) del art. 1 de la Ley 14.408 y denomina Santa Cruz a esa provincia",
+   "tipo": "decreto_ley",
+   "fecha": "1956-11-22",
+   "fechaDetalle": "Fechado el 22-11-1956; Boletín Oficial n.º 18.285 del 29-11-1956. Vigencia: 1-01-1957 según el Boletín Oficial y 1-03-1957 según el texto actualizado de InfoLEG.",
+   "url_oficial": "https://www.boletinoficial.gob.ar/detalleAviso/primera/10912858/19561129",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 1 limita la provincia del inciso c) al norte por el paralelo 46° y al sur por el paralelo 52° hasta Punta Dúngenes; su art. 2 la denomina Santa Cruz, con capital provisional en Río Gallegos."
+  },
+  "constitucion-1994": {
+   "titulo": "Constitución de la Nación Argentina (reforma de 1994)",
+   "tipo": "constitucion",
+   "fecha": "1994-08-22",
+   "fechaDetalle": "Sancionada por la Convención el 22-08-1994; texto publicado en el Boletín Oficial el 23-08-1994; jura el 24-08-1994; Ley 24.430 (BO 10-01-1995) ordena una nueva publicación.",
+   "url_oficial": "https://www.boletinoficial.gob.ar/detalleAviso/primera/7144927/19940823",
+   "leida": "texto",
+   "fechaVerificacion": "2026-10-25",
+   "nota": "Su art. 129 establece para la Ciudad de Buenos Aires un régimen de gobierno autónomo. La Disposición Transitoria Decimosexta fija la vigencia «al día siguiente de su publicación», ambigua entre el 23-08-1994 y el 10-01-1995."
+  }
+ },
+ "filas": {
+  "ciudad-de-buenos-aires": {
+   "nombre": "Ciudad de Buenos Aires",
+   "tipo": "actual"
+  },
+  "buenos-aires": {
+   "nombre": "Buenos Aires",
+   "tipo": "actual"
+  },
+  "catamarca": {
+   "nombre": "Catamarca",
+   "tipo": "actual"
+  },
+  "chaco": {
+   "nombre": "Chaco",
+   "tipo": "actual"
+  },
+  "chubut": {
+   "nombre": "Chubut",
+   "tipo": "actual"
+  },
+  "cordoba": {
+   "nombre": "Córdoba",
+   "tipo": "actual"
+  },
+  "corrientes": {
+   "nombre": "Corrientes",
+   "tipo": "actual"
+  },
+  "entre-rios": {
+   "nombre": "Entre Ríos",
+   "tipo": "actual"
+  },
+  "formosa": {
+   "nombre": "Formosa",
+   "tipo": "actual"
+  },
+  "jujuy": {
+   "nombre": "Jujuy",
+   "tipo": "actual"
+  },
+  "la-pampa": {
+   "nombre": "La Pampa",
+   "tipo": "actual"
+  },
+  "la-rioja": {
+   "nombre": "La Rioja",
+   "tipo": "actual"
+  },
+  "mendoza": {
+   "nombre": "Mendoza",
+   "tipo": "actual"
+  },
+  "misiones": {
+   "nombre": "Misiones",
+   "tipo": "actual"
+  },
+  "neuquen": {
+   "nombre": "Neuquén",
+   "tipo": "actual"
+  },
+  "rio-negro": {
+   "nombre": "Río Negro",
+   "tipo": "actual"
+  },
+  "salta": {
+   "nombre": "Salta",
+   "tipo": "actual"
+  },
+  "san-juan": {
+   "nombre": "San Juan",
+   "tipo": "actual"
+  },
+  "san-luis": {
+   "nombre": "San Luis",
+   "tipo": "actual"
+  },
+  "santa-cruz": {
+   "nombre": "Santa Cruz",
+   "tipo": "actual"
+  },
+  "santa-fe": {
+   "nombre": "Santa Fe",
+   "tipo": "actual"
+  },
+  "santiago-del-estero": {
+   "nombre": "Santiago del Estero",
+   "tipo": "actual"
+  },
+  "tucuman": {
+   "nombre": "Tucumán",
+   "tipo": "actual"
+  },
+  "tierra-del-fuego": {
+   "nombre": "Tierra del Fuego",
+   "tipo": "actual"
+  },
+  "antartida-islas": {
+   "nombre": "Sector Antártico, Malvinas e islas del Atlántico Sur",
+   "tipo": "espacio_historico"
+  },
+  "patagonia": {
+   "nombre": "Patagonia (1869)",
+   "tipo": "espacio_historico"
+  },
+  "puna": {
+   "nombre": "Puna de Atacama (1895)",
+   "tipo": "espacio_historico"
+  },
+  "zona-militar-comodoro-rivadavia": {
+   "nombre": "Zona Militar de Comodoro Rivadavia",
+   "tipo": "espacio_historico"
+  },
+  "los-andes": {
+   "nombre": "Territorio de Los Andes",
+   "tipo": "espacio_historico"
+  },
+  "martin-garcia": {
+   "nombre": "Isla Martín García",
+   "tipo": "espacio_historico"
+  }
+ },
+ "cortes": {
+  "1869": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 0,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": true,
+   "censo": {
+    "desde": "1869-09-15",
+    "hasta": "1869-09-17",
+    "verificada": true,
+    "fuente": "https://sitioanterior.indec.gob.ar/historia.asp"
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1869-malvinas",
+     "fila": "antartida-islas",
+     "nombre": "Islas Malvinas",
+     "detalle": "administración británica desde 1833; reclamo argentino",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-94-islas-malvinas"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "reclamo",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-patagonia",
+     "fila": "patagonia",
+     "nombre": "Patagonia",
+     "detalle": "espacio reclamado, sin organización estatal",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-99000"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-954-1878",
+       "relacion": "posterior"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-colonia-chubut",
+     "fila": "chubut",
+     "nombre": "Colonia Chubut",
+     "detalle": "asentamiento dentro del espacio patagónico reclamado",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-99001"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "colonia-chubut",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-tdf",
+     "fila": "tierra-del-fuego",
+     "nombre": "Tierra del Fuego",
+     "detalle": "espacio reclamado, sin organización estatal",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-99002"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-chaco",
+     "fila": "chaco",
+     "nombre": "Chaco",
+     "detalle": "espacio no organizado; Territorio Nacional del Chaco recién en 1872",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-22910"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-576-1872",
+       "relacion": "posterior"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "chaco-limite-sur",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-formosa",
+     "fila": "formosa",
+     "nombre": "Chaco Boreal",
+     "detalle": "espacio no organizado; sin gobernación de Formosa hasta la Ley 1532, 1884",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-34312"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "posterior"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-pampa",
+     "fila": "la-pampa",
+     "nombre": "Pampa central",
+     "detalle": "territorio fuera de provincias, sin organización estatal",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-42000"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-215-1867",
+       "relacion": "marco"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-misiones",
+     "fila": "misiones",
+     "nombre": "Misiones",
+     "detalle": "sin organización: la Gobernación General se crea en 1881",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1869-54000"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-28-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1149-1881",
+       "relacion": "posterior"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "control"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «no estaban bajo el control del Estado Nacional»"
+      }
+     ],
+     "tipoEvidencia": "inferencia",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "inferencia-1869",
+      "reclamo-no-es-control",
+      "agn-1869-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado",
+     "etiqueta": "Inferencia del proyecto"
+    },
+    {
+     "id": "1869-buenos-aires",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Buenos Aires",
+       "Ciudad Autónoma de Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "ley-19-1862",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "posterior"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "ciudad-1869",
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-catamarca",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Catamarca"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-córdoba",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Córdoba"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-corrientes",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Corrientes"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-entre-ríos",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Entre Ríos"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-jujuy",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Jujuy"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-la-rioja",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Rioja"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-mendoza",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Mendoza"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-salta",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Salta"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-san-juan",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Juan"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-san-luis",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Luis"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-santa-fe",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Fe"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-santiago-del-estero",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santiago del Estero"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1869-tucumán",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tucumán"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "agn-censo-1869",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Nota del AGN, párrafo 1: «Se censaron únicamente 14 provincias» (no las nombra)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1869-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  },
+  "1895": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 0,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": true,
+   "censo": {
+    "desde": "1895-05-10",
+    "hasta": "1895-05-10",
+    "verificada": true,
+    "fuente": "https://sitioanterior.indec.gob.ar/historia.asp"
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1895-malvinas",
+     "fila": "antartida-islas",
+     "nombre": "Islas Malvinas",
+     "detalle": "administración británica; reclamo argentino",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1895-94-islas-malvinas"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "reclamo",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-martin-garcia",
+     "fila": "martin-garcia",
+     "nombre": "Isla Martín García",
+     "detalle": "unidad con código 02 en la fuente",
+     "categoria": "referencia_estadistica",
+     "selector": {
+      "unit_ids": [
+       "1895-02031"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "estadistica",
+     "certeza": "sin_dato",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "martin-garcia"
+     ],
+     "certezaExistencia": "sin_dato",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-caba",
+     "fila": "ciudad-de-buenos-aires",
+     "nombre": "Capital Federal",
+     "detalle": "Ciudad de Buenos Aires",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "prov_nombre_actual": [
+       "Ciudad Autónoma de Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "limites-capital"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-chaco",
+     "fila": "chaco",
+     "nombre": "Territorio Nacional del Chaco",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chaco"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-576-1872",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-formosa",
+     "fila": "formosa",
+     "nombre": "Territorio Nacional de Formosa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Formosa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-misiones",
+     "fila": "misiones",
+     "nombre": "Territorio Nacional de Misiones",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Misiones"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1149-1881",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-la-pampa",
+     "fila": "la-pampa",
+     "nombre": "Territorio Nacional de La Pampa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Pampa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1265-1882",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-neuquen",
+     "fila": "neuquen",
+     "nombre": "Territorio Nacional del Neuquén",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Neuquén"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-río-negro",
+     "fila": "rio-negro",
+     "nombre": "Territorio Nacional de Río Negro",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Río Negro"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-chubut",
+     "fila": "chubut",
+     "nombre": "Territorio Nacional del Chubut",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chubut"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-santa-cruz",
+     "fila": "santa-cruz",
+     "nombre": "Territorio Nacional de Santa Cruz",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Cruz"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-tierra-del-fuego",
+     "fila": "tierra-del-fuego",
+     "nombre": "Territorio Nacional de Tierra del Fuego",
+     "detalle": "con Isla de los Estados",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-la-poma",
+     "fila": "puna",
+     "nombre": "Unidad censal La Poma (incluye la Puna de Atacama)",
+     "detalle": "Referencia estadística sin atribución jurisdiccional única",
+     "categoria": "referencia_estadistica",
+     "selector": {
+      "unit_ids": [
+       "1895-66483"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "estadistica",
+     "certeza": "sin_dato",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "puna-1895"
+     ],
+     "certezaExistencia": "sin_dato",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-buenos-aires",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-catamarca",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Catamarca"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-córdoba",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Córdoba"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-corrientes",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Corrientes"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-entre-ríos",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Entre Ríos"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-jujuy",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Jujuy"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-la-rioja",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Rioja"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-mendoza",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Mendoza"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-salta",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Salta"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-san-juan",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Juan"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-san-luis",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Luis"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-santa-fe",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Fe"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-santiago-del-estero",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santiago del Estero"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1895-tucumán",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tucumán"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "constitucion-1853-texto",
+      "censo-1895-no-abierto"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  },
+  "1914": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 0,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": false,
+   "motivo": "Condicionado a la validación histórica del Territorio de Los Andes; no se genera ni se publica.",
+   "censo": {
+    "desde": "1914-06-01",
+    "hasta": "1914-06-01",
+    "verificada": true,
+    "fuente": "https://sitioanterior.indec.gob.ar/historia.asp"
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1914-malvinas",
+     "fila": "antartida-islas",
+     "nombre": "Islas Malvinas",
+     "detalle": "administración británica; reclamo argentino",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1914-94613"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "reclamo",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-caba",
+     "fila": "ciudad-de-buenos-aires",
+     "nombre": "Capital Federal",
+     "detalle": "Ciudad de Buenos Aires",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "prov_nombre_actual": [
+       "Ciudad Autónoma de Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-los-andes",
+     "fila": "los-andes",
+     "nombre": "Territorio Nacional de Los Andes",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "unit_ids": [
+       "1914-10164",
+       "1914-38331",
+       "1914-66485",
+       "1914-66900"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-3906-1900",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "decreto-9375-1943",
+       "relacion": "posterior"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "los-andes-candidatas"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-chaco",
+     "fila": "chaco",
+     "nombre": "Territorio Nacional del Chaco",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chaco"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-576-1872",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-formosa",
+     "fila": "formosa",
+     "nombre": "Territorio Nacional de Formosa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Formosa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-misiones",
+     "fila": "misiones",
+     "nombre": "Territorio Nacional de Misiones",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Misiones"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1149-1881",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-la-pampa",
+     "fila": "la-pampa",
+     "nombre": "Territorio Nacional de La Pampa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Pampa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1265-1882",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-neuquen",
+     "fila": "neuquen",
+     "nombre": "Territorio Nacional del Neuquén",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Neuquén"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-río-negro",
+     "fila": "rio-negro",
+     "nombre": "Territorio Nacional de Río Negro",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Río Negro"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-chubut",
+     "fila": "chubut",
+     "nombre": "Territorio Nacional del Chubut",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chubut"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-santa-cruz",
+     "fila": "santa-cruz",
+     "nombre": "Territorio Nacional de Santa Cruz",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Cruz"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-tierra-del-fuego",
+     "fila": "tierra-del-fuego",
+     "nombre": "Territorio Nacional de Tierra del Fuego",
+     "detalle": "con Isla de los Estados",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada_ficha",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-buenos-aires",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-catamarca",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Catamarca"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-córdoba",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Córdoba"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-corrientes",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Corrientes"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-entre-ríos",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Entre Ríos"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-jujuy",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Jujuy"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-la-rioja",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Rioja"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-mendoza",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Mendoza"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-salta",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Salta"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-san-juan",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Juan"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-san-luis",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Luis"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-santa-fe",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Fe"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-santiago-del-estero",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santiago del Estero"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1914-tucumán",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tucumán"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  },
+  "1947": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 0,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": true,
+   "censo": {
+    "desde": "1947-04-19",
+    "hasta": "1947-05-12",
+    "verificada": true,
+    "fuente": "https://sitioanterior.indec.gob.ar/historia.asp",
+    "nota": "Dos tramos: 19–21 de abril al sur del paralelo 42° y 10–12 de mayo al norte."
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1947-sector-antartico",
+     "fila": "antartida-islas",
+     "nombre": "Sector Antártico e Islas del Atlántico Sur",
+     "detalle": "reclamo argentino",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1947-94613"
+      ]
+     },
+     "normas": [],
+     "tipoEvidencia": "reclamo",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-caba",
+     "fila": "ciudad-de-buenos-aires",
+     "nombre": "Capital Federal",
+     "detalle": "Ciudad de Buenos Aires",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "terr1947": [
+       "02"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4, renglones \"Capital Federal\" / \"Total de Provincias\"; PDF p. 3 índice Cuadro 3"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-zona-militar",
+     "fila": "zona-militar-comodoro-rivadavia",
+     "nombre": "Zona Militar de Comodoro Rivadavia",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "terr1947": [
+       "99"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "decreto-15035-1945",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "decreto-ley-13941-1944",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "zona-militar",
+      "censo-1947-comodoro"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t22",
+     "fila": "chaco",
+     "nombre": "Territorio Nacional del Chaco",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "22"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-576-1872",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t26",
+     "fila": "chubut",
+     "nombre": "Territorio Nacional del Chubut",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "26"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t34",
+     "fila": "formosa",
+     "nombre": "Territorio Nacional de Formosa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "34"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t42",
+     "fila": "la-pampa",
+     "nombre": "Territorio Nacional de La Pampa",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "42"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1265-1882",
+       "relacion": "marco"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t54",
+     "fila": "misiones",
+     "nombre": "Territorio Nacional de Misiones",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "54"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1149-1881",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t58",
+     "fila": "neuquen",
+     "nombre": "Territorio Nacional del Neuquén",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "58"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t62",
+     "fila": "rio-negro",
+     "nombre": "Territorio Nacional de Río Negro",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "62"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t78",
+     "fila": "santa-cruz",
+     "nombre": "Territorio Nacional de Santa Cruz",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "78"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t94",
+     "fila": "tierra-del-fuego",
+     "nombre": "Territorio Nacional de Tierra del Fuego",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "terr1947": [
+       "94"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1532-1884",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Territorios Nacionales\"; PDF p. 3 (índice)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t06",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "06"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t10",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "10"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t14",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "14"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t18",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "18"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t30",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "30"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t38",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "38"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t46",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "46"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t50",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "50"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t66",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "66"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t70",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "70"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t74",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "74"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t82",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "82"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t86",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "86"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1947-t90",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "terr1947": [
+       "90"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1947-resultados-generales",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Cuadro 1, PDF p. 4: renglón \"Total de Provincias\" y listado de provincias; PDF p. 3 (índice de cuadros)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  },
+  "1960": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 1,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O); un anillo de tres vértices (≈ 0,016 km²) queda dentro del Chaco (≈ 27,2° S, 59,2° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": true,
+   "censo": {
+    "desde": "1960-01-01",
+    "hasta": "1960-12-31",
+    "verificada": false,
+    "fuente": null,
+    "nota": "Año del censo. El volumen oficial del INDEC indica el 4-11-1960 para Río Negro, Neuquén, Chubut, Santa Cruz y Tierra del Fuego; la fecha del resto (30-09-1960) figura en un cuestionario de época alojado fuera del INDEC y no se verificó en el sitio del INDEC."
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1960-sector-antartico",
+     "fila": "antartida-islas",
+     "nombre": "Sector Antártico e Islas del Atlántico Sur",
+     "detalle": "atribuidos por norma argentina al Territorio de TdF; reclamo",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1960-94613"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "decreto-ley-2191-1957",
+       "relacion": "constitutiva"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "media",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-tdf",
+     "fila": "tierra-del-fuego",
+     "nombre": "Territorio Nacional de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+     "categoria": "territorio_nacional",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tierra del Fuego, Antártida e Islas del Atlántico Sur"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "decreto-ley-2191-1957",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "marco"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Contenido (PDF p. 5); pág. VIII (PDF p. 10); Cuadro 1 p. 2 línea 27"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-caba",
+     "fila": "ciudad-de-buenos-aires",
+     "nombre": "Capital Federal",
+     "detalle": "Ciudad de Buenos Aires",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "prov_nombre_actual": [
+       "Ciudad Autónoma de Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2; Tomo II portada \"Gran Buenos Aires / Capital Federal / 18 partidos conurbanos\""
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-chaco",
+     "fila": "chaco",
+     "nombre": "Provincia de Chaco",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chaco"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14037-1951",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-la-pampa",
+     "fila": "la-pampa",
+     "nombre": "Provincia de La Pampa",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Pampa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14037-1951",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-misiones",
+     "fila": "misiones",
+     "nombre": "Provincia de Misiones",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Misiones"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14294-1953",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-formosa",
+     "fila": "formosa",
+     "nombre": "Provincia de Formosa",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Formosa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957",
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-neuquen",
+     "fila": "neuquen",
+     "nombre": "Provincia de Neuquén",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Neuquén"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Pág. VIII (PDF p. 10), I) Fijación de la fecha del relevamiento"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-río-negro",
+     "fila": "rio-negro",
+     "nombre": "Provincia de Río Negro",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Río Negro"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Pág. VIII (PDF p. 10), I) Fijación de la fecha del relevamiento"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-chubut",
+     "fila": "chubut",
+     "nombre": "Provincia de Chubut",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chubut"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Pág. VIII (PDF p. 10), I) Fijación de la fecha del relevamiento"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957",
+      "limites-por-paralelos"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-santa-cruz",
+     "fila": "santa-cruz",
+     "nombre": "Provincia de Santa Cruz",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Cruz"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Pág. VIII (PDF p. 10), I) Fijación de la fecha del relevamiento"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "periodo-1955-1957",
+      "limites-por-paralelos"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-buenos-aires",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-catamarca",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Catamarca"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-córdoba",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Córdoba"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-corrientes",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Corrientes"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-entre-ríos",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Entre Ríos"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-jujuy",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Jujuy"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-la-rioja",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Rioja"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-mendoza",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Mendoza"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-salta",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Salta"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-san-juan",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Juan"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-san-luis",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Luis"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-santa-fe",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Fe"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-santiago-del-estero",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santiago del Estero"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1960-tucumán",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tucumán"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1960-tomo-1",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "Contenido, PDF p. 5; Cuadro 1 p. 2 (PDF p. 49)"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "media",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "censo-1960-exclusion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  },
+  "1991": {
+   "defectosFuente": {
+    "crucesDelContorno": 1,
+    "poligonosAnidadosSinHueco": 1,
+    "descripcion": "Dos contornos de unidades limítrofes de La Rioja y San Juan se cruzan en un punto (≈ 28,4° S, 69,6° O); un anillo de tres vértices (≈ 0,016 km²) queda dentro del Chaco (≈ 27,2° S, 59,2° O). Defectos de la base censal, que no se corrigen: los controles exigen que su número no cambie."
+   },
+   "habilitado": true,
+   "censo": {
+    "desde": "1991-05-15",
+    "hasta": "1991-05-15",
+    "verificada": true,
+    "fuente": "https://biblioteca.indec.gob.ar/bases/minde/1c1991x6_21.pdf",
+    "nota": "Según un folleto de campaña del INDEC; la historia del INDEC no da el día."
+   },
+   "geometria": "retrospectiva_censal",
+   "reglas": [
+    {
+     "id": "1991-antartida-islas",
+     "fila": "antartida-islas",
+     "nombre": "Sector Antártico e Islas del Atlántico Sur",
+     "detalle": "reclamo argentino",
+     "categoria": "territorio_reclamado",
+     "selector": {
+      "unit_ids": [
+       "1991-94021",
+       "1991-94028"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-23775-1990",
+       "relacion": "marco"
+      },
+      {
+       "ref": "decreto-905-1990",
+       "relacion": "marco"
+      }
+     ],
+     "tipoEvidencia": "reclamo",
+     "certeza": "baja",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "ley-23775-art1",
+      "malvinas-administracion-britanica",
+      "reclamo-no-es-control"
+     ],
+     "certezaExistencia": "baja",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-tdf",
+     "fila": "tierra-del-fuego",
+     "nombre": "Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+     "categoria": "provincia",
+     "selector": {
+      "unit_ids": [
+       "1991-94007",
+       "1991-94014"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-23775-1990",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "decreto-905-1990",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 66"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "baja",
+     "limitaciones": [
+      "ley-23775-art1",
+      "tdf-1991-transicion"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-caba",
+     "fila": "ciudad-de-buenos-aires",
+     "nombre": "Capital Federal",
+     "detalle": "Ciudad de Buenos Aires",
+     "categoria": "jurisdiccion_especial",
+     "selector": {
+      "prov_nombre_actual": [
+       "Ciudad Autónoma de Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-1029-1880",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-capital-federal",
+       "relacion": "acredita",
+       "para": [
+        "existencia"
+       ],
+       "localizador": "PDF p. 1, título de la tabla"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "condicion"
+       ],
+       "localizador": "Nota [1] de Buenos Aires, PDF p. 2"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-buenos-aires",
+     "fila": "buenos-aires",
+     "nombre": "Provincia de Buenos Aires",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Buenos Aires"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 2-12"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-catamarca",
+     "fila": "catamarca",
+     "nombre": "Provincia de Catamarca",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Catamarca"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 13-14"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-córdoba",
+     "fila": "cordoba",
+     "nombre": "Provincia de Córdoba",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Córdoba"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 15-21"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-corrientes",
+     "fila": "corrientes",
+     "nombre": "Provincia de Corrientes",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Corrientes"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 23-24"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-entre-ríos",
+     "fila": "entre-rios",
+     "nombre": "Provincia de Entre Ríos",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Entre Ríos"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 28-30"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-jujuy",
+     "fila": "jujuy",
+     "nombre": "Provincia de Jujuy",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Jujuy"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 32-33"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-la-rioja",
+     "fila": "la-rioja",
+     "nombre": "Provincia de La Rioja",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Rioja"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 36-37"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-mendoza",
+     "fila": "mendoza",
+     "nombre": "Provincia de Mendoza",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Mendoza"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 38-40"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-salta",
+     "fila": "salta",
+     "nombre": "Provincia de Salta",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Salta"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 47-49"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-san-juan",
+     "fila": "san-juan",
+     "nombre": "Provincia de San Juan",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Juan"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 50-51"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-san-luis",
+     "fila": "san-luis",
+     "nombre": "Provincia de San Luis",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "San Luis"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 52"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-santa-fe",
+     "fila": "santa-fe",
+     "nombre": "Provincia de Santa Fe",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Fe"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 54-59"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-santiago-del-estero",
+     "fila": "santiago-del-estero",
+     "nombre": "Provincia de Santiago del Estero",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santiago del Estero"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 60-62"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-tucumán",
+     "fila": "tucuman",
+     "nombre": "Provincia de Tucumán",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Tucumán"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "constitucion-1853",
+       "relacion": "constitutiva",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Art. 34 del texto de 1853: la nombra al fijar los diputados de la primera legislatura"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 63-65"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-chaco",
+     "fila": "chaco",
+     "nombre": "Provincia de Chaco",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chaco"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14037-1951",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 25-26"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-chubut",
+     "fila": "chubut",
+     "nombre": "Provincia de Chubut",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Chubut"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 27"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "limites-por-paralelos"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-formosa",
+     "fila": "formosa",
+     "nombre": "Provincia de Formosa",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Formosa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 31"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-la-pampa",
+     "fila": "la-pampa",
+     "nombre": "Provincia de La Pampa",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "La Pampa"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14037-1951",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 34-35"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-misiones",
+     "fila": "misiones",
+     "nombre": "Provincia de Misiones",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Misiones"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14294-1953",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 41-42"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-neuquen",
+     "fila": "neuquen",
+     "nombre": "Provincia de Neuquén",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Neuquén"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 43-44"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-río-negro",
+     "fila": "rio-negro",
+     "nombre": "Provincia de Río Negro",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Río Negro"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 45-46"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    },
+    {
+     "id": "1991-santa-cruz",
+     "fila": "santa-cruz",
+     "nombre": "Provincia de Santa Cruz",
+     "categoria": "provincia",
+     "selector": {
+      "prov_nombre_actual": [
+       "Santa Cruz"
+      ]
+     },
+     "normas": [
+      {
+       "ref": "ley-14408-1955",
+       "relacion": "constitutiva"
+      },
+      {
+       "ref": "censo-1991-localidades",
+       "relacion": "acredita",
+       "para": [
+        "existencia",
+        "condicion"
+       ],
+       "localizador": "Encabezado de sección, PDF pp. 53"
+      }
+     ],
+     "tipoEvidencia": "norma_verificada",
+     "certeza": "alta",
+     "certezaExtension": "media",
+     "limitaciones": [
+      "limites-por-paralelos"
+     ],
+     "certezaExistencia": "alta",
+     "controlEfectivo": "no_representado"
+    }
+   ]
+  }
+ }
+}

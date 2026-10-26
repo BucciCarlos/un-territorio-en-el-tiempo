@@ -62,6 +62,8 @@ interface HudProps {
   onOpenFicha: (key: string) => void;
   onOpenTab: (tab: DrawerTab) => void;
   onToggleDrawer: () => void;
+  /** E4: fecha del estado territorial consultado y naturaleza del dibujo (null si la entrada no consulta un estado). */
+  estado?: { largo: string; corto: string } | null;
 }
 
 /** Un acontecimiento principal y dos más a la vista; el resto se abre con «más». Evita una fila de botones compitiendo entre sí. */
@@ -72,7 +74,7 @@ const MAX_CHIPS = 3;
  * revisión, límites del mapa) vive en el cajón, para no saturar la escena.
  */
 export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
-  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, thread, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer },
+  { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, thread, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer, estado },
   ref,
 ) {
   const review = useBuildKind() === 'review';
@@ -131,6 +133,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         {scene.continuitySteps && <ProcessSteps steps={scene.continuitySteps} currentId={scene.id} onGo={onGo} />}
         <div key={scene.id} className={scene.continuitySteps ? 'sx-enter' : undefined}>
         {scene.dateLine !== scene.display && <p className="sx-hud__dateline" data-testid="hud-dateline">{scene.dateLine}</p>}
+        {estado && <p className="sx-hud__estado" data-testid="hud-estado"><button type="button" className="sx-link" onClick={() => onOpenTab('mapa')}><span className="sx-long">{estado.largo}</span><span className="sx-short">{estado.corto}</span></button></p>}
         <h2 className="sx-hud__title" id="sx-scene-title" data-testid="hud-title">{scene.title}</h2>
         <p className="sx-hud__synth" data-testid="hud-synthesis">{scene.synthesis}</p>
         {scene.correction && scene.correction.grupo !== 'A' && (

@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Sincroniza el paquete de datos 3B (../data) con frontend/public/data.
+ * Sincroniza un paquete censal explícito con frontend/public/data.
+ * Para conservar la geometría activa 3B: ATLAS_DATA_DIR=../data/derived/fase5b/baseline-3b.
+ * ../data contiene otra elaboración (5B.1); no es intercambiable con el baseline 3B.
  *
  *   node scripts/sync-data.mjs           escribe public/data (idempotente)
  *   node scripts/sync-data.mjs --check   no escribe: falla si public/data difiere de lo que se generaría
@@ -14,8 +16,9 @@
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { indexCensusSummaries } from './lib/censusSummaries.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(process.env.ATLAS_DATA_DIR ?? join(ROOT, '..', 'data'));
@@ -120,6 +123,18 @@ const basePeriods = rb('periods.base.json');
 const baseLayers = rb('layers.base.json');
 const baseSources = rb('sources.base.json');
 const manifest = rb('manifest.base.json');
+const summaries = rb('censos-resumenes.base.json');
+const documentaryEvidence = readFileSync(join(ROOT, 'content', 'censos-expediente-e7p2b.json'));
+// Los borradores se vinculan a los bytes realmente examinados, no solo al año.
+// No aportan una autorización: sus derechos propios siguen pendientes.
+let summaryById;
+try {
+  const geometryHashes = new Map(YEARS.map(y => [y, sha256(files.get(`layers/${y}.geojson`))]));
+  summaryById = indexCensusSummaries(summaries, YEARS, geometryHashes);
+} catch (error) {
+  console.error('✗ ' + error.message);
+  process.exit(1);
+}
 
 const slotIds = basePeriods.find((p) => p.id === 'corte-1869').layerIds; // ranuras de un corte censal
 const uniq = (a) => [...new Set(a)];
@@ -138,9 +153,15 @@ const cuts = srcPeriods
   .sort((a, b) => a.start.year - b.start.year)
   .map((p) => ({
     ...p,
+    summary: summaryById.get(p.id).summary,
+    summaryStatus: summaryById.get(p.id).summaryStatus,
+    // La licencia del insumo permanece en capas/fuente/metadatos censales.
+    // No se la traslada al nuevo texto del proyecto por inferencia.
+    license: summaryById.get(p.id).license,
     layerIds: uniq([...p.layerIds, ...slotIds]),
     categories: uniq([CENSUS_CATEGORY, ...(basePeriods.find((b) => b.id === p.id)?.categories ?? basePeriods.find((b) => b.id === 'corte-1869').categories)]),
-    sourceIds: uniq([...p.sourceIds, ...(basePeriods.find((b) => b.id === p.id)?.sourceIds ?? [])]),
+    // Los informes internos de disponibilidad no respaldan los datos de un corte.
+    sourceIds: [...p.sourceIds],
   }));
 const finalPeriods = [...narrativeBefore, ...cuts, ...present];
 
@@ -158,7 +179,7 @@ outputs.set('manifest.json', Buffer.from(stable(manifest)));
 const sync = {
   schemaVersion: 1,
   note: 'Generado por scripts/sync-data.mjs. No editar a mano.',
-  sourcePackage: { dir: '../data', generatedOn: integrity.generatedOn, integritySha256: sha256(integrityBuf), originalZipSha256: integrity.original.zip_sha256 },
+  sourcePackage: { dir: relative(ROOT, SRC).split('\\').join('/'), generatedOn: integrity.generatedOn, integritySha256: sha256(integrityBuf), originalZipSha256: integrity.original.zip_sha256 },
   copiedVerbatim: [
     ...YEARS.map((y) => ({
       published: `geo/censos/${y}.geojson`, source: `layers/${y}.geojson`, bytes: files.get(`layers/${y}.geojson`).length,
@@ -168,18 +189,25 @@ const sync = {
     { published: 'census/integrity.json', source: 'integrity.json', bytes: integrityBuf.length, sha256: sha256(integrityBuf) },
   ],
   mergedFrom: {
-    'periods.json': { source: 'periods.json', sha256: sha256(files.get('periods.json')), base: 'content/periods.base.json' },
-    'layers.json': { source: 'layers.json', sha256: sha256(files.get('layers.json')), base: 'content/layers.base.json' },
-    'sources.json': { source: 'sources.json', sha256: sha256(files.get('sources.json')), base: 'content/sources.base.json' },
+    'periods.json': { source: 'periods.json', sha256: sha256(files.get('periods.json')), base: 'content/periods.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'periods.base.json'))), summaries: { path: 'content/censos-resumenes.base.json', sha256: sha256(readFileSync(join(ROOT, 'content', 'censos-resumenes.base.json'))) } },
+    'layers.json': { source: 'layers.json', sha256: sha256(files.get('layers.json')), base: 'content/layers.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'layers.base.json'))) },
+    'sources.json': { source: 'sources.json', sha256: sha256(files.get('sources.json')), base: 'content/sources.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'sources.base.json'))) },
   },
+  documentaryEvidence: { path: 'content/censos-expediente-e7p2b.json', sha256: sha256(documentaryEvidence) },
   transformations: [
     `layers.json: category «administrative_jurisdiction» → «${CENSUS_CATEGORY}» en las 10 capas censales (el resto de los campos, sin cambios)`,
     `periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [${CENSUS_CATEGORY}, …categorías de 3A]`,
     'sources.json: la fuente conicet-deptos-censales (verbatim del paquete) pasa de candidata a incorporada; se retira de candidateSourceIds',
+    'periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad',
+    'periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva',
+    'layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras',
     'Los GeoJSON no se reescriben: copia byte a byte verificada con sha256',
     'validation / dataStatus se conservan como en el origen: in_review / pending_validation (no se eleva ninguno)',
   ],
-  excluded: ['data/original/**', 'data/derived/**', 'data/provenance.json', 'IPUMS', 'INDEC 2022', 'capas ANIDA', 'research/cartografia-abierta/**'],
+  // E7-P2/C05: descripción pública de la misma exclusión; la ruta interna
+  // research/cartografia-abierta/** se conserva aquí y en el expediente técnico.
+  // No se incorpora ni se cambia la condición de ningún recurso de investigación.
+  excluded: ['data/original/**', 'data/derived/**', 'data/provenance.json', 'IPUMS', 'INDEC 2022', 'capas ANIDA', 'Investigación cartográfica interna (no distribuida)'],
   totals: { geojsonFiles: YEARS.length, geojsonBytes: YEARS.reduce((n, y) => n + files.get(`layers/${y}.geojson`).length, 0), features: YEARS.reduce((n, y) => n + layerInfo[y].features, 0) },
 };
 outputs.set('census/SYNC.json', Buffer.from(stable(sync)));
@@ -200,6 +228,8 @@ if (CHECK) {
 } else {
   for (const [rel, buf] of outputs) {
     const p = join(OUT, rel);
+    // No reescribir geometrías ni artefactos idénticos de otros trabajos.
+    if (existsSync(p) && sha256(readFileSync(p)) === sha256(buf)) continue;
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, buf);
   }

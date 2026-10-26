@@ -79,7 +79,7 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems.join(' ')).toMatch(/morales-afro/);
     for(const alias of ['6C:S04','6C:S10','6C:S14','6C:S19','6C:S20','6C:S21','6C:S22','6S:S47']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(true);
     expect(i.byId.get('event:6C:mendoza-1561')!.problems.join(' ')).toMatch(/6C:S04/);
-    expect(i.units).toHaveLength(295); expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
+    expect(i.units).toHaveLength(298); expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
   });
   it('no deduce fecha o autor de años y apellidos presentes en el título', () => {
     const m = buildBibliography({ sources: [{ id:'sin-identidad',title:'Apellido, Ley 1532 (1884)', license:{name:'Sin cotejar'} }] });
@@ -133,8 +133,8 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
 });
 
 describe('7F-B · dependencias 6P y compilación pública aislada', () => {
-  it('conserva 295 unidades, los seis reconocimientos globales y el bloqueo real', () => {
-    const i = buildInventory(real()); expect(i.units).toHaveLength(295);
+  it('conserva 298 unidades (295 + tres componentes de R2-B1 y R2-C/E1), los seis reconocimientos globales y el bloqueo real', () => {
+    const i = buildInventory(real()); expect(i.units).toHaveLength(298);
     for (const u of i.units.filter(u => u.kind === 'scene')) expect(u.acks.filter(a => a.startsWith('6I:REV-')).length).toBeGreaterThanOrEqual(6);
     const ledger = JSON.parse(ledgerBefore.toString()); expect(ledger.aprobaciones).toEqual([]); expect(evaluate(i,ledger).ok).toBe(false);
   });

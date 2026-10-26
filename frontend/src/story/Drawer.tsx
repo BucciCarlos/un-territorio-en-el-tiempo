@@ -15,6 +15,8 @@ import { ResourcesView } from './Resources';
 import { useBuildKind } from './buildMode';
 import { EvidenceCardView, evidenceCardsFor } from './IndigenousInfo';
 import type { GeoBase } from '../domain/geoBase';
+import { EstadoTerritorial } from './EstadoTerritorial';
+import type { VistaEstado } from '../temporal/estadoAtlas';
 
 export type DrawerTab = 'censo' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
 
@@ -42,6 +44,8 @@ interface Props {
   onToggleChampions: () => void;
   /** Base geográfica física (7A), para mostrar su procedencia y licencia. */
   geoBase?: GeoBase | null;
+  /** E4: estado territorial de la fecha consultada (null si la entrada no consulta ninguno o la compilación es pública). */
+  estado?: VistaEstado | null;
 }
 
 /** 7T-E: «Campeones del mundo» ya no es una pestaña: su lectura es un panel propio sobre el mapa (`cultural` se conserva por compatibilidad de la llamada). */
@@ -181,7 +185,7 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
 }
 
 /** Qué dibuja (y qué no dibuja) el mapa, cómo se encuadró la cámara y la atribución de la cartografía. */
-function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: AtlasData; scene: Scene; cover: boolean; showProvinces: boolean; geo?: NarrativeGeoPackage; geoBase?: GeoBase | null }) {
+function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: { data: AtlasData; scene: Scene; cover: boolean; showProvinces: boolean; geo?: NarrativeGeoPackage; geoBase?: GeoBase | null; estado?: VistaEstado | null }) {
   const review = useBuildKind() === 'review';
   const areasNote = __BUILD_MODE__ === 'public' ? null : (data.narrativeAreas?.regimes[scene.id]?.note ?? null);
   const cards = __BUILD_MODE__ !== 'public' && review ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : [];
@@ -191,6 +195,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase }: { data: A
   return (
     <section data-testid="map-notes">
       <h2 className="panel__title">Mapa y límites</h2>
+      {estado && !cover && <EstadoTerritorial vista={estado} />}
       <h3>Qué dibuja este mapa: cuatro categorías distintas</h3>
       <ul className="warning-list" data-testid="notes-layers">
         <li><strong>Referencia actual.</strong> Contorno y divisiones provinciales aproximados, derivados de la base 2010. Las divisiones se muestran solo al activar «Mostrar límites actuales»; no son límites oficiales IGN ni describen la organización de una época anterior o el control efectivo.</li>
@@ -404,7 +409,7 @@ function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
 }
 
 export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
-  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, censusMode, geoBase },
+  { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, censusMode, geoBase, estado },
   ref,
 ) {
   const ed = data.editorial!;
@@ -507,7 +512,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         )}
         {tab === 'mapa' && (
           <>
-            <MapNotes data={data} scene={scene} cover={cover} showProvinces={showProvinces} geo={geo} geoBase={geoBase} />
+            <MapNotes data={data} scene={scene} cover={cover} showProvinces={showProvinces} geo={geo} geoBase={geoBase} estado={estado} />
             {!cover && <PlaceNotes data={data} scene={scene} />}
             {evPkg && (
               <section data-testid="optional-layers">

@@ -1,0 +1,33 @@
+/* Marcadores de Rail. La caja heredada conserva rotación, escala y medidas de layout.
+   Solo su dibujo se contrarrota y compensa la escala de selección: 7/9 px reales. */
+.sx-rail .sx-tick[data-rail-glyph] > .sx-tick__mark {
+  position: relative;
+  border-color: transparent;
+  background: transparent;
+}
+/* Recupera el protagonismo de la selección original, dentro de la misma caja y escala. */
+.sx-rail .sx-tick[data-rail-glyph][data-active="true"] > .sx-tick__mark {
+  border-color: var(--tone);
+  background: var(--tone);
+}
+.rail-glyph {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 9px; height: 9px;
+  display: block; overflow: hidden; pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  color: var(--tone); fill: none;
+  stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round;
+}
+.sx-tick[data-nested="true"] .rail-glyph { width: 7px; height: 7px; }
+.sx-tick[data-active="true"] .rail-glyph {
+  transform: translate(-50%, -50%) rotate(-45deg) scale(0.6666666667);
+  color: var(--night-0); stroke-width: 1.65;
+}
+.sx-tick[data-entry-kind="census"] .rail-glyph { transform: translate(-50%, -50%); }
+.sx-tick[data-entry-kind="census"][data-active="true"] .rail-glyph { transform: translate(-50%, -50%) scale(0.625); }
+.sx-tick:not([data-active="true"]):hover .rail-glyph { color: var(--parch-hi); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-rail .rail-glyph { transition: none !important; animation: none !important; }
+}

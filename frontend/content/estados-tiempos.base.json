@@ -1,0 +1,3273 @@
+{
+ "schemaVersion": 1,
+ "titulo": "Fechas de estado de las entradas de la cronología",
+ "entradas": {
+  "census:corte-1869": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1869-09-15",
+    "hasta": "1869-09-17",
+    "certeza": "alta",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1869",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas.",
+   "geometria": "permitida",
+   "incertidumbre": {
+    "causa": "operativo_censal"
+   }
+  },
+  "census:corte-1895": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1895-05-10",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1895",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas.",
+   "geometria": "permitida"
+  },
+  "census:corte-1914": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1914-06-01",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1914",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas.",
+   "geometria": "permitida"
+  },
+  "census:corte-1947": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1947-04-19",
+    "hasta": "1947-05-12",
+    "certeza": "alta",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1947",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas.",
+   "geometria": "permitida",
+   "incertidumbre": {
+    "causa": "operativo_censal"
+   }
+  },
+  "census:corte-1960": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1960-01-01",
+    "hasta": "1960-12-31",
+    "certeza": "baja",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1960",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas. La fecha del levantamiento no se verificó: se consulta el año completo.",
+   "geometria": "permitida",
+   "incertidumbre": {
+    "causa": "fecha_no_verificada"
+   }
+  },
+  "census:corte-1970": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1970",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1970",
+   "justificacion": "Año del censo; la fecha del levantamiento no consta en la tabla de atribuciones y no se verificó.",
+   "geometria": "permitida"
+  },
+  "census:corte-1980": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1980",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1980",
+   "justificacion": "Año del censo; la fecha del levantamiento no consta en la tabla de atribuciones y no se verificó.",
+   "geometria": "permitida"
+  },
+  "census:corte-1991": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1991-05-15",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-1991",
+   "justificacion": "Fecha del censo según la tabla de atribuciones administrativas.",
+   "geometria": "permitida"
+  },
+  "census:corte-2001": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "2001",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-2001",
+   "justificacion": "Año del censo; la fecha del levantamiento no consta en la tabla de atribuciones y no se verificó.",
+   "geometria": "permitida"
+  },
+  "census:corte-2010": {
+   "tipo": "censo",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "2010",
+    "certeza": "alta"
+   },
+   "criterio": "corte_censal",
+   "fuente": "census:corte-2010",
+   "justificacion": "Año del censo; la fecha del levantamiento no consta en la tabla de atribuciones y no se verificó.",
+   "geometria": "permitida"
+  },
+  "epilogo:malvinas-2026": {
+   "tipo": "epilogo",
+   "hilo": "malvinas",
+   "modo": "sin_estado",
+   "motivo": "epilogo_editorial",
+   "marcador": {
+    "etiqueta": "2026",
+    "anio": 2026
+   },
+   "concepto": "El recorrido continúa"
+  },
+  "event:5D:acuerdo-san-nicolas-1852": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1852-05-31",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha declarada por el propio acontecimiento («31 de mayo de 1852»).",
+   "geometria": "permitida"
+  },
+  "event:5D:constitucion-1853": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1853",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:5D:ley-14408-1955": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1955-06-15",
+    "hasta": "1955-06-16",
+    "certeza": "alta",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "El encabezado y la ficha oficial dan el 16-06-1955 y la línea de firma del texto el 15-06-1955: se conserva el intervalo.",
+   "geometria": "permitida",
+   "fuente": "ley-14408-1955",
+   "conflicto": "CF-LEY-14408",
+   "incertidumbre": {
+    "causa": "conflicto_documental"
+   }
+  },
+  "event:5D:ley-1532-1884": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1884-10-01",
+    "hasta": "1884-10-16",
+    "certeza": "media",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "La ley consta sancionada el 1-10-1884 (ficha oficial); el acontecimiento la rotula con el 16 de octubre de 1884. No se elige entre ambas: se conserva el intervalo.",
+   "geometria": "permitida",
+   "fuente": "ley-1532-1884",
+   "conflicto": "CF-LEY-1532",
+   "incertidumbre": {
+    "causa": "conflicto_documental"
+   }
+  },
+  "event:5D:ley-28-1862": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1862-10-13",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:5D:ley-fundamental-1825": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1825-01-23",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha declarada por el propio acontecimiento («23 de enero de 1825»).",
+   "geometria": "permitida"
+  },
+  "event:5D:ordenanza-intendentes-1782": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1782",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:5D:pacto-flores-1859": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1859-11",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de mes).",
+   "geometria": "permitida"
+  },
+  "event:5D:pacto-pilar-1820": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-02-23",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha declarada por el propio acontecimiento («23 de febrero de 1820»).",
+   "geometria": "permitida"
+  },
+  "event:5D:tratado-cuadrilatero-1822": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1822-01-25",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha declarada por el propio acontecimiento («25 de enero de 1822»).",
+   "geometria": "permitida"
+  },
+  "event:6C:buenos-aires-1536": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1536",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6C:buenos-aires-1580": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1580-06-11",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:cordoba-1573": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1573-07-06",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:corrientes-1588": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1588-04-03",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:el-barco-1550": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1550",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6C:intendencias-1782-1784": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1782-01-28",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:jujuy-1593": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1593",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6C:mendoza-1561": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1561-03-02",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:precolonial-diversity": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "sin_estado",
+   "motivo": "prehispanico_sin_politica"
+  },
+  "event:6C:salta-1582": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1582-04-16",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:san-juan-1562": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1562",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6C:sancti-spiritu-1527": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1527-05",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de mes).",
+   "geometria": "permitida"
+  },
+  "event:6C:santa-fe-1573": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1573-11-15",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:santiago-del-estero-1553": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1553",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6C:tucuman-ibatín-1565": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1565-05-31",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6C:virreinato-1776": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1776-08-01",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:6d-defensa-buenos-aires-1807": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1807-07-05",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado del combate (5 de julio de 1807). Su duración (5 al 7) se conserva en «duracion»; no es una incertidumbre sobre la fecha.",
+   "geometria": "permitida",
+   "duracion": {
+    "desde": "1807-07-05",
+    "hasta": "1807-07-07"
+   }
+  },
+  "event:6D:6d-invasiones-britanicas-1806": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1806-06-25",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado de la ocupación británica (25 de junio de 1806). La duración, hasta la rendición del 12 de agosto, se conserva en «duracion»; no es una incertidumbre sobre la fecha.",
+   "geometria": "permitida",
+   "duracion": {
+    "desde": "1806-06-25",
+    "hasta": "1806-08-12"
+   }
+  },
+  "event:6D:h04-mayo": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1810-05-25",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h07-exodo": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1812-08-23",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h08-tucuman": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1812-09-24",
+    "certeza": "alta"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h10-san-lorenzo": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1813-02-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h11-salta": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1813-02-20",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h12-reveses": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1813",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h14-proyectos-federales": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1815",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h16-congreso": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1816-03-24",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h17-independencia": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1816-07-09",
+    "certeza": "alta"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h19-andes": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1817",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h20-maipu": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1818-04-05",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h22-autonomias": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1820",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h25-pacto-federal": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1831-01-04",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h28-dos-organizaciones": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1852-09",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de mes).",
+   "geometria": "permitida"
+  },
+  "event:6D:h30-pavon-mitre": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1861-09-17",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6D:h31-paraguay": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1865",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h32-conquista": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1878",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6D:h33-capital": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1880-09-20",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Fecha de la norma que cuenta el acontecimiento (ley-1029-1880).",
+   "geometria": "permitida",
+   "fuente": "ley-1029-1880",
+   "conflicto": "CF-CABA-1880"
+  },
+  "event:6D:h34-chile": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1881",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1960": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1960-12-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1965": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1965-12-16",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1966": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1966",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1971": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1971-07-01",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1973": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1973-12-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:d1976": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1976-12-01",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:g0402": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-02",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0403-georgias": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-03",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado del episodio en Georgias del Sur (3 de abril de 1982). Su duración (3 y 4 de abril) se conserva en «duracion».",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal.",
+   "duracion": {
+    "desde": "1982-04-03",
+    "hasta": "1982-04-04"
+   }
+  },
+  "event:6E:g0403-onu": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0405": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-05",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0425": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-25",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0501": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-01",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0502": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-02",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0504": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-04",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0521": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-21",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0526": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-26",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0528": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-05-28",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado del combate (28 de mayo de 1982). Su duración (28 y 29 de mayo) se conserva en «duracion».",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal.",
+   "duracion": {
+    "desde": "1982-05-28",
+    "hasta": "1982-05-29"
+   }
+  },
+  "event:6E:g0608": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-06-08",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:g0611": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-06-11",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado del tramo final de la guerra (11 de junio de 1982). Su duración (hasta el 14) se conserva en «duracion».",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal.",
+   "duracion": {
+    "desde": "1982-06-11",
+    "hasta": "1982-06-14"
+   }
+  },
+  "event:6E:g0614": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-06-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:h1764": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1764",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1765": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1765",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1766": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1766",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1767": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1767",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1770": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1770",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1771": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1771",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1774": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1774",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1811": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1811",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1820": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1820",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1829": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1829-06-10",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1831": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1831",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1833-02": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-02",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1833-03": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1833-16": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-16",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1833-protesta": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-22",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:h1841": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1841",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1982": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1982",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "suprimida",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "event:6E:p1982-onu": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-11-04",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1983": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1983",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1989": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1989-10-19",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1990": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1990-02-15",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1990-provincia": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1990-05-10",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Fecha de la norma que cuenta el acontecimiento (decreto-905-1990).",
+   "geometria": "permitida",
+   "fuente": "decreto-905-1990"
+  },
+  "event:6E:p1994": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1994",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6E:p1999": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1999-07-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2009": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2009-11-18",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2013": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2013-03-10",
+    "certeza": "media"
+   },
+   "criterio": "inicio_del_acontecimiento",
+   "justificacion": "Primer día documentado de la consulta (10 de marzo de 2013). Su duración (10 y 11 de marzo) se conserva en «duracion».",
+   "geometria": "permitida",
+   "duracion": {
+    "desde": "2013-03-10",
+    "hasta": "2013-03-11"
+   }
+  },
+  "event:6E:p2016": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "2016-12",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de mes).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2021": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2021-11-08",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2024": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2024-09-24",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2026-ar": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2026-01-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6E:p2026-uk": {
+   "tipo": "acontecimiento",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "2026-09-15",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6F:bandera-1816-consagracion": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1816-07-20",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6F:bandera-belgrano-rosario-1812": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1812-02-27",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6F:himno-asamblea-1813": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1813-05-11",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6F:mundial-futbol-argentina-1978": {
+   "tipo": "cultural",
+   "hilo": "cultural",
+   "modo": "sin_estado",
+   "motivo": "capa_cultural"
+  },
+  "event:6F:mundial-futbol-mexico-1986": {
+   "tipo": "cultural",
+   "hilo": "cultural",
+   "modo": "sin_estado",
+   "motivo": "capa_cultural"
+  },
+  "event:6F:mundial-futbol-qatar-2022": {
+   "tipo": "cultural",
+   "hilo": "cultural",
+   "modo": "sin_estado",
+   "motivo": "capa_cultural"
+  },
+  "event:6F:sello-asamblea-1813": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1813-03-12",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6F:tierra-del-fuego-territorio-1957": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1957-02-28",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Fecha de la norma que cuenta el acontecimiento (decreto-ley-2191-1957).",
+   "geometria": "permitida",
+   "fuente": "decreto-ley-2191-1957"
+  },
+  "event:6R:almagro-noa-1535-1536": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1535",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:barco-ii-1551": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1551",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:barco-iii-1552": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1552",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:caboto-garcia-1526-1530": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1526",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:gobernacion-tucuman-1563": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1563",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:ibatín-to-la-toma-1685": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1685",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:la-rioja-1591": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1591",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:magallanes-san-julian-1520": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1520-03-31",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6R:rojas-entrada-1543-1546": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1543",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6R:santa-fe-old-to-current": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1651",
+    "certeza": "baja"
+   },
+   "criterio": "lectura_representativa",
+   "justificacion": "El traslado se declara en el intervalo 1651–1660: se consulta el año de su inicio documentado, sin afirmar cuándo terminó.",
+   "geometria": "permitida"
+  },
+  "event:6R:solis-estuario-1516": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1516",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T01": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1534-05-21",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T02": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1534",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T03": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1541",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T04": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1542-11-20",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T05": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1548",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T07": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1617",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T10": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1783-08-05",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T13": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1813-11-29",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T14": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1814-09-10",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T15": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1814-10-08",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T16": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1815",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T17": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1820",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T18": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-02-26",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T19": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-03-01",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T20": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1820-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de mes).",
+   "geometria": "permitida"
+  },
+  "event:6S:T21": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-03-01",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T22": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1820",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T23": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-04-27",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T24": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1820",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T25": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1821-08-25",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T27": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1834-11-18",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T30": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1854-03-24",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T31": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1854",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T32": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1858-09-29",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T34": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1860",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:6S:T36": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1867-08-13",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de día).",
+   "geometria": "permitida"
+  },
+  "event:6S:T37": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1869",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Fecha documentada del acontecimiento (precisión de año).",
+   "geometria": "permitida"
+  },
+  "event:ret:ley-14037-1951": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1951-07-20",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Sanción de la ley (20-07-1951); el acontecimiento cita la votación en Diputados del 19–20 de julio.",
+   "geometria": "permitida",
+   "fuente": "ley-14037-1951",
+   "retenido": true
+  },
+  "event:ret:ley-23775-1990": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1990-04-26",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Sanción de la ley (26-04-1990).",
+   "geometria": "permitida",
+   "fuente": "ley-23775-1990",
+   "retenido": true
+  },
+  "event:ret:ley-947-1878": {
+   "tipo": "acontecimiento",
+   "hilo": "principal",
+   "modo": "estado",
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1878-10-04",
+    "hasta": "1878-10-05",
+    "certeza": "baja",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "El día (4 o 5 de octubre de 1878) difiere según la transcripción: se conserva el intervalo.",
+   "geometria": "permitida",
+   "retenido": true,
+   "incertidumbre": {
+    "causa": "transcripcion_discrepante"
+   }
+  },
+  "scene:malvinas-01": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "sin_estado",
+   "motivo": "escena_documental_sin_efecto_territorial"
+  },
+  "scene:malvinas-02": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1764-01-01",
+    "hasta": "1774-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1764",
+    "certeza": "alta"
+   },
+   "criterio": "inicio_de_la_escena",
+   "justificacion": "Comienzo del rango de la escena (1764).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Rango 1764–1774; se consulta su comienzo."
+   }
+  },
+  "scene:malvinas-03": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1811-01-01",
+    "hasta": "1829-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1811",
+    "certeza": "alta"
+   },
+   "criterio": "inicio_de_la_escena",
+   "justificacion": "Comienzo del rango de la escena (1811).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Rango 1811–1829; se consulta su comienzo."
+   }
+  },
+  "scene:malvinas-04": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1833-01-02",
+    "hasta": "1833-01-22"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Desplazamiento de autoridades del 3 de enero de 1833, eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Desplazamiento de autoridades del 3 de enero de 1833, eje de la escena."
+   },
+   "fuente": "event:6E:h1833-03"
+  },
+  "scene:malvinas-05": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1960-01-01",
+    "hasta": "1976-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1960-12-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primer hecho de la escena (14 de diciembre de 1960).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Primer hecho de la escena (14 de diciembre de 1960)."
+   },
+   "fuente": "event:6E:d1960"
+  },
+  "scene:malvinas-06": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1982-04-02",
+    "hasta": "1982-04-03"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-02",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Desembarco del 2 de abril de 1982, eje de la escena.",
+   "geometria": "suprimida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Desembarco del 2 de abril de 1982, eje de la escena."
+   },
+   "fuente": "event:6E:g0402",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "scene:malvinas-07": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1982-04-03",
+    "hasta": "1982-06-14"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-04-03",
+    "certeza": "alta"
+   },
+   "criterio": "inicio_de_la_escena",
+   "justificacion": "Primer día de la escena (3 de abril de 1982), respaldado por su primer acontecimiento fechado (Georgias del Sur, 3 de abril). La guerra entera (hasta el 14 de junio) es la duración narrativa de la escena, conservada en su intervalo: no se consulta como incertidumbre. El control de los días siguientes lo resuelven las consultas de cada acontecimiento.",
+   "geometria": "suprimida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Se consulta todo el período de la escena como rango."
+   },
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "scene:malvinas-08": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1982-06-14",
+    "hasta": "2021-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-06-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Rendición del 14 de junio de 1982, inicio de la escena.",
+   "geometria": "suprimida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Rendición del 14 de junio de 1982, inicio de la escena."
+   },
+   "fuente": "event:6E:g0614",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  },
+  "scene:malvinas-09": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1989-01-01",
+    "hasta": "2024-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1989-10-19",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primer hecho de la escena (19 de octubre de 1989).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Primer hecho de la escena (19 de octubre de 1989)."
+   },
+   "fuente": "event:6E:p1989"
+  },
+  "scene:malvinas-10": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "2026-01-01",
+    "hasta": "2026-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "2026",
+    "certeza": "alta"
+   },
+   "criterio": "inicio_de_la_escena",
+   "justificacion": "Año de las posiciones registradas en las fuentes fechadas de la escena (2026).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Ver decisión pendiente sobre el marcador terminal de Malvinas (2025 / 2026)."
+   }
+  },
+  "scene:qc-antes-censo": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1862-01-01",
+    "hasta": "1869-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1869-09-15",
+    "hasta": "1869-09-17",
+    "certeza": "alta",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "corte_censal",
+   "justificacion": "Censo de 1869: el acto final de la escena («contar»).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "La escena cuenta 1862–1869 y termina en el primer censo; se consulta la fecha de ese censo."
+   },
+   "fuente": "census:corte-1869",
+   "incertidumbre": {
+    "causa": "operativo_censal"
+   }
+  },
+  "scene:qc-autonomias": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1820-01-01",
+    "hasta": "1821-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1821-08-25",
+    "certeza": "media"
+   },
+   "criterio": "lectura_representativa",
+   "justificacion": "Última autonomía documentada de la escena (25 de agosto de 1821, Catamarca).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "La escena cuenta autonomías de 1820–1821; se consulta la fecha del último acto documentado."
+   }
+  },
+  "scene:qc-barco-ii": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1551-01-01",
+    "hasta": "1551-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1551",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1551).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1551)."
+   },
+   "fuente": "event:6R:barco-ii-1551"
+  },
+  "scene:qc-barco-iii": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1552-01-01",
+    "hasta": "1552-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1552",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1552).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1552)."
+   },
+   "fuente": "event:6R:barco-iii-1552"
+  },
+  "scene:qc-caboto": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1526-01-01",
+    "hasta": "1530-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1526",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Se consulta el año en que comienza el acontecimiento único de la escena (1526).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Se consulta el año en que comienza el acontecimiento único de la escena (1526)."
+   },
+   "fuente": "event:6R:caboto-garcia-1526-1530"
+  },
+  "scene:qc-concesiones": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1534-01-01",
+    "hasta": "1536-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1534-05-21",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primera concesión de la escena (21 de mayo de 1534).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Primera concesión de la escena (21 de mayo de 1534)."
+   },
+   "fuente": "event:6S:T01"
+  },
+  "scene:qc-cordoba": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1573-01-01",
+    "hasta": "1573-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1573-07-06",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acto fundacional de Córdoba (6 de julio de 1573), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acto fundacional de Córdoba (6 de julio de 1573), eje de la escena."
+   },
+   "fuente": "event:6C:cordoba-1573"
+  },
+  "scene:qc-entradas": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1543-01-01",
+    "hasta": "1546-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1543",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Se consulta el año en que comienza la entrada (1543).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Se consulta el año en que comienza la entrada (1543)."
+   },
+   "fuente": "event:6R:rojas-entrada-1543-1546"
+  },
+  "scene:qc-estados": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1854-01-01",
+    "hasta": "1858-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1854",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Constitución del Estado de Buenos Aires (1854), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Constitución del Estado de Buenos Aires (1854), eje de la escena."
+   },
+   "fuente": "event:6S:T31"
+  },
+  "scene:qc-gobernaciones": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1617-01-01",
+    "hasta": "1617-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1617",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1617).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1617)."
+   },
+   "fuente": "event:6S:T07"
+  },
+  "scene:qc-ibatin": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1565-01-01",
+    "hasta": "1565-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1565-05-31",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (31 de mayo de 1565).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (31 de mayo de 1565)."
+   },
+   "fuente": "event:6C:tucuman-ibatín-1565"
+  },
+  "scene:qc-ibatin-traslado": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1685-01-01",
+    "hasta": "1685-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1685",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1685).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1685)."
+   },
+   "fuente": "event:6R:ibatín-to-la-toma-1685"
+  },
+  "scene:qc-intendencias": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1782-01-01",
+    "hasta": "1782-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1782",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Ordenanza de intendentes (1782), eje de la escena; el acontecimiento declara solo el año como fecha estructurada.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Ordenanza de intendentes (1782), eje de la escena; el acontecimiento declara solo el año como fecha estructurada."
+   },
+   "fuente": "event:5D:ordenanza-intendentes-1782"
+  },
+  "scene:qc-jujuy": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1834-01-01",
+    "hasta": "1834-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1834-11-18",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (18 de noviembre de 1834).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (18 de noviembre de 1834)."
+   },
+   "fuente": "event:6S:T27"
+  },
+  "scene:qc-peru": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1542-01-01",
+    "hasta": "1548-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1542-11-20",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Creación del Virreinato del Perú (20 de noviembre de 1542), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Creación del Virreinato del Perú (20 de noviembre de 1542), eje de la escena."
+   },
+   "fuente": "event:6S:T04"
+  },
+  "scene:qc-provincias-revolucion": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1813-01-01",
+    "hasta": "1815-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1815",
+    "certeza": "media"
+   },
+   "criterio": "fin_de_la_escena",
+   "justificacion": "Configuración resultante al término del proceso de 1813–1815.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "La escena cuenta una secuencia de cuatro actos; se consulta el estado al final del rango (1815). Cada acto tiene su propia fecha."
+   }
+  },
+  "scene:qc-red-norte": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1580-01-01",
+    "hasta": "1593-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1580-06-11",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primera fundación documentada del rango de la escena (11 de junio de 1580).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Primera fundación documentada del rango de la escena (11 de junio de 1580)."
+   },
+   "fuente": "event:6C:buenos-aires-1580"
+  },
+  "scene:qc-reforma-1860": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1860-01-01",
+    "hasta": "1860-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1860",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1860).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1860)."
+   },
+   "fuente": "event:6S:T34"
+  },
+  "scene:qc-reforma-intendencias": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1783-01-01",
+    "hasta": "1784-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1783-08-05",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Revisión del plan (5 de agosto de 1783), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Revisión del plan (5 de agosto de 1783), eje de la escena."
+   },
+   "fuente": "event:6S:T10"
+  },
+  "scene:qc-san-julian": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1520-01-01",
+    "hasta": "1520-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1520-03-31",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (31 de marzo de 1520).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (31 de marzo de 1520)."
+   },
+   "fuente": "event:6R:magallanes-san-julian-1520"
+  },
+  "scene:qc-santa-fe-traslado": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1651-01-01",
+    "hasta": "1660-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1651",
+    "certeza": "baja"
+   },
+   "criterio": "lectura_representativa",
+   "justificacion": "El traslado se declara en el intervalo 1651–1660: se consulta el año de su inicio.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Inicio de un intervalo declarado; no se afirma cuándo terminó el traslado."
+   }
+  },
+  "scene:qc-santiago": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1553-01-01",
+    "hasta": "1553-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1553",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1553).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1553)."
+   },
+   "fuente": "event:6C:santiago-del-estero-1553"
+  },
+  "scene:qc-solis": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1516-01-01",
+    "hasta": "1516-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1516",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1516).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1516)."
+   },
+   "fuente": "event:6R:solis-estuario-1516"
+  },
+  "scene:qc-tucuman": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1563-01-01",
+    "hasta": "1563-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1563",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (1563).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (1563)."
+   },
+   "fuente": "event:6R:gobernacion-tucuman-1563"
+  },
+  "scene:s01": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "sin_estado",
+   "motivo": "prehispanico_sin_politica"
+  },
+  "scene:s02": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1527-01-01",
+    "hasta": "1527-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1527-05",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Acontecimiento único de la escena (mayo de 1527).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Acontecimiento único de la escena (mayo de 1527)."
+   },
+   "fuente": "event:6C:sancti-spiritu-1527"
+  },
+  "scene:s03": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1550-01-01",
+    "hasta": "1660-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1550",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primer asiento de la secuencia de traslados (1550).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Primer asiento de la secuencia de traslados (1550)."
+   },
+   "fuente": "event:6C:el-barco-1550"
+  },
+  "scene:s04": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1561-01-01",
+    "hasta": "1594-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1561-03-02",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Primera fundación de la selección (2 de marzo de 1561).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Primera fundación de la selección (2 de marzo de 1561)."
+   },
+   "fuente": "event:6C:mendoza-1561"
+  },
+  "scene:s05": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1776-01-01",
+    "hasta": "1784-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1776-08-01",
+    "certeza": "baja"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Creación del Virreinato (1 de agosto de 1776), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Creación del Virreinato (1 de agosto de 1776), eje de la escena."
+   },
+   "fuente": "event:6C:virreinato-1776"
+  },
+  "scene:s06": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1806-01-01",
+    "hasta": "1810-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1810-05-25",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Cambio de autoridad del 25 de mayo de 1810, culminación de la crisis que cuenta la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Cambio de autoridad del 25 de mayo de 1810, culminación de la crisis que cuenta la escena."
+   },
+   "fuente": "event:6D:h04-mayo"
+  },
+  "scene:s07": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1810-01-01",
+    "hasta": "1815-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1812",
+    "certeza": "media"
+   },
+   "criterio": "lectura_representativa",
+   "justificacion": "Año en que se concentran los primeros hechos fechados de la escena (1812).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "Escena de 1810–1815 sin cambio jurisdiccional propio: se elige un año con hechos documentados; podría elegirse otro."
+   }
+  },
+  "scene:s08": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1816-01-01",
+    "hasta": "1818-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1816-07-09",
+    "certeza": "alta"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Declaración de la independencia (9 de julio de 1816), eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Declaración de la independencia (9 de julio de 1816), eje de la escena."
+   },
+   "fuente": "event:6D:h17-independencia"
+  },
+  "scene:s09": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "sin_estado",
+   "motivo": "escena_documental_sin_efecto_territorial"
+  },
+  "scene:s10": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1820-01-01",
+    "hasta": "1825-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1820-02-23",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Pacto de Pilar (23 de febrero de 1820), primer acto de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Pacto de Pilar (23 de febrero de 1820), primer acto de la escena."
+   },
+   "fuente": "event:5D:pacto-pilar-1820"
+  },
+  "scene:s11": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1831-01-01",
+    "hasta": "1853-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "mes",
+    "valor": "1852-09",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Separación institucional de septiembre de 1852, eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Separación institucional de septiembre de 1852, eje de la escena."
+   },
+   "fuente": "event:6D:h28-dos-organizaciones"
+  },
+  "scene:s12": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1859-01-01",
+    "hasta": "1865-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1862-10-13",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Ley 28 (13 de octubre de 1862): la norma que ilustra que reunificar no cerró el mapa.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "Escena de 1859–1865 con cuatro hechos; se elige la norma que da nombre a la tesis de la escena (territorios nacionales). Alternativas: Pavón (1861-09-17) o el fin del rango (1865)."
+   },
+   "fuente": "ley-28-1862"
+  },
+  "scene:s13": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1867-01-01",
+    "hasta": "1881-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1878",
+    "certeza": "media"
+   },
+   "criterio": "lectura_representativa",
+   "justificacion": "Año en que se concentran los hechos fechados de la escena (1878).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "Escena de 1867–1881 sin cambio jurisdiccional propio; incluye un acontecimiento retenido y uno excluido. Se elige el año con más hechos."
+   }
+  },
+  "scene:s14": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1880-01-01",
+    "hasta": "1884-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1884-10-01",
+    "hasta": "1884-10-16",
+    "certeza": "media",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Ley 1532 (octubre de 1884), que cierra la organización que cuenta la escena; su fecha consta con dos versiones.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "Escena con dos hitos (Capital, 1880; territorios, 1884). Se consulta el segundo por ser el que cierra la escena; cada hito tiene su fecha propia. Conflicto CF-LEY-1532 abierto."
+   },
+   "fuente": "ley-1532-1884",
+   "conflicto": "CF-LEY-1532",
+   "incertidumbre": {
+    "causa": "conflicto_documental"
+   }
+  },
+  "scene:s15": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1881-01-01",
+    "hasta": null
+   },
+   "fechaDeEstado": {
+    "tipo": "intervalo",
+    "desde": "1884-10-01",
+    "hasta": "1884-10-16",
+    "certeza": "media",
+    "semantica": "incertidumbre"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Ley 1532 (octubre de 1884): la administración de los territorios, contrapuesta a la delimitación (Chile, 1881); su fecha consta con dos versiones.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "Escena «1881–1884 y después»; se consulta la norma de administración. Conflicto CF-LEY-1532 abierto."
+   },
+   "fuente": "ley-1532-1884",
+   "conflicto": "CF-LEY-1532",
+   "incertidumbre": {
+    "causa": "conflicto_documental"
+   }
+  },
+  "scene:s16": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1951-01-01",
+    "hasta": "1957-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1957-02-28",
+    "certeza": "alta"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Último acto de la secuencia: restablecimiento del territorio de Tierra del Fuego (28 de febrero de 1957).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "alto",
+    "motivo": "La escena cuenta tres actos (1951, 1955, 1957) y procesos interrumpidos; se consulta el último. Ninguna fecha única la representa."
+   },
+   "fuente": "event:6F:tierra-del-fuego-territorio-1957"
+  },
+  "scene:s17": {
+   "tipo": "escena",
+   "hilo": "principal",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1990-01-01",
+    "hasta": "2009-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1990-04-26",
+    "certeza": "alta"
+   },
+   "criterio": "fecha_de_norma",
+   "justificacion": "Ley 23.775 (26 de abril de 1990), norma central de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "La escena cubre 1990–2009; se consulta la norma que crea la provincia (acontecimiento retenido: no se levanta)."
+   },
+   "fuente": "ley-23775-1990"
+  },
+  "scene:s18": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1764-01-01",
+    "hasta": "1831-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "anio",
+    "valor": "1764",
+    "certeza": "alta"
+   },
+   "criterio": "inicio_de_la_escena",
+   "justificacion": "Comienzo del panorama cronológico de la escena (1764).",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Panorama 1764–1831; se consulta su comienzo."
+   }
+  },
+  "scene:s19": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1833-01-02",
+    "hasta": "1833-01-22"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1833-01-03",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Desplazamiento de autoridades del 3 de enero de 1833, eje de la escena.",
+   "geometria": "permitida",
+   "revision": {
+    "nivel": "bajo",
+    "motivo": "Desplazamiento de autoridades del 3 de enero de 1833, eje de la escena."
+   },
+   "fuente": "event:6E:h1833-03"
+  },
+  "scene:s20": {
+   "tipo": "escena",
+   "hilo": "malvinas",
+   "modo": "estado",
+   "intervaloNarrativo": {
+    "desde": "1960-01-01",
+    "hasta": "2024-12-31"
+   },
+   "fechaDeEstado": {
+    "tipo": "dia",
+    "valor": "1982-06-14",
+    "certeza": "media"
+   },
+   "criterio": "dia_del_acontecimiento",
+   "justificacion": "Rendición del 14 de junio de 1982, eje de «después de 1982».",
+   "geometria": "suprimida",
+   "revision": {
+    "nivel": "medio",
+    "motivo": "Rendición del 14 de junio de 1982, eje de «después de 1982»."
+   },
+   "fuente": "event:6E:g0614",
+   "motivoSuprimida": "Durante la guerra de 1982 el marco censal no distingue la administración efectiva de las islas: se informa el estado sin dibujar la reconstrucción censal."
+  }
+ }
+}

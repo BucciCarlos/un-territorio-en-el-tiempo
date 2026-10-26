@@ -87,17 +87,43 @@ describe('7T-B1 · motor territorial, fixtures sintéticos', () => {
     const paths=screen.getByTestId('territorial-layer').querySelectorAll('path');
     expect(paths[0]).toHaveAttribute('fill','none'); expect(paths[0]).toHaveAttribute('stroke-width','1.1'); expect(paths[1]).toHaveAttribute('stroke-width','1.8');
   });
-  it('integra el proveedor en Story para un enlace censal real, sin sustituir sus datos', async () => {
+  /* E4-D: la expectativa original («la capa territorial se dibuja sobre un censo real de 1869 aunque su corte sea de 1820») nacía antes del motor temporal y trataba una
+     referencia ANTERIOR como si siguiera vigente. Esa persistencia (`earlier-reference`) no acredita nada para la fecha consultada: ya no se dibuja automáticamente. Lo que sigue
+     siendo válido —la capa política va sobre las subdivisiones censales, y se dibuja cuando el respaldo SÍ es aplicable a la fecha— se comprueba abajo. */
+  const storyWith = (hash: string, data = loadRealData()) => {
     vi.stubGlobal('matchMedia', () => ({matches:true,addEventListener:()=>{},removeEventListener:()=>{}}));
-    window.history.replaceState(null,'','#p=c1869');
+    window.history.replaceState(null,'',hash);
+    return render(<Story data={data} dataBase="./data/" fetchImpl={diskFetch()} territorialProvider={createTerritorialProvider(fixture())} />);
+  };
+  const go = (hash: string) => act(() => { window.history.replaceState(null,'',hash); window.dispatchEvent(new PopStateEvent('popstate')); });
+  it('Story: un censo real de 1869 NO dibuja la referencia anterior de 1820 (sin respaldo para esa fecha); sus datos no se sustituyen', async () => {
     const data=loadRealData(), before=JSON.stringify(data);
-    // Usa el ID censal real, no el supuesto ID del enlace anterior.
-    window.history.replaceState(null,'','#p='+data.census!.cortes[0]!.periodId);
-    render(<Story data={data} dataBase="./data/" fetchImpl={diskFetch()} territorialProvider={createTerritorialProvider(fixture())} />);
-    await screen.findByTestId('territorial-layer'); await screen.findByTestId('census-layer');
-    const svg=screen.getByTestId('story-svg');
-    expect(svg.querySelector('[data-testid=census-layer]')!.compareDocumentPosition(svg.querySelector('[data-testid=territorial-layer]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    storyWith('#p='+data.census!.cortes[0]!.periodId, data);
+    await screen.findByTestId('census-layer');
+    await new Promise(r=>setTimeout(r,250));
+    expect(screen.queryByTestId('territorial-layer')).toBeNull();
+    expect(screen.queryByTestId('territorial-legend')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/ref\. 18/);
     expect(JSON.stringify(data)).toBe(before);
+  });
+  it('Story: la capa territorial se dibuja SOLO cuando su vigencia documentada alcanza la fecha (1782), por encima de las subdivisiones, con su advertencia', async () => {
+    storyWith('#h=qc-intendencias');
+    const layer = await screen.findByTestId('territorial-layer');
+    expect(layer.querySelector('[data-temporal-mode]')!.getAttribute('data-temporal-mode')).not.toBe('earlier-reference');
+    expect(screen.getByTestId('territorial-legend')).toHaveTextContent('Geometría respaldada para el período');
+    expect(screen.getByTestId('territorial-legend')).toHaveTextContent(/no representa/i);
+  });
+  it('Story, navegación no cronológica: 1782 → censo 1869 → 1782 → escena sin geometría; el resultado depende solo de la selección actual', async () => {
+    const data=loadRealData();
+    storyWith('#h=qc-intendencias', data);
+    await screen.findByTestId('territorial-layer');
+    go('#p='+data.census!.cortes[0]!.periodId);
+    await waitFor(()=>expect(screen.queryByTestId('territorial-layer')).toBeNull());
+    go('#h=qc-intendencias');
+    await screen.findByTestId('territorial-layer');
+    go('#h=s14');
+    await waitFor(()=>expect(screen.queryByTestId('territorial-layer')).toBeNull());
+    expect(screen.queryByTestId('territorial-legend')).toBeNull();
   });
   it('descarta cargas tardías y oculta inmediatamente el corte anterior al retroceder', async () => {
     const p=createTerritorialProvider(fixture()); let finish!: () => void;

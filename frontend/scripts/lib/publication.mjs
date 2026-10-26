@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { componentDependencies } from './publicationDependencies.mjs';
+import { proyectarBytes, verificarProyeccion } from './estadosPublico.mjs';
 import { buildBibliography, bibliographyForUnit, validateBibliography } from '../../src/bibliography/catalog.mjs';
 
 export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -69,6 +70,28 @@ const COMPONENTS = {
     match: (rel) => rel === 'geo/referencia/limites-provinciales-actuales.json',
     rights: 'Derivado de la base censal 2010 (CC BY 2.5 AR); no son fronteras de época.',
   },
+  // R2-B1: atribución administrativa por corte (grupos de unidades censales + arcos compartidos). Registro de dos componentes nuevos:
+  // se aprueban enteros, por hash, con las mismas verificaciones de JSON, licencias y marcadores que el resto. No relaja ninguna.
+  'component:jurisdicciones': {
+    title: 'Atribución administrativa por corte censal 1869–1991 (unidades censales agrupadas por jurisdicción, con norma, certeza y limitaciones; sin fronteras de época)',
+    required: false,
+    match: (rel) => rel.startsWith('geo/jurisdicciones/'),
+    rights: 'Derivado de las unidades censales de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada; cadena de derechos de los insumos y correspondencia con los archivos 3B pendientes de decisión del autor. Unidades agrupadas por unión, sin vértices nuevos (cambios declarados). Atribución administrativa sobre geometría censal retrospectiva, dentro del contorno actual: no es frontera política de la época ni control efectivo.',
+  },
+  'component:matriz-estatus': {
+    title: 'Matriz de estatus administrativo por corte censal (sin geometría; norma, certeza y limitaciones por celda)',
+    required: false,
+    match: (rel) => rel.startsWith('jurisdicciones/'),
+    rights: 'Elaboración del proyecto a partir de normas citadas con su URL oficial; no contiene geometría. El estatus es el atribuido al corte censal, no el del período entre censos ni el control efectivo.',
+  },
+  // R2-C/E1: catálogo de estados históricos (datos, sin geometría propia; referencia geometrías censales retrospectivas como observación o referencia
+  // condicionada). Queda bloqueado por la licencia pendiente del insumo censal que declara en `portadores` y por la falta de aprobaciones. No relaja nada.
+  'component:estados': {
+    title: 'Catálogo de estados históricos 1862–1994 (entidades, cambios fechados con su norma, estados con certeza de existencia, condición y límites, conflictos de fechas y referencias condicionadas a geometrías censales retrospectivas)',
+    required: false,
+    match: (rel) => rel.startsWith('estados/'),
+    rights: 'Elaboración del proyecto a partir de normas citadas con su URL oficial. Referencia geometrías censales retrospectivas de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada, con la cadena de derechos de los insumos pendiente de decisión del autor. Las geometrías no son fronteras de la época ni indican control efectivo.',
+  },
   'component:base-geografica': {
     title: 'Base geográfica física de Sudamérica (costa, islas, lagos, ríos y rótulos de regiones físicas actuales; Natural Earth 1:10m)',
     required: false,
@@ -88,11 +111,28 @@ export function walk(dir, base = dir) {
 export function loadReview(dataDir) {
   const rels = walk(dataDir).sort();
   const bytes = new Map(rels.map((r) => [r, readFileSync(join(dataDir, r))]));
+  // E7-P3: lo que viaja del catálogo de estados y de las fechas de estado es SU PROYECCIÓN PÚBLICA (sin marcas de revisión ni rastro de lo retenido), no el
+  // documento de revisión. Se calcula aquí, de forma pura, para que inventario, hashes, aprobación, composición y verificación vean los mismos bytes.
+  // Si no se puede garantizar, los bytes de revisión quedan como están (con sus marcas, que la compuerta rechaza) y se informa el motivo.
+  const sourceBytes = new Map();
+  let projectionError = null;
+  if (bytes.has('estados/estados.json') && bytes.has('estados/tiempos.json')) {
+    try {
+      const yaProyectado = JSON.parse(bytes.get('estados/estados.json').toString('utf8')).proyeccionPublica;
+      if (!yaProyectado) {
+        const p = proyectarBytes(bytes.get('estados/estados.json'), bytes.get('estados/tiempos.json'));
+        sourceBytes.set('estados/estados.json', bytes.get('estados/estados.json')); sourceBytes.set('estados/tiempos.json', bytes.get('estados/tiempos.json'));
+        bytes.set('estados/estados.json', p.estados); bytes.set('estados/tiempos.json', p.tiempos);
+      }
+    } catch (error) { projectionError = String(error.message ?? error); }
+  }
   const json = (rel) => (bytes.has(rel) ? JSON.parse(bytes.get(rel).toString('utf8')) : undefined);
   return {
     dataDir,
     files: rels,
     bytes,
+    sourceBytes,
+    projectionError,
     json,
     manifest: json('manifest.json'),
     story: json('narrative/story.json'),
@@ -300,6 +340,7 @@ export function buildInventory(review) {
 
   for (const u of units.filter((u) => u.kind === 'component')) {
     const check = componentDependencies(review, u, units, REVIEW_MARKERS);
+    if (u.id === 'component:estados' && review.projectionError) u.problems.push(`proyección pública no disponible: ${review.projectionError}`);
     u.problems.push(...check.problems);
     u.deps.push(...check.deps);
   }
@@ -674,6 +715,13 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     narrativeEvents: 'narrative/eventos.json',
     ...(files.has('recursos/catalogo.json') ? { resources: 'recursos/catalogo.json' } : {}),
     ...(files.has('geo/referencia/limites-provinciales-actuales.json') ? { provincialReference: 'geo/referencia/limites-provinciales-actuales.json' } : {}),
+    ...(() => {
+      // R2-B2: solo los cortes cuyo archivo viaja (componente aprobado) se declaran; el visor no pide ninguno más.
+      const cuts = Object.fromEntries([...files.keys()].map((f) => /^geo\/jurisdicciones\/(\d{4})\.json$/.exec(f)).filter(Boolean).map((m) => [m[1], m[0]]));
+      return Object.keys(cuts).length ? { jurisdicciones: cuts } : {};
+    })(),
+    // E7-P3: el visor solo resuelve estados si el componente aprobado trae AMBOS documentos proyectados.
+    ...(files.has('estados/estados.json') && files.has('estados/tiempos.json') ? { estados: { catalogo: 'estados/estados.json', tiempos: 'estados/tiempos.json' } } : {}),
     ...(files.has('geo/base/base-fisica-sudamerica.json') ? { geoBase: 'geo/base/base-fisica-sudamerica.json' } : {}),
     ...(files.has('localizaciones/catalogo.json') ? { places: 'localizaciones/catalogo.json' } : {}),
   };
@@ -769,6 +817,10 @@ export function scanLeaks(files, inventory, evaluation, review) {
       out.push(...componentDependencies(review, u, inventory.units, REVIEW_MARKERS).problems.map((p) => `${u.id}: ${p}`));
       for (const dep of u.deps) if (!evaluation.approved.has(dep)) out.push(`${u.id}: dependencia no aprobada ${dep}`);
     }
+  }
+  if (files.has('estados/estados.json') || files.has('estados/tiempos.json')) {
+    if (!files.has('estados/estados.json') || !files.has('estados/tiempos.json')) out.push('estados: el catálogo y las fechas de estado viajan juntos o no viajan');
+    else out.push(...verificarProyeccion(files.get('estados/estados.json'), files.get('estados/tiempos.json')).map((p) => `estados: ${p}`));
   }
   const generated = [...files.entries()].filter(([rel]) => /\.(json|geojson|md|txt)$/i.test(rel));
   for (const rel of NEVER_PUBLIC_FILES) if (files.has(rel)) out.push(`archivo que nunca viaja a la compilación pública: ${rel}`);

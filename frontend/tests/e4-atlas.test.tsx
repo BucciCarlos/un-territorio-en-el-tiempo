@@ -1,0 +1,294 @@
+/**
+ * R2-C / E4-B · el estado territorial resuelto (E1+E2+E3) gobierna mapa, atribución, leyenda, HUD y paneles para escenas, acontecimientos y censos.
+ * jsdom no pinta: se comprueba qué se dibuja, qué se pide a la red y qué dicen los textos. Las capturas están en el informe de la fase.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { App } from '../src/App';
+import { controlledFetch, diskFetch, readJSON } from './helpers';
+
+const ROOT = resolve(__dirname, '..');
+const BASE = '/data';
+const doc = (y: number) => readJSON<any>(`geo/jurisdicciones/${y}.json`);
+
+function mockMedia(wide = true) {
+  window.matchMedia = ((q: string) => ({
+    matches: q.includes('prefers-reduced-motion') ? true : q.includes('min-width: 900px') ? wide : false, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false,
+  })) as unknown as typeof window.matchMedia;
+}
+beforeEach(() => { window.history.replaceState(null, '', '#'); mockMedia(); });
+afterEach(async () => {
+  await new Promise((r) => setTimeout(r, 15));
+  // @ts-expect-error se restablece el entorno de jsdom
+  delete window.matchMedia;
+});
+
+const open = async (hash: string, fetchImpl: unknown = diskFetch()) => {
+  window.history.replaceState(null, '', hash);
+  render(<App dataBase={BASE} fetchImpl={fetchImpl as never} />);
+  await screen.findByTestId(hash.startsWith('#p=') ? 'census-hud' : 'hud', {}, { timeout: 8000 });
+};
+const go = (hash: string) => act(() => { window.history.replaceState(null, '', hash); window.dispatchEvent(new PopStateEvent('popstate')); });
+const layer = () => screen.queryByTestId('attribution-layer');
+const toggle = () => screen.getByTestId('toggle-limites');
+
+describe('escenas con marco aplicable', () => {
+  it('qc-antes-censo (1869): se dibuja la reconstrucción del censo de 1869 como observación, con su fecha consultada en el HUD y la leyenda', async () => {
+    await open('#h=qc-antes-censo');
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe('1869');
+    expect(l.dataset.uso).toBe('observacion_exacta');
+    expect(l.querySelectorAll('.sx-attr__fill')).toHaveLength(doc(1869).features.length);
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(/Estado territorial: del 15 al 17 de septiembre de 1869.*reconstrucción del censo de 1869/);
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/levantado en la fecha consultada/);
+    expect(screen.getByTestId('legend-attribution').textContent).toMatch(/reconstrucción, no fronteras exactas de la época/);
+    expect(screen.queryByTestId('census-layer')).toBeNull(); // la malla censal solo es del corte
+  });
+
+  it('malvinas-09 usa la reconstrucción de 1960 como REFERENCIA condicionada y lo dice con ambas fechas, sin llamarla geometría exacta', async () => {
+    await open('#h=malvinas-09');
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe('1960');
+    expect(l.dataset.uso).toBe('referencia_condicionada');
+    const t = screen.getByTestId('legend-estado').textContent!;
+    expect(t).toMatch(/19 de octubre de 1989/);
+    expect(t).toMatch(/censo de 1960/);
+    expect(t).toMatch(/no es una geometría exacta de esa fecha/);
+  });
+
+  it('el cajón «Mapa y límites» explica el estado: planos separados, sin control inferido, fuentes sin material restringido', async () => {
+    const user = userEvent.setup();
+    await open('#h=qc-antes-censo');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    await user.click(screen.getByTestId('open-context'));
+    await user.click(screen.getByRole('tab', { name: 'Mapa y límites' }));
+    const p = await screen.findByTestId('estado-territorial');
+    expect(within(p).getByTestId('estado-sin-organizar').textContent).toMatch(/Espacio declarado nacional, sin organización \(7\)/);
+    expect(within(p).getByTestId('estado-sin-organizar').textContent).toMatch(/No es una reclamación frente a otro Estado ni prueba que el Estado lo controlara/);
+    expect(within(p).getByTestId('estado-nominal').textContent).toMatch(/no dice quién controlaba efectivamente/);
+    expect(within(p).getByTestId('estado-reclamacion').textContent).toMatch(/distinta de la jurisdicción nominal y del control efectivo/);
+    for (const n of ['Chaco', 'Formosa', 'Misiones', 'La Pampa', 'Tierra del Fuego', 'Chubut', 'Patagonia']) expect(within(p).getByTestId('estado-sin-organizar').textContent).toContain(n);
+    expect(p.textContent).not.toMatch(/R2-|E1|E2|E3|H0|aprobaci|pendiente de revisi|ret:|anida|research\//i);
+  });
+});
+
+describe('sin geometría aplicable, sin estado y fuera de alcance', () => {
+  it('s14 (Ley 1532, fecha incierta): informa el estado, no dibuja ninguna geometría y lo explica', async () => {
+    await open('#h=s14');
+    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
+    expect(layer()).toBeNull();
+    expect(screen.getByTestId('legend-estado').dataset.naturaleza).toBe('sin_geometria');
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/fecha incierta/);
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/en transición o es discutida|no existe una reconstrucción/);
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(/sin mapa político/);
+    expect(screen.getByTestId('legend-historical')).toBeInTheDocument(); // la base física y la referencia actual siguen sin jurisdicciones de época
+  });
+
+  it('s15 y s16 tampoco dibujan; el contorno actual y la base física permanecen', async () => {
+    await open('#h=s15');
+    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
+    expect(layer()).toBeNull();
+    go('#h=s16');
+    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's16'));
+    expect(layer()).toBeNull();
+    expect(screen.getByTestId('story-reference')).toBeInTheDocument();
+  });
+
+  it('s01 (prehispánica): sin estado, sin HUD de fecha territorial, sin leyenda de estado y sin geometría', async () => {
+    await open('#h=s01');
+    await new Promise((r) => setTimeout(r, 150));
+    expect(screen.queryByTestId('hud-estado')).toBeNull();
+    expect(screen.queryByTestId('legend-estado')).toBeNull();
+    expect(layer()).toBeNull();
+  });
+
+  it('s12 (antes de 1869; Ley 28): estado documentado, tránsito entre planos, sin marco; los siete espacios sin organizar no se muestran como reclamación', async () => {
+    const user = userEvent.setup();
+    await open('#h=s12');
+    await waitFor(() => expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/));
+    expect(layer()).toBeNull();
+    await user.click(screen.getByTestId('open-context'));
+    await user.click(screen.getByRole('tab', { name: 'Mapa y límites' }));
+    const p = await screen.findByTestId('estado-territorial');
+    const rec = within(p).queryByTestId('estado-reclamacion');
+    for (const n of ['Chaco', 'Formosa', 'Misiones', 'La Pampa', 'Tierra del Fuego', 'Chubut', 'Patagonia']) expect(rec?.textContent ?? '').not.toContain(n);
+  });
+});
+
+describe('navegación: el mapa sigue a la selección y no hereda', () => {
+  it('de una escena con marco a una sin marco el relleno anterior desaparece; volver recupera el portador correcto', async () => {
+    await open('#h=qc-antes-censo');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    go('#h=s14');
+    await waitFor(() => expect(layer()).toBeNull());
+    go('#h=qc-antes-censo');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(layer()!.dataset.corte).toBe('1869');
+  });
+
+  it('orden no cronológico: 1960 → 1869 → 1991 → epílogo de datos: cada selección dibuja solo su portador', async () => {
+    await open('#p=corte-1960');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(layer()!.dataset.corte).toBe('1960');
+    go('#h=qc-antes-censo');
+    await waitFor(() => expect(layer()?.dataset.corte).toBe('1869'));
+    go('#p=corte-1991');
+    await waitFor(() => expect(layer()?.dataset.corte).toBe('1991'));
+    go('#h=s01');
+    await waitFor(() => expect(layer()).toBeNull());
+  });
+
+  it('respuesta tardía: si se sale de la escena antes de que llegue su portador, la capa no aparece después', async () => {
+    const net = controlledFetch();
+    net.hold('geo/jurisdicciones/1869.json');
+    await open('#h=qc-antes-censo', net.fn);
+    await waitFor(() => expect(net.calls).toContain('geo/jurisdicciones/1869.json'));
+    expect(layer()).toBeNull();
+    go('#h=s14');
+    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's14'));
+    await act(async () => { net.release('geo/jurisdicciones/1869.json'); await new Promise((r) => setTimeout(r, 120)); });
+    expect(layer()).toBeNull();
+  });
+
+  it('un portador ya visto no se vuelve a pedir; el catálogo y las fechas se piden una sola vez', async () => {
+    const net = controlledFetch();
+    await open('#h=qc-antes-censo', net.fn);
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    go('#h=s14'); await waitFor(() => expect(layer()).toBeNull());
+    go('#h=qc-antes-censo'); await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(net.calls.filter((c) => c === 'geo/jurisdicciones/1869.json')).toHaveLength(1);
+    expect(net.calls.filter((c) => c === 'estados/estados.json')).toHaveLength(1);
+    expect(net.calls.filter((c) => c === 'estados/tiempos.json')).toHaveLength(1);
+  });
+
+  it('si los documentos de estados no se pueden leer, el atlas sigue funcionando con el comportamiento previo (censos con su atribución)', async () => {
+    const net = controlledFetch();
+    net.fail('estados/estados.json');
+    await open('#p=corte-1895', net.fn);
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(screen.queryByTestId('hud-estado')).toBeNull();
+  });
+});
+
+describe('acontecimientos: su fecha propia prevalece sobre la de la escena', () => {
+  it('s12 sin marco (13-10-1862); su acontecimiento de 1865 usa SU fecha y la referencia condicionada de 1869; al volver a la escena el marco desaparece', async () => {
+    await open('#h=s12');
+    await waitFor(() => expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/));
+    expect(layer()).toBeNull();
+    go('#h=s12&e=6D%3Ah31-paraguay');
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe('1869');
+    expect(l.dataset.uso).toBe('referencia_condicionada');
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(/1865/);
+    go('#h=s12');
+    await waitFor(() => expect(layer()).toBeNull());
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/);
+  });
+  it('malvinas-05: la escena y su acontecimiento de 1960 usan el censo de 1960 como observación en la fecha del hecho', async () => {
+    await open('#h=malvinas-05&e=6E%3Ad1960');
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe('1960');
+    expect(l.dataset.uso).toBe('observacion_exacta');
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(/14 de diciembre de 1960/);
+  });
+});
+
+describe('censos', () => {
+  it.each([1869, 1895, 1947, 1991])('%i: observación en su propia fecha', async (y) => {
+    await open(`#p=corte-${y}`);
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe(String(y));
+    expect(l.dataset.uso).toBe('observacion_exacta');
+    expect(screen.getByTestId('hud-estado').textContent).toMatch(new RegExp(`reconstrucción del censo de ${y}`));
+  });
+  it('1970: referencia condicionada de 1960 con el título correcto del panel (no se presenta como atribución de 1970)', async () => {
+    const user = userEvent.setup();
+    await open('#p=corte-1970');
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.corte).toBe('1960');
+    expect(l.dataset.uso).toBe('referencia_condicionada');
+    await user.click(screen.getByTestId('census-details'));
+    expect((await screen.findByTestId('attribution-panel')).textContent).toMatch(/Referencia del censo de 1960 para la fecha consultada \(1970\)/);
+    expect(screen.getByTestId('attribution-referencia').textContent).toMatch(/No es una geometría de esa fecha/);
+  });
+  it('1914 y 2010: sin geometría; explican el motivo (Los Andes / fuera del alcance) sin dibujar ni heredar', async () => {
+    await open('#p=corte-1914');
+    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
+    expect(layer()).toBeNull();
+    go('#p=corte-2010');
+    await waitFor(() => expect(screen.getByTestId('legend-estado').textContent).toMatch(/1862–1994/));
+    expect(layer()).toBeNull();
+  });
+});
+
+describe('límites actuales', () => {
+  it('encendido en una escena con marco: se AGREGAN solo líneas actuales que no repiten una histórica y no sustituyen el estado', async () => {
+    await open('#h=qc-antes-censo');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    const before = layer()!.innerHTML;
+    fireEvent.click(toggle());
+    const extra = await screen.findByTestId('story-provinces');
+    expect(extra.getAttribute('class')).toMatch(/sx-prov--secondary/);
+    expect(layer()!.innerHTML).toBe(before);
+    expect(screen.getByTestId('legend-provinces').textContent).toMatch(/nunca las de la época/);
+    fireEvent.click(toggle());
+    await waitFor(() => expect(screen.queryByTestId('story-provinces')).toBeNull());
+  });
+  it('sin etiquetas duplicadas de distintas épocas: cada nombre aparece una vez y los actuales llevan «· hoy»', async () => {
+    await open('#h=qc-antes-censo');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    fireEvent.click(toggle());
+    await screen.findByTestId('story-province-labels');
+    const hist = [...screen.getByTestId('attribution-labels').querySelectorAll('text')].map((t) => t.textContent!.toLowerCase());
+    const hoy = [...screen.getByTestId('story-province-labels').querySelectorAll('text')].map((t) => t.textContent!);
+    expect(new Set(hist).size).toBe(hist.length);
+    expect(hoy.every((n) => / · hoy$/.test(n))).toBe(true);
+    for (const n of hoy) expect(hist).not.toContain(n.replace(/ · hoy$/, '').toLowerCase());
+    expect(document.body.textContent).not.toMatch(/ref\. 1[78]\d\d/); // ninguna referencia anterior de otra época
+  });
+  it('encendido en una escena sin geometría histórica: son solo referencia, no se presentan como límites de la época', async () => {
+    await open('#h=s14');
+    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
+    fireEvent.click(toggle());
+    const prov = await screen.findByTestId('story-provinces');
+    expect(prov.getAttribute('class')).not.toMatch(/secondary/);
+    expect(screen.getByTestId('legend-provinces').textContent).toMatch(/nunca las de la época/);
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/sin dibujarlos|no se dibuja una configuración/);
+  });
+});
+
+describe('Malvinas 1982', () => {
+  it('malvinas-07 (guerra): se informa el estado y la evidencia de control por separado, no se dibuja geometría y la leyenda lo explica', async () => {
+    const user = userEvent.setup();
+    await open('#h=malvinas-07');
+    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
+    expect(layer()).toBeNull();
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/no distingue la administración efectiva|no se dibuja/);
+    await user.click(screen.getByTestId('open-context'));
+    await user.click(screen.getByRole('tab', { name: 'Mapa y límites' }));
+    const p = await screen.findByTestId('estado-territorial');
+    expect(within(p).getByTestId('estado-control').textContent).toMatch(/Argentina: administración de hecho/);
+    expect(within(p).getByTestId('estado-control').textContent).not.toMatch(/Reino Unido/);
+    expect(within(p).getByTestId('estado-nominal').textContent).toMatch(/no dice quién controlaba/);
+  });
+});
+
+describe('seguridad y alcance', () => {
+  it('la compilación pública no pide ni resuelve estados (el hook solo se habilita en la vista de revisión) y no se tocó el registro de aprobaciones', () => {
+    const story = readFileSync(resolve(ROOT, 'src/story/Story.tsx'), 'utf8');
+    // E7-P3: en revisión se leen los documentos de revisión; en público, SOLO la proyección que declara el manifiesto aprobado (nunca por defecto).
+    expect(story).toMatch(/useEstadoAtlas\(\{[^}]*enabled: \(__BUILD_MODE__ !== 'public' && review\) \|\| !!publicEstados/);
+    expect(story).toMatch(/const publicEstados = !review \? data\.manifest\.files\.estados \?\? null : null/);
+    const led = JSON.parse(readFileSync(resolve(ROOT, 'content/aprobaciones.json'), 'utf8'));
+    expect(led.aprobaciones).toEqual([]);
+  });
+  it('los archivos de datos de investigación no se piden desde el atlas', async () => {
+    const net = controlledFetch();
+    await open('#h=qc-antes-censo', net.fn);
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(net.calls.some((c) => /research|anida|ipums/i.test(c))).toBe(false);
+  });
+});

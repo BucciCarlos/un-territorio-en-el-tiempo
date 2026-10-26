@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "fase": "E7-P2B",
+  "fecha": "2026-10-26",
+  "alcance": "Diez censos y atlas completo. Expediente interno: no es aprobación ni salida pública.",
+  "consultas": {
+    "canal": "Herramienta web; representación rastreada de las páginas oficiales, no descarga HTTP directa acreditada",
+    "evidenciaExterna": "/tmp/r2c-e7-p2b/evidencia/consulta-web-fuentes.json",
+    "derechos": {
+      "url": "https://www.argentina.gob.ar/terminos-y-condiciones",
+      "apartado": "Propiedad intelectual",
+      "observado": "Declaración CC BY 4.0 para contenidos del administrador, excepto indicación contraria.",
+      "alcance": "Textos de las cuatro páginas cotejadas. No se incorporan imágenes, mapas, facsímiles ni adjuntos."
+    }
+  },
+  "fuentesInternasRetiradasDeBibliografia": [
+    {
+      "id": "informe-fase1-periodos",
+      "kind": "internal_report",
+      "title": "Períodos candidatos y distinciones de categorías (Fase 1)",
+      "author": "Equipo de investigación del proyecto",
+      "url": "research/periodos-candidatos.md",
+      "evidence": "unverified",
+      "license": {
+        "name": "Documento interno — sin licencia de publicación definida",
+        "status": "pending"
+      },
+      "note": "Informe de trabajo. Describe la disponibilidad de datos; no es fuente histórica."
+    },
+    {
+      "id": "informe-fase2b-recomendacion",
+      "kind": "internal_report",
+      "title": "Recomendación de la Fase 2B",
+      "author": "Equipo de investigación del proyecto",
+      "url": "research/historia/recomendacion-fase2b.md",
+      "evidence": "unverified",
+      "license": {
+        "name": "Documento interno — sin licencia de publicación definida",
+        "status": "pending"
+      },
+      "note": "Informe de trabajo. Describe la disponibilidad de datos; no es fuente histórica."
+    }
+  ],
+  "informesConservados": [
+    {
+      "archivo": "research/periodos-candidatos.md",
+      "sha256": "3edd48a53039f21d49d62cfd2ef8067bf8e166c44641e24cd89c6222ed6542ab"
+    },
+    {
+      "archivo": "research/historia/recomendacion-fase2b.md",
+      "sha256": "4e356173f37759c302c7d3a7be6f71b684c7aa093444f68877552d5b02c11183"
+    }
+  ],
+  "motivo": "Los informes preliminares de disponibilidad no sustentan las nuevas afirmaciones históricas. No se cambian sus etiquetas ni se inventa una URL pública; se conservan internamente y se sustituyen las citas por páginas públicas cotejadas.",
+  "resumenesAuxiliares": [
+    {
+      "periodId": "precolonial",
+      "archivo": "frontend/content/periods.base.json",
+      "respaldo": "Art. 75, inciso 17; periods.base.json y las ranuras con geometry=null.",
+      "sourceIds": [
+        "constitucion-texto-oficial"
+      ],
+      "noAcredita": "No valida geometría, control efectivo ni derechos de los nuevos textos. Fuentes institucionales no elevadas a documentos históricos primarios.",
+      "licenseAntes": {
+        "name": "Texto del proyecto — licencia por definir",
+        "status": "pending"
+      },
+      "estadoRevision": {
+        "status": "pending"
+      }
+    },
+    {
+      "periodId": "colonizacion-temprana",
+      "archivo": "frontend/content/periods.base.json",
+      "respaldo": "El Fuerte, comienzo de obras en 1594 y transformaciones de los siglos XVII y XVIII; rangos editoriales existentes.",
+      "sourceIds": [
+        "museo-casa-rosada-fuerte"
+      ],
+      "noAcredita": "No valida geometría, control efectivo ni derechos de los nuevos textos. Fuentes institucionales no elevadas a documentos históricos primarios.",
+      "licenseAntes": {
+        "name": "Texto del proyecto — licencia por definir",
+        "status": "pending"
+      },
+      "estadoRevision": {
+        "status": "pending"
+      }
+    },
+    {
+      "periodId": "virreinato",
+      "archivo": "frontend/content/periods.base.json",
+      "respaldo": "El Fuerte, párrafo sobre 1776; nota 25/05/2026 sobre la Junta de Buenos Aires. Cierre 1810: referencia editorial, no extinción general acreditada.",
+      "sourceIds": [
+        "museo-casa-rosada-fuerte",
+        "mecon-revolucion-mayo"
+      ],
+      "noAcredita": "No valida geometría, control efectivo ni derechos de los nuevos textos. Fuentes institucionales no elevadas a documentos históricos primarios.",
+      "licenseAntes": {
+        "name": "Texto del proyecto — licencia por definir",
+        "status": "pending"
+      },
+      "estadoRevision": {
+        "status": "pending"
+      }
+    },
+    {
+      "periodId": "independencia",
+      "archivo": "frontend/content/periods.base.json",
+      "respaldo": "Notas institucionales sobre 25/05/1810 y 09/07/1816. El valor circa 1860 procede de la plantilla, no de esas notas; sigue sujeto a decisión editorial.",
+      "sourceIds": [
+        "mecon-revolucion-mayo",
+        "sigen-independencia-1816"
+      ],
+      "noAcredita": "No valida geometría, control efectivo ni derechos de los nuevos textos. Fuentes institucionales no elevadas a documentos históricos primarios.",
+      "licenseAntes": {
+        "name": "Texto del proyecto — licencia por definir",
+        "status": "pending"
+      },
+      "estadoRevision": {
+        "status": "pending"
+      }
+    },
+    {
+      "periodId": "actualidad",
+      "archivo": "frontend/content/periods.base.json",
+      "respaldo": "Constitución, arts. 1, 121 y 129; layers.base.json, referencia-contemporanea; diez cortes 1869–2010 de SYNC.",
+      "sourceIds": [
+        "constitucion-texto-oficial",
+        "ign-capas-sig"
+      ],
+      "noAcredita": "No valida geometría, control efectivo ni derechos de los nuevos textos. Fuentes institucionales no elevadas a documentos históricos primarios.",
+      "licenseAntes": {
+        "name": "Texto del proyecto — licencia por definir",
+        "status": "pending"
+      },
+      "estadoRevision": {
+        "status": "pending"
+      }
+    }
+  ],
+  "advertencia": "Se conserva validation.status=pending y la licencia propia pending de cada resumen. La declaración del portal es una licencia de la fuente, no aprobación humana ni acreditación completa de insumos censales."
+}

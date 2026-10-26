@@ -1,31 +1,5 @@
 [
   {
-    "id": "informe-fase1-periodos",
-    "kind": "internal_report",
-    "title": "Períodos candidatos y distinciones de categorías (Fase 1)",
-    "author": "Equipo de investigación del proyecto",
-    "url": "research/periodos-candidatos.md",
-    "evidence": "unverified",
-    "license": {
-      "name": "Documento interno — sin licencia de publicación definida",
-      "status": "pending"
-    },
-    "note": "Informe de trabajo. Describe la disponibilidad de datos; no es fuente histórica."
-  },
-  {
-    "id": "informe-fase2b-recomendacion",
-    "kind": "internal_report",
-    "title": "Recomendación de la Fase 2B",
-    "author": "Equipo de investigación del proyecto",
-    "url": "research/historia/recomendacion-fase2b.md",
-    "evidence": "unverified",
-    "license": {
-      "name": "Documento interno — sin licencia de publicación definida",
-      "status": "pending"
-    },
-    "note": "Informe de trabajo. Describe la disponibilidad de datos; no es fuente histórica."
-  },
-  {
     "id": "ign-capas-sig",
     "kind": "cartographic",
     "title": "Capas SIG del Instituto Geográfico Nacional",
@@ -46,6 +20,90 @@
       ]
     },
     "note": "Cartografía actual oficial. Solo como referencia contemporánea."
+  },
+  {
+    "id": "constitucion-texto-oficial",
+    "kind": "norm",
+    "title": "Constitución de la Nación Argentina — texto oficial publicado por Ley 24.430",
+    "author": "Honorable Congreso de la Nación Argentina / Argentina.gob.ar",
+    "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto",
+    "accessedOn": "2026-10-26",
+    "evidence": "primary_document",
+    "license": {
+      "name": "CC BY 4.0 — declaración del portal para sus textos, salvo excepciones",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Honorable Congreso de la Nación Argentina / Argentina.gob.ar. Constitución de la Nación Argentina — texto oficial publicado por Ley 24.430. https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto. Referencia y paráfrasis del proyecto.",
+      "conditions": [
+        "La declaración CC BY 4.0 de Argentina.gob.ar se aplica a contenidos del administrador, salvo indicación contraria. Se cotejó el texto de esta página; no se incorporan sus imágenes ni archivos enlazados.",
+        "Uso en el atlas: referencia y paráfrasis breve con atribución y enlace; no se redistribuye la página. La licencia de la fuente no asigna derechos a los nuevos textos del proyecto.",
+        "Términos consultados: https://www.argentina.gob.ar/terminos-y-condiciones, apartado Propiedad intelectual. La verificación de esta declaración no constituye aprobación histórica humana."
+      ]
+    },
+    "note": "Lectura focal: arts. 1, 75 inciso 17, 121 y 129. Respalda reconocimiento constitucional y organización institucional; no delimita presencia precolonial ni acredita control efectivo o fronteras para fechas anteriores. No se traslada la fecha de publicación del texto ordenado al contrato temporal."
+  },
+  {
+    "id": "museo-casa-rosada-fuerte",
+    "kind": "institutional",
+    "title": "El Fuerte — sede del poder político",
+    "author": "Museo Casa Rosada / Presidencia de la Nación",
+    "url": "https://www.argentina.gob.ar/node/479088",
+    "accessedOn": "2026-10-26",
+    "evidence": "institutional",
+    "license": {
+      "name": "CC BY 4.0 — declaración del portal para sus textos, salvo excepciones",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Museo Casa Rosada / Presidencia de la Nación. El Fuerte — sede del poder político. https://www.argentina.gob.ar/node/479088. Referencia y paráfrasis del proyecto.",
+      "conditions": [
+        "La declaración CC BY 4.0 de Argentina.gob.ar se aplica a contenidos del administrador, salvo indicación contraria. Se cotejó el texto de esta página; no se incorporan sus imágenes ni archivos enlazados.",
+        "Uso en el atlas: referencia y paráfrasis breve con atribución y enlace; no se redistribuye la página. La licencia de la fuente no asigna derechos a los nuevos textos del proyecto.",
+        "Términos consultados: https://www.argentina.gob.ar/terminos-y-condiciones, apartado Propiedad intelectual. La verificación de esta declaración no constituye aprobación histórica humana."
+      ]
+    },
+    "note": "Texto institucional leído: comienzo de obras en 1594, transformaciones durante los siglos XVII y XVIII, creación del virreinato en 1776 y sede colonial hasta la Revolución de Mayo de 1810. Describe Buenos Aires, no el conjunto del espacio colonial; no es la Real Cédula ni una fuente de polígonos. Imágenes no incorporadas."
+  },
+  {
+    "id": "mecon-revolucion-mayo",
+    "kind": "institutional",
+    "title": "25 de mayo de 1810 – Día de la Revolución de Mayo y Primer Gobierno Patrio",
+    "author": "Argentina.gob.ar (nota institucional)",
+    "url": "https://www.argentina.gob.ar/node/431366",
+    "accessedOn": "2026-10-26",
+    "evidence": "institutional",
+    "license": {
+      "name": "CC BY 4.0 — declaración del portal para sus textos, salvo excepciones",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Argentina.gob.ar (nota institucional). 25 de mayo de 1810 – Día de la Revolución de Mayo y Primer Gobierno Patrio. https://www.argentina.gob.ar/node/431366. Referencia y paráfrasis del proyecto.",
+      "conditions": [
+        "La declaración CC BY 4.0 de Argentina.gob.ar se aplica a contenidos del administrador, salvo indicación contraria. Se cotejó el texto de esta página; no se incorporan sus imágenes ni archivos enlazados.",
+        "Uso en el atlas: referencia y paráfrasis breve con atribución y enlace; no se redistribuye la página. La licencia de la fuente no asigna derechos a los nuevos textos del proyecto.",
+        "Términos consultados: https://www.argentina.gob.ar/terminos-y-condiciones, apartado Propiedad intelectual. La verificación de esta declaración no constituye aprobación histórica humana."
+      ]
+    },
+    "note": "Nota institucional del 25/05/2026: dimisión de Cisneros y establecimiento de la Primera Junta en Buenos Aires el 25/05/1810. No equivale a demostrar extinción simultánea de todo el virreinato ni a verificar una extensión territorial."
+  },
+  {
+    "id": "sigen-independencia-1816",
+    "kind": "institutional",
+    "title": "9 de Julio: Día de la Independencia",
+    "author": "Argentina.gob.ar (nota institucional)",
+    "url": "https://www.argentina.gob.ar/node/204987",
+    "accessedOn": "2026-10-26",
+    "evidence": "institutional",
+    "license": {
+      "name": "CC BY 4.0 — declaración del portal para sus textos, salvo excepciones",
+      "status": "verified",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution": "Argentina.gob.ar (nota institucional). 9 de Julio: Día de la Independencia. https://www.argentina.gob.ar/node/204987. Referencia y paráfrasis del proyecto.",
+      "conditions": [
+        "La declaración CC BY 4.0 de Argentina.gob.ar se aplica a contenidos del administrador, salvo indicación contraria. Se cotejó el texto de esta página; no se incorporan sus imágenes ni archivos enlazados.",
+        "Uso en el atlas: referencia y paráfrasis breve con atribución y enlace; no se redistribuye la página. La licencia de la fuente no asigna derechos a los nuevos textos del proyecto.",
+        "Términos consultados: https://www.argentina.gob.ar/terminos-y-condiciones, apartado Propiedad intelectual. La verificación de esta declaración no constituye aprobación histórica humana."
+      ]
+    },
+    "note": "Nota institucional del 09/07/2020: firma del Acta de la Independencia por representantes reunidos en Tucumán el 09/07/1816. No se afirma haber cotejado aquí el manuscrito del acta. Respalda el hito; no el cierre editorial circa 1860 ni sus límites geográficos."
   },
   {
     "id": "conicet-deptos-censales",

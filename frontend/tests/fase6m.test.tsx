@@ -547,7 +547,19 @@ describe('Malvinas conserva su bloque prudente; móvil y accesibilidad', () => {
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 'malvinas-09');
     // ninguna manchas indígena ni jurisdicción en Malvinas
     expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
-    expect(screen.getByTestId('legend-historical')).toHaveTextContent(/no se dibujan/);
+    // E4: malvinas-09 (1990–1991) tiene un marco aplicable según el resolutor temporal. Se dibuja SOLO como reconstrucción censal retrospectiva (no frontera de época ni control), con su fecha y su fuente en la leyenda.
+    expect(screen.queryByTestId('legend-historical')).toBeNull();
+    expect(screen.getByTestId('legend-estado')).toHaveTextContent(/Estado territorial/);
+    expect(screen.getByTestId('legend-attribution')).toHaveTextContent(/reconstrucción, no fronteras exactas de la época/);
+    // …y se identifica como REFERENCIA condicionada del censo de 1960 con la fecha consultada (19-10-1989), no como frontera exacta ni observación
+    const estadoRow = screen.getByTestId('legend-estado');
+    expect(estadoRow).toHaveAttribute('data-naturaleza', 'referencia_censal_condicionada');
+    expect(estadoRow).toHaveTextContent(/19 de octubre de 1989/);
+    expect(estadoRow).toHaveTextContent(/censo de 1960/);
+    expect(estadoRow).toHaveTextContent(/no es una geometría exacta de esa fecha/);
+    const capa = await screen.findByTestId('attribution-layer');
+    expect(capa).toHaveAttribute('data-uso', 'referencia_condicionada');
+    expect(capa).toHaveAttribute('data-corte', '1960');
     for (const s of scenes.filter((x) => x.chapterId === 'cap-7')) expect(s.review.publication).toBe('not_approved');
   });
 

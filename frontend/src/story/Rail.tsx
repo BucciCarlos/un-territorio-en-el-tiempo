@@ -1,6 +1,9 @@
 import { forwardRef, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { shortYear, type Scene } from './scenes';
 import type { TimelineEntry } from '../temporal/model';
+import { RailMarker } from './RailMarker';
+import { RAIL_CHANGE_DESCRIPTION, RAIL_THEME_LABEL, railGlyphTheme, railSceneTheme, type RailTheme } from './railThemes';
+import './rail.css';
 /** Distancia (px) a partir de la cual un gesto con el mouse deja de ser un clic y pasa a ser un arrastre. */
 export const DRAG_THRESHOLD = 6;
 /** Arrastre horizontal de la regla con el mouse (mantener pulsado y mover). El dedo ya desplaza la regla de forma nativa (`touch-action: pan-x`).
@@ -47,6 +50,15 @@ function useDragScroll(onDragStart: () => void) {
 interface Props { scenes: Scene[]; entries?: TimelineEntry[]; activeIndex: number; onGo: (index: number) => void }
 /** Una sola secuencia temporal. Los intervalos de escena pueden superponerse; el espaciado no mide duración. */
 export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entries, activeIndex, onGo }, ref) {
+  const glyphs = useMemo(() => {
+    const themes = new Map<string, RailTheme>();
+    for (const scene of scenes) {
+      const theme = railGlyphTheme(railSceneTheme(scene), scene.kind === 'nested' ? 7 : 9);
+      if (theme !== 'generic') themes.set(scene.id, theme);
+    }
+    for (const entry of entries ?? []) if (entry.kind === 'census') themes.set(entry.periodId, 'census');
+    return themes;
+  }, [scenes, entries]);
   const items = useMemo(() => entries ? entries.map((entry, index) => {
     const scene = entry.kind === 'scene' ? scenes.find((s) => s.id === entry.sceneId) : undefined;
     return scene ? { ...scene, index, entryKind: 'scene' } : {
@@ -139,8 +151,9 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
             const next = e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : e.key === 'ArrowRight' ? Math.min(radios.length - 1, at + 1) : e.key === 'ArrowLeft' ? Math.max(0, at - 1) : -1;
             if (next >= 0) { e.preventDefault(); e.stopPropagation(); radios[next]!.click(); radios[next]!.focus(); }
           }} aria-current={item.index === activeIndex ? 'step' : undefined} data-testid={`rail-${item.id}`} data-active={item.index === activeIndex} data-nested={item.kind === 'nested'} data-entry-kind={item.entryKind}
-          data-pending={item.correction && item.correction.grupo !== 'A' ? item.correction.grupo : undefined} title={`${item.position} · ${item.title}`} {...tipProps(`${item.dateLine} · ${item.title} (${item.position})`)}>
-          <i className="sx-tick__mark" aria-hidden="true" /><span className="sx-tick__year" aria-hidden="true">{shortYear(item.dateLine)}</span><span className="sx-sr">{item.dateLine}: {item.title}</span>
+          data-rail-glyph={glyphs.get(item.id)} aria-description={glyphs.get(item.id) === 'change' ? RAIL_CHANGE_DESCRIPTION : glyphs.has(item.id) ? RAIL_THEME_LABEL[glyphs.get(item.id)!] : undefined}
+          data-pending={item.correction && item.correction.grupo !== 'A' ? item.correction.grupo : undefined} title={`${item.position} · ${item.title}${glyphs.get(item.id) === 'change' ? ' · ' + RAIL_CHANGE_DESCRIPTION : ''}`} {...tipProps(`${item.dateLine} · ${item.title} (${item.position})${glyphs.get(item.id) === 'change' ? ' · ' + RAIL_CHANGE_DESCRIPTION : ''}`)}>
+          <RailMarker theme={glyphs.get(item.id)} /><span className="sx-tick__year" aria-hidden="true">{shortYear(item.dateLine)}</span><span className="sx-sr">{item.dateLine}: {item.title}</span>
         </button></li>)}</ol>
         </li>)}</ol>
       </li>;

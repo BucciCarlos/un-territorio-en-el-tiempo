@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "role": "census_summaries_draft",
+  "note": "E7-P2: borradores específicos; no son aprobación humana ni declaración de titularidad. Evidencia interna conservada aquí, fuera del directorio público. No se cambian geometrías, fechas, certezas ni resultados históricos.",
+  "cortes": [
+    {
+      "periodId": "corte-1869",
+      "year": 1869,
+      "geometrySha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+      "summary": "El corte reúne 291 unidades cartográficas reconstruidas para tabular el censo de 1869; incluye 20 secciones de Capital Federal. Conserva unidades nominales como «Patagonia resto» y registros insulares con identificadores derivados: no prueban ocupación estatal ni límites políticos de ese año. La adaptación 3B mantiene una deformación importante de Martín García, pendiente de solución de representación; estos polígonos no se ofrecen como base para medir superficies ni como territorios indígenas.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1869]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1869.geojson",
+          "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-05; CEN-14 para1895",
+          "respalda": "deformación Martín García y convención de código en1895"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1895",
+      "year": 1895,
+      "geometrySha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+      "summary": "Se representan 424 unidades del corte de 1895. El código provincial 02 reúne 29 secciones y el registro «Martin Garcia»: esa codificación de la fuente no acredita que la isla perteneciera a Capital Federal. Se conserva también el nombre incierto «San Bernardo?» señalado por el productor. Martín García mantiene una deformación de la adaptación 3B. Nombres, códigos y formas requieren revisión por caso; no acreditan jurisdicción histórica ni permiten comparar superficies como una partición exacta.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1895]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1895.geojson",
+          "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-05; CEN-14 para1895",
+          "respalda": "deformación Martín García y convención de código en1895"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1914",
+      "year": 1914,
+      "geometrySha256": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+      "summary": "El corte de 1914 contiene 454 unidades, incluidas 20 circunscripciones de Capital Federal. Hay dos registros llamados «Graneros» con identificadores distintos: el nombre repetido no autoriza a fusionarlos. Los polígonos son reconstrucciones estadísticas retrospectivas simplificadas, no un levantamiento de fronteras políticas de 1914. Los identificadores no garantizan continuidad entre censos y la adaptación pierde componentes pequeños; la comparación territorial o de superficies sigue sin validación histórica.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1914]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1914.geojson",
+          "sha256": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1947",
+      "year": 1947,
+      "geometrySha256": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+      "summary": "Se muestran 482 unidades del corte de 1947, con 20 secciones en Capital Federal. Montecarlo figura en la fuente pero no se dibuja: su geometría degenerada fue excluida y no se reemplazó con otro año; la ausencia del polígono no significa inexistencia censal. Este corte procede de la versión 2026v2 del productor. La adaptación 3B conserva reparaciones y rellenos documentados, incluido el hueco de Santa Cruz cuyo significado histórico no se acreditó; no implica control efectivo.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1947]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1947.geojson",
+          "sha256": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-07,CEN-08",
+          "respalda": "hueco Santa Cruz y Montecarlo excluido"
+        },
+        {
+          "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
+          "respalda": "versión1947/1960, método retrospectivo, distritos escolares1960–2001 y comunas2010 según el pasaje correspondiente"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1960",
+      "year": 1960,
+      "geometrySha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+      "summary": "El corte representa 508 unidades y utiliza 21 distritos escolares para Capital Federal, según el archivo principal 2026v2 del productor; no incorpora la alternativa de secciones electorales del mismo depósito. D.E.21 y Martín García conservan deformaciones graves de la adaptación 3B y requieren una solución de representación antes de publicarse. La división estadística es retrospectiva: no establece fronteras políticas de 1960 ni autoriza mediciones de superficie o extrapolaciones a otros años.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1960]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1960.geojson",
+          "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-05; CEN-14 para1895",
+          "respalda": "deformación Martín García y convención de código en1895"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-04",
+          "respalda": "deformación D.E.21 pendiente"
+        },
+        {
+          "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
+          "respalda": "versión1947/1960, método retrospectivo, distritos escolares1960–2001 y comunas2010 según el pasaje correspondiente"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1970",
+      "year": 1970,
+      "geometrySha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+      "summary": "Se incluyen 508 unidades de la base principal de 1970 y 21 distritos escolares de Capital Federal. El archivo utilizado es Departamentos_1970, no las bases alternativas excluidas que identifica el registro de procedencia; esa selección no acredita por sí sola todos los derechos de los insumos previos del productor. D.E.21 mantiene la deformación detectada en 3B. La coincidencia de número de unidades con 1960 no demuestra que sus límites, identidades o situación administrativa sean los mismos.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1970]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1970.geojson",
+          "sha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-04",
+          "respalda": "deformación D.E.21 pendiente"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1980",
+      "year": 1980,
+      "geometrySha256": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+      "summary": "Se representan 519 unidades para 1980, incluidas 20 divisiones escolares de Capital Federal. La nota del productor distingue la combinación del antiguo D.E.21 con D.E.6 en este corte; no debe confundirse aquel distrito con el D.E.21 que aparece en 1991. Se utiliza la base principal Departamentos_1980, sin incorporar las bases alternativas excluidas que identifica el registro de procedencia. Las reconstrucciones sobre soporte moderno y la pérdida de componentes de la adaptación 3B limitan toda comparación de superficies, fronteras y control entre cortes.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1980]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1980.geojson",
+          "sha256": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
+          "respalda": "versión1947/1960, método retrospectivo, distritos escolares1960–2001 y comunas2010 según el pasaje correspondiente"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-1991",
+      "year": 1991,
+      "geometrySha256": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+      "summary": "El corte reúne 524 unidades, con 21 distritos escolares en Capital Federal. El D.E.21 de este año no es el distrito homónimo de 1960 y 1970, según la nota del productor: una coincidencia de código no demuestra continuidad histórica ni geométrica. Los identificadores del atlas y los nombres provinciales de referencia permiten consultar registros, pero no certifican adscripciones políticas de época. La simplificación y los componentes perdidos de 3B siguen sujetos a revisión de representación.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=1991]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/1991.geojson",
+          "sha256": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
+          "respalda": "versión1947/1960, método retrospectivo, distritos escolares1960–2001 y comunas2010 según el pasaje correspondiente"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-2001",
+      "year": 2001,
+      "geometrySha256": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+      "summary": "Se muestran 533 unidades para el corte de 2001; Capital Federal continúa representada mediante 21 distritos escolares, no mediante las comunas que aparecen en el corte de 2010. El mayor número de registros respecto de 1991 no mide expansión territorial ni prueba continuidad de cada unidad. La adaptación web 3B incluye simplificación, reparaciones y pérdida de componentes pequeños. Los polígonos sirven como referencia estadística con reservas; las superficies y la correspondencia entre censos no están validadas para análisis territorial.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=2001]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/2001.geojson",
+          "sha256": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        }
+      ]
+    },
+    {
+      "periodId": "corte-2010",
+      "year": 2010,
+      "geometrySha256": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+      "summary": "El corte de 2010 reúne 527 unidades e incluye 15 comunas en la Ciudad de Buenos Aires, en lugar de los distritos escolares usados en 2001. La reconstrucción del productor emplea este soporte moderno para elaborar retrospectivamente cortes anteriores; ello no convierte a estos últimos en mapas políticos de época. La capa servida es la adaptación 3B de Departamentos_2010: no es la capa INDEC 2022 ni una sustitución por la elaboración 5B.1. Conserva simplificación y reservas de representación, sin aptitud acreditada para medir superficies.",
+      "summaryStatus": "drafted",
+      "license": {
+        "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
+        "status": "pending",
+        "conditions": [
+          "No publicar este texto sin ratificación de autoría, derechos y revisión editorial.",
+          "La licencia declarada de la cartografía se conserva en su capa, fuente y metadatos; no se extiende automáticamente a este resumen."
+        ]
+      },
+      "evidence": [
+        {
+          "archivo": "frontend/public/data/census/viewer-metadata.json",
+          "registro": "cortes[year=2010]",
+          "respalda": "cantidad representada, archivo principal, subdivisión y limitaciones registradas"
+        },
+        {
+          "archivo": "frontend/public/data/geo/censos/2010.geojson",
+          "sha256": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+          "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
+        },
+        {
+          "archivo": "research/auditoria-censal/incidencias.md",
+          "apartados": "CEN-03, CEN-06, CEN-11, CEN-12, CEN-13",
+          "respalda": "reservas de topología, componentes, derechos previos e interpretación; no nueva auditoría"
+        },
+        {
+          "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
+          "respalda": "versión1947/1960, método retrospectivo, distritos escolares1960–2001 y comunas2010 según el pasaje correspondiente"
+        }
+      ]
+    }
+  ]
+}

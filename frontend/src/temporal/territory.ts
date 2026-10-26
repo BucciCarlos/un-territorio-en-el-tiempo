@@ -12,7 +12,10 @@ export interface TerritorialPlan extends LayerPlan {
   /** Solo inspector dev explícito; no reemplaza ni refecha la escena narrativa. */
   consultationDate?: string;
   sources: string[];
+  /** E5-A: consulta documental EXPLÍCITA de un documento cartográfico (la elige la persona; no depende de la fecha del relato ni persiste al cambiar de selección). */
+  explicit?: boolean;
 }
+export interface DocumentoTerritorial { id: string; label: string }
 export interface TerritorialPreview {
   catalog: TemporalCatalog;
   snapshots: TerritorialSnapshot[];
@@ -21,7 +24,18 @@ export interface TerritorialPreview {
 }
 export interface TerritorialProvider extends LayerProvider {
   plan(query: LayerQuery): TerritorialPlan[];
+  /** Documentos de referencia consultables de forma explícita (solo `referenceOnly`: nunca vigencia ni control). */
+  documents?(): DocumentoTerritorial[];
+  documentPlan?(id: string, revision: number): TerritorialPlan[];
 }
+/**
+ * Aplicabilidad documental (E4-D). Una referencia ANTERIOR («earlier-reference») solo dice que existe un documento de una fecha previa y que nadie lo reemplazó:
+ * no acredita que valga para la fecha consultada. Por eso no se muestra automáticamente. Se muestran únicamente las capas respaldadas por una vigencia
+ * geométrica documentada («supported») o cuya referencia corresponde al año del propio documento («documentary-reference»). El proveedor sigue calculando
+ * ambos casos (para una futura consulta documental explícita); lo que se dibuja lo decide esta función, no el orden de capas ni de navegación.
+ */
+export const territorialPlanApplies = (plan: Pick<TerritorialPlan, 'temporalMode'>): boolean => plan.temporalMode !== 'earlier-reference';
+export const applicableDrawings = <T extends { plan: Pick<TerritorialPlan, 'temporalMode'> }>(drawings: readonly T[]): T[] => drawings.filter((d) => territorialPlanApplies(d.plan));
 const POLITICAL = ['historical-boundary', 'nominal-jurisdiction', 'documented-control'];
 
 /** Solo investigación local: no confiere ni interpreta aprobaciones 6P. */
@@ -51,6 +65,22 @@ export function createTerritorialProvider(input: TerritorialPreview): Territoria
       ? g.quality === 'contextual' && g.role === 'contextual-region' : g.quality === 'verified'));
   return {
     id: 'territorial-local-review',
+    documents() {
+      return snapshots.filter(s => s.referenceOnly && usable(s)).sort((a, b) => dayOrder(a.cartographicDate.latest!) - dayOrder(b.cartographicDate.latest!)).map(s => ({ id: s.id, label: s.cartographicDate.label }));
+    },
+    documentPlan(id, revision) {
+      const s = snapshots.find(x => x.id === id);
+      if (!s || !s.referenceOnly || !usable(s)) return [];
+      return layersOf(s).map(layer => ({
+        layer, snapshot: s, geometries: layer.geometryIds.map(gid => catalog.geometries.find(g => g.id === gid)!),
+        temporalMode: 'documentary-reference' as const, explicit: true, storyDate: 'consulta documental',
+        mode: 'geometry' as const, revision,
+        sources: [...new Set([...layer.evidence, ...geometriesOf(s).flatMap(g => g.evidence)].map(e => catalog.sources.find(src => src.id === e.sourceId)!.title))],
+        warnings: [...s.limitations, layer.interpretation.doesNotRepresent, layer.precision.note,
+          ...layer.geometryIds.map(gid => catalog.geometries.find(g => g.id === gid)!.precision.note),
+          'Consulta documental explícita: es un documento cartográfico de referencia, no la frontera vigente en ninguna fecha del relato; no acredita vigencia jurídica ni control efectivo.'],
+      }));
+    },
     plan(query) {
       if (query.buildMode === 'public' || query.selection.publication.status === 'excluded') return [];
       const date = query.selection.anchor;

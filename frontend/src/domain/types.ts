@@ -353,6 +353,10 @@ export interface AtlasManifest {
     resources?: string;
     /** Límites provinciales actuales de referencia (componente opcional). */
     provincialReference?: string;
+    /** Atribución administrativa por corte censal (componente opcional): año → archivo. Reconstrucción retrospectiva; no son fronteras de época. */
+    jurisdicciones?: Record<string, string>;
+    /** Catálogo de estados y fechas de estado, en su PROYECCIÓN pública (E7-P3): solo se declara si el componente aprobado trae ambos. */
+    estados?: { catalogo: string; tiempos: string };
     /** Base geográfica física de Sudamérica (7A; componente opcional): costa, ríos y lagos actuales, sin fronteras. */
     geoBase?: string;
     /** Catálogo de localizaciones históricas (7A; todavía sin datos): hipótesis con fuentes, licencias e incertidumbre. Solo vista local de revisión. */

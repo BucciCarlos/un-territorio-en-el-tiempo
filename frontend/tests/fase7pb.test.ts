@@ -20,9 +20,8 @@ const problems = (r: Review) => buildInventory(r).byId.get('component:censos')!.
 describe('7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim', () => {
   it('el caso real antes omitido se rechaza incluso con reconocimientos y aprobaciones sintéticas completos', () => {
     const r = loadReview(DATA); const { i, l, e } = check(r);
-    expect(i.units).toHaveLength(295);
-    expect(problems(r)).toMatch(/informe-fase1-periodos/);
-    expect(problems(r)).toMatch(/informe-fase2b-recomendacion/);
+    expect(i.units).toHaveLength(298);
+    expect(problems(r)).not.toMatch(/informe-fase1-periodos|informe-fase2b-recomendacion/);
     expect(problems(r)).toMatch(/licencia pendiente/);
     expect(e.ok).toBe(false);
     expect(() => compose(r, i, { ...e, ok: true }, l)).toThrow(/bloqueada/);
@@ -43,13 +42,22 @@ describe('7P-B · dependencias censales efectivas, sin excepciones para archivos
     expect(check(r).e.ok).toBe(false);
   });
   it.each(['CC BY-NC 4.0', 'CC BY-ND 4.0'])('rechaza licencia incompatible %s aunque se declare verificada', (name) => {
-    const r = syntheticReview(DATA); const sources = r.json('sources.json'); sources[3].license = { name, status: 'verified' }; put(r, 'sources.json', sources);
+    const r = syntheticReview(DATA); const sources = r.json('sources.json'); sources.find((s: any) => s.id === 'conicet-deptos-censales').license = { name, status: 'verified' }; put(r, 'sources.json', sources);
     expect(problems(r)).toMatch(/licencia incompatible/); expect(check(r).e.ok).toBe(false);
   });
   it('no confunde citar una obra NC con redistribuir sus mapas o datos', () => {
     const r = syntheticReview(DATA); const sources = r.json('sources.json');
-    sources[0].license = { name: 'CC BY-NC 4.0', status: 'verified' }; put(r, 'sources.json', sources);
+    // La cita no depende de la posición ni del tipo de las fuentes reales.
+    sources.push({ id: 'cita-nc-sintetica', kind: 'bibliographic', title: 'Obra citada de prueba', url: 'https://example.org/cita-nc', license: { name: 'CC BY-NC 4.0', status: 'verified' } });
+    put(r, 'sources.json', sources);
+    const periods = r.json('periods.json'); periods[0].sourceIds.push('cita-nc-sintetica'); put(r, 'periods.json', periods);
     expect(check(r).e.ok).toBe(true); // Solo ficha bibliográfica sintética; no se incorpora la obra.
+  });
+  it('sigue rechazando un informe interno aunque tenga una URL pública sintética', () => {
+    const r = syntheticReview(DATA); const sources = r.json('sources.json');
+    sources[0].kind = 'internal_report'; sources[0].url = 'https://example.org/informe'; put(r, 'sources.json', sources);
+    expect(problems(r)).toMatch(/informe interno no sustituye una fuente pública/);
+    expect(check(r).e.ok).toBe(false);
   });
   it('rechaza fuentes sin licencia, URL, ficha o con IDs repetidos y archivos JSON inválidos', () => {
     for (const mutation of [
@@ -105,7 +113,7 @@ describe('7P-B · las seis decisiones globales de 6I tienen propietario y hash',
     const r = syntheticReview(DATA); const { i, l } = check(r);
     for (const u of i.units.filter((u) => u.kind === 'scene')) for (const id of GLOBALS) expect(u.acks).toContain(`6I:${id}`);
     r.camera.decisiones.find((d: any) => d.id === GLOBALS[0]).hallazgo += ' Cambio de revisión';
-    const changed = buildInventory(r); expect(changed.units).toHaveLength(295);
+    const changed = buildInventory(r); expect(changed.units).toHaveLength(298);
     expect(evaluate(changed, l).rejected.map((x) => x.id)).toContain('scene:s02');
   });
   it('quitar una decisión o duplicarla bloquea las escenas', () => {
@@ -136,9 +144,13 @@ it('7P-B · Vite público e inspector reales en copia temporal sintética; adult
     const build = run('scripts/publish.mjs', ['build']); expect(build.status, build.stdout + build.stderr).toBe(0);
     const sourcePath = join(tmp, 'dist-public/data/sources.json'); const sources = JSON.parse(readFileSync(sourcePath, 'utf8')); sources[0].url = 'research/omitida.md'; writeFileSync(sourcePath, JSON.stringify(sources));
     const inspect = run('scripts/inspect-public.mjs', []); expect(inspect.status).toBe(1); expect(inspect.stdout + inspect.stderr).toMatch(/hash distinto|research/);
-    const realSources = loadReview(DATA).bytes.get('sources.json')!; writeFileSync(join(tmp, 'public/data/sources.json'), realSources);
+    const realSources = loadReview(DATA).json('sources.json');
+    // La bibliografía real ya no contiene los informes preliminares. El negativo
+    // CLI debe introducir explícitamente un informe interno, sin depender de eso.
+    realSources.push({ id: 'informe-interno-cli-fixture', kind: 'internal_report', title: 'Informe interno sintético', url: 'research/omitida.md', license: { name: 'Sin permiso sintético', status: 'pending' } });
+    writeFileSync(join(tmp, 'public/data/sources.json'), JSON.stringify(realSources));
     const current = loadReview(join(tmp, 'public/data')); writeFileSync(join(tmp, 'content/aprobaciones.json'), JSON.stringify(ledger(buildInventory(current))));
-    const denied = run('scripts/publish.mjs', ['check']); expect(denied.status).toBe(1); expect(denied.stdout).toMatch(/informe-fase1-periodos/);
+    const denied = run('scripts/publish.mjs', ['check']); expect(denied.status).toBe(1); expect(denied.stdout).toMatch(/informe-interno-cli-fixture/);
   } finally { rmSync(tmp, { recursive: true, force: true }); }
   expect(readFileSync(defaultPaths(ROOT).ledger)).toEqual(before);
 }, 90000);

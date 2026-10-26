@@ -14,9 +14,9 @@
       "precision": "century",
       "label": "Hasta el siglo XVI (aprox.)"
     },
-    "summary": null,
-    "summaryStatus": "pending",
-    "coverageNote": "No hay geometrías abiertas con rigor académico para este período. Se mostrará con texto y fuentes, no con polígonos, hasta contar con material verificado.",
+    "summary": "La Constitución Nacional reconoce la preexistencia étnica y cultural de los pueblos indígenas en su artículo 75, inciso 17. Ese reconocimiento no ofrece un mapa de sus ámbitos históricos. Esta franja conserva un inicio sin fecha establecida y una referencia aproximada al siglo XVI: son decisiones de organización del relato, no fronteras ni fechas de desaparición de los pueblos. El catálogo auxiliar no incorpora polígonos para este período; esa ausencia de representación no indica ausencia de población ni de historia.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Este catálogo auxiliar no incorpora geometrías de presencia o ámbitos indígenas para este período. No se afirma que no existan fuentes o cartografías utilizables: su incorporación exige cotejo y derechos específicos.",
     "layerIds": [
       "presencia-areas-culturales",
       "control-territorial",
@@ -27,7 +27,7 @@
       "territorial_control"
     ],
     "sourceIds": [
-      "informe-fase1-periodos"
+      "constitucion-texto-oficial"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -39,7 +39,7 @@
         "imprecise_period",
         "approximate_boundary"
       ],
-      "note": "Período sin límites temporales ni espaciales establecidos en esta fase."
+      "note": "Inicio desconocido y referencia de siglo aproximada para organizar el relato; no delimitan presencia o continuidad de los pueblos."
     },
     "validation": {
       "status": "pending"
@@ -60,9 +60,9 @@
       "precision": "century",
       "label": "Siglo XVIII (aprox.)"
     },
-    "summary": null,
-    "summaryStatus": "pending",
-    "coverageNote": "Sin vectores abiertos. Los acontecimientos puntuales (p. ej. fundaciones) solo se incorporarán si cada fecha y cada coordenada se verifican en fuente.",
+    "summary": "La franja de los siglos XVI a XVIII reúne procesos de colonización sin reducirlos a un único límite territorial. Como referencia localizada, el Museo Casa Rosada documenta el comienzo de las obras del Fuerte de Buenos Aires en 1594 y transformaciones posteriores durante los siglos XVII y XVIII. Ese caso no representa por sí solo toda la región. El rango editorial se superpone con el del virreinato; no debe leerse como una sucesión de estados excluyentes ni convertir un lugar documentado en un área de control.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Las ranuras de este catálogo auxiliar no incorporan geometrías coloniales. Un ejemplo localizado o una fecha de obra no permiten dibujar por sí solos un ámbito de control ni fijar coordenadas históricas.",
     "layerIds": [
       "jurisdicciones-administrativas",
       "control-territorial",
@@ -79,7 +79,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos"
+      "museo-casa-rosada-fuerte"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -90,7 +90,7 @@
       "kinds": [
         "imprecise_period"
       ],
-      "note": "Límites del período provisorios; a definir con fuente académica."
+      "note": "Rango editorial aproximado, superpuesto con el virreinato; no representa un estado territorial uniforme."
     },
     "validation": {
       "status": "pending"
@@ -111,9 +111,9 @@
       "precision": "year",
       "label": "1810"
     },
-    "summary": null,
-    "summaryStatus": "pending",
-    "coverageNote": "Existen mapas de la época como imagen, sin digitalización documentada con licencia confirmada. No se dibujan jurisdicciones sin una fuente que lo respalde.",
+    "summary": "El Museo Casa Rosada sitúa la creación del Virreinato del Río de la Plata en 1776. Una nota institucional de Argentina.gob.ar documenta la formación de la Primera Junta en Buenos Aires el 25 de mayo de 1810. El rótulo 1776–1810 usa esos hitos como referencias para ordenar el relato: no demuestra que toda la jurisdicción virreinal tuviera una forma constante ni que desapareciera simultáneamente en 1810. Este catálogo auxiliar no incorpora una geometría virreinal; las fuentes citadas tampoco autorizan a deducir de ellas un polígono.",
+    "summaryStatus": "drafted",
+    "coverageNote": "No se incorpora geometría virreinal en estas ranuras. Las fuentes textuales citadas respaldan los hitos indicados, no límites ni control efectivo; las imágenes enlazadas no se incorporan ni se licencian por inferencia.",
     "layerIds": [
       "jurisdicciones-administrativas",
       "control-territorial",
@@ -130,8 +130,8 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "museo-casa-rosada-fuerte",
+      "mecon-revolucion-mayo"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -142,7 +142,7 @@
       "kinds": [
         "imprecise_period"
       ],
-      "note": "Fechas de referencia tomadas de los informes preliminares; pendientes de verificación con fuente académica."
+      "note": "1776 y 1810 son referencias para el relato; no acreditan extensión constante ni extinción simultánea de toda la jurisdicción."
     },
     "validation": {
       "status": "pending"
@@ -163,9 +163,9 @@
       "precision": "circa",
       "label": "c. 1860"
     },
-    "summary": null,
-    "summaryStatus": "pending",
-    "coverageNote": "Sin geometrías validadas. Hay mapas de época como imagen con derechos diversos. Los acontecimientos deberán distinguir la fecha del acto de la fecha de aplicación efectiva.",
+    "summary": "La formación de la Primera Junta en Buenos Aires en mayo de 1810 y la declaración de independencia del 9 de julio de 1816 en Tucumán son hitos diferentes. Las notas institucionales citadas respaldan esos acontecimientos, no una frontera constante durante todo el intervalo. El cierre hacia 1860 se conserva como una periodización editorial aproximada y pendiente de revisión, no como la fecha de la independencia ni como una transición territorial resuelta. Las jurisdicciones y sus cambios requieren sus propias normas, fechas y fuentes; estas ranuras no aportan polígonos para inferirlos.",
+    "summaryStatus": "drafted",
+    "coverageNote": "Franja narrativa con cierre editorial aproximado. No se incorpora geometría en estas ranuras ni se igualan fecha del acto y aplicación efectiva. Las incertidumbres del intervalo se conservan.",
     "layerIds": [
       "jurisdicciones-administrativas",
       "control-territorial",
@@ -182,8 +182,8 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "mecon-revolucion-mayo",
+      "sigen-independencia-1816"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -194,7 +194,7 @@
       "kinds": [
         "imprecise_period"
       ],
-      "note": "El cierre del período es provisorio y depende de la periodización que se adopte."
+      "note": "El cierre circa 1860 es una periodización editorial provisional, no la fecha del acto de independencia ni de una transición territorial acreditada."
     },
     "validation": {
       "status": "pending"
@@ -234,8 +234,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -286,8 +285,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -338,8 +336,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -390,8 +387,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -442,8 +438,7 @@
       "point_event"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
-      "informe-fase2b-recomendacion"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "Texto del proyecto — licencia por definir",
@@ -475,9 +470,9 @@
       "precision": "unknown",
       "label": "Actualidad"
     },
-    "summary": null,
-    "summaryStatus": "pending",
-    "coverageNote": "La referencia contemporánea se tomaría de las capas oficiales del IGN, cuyos términos están verificados. El archivo todavía no está incorporado.",
+    "summary": "La Constitución Nacional establece una forma de gobierno federal, reserva a las provincias los poderes no delegados y prevé un régimen autónomo para la ciudad de Buenos Aires en sus artículos 1, 121 y 129. Es una referencia institucional, no una descripción de la forma de cada límite. En este catálogo auxiliar, la capa contemporánea del IGN sigue siendo candidata y no tiene geometría incorporada. El último corte censal de esta serie es 2010: su cartografía no debe presentarse como una actualización de todos los límites al presente ni proyectarse hacia períodos anteriores.",
+    "summaryStatus": "drafted",
+    "coverageNote": "La ranura contemporánea de este catálogo tiene geometry=null y conserva al IGN como fuente candidata. Esto no describe las otras capas de referencia de la aplicación ni convierte el corte 2010 en un relevamiento del presente.",
     "layerIds": [
       "referencia-contemporanea",
       "jurisdicciones-administrativas"
@@ -486,7 +481,7 @@
       "administrative_jurisdiction"
     ],
     "sourceIds": [
-      "informe-fase1-periodos",
+      "constitucion-texto-oficial",
       "ign-capas-sig"
     ],
     "license": {
@@ -495,7 +490,8 @@
     },
     "uncertainty": {
       "level": "low",
-      "kinds": []
+      "kinds": [],
+      "note": "Referencia institucional sin fecha territorial fijada en este período auxiliar; no se extrapola un estado del catálogo histórico."
     },
     "validation": {
       "status": "pending"

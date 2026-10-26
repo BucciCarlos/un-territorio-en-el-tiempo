@@ -6,9 +6,12 @@ import { geoPath } from 'd3-geo';
 import type { Feature } from 'geojson';
 import { EventGlyph } from './EventIcons';
 import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
-import { TerritorialLayer, type TerritorialDrawing } from '../map/TerritorialLayer';
+import { TerritorialLayer, territorialLabelPoints, type TerritorialDrawing } from '../map/TerritorialLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
+import { AttributionLayer } from '../map/AttributionLayer';
+import { buildAttributionPaths, linesToPath } from '../map/attributionPaths';
+import { shortName, type AttributionDoc } from '../domain/jurisdictions';
 import { RIVER_TIERS, type GeoBase } from '../domain/geoBase';
 import { PlacesLayer } from './PlacesLayer';
 import { layoutPlaces, type PlaceLayerData } from './placesLayout';
@@ -56,6 +59,12 @@ export interface StoryMapProps {
   /** Rótulo propio del atlas sobre la unidad «Islas Malvinas» (solo en su hilo). */
   highlightMalvinas: boolean;
   compact: boolean;
+  /** Atribución administrativa del corte censal (reconstrucción retrospectiva; `null` si el corte no la tiene o aún no cargó). Es la representación principal del corte. */
+  attribution?: AttributionDoc | null;
+  /** E4: cómo se usa el portador para la fecha consultada (observación en la fecha del censo o referencia condicionada) y qué fecha se consulta. */
+  attributionUse?: { uso: 'observacion_exacta' | 'referencia_condicionada'; fecha: string } | null;
+  /** Límites actuales que NO caen sobre una línea histórica del corte (se agregan, secundarios); `null` si no corresponde. */
+  currentExtra?: { lines: Polyline[]; omittedSegments: number; totalSegments: number } | null;
   /** Referencia provincial actual (o `null` si aún no cargó). */
   provinces: ProvinceReference | null;
   showProvinces: boolean;
@@ -69,6 +78,10 @@ export interface StoryMapProps {
   areasOn: boolean;
   /** Interruptores propios de la aplicación (p. ej. «Campeones del mundo»), que se ordenan al comienzo de la columna de controles. */
   controlsExtra?: ReactNode;
+  /** Controles propios de la vista de revisión (p. ej. consulta documental de referencias de época), tras el interruptor de límites actuales. */
+  reviewControls?: ReactNode;
+  /** Cambia cuando se elige un documento de referencia: encuadra la vista general para ver el documento completo. */
+  overviewRequest?: number;
   /** Ciudades de referencia (ubicación ACTUAL de la ciudad, no el sitio histórico). */
   settlements: Settlement[];
   /** Rectángulos de pantalla que la interfaz tapa (controles, leyenda, evidencia): ni marcadores ni rótulos se dibujan debajo. */
@@ -103,15 +116,27 @@ const BLOB_SPREAD = 1.2;
 /** Alto que ocupan el rótulo y el subtítulo bajo el anillo de foco (y 62–78 del grupo del anillo, más el cuerpo de la letra). */
 /** Rótulos provinciales visibles: se conserva la prioridad existente (la provincia más grande en pantalla gana) y se descartan los que pisarían
  *  a uno ya colocado. Estimación del ancho por carácter (mono 10.5 px + tracking), sin medir el DOM. */
-export function visibleProvLabels(boxes: Array<{ name: string; at: [number, number]; size: number }>, t: { k: number; applyX: (x: number) => number; applyY: (y: number) => number }, compact: boolean | undefined, insets: { top: number; right: number; bottom: number; left: number }, width: number, height: number) {
+/* UX-M1 · política de prioridad de rótulos (de mayor a menor; cada nivel se coloca ANTES y los siguientes no lo pisan):
+ *   1. entidades del estado histórico aplicable a la fecha (atribución del resolutor);
+ *   2. lugares documentados (ciudades, localizaciones): llegan como `obstacles`;
+ *   3. referencias territoriales 7T aplicables a la fecha (`reserved`);
+ *   4. nombres actuales de las divisiones («· hoy»), siempre los últimos y solo con el interruptor encendido.
+ * Dentro de un nivel gana el de mayor tamaño en pantalla. En pantallas compactas el umbral de tamaño es menor y el número de rótulos por nivel se limita
+ * (`opts.max`): antes, a 80 px de umbral, no se colocaba ninguno y el mapa quedaba sin nombres. Un rótulo que chocaría con uno ya colocado se descarta, nunca se encima. */
+export interface LabelOptions { minSize?: number; max?: number; charW?: number }
+export const COMPACT_LABEL = { minSize: 34, charW: 3.6 } as const;
+export function visibleProvLabels(boxes: Array<{ name: string; at: [number, number]; size: number }>, t: { k: number; applyX: (x: number) => number; applyY: (y: number) => number }, compact: boolean | undefined, insets: { top: number; right: number; bottom: number; left: number }, width: number, height: number, reserved: Array<[number, number, number, number]> = [], opts: LabelOptions = {}) {
   const placed: Array<{ name: string; x: number; y: number }> = [];
-  const rects: Array<[number, number, number, number]> = [];
+  const rects: Array<[number, number, number, number]> = [...reserved];
+  const minSize = opts.minSize ?? (compact ? COMPACT_LABEL.minSize : 64);
+  const charW = opts.charW ?? (compact ? COMPACT_LABEL.charW : 4.2);
   for (const b of [...boxes].sort((a, c) => c.size - a.size)) {
-    if (b.size * t.k < (compact ? 80 : 64)) continue;
+    if (opts.max !== undefined && placed.length >= opts.max) break;
+    if (b.size * t.k < minSize) continue;
     const x = t.applyX(b.at[0]);
     const y = t.applyY(b.at[1]);
     if (!(x > insets.left + 24 && x < width - insets.right - 24 && y > insets.top + 8 && y < height - insets.bottom - 8)) continue;
-    const hw = b.name.length * 4.2 + 6;
+    const hw = b.name.length * charW + 6;
     const r: [number, number, number, number] = [x - hw, y - 9, x + hw, y + 5];
     if (rects.some((o) => r[0] < o[2] && r[2] > o[0] && r[1] < o[3] && r[3] > o[1])) continue;
     rects.push(r);
@@ -119,6 +144,11 @@ export function visibleProvLabels(boxes: Array<{ name: string; at: [number, numb
   }
   return placed;
 }
+
+const UNLABELED_FILAS = new Set(['antartida-islas']);
+
+/** Rectángulo que ocupa un rótulo colocado (misma estimación que `visibleProvLabels`). */
+export const labelRect = (l: { name: string; x: number; y: number }, charW = 4.2): [number, number, number, number] => { const hw = l.name.length * charW + 6; return [l.x - hw, l.y - 9, l.x + hw, l.y + 5]; };
 
 const RING_LABEL_RESERVE = 44;
 const BASE_LABEL_VIEW: Record<string, { rot: number; minK: number; maxK: number }> = {
@@ -140,7 +170,7 @@ interface Shapes {
 }
 
 export function StoryMap(props: StoryMapProps) {
-  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, settlements, obstacles = [], geoBase = null, placeLayer, sites } = props;
+  const { census, freeExploration = false, onToggleGuided, features, loadState, errorMessage, onRetry, sceneKey, frame, insets, reducedMotion, description, highlightMalvinas, compact, provinces, showProvinces, provincesOffered = true, onToggleProvinces, refTone, areas, areasOn, controlsExtra, reviewControls, settlements, obstacles = [], geoBase = null, placeLayer, sites } = props;
   // El modo temático ya llega con esta clave desde Story; no se modifica Campeones.
   const emphasizeReference = sceneKey === 'campeones';
   const [wrapRef, { width, height }] = useElementSize<HTMLDivElement>();
@@ -205,6 +235,19 @@ export function StoryMap(props: StoryMapProps) {
       }),
     [provinces, projection],
   );
+
+  /* Atribución administrativa del corte (R2-B2): rellenos y líneas entre jurisdicciones, generalizados a 1 px una sola vez por (datos, proyección). */
+  // E4: el portador lo decide el resolutor temporal para CUALQUIER entrada (escena, acontecimiento o censo); ya no depende de estar mostrando un censo.
+  const attr = props.attribution ?? null;
+  const attrPaths = useMemo(() => (attr ? buildAttributionPaths(attr, (p) => projection(p) as [number, number] | null) : null), [attr, projection]);
+  /* Con el interruptor encendido se AGREGAN los límites actuales que no caen sobre una línea histórica; nunca la sustituyen ni se duplican. */
+  const currentExtra = useMemo(() => {
+    const r = props.currentExtra;
+    if (!attr || !r || !showProvinces) return null;
+    return { d: linesToPath(r.lines, (p) => projection(p) as [number, number] | null), omitted: r.omittedSegments, total: r.totalSegments };
+  }, [attr, props.currentExtra, showProvinces, projection]);
+  /* Un grupo disperso (Antártida, Malvinas e islas) no se rotula en el mapa: su único punto «visible» cae sobre islas del extremo sur y engañaría. Consta en la leyenda y el panel. */
+  const attrBoxes = useMemo(() => (attrPaths && attr ? attr.features.filter((f) => !UNLABELED_FILAS.has(f.properties.fila)).flatMap((f) => { const g = attrPaths.groups.find((x) => x.id === f.properties.id); return g?.label ? [{ name: shortName(f.properties.nombre), at: g.label.at, size: g.label.size, cat: f.properties.categoria }] : []; }) : []), [attrPaths, attr]);
 
   /* Base física (7A): una sola vez por (datos, proyección). Tierra y lagos con regla par-impar; ríos en tres escalones de importancia que se
      muestran según el zoom. Todo es geografía de HOY: no hay ninguna línea política. */
@@ -393,6 +436,8 @@ export function StoryMap(props: StoryMapProps) {
   };
   // «Vista general» es una elección de la persona: la cámara queda libre y «Volver al encuadre» sigue disponible.
   const toOverview = () => flyTo(overviewTransform(), { finish: 'free' });
+  const overviewReq = useRef(props.overviewRequest ?? 0);
+  useEffect(() => { if (props.overviewRequest && props.overviewRequest !== overviewReq.current) { overviewReq.current = props.overviewRequest; toOverview(); } });
   const toScene = () => flyTo(sceneTransform(), { finish: 'framed' });
   const onKey = (e: KeyboardEvent<SVGSVGElement>) => {
     if (e.target !== e.currentTarget) return;
@@ -442,6 +487,11 @@ export function StoryMap(props: StoryMapProps) {
     const p = projection(lonlat);
     return p ? ([t.applyX(p[0]), t.applyY(p[1])] as [number, number]) : null;
   };
+  // Rótulos de la atribución administrativa: primero (representación principal); los de las divisiones actuales se colocan después, sin pisarlos.
+  const attrLabels = attr && t.k < 6 && settlements.length < 3 && !areasOn ? visibleProvLabels(attrBoxes, t, compact, insets, width, height, obstacles, compact ? { max: 9 } : {}) : [];
+  // Referencias territoriales 7T aplicables a la fecha (nivel 3): reservan su lugar para que los nombres actuales no las pisen.
+  const terrPoints = useMemo(() => territorialLabelPoints(props.territory ?? [], projection), [props.territory, projection]); // una vez por (capas, proyección), no por cuadro de zoom
+  const terrRects = terrPoints.map((p) => labelRect({ name: p.text, x: t.applyX(p.at[0]), y: t.applyY(p.at[1]) }));
   const ringAt = focus && focus.ring ? at(focus.center) : null;
   const seaOpacity = Math.max(0, Math.min(1, (2.4 - t.k) / 1.2));
   const gratOpacity = Math.max(0.25, Math.min(1, 2.2 / t.k));
@@ -579,7 +629,7 @@ export function StoryMap(props: StoryMapProps) {
               </g>
             )}
             {/* Capa de REFERENCIA: el contorno contemporáneo aproximado (base 2010 fundida). No es ninguna frontera de época. */}
-            <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-tone={refTone} data-emphasis={emphasizeReference ? 'theme' : showProvinces ? 'requested' : 'none'}>
+            <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-attribution={attr ? 'true' : undefined} data-tone={refTone} data-emphasis={emphasizeReference ? 'theme' : showProvinces ? 'requested' : 'none'}>
               {/* El resplandor es decorativo y el trazo ancho es lo más caro de pintar: solo se dibuja en la vista general. */}
               {emphasizeReference && t.k < 2.5 && <path d={shapes.land + shapes.island} className="sx-ref__halo" vectorEffect="non-scaling-stroke" data-ref="halo" />}
               <path d={shapes.land} className="sx-ref__land" vectorEffect="non-scaling-stroke" data-ref="land" />
@@ -619,18 +669,20 @@ export function StoryMap(props: StoryMapProps) {
                   ))}
                 </g>
               )}
-              {!census && showProvinces && provPath && (
+              {!census && !attr && showProvinces && provPath && (
                 <path d={provPath} className="sx-prov" data-tone={refTone} vectorEffect="non-scaling-stroke" data-ref="provincias" data-testid="story-provinces" />
               )}
               {highlightMalvinas && shapes.malvinas && (
                 <path d={shapes.malvinas} className="sx-malvinas" vectorEffect="non-scaling-stroke" data-testid="story-malvinas" />
               )}
             </g>
+            {attr && attrPaths && <AttributionLayer doc={attr} built={attrPaths} use={props.attributionUse ?? undefined} />}
             {census?.fc && <CensusLayer key={census.layerId} view={census} projection={projection} />}
             {/* Jerarquía del corte censal: 1) contorno de referencia del país, 2) límites provinciales ACTUALES (opcionales), 3) unidades estadísticas
                 en trazo fino y tenue. Ninguna línea de este grupo es una frontera política de la época. */}
-            {census?.fc && !showProvinces && <g className="sx-census-frame" data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
-            {census && showProvinces && provPath && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
+            {census?.fc && !showProvinces && <g className="sx-census-frame" data-quiet={attr ? 'true' : undefined} data-testid="census-frame" pointerEvents="none" aria-hidden="true"><path d={shapes.land} vectorEffect="non-scaling-stroke" /><path d={shapes.island} vectorEffect="non-scaling-stroke" className="sx-census-frame__island" /></g>}
+            {census && showProvinces && provPath && !attr && <path d={provPath} className="sx-prov sx-prov--census" vectorEffect="non-scaling-stroke" data-testid="census-provinces" pointerEvents="none" />}
+            {showProvinces && attr && currentExtra && currentExtra.d && <path d={currentExtra.d} className={census ? 'sx-prov sx-prov--census sx-prov--secondary' : 'sx-prov sx-prov--secondary'} vectorEffect="non-scaling-stroke" data-testid={census ? 'census-provinces' : 'story-provinces'} data-deduped={currentExtra.omitted} data-total={currentExtra.total} pointerEvents="none" />}
             {/* Política de época independiente del censo: siempre encima de sus subdivisiones. */}
             {props.territory && <TerritorialLayer drawings={props.territory} projection={projection} scale={t.k} currentReferenceEnabled={showProvinces} />}
           </g>
@@ -647,9 +699,14 @@ export function StoryMap(props: StoryMapProps) {
               {baseLabels.map((l) => <text key={l.id} x={l.x} y={l.y} textAnchor="middle" transform={l.rot ? `rotate(${l.rot} ${l.x} ${l.y})` : undefined}>{l.text}</text>)}
             </g>
           )}
+          {attr && t.k < 6 && settlements.length < 3 && !areasOn && (
+            <g className="sx-attrlabels" aria-hidden="true" data-testid="attribution-labels">
+              {attrLabels.map((l) => <text key={l.name} x={l.x} y={l.y} textAnchor="middle" data-cat={attrBoxes.find((b) => b.name === l.name)?.cat}>{l.name}</text>)}
+            </g>
+          )}
           {showProvinces && t.k < 6 && settlements.length < 3 && !areasOn && (
-            <g className="sx-provlabels" aria-hidden="true" data-testid="story-province-labels">
-              {visibleProvLabels(provBoxes, t, compact, insets, width, height).map((l) => <text key={l.name} x={l.x} y={l.y} textAnchor="middle">{l.name}</text>)}
+            <g className="sx-provlabels" data-secondary={attr ? 'true' : undefined} aria-hidden="true" data-testid="story-province-labels">
+              {visibleProvLabels(attr ? provBoxes.filter((b) => !attrBoxes.some((a) => a.name.toLowerCase() === b.name.toLowerCase())).map((b) => ({ ...b, name: `${b.name} · hoy` })) : provBoxes, t, compact, insets, width, height, [...obstacles, ...attrLabels.map((l) => labelRect(l, compact ? COMPACT_LABEL.charW : 4.2)), ...terrRects], compact ? { max: 6 } : {}).map((l) => <text key={l.name} x={l.x} y={l.y} textAnchor="middle" data-current={attr ? 'true' : undefined}>{l.name}</text>)}
             </g>
           )}
           <g className="sx-geo" aria-hidden="true">
@@ -747,6 +804,7 @@ export function StoryMap(props: StoryMapProps) {
             <span className="sx-ctl__mark" aria-hidden="true" />
           </button>
         )}
+        {reviewControls}
         <div className="sx-map__nav" role="group" aria-label="Cámara del mapa">
           <button type="button" className="sx-ctl" onClick={() => zoomBy(1.5)} aria-label="Acercar" data-tip="Acercar"><Icon><path d="M12 5v14M5 12h14" /></Icon></button>
           <button type="button" className="sx-ctl" onClick={() => zoomBy(1 / 1.5)} aria-label="Alejar" data-tip="Alejar"><Icon><path d="M5 12h14" /></Icon></button>

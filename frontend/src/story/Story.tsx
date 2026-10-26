@@ -33,6 +33,14 @@ import { placeForScene, placeGlyphs, placeTags } from '../domain/places';
 import { useTerritory } from '../temporal/useTerritory';
 import type { TerritorialProvider } from '../temporal/territory';
 import { TerritorialLegend } from '../map/TerritorialLayer';
+import { ATTRIBUTION_CUTS, attributionFile, CATEGORY_LABEL, CATEGORY_ORDER } from '../domain/jurisdictions';
+import { useAttribution } from './useAttribution';
+import { useEstadoAtlas } from '../temporal/useEstadoAtlas';
+import { sinGeometriaDisponible } from '../temporal/estadoAtlas';
+import { applicableDrawings } from '../temporal/territory';
+import { DocRefControl } from './DocRefControl';
+import { EstadoLegendRows, estadoHudTexto } from './EstadoTerritorial';
+import { currentLinesNotDrawn } from '../map/attributionPaths';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
 const PROVINCES_FILE = 'geo/referencia/limites-provinciales-actuales.json';
@@ -161,7 +169,12 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // Vista local de revisión (contenido provisional con sus rótulos) o compilación pública (solo lo aprobado, sin la maquinaria de revisión)
   const buildKind = data.manifest.build ?? 'review';
   const review = buildKind === 'review';
-  const territory = useTerritory(selection, temporal.revision, review, territorialProvider);
+  // E5-A: consulta documental explícita de un documento de referencia; se descarta al cambiar de selección (no persiste ni refecha nada).
+  const [overviewReq, setOverviewReq] = useState(0);
+  const [docRef, setDocRef] = useState<{ id: string; at: string | undefined } | null>(null);
+  const docRefId = docRef && docRef.at === selection?.id ? docRef.id : null;
+  useEffect(() => { if (docRef && docRef.at !== selection?.id) setDocRef(null); }, [docRef, selection?.id]);
+  const territory = useTerritory(selection, temporal.revision, review, territorialProvider, docRefId);
   const provincesFile = data.manifest.files.provincialReference ?? (review ? PROVINCES_FILE : null);
   const provinces = useProvinceReference(dataBase, fetchImpl, provincesFile);
   // Base física: en la vista de revisión se pide siempre; en la compilación pública solo si el autor aprobó el componente (el manifiesto la declara).
@@ -251,6 +264,36 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     onSelect: (id) => selectUnit(id), onOpen: () => { setDrawer(true); setTab('censo'); }, onRetry: () => retry(selectedCut.layerId),
   } : undefined;
   const onOpenCensos = () => navigate(entries.find((e) => e.kind === 'census') ?? null);
+  /* R2-B2: atribución administrativa del corte (reconstrucción retrospectiva). En la compilación pública solo se pide si el manifiesto declara el archivo aprobado. */
+  /* R2-C/E4: el estado territorial de CUALQUIER selección (escena, acontecimiento, corte, epílogo) lo decide una sola consulta al resolutor temporal (E1+E2+E3);
+     el portador elegido por esa consulta es el único que se dibuja. Solo en la vista de revisión: la compilación pública no pide ni resuelve el catálogo de estados
+     (sigue el camino del manifiesto aprobado, solo para los cortes censales). Si los documentos de estados no se pueden leer, se conserva el comportamiento previo. */
+  // E7-P3: en la vista de revisión se leen los documentos de revisión; en la compilación pública, SOLO la proyección que el manifiesto declara (componente aprobado).
+  const publicEstados = !review ? data.manifest.files.estados ?? null : null;
+  const estadoQ = useEstadoAtlas({ dataBase, fetchImpl, enabled: (__BUILD_MODE__ !== 'public' && review) || !!publicEstados, selection: champMode ? null : selection, compilacion: review ? 'revision' : 'publica', files: publicEstados ?? undefined });
+  const estadoActivo = estadoQ.status === 'loading' || estadoQ.status === 'ready';
+  // El portador solo existe para el visor si su archivo viaja (revisión: siempre; público: solo los cortes que el manifiesto declara).
+  const portadorDeclarado = (corte: number) => review || !!data.manifest.files.jurisdicciones?.[String(corte)];
+  const estadoCrudo = champMode ? null : estadoQ.vista;
+  const estado = estadoCrudo?.portador && !portadorDeclarado(estadoCrudo.portador.corte) ? sinGeometriaDisponible(estadoCrudo) : estadoCrudo;
+  const portador = estado?.portador ?? null;
+  const legacyYear = selectedCut ? selectedCut.year : null;
+  const legacyFile = legacyYear !== null && (ATTRIBUTION_CUTS as readonly number[]).includes(legacyYear) ? (data.manifest.files.jurisdicciones?.[String(legacyYear)] ?? (__BUILD_MODE__ !== 'public' && review ? attributionFile(legacyYear) : null)) : null;
+  const attrYear = estadoActivo ? portador?.corte ?? null : legacyYear;
+  const attrFile = estadoActivo ? (portador ? (review ? portador.archivo : data.manifest.files.jurisdicciones?.[String(portador.corte)] ?? null) : null) : legacyFile;
+  const attributionDoc = useAttribution(dataBase, fetchImpl, attrYear, attrFile).doc;
+  /* E5-A: mientras se consulta a pedido un documento de referencia, la reconstrucción censal no se superpone (una capa histórica a la vez); el estado resuelto sigue informado en el HUD y el panel. */
+  const attribution = docRefId ? null : attributionDoc;
+  const attributionUse = attribution && portador && estado?.fecha ? { uso: portador.uso, fecha: estado.fecha.texto } : null;
+  const estadoHud = estadoHudTexto(estado);
+  /* E4-D: el piloto territorial local solo dibuja lo que se puede aplicar a la fecha consultada (vigencia documentada o año del propio documento). Una referencia anterior que
+     simplemente «sigue en pie» (p. ej. 1852 durante 1869 o 1970) no se muestra: no hay respaldo para esa fecha. El resultado depende solo de la selección, no del orden de navegación. */
+  const drawnTerritory = useMemo(() => applicableDrawings(territory.drawings), [territory.drawings]);
+  /* E5-A: cuando se explora un estado histórico (atribución del resolutor o documento de referencia), el contorno actual cede protagonismo: queda como referencia tenue, no como figura. */
+  const mapTone: 'faint' | 'normal' = refTone === 'faint' || attribution || (drawnTerritory.length > 0 && !champMode) ? 'faint' : 'normal';
+
+  /* El interruptor AGREGA los límites actuales que no caen sobre una línea histórica ya dibujada; nunca sustituye la atribución ni dibuja dos veces el mismo trazo. */
+  const currentExtra = useMemo(() => (attribution && provinces && showProvinces ? currentLinesNotDrawn(provinces.lines, attribution.arcos) : null), [attribution, provinces, showProvinces]);
 
   /* ── Navegación ── */
   const goTo = useCallback((i: number) => navigate(i < 0 ? null : entries[Math.min(total - 1, i)] ?? null), [entries, total, navigate]);
@@ -460,7 +503,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     };
   }, [measure, cover, scene?.id, championsOn]);
 
-  const description = selectedCut ? `${selectedCut.tituloVisible}. ${selectedCut.etiquetaCorta}. ${unitRows.length} unidades cargadas. Sin fronteras políticas históricas.` : scene
+  const description = selectedCut ? `${selectedCut.tituloVisible}. ${selectedCut.etiquetaCorta}. ${unitRows.length} unidades cargadas. Sin fronteras políticas históricas.${attribution ? ' El mapa muestra atribuciones administrativas reconstruidas de forma retrospectiva dentro del contorno actual; no son fronteras de la época.' : ''}` : scene
     ? `Mapa de referencia con el contorno actual del país${showProvinces && provinces ? ' y las divisiones provinciales actuales' : ''}${__BUILD_MODE__ !== 'public' && areasOn ? ', y un prototipo interno de diseño (manchas sin respaldo documental, que no representan a ningún pueblo)' : ''}${settlements.length > 0 ? `, con ${settlements.length} ${settlements.length === 1 ? 'ciudad' : 'ciudades'} de referencia` : ''}. No muestra fronteras ni jurisdicciones de la época. ${scene.title}. ${
         scene.place.framed ? `La cámara encuadra de forma aproximada: ${scene.place.label}.` : 'Sin cartografía verificada para esta escena; vista general.'
       }`
@@ -483,8 +526,11 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
-          territory={champMode ? [] : territory.drawings}
+          territory={champMode ? [] : drawnTerritory}
           census={champMode ? undefined : censusView}
+          attribution={champMode ? null : attribution}
+          attributionUse={champMode ? null : attributionUse}
+          currentExtra={champMode ? null : currentExtra}
           freeExploration={!guided}
           onToggleGuided={() => setGuided((value) => !value)}
           features={features}
@@ -503,10 +549,12 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           provincesOffered={!!provincesFile}
           showProvinces={showProvinces}
           onToggleProvinces={() => dispatch({ type: 'current-reference', enabled: !showProvinces })}
-          refTone={refTone}
+          refTone={mapTone}
           areas={areas}
           areasOn={areasOn && !champMode}
           controlsExtra={wide ? championsSwitch : undefined}
+          overviewRequest={overviewReq}
+          reviewControls={__BUILD_MODE__ !== 'public' && review && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
           settlements={champMode ? [] : settlements}
           obstacles={obstacles}
           geoBase={geoBase}
@@ -545,7 +593,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             onCensos={onOpenCensos}
           />
         ) : selectedCut ? (
-          <CensusHud ref={hudRef} cut={selectedCut} count={unitRows.length}
+          <CensusHud ref={hudRef} cut={selectedCut} count={unitRows.length} attribution={attribution} estado={estadoHud} onOpenEstado={() => { setTab('censo'); setDrawer(true); }}
             first={activeIndex === 0} last={activeIndex === total - 1} onPrev={prev} onNext={next} onOpen={() => { setTab('censo'); setDrawer(true); }}
             onViewAll={() => setUnitFocus({ id: null, nonce: ++focusNonce.current })} />
         ) : scene ? (
@@ -568,6 +616,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
               onOpenFicha={openFicha}
               onOpenTab={openTab}
               onToggleDrawer={toggleDrawer}
+              estado={estadoHud}
             />
           </>
         ) : null}
@@ -582,7 +631,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         {/* Leyenda compacta: lo imprescindible en una línea; «Leyenda» despliega la explicación completa. Las atribuciones están abajo. */}
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
           <div className="sx-legend__rows" id="sx-legend-rows">
-            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={refTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
+            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={mapTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
             {!selectedCut && geoBase && <p className="sx-legend__row" data-testid="legend-geobase"><i className="sx-sw sx-sw--base" aria-hidden="true" /> <span><strong>Costa y ríos actuales</strong> <span className="sx-legend__desc">(Natural Earth, dominio público): orientan; no son los de la época</span></span></p>}
             {!selectedCut && placeLayer && (
               <>
@@ -601,12 +650,22 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
               <p className="sx-legend__row" data-testid="legend-cities"><i className="sx-sw sx-sw--city" aria-hidden="true" /> <span><strong>Ciudades</strong> <span className="sx-legend__desc">(ubicación actual, no el sitio histórico){settlements.some((c) => c.clase === 'emplazamiento_comprobado') ? '; el rombo marca un emplazamiento histórico identificado' : ''}</span></span></p>
             )}
             {showProvinces && provinces && (
-              <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className="sx-sw sx-sw--prov" aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): nunca las de la época</span><span className="sx-short">no son las de la época</span></span></span></p>
+              <p className="sx-legend__row sx-legend__row--prov" data-mobile={areasOn ? undefined : 'true'} data-testid="legend-provinces"><i className={attribution ? 'sx-sw sx-sw--prov sx-sw--prov-secondary' : 'sx-sw sx-sw--prov'} aria-hidden="true" /> <span><strong>Divisiones actuales</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): nunca las de la época{attribution ? '. Línea punteada dorada: se agrega a la información histórica, que no se oculta; donde cae sobre una línea histórica se dibuja una sola, sin que eso afirme que el límite de la época fuera el actual. Sus nombres llevan «· hoy»' : ''}{attribution && currentExtra && currentExtra.lines.length === 0 ? '. En este corte no se agrega ninguna línea: la reconstrucción ya ocupa esas posiciones (propiedad de la reconstrucción, no un dato de la época)' : ''}</span><span className="sx-short">no son las de la época</span></span></span></p>
             )}
-            <TerritorialLegend drawings={champMode ? [] : territory.drawings} currentReferenceEnabled={showProvinces} />
+            <TerritorialLegend drawings={champMode ? [] : drawnTerritory} currentReferenceEnabled={showProvinces} />
             {territory.error && <p role="status">{territory.error}</p>}
-            {(champMode || !territory.drawings.length) && !selectedCut && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {(champMode || !drawnTerritory.length) && !selectedCut && !attribution && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
+            {estado && <EstadoLegendRows vista={estado} attribution={!!attribution} />}
+            {attribution && (
+              <>
+                <p className="sx-legend__row" data-mobile="true" data-testid="legend-attribution"><i className="sx-sw sx-sw--attr" aria-hidden="true" /> <span><strong>Atribución administrativa al censo de {attribution.corte}</strong> <span className="sx-legend__brief">: reconstrucción, no fronteras exactas de la época</span><span className="sx-legend__desc"><span className="sx-long">: a qué jurisdicción corresponde cada área según las normas citadas. Es una reconstrucción retrospectiva dentro del contorno actual: las líneas siguen unidades estadísticas, no son las fronteras exactas de la época ni indican control efectivo</span><span className="sx-short">: reconstrucción, no fronteras exactas de la época</span></span></span></p>
+                {CATEGORY_ORDER.filter((c) => attribution.features.some((f) => f.properties.categoria === c)).map((c) => (
+                  <p key={c} className="sx-legend__row" data-mobile="true" data-chip="true" data-testid={`legend-attr-${c}`}><i className="sx-sw sx-sw--attrcat" data-cat={c} aria-hidden="true" /> <span><strong>{CATEGORY_LABEL[c]}</strong></span></p>
+                ))}
+                {selectedCut && <p className="sx-legend__row" data-testid="legend-attr-contour"><i className="sx-sw sx-sw--ref" aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc">(referencia): no es frontera de época</span></span></p>}
+              </>
+            )}
           </div>
           <button type="button" className="sx-legend__more" aria-expanded={legendOpen} aria-controls="sx-legend-rows" onClick={() => setLegendOpen((o) => !o)} data-testid="legend-toggle">{legendOpen ? 'Menos' : 'Leyenda completa'}</button>
         </div>
@@ -656,7 +715,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         </p>
 
         {selectedCut && activeTab !== 'campeones' ? <CensusPanel ref={drawerRef} open={drawer} data={data} cut={selectedCut} view={censusView!}
-          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} /> : drawerScene && <Drawer
+          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} attribution={attribution} estado={estado} /> : drawerScene && <Drawer
           ref={drawerRef}
           open={drawer}
           data={data}
@@ -675,6 +734,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           cover={cover}
           showProvinces={showProvinces}
           censusMode={!!censusEntry}
+          estado={estado}
         />}
         <div className="sr-only" role="status" aria-live="polite" data-testid="announcer">{announce}</div>
       </main>

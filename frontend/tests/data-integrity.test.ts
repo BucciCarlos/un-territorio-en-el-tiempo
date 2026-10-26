@@ -61,7 +61,8 @@ describe('los diez cortes censales integrados', () => {
       const p = data.periods.find((x) => x.id === id)!;
       expect(p.kind).toBe('span');
       expect(p.layerIds.map((l) => data.layers.find((x) => x.id === l)!).every((l) => l.geometry === null)).toBe(true);
-      expect(p.summary).toBeNull();
+      expect(p.summary?.trim().length).toBeGreaterThan(0);
+      expect(p.summaryStatus).toBe('drafted');
     }
     expect(data.periods.map((p) => p.id)).toEqual([
       'precolonial', 'colonizacion-temprana', 'virreinato', 'independencia',
@@ -178,6 +179,12 @@ describe('sincronización y trazabilidad', () => {
       'geo/base/base-fisica-sudamerica.json',
       // Fase 7B-1: localizaciones históricas de Ciudad del Barco y Santiago del Estero (en revisión local; sin coordenadas coloniales)
       'localizaciones/catalogo.json',
+      // R2-B1: atribución administrativa por corte (unidades censales agrupadas; sin fronteras de época) y matriz de estatus (sin geometría)
+      ...[1869, 1895, 1947, 1960, 1991].map((y) => `geo/jurisdicciones/${y}.json`), 'jurisdicciones/matriz-estatus.json',
+      // R2-C/E1: catálogo de estados históricos (bloqueado para publicación)
+      'estados/estados.json',
+      // R2-C/E3: fechas estructuradas de la cronología (bloqueado para publicación junto con el catálogo)
+      'estados/tiempos.json',
     ].sort());
   });
 });
