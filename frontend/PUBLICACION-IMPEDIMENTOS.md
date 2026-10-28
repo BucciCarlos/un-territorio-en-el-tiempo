@@ -7,15 +7,17 @@ Generado por `node scripts/publication-impedimentos.mjs --write` sobre el conten
 | Tipo | Unidades | Excluidas sin remedio | Con problemas a corregir | Con reconocimientos que el autor debe dar |
 |---|---:|---:|---:|---:|
 | scene | 54 | 1 | 0 | 53 |
-| event | 144 | 5 | 21 | 21 |
+| event | 144 | 5 | 6 | 21 |
 | child | 7 | 0 | 0 | 6 |
 | symbol | 3 | 0 | 0 | 0 |
 | cultural | 3 | 0 | 0 | 0 |
-| paragraph | 26 | 0 | 3 | 22 |
+| paragraph | 26 | 0 | 0 | 22 |
 | point | 36 | 0 | 0 | 0 |
 | resource | 2 | 0 | 0 | 0 |
 | place | 17 | 0 | 4 | 17 |
-| component | 6 | 0 | 5 | 0 |
+| epilogue | 1 | 0 | 0 | 1 |
+| symbolcard | 4 | 0 | 0 | 4 |
+| component | 6 | 0 | 4 | 0 |
 
 ## Componentes cartográficos y de datos
 
@@ -80,7 +82,7 @@ Catálogo de estados históricos 1862–1994 (entidades, cambios fechados con su
 
 Base geográfica física de Sudamérica (costa, islas, lagos, ríos y rótulos de regiones físicas actuales; Natural Earth 1:10m)
 
-- geo/base/base-fisica-sudamerica.json: marcador de contenido de revisión /research\/|ampliacion-concurso|6O-fuentes/
+- Sin problemas pendientes: solo falta la aprobación del autor.
 
 ## Exclusiones que ningún registro puede levantar (el alcance «completo» no las puede incluir tal como están)
 
@@ -103,10 +105,8 @@ Ninguna.
 ## Acontecimientos con problemas
 
 - 4× Ficha bibliográfica ausente o desalineada: 6S:S47 — `event:5D:pacto-flores-1859`, `event:6D:h28-dos-organizaciones`, `event:6S:T31`, `event:6S:T34`
-- 14× Ficha bibliográfica ausente o desalineada: 6C:S04 — `event:6C:sancti-spiritu-1527`, `event:6C:buenos-aires-1536`, `event:6C:el-barco-1550`, `event:6C:santiago-del-estero-1553`, `event:6C:santa-fe-1573`, `event:6C:mendoza-1561`…
-- 1× Ficha bibliográfica ausente o desalineada: 6C:S21 — `event:6C:virreinato-1776`
-- 1× Ficha bibliográfica ausente o desalineada: 6C:S10 — `event:6C:intendencias-1782-1784`
-- 1× Ficha bibliográfica ausente o desalineada: 6C:S19 — `event:6D:h04-mayo`
+- 1× Fuente interna no publicable: 6C:S21 — `event:6C:virreinato-1776`
+- 1× Fuente interna no publicable: 6C:S19 — `event:6D:h04-mayo`
 
 ## Qué reconocimientos expresos pide la compuerta (el autor los escribe en su aprobación)
 
@@ -124,6 +124,7 @@ Ninguna.
 - `bloqueo:R2-LIC-UNESCO` — 8 unidades
 - `bloqueo:periodo_individual_pendiente` — 6 unidades
 - `proteccion:sensible` — 5 unidades
+- `simbolo:reservas-historicas` — 4 unidades
 - `estado:en_disputa` — 3 unidades
 - `bloqueo:R2-MISIONES-COORD` — 2 unidades
 - `bloqueo:R2-MISIONES-ID` — 2 unidades
@@ -134,7 +135,6 @@ Ninguna.
 - `6I:REV-s04` — 1 unidades
 - `6I:REV-s05` — 1 unidades
 - `6I:REV-s06` — 1 unidades
-- `6I:REV-s07` — 1 unidades
 
 ## Bloqueos de la compuerta hoy
 
@@ -146,7 +146,7 @@ Ninguna.
 ## Soluciones propuestas
 
 1. **Derechos del insumo censal.** Resolver `geometria.fuente.license` (hoy `pending`) en `content/jurisdicciones.base.json` cuando la cadena de derechos de las bases de Rodríguez (CEUR-CONICET) y los archivos 3B esté cerrada; regenerar (`npm run jurisdicciones`, `npm run estados`). Eso desbloquea a la vez `component:jurisdicciones` y `component:estados` (ambos solo fallan por esa licencia).
-2. **Retenciones.** Los acontecimientos retenidos y los de 6L (grupo C) no tienen versión aprobable: o se levanta la retención editorialmente (cambio de contenido, con su revisión) o el atlas completo los muestra como «estado sin desarrollo». No se borran ni se esconden para que la compuerta pase.
+2. **Retenciones.** Los acontecimientos retenidos y los de 6L (grupo C) no tienen versión aprobable. Para conservar el atlas completo se requiere resolver cada expediente, revisar una versión respaldada y autorizar expresamente el cambio de su retención. Una aprobación en el registro no la levanta. No se borran, vacían ni esconden para que la compuerta pase.
 3. **Fuentes sin ficha o internas.** Completar la ficha pública (URL verificable) de cada fuente señalada o reemplazarla; el informe las agrupa arriba.
 4. **Reconocimientos.** El autor los incluye en `reconoce` de cada aprobación; este informe los cuenta por tipo.
 5. **Vectores IGN 7T.** Permanecen en investigación (`TERRITORIAL_PREVIEW_FILE`, solo `vite` en desarrollo); no existe unidad ni componente que los incluya. Publicarlos exige la licencia vectorial del IGN y un componente nuevo con su aprobación.

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState, type CSSProperties } from 'react';
 import type { AtlasData } from '../domain/types';
+import { omittedGeometryIds } from '../domain/census';
 import type { FetchLike } from '../data/loader';
 import { REFERENCE_LAYER_ID, CURRENT_REFERENCE_LAYER_ID } from '../history/model';
 import { buildUnifiedTimeline, entryHash, focusEntry, resolveTemporalHash } from '../temporal/navigation';
@@ -261,10 +262,11 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     dispatch({ type: 'unit', id });
     if (focus) setUnitFocus({ id, nonce: ++focusNonce.current });
   }, []);
+  const omittedUnits = useMemo(() => omittedGeometryIds(selectedCut), [selectedCut]);
   const censusView: CensusMapView | undefined = selectedCut ? {
     layerId: selectedCut.layerId, fc: censusFC, status: censusGeometry?.status ?? 'loading',
     error: censusGeometry?.status === 'error' ? censusGeometry.message : undefined,
-    selectedId: temporal.selectedUnitId, indicator, focusRequest: unitFocus,
+    selectedId: temporal.selectedUnitId, indicator, focusRequest: unitFocus, omitted: omittedUnits,
     onSelect: (id) => selectUnit(id), onOpen: () => { setDrawer(true); setTab('censo'); }, onRetry: () => retry(selectedCut.layerId),
   } : undefined;
   const onOpenCensos = () => navigate(entries.find((e) => e.kind === 'census') ?? null);

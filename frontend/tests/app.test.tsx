@@ -21,7 +21,7 @@ describe('una sola aplicación, mapa y cronología', () => {
     const first = renderReal(''); expect(await screen.findByTestId('cover')).toBeInTheDocument(); first.unmount();
     const second = renderReal('#h=s08'); expect(await screen.findByTestId('hud')).toHaveAttribute('data-scene-id','s08'); second.unmount();
     renderReal('#p=corte-1914'); await ready(454); expect(screen.getByTestId('census-hud')).toHaveTextContent('1914');
-  });
+  }, 20000); // tres montajes completos con datos reales: ~2 s solo, 4,7–5,5 s con los 53 archivos en paralelo (E13-TC); el límite por defecto (5 s) era la frontera de la carga, no un defecto
   it('incorpora diez censos y treinta escenas a una única cronología', async () => {
     renderReal(); await ready(); const rail = screen.getByRole('radiogroup');
     expect(within(rail).getAllByRole('radio')).toHaveLength(65); // 54 escenas + 10 censos + el epílogo
@@ -54,7 +54,7 @@ describe('una sola aplicación, mapa y cronología', () => {
 describe('datos censales en el visor compartido', () => {
   it('sólo carga el contexto y el corte solicitado', async () => {
     const net=controlledFetch(); renderReal('#p=corte-1914',net.fn); await ready(454);
-    expect(net.calls.filter((c) => c.endsWith('.geojson')).sort()).toEqual(['geo/censos/1869.geojson','geo/censos/1914.geojson']);
+    expect(net.calls.filter((c) => c.endsWith('.geojson')).sort()).toEqual(['geo/censos/1914.geojson','geo/censos/2010.geojson']) // corte solicitado + contorno contemporáneo de referencia (2010); nunca otro corte;
   });
   it('carga los diez cortes con el número exacto de unidades, sin acumular capas', async () => {
     renderReal(); await ready(); let total=0;

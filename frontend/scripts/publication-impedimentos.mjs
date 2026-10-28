@@ -53,7 +53,7 @@ L.push('', '## Bloqueos de la compuerta hoy', '');
 for (const b of ev.blockers.slice(0, 12)) L.push(`- ${b}`);
 L.push('', '## Soluciones propuestas', '',
   '1. **Derechos del insumo censal.** Resolver `geometria.fuente.license` (hoy `pending`) en `content/jurisdicciones.base.json` cuando la cadena de derechos de las bases de Rodríguez (CEUR-CONICET) y los archivos 3B esté cerrada; regenerar (`npm run jurisdicciones`, `npm run estados`). Eso desbloquea a la vez `component:jurisdicciones` y `component:estados` (ambos solo fallan por esa licencia).',
-  '2. **Retenciones.** Los acontecimientos retenidos y los de 6L (grupo C) no tienen versión aprobable: o se levanta la retención editorialmente (cambio de contenido, con su revisión) o el atlas completo los muestra como «estado sin desarrollo». No se borran ni se esconden para que la compuerta pase.',
+  '2. **Retenciones.** Los acontecimientos retenidos y los de 6L (grupo C) no tienen versión aprobable. Para conservar el atlas completo se requiere resolver cada expediente, revisar una versión respaldada y autorizar expresamente el cambio de su retención. Una aprobación en el registro no la levanta. No se borran, vacían ni esconden para que la compuerta pase.',
   '3. **Fuentes sin ficha o internas.** Completar la ficha pública (URL verificable) de cada fuente señalada o reemplazarla; el informe las agrupa arriba.',
   '4. **Reconocimientos.** El autor los incluye en `reconoce` de cada aprobación; este informe los cuenta por tipo.',
   '5. **Vectores IGN 7T.** Permanecen en investigación (`TERRITORIAL_PREVIEW_FILE`, solo `vite` en desarrollo); no existe unidad ni componente que los incluya. Publicarlos exige la licencia vectorial del IGN y un componente nuevo con su aprobación.');

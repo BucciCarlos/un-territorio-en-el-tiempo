@@ -128,7 +128,7 @@ describe('registro real de aprobaciones del autor: vacío → la compilación p�
 /* ───────────────────────── Inventario ───────────────────────── */
 
 describe('inventario de unidades aprobables (con el hash de su contenido efectivo)', () => {
-  it('54 escenas, 144 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 3 componentes', () => {
+  it('54 escenas, 144 acontecimientos y sus hijos, símbolos, campeones, párrafos, 36 puntos, 2 recursos y 6 componentes', () => {
     const n = (k: string) => inv.units.filter((u) => u.kind === k).length;
     expect(n('scene')).toBe(54);
     expect(n('event')).toBe(144);
@@ -138,7 +138,9 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
     expect(n('paragraph')).toBe(26);
     expect(n('point')).toBe(36);
     expect(n('resource')).toBe(2);
-    expect(n('component')).toBe(3);
+    expect(inv.units.filter((u) => u.kind === 'component').map((u) => u.id).sort()).toEqual([
+      'component:base-geografica', 'component:censos', 'component:estados', 'component:jurisdicciones', 'component:limites-actuales', 'component:matriz-estatus',
+    ]);
     expect(new Set(inv.units.map((u) => u.id)).size).toBe(inv.units.length);
   });
 
@@ -167,14 +169,15 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
     expect(inv.byId.get('scene:s13')!.content.text).toBeNull();
   });
 
-  it('un acontecimiento con una ficha de fuente desalineada (6K/6L) no es aprobable hasta que se resuelva', () => {
-    const u = inv.byId.get('event:6C:sancti-spiritu-1527')!;
-    expect(u.problems.join(' ')).toMatch(/campos desalineados.*6C:S04/);
+  it('un acontecimiento con una ficha de fuente ausente o desalineada no es aprobable hasta que se resuelva', () => {
+    // E9-D corrigió la ficha 6C:S04 (antes desalineada); el caso vigente es la ficha ausente 6S:S47.
+    const u = inv.byId.get('event:5D:pacto-flores-1859')!;
+    expect(u.problems.join(' ')).toMatch(/ausente o desalineada: 6S:S47/);
     const bad = inv.units.filter((x) => x.kind === 'event' && x.problems.length);
-    expect(bad.length).toBeGreaterThanOrEqual(10);
-    const ev = evaluate(inv, ledgerOf(['component:censos', 'scene:s02', 'event:6C:sancti-spiritu-1527']));
-    expect(ev.approved.has('event:6C:sancti-spiritu-1527')).toBe(false);
-    expect(ev.rejected.find((r) => r.id === 'event:6C:sancti-spiritu-1527')!.reason).toMatch(/problema pendiente.*desalineados/);
+    expect(bad.length).toBeGreaterThanOrEqual(6);
+    const ev = evaluate(inv, ledgerOf(['component:censos', 'scene:s02', 'event:5D:pacto-flores-1859']));
+    expect(ev.approved.has('event:5D:pacto-flores-1859')).toBe(false);
+    expect(ev.rejected.find((r) => r.id === 'event:5D:pacto-flores-1859')!.reason).toMatch(/problema pendiente.*ausente o desalineada/);
   });
 
   it('las 36 decisiones de 6I que bloquean la publicación obligan a un reconocimiento expreso al aprobar la escena', () => {
@@ -259,6 +262,30 @@ describe('evaluación: una unidad entra solo con su aprobación válida, sobre s
     const nested = inv.units.find((u) => u.kind === 'scene' && u.deps.length)!;
     ev = evaluate(inv, ledgerOf(['component:censos', nested.id]));
     expect(ev.dropped.map((d) => d.id)).toContain(nested.id);
+  });
+
+  it('H-1: un acontecimiento 6C que lleva el registro de relación de un acontecimiento 6R depende explícitamente de él; sin su aprobación no entra ni se publica su id', () => {
+    const pairs: [string, string][] = [['event:6C:santa-fe-1573', 'event:6R:santa-fe-old-to-current'], ['event:6C:tucuman-ibatín-1565', 'event:6R:ibatín-to-la-toma-1685']];
+    for (const [host, twin] of pairs) {
+      expect(inv.byId.get(host)!.deps).toEqual([twin]);
+      expect(inv.byId.get(twin)!.deps).toEqual([]);
+      const alone = evaluate(inv, ledgerOf(['component:censos', 'scene:s02', host]));
+      expect(alone.ok).toBe(false);
+      expect(alone.approved.has(host)).toBe(false);
+      expect(alone.dropped.find((d) => d.id === host)!.reason).toContain(twin);
+      // aprobar solo al gemelo no arrastra al anfitrión (nadie se aprueba por inferencia)
+      expect(evaluate(inv, ledgerOf(['component:censos', 'scene:s02', twin])).approved.has(host)).toBe(false);
+      // ambos aprobados: la relación histórica se conserva y no hay fugas
+      const both = build(ledgerOf(['component:censos', 'scene:s02', host, twin]));
+      expect(both.ev.ok, both.ev.blockers.join('|')).toBe(true);
+      const events = json(both.out!.files, 'narrative/eventos.json');
+      expect(events.events[host.slice(6)].history.relations[0].id).toBe(twin.slice(6));
+      expect(scanLeaks(both.out!.files, inv, both.ev, review)).toEqual([]);
+      // el detector sigue atrapando la fuga si el gemelo no estuviera aprobado y el bundle lo nombrara igualmente
+      const sinGemelo = { ...both.ev, approved: new Map([...both.ev.approved].filter(([k]) => k !== twin)) };
+      const lo = host.startsWith('event:6C:santa') ? 'santa-fe-old-to-current' : 'ibatín-to-la-toma-1685';
+      expect(scanLeaks(both.out!.files, inv, sinGemelo as any, review).join('\n')).toContain(lo);
+    }
   });
 
   it('«corroborado», «candidato» o una propuesta A de 6L NO son aprobaciones: sin registro, nada entra', () => {

@@ -418,6 +418,7 @@ export function StoryMap(props: StoryMapProps) {
     if (!req || req.nonce === lastCensusFocus.current || !census?.fc) return;
     lastCensusFocus.current = req.nonce;
     const path = geoPath(projection);
+    if (req.id && census.omitted?.has(req.id)) return; // E11-F: la forma de esta unidad no se dibuja; la cámara no se mueve hacia un punto sin dibujo
     const selected = req.id ? census.fc.features.filter((f) => f.properties?.id === req.id) : census.fc.features;
     const bounds = unionBounds(selected.map((f) => path.bounds(f) as Bounds));
     if (bounds) flyTo(fitBounds(bounds, width, height, insets, 0.85, 60), { finish: 'free' });

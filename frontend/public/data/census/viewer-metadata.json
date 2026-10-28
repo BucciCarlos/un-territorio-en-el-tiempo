@@ -79,7 +79,7 @@
       "layerId": "division-censal-1869",
       "file": "layers/1869.geojson",
       "entities": 291,
-      "bytes": 699502,
+      "bytes": 701125,
       "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: secciones.",
       "tituloVisible": "Divisiones censales de 1869, reconstruidas retrospectivamente",
       "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
@@ -122,7 +122,7 @@
         "reparadas": [
           "1869-06150"
         ],
-        "unidadesConDifAreaMayor5pct": 9,
+        "unidadesConDifAreaMayor5pct": 8,
         "componentesMenoresPerdidos": {
           "n": 67,
           "area_total_km2": 17.95,
@@ -136,7 +136,7 @@
       "layerId": "division-censal-1895",
       "file": "layers/1895.geojson",
       "entities": 424,
-      "bytes": 859090,
+      "bytes": 860713,
       "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: secciones.",
       "tituloVisible": "Divisiones censales de 1895, reconstruidas retrospectivamente",
       "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
@@ -178,7 +178,7 @@
         "reparadas": [
           "1895-06150"
         ],
-        "unidadesConDifAreaMayor5pct": 9,
+        "unidadesConDifAreaMayor5pct": 8,
         "componentesMenoresPerdidos": {
           "n": 67,
           "area_total_km2": 17.95,
@@ -313,7 +313,7 @@
       "layerId": "division-censal-1960",
       "file": "layers/1960.geojson",
       "entities": 508,
-      "bytes": 1130293,
+      "bytes": 1131916,
       "tipoDivision": "Departamentos y equivalentes censales (partidos, secciones, circunscripciones, distritos escolares o comunas según el corte). En Capital Federal: distritos escolares.",
       "tituloVisible": "Divisiones censales de 1960, reconstruidas retrospectivamente",
       "etiquetaCorta": "División estadística reconstruida · no es control ni jurisdicción",
@@ -358,12 +358,19 @@
           "1960-22252",
           "1960-22252"
         ],
-        "unidadesConDifAreaMayor5pct": 5,
+        "unidadesConDifAreaMayor5pct": 4,
         "componentesMenoresPerdidos": {
           "n": 68,
           "area_total_km2": 18.678,
           "mayor_km2": 0.9632
-        }
+        },
+        "geometriaOmitida": [
+          {
+            "id": "1960-02021",
+            "nombre": "D.E. 21",
+            "detalle": "La unidad figura en la fuente, pero la simplificación web redujo su superficie en alrededor de un 91 % y la dejó como un triángulo, y la geometría que sí se conserva de los distritos vecinos cubre casi toda su extensión real. El mapa no dibuja ni resalta esta unidad: conserva su registro nominal, su código y su lugar en la atribución administrativa, pero no su forma. No indica que el distrito o su población no existieran."
+          }
+        ]
       }
     },
     {
@@ -420,7 +427,14 @@
           "n": 68,
           "area_total_km2": 18.678,
           "mayor_km2": 0.9632
-        }
+        },
+        "geometriaOmitida": [
+          {
+            "id": "1970-02021",
+            "nombre": "D.E. 21",
+            "detalle": "La unidad figura en la fuente, pero la simplificación web redujo su superficie en alrededor de un 91 % y la dejó como un triángulo, y la geometría que sí se conserva de los distritos vecinos cubre casi toda su extensión real. El mapa no dibuja ni resalta esta unidad: conserva su registro nominal, su código y su lugar en la atribución administrativa, pero no su forma. No indica que el distrito o su población no existieran."
+          }
+        ]
       }
     },
     {

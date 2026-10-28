@@ -262,6 +262,10 @@ export function buildInventory(review) {
     if (rec.retained) u.denied = 'Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.';
     if (chip?.excluded) u.denied = `6L (grupo ${chip.grupo}) lo mantiene fuera de la propuesta pública.`;
     u.problems.push(...sourceProblems(rec.sources));
+    // Un registro de relación que viaja dentro de este acontecimiento y comparte id con OTRO acontecimiento (p. ej. 6R:*-to-*) lo nombra: ese
+    // acontecimiento debe estar aprobado, o su id y su relación viajarían sin aprobación.
+    for (const rel of rec.history?.relations ?? []) if (rel.id !== key && events.events[rel.id]) u.deps.push(`event:${rel.id}`);
+    u.deps = [...new Set(u.deps)];
     if (chip?.grupo === 'B') u.acks.push('6L:pendiente');
     if (rec.state === 'condicionado') u.acks.push('estado:condicionado');
     if (rec.agregadoPorFecha) u.warnings.push('Agregado a la escena por una regla de fecha (no lo eligió 6G): la fecha no demuestra adecuación editorial.');

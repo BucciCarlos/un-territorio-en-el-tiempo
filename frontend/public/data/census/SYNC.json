@@ -4,15 +4,15 @@
   "sourcePackage": {
     "dir": "../data/derived/fase5b/baseline-3b",
     "generatedOn": "2026-10-14",
-    "integritySha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12",
+    "integritySha256": "919665b1d1ac4244c148d88274264a46be324c2805050c8f803461661ce3c221",
     "originalZipSha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594"
   },
   "copiedVerbatim": [
     {
       "published": "geo/censos/1869.geojson",
       "source": "layers/1869.geojson",
-      "bytes": 699502,
-      "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+      "bytes": 701125,
+      "sha256": "1eb350e6ed6b9f03a7c2dfc375d401c9f6c4f465c617a484f6bafcd91c225031",
       "features": 291,
       "bbox": [
         -73.5708,
@@ -24,8 +24,8 @@
     {
       "published": "geo/censos/1895.geojson",
       "source": "layers/1895.geojson",
-      "bytes": 859090,
-      "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+      "bytes": 860713,
+      "sha256": "7f3f9446253207b051151e68223a1eba643311308b41298c34516b588747bc3e",
       "features": 424,
       "bbox": [
         -73.5708,
@@ -63,8 +63,8 @@
     {
       "published": "geo/censos/1960.geojson",
       "source": "layers/1960.geojson",
-      "bytes": 1130293,
-      "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+      "bytes": 1131916,
+      "sha256": "766c2abdb7c11d19508859972dff63420304489ab0f3281db8c5038a8164da97",
       "features": 508,
       "bbox": [
         -74,
@@ -141,14 +141,14 @@
     {
       "published": "census/viewer-metadata.json",
       "source": "viewer-metadata.json",
-      "bytes": 28366,
-      "sha256": "93933b123fe533a098fd499f945cce054779eb5ef9263a0f8c4743b0b5e5d5ca"
+      "bytes": 29546,
+      "sha256": "97387c539411562481bdc25723c4717a12e5faf2fa396383c7182d4fa2808180"
     },
     {
       "published": "census/integrity.json",
       "source": "integrity.json",
       "bytes": 8434,
-      "sha256": "02f761e30aea6ea0e47650ffcdd0f36755b8e3f72e59df84d049e5ba15192d12"
+      "sha256": "919665b1d1ac4244c148d88274264a46be324c2805050c8f803461661ce3c221"
     }
   ],
   "mergedFrom": {
@@ -159,7 +159,7 @@
       "baseSha256": "859e302b0184a1d5c9d12fcd48111e1c0028b02ef4fd88af5d95d4f7c129f88e",
       "summaries": {
         "path": "content/censos-resumenes.base.json",
-        "sha256": "ae558573cd3a36128041ba5363e86b96d62cfc8363cf797c17c2ed05678fa85f"
+        "sha256": "92ddd00213acbb66b663edd38d3ab7583e492eb08994c638fe6a26fb47de2ae0"
       }
     },
     "layers.json": {
@@ -200,7 +200,7 @@
   ],
   "totals": {
     "geojsonFiles": 10,
-    "geojsonBytes": 10408286,
+    "geojsonBytes": 10413155,
     "features": 4770
   }
 }

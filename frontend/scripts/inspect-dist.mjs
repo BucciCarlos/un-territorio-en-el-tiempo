@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
+import { reviewMarkerText } from './lib/review-markers.mjs';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(DIST)) {
@@ -38,6 +39,10 @@ const ALLOWED_DATA = new Set([
   'data/geo/base/base-fisica-sudamerica.json',
   // Localizaciones históricas de la fase 7B-1 (en revisión local): regiones, hipótesis sin punto y referencias de hoy
   'data/localizaciones/catalogo.json',
+  // E1–E4: archivos territoriales presentes en la vista de revisión. Su publicación
+  // sigue dependiendo de las unidades y verificaciones de publication.mjs.
+  'data/estados/estados.json', 'data/estados/tiempos.json', 'data/jurisdicciones/matriz-estatus.json',
+  ...[1869, 1895, 1947, 1960, 1991].map((y) => `data/geo/jurisdicciones/${y}.json`),
   // E8-I: texto del epílogo (propuesta en revisión) y catálogo de fichas de símbolos con sus cuatro imágenes de investigación (derechos por archivo)
   'data/epilogo/epilogo.json', 'data/simbolos/catalogo.json',
   'data/simbolos/assets/andes-replica.webp', 'data/simbolos/assets/macha-sucre.webp', 'data/simbolos/assets/naval-1785.svg', 'data/simbolos/assets/buenos-aires-1997.svg',
@@ -56,7 +61,7 @@ for (const y of YEARS) if (!files.includes(`data/geo/censos/${y}.geojson`)) bad(
 
 // Marcadores de material restringido en los DATOS (SYNC.json enumera lo excluido y se omite).
 for (const f of files.filter((x) => /^data\/.*\.(json|geojson)$/.test(x) && x !== 'data/census/SYNC.json' && x !== 'data/editorial/sources.json')) {
-  const txt = readFileSync(join(DIST, f), 'utf8').replace(/no se usan los archivos IPUMS ni la capa INDEC 2022 del paquete/i, '');
+  const txt = reviewMarkerText(f.slice(5), readFileSync(join(DIST, f), 'utf8'));
   if (/anida|nc-nd|by-nc|ipums|departamentos_2022|indec_2022|"synthetic"/i.test(txt)) bad(`marcador de material restringido en ${f}`);
 }
 // Fuentes bibliográficas editoriales: se citan, no se reproducen. Una licencia NC declarada exige la condición «solo se cita».

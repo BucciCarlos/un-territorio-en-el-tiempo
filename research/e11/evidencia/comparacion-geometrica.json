@@ -1,0 +1,684 @@
+[
+  {
+    "year": 1869,
+    "versions": {
+      "3B": {
+        "entities": 291,
+        "bytes": 699502,
+        "gzip9": 174819,
+        "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+        "components": 357,
+        "vertices": 31068,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 291,
+        "bytes": 3362932,
+        "gzip9": 999652,
+        "sha256": "89bca2631a3d6ca480825750d90c43613561a1ac21360891ae937024d25afa5d",
+        "components": 424,
+        "vertices": 137843,
+        "invalid": 0,
+        "overlaps": [],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": []
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1869-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1869-10901",
+        "before": [],
+        "after": [
+          "geometria_reparada_make_valid"
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1895,
+    "versions": {
+      "3B": {
+        "entities": 424,
+        "bytes": 859090,
+        "gzip9": 207865,
+        "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+        "components": 489,
+        "vertices": 37173,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 424,
+        "bytes": 3924410,
+        "gzip9": 1167168,
+        "sha256": "11cce2defb7e6476d052ee1368a4db4adc23f25c042fe1193f06fa8d9a556e5e",
+        "components": 556,
+        "vertices": 159820,
+        "invalid": 0,
+        "overlaps": [],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": []
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1895-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1895-10901",
+        "before": [],
+        "after": [
+          "geometria_reparada_make_valid"
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1914,
+    "versions": {
+      "3B": {
+        "entities": 454,
+        "bytes": 889685,
+        "gzip9": 214568,
+        "sha256": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+        "components": 520,
+        "vertices": 38313,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 454,
+        "bytes": 4014553,
+        "gzip9": 1188765,
+        "sha256": "0b7e0824a9c6be981665b646ccadcd909a60fae2511394c643e07317150b7e2c",
+        "components": 588,
+        "vertices": 163273,
+        "invalid": 0,
+        "overlaps": [],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": []
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1914-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1914-10901",
+        "before": [],
+        "after": [
+          "geometria_reparada_make_valid"
+        ]
+      }
+    ]
+  },
+  {
+    "year": 1947,
+    "versions": {
+      "3B": {
+        "entities": 482,
+        "bytes": 1113274,
+        "gzip9": 280962,
+        "sha256": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+        "components": 663,
+        "vertices": 48799,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 482,
+        "bytes": 4979722,
+        "gzip9": 1513944,
+        "sha256": "355023b45e5d69bc6dfe6dd6e6492b6ffe1be03c18be62a5c0e9dc3ed01134e9",
+        "components": 731,
+        "vertices": 203200,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "1947-54413",
+            "b": "1947-54425",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.098012,
+              -27.484301
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.6892076278092306e-06,
+            "introduced_footprint_km2": 1.527286734568277e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1947-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 1960,
+    "versions": {
+      "3B": {
+        "entities": 508,
+        "bytes": 1130293,
+        "gzip9": 285287,
+        "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+        "components": 688,
+        "vertices": 49677,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 508,
+        "bytes": 5259062,
+        "gzip9": 1601194,
+        "sha256": "f1ffb9ca9670dae75fcb3feb27959234d8f172f178c3209b1bae4c006e1f352e",
+        "components": 755,
+        "vertices": 214971,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "1960-54420",
+            "b": "1960-54425",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1960-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1960-22252",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 1970,
+    "versions": {
+      "3B": {
+        "entities": 508,
+        "bytes": 1131388,
+        "gzip9": 285104,
+        "sha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+        "components": 689,
+        "vertices": 49736,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 508,
+        "bytes": 5263794,
+        "gzip9": 1602321,
+        "sha256": "00eefac06f91e68eec4e9df73b020e367d97309eb131eaec9df90a725c121792",
+        "components": 756,
+        "vertices": 215174,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "1970-54420",
+            "b": "1970-54425",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1970-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1970-22252",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 1980,
+    "versions": {
+      "3B": {
+        "entities": 519,
+        "bytes": 1140084,
+        "gzip9": 286955,
+        "sha256": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+        "components": 699,
+        "vertices": 50013,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 519,
+        "bytes": 5241059,
+        "gzip9": 1590589,
+        "sha256": "25d9ec06b7efa4c4c0e4d11ade11526538acaa2828c303f4a03ccecaf0407ed1",
+        "components": 767,
+        "vertices": 214080,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "1980-54420",
+            "b": "1980-54425",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1980-06150",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1980-22252",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 1991,
+    "versions": {
+      "3B": {
+        "entities": 524,
+        "bytes": 1144194,
+        "gzip9": 288302,
+        "sha256": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+        "components": 704,
+        "vertices": 50148,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 524,
+        "bytes": 5210075,
+        "gzip9": 1580644,
+        "sha256": "af1982b7ba56c219e104abc3ccf0013f749be754b85f1baa56c0ad1d273ada5a",
+        "components": 771,
+        "vertices": 212716,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "1991-54070",
+            "b": "1991-54105",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "1991-06875",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "1991-22077",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 2001,
+    "versions": {
+      "3B": {
+        "entities": 533,
+        "bytes": 1151460,
+        "gzip9": 289865,
+        "sha256": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+        "components": 714,
+        "vertices": 50373,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 533,
+        "bytes": 5318893,
+        "gzip9": 1614765,
+        "sha256": "66bd0e86b9af30ffbbebf66115051f54316cf22d55a81737dee90075ae7375e2",
+        "components": 781,
+        "vertices": 217175,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "2001-54070",
+            "b": "2001-54105",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "2001-06875",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "2001-22077",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  },
+  {
+    "year": 2010,
+    "versions": {
+      "3B": {
+        "entities": 527,
+        "bytes": 1149316,
+        "gzip9": 289786,
+        "sha256": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+        "components": 709,
+        "vertices": 50370,
+        "invalid": 0
+      },
+      "5B.1": {
+        "entities": 527,
+        "bytes": 5310012,
+        "gzip9": 1612387,
+        "sha256": "b442816c9b378d3e795c8d10ef67413365ebc6768cda9fc163d81c07a636e2ea",
+        "components": 776,
+        "vertices": 216890,
+        "invalid": 0,
+        "overlaps": [
+          {
+            "a": "2010-54070",
+            "b": "2010-54105",
+            "area_km2": 2.2609119867587834e-06,
+            "area_m2": 2.2609119867587832,
+            "bbox": [
+              -55.357505,
+              -27.785757,
+              -55.165253,
+              -27.625195
+            ],
+            "point": [
+              -55.3574895,
+              -27.778345
+            ],
+            "source_pair_km2": 2.689207634016855e-06,
+            "introduced_footprint_km2": 1.5272868902918706e-07,
+            "classification": "heredado transformado por snap/generalización/redondeo; sin recorte arbitrario"
+          }
+        ],
+        "newClosedHolesOver1m2": [],
+        "sourceHoleDrift": [
+          {
+            "source_hole_area_km2": 0.38385222316299067,
+            "final_hole_area_km2": 0.38376034765262557,
+            "expanded_into_source_coverage_km2": 0.0010527892038219547,
+            "filled_source_void_km2": 0.0011446646876119488,
+            "symmetric_difference_pct": 0.572473925086486,
+            "boundary_hausdorff_local_m": 0.05948062910005369,
+            "bbox": [
+              -69.604247,
+              -50.765121,
+              -69.140473,
+              -50.758822
+            ],
+            "classification": "existing_hole_boundary_drift",
+            "accepted": true
+          }
+        ]
+      }
+    },
+    "sameIdsAndHistoricalAttributes": true,
+    "flagChanges": [
+      {
+        "id": "2010-06875",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      },
+      {
+        "id": "2010-22077",
+        "before": [
+          "geometria_reparada_make_valid"
+        ],
+        "after": []
+      }
+    ]
+  }
+]

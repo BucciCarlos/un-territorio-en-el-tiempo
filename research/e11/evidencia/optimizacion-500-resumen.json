@@ -1,0 +1,61 @@
+{
+  "scope": "Prototipo 1960; no candidato completo ni integrado",
+  "original5B1": {
+    "path": "layers/1960.geojson",
+    "kind": "layer",
+    "year": 1960,
+    "bytes": 5259062,
+    "gzip_bytes": 1601194,
+    "sha256": "f1ffb9ca9670dae75fcb3feb27959234d8f172f178c3209b1bae4c006e1f352e",
+    "features": 508,
+    "polygon_components": 755,
+    "vertices": 214971,
+    "bbox": [
+      -74.0,
+      -90.0,
+      -25.0,
+      -21.7809
+    ],
+    "original_features": 508,
+    "excluded_features": 0
+  },
+  "prototipo500": {
+    "bytes": 5678857,
+    "gzip9": 1725667,
+    "vertices": 232625,
+    "componentes": 755,
+    "invalidas": [],
+    "intentos": [
+      {
+        "iteration": 0,
+        "failedUnits": 345
+      },
+      {
+        "iteration": 1,
+        "failedUnits": 5
+      },
+      {
+        "iteration": 2,
+        "failedUnits": 0
+      }
+    ],
+    "presupuestosIncumplidos": 0,
+    "prioritarias": [
+      {
+        "id": "1960-02021",
+        "vertices_capa": 61,
+        "dif_pct": -0.0005615620150758989,
+        "source_coverage": 0.9999351577144125,
+        "boundary_hausdorff_local_m": 0.06070186887689212
+      },
+      {
+        "id": "1960-06153",
+        "vertices_capa": 407,
+        "dif_pct": -0.0003267353217218785,
+        "source_coverage": 0.9999606799102999,
+        "boundary_hausdorff_local_m": 0.06872830345001851
+      }
+    ]
+  },
+  "conclusion": "No reduce tamaño; el refinamiento adaptativo baja a 125/0 m para mantener presupuestos y los arcos compartidos propagan detalle. No se promueve ni se mezclan sus geometrías con el clon operativo."
+}

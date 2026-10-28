@@ -1,0 +1,159 @@
+{
+  "results": [
+    {
+      "name": "revisión 1440: s08 ofrece solo la ficha de Andes, con su imagen cargada bajo simbolos/assets, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"andes-1817\"],\"imgs\":[{\"id\":\"andes-1817\",\"loaded\":true,\"src\":\"/data/simbolos/assets/andes-replica.webp\",\"w\":281}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos · en revisión\"]}"
+    },
+    {
+      "name": "revisión 1440: la ficha identifica la réplica y la licencia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 1440: s07 ofrece Rosario, sello y Macha (comparación), solo Macha con imagen, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"rosario-1812\",\"sello-1813\",\"macha-sucre\"],\"imgs\":[{\"id\":\"macha-sucre\",\"loaded\":true,\"src\":\"/data/simbolos/assets/macha-sucre.webp\",\"w\":281}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos · en revisión\",\"Símbolos y documentos · en revisión\",\"Símbolos y documentos · en revisión\"]}"
+    },
+    {
+      "name": "revisión 1440: Macha se presenta como comparación y no como prueba de la bandera de Rosario",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 1440: s05 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 1440: s09 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 1440: s11 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 390: s08 ofrece solo la ficha de Andes, con su imagen cargada bajo simbolos/assets, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"andes-1817\"],\"imgs\":[{\"id\":\"andes-1817\",\"loaded\":true,\"src\":\"/data/simbolos/assets/andes-replica.webp\",\"w\":316}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos · en revisión\"]}"
+    },
+    {
+      "name": "revisión 390: la ficha identifica la réplica y la licencia",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 390: s07 ofrece Rosario, sello y Macha (comparación), solo Macha con imagen, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"rosario-1812\",\"sello-1813\",\"macha-sucre\"],\"imgs\":[{\"id\":\"macha-sucre\",\"loaded\":true,\"src\":\"/data/simbolos/assets/macha-sucre.webp\",\"w\":316}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos · en revisión\",\"Símbolos y documentos · en revisión\",\"Símbolos y documentos · en revisión\"]}"
+    },
+    {
+      "name": "revisión 390: Macha se presenta como comparación y no como prueba de la bandera de Rosario",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 390: s05 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 390: s09 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "revisión 390: s11 no ofrece fichas por cercanía cronológica",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2. pública con escenas aprobadas y SIN aprobar el epílogo ni las fichas: «publish build» pasa el inspector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2. no viaja ningún archivo de epílogo ni de símbolos, ni se declaran en el manifiesto",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2. ni una frase del epílogo ni un dato de ficha está en el código ni en los datos distribuidos",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2. #epilogo sin aprobación vuelve a la portada; la regla no tiene el hito del epílogo",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2. s08 pública sin fichas aprobadas: la pestaña «Símbolos» no ofrece ninguna",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3. pública con el epílogo y las cuatro fichas aprobadas (sintético): «publish build» pasa el inspector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3. viajan exactamente el epílogo, el catálogo y las DOS imágenes con derechos verificados (Andes y Macha), no las otras dos",
+      "pass": true,
+      "detail": "epilogo/epilogo.json,simbolos/assets/andes-replica.webp,simbolos/assets/macha-sucre.webp,simbolos/catalogo.json"
+    },
+    {
+      "name": "3. el catálogo público conserva autoría, licencia y condiciones de cada imagen, y no trae propuestas ni notas internas",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "3. pública 1440: el epílogo aprobado se ve completo, en la regla es el último hito, sin rótulos de revisión ni desborde",
+      "pass": true,
+      "detail": "{\"hash\":\"#epilogo\",\"overflow\":0,\"review\":false,\"tickKind\":\"epilogue\"}"
+    },
+    {
+      "name": "3. pública 1440: s08 muestra la ficha de Andes con su imagen cargada y sin «en revisión»",
+      "pass": true,
+      "detail": "{\"ids\":[\"andes-1817\"],\"imgs\":[{\"id\":\"andes-1817\",\"loaded\":true,\"src\":\"./data/simbolos/assets/andes-replica.webp\",\"w\":281}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos\"]}"
+    },
+    {
+      "name": "3. pública 1440: s07 muestra Rosario, sello y Macha (comparación) con sus créditos, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"rosario-1812\",\"sello-1813\",\"macha-sucre\"],\"imgs\":[{\"id\":\"macha-sucre\",\"loaded\":true,\"src\":\"./data/simbolos/assets/macha-sucre.webp\",\"w\":281}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos\",\"Símbolos y documentos\",\"Símbolos y documentos\"]}"
+    },
+    {
+      "name": "3. pública 390: el epílogo aprobado se ve completo, en la regla es el último hito, sin rótulos de revisión ni desborde",
+      "pass": true,
+      "detail": "{\"hash\":\"#epilogo\",\"overflow\":0,\"review\":false,\"tickKind\":\"epilogue\"}"
+    },
+    {
+      "name": "3. pública 390: s08 muestra la ficha de Andes con su imagen cargada y sin «en revisión»",
+      "pass": true,
+      "detail": "{\"ids\":[\"andes-1817\"],\"imgs\":[{\"id\":\"andes-1817\",\"loaded\":true,\"src\":\"./data/simbolos/assets/andes-replica.webp\",\"w\":316}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos\"]}"
+    },
+    {
+      "name": "3. pública 390: s07 muestra Rosario, sello y Macha (comparación) con sus créditos, sin desborde",
+      "pass": true,
+      "detail": "{\"ids\":[\"rosario-1812\",\"sello-1813\",\"macha-sucre\"],\"imgs\":[{\"id\":\"macha-sucre\",\"loaded\":true,\"src\":\"./data/simbolos/assets/macha-sucre.webp\",\"w\":316}],\"docOverflow\":0,\"panelOverflow\":0,\"eyebrows\":[\"Símbolos y documentos\",\"Símbolos y documentos\",\"Símbolos y documentos\"]}"
+    },
+    {
+      "name": "4. pública con SOLO Andes aprobado: pasa el inspector",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "4. viaja la imagen de Andes y no el archivo, el nombre ni la autoría de Macha",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "5. el registro real de aprobaciones no se modificó (sigue vacío)",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

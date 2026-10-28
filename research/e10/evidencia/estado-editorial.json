@@ -1,0 +1,536 @@
+{
+  "total": 303,
+  "bloques": 16,
+  "aprobablesTecnicamente": 283,
+  "conProblemas": [
+    {
+      "id": "event:5D:pacto-flores-1859",
+      "kind": "event",
+      "title": "Pacto de San José de Flores entre la Confederación y Buenos Aires",
+      "sha256": "a67bbdaf83f00611147ba801a9a3950f1c6003b0eb6942f01942035965816a8b",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47",
+        "Ficha bibliográfica ausente o desalineada: 6S:S47"
+      ],
+      "retencion": null,
+      "advertencias": []
+    },
+    {
+      "id": "event:6C:virreinato-1776",
+      "kind": "event",
+      "title": "Creación del Virreinato del Río de la Plata",
+      "sha256": "0ceb32de72b6dc2c610753607e76878e8acdff554dce9bae7287e64014859a65",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "Fuente interna no publicable: 6C:S21",
+        "Fuente interna no publicable: 6C:S22"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Estado de certeza de la investigación: «candidato» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6D:h04-mayo",
+      "kind": "event",
+      "title": "Mayo: una junta busca obediencia",
+      "sha256": "47d0dbb409d60164adda37202c2ff54995a8fca353e98cdbbc457785ea8da4fb",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:condicionado"
+      ],
+      "problemas": [
+        "Fuente interna no publicable: 6C:S19",
+        "Fuente interna no publicable: 6C:S20",
+        "Fuente interna no publicable: 6C:S21"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Estado de certeza de la investigación: «condicionado» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6D:h28-dos-organizaciones",
+      "kind": "event",
+      "title": "Buenos Aires separado; una Constitución federal",
+      "sha256": "509d9f94049e09d2a695fa99697dcf42ca69b43ddfe1fe7679ed1b6290b3c924",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:condicionado"
+      ],
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47",
+        "Ficha bibliográfica ausente o desalineada: 6S:S47"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Estado de certeza de la investigación: «condicionado» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6S:T31",
+      "kind": "event",
+      "title": "Constitución del Estado de Buenos Aires",
+      "sha256": "9dc9585418f85369abd97fea6a3bfaa89ef646f2c1966aa189acac0f7aae3a2a",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47",
+        "Ficha bibliográfica ausente o desalineada: 6S:S47"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Estado de certeza de la investigación: «documentado_con_reservas» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6S:T34",
+      "kind": "event",
+      "title": "Reforma constitucional y reincorporación pactada",
+      "sha256": "57c4ff45a6e7e241b5f01331f8398fcc84d73def5ea27dd8ed52290ea0780ea1",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "fuente ausente del catálogo: 6S:S47",
+        "Ficha bibliográfica ausente o desalineada: 6S:S47"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Estado de certeza de la investigación: «documentado_con_reservas» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "place:lugar-barco-i",
+      "kind": "place",
+      "title": "El Barco I — Piedemonte tucumano",
+      "sha256": "6a5b652c6a021cdfaa2693f56c743101cfc0fca5075243b703b8a62027e35b29",
+      "dependeDe": [
+        "scene:s03"
+      ],
+      "alcances": [
+        "geografico",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "problemas": [
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+        "Fuente interna no publicable: lugares:r2-auditoria"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Localización de 1550: 3 hipótesis (region_aproximada, region_aproximada, emplazamiento_desconocido) y 4 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Incorporar las fichas bibliográficas de las fuentes de R2 y verificar la formulación de cada hipótesis contra ellas.",
+        "Pendiente: Hidrografía oficial del IGN (ríos Pueblo Viejo, Gastona y Marapa): no incorporada; falta confirmar licencia y disponibilidad. La base de 7A (Natural Earth) no dibuja esos ríos."
+      ]
+    },
+    {
+      "id": "place:lugar-barco-ii",
+      "kind": "place",
+      "title": "El Barco II — Valle Calchaquí",
+      "sha256": "1564a5e402e5bdd1540993fc4c9419a335b6ad9d76ea38e6cd0fa0c4b5b9c405",
+      "dependeDe": [
+        "scene:qc-barco-ii"
+      ],
+      "alcances": [
+        "geografico",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "pendiente:revision"
+      ],
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: levillier-fortuny",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+        "Fuente interna no publicable: lugares:r2-auditoria"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Localización de 1551: 3 hipótesis (region_aproximada, region_aproximada, emplazamiento_desconocido) y 3 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Consultar las obras de Levillier y de Fortuny: la hipótesis se conoce por R2 y por reseñas secundarias.",
+        "Pendiente: Verificar contra fuentes primarias el tramo del valle (las reseñas discrepan entre «San Carlos» y «entre Quilmes y Santa María»)."
+      ]
+    },
+    {
+      "id": "place:lugar-barco-iii",
+      "kind": "place",
+      "title": "El Barco III — Entorno del río Dulce",
+      "sha256": "6032444c6e440459b3f4f5467465992f721dff072fbc64c48ecb9da52123c342",
+      "dependeDe": [
+        "scene:qc-barco-iii"
+      ],
+      "alcances": [
+        "geografico",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: autores-margen-dulce",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+        "Fuente interna no publicable: lugares:r2-auditoria"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Localización de 1552: 4 hipótesis (region_aproximada, region_aproximada, region_aproximada, emplazamiento_desconocido) y 3 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Obtener el informe R2 completo para transcribir la posición de Gargaro, Palacio, Christensen y Castiglione, y las fichas bibliográficas de sus obras.",
+        "Pendiente: Contrastar la margen y los cauces antiguos del Dulce con cartografía y estudios fluviales (la base de 7A solo trae el cauce actual)."
+      ]
+    },
+    {
+      "id": "place:lugar-santiago-1553",
+      "kind": "place",
+      "title": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+      "sha256": "40780a1d56c3be04cba9828ca3668ca0f41d9997793629f67b21980df7e145b9",
+      "dependeDe": [
+        "scene:qc-santiago"
+      ],
+      "alcances": [
+        "geografico",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ],
+      "problemas": [
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: doucet",
+        "fuente de localización sin documento público o ficha bibliográfica enlazada: igareta",
+        "cita una fuente interna («r2-auditoria»: Auditoría geohistórica R2 de Ciudad del Barco (Argon 4). Sol…): no es verificable públicamente; hay que citar la fuente pública o su ficha bibliográfica",
+        "Fuente interna no publicable: lugares:r2-auditoria"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Localización de 1553: 3 hipótesis (region_aproximada, region_aproximada, emplazamiento_desconocido) y 2 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Incorporar la ficha de la investigación de Igareta y confirmar qué se sabe arqueológicamente del casco histórico.",
+        "Pendiente: Evaluar una fuente oficial del IGN para la hidrografía del Dulce y para el casco histórico, si su licencia lo permite."
+      ]
+    },
+    {
+      "id": "component:censos",
+      "kind": "component",
+      "title": "Paquete de cortes censales 1869–2010 (periodos, capas, fuentes, metadatos y 10 GeoJSON)",
+      "sha256": "cd3dc3d953c60f6ad4dc84477245f570e7e3d90d2eda2e68f1009d89bdb85e4c",
+      "dependeDe": [],
+      "alcances": [
+        "geografico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "layers.json: marcador de contenido de revisión /\"pending\"/",
+        "layers.json[10].license: licencia pendiente o incompleta",
+        "layers.json[11].license: licencia pendiente o incompleta",
+        "layers.json[12].license: licencia pendiente o incompleta",
+        "layers.json[13].license: licencia pendiente o incompleta",
+        "layers.json[14].license: licencia pendiente o incompleta",
+        "periods.json: marcador de contenido de revisión /\"pending\"/",
+        "periods.json[0].license: licencia pendiente o incompleta",
+        "periods.json[1].license: licencia pendiente o incompleta",
+        "periods.json[2].license: licencia pendiente o incompleta",
+        "periods.json[3].license: licencia pendiente o incompleta",
+        "periods.json[4].license: licencia pendiente o incompleta",
+        "periods.json[5].license: licencia pendiente o incompleta",
+        "periods.json[6].license: licencia pendiente o incompleta",
+        "periods.json[7].license: licencia pendiente o incompleta",
+        "periods.json[8].license: licencia pendiente o incompleta",
+        "periods.json[9].license: licencia pendiente o incompleta",
+        "periods.json[10].license: licencia pendiente o incompleta",
+        "periods.json[11].license: licencia pendiente o incompleta",
+        "periods.json[12].license: licencia pendiente o incompleta",
+        "periods.json[13].license: licencia pendiente o incompleta",
+        "periods.json[14].license: licencia pendiente o incompleta"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Derechos: Gonzalo M. Rodríguez (CEUR-CONICET), CC BY 2.5 AR; geometrías simplificadas, fundidas y derivadas para la web (cambios declarados)."
+      ]
+    },
+    {
+      "id": "component:limites-actuales",
+      "kind": "component",
+      "title": "Límites provinciales actuales de referencia (derivados de la base censal 2010)",
+      "sha256": "e251cf5ba99c0cfa8f9c7a8b031f5e79f7db21106813a04bb9003fe324f3b4fe",
+      "dependeDe": [],
+      "alcances": [
+        "geografico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "geo/referencia/limites-provinciales-actuales.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/referencia/limites-provinciales-actuales.json.license: licencia pendiente o incompleta"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Derechos: Derivado de la base censal 2010 (CC BY 2.5 AR); no son fronteras de época."
+      ]
+    },
+    {
+      "id": "component:jurisdicciones",
+      "kind": "component",
+      "title": "Atribución administrativa por corte censal 1869–1991 (unidades censales agrupadas por jurisdicción, con norma, certeza y limitaciones; sin fronteras de época)",
+      "sha256": "62e07e6b2a9181a3893c40de5c0851369eb2bebf4e91dffa685b1a79d2787ed3",
+      "dependeDe": [],
+      "alcances": [
+        "geografico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "geo/jurisdicciones/1869.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/jurisdicciones/1869.json.license: licencia pendiente o incompleta",
+        "geo/jurisdicciones/1895.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/jurisdicciones/1895.json.license: licencia pendiente o incompleta",
+        "geo/jurisdicciones/1947.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/jurisdicciones/1947.json.license: licencia pendiente o incompleta",
+        "geo/jurisdicciones/1960.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/jurisdicciones/1960.json.license: licencia pendiente o incompleta",
+        "geo/jurisdicciones/1991.json: marcador de contenido de revisión /\"pending\"/",
+        "geo/jurisdicciones/1991.json.license: licencia pendiente o incompleta"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Derechos: Derivado de las unidades censales de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada; cadena de derechos de los insumos y correspondencia con los archivos 3B pendientes de decisión del autor. Unidades agrupadas por unión, sin vértices nuevos (cambios declarados). Atribución administrativa sobre geometría censal retrospectiva, dentro del contorno actual: no es frontera política de la época ni control efectivo."
+      ]
+    },
+    {
+      "id": "component:estados",
+      "kind": "component",
+      "title": "Catálogo de estados históricos 1862–1994 (entidades, cambios fechados con su norma, estados con certeza de existencia, condición y límites, conflictos de fechas y referencias condicionadas a geometrías censales retrospectivas)",
+      "sha256": "9e11c810078bcdf6ca8009c86ebc2197d9422816d8b651da32c2f81e3a86950b",
+      "dependeDe": [],
+      "alcances": [
+        "geografico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [
+        "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+        "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+        "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+        "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+        "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+        "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+      ],
+      "retencion": null,
+      "advertencias": [
+        "Derechos: Elaboración del proyecto a partir de normas citadas con su URL oficial. Referencia geometrías censales retrospectivas de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada, con la cadena de derechos de los insumos pendiente de decisión del autor. Las geometrías no son fronteras de la época ni indican control efectivo."
+      ]
+    }
+  ],
+  "retenciones": [
+    {
+      "id": "scene:s13",
+      "kind": "scene",
+      "title": "Fronteras en construcción, pueblos desplazados",
+      "sha256": "3208f1b41209b28d44fce4edb59854000e4a2306f41266ce72fc48609294f4bd",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s13"
+      ],
+      "problemas": [],
+      "retencion": "6L la excluye de toda propuesta pública (grupo C): no existe una versión aprobable mientras persista su bloqueo.",
+      "advertencias": []
+    },
+    {
+      "id": "event:ret:ley-947-1878",
+      "kind": "event",
+      "title": "Ley 947: fondos para la línea de fronteras sobre los ríos Negro y Neuquén (octubre de 1878)",
+      "sha256": "43f44bedec2f1a8cd57f3062a4fa66663f7c87aa19b2f2eb99e17d48dfbe0b47",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [],
+      "problemas": [],
+      "retencion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "advertencias": [
+        "Estado de certeza de la investigación: «retenido» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:ret:ley-14037-1951",
+      "kind": "event",
+      "title": "Ley 14.037: Chaco y La Pampa pasan de territorios a provincias",
+      "sha256": "42d8444e1fb3bce16e1f15944da1c897b942f96c7e081be68dc11c4afc524546",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "6L:pendiente"
+      ],
+      "problemas": [],
+      "retencion": "Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.",
+      "advertencias": [
+        "Estado de certeza de la investigación: «retenido» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:ret:ley-23775-1990",
+      "kind": "event",
+      "title": "Ley 23.775: Tierra del Fuego, Antártida e Islas del Atlántico Sur pasa a ser provincia",
+      "sha256": "9caa27ca0161d2dfc8306d36f541e12b70acb381a86a8e60f154e57340f42fa1",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "6L:pendiente"
+      ],
+      "problemas": [],
+      "retencion": "Acontecimiento retenido: 5D lo mantiene como condicionado, sin resumen ni ficha. Se nombra en la revisión; no se promueve.",
+      "advertencias": [
+        "Estado de certeza de la investigación: «retenido» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6D:h32-conquista",
+      "kind": "event",
+      "title": "Conquista estatal y desposesión indígena",
+      "sha256": "78ffa57406817da503459863d2cfa69f7710b766a6751f61199beac77efc4351",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:condicionado"
+      ],
+      "problemas": [],
+      "retencion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "advertencias": [
+        "Estado de certeza de la investigación: «condicionado» (no es una aprobación)."
+      ]
+    },
+    {
+      "id": "event:6E:p1983",
+      "kind": "event",
+      "title": "Derrota militar y transición política",
+      "sha256": "f147885c7284a7680a6bb2ee3b9540cef42d7377638e73c3381b2da9e62c0089",
+      "dependeDe": [],
+      "alcances": [
+        "editorial",
+        "historico",
+        "derechos",
+        "publicacion"
+      ],
+      "reconoce": [
+        "estado:condicionado"
+      ],
+      "problemas": [],
+      "retencion": "6L (grupo C) lo mantiene fuera de la propuesta pública.",
+      "advertencias": [
+        "Agregado a la escena por una regla de fecha (no lo eligió 6G): la fecha no demuestra adecuación editorial.",
+        "Estado de certeza de la investigación: «condicionado» (no es una aprobación)."
+      ]
+    }
+  ],
+  "aportesTextuales": {
+    "total": 20,
+    "revisadosTrasE9D": [],
+    "pendientesDeNuevaRevision": [
+      {
+        "id": "corte-1869",
+        "hashHistoricoE9D": "dc0f578348281caeb333af9af2714ac328a050dc4d1557aaf329237db1b45ebd",
+        "hashActual": "becec499f66f72fe7a4d9ef1385824d7234d8c0a61f1bd95ba4b1dc85011afaa"
+      },
+      {
+        "id": "corte-1895",
+        "hashHistoricoE9D": "c5a6f46dec538077f777aff4871ad13d80a1f096bcea7ad41a1fc597a1d13492",
+        "hashActual": "4c22c04af338c1dd707b6c0d71edd87c6e0c29a5ba02431000de105b0e1f1540"
+      },
+      {
+        "id": "corte-1960",
+        "hashHistoricoE9D": "ed5535ff8239d705c24e01a4a1afe072c034c02dc06a1d2bc546d2c2aa751b26",
+        "hashActual": "e72d2ab6cba304b31f665c08537d0b4e2c5fd9a2478e5b1837a9389570bff1bb"
+      },
+      {
+        "id": "corte-1970",
+        "hashHistoricoE9D": "cd47365d74148e45f16dc58729197da39247b82eb9df7a3b7e4722e38579b328",
+        "hashActual": "cc55c4ad70ac4230f3a960080b29cd60514869733abfedddbad2af06167260f0"
+      }
+    ]
+  },
+  "ledgerSha256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591"
+}

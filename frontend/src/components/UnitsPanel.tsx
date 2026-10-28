@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import type { CensusCutMeta, CensusViewerMetadata } from '../domain/census';
 import type { SourceReference } from '../domain/types';
 import { filterUnits, sortUnits, type CensusUnitRow } from '../state/selectors';
-import { CensusWarnings, ExcludedUnits, UnitCard } from './CensusInfo';
+import { CensusWarnings, ExcludedUnits, OmittedGeometryUnits, UnitCard } from './CensusInfo';
+import { omittedGeometryIds } from '../domain/census';
 
 const PAGE = 120;
 
@@ -32,6 +33,7 @@ export function UnitsPanel({ status, errorMessage, onRetry, rows, cut, catalog, 
   }, [rows]);
   const filtered = useMemo(() => filterUnits(sorted, query, prov), [sorted, query, prov]);
   const selected = rows.find((r) => r.id === selectedId);
+  const omitted = useMemo(() => omittedGeometryIds(cut), [cut]);
 
   if (status === 'none') {
     return (
@@ -111,7 +113,7 @@ export function UnitsPanel({ status, errorMessage, onRetry, rows, cut, catalog, 
               >
                 <span>{r.props.nombre}</span>
                 <span className="muted">
-                  {r.props.prov_nombre_actual ?? `código ${r.props.prov_cod}`} · {r.props.link_original || 'sin LINK_'}
+                  {r.props.prov_nombre_actual ?? `código ${r.props.prov_cod}`} · {r.props.link_original || 'sin LINK_'}{omitted.has(r.id) && ' · forma no dibujada'}
                 </span>
               </button>
             </li>
@@ -124,6 +126,7 @@ export function UnitsPanel({ status, errorMessage, onRetry, rows, cut, catalog, 
         </button>
       )}
       <ExcludedUnits cut={cut} />
+      <OmittedGeometryUnits cut={cut} />
       <CensusWarnings cut={cut} catalog={catalog} compact showExcluded={false} />
     </div>
   );

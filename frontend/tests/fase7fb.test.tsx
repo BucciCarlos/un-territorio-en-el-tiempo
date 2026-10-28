@@ -80,7 +80,8 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(r.events.fuentes['6D:morales-afro']).toMatchObject({author:'Gabriel Morales; INCIHUSA-CONICET',date:'2016-05-27'});
     expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems).toEqual([]);
     for(const alias of ['6C:S04','6C:S10','6C:S14']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(false);
-    for(const alias of ['6C:S19','6C:S20','6C:S21','6C:S22','6S:S47']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(true);
+    expect(m.byAlias.get('6S:S47')!.variants.some(v=>v.incomplete)).toBe(true);
+    for(const alias of ['6C:S19','6C:S20','6C:S21','6C:S22']) expect(m.byAlias.get(alias)!.variants.some(v=>v.internal)).toBe(true);
     expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
     // Negativos en memoria: recuperar la ficha no relaja la compuerta ante un defecto futuro.
     r.events.fuentes['6D:morales-afro']={title:null,missing:true};

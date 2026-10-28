@@ -284,10 +284,11 @@ describe('cortes censales', () => {
 });
 
 describe('narrativa protegida', () => {
-  // Hashes fijados al cerrar E3: si cambian, hay que revisar las fechas de consulta (se regeneran con «npm run estados:tiempos»).
+  // E10: huellas revisadas tras las correcciones bibliográficas E9-D/E10.
+  // Las fechas y reglas territoriales se cotejan semánticamente; regenerar tiempos si cambia un insumo.
   const PROTEGIDOS: Record<string, string> = {
     'public/data/narrative/story.json': '69bbb510567253e270d1c1bc152c3f2e031d67ffdccce8117f815297f281847e',
-    'public/data/narrative/eventos.json': 'd7fa2011951e7f50d6e8f42fa504e5b634e4abfa83ac734781ac938df6f6e5f0',
+    'public/data/narrative/eventos.json': '39da4678312ee3702ab44f531cce22b2770c5f1e410bc162ea884f021da506fb',
     'public/data/narrative/camara.json': '886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b',
     'src/story/scenes.ts': '3093ef4cabc1598ab759c6077fe887b34d707cfd27d8de8ffc3b71c901b54919',
   };

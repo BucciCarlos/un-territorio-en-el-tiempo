@@ -5,6 +5,8 @@ import { validateAtlasData, validateCensusFeatures, validateLayerGeoJSON } from 
 import { HISTORICAL_CATEGORIES } from '../src/domain/types';
 import { CENSUS_FLAGS } from '../src/domain/census';
 import { CENSUS_YEARS, DATA_DIR, loadRealData, readCensusGeo, readJSON, walk } from './helpers';
+import { relative } from 'node:path';
+import { reviewMarkerText } from '../scripts/lib/review-markers.mjs';
 
 const data = loadRealData();
 const censusLayers = data.layers.filter((l) => l.category === 'census_division_reconstruction');
@@ -205,10 +207,10 @@ describe('ausencia de datos ficticios y de material restringido', () => {
     for (const y of CENSUS_YEARS) expect(readFileSync(`${DATA_DIR}/geo/censos/${y}.geojson`, 'utf8')).not.toMatch(/"(area|area_km2|superficie)"/i);
   });
 
-  it('ni ANIDA, ni CC BY-NC-ND, ni IPUMS, ni capa INDEC 2022 en lo publicado', () => {
+  it('no incorpora material restringido; distingue los términos NC de las obras solo citadas', () => {
     // SYNC.json enumera lo EXCLUIDO (trazabilidad); no es material incorporado.
     for (const f of walk(DATA_DIR).filter((x) => /\.(json|geojson)$/i.test(x) && !x.endsWith('census/SYNC.json') && !x.endsWith('editorial/sources.json'))) {
-      const txt = readFileSync(f, 'utf8').replace(/no se usan los archivos IPUMS ni la capa INDEC 2022 del paquete/i, '');
+      const txt = reviewMarkerText(relative(DATA_DIR, f), readFileSync(f, 'utf8'));
       expect(txt, f).not.toMatch(/anida|nc-nd|by-nc|ipums|departamentos_2022|indec_2022/i);
     }
     for (const s of data.sources) expect(s.license.status, s.id).not.toBe('restricted');
@@ -219,6 +221,18 @@ describe('ausencia de datos ficticios y de material restringido', () => {
       expect(s.license.status, s.id).not.toBe('restricted');
       if (/by-nc/i.test(s.license.name)) expect((s.license.conditions ?? []).join(' '), s.id).toMatch(/solo se cita/i);
     }
+  });
+
+  it('la excepción bibliográfica no oculta recursos restringidos ni marcadores fuera de sus dos campos', () => {
+    const base = { fuentes: { cita: { title: 'Obra', author: 'Autora', url: 'https://example.org/obra', licencia: 'CC BY-NC-ND 4.0; sin reproducir texto o imágenes', cautela: 'Condiciones NC-ND' } } };
+    expect(reviewMarkerText('narrative/eventos.json', JSON.stringify(base))).not.toMatch(/by-nc|nc-nd/i);
+    for (const payload of [
+      { ...base, events: { e: { summary: 'CC BY-NC-ND 4.0' } } },
+      { ...base, assets: [{ license: 'CC BY-NC-ND 4.0' }] },
+      { fuentes: { cita: { ...base.fuentes.cita, licencia: 'CC BY-NC-ND 4.0' } } },
+      { fuentes: { cita: { ...base.fuentes.cita, licencia: base.fuentes.cita.licencia + '; IPUMS' } } },
+    ]) expect(reviewMarkerText('narrative/eventos.json', JSON.stringify(payload))).toMatch(/by-nc|nc-nd|ipums/i);
+    expect(reviewMarkerText('otro.json', JSON.stringify(base))).toMatch(/by-nc/i);
   });
 
   it('las fuentes en evaluación no figuran como incorporadas', () => {

@@ -54,7 +54,24 @@ export function CensusWarnings({
           {lim.reparadas.length > 0 && <li>{lim.reparadas.length} unidad(es) con geometría reparada tras simplificar.</li>}
         </ul>
         {showExcluded && <ExcludedUnits cut={cut} />}
+        {showExcluded && <OmittedGeometryUnits cut={cut} />}
       </details>
+    </div>
+  );
+}
+
+/** E11-F: unidades que figuran en el corte pero cuya forma el mapa no dibuja por insuficiente fidelidad de la simplificación web. */
+export function OmittedGeometryUnits({ cut }: { cut: CensusCutMeta }) {
+  const omitted = cut.limitacionesTecnicas.geometriaOmitida ?? [];
+  if (omitted.length === 0) return null;
+  return (
+    <div className="notice notice--info" data-testid="omitted-geometry-units">
+      <strong>Unidades cuya forma no se dibuja en el mapa:</strong>
+      <ul className="warning-list">
+        {omitted.map((u) => (
+          <li key={u.id}>«{u.nombre}»: {u.detalle}</li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -150,6 +167,11 @@ export function UnitCard({
           <strong>{catalog.INSULAR_Y_ANTARTICO.titulo}.</strong> {catalog.INSULAR_Y_ANTARTICO.texto}
         </p>
       )}
+      {cut.limitacionesTecnicas.geometriaOmitida?.filter((u) => u.id === p.id).map((u) => (
+        <p key={u.id} className="notice notice--warn" role="note" data-testid="unit-geometry-omitted">
+          <strong>Forma no dibujada.</strong> {u.detalle}
+        </p>
+      ))}
       <p className="muted">No se muestran superficies: la geometría está simplificada y no sirve para medir.</p>
       <details>
         <summary>Fuente y licencia</summary>

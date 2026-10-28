@@ -1,0 +1,58 @@
+--- a/research/e10/generar-expediente.mjs
++++ b/research/e10/generar-expediente.mjs
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env node
+ /** Expediente de lectura, nunca importador de aprobaciones. --check no escribe. */
+-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
++import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+ import { dirname, resolve, join } from 'node:path';
+ import { fileURLToPath } from 'node:url';
+ import { buildInventory, loadReview, defaultPaths, hashOf, REQUIRED_SCOPES, sha256 } from '../../frontend/scripts/lib/publication.mjs';
+@@ -38,6 +38,26 @@
+   if (hashOf(previous) !== hashOf(snapshot)) throw new Error('El contenido, la membresía, los reconocimientos o las dependencias cambiaron. Regenerar y revisar los bloques afectados.');
+   console.log(`Expediente vigente: ${inv.units.length} unidades, ${blocks.length} bloques; cero aprobaciones escritas.`);
+ } else {
++  // Pre-vuelo (E13-T): los veinte aportes se validan ANTES de escribir, para no dejar el expediente a medias si uno cambió.
++  const own = JSON.parse(readFileSync(join(ROOT, 'research/e9-d/evidencia/textos-propios-examinados.json'), 'utf8'));
++  // Revisiones posteriores (p. ej. E11-F): archivo ADITIVO que no reemplaza ni edita la evidencia histórica de E9-D. Solo vale con decisión del autor.
++  const revPath = join(ROOT, 'research/e13/evidencia/textos-revisados-e11f.json');
++  const revisados = existsSync(revPath) ? JSON.parse(readFileSync(revPath, 'utf8')) : [];
++  const vigente = new Map();
++  for (const r of own) {
++    const file = r.archivoPublicado.replace('frontend/public/data/', '');
++    const current = review.json(file).find(x => x.id === r.id);
++    const text = Object.fromEntries(Object.keys(r.camposTextuales).map(k => [k, k.split('.').reduce((v, key) => v?.[key], current)]));
++    let revision = null;
++    if (hashOf(text) !== r.sha256ObjetoTextual) {
++      const s = revisados.find(x => x.id === r.id);
++      const d = s?.decisionAutor;
++      const valida = s && s.reemplazaA?.sha256ObjetoTextual === r.sha256ObjetoTextual && s.sha256ObjetoTextual === hashOf(text) && hashOf(s.camposTextuales) === s.sha256ObjetoTextual && d?.persona && d?.fecha && d?.texto;
++      if (!valida) throw new Error(`Cambió el aporte textual ${r.id}`);
++      revision = s;
++    }
++    vigente.set(r.id, { text, revision });
++  }
+   mkdirSync(join(OUT, 'bloques'), { recursive: true });
+   writeFileSync(join(OUT, 'inventario-bloques.json'), JSON.stringify(snapshot, null, 2) + '\n');
+   const cell = s => `"${String(s ?? '').replaceAll('"', '""')}"`;
+@@ -55,15 +75,13 @@
+   }
+   writeFileSync(join(OUT, 'BLOQUES-DE-REVISION.md'), index.join('\n') + '\n');
+   writeFileSync(join(OUT, 'evidencia/inventario-unidades-completo.json'), JSON.stringify(inv.units, null, 2) + '\n');
+-  // Copia las veinte declaraciones de texto, cotejadas con los registros actuales.
+-  const own = JSON.parse(readFileSync(join(ROOT, 'research/e9-d/evidencia/textos-propios-examinados.json'), 'utf8'));
++  // Copia las veinte declaraciones de texto, cotejadas con los registros actuales (validadas arriba).
+   const lines = ['# Veinte aportes textuales y once revisiones de catálogos', '', 'Derechos propios y revisión histórica son decisiones diferentes. Estos hashes de objeto NO son aprobaciones ni sustituyen el hash de `component:censos`.', ''];
+   for (const r of own) {
+-    const file = r.archivoPublicado.replace('frontend/public/data/', '');
+-    const current = review.json(file).find(x => x.id === r.id);
+-    const text = Object.fromEntries(Object.keys(r.camposTextuales).map(k => [k, k.split('.').reduce((v, key) => v?.[key], current)]));
+-    if (hashOf(text) !== r.sha256ObjetoTextual) throw new Error(`Cambió el aporte textual ${r.id}`);
+-    lines.push(`## Aporte ${r.fichaE7P2B} — ${r.id}`, '', `Archivo: \`${r.archivoPublicado}\`; insumo: \`${r.insumoEditable}\`; hash textual actual: \`${hashOf(text)}\`.`, '', 'Titulares, aportes, asistencia, excepciones, modalidad de autorización, atribución, persona y fecha: **sin decisión**. No comprende geometrías, fotografías ni textos ajenos.', '', '```json', JSON.stringify(text, null, 2), '```', '');
++    const { text, revision } = vigente.get(r.id);
++    lines.push(`## Aporte ${r.fichaE7P2B} — ${r.id}`, '', `Archivo: \`${r.archivoPublicado}\`; insumo: \`${r.insumoEditable}\`; hash textual actual: \`${hashOf(text)}\`.`, '');
++    if (revision) lines.push(`Texto revisado tras E11-F: reemplaza al hash histórico E9-D \`${r.sha256ObjetoTextual}\` por decisión de ${revision.decisionAutor.persona} (${revision.decisionAutor.fecha}). La evidencia E9-D no se modificó.`, '');
++    lines.push('Titulares, aportes, asistencia, excepciones, modalidad de autorización, atribución, persona y fecha: **sin decisión**. No comprende geometrías, fotografías ni textos ajenos.', '', '```json', JSON.stringify(text, null, 2), '```', '');
+   }
+   const reviewRecords = [...review.json('periods.json').map(r => ({ file: 'periods.json', r })), ...review.json('layers.json').map(r => ({ file: 'layers.json', r }))].filter(({ r }) => r.validation?.status === 'pending');
+   if (own.length !== 20 || reviewRecords.length !== 11) throw new Error('Cambió la cantidad de decisiones censales');

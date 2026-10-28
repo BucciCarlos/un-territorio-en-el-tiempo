@@ -103,7 +103,7 @@ const sceneRows = byKind('scene').map((u) => {
   ${u.content.cameraContext ? `<p class="muted"><strong>Encuadre contextual incluido en el hash:</strong> ${esc(JSON.stringify(u.content.cameraContext))}. El punto necesita aprobación independiente.</p>` : ''}
   <h4>Texto efectivo (6G/6L y ampliación 6Q-C)</h4>
   ${t ? `<p><strong>Lead.</strong> ${esc(t.lead)}</p><p><strong>Qué comprender.</strong> ${esc(t.comprehension)}</p><p><strong>Ampliación.</strong> ${esc(t.expand)}</p>${ul(t.protagonists)}<p class="muted"><strong>Mapa — evidencia:</strong> ${esc(t.map.evidence)} · <strong>precisión:</strong> ${esc(t.map.precision)} · <strong>cámara:</strong> ${esc(t.map.camera)}</p>` : '<p class="warn">Sin texto: 6L no redactó una sustitución para esta escena.</p>'}
-  ${changed.length ? `<h4>Qué cambió 6L (${changed.join(', ')})</h4><table class="t"><tr><th>Campo</th><th>6G (antes)</th><th>6L (propuesto)</th></tr>${changed.map((k) => `<tr><td>${k}</td><td>${esc(k === 'date' ? o.date.display : o[k])}</td><td>${esc(k === 'date' ? c.propuesto.date.display : c.propuesto[k])}</td></tr>`).join('')}</table>` : '<p class="muted">6L no cambió el texto de esta escena.</p>'}
+  ${changed.length ? `<h4>Qué cambió 6L (${changed.join(', ')})</h4><div class="wrap"><table class="t"><tr><th>Campo</th><th>6G (antes)</th><th>6L (propuesto)</th></tr>${changed.map((k) => `<tr><td>${k}</td><td>${esc(k === 'date' ? o.date.display : o[k])}</td><td>${esc(k === 'date' ? c.propuesto.date.display : c.propuesto[k])}</td></tr>`).join('')}</table></div>` : '<p class="muted">6L no cambió el texto de esta escena.</p>'}
   <h4>Localización</h4>
   <p>${g ? `Clase <strong>${esc(g.clase)}</strong> · modo ${esc(g.modo)} · destino principal: ${principal ? `${esc(principal.name)} (${esc(principal.precision)}, error ${principal.errorMetros ?? 'no certificado'})` : '<em>ninguno (vista general)</em>'}` : 'Sin destino.'}</p>
   ${u.acks.length ? `<p><strong>Reconocimientos requeridos para aprobarla:</strong> ${u.acks.map((a) => `<code>${esc(a)}</code>`).join(' ')}</p>` : ''}
@@ -158,10 +158,10 @@ const pendientes = [
   ['s13 excluida', '6L la mantiene excluida de toda propuesta pública (grupo C) y no redactó una sustitución: no hay una versión aprobable.'],
   ['4 escenas pendientes (6L grupo B)', 's01, s05, s15 y s18: el texto es un borrador para discutir; aprobarlas exige reconocer «6L:pendiente».'],
   ['Chips del grupo C y retenidos', '6D:h32-conquista, 6E:p1983 y ret:ley-947-1878 (grupo C); ret:ley-947-1878, ret:ley-14037-1951 y ret:ley-23775-1990 son retenidos de 5D: sin versión aprobable.'],
-  [`${inv.units.filter((u) => u.kind === 'event' && u.problems.length).length} acontecimientos y ${inv.units.filter((u) => u.kind === 'paragraph' && u.problems.length).length} párrafos con fichas de fuentes desalineadas`, 'Las fichas 6C (S04, S06, S10, S11, S14, S17, S19–S22) traen campos desalineados: hasta que se reconstruyan y revisen no se pueden aprobar los hechos que las citan.'],
-  ['36 decisiones humanas de 6I', 'Todas bloquean la publicación; al aprobar una escena el autor debe reconocer expresamente las de esa escena (reconoce: 6I:REV-…).'],
+  [`${inv.units.filter((u) => u.kind === 'event' && u.problems.length).length} acontecimientos y ${inv.units.filter((u) => u.kind === 'paragraph' && u.problems.length).length} párrafos con problemas bibliográficos`, 'E9-D reparó S04/S06/S10/S14 y Morales; E10 reparó la delimitación de S19–S22. Esas cuatro siguen siendo informes internos, no bibliografía pública. S47 sigue siendo una remisión sin ficha pública utilizable. Consultar los problemas actuales por unidad.'],
+  ['Decisiones humanas de 6I', 'Al aprobar una escena el autor debe revisar y reconocer expresamente las decisiones globales y particulares que aparecen en esa unidad (reconoce: 6I:REV-…). Reconocerlas no subsana derechos o fuentes pendientes.'],
   ['Prototipo de manchas de pueblos', 'Sin respaldo documental: solo vista local de revisión; excluido de toda compilación pública (no se retira por la presencia colonial ni representa a ningún pueblo).'],
-  ['Jurisdicciones y fronteras de época', 'No hay geometría respaldada y autorizada de virreinatos, gobernaciones, intendencias ni provincias de época: no se dibuja nada. La capa provisional de 1884 sigue excluida.'],
+  ['Jurisdicciones y fronteras de época', 'E1–E5 resuelven estados y atribuciones sobre reconstrucciones censales retrospectivas, con sus fechas, reservas y componentes independientes. Los documentos IGN se consultan solo en desarrollo desde un archivo privado externo; no forman parte de la publicación. La capa provisional de 1884 sigue excluida.'],
   ['Georef (geometría provincial)', 'No integrado: licencia/sublicencia IGN→Georef sin confirmar y problemas de geometría (5G).'],
   ['Derechos y cesión', 'Revisar por componente con las bases del concurso y la versión final exacta (6L). Ningún certificado jurídico se emite aquí.'],
 ];
@@ -174,7 +174,8 @@ const html = `<!doctype html>
 @media (prefers-color-scheme:dark){:root{--ink:#ece6d2;--soft:#b3bec0;--bg:#0c1520;--card:#101d2b;--line:#2c3e50;--gold:#e6c477;--warn:#f0a77c;--ok:#7ccd9b}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 header,main{max-width:1180px;margin:0 auto;padding:1rem}h1{font-size:1.6rem;margin:.2rem 0}h2{margin:2rem 0 .6rem;border-bottom:2px solid var(--line);padding-bottom:.2rem}h4{margin:.8rem 0 .2rem}
-nav a{margin-right:.8rem}.muted{color:var(--soft);font-size:.9rem}.warn{color:var(--warn)}code{font:0.85rem ui-monospace,monospace}.h{color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem .8rem}nav a{margin:0}.muted{color:var(--soft);font-size:.9rem}.warn{color:var(--warn)}code{font:0.85rem ui-monospace,monospace;overflow-wrap:anywhere}.h{color:var(--soft)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .card{background:var(--card);border:1px solid var(--line);margin:.4rem 0;padding:.4rem .8rem}summary{cursor:pointer}
 .t{border-collapse:collapse;width:100%;font-size:.88rem}.t th,.t td{border:1px solid var(--line);padding:.25rem .4rem;vertical-align:top;text-align:left}.t th{background:var(--card)}
 .b{display:inline-block;padding:0 .4rem;border:1px solid var(--line);border-radius:3px;font-size:.78rem;margin-left:.2rem}.b--aprobable{color:var(--ok)}.b--con_problemas,.b--excluida_sin_remedio{color:var(--warn);font-weight:600}.b--gB{color:var(--gold)}.b--gC{color:var(--warn)}
@@ -192,7 +193,7 @@ nav a{margin-right:.8rem}.muted{color:var(--soft);font-size:.9rem}.warn{color:va
 <div class="box"><p><strong>La compilación pública está ${ev.ok ? 'habilitada' : 'BLOQUEADA'}.</strong> ${ev.ok ? '' : 'Qué falta:'}</p>${ev.ok ? '' : `<ul>${blockers}</ul>`}</div>
 <p>${inv.units.length} unidades revisables: <strong>${counts.aprobable}</strong> aprobables sin reconocimientos · <strong>${counts.aprobable_con_reconocimientos}</strong> aprobables con reconocimientos (decisiones 6I, borradores 6L, estados condicionados) · <strong>${counts.con_problemas}</strong> con problemas pendientes · <strong>${counts.excluida_sin_remedio}</strong> excluidas sin versión aprobable. Aprobadas por el autor hasta hoy: <strong>${ev.approved.size}</strong>.</p>
 <div class="wrap"><table class="t"><tr><th>Tipo</th><th>Total</th><th>Aprobables</th><th>Con problemas</th><th>Excluidas</th></tr>
-${['scene', 'event', 'child', 'symbol', 'cultural', 'paragraph', 'point', 'resource', 'component'].map((k) => `<tr><td>${k}</td><td>${byKind(k).length}</td><td>${byKind(k).filter((u) => !u.denied && !u.problems.length).length}</td><td>${byKind(k).filter((u) => u.problems.length).length}</td><td>${byKind(k).filter((u) => u.denied).length}</td></tr>`).join('')}</table></div>
+${Object.keys(REQUIRED_SCOPES).map((k) => `<tr><td>${k}</td><td>${byKind(k).length}</td><td>${byKind(k).filter((u) => !u.denied && !u.problems.length).length}</td><td>${byKind(k).filter((u) => u.problems.length).length}</td><td>${byKind(k).filter((u) => u.denied).length}</td></tr>`).join('')}</table></div>
 
 <h2 id="escenas">Las ${byKind('scene').length} escenas (texto efectivo y revisiones)</h2>
 <div class="tools"><input type="search" id="q" placeholder="Filtrar escenas por id o título…" aria-label="Filtrar escenas"></div>
@@ -243,7 +244,7 @@ ${symbolCards}
 <li>Revisá este informe y <code>unidades.csv</code> (la planilla trae sus columnas de decisión vacías).</li>
 <li>Para cada unidad que apruebes, agregá una entrada a <code>content/aprobaciones.json</code>: <code>{ "unidad": "scene:s02", "sha256": "&lt;hash exacto&gt;", "alcance": { "editorial": true, "historico": true, "derechos": true, "publicacion": true }, "aprobadoPor": "…", "fecha": "AAAA-MM-DD", "reconoce": [ "6I:REV-s02" ] }</code>. Los alcances requeridos por tipo: ${Object.entries(REQUIRED_SCOPES).map(([k, v]) => `${k}: ${v.join('+')}`).join(' · ')}.</li>
 <li>Escribí también la <code>declaracionPublica</code> (el texto de alcance que acompañará a la compilación).</li>
-<li><code>npm run publish:check</code> evalúa el registro y dice qué falta; <code>npm run build:public</code> solo genera la compilación si todo está aprobado. Si cambia el contenido de una unidad, su hash cambia y debe aprobarse de nuevo.</li>
+<li><code>npm run publish:check</code> evalúa el registro y dice qué falta; <code>npm run build:public</code> compone únicamente lo aprobado y exige los mínimos técnicos. Esos mínimos permiten un subconjunto: para este atlas hay que comprobar además la cobertura completa de las 303 unidades, las 54 escenas, diez censos, evolución territorial, fichas y epílogo. Si cambia el contenido de una unidad, su hash cambia y debe aprobarse de nuevo.</li>
 </ol>
 </main>
 <script>

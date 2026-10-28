@@ -6,8 +6,8 @@
     {
       "periodId": "corte-1869",
       "year": 1869,
-      "geometrySha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
-      "summary": "El corte reúne 291 unidades cartográficas reconstruidas para tabular el censo de 1869; incluye 20 secciones de Capital Federal. Conserva unidades nominales como «Patagonia resto» y registros insulares con identificadores derivados: no prueban ocupación estatal ni límites políticos de ese año. La adaptación 3B mantiene una deformación importante de Martín García, pendiente de solución de representación; estos polígonos no se ofrecen como base para medir superficies ni como territorios indígenas.",
+      "geometrySha256": "1eb350e6ed6b9f03a7c2dfc375d401c9f6c4f465c617a484f6bafcd91c225031",
+      "summary": "El corte reúne 291 unidades cartográficas reconstruidas para tabular el censo de 1869; incluye 20 secciones de Capital Federal. Conserva unidades nominales como «Patagonia resto» y registros insulares con identificadores derivados: no prueban ocupación estatal ni límites políticos de ese año. La isla Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1 (aproximada a la precisión del resto del corte); estos polígonos no se ofrecen como base para medir superficies ni como territorios indígenas.",
       "summaryStatus": "drafted",
       "license": {
         "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
@@ -25,7 +25,7 @@
         },
         {
           "archivo": "frontend/public/data/geo/censos/1869.geojson",
-          "sha256": "0a2ac3caf1cc7cb3d337376d043156ece4aebe4597e6ac86fb60fff380ccd693",
+          "sha256": "1eb350e6ed6b9f03a7c2dfc375d401c9f6c4f465c617a484f6bafcd91c225031",
           "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
         },
         {
@@ -36,15 +36,15 @@
         {
           "archivo": "research/auditoria-censal/incidencias.md",
           "apartados": "CEN-05; CEN-14 para1895",
-          "respalda": "deformación Martín García y convención de código en1895"
+          "respalda": "deformación 3B de Martín García (corregida localmente en E11-F) y convención de código en1895"
         }
       ]
     },
     {
       "periodId": "corte-1895",
       "year": 1895,
-      "geometrySha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
-      "summary": "Se representan 424 unidades del corte de 1895. El código provincial 02 reúne 29 secciones y el registro «Martin Garcia»: esa codificación de la fuente no acredita que la isla perteneciera a Capital Federal. Se conserva también el nombre incierto «San Bernardo?» señalado por el productor. Martín García mantiene una deformación de la adaptación 3B. Nombres, códigos y formas requieren revisión por caso; no acreditan jurisdicción histórica ni permiten comparar superficies como una partición exacta.",
+      "geometrySha256": "7f3f9446253207b051151e68223a1eba643311308b41298c34516b588747bc3e",
+      "summary": "Se representan 424 unidades del corte de 1895. El código provincial 02 reúne 29 secciones y el registro «Martin Garcia»: esa codificación de la fuente no acredita que la isla perteneciera a Capital Federal. Se conserva también el nombre incierto «San Bernardo?» señalado por el productor. La isla Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1. Nombres, códigos y formas requieren revisión por caso; no acreditan jurisdicción histórica ni permiten comparar superficies como una partición exacta.",
       "summaryStatus": "drafted",
       "license": {
         "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
@@ -62,7 +62,7 @@
         },
         {
           "archivo": "frontend/public/data/geo/censos/1895.geojson",
-          "sha256": "a6c733b6937348a1c029897c5faa0f61e11b6c149267a93f977ce076e0c83053",
+          "sha256": "7f3f9446253207b051151e68223a1eba643311308b41298c34516b588747bc3e",
           "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
         },
         {
@@ -73,7 +73,7 @@
         {
           "archivo": "research/auditoria-censal/incidencias.md",
           "apartados": "CEN-05; CEN-14 para1895",
-          "respalda": "deformación Martín García y convención de código en1895"
+          "respalda": "deformación 3B de Martín García (corregida localmente en E11-F) y convención de código en1895"
         }
       ]
     },
@@ -153,8 +153,8 @@
     {
       "periodId": "corte-1960",
       "year": 1960,
-      "geometrySha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
-      "summary": "El corte representa 508 unidades y utiliza 21 distritos escolares para Capital Federal, según el archivo principal 2026v2 del productor; no incorpora la alternativa de secciones electorales del mismo depósito. D.E.21 y Martín García conservan deformaciones graves de la adaptación 3B y requieren una solución de representación antes de publicarse. La división estadística es retrospectiva: no establece fronteras políticas de 1960 ni autoriza mediciones de superficie o extrapolaciones a otros años.",
+      "geometrySha256": "766c2abdb7c11d19508859972dff63420304489ab0f3281db8c5038a8164da97",
+      "summary": "El corte representa 508 unidades y utiliza 21 distritos escolares para Capital Federal, según el archivo principal 2026v2 del productor; no incorpora la alternativa de secciones electorales del mismo depósito. D.E.21 y Martín García reciben un tratamiento distinto: Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1; D.E.21 conserva su registro, pero el mapa no dibuja su forma, porque la adaptación 3B la deformó gravemente (se informa en la interfaz; no significa que el distrito no existiera). La división estadística es retrospectiva: no establece fronteras políticas de 1960 ni autoriza mediciones de superficie o extrapolaciones a otros años.",
       "summaryStatus": "drafted",
       "license": {
         "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
@@ -172,7 +172,7 @@
         },
         {
           "archivo": "frontend/public/data/geo/censos/1960.geojson",
-          "sha256": "480b010c77bee84025d8bb85ae08630f1d126c6efb48579456aaa6e4846904bb",
+          "sha256": "766c2abdb7c11d19508859972dff63420304489ab0f3281db8c5038a8164da97",
           "respalda": "registros efectivamente incorporados y atributos; sin nueva medición geométrica"
         },
         {
@@ -183,12 +183,12 @@
         {
           "archivo": "research/auditoria-censal/incidencias.md",
           "apartados": "CEN-05; CEN-14 para1895",
-          "respalda": "deformación Martín García y convención de código en1895"
+          "respalda": "deformación 3B de Martín García (corregida localmente en E11-F) y convención de código en1895"
         },
         {
           "archivo": "research/auditoria-censal/incidencias.md",
           "apartados": "CEN-04",
-          "respalda": "deformación D.E.21 pendiente"
+          "respalda": "deformación 3B de D.E.21 (geometría omitida en la interfaz, E11-F)"
         },
         {
           "archivo": "research/licencias-complementarias/muestras/conicet_Notas_a_la_versión_2026v2.txt",
@@ -200,7 +200,7 @@
       "periodId": "corte-1970",
       "year": 1970,
       "geometrySha256": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
-      "summary": "Se incluyen 508 unidades de la base principal de 1970 y 21 distritos escolares de Capital Federal. El archivo utilizado es Departamentos_1970, no las bases alternativas excluidas que identifica el registro de procedencia; esa selección no acredita por sí sola todos los derechos de los insumos previos del productor. D.E.21 mantiene la deformación detectada en 3B. La coincidencia de número de unidades con 1960 no demuestra que sus límites, identidades o situación administrativa sean los mismos.",
+      "summary": "Se incluyen 508 unidades de la base principal de 1970 y 21 distritos escolares de Capital Federal. El archivo utilizado es Departamentos_1970, no las bases alternativas excluidas que identifica el registro de procedencia; esa selección no acredita por sí sola todos los derechos de los insumos previos del productor. D.E.21 conserva su registro, pero el mapa no dibuja su forma, porque la adaptación 3B la deformó gravemente (se informa en la interfaz; no significa que el distrito no existiera). La coincidencia de número de unidades con 1960 no demuestra que sus límites, identidades o situación administrativa sean los mismos.",
       "summaryStatus": "drafted",
       "license": {
         "name": "Texto de síntesis del proyecto — derechos pendientes de ratificación del autor",
@@ -229,7 +229,7 @@
         {
           "archivo": "research/auditoria-censal/incidencias.md",
           "apartados": "CEN-04",
-          "respalda": "deformación D.E.21 pendiente"
+          "respalda": "deformación 3B de D.E.21 (geometría omitida en la interfaz, E11-F)"
         }
       ]
     },

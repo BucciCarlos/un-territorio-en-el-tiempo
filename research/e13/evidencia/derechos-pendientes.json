@@ -1,0 +1,484 @@
+{
+  "generadoPor": "research/e13/diagnosticar-derechos.mjs",
+  "nota": "Diagnóstico de solo lectura. Ningún estado de licencia o validación fue modificado ni se declara «verified» por conveniencia.",
+  "totalIncidencias": 40,
+  "resumen": {
+    "component:censos": {
+      "marcador": 2,
+      "ranura": 5,
+      "texto_auxiliar": 5,
+      "texto_censal": 10
+    },
+    "component:limites-actuales": {
+      "marcador": 1,
+      "conicet": 1
+    },
+    "component:jurisdicciones": {
+      "marcador": 5,
+      "conicet": 5
+    },
+    "component:estados": {
+      "marcador": 1,
+      "conicet": 5
+    }
+  },
+  "incidencias": [
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json[10].license: licencia pendiente o incompleta",
+      "registro": "jurisdicciones-administrativas",
+      "categoria": "ranura",
+      "descripcionCategoria": "Ranura auxiliar sin geometría incorporada (texto de la ranura)",
+      "origenEditable": "frontend/content/layers.base.json (license de las cinco ranuras)",
+      "decisionHumanaFaltante": "Ratificar los derechos del texto de la ranura (E10-D03/D04). No hay cartografía de terceros por conseguir: lo dice la propia condición del registro."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json[11].license: licencia pendiente o incompleta",
+      "registro": "control-territorial",
+      "categoria": "ranura",
+      "descripcionCategoria": "Ranura auxiliar sin geometría incorporada (texto de la ranura)",
+      "origenEditable": "frontend/content/layers.base.json (license de las cinco ranuras)",
+      "decisionHumanaFaltante": "Ratificar los derechos del texto de la ranura (E10-D03/D04). No hay cartografía de terceros por conseguir: lo dice la propia condición del registro."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json[12].license: licencia pendiente o incompleta",
+      "registro": "presencia-areas-culturales",
+      "categoria": "ranura",
+      "descripcionCategoria": "Ranura auxiliar sin geometría incorporada (texto de la ranura)",
+      "origenEditable": "frontend/content/layers.base.json (license de las cinco ranuras)",
+      "decisionHumanaFaltante": "Ratificar los derechos del texto de la ranura (E10-D03/D04). No hay cartografía de terceros por conseguir: lo dice la propia condición del registro."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json[13].license: licencia pendiente o incompleta",
+      "registro": "reclamados-disputados",
+      "categoria": "ranura",
+      "descripcionCategoria": "Ranura auxiliar sin geometría incorporada (texto de la ranura)",
+      "origenEditable": "frontend/content/layers.base.json (license de las cinco ranuras)",
+      "decisionHumanaFaltante": "Ratificar los derechos del texto de la ranura (E10-D03/D04). No hay cartografía de terceros por conseguir: lo dice la propia condición del registro."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "layers.json",
+      "detalle": "layers.json[14].license: licencia pendiente o incompleta",
+      "registro": "acontecimientos",
+      "categoria": "ranura",
+      "descripcionCategoria": "Ranura auxiliar sin geometría incorporada (texto de la ranura)",
+      "origenEditable": "frontend/content/layers.base.json (license de las cinco ranuras)",
+      "decisionHumanaFaltante": "Ratificar los derechos del texto de la ranura (E10-D03/D04). No hay cartografía de terceros por conseguir: lo dice la propia condición del registro."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[0].license: licencia pendiente o incompleta",
+      "registro": "precolonial",
+      "categoria": "texto_auxiliar",
+      "descripcionCategoria": "Texto elaborado para el proyecto (períodos auxiliares, sin geometría)",
+      "origenEditable": "frontend/content/periods.base.json (license de precolonial, colonizacion-temprana, virreinato, independencia, actualidad)",
+      "decisionHumanaFaltante": "Misma decisión de derechos de los textos del proyecto (E10-D03) y revisión del registro (E10-D04)."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[1].license: licencia pendiente o incompleta",
+      "registro": "colonizacion-temprana",
+      "categoria": "texto_auxiliar",
+      "descripcionCategoria": "Texto elaborado para el proyecto (períodos auxiliares, sin geometría)",
+      "origenEditable": "frontend/content/periods.base.json (license de precolonial, colonizacion-temprana, virreinato, independencia, actualidad)",
+      "decisionHumanaFaltante": "Misma decisión de derechos de los textos del proyecto (E10-D03) y revisión del registro (E10-D04)."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[2].license: licencia pendiente o incompleta",
+      "registro": "virreinato",
+      "categoria": "texto_auxiliar",
+      "descripcionCategoria": "Texto elaborado para el proyecto (períodos auxiliares, sin geometría)",
+      "origenEditable": "frontend/content/periods.base.json (license de precolonial, colonizacion-temprana, virreinato, independencia, actualidad)",
+      "decisionHumanaFaltante": "Misma decisión de derechos de los textos del proyecto (E10-D03) y revisión del registro (E10-D04)."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[3].license: licencia pendiente o incompleta",
+      "registro": "independencia",
+      "categoria": "texto_auxiliar",
+      "descripcionCategoria": "Texto elaborado para el proyecto (períodos auxiliares, sin geometría)",
+      "origenEditable": "frontend/content/periods.base.json (license de precolonial, colonizacion-temprana, virreinato, independencia, actualidad)",
+      "decisionHumanaFaltante": "Misma decisión de derechos de los textos del proyecto (E10-D03) y revisión del registro (E10-D04)."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[4].license: licencia pendiente o incompleta",
+      "registro": "corte-1869",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[5].license: licencia pendiente o incompleta",
+      "registro": "corte-1895",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[6].license: licencia pendiente o incompleta",
+      "registro": "corte-1914",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[7].license: licencia pendiente o incompleta",
+      "registro": "corte-1947",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[8].license: licencia pendiente o incompleta",
+      "registro": "corte-1960",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[9].license: licencia pendiente o incompleta",
+      "registro": "corte-1970",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[10].license: licencia pendiente o incompleta",
+      "registro": "corte-1980",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[11].license: licencia pendiente o incompleta",
+      "registro": "corte-1991",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[12].license: licencia pendiente o incompleta",
+      "registro": "corte-2001",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[13].license: licencia pendiente o incompleta",
+      "registro": "corte-2010",
+      "categoria": "texto_censal",
+      "descripcionCategoria": "Texto de síntesis elaborado para el proyecto (cortes censales)",
+      "origenEditable": "frontend/content/censos-resumenes.base.json (campo license de cada corte) → npm run sync / regeneración de periods.json",
+      "decisionHumanaFaltante": "Elegir modalidad de derechos de cada texto (o declarar excepciones) con persona y fecha — E10-D03; y revisar los cuatro textos de E11-F antes de fijar su hash."
+    },
+    {
+      "componente": "component:censos",
+      "archivo": "periods.json",
+      "detalle": "periods.json[14].license: licencia pendiente o incompleta",
+      "registro": "actualidad",
+      "categoria": "texto_auxiliar",
+      "descripcionCategoria": "Texto elaborado para el proyecto (períodos auxiliares, sin geometría)",
+      "origenEditable": "frontend/content/periods.base.json (license de precolonial, colonizacion-temprana, virreinato, independencia, actualidad)",
+      "decisionHumanaFaltante": "Misma decisión de derechos de los textos del proyecto (E10-D03) y revisión del registro (E10-D04)."
+    },
+    {
+      "componente": "component:limites-actuales",
+      "archivo": "geo/referencia/limites-provinciales-actuales.json",
+      "detalle": "geo/referencia/limites-provinciales-actuales.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:limites-actuales",
+      "archivo": "geo/referencia/limites-provinciales-actuales.json",
+      "detalle": "geo/referencia/limites-provinciales-actuales.json.license: licencia pendiente o incompleta",
+      "registro": "limites-provinciales-actuales",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1869.json",
+      "detalle": "geo/jurisdicciones/1869.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1869.json",
+      "detalle": "geo/jurisdicciones/1869.json.license: licencia pendiente o incompleta",
+      "registro": "1869",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1895.json",
+      "detalle": "geo/jurisdicciones/1895.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1895.json",
+      "detalle": "geo/jurisdicciones/1895.json.license: licencia pendiente o incompleta",
+      "registro": "1895",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1947.json",
+      "detalle": "geo/jurisdicciones/1947.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1947.json",
+      "detalle": "geo/jurisdicciones/1947.json.license: licencia pendiente o incompleta",
+      "registro": "1947",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1960.json",
+      "detalle": "geo/jurisdicciones/1960.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1960.json",
+      "detalle": "geo/jurisdicciones/1960.json.license: licencia pendiente o incompleta",
+      "registro": "1960",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1991.json",
+      "detalle": "geo/jurisdicciones/1991.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:jurisdicciones",
+      "archivo": "geo/jurisdicciones/1991.json",
+      "detalle": "geo/jurisdicciones/1991.json.license: licencia pendiente o incompleta",
+      "registro": "1991",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json",
+      "detalle": "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+      "registro": null,
+      "categoria": "marcador",
+      "descripcionCategoria": "Marcador de revisión del validador (`\"pending\"`) sobre el archivo completo",
+      "origenEditable": "se limpia solo cuando desaparece el último valor \"pending\" del archivo (licencias Y estados de validación)",
+      "decisionHumanaFaltante": "Ninguna propia: depende de las demás filas."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json.portadores.atribucion-1869",
+      "detalle": "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+      "registro": "atribucion-1869",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json.portadores.atribucion-1895",
+      "detalle": "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+      "registro": "atribucion-1895",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json.portadores.atribucion-1947",
+      "detalle": "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+      "registro": "atribucion-1947",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json.portadores.atribucion-1960",
+      "detalle": "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+      "registro": "atribucion-1960",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    },
+    {
+      "componente": "component:estados",
+      "archivo": "estados/estados.json.portadores.atribucion-1991",
+      "detalle": "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta",
+      "registro": "atribucion-1991",
+      "categoria": "conicet",
+      "descripcionCategoria": "Cartografía CONICET (CC BY 2.5 AR) derivada por el atlas: campo de licencia aún «pending»",
+      "origenEditable": "scripts/build-provincial-reference.mjs:78 (límites actuales), frontend/content/jurisdicciones.base.json (jurisdicciones; los portadores de estados copian esa licencia)",
+      "decisionHumanaFaltante": "Autorizar expresamente la actualización del campo tras aceptar el fundamento y la atribución de E10-D01 (el propio D01 lo exige como paso posterior). Reserva de terceros (INDEC/IGN/IPUMS) se conserva."
+    }
+  ],
+  "validacionPendienteQueMantieneElMarcador": [
+    {
+      "archivo": "layers.json",
+      "registro": "jurisdicciones-administrativas",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "layers.json",
+      "registro": "control-territorial",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "layers.json",
+      "registro": "presencia-areas-culturales",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "layers.json",
+      "registro": "reclamados-disputados",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "layers.json",
+      "registro": "acontecimientos",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "layers.json",
+      "registro": "referencia-contemporanea",
+      "licencia": "verified"
+    },
+    {
+      "archivo": "periods.json",
+      "registro": "precolonial",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "periods.json",
+      "registro": "colonizacion-temprana",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "periods.json",
+      "registro": "virreinato",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "periods.json",
+      "registro": "independencia",
+      "licencia": "pending"
+    },
+    {
+      "archivo": "periods.json",
+      "registro": "actualidad",
+      "licencia": "pending"
+    }
+  ]
+}

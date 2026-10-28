@@ -1,0 +1,325 @@
+{
+  "samples": 40,
+  "errors": [],
+  "checks": [
+    {
+      "width": 1440,
+      "network": "local",
+      "cold3B": 441.1000000014901,
+      "cold5B": 960.8999999985099,
+      "heap3B": 26.532630920410156,
+      "heap5B": 83.25140762329102,
+      "frameP953B": 33.30000000000018,
+      "frameP955B": 33.30000000000018,
+      "cuts": [
+        {
+          "year": 1869,
+          "median3B": 200.30000000447035,
+          "median5B": 449.79999999701977,
+          "p953B": 219.89999999850988,
+          "p955B": 455.5,
+          "limit": 369.8999999985099,
+          "pass": false
+        },
+        {
+          "year": 1895,
+          "median3B": 223.09999999403954,
+          "median5B": 496.40000000596046,
+          "p953B": 233.70000000298023,
+          "p955B": 511.5,
+          "limit": 383.70000000298023,
+          "pass": false
+        },
+        {
+          "year": 1947,
+          "median3B": 238,
+          "median5B": 557.2999999970198,
+          "p953B": 293.5,
+          "p955B": 607.4000000059605,
+          "limit": 443.5,
+          "pass": false
+        },
+        {
+          "year": 1960,
+          "median3B": 235,
+          "median5B": 499.79999999701977,
+          "p953B": 251.20000000298023,
+          "p955B": 515.6000000014901,
+          "limit": 401.20000000298023,
+          "pass": false
+        },
+        {
+          "year": 1970,
+          "median3B": 181.89999999850988,
+          "median5B": 403.8999999985099,
+          "p953B": 204.89999999850988,
+          "p955B": 409.40000000596046,
+          "limit": 354.8999999985099,
+          "pass": false
+        },
+        {
+          "year": 1991,
+          "median3B": 195.79999999701977,
+          "median5B": 496.5,
+          "p953B": 208,
+          "p955B": 506,
+          "limit": 358,
+          "pass": false
+        }
+      ],
+      "coldLimit": 741.1000000014901,
+      "coldPass": false,
+      "heapLimit": 58.532630920410156,
+      "heapPass": false,
+      "framePassHistoricalSceneOnly": true
+    },
+    {
+      "width": 1440,
+      "network": "20mbit",
+      "cold3B": 1451.6000000014901,
+      "cold5B": 2472.4000000059605,
+      "heap3B": 27.450435638427734,
+      "heap5B": 86.51514434814453,
+      "frameP953B": 33.30000000000018,
+      "frameP955B": 33.30000000000109,
+      "cuts": [
+        {
+          "year": 1869,
+          "median3B": 345.70000000298023,
+          "median5B": 1063.2000000029802,
+          "p953B": 360.6000000014901,
+          "p955B": 1068.1000000014901,
+          "limit": 510.6000000014901,
+          "pass": false
+        },
+        {
+          "year": 1895,
+          "median3B": 363.3999999985099,
+          "median5B": 1116.8999999985099,
+          "p953B": 367.5,
+          "p955B": 1124.9000000059605,
+          "limit": 517.5,
+          "pass": false
+        },
+        {
+          "year": 1947,
+          "median3B": 416.90000000596046,
+          "median5B": 1425.3999999985099,
+          "p953B": 433.29999999701977,
+          "p955B": 1432.2000000029802,
+          "limit": 584.9549999959767,
+          "pass": false
+        },
+        {
+          "year": 1960,
+          "median3B": 377.80000000447035,
+          "median5B": 1488.5,
+          "p953B": 399.69999999552965,
+          "p955B": 1500.0999999940395,
+          "limit": 549.6999999955297,
+          "pass": false
+        },
+        {
+          "year": 1970,
+          "median3B": 277.79999999701977,
+          "median5B": 1061.7999999970198,
+          "p953B": 280.70000000298023,
+          "p955B": 1083.8999999985099,
+          "limit": 430.70000000298023,
+          "pass": false
+        },
+        {
+          "year": 1991,
+          "median3B": 352.79999999701977,
+          "median5B": 1458.3000000044703,
+          "p953B": 357.3999999985099,
+          "p955B": 1469.8999999985099,
+          "limit": 507.3999999985099,
+          "pass": false
+        }
+      ],
+      "coldLimit": 1887.0800000019372,
+      "coldPass": false,
+      "heapLimit": 59.450435638427734,
+      "heapPass": false,
+      "framePassHistoricalSceneOnly": true
+    },
+    {
+      "width": 390,
+      "network": "local",
+      "cold3B": 1601,
+      "cold5B": 3528.10000000149,
+      "heap3B": 26.517444610595703,
+      "heap5B": 83.19290161132812,
+      "frameP953B": 33.399999999999636,
+      "frameP955B": 33.400000000001455,
+      "cuts": [
+        {
+          "year": 1869,
+          "median3B": 892.1000000014901,
+          "median5B": 1600.3000000044703,
+          "p953B": 951.2999999970198,
+          "p955B": 1636.8999999985099,
+          "limit": 1284.2549999959767,
+          "pass": false
+        },
+        {
+          "year": 1895,
+          "median3B": 787.6000000014901,
+          "median5B": 1505.3999999985099,
+          "p953B": 845.3999999985099,
+          "p955B": 1545.5,
+          "limit": 1141.2899999979884,
+          "pass": false
+        },
+        {
+          "year": 1947,
+          "median3B": 697.5,
+          "median5B": 1861.6999999955297,
+          "p953B": 708,
+          "p955B": 1911.5,
+          "limit": 955.8,
+          "pass": false
+        },
+        {
+          "year": 1960,
+          "median3B": 646,
+          "median5B": 1730.7999999970198,
+          "p953B": 665.6000000014901,
+          "p955B": 1741.3999999985099,
+          "limit": 898.5600000020116,
+          "pass": false
+        },
+        {
+          "year": 1970,
+          "median3B": 460.30000000447035,
+          "median5B": 1321.0999999940395,
+          "p953B": 481.3999999985099,
+          "p955B": 1396.8999999985099,
+          "limit": 649.8899999979883,
+          "pass": false
+        },
+        {
+          "year": 1991,
+          "median3B": 631.8999999985099,
+          "median5B": 1788.7999999970198,
+          "p953B": 645.7000000029802,
+          "p955B": 1915.3999999985099,
+          "limit": 871.6950000040233,
+          "pass": false
+        }
+      ],
+      "coldLimit": 2081.3,
+      "coldPass": false,
+      "heapLimit": 58.5174446105957,
+      "heapPass": false,
+      "framePassHistoricalSceneOnly": true
+    },
+    {
+      "width": 390,
+      "network": "20mbit",
+      "cold3B": 2421.39999999851,
+      "cold5B": 4721,
+      "heap3B": 26.40851593017578,
+      "heap5B": 86.50027847290039,
+      "frameP953B": 33.399999999999636,
+      "frameP955B": 33.400000000001455,
+      "cuts": [
+        {
+          "year": 1869,
+          "median3B": 956.6000000014901,
+          "median5B": 1979.8999999985099,
+          "p953B": 1059.9000000059605,
+          "p955B": 2008.1000000014901,
+          "limit": 1430.8650000080465,
+          "pass": false
+        },
+        {
+          "year": 1895,
+          "median3B": 788.1000000014901,
+          "median5B": 2018.2999999970198,
+          "p953B": 870.4000000059605,
+          "p955B": 2102.5,
+          "limit": 1175.0400000080467,
+          "pass": false
+        },
+        {
+          "year": 1947,
+          "median3B": 797.7000000029802,
+          "median5B": 2520.5,
+          "p953B": 832.1000000014901,
+          "p955B": 2559.2000000029802,
+          "limit": 1123.3350000020116,
+          "pass": false
+        },
+        {
+          "year": 1960,
+          "median3B": 755.6000000014901,
+          "median5B": 2450.10000000149,
+          "p953B": 773.7999999970198,
+          "p955B": 2516.2999999970198,
+          "limit": 1044.6299999959767,
+          "pass": false
+        },
+        {
+          "year": 1970,
+          "median3B": 564.3999999985099,
+          "median5B": 1902.5,
+          "p953B": 582.1999999955297,
+          "p955B": 2009.6999999955297,
+          "limit": 785.9699999939651,
+          "pass": false
+        },
+        {
+          "year": 1991,
+          "median3B": 731.6999999955297,
+          "median5B": 2405.0999999940395,
+          "p953B": 744.3999999985099,
+          "p955B": 2414.2999999970198,
+          "limit": 1004.9399999979883,
+          "pass": false
+        }
+      ],
+      "coldLimit": 3147.819999998063,
+      "coldPass": false,
+      "heapLimit": 58.40851593017578,
+      "heapPass": false,
+      "framePassHistoricalSceneOnly": true
+    }
+  ],
+  "accepted": false,
+  "frameMetricInMainRuns": "NO USAR para pol\u00edgonos censales: la secuencia termin\u00f3 en s14, sin geometr\u00eda. Ver fluidez-censal-1960.json, con SVG visible y cambios de transformaci\u00f3n verificados.",
+  "censusFrameChecks": [
+    {
+      "width": 1440,
+      "mean3B": 20.832031249999996,
+      "mean5B": 25.113698630136987,
+      "meanLimit": 24.998437499999994,
+      "meanPass": false,
+      "frameP953B": 33.40000000000009,
+      "frameP955B": 50.09999999999991,
+      "frameP95Limit": 50.100000000000094,
+      "frameP95Pass": true,
+      "fractionOver50_3B": 0,
+      "fractionOver50_5B": 0.052980132450331126,
+      "fractionLimit": 0.05,
+      "fractionPass": false
+    },
+    {
+      "width": 390,
+      "mean3B": 19.26595744680851,
+      "mean5B": 18.918378378378378,
+      "meanLimit": 23.26595744680851,
+      "meanPass": true,
+      "frameP953B": 33.30000000000018,
+      "frameP955B": 16.800000000000182,
+      "frameP95Limit": 50.000000000000185,
+      "frameP95Pass": true,
+      "fractionOver50_3B": 0.013071895424836602,
+      "fractionOver50_5B": 0.010810810810810811,
+      "fractionLimit": 0.0630718954248366,
+      "fractionPass": true
+    }
+  ],
+  "decision": "NO RECOMENDADA: las cuatro condiciones fallan inicio/heap/cambios de corte; adem\u00e1s empeora el arrastre/zoom de 1960 en escritorio."
+}

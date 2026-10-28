@@ -105,13 +105,13 @@ describe('acontecimientos 6C–6F integrados (candidatos en revisión)', () => {
   });
 
   it('fuentes: las fichas de 6C desalineadas se declaran y no se interpretan; las ausentes también', () => {
-    expect(evp.fuentes['6C:S04']).toMatchObject({ malformed: true, title: null });
-    // las diez fichas de 6C con campos desalineados que 6I registró (las que 6G cita se publican; ninguna se interpreta)
+    expect(evp.fuentes['6C:S04']).toMatchObject({ title: 'Manual de Historia Argentina Colonial' });
+    expect(evp.fuentes['6C:S04']!.malformed).not.toBe(true);
+    // Se conserva la comprobación de estructura; el negativo de UI usa una ficha dañada en memoria.
     const bad = Object.entries(evp.fuentes).filter(([, v]) => v.malformed).map(([k]) => k);
-    expect(bad.length).toBeGreaterThanOrEqual(2);
-    for (const k of bad) expect(['6C:S04', '6C:S06', '6C:S10', '6C:S11', '6C:S14', '6C:S17', '6C:S19', '6C:S20', '6C:S21', '6C:S22']).toContain(k);
-    expect(Object.keys((evp as any).sourceCatalogsMalformed['6C'] ?? {}).length + ((evp as any).sourceCatalogsMalformed['6C'] ?? []).length).toBeGreaterThan(0);
-    expect(evp.fuentes['6D:morales-afro']).toMatchObject({ missing: true });
+    expect(bad).toEqual([]); // E9-D y E10 repararon la estructura, sin aprobar las fuentes.
+    expect((evp as any).sourceCatalogsMalformed['6C'] ?? []).toEqual([]);
+    expect(evp.fuentes['6D:morales-afro']!.missing).not.toBe(true);
     expect(evp.fuentes['6F:S01']!.title).toMatch(/bandera nacional/i);
   });
 
@@ -276,7 +276,9 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
 
   it('una fuente con ficha desalineada se declara en la ficha (no se interpreta)', async () => {
     const user = userEvent.setup();
-    renderApp('#h=s02');
+    const broken = structuredClone(evp);
+    broken.fuentes['6C:S04'] = { malformed: true, title: null } as any;
+    renderApp('#h=s02', diskFetch({ 'narrative/eventos.json': broken }));
     await screen.findByTestId('hud');
     await user.click(chip('6C:sancti-spiritu-1527'));
     await user.click(screen.getByTestId('focus-ficha'));
@@ -410,7 +412,9 @@ describe('Malvinas, provincias y capas fuera de producción', () => {
     await waitFor(() => expect(container.querySelector('[data-ref="land"]')).not.toBeNull(), { timeout: 8000 });
     await waitFor(() => expect(f.calls).toContain('narrative/eventos.json'));
     expect(f.calls.some((c) => /research|cartografia-historica|territorios-1884|provincias-actuales\.geojson|georef|\.(png|jpe?g|svg|webp)/i.test(c))).toBe(false);
-    expect(f.calls.filter((c) => /\.geojson$/.test(c))).toEqual(['geo/censos/1869.geojson']);
+    // El contorno contemporáneo procede de 2010; s02 no tiene geometría histórica.
+    await waitFor(() => expect(f.calls).toContain('geo/censos/2010.geojson'));
+    expect(f.calls.filter((c) => /\.geojson$/.test(c))).toEqual(['geo/censos/2010.geojson']);
   });
 
   it('la composición angosta cede espacio al mapa (contrato del CSS)', () => {

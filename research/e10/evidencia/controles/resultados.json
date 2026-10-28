@@ -1,0 +1,66 @@
+[
+  {
+    "control": "typecheck",
+    "exit": 0
+  },
+  {
+    "control": "events-check",
+    "exit": 0
+  },
+  {
+    "control": "geobase-check",
+    "exit": 0
+  },
+  {
+    "control": "sync-check",
+    "exit": 0
+  },
+  {
+    "control": "jurisdicciones-check",
+    "exit": 0
+  },
+  {
+    "control": "estados-check",
+    "exit": 0
+  },
+  {
+    "control": "tiempos-check",
+    "exit": 0
+  },
+  {
+    "control": "provincias-check",
+    "exit": 0
+  },
+  {
+    "control": "build-review",
+    "exit": 0
+  },
+  {
+    "control": "inspect-dist",
+    "exit": 0
+  },
+  {
+    "control": "publish-check",
+    "exit": 1
+  },
+  {
+    "control": "lugares-check",
+    "exit": 0
+  },
+  {
+    "control": "editorial-check",
+    "exit": 0
+  },
+  {
+    "control": "narrative-check",
+    "exit": 0
+  },
+  {
+    "control": "resources-check",
+    "exit": 0
+  },
+  {
+    "control": "corrections-check",
+    "exit": 0
+  }
+]

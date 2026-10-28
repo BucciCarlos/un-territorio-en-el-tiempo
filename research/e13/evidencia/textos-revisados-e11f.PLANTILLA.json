@@ -1,0 +1,110 @@
+[
+  {
+    "id": "corte-1869",
+    "fichaE7P2B": "D05",
+    "archivoPublicado": "frontend/public/data/periods.json",
+    "insumoEditable": "frontend/content/censos-resumenes.base.json",
+    "camposTextuales": {
+      "title": "Corte censal 1869",
+      "shortLabel": "1869",
+      "summary": "El corte reúne 291 unidades cartográficas reconstruidas para tabular el censo de 1869; incluye 20 secciones de Capital Federal. Conserva unidades nominales como «Patagonia resto» y registros insulares con identificadores derivados: no prueban ocupación estatal ni límites políticos de ese año. La isla Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1 (aproximada a la precisión del resto del corte); estos polígonos no se ofrecen como base para medir superficies ni como territorios indígenas.",
+      "coverageNote": "Hay una capa de 291 divisiones censales reconstruidas retrospectivamente (CEUR-CONICET, CC BY 2.5 AR) para este corte. Se muestra rotulada como división estadística, no como jurisdicción ni control efectivo. Falta la revisión histórica humana."
+    },
+    "sha256ObjetoTextual": "becec499f66f72fe7a4d9ef1385824d7234d8c0a61f1bd95ba4b1dc85011afaa",
+    "reemplazaA": {
+      "archivo": "research/e9-d/evidencia/textos-propios-examinados.json",
+      "sha256ObjetoTextual": "dc0f578348281caeb333af9af2714ac328a050dc4d1557aaf329237db1b45ebd"
+    },
+    "motivo": "E11-F: Martín García corregida localmente; D.E.21 sin forma dibujada. Solo cambia `summary`.",
+    "decisionAutor": {
+      "persona": null,
+      "fecha": null,
+      "decision": null,
+      "texto": null,
+      "valoresAdmitidosDeDecision": [
+        "acepto-nueva-version"
+      ]
+    }
+  },
+  {
+    "id": "corte-1895",
+    "fichaE7P2B": "D06",
+    "archivoPublicado": "frontend/public/data/periods.json",
+    "insumoEditable": "frontend/content/censos-resumenes.base.json",
+    "camposTextuales": {
+      "title": "Corte censal 1895",
+      "shortLabel": "1895",
+      "summary": "Se representan 424 unidades del corte de 1895. El código provincial 02 reúne 29 secciones y el registro «Martin Garcia»: esa codificación de la fuente no acredita que la isla perteneciera a Capital Federal. Se conserva también el nombre incierto «San Bernardo?» señalado por el productor. La isla Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1. Nombres, códigos y formas requieren revisión por caso; no acreditan jurisdicción histórica ni permiten comparar superficies como una partición exacta.",
+      "coverageNote": "Hay una capa de 424 divisiones censales reconstruidas retrospectivamente (CEUR-CONICET, CC BY 2.5 AR) para este corte. Se muestra rotulada como división estadística, no como jurisdicción ni control efectivo. Falta la revisión histórica humana."
+    },
+    "sha256ObjetoTextual": "4c22c04af338c1dd707b6c0d71edd87c6e0c29a5ba02431000de105b0e1f1540",
+    "reemplazaA": {
+      "archivo": "research/e9-d/evidencia/textos-propios-examinados.json",
+      "sha256ObjetoTextual": "c5a6f46dec538077f777aff4871ad13d80a1f096bcea7ad41a1fc597a1d13492"
+    },
+    "motivo": "E11-F: Martín García corregida localmente; D.E.21 sin forma dibujada. Solo cambia `summary`.",
+    "decisionAutor": {
+      "persona": null,
+      "fecha": null,
+      "decision": null,
+      "texto": null,
+      "valoresAdmitidosDeDecision": [
+        "acepto-nueva-version"
+      ]
+    }
+  },
+  {
+    "id": "corte-1960",
+    "fichaE7P2B": "D09",
+    "archivoPublicado": "frontend/public/data/periods.json",
+    "insumoEditable": "frontend/content/censos-resumenes.base.json",
+    "camposTextuales": {
+      "title": "Corte censal 1960",
+      "shortLabel": "1960",
+      "summary": "El corte representa 508 unidades y utiliza 21 distritos escolares para Capital Federal, según el archivo principal 2026v2 del productor; no incorpora la alternativa de secciones electorales del mismo depósito. D.E.21 y Martín García reciben un tratamiento distinto: Martín García se dibuja con una geometría corregida localmente a partir de la base 5B.1; D.E.21 conserva su registro, pero el mapa no dibuja su forma, porque la adaptación 3B la deformó gravemente (se informa en la interfaz; no significa que el distrito no existiera). La división estadística es retrospectiva: no establece fronteras políticas de 1960 ni autoriza mediciones de superficie o extrapolaciones a otros años.",
+      "coverageNote": "Hay una capa de 508 divisiones censales reconstruidas retrospectivamente (CEUR-CONICET, CC BY 2.5 AR) para este corte. Se muestra rotulada como división estadística, no como jurisdicción ni control efectivo. Falta la revisión histórica humana."
+    },
+    "sha256ObjetoTextual": "e72d2ab6cba304b31f665c08537d0b4e2c5fd9a2478e5b1837a9389570bff1bb",
+    "reemplazaA": {
+      "archivo": "research/e9-d/evidencia/textos-propios-examinados.json",
+      "sha256ObjetoTextual": "ed5535ff8239d705c24e01a4a1afe072c034c02dc06a1d2bc546d2c2aa751b26"
+    },
+    "motivo": "E11-F: Martín García corregida localmente; D.E.21 sin forma dibujada. Solo cambia `summary`.",
+    "decisionAutor": {
+      "persona": null,
+      "fecha": null,
+      "decision": null,
+      "texto": null,
+      "valoresAdmitidosDeDecision": [
+        "acepto-nueva-version"
+      ]
+    }
+  },
+  {
+    "id": "corte-1970",
+    "fichaE7P2B": "D10",
+    "archivoPublicado": "frontend/public/data/periods.json",
+    "insumoEditable": "frontend/content/censos-resumenes.base.json",
+    "camposTextuales": {
+      "title": "Corte censal 1970",
+      "shortLabel": "1970",
+      "summary": "Se incluyen 508 unidades de la base principal de 1970 y 21 distritos escolares de Capital Federal. El archivo utilizado es Departamentos_1970, no las bases alternativas excluidas que identifica el registro de procedencia; esa selección no acredita por sí sola todos los derechos de los insumos previos del productor. D.E.21 conserva su registro, pero el mapa no dibuja su forma, porque la adaptación 3B la deformó gravemente (se informa en la interfaz; no significa que el distrito no existiera). La coincidencia de número de unidades con 1960 no demuestra que sus límites, identidades o situación administrativa sean los mismos.",
+      "coverageNote": "Hay una capa de 508 divisiones censales reconstruidas retrospectivamente (CEUR-CONICET, CC BY 2.5 AR) para este corte. Se muestra rotulada como división estadística, no como jurisdicción ni control efectivo. Falta la revisión histórica humana."
+    },
+    "sha256ObjetoTextual": "cc55c4ad70ac4230f3a960080b29cd60514869733abfedddbad2af06167260f0",
+    "reemplazaA": {
+      "archivo": "research/e9-d/evidencia/textos-propios-examinados.json",
+      "sha256ObjetoTextual": "cd47365d74148e45f16dc58729197da39247b82eb9df7a3b7e4722e38579b328"
+    },
+    "motivo": "E11-F: Martín García corregida localmente; D.E.21 sin forma dibujada. Solo cambia `summary`.",
+    "decisionAutor": {
+      "persona": null,
+      "fecha": null,
+      "decision": null,
+      "texto": null,
+      "valoresAdmitidosDeDecision": [
+        "acepto-nueva-version"
+      ]
+    }
+  }
+]

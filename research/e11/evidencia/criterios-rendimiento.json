@@ -1,0 +1,49 @@
+{
+  "versions": [
+    "3B",
+    "5B.1"
+  ],
+  "browser": "Chrome headless, una instancia; rondas alternadas",
+  "repetitions": 5,
+  "widths": [
+    1440,
+    390
+  ],
+  "years": [
+    1869,
+    1895,
+    1947,
+    1960,
+    1970,
+    1991
+  ],
+  "network": {
+    "primary": "localhost, gzip habilitado en servidor de comparación",
+    "additional": "20 Mbit/s, RTT 50 ms por CDP"
+  },
+  "coldReadyMs": {
+    "maxRelativeIncrease": 0.3,
+    "absoluteAllowanceMs": 300
+  },
+  "cutSwitchP95Ms": {
+    "maxRelativeIncrease": 0.35,
+    "absoluteAllowanceMs": 150
+  },
+  "frameMeanMs": {
+    "maxRelativeIncrease": 0.2,
+    "absoluteAllowanceMs": 4
+  },
+  "frameP95Ms": {
+    "maxRelativeIncrease": 0.25,
+    "absoluteAllowanceMs": 16.7
+  },
+  "fractionFramesOver50Ms": {
+    "maxIncrease": 0.05
+  },
+  "jsHeap": {
+    "method": "CDP Performance.getMetrics; GC previo, JSHeapUsedSize; no es RAM total",
+    "maxRelativeIncrease": 0.5,
+    "absoluteAllowanceMiB": 32
+  },
+  "interpretation": "Umbrales operativos de este ensayo, no estándares universales. Si falla, no se integra automáticamente; se examina una optimización dentro del alcance."
+}

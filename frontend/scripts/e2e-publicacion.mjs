@@ -184,9 +184,12 @@ ok('B: el registro real de aprobaciones sigue vacío tras toda la prueba', readF
 rmSync(tmp, { recursive: true, force: true });
 
 /* ───────── C. Vista local de revisión ───────── */
+page = await open(BASE + '#h=s05');
+const pend = await page.evaluate(() => document.querySelector('[data-testid=hud-badge]')?.innerText ?? null);
+ok('C: una escena con borrador pendiente (6L grupo B, s05) sí rotula su estado específico como no aprobada', /no aprobada/i.test(pend ?? ''), JSON.stringify(pend));
 page = await open(BASE + '#h=s11');
 const rev = await page.evaluate(() => ({ status: document.querySelector('[data-testid=build-status]')?.innerText, badge: document.querySelector('[data-testid=hud-badge]')?.innerText, docs: !!document.querySelector('[data-testid=open-resources]') }));
-ok('C: la vista local de revisión se declara como tal («Vista local de revisión · contenido provisional») y rotula cada escena como no aprobada', /Vista local de revisión/.test(rev.status) && /no aprobada/i.test(rev.badge) && rev.docs, JSON.stringify(rev));
+ok('C: la vista local de revisión se declara una vez como tal («Vista local de revisión · contenido provisional»); en una escena sin estado específico no repite insignia (7T-D)', /Vista local de revisión/.test(rev.status) && !rev.badge && rev.docs, JSON.stringify(rev));
 await click(page, '[data-testid=open-resources]');
 await page.waitForSelector('[data-testid=doc-image]', { timeout: 8000 });
 await page.waitForFunction(() => document.querySelector('[data-testid=doc-image]').complete && document.querySelector('[data-testid=doc-image]').naturalWidth > 0, { timeout: 15000 });

@@ -56,7 +56,11 @@ const edById = new Map(editorial.map((e) => [e.id, e]));
 
 /* ── Catálogos de fuentes por paquete (solo se publican las citadas) ── */
 const SRC_CFG = {
-  '6C': { file: '6C-origenes-colonias/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor_editor, url: r.url, lectura: r.lectura_efectiva, licencia: r.licencia, cautela: r.observaciones }) },
+  '6C': { file: '6C-origenes-colonias/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor_editor, url: r.url, lectura: r.lectura_efectiva, licencia: r.licencia, cautela: r.observaciones,
+    // Conservar la clasificación aunque la ruta relativa se retire de la salida.
+    // Reparar columnas no convierte un informe del proyecto en bibliografía pública.
+    ...(/^Informe (de investigación|cartográfico)$/.test(r.tipo) && r.url?.startsWith('../') ? { kind: 'internal_report' } : {}),
+  }) },
   '6D': { file: '6D-conflictos-territorio/fuentes.csv', map: (r) => ({ title: r.title, author: r.author ?? '', url: r.url, lectura: r.reading_status, licencia: r.rights, cautela: '' }) },
   '6E': { file: '6E-malvinas/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor, url: r.url, lectura: r.lectura, licencia: r.licencia, cautela: r.cautela }) },
   '6F': { file: '6F-simbolos-cultura/fuentes.csv', map: (r) => ({ title: r.titulo, author: r.autor_o_institucion, url: r.URL, lectura: r.lectura_y_limite, licencia: '', cautela: '' }) },

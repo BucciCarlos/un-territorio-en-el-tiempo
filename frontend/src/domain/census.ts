@@ -54,6 +54,13 @@ export interface CensusExcludedUnit {
   detalle: string;
 }
 
+/** Unidad que figura en el corte pero cuya forma no se dibuja por insuficiente fidelidad de la simplificación web (E11-F). El registro se conserva. */
+export interface CensusOmittedGeometry {
+  id: string;
+  nombre: string;
+  detalle: string;
+}
+
 export interface CensusCutMeta {
   year: number;
   periodId: string;
@@ -75,8 +82,18 @@ export interface CensusCutMeta {
     reparadas: string[];
     unidadesConDifAreaMayor5pct: number;
     componentesMenoresPerdidos: { n: number; area_total_km2: number; mayor_km2: number };
+    /** Opcional (E11-F): unidades cuyo polígono no se dibuja ni se resalta; siguen en el listado y en su ficha. */
+    geometriaOmitida?: CensusOmittedGeometry[];
   };
 }
+
+const NO_OMITTED: ReadonlySet<string> = new Set();
+
+/** Identificadores de las unidades del corte cuya geometría no se dibuja. Sin omisiones devuelve siempre el mismo conjunto (identidad estable para `useMemo`). */
+export const omittedGeometryIds = (cut: CensusCutMeta | null | undefined): ReadonlySet<string> => {
+  const omitted = cut?.limitacionesTecnicas.geometriaOmitida;
+  return omitted?.length ? new Set(omitted.map((u) => u.id)) : NO_OMITTED;
+};
 
 export interface CensusViewerMetadata {
   schemaVersion: 1;

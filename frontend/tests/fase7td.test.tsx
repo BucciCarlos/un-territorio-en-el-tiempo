@@ -98,7 +98,7 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
     await waitFor(() => expect(window.location.hash).toBe('#h=s01'));
     await user.click(await screen.findByTestId('sites-toggle'));
     expect(screen.getByTestId('sites-explore-switch')).not.toBeChecked();
-  });
+  }, 20000); // varios montajes completos con datos reales; falló en 5,19 s con la suite completa en paralelo y pasa sola (E11-F, E13-TC)
 
   it('un enlace directo a otra época nunca trae la herramienta, ni siquiera en pantallas angostas', async () => {
     mockMedia({ wide: false });

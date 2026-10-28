@@ -32,6 +32,7 @@ Funciones implementadas en `main`, todas con contenido provisional y en revisió
 ## Limitaciones y verificaciones pendientes
 
 - Los cortes censales son **reconstrucciones retrospectivas**, simplificadas para la web. No prueban control efectivo del territorio ni representan fronteras de la época.
+- En los cortes de 1960 y 1970 el visor **no dibuja la forma de D.E. 21** (la simplificación web la había deformado gravemente y no se pudo corregir sin solapar a sus vecinos); sigue consultable como registro. La isla Martín García se dibuja con una geometría corregida localmente (1869, 1895 y 1960). Detalle en `research/e11/INFORME-E11-F.md`.
 - Antes de 1869 no hay cartografía en el visor: esos períodos se muestran como narrativos, con la leyenda «Cartografía pendiente de validación».
 - Las fundaciones coloniales de Ciudad del Barco y Santiago del Estero se documentan en la investigación del repositorio (`research/`). Ciudad del Barco todavía no figura en los datos que carga el visor.
 - La **cadena completa de derechos** de los cortes censales no está acreditada. La licencia del productor (CC BY 2.5 AR) no prueba por sí sola la autorización de cada insumo previo. El detalle está en `data/LICENCIAS.md`.

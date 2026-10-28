@@ -356,7 +356,7 @@ describe('historia temprana: más visual, menos referencia actual', () => {
     const { container } = renderApp('#h=s04');
     await waitReady(container);
     const legend = screen.getByTestId('map-reference-note');
-    expect(legend).toHaveTextContent(/contorno actual \(referencia\)/i);
+    expect(legend).toHaveTextContent(/contorno actual \(referencia aproximada, base 2010\)/i);
     expect(legend).toHaveTextContent(/ciudades \(ubicación actual/i);
     expect(legend).toHaveTextContent(/jurisdicciones de época:.*sin geometría verificada; no se dibujan/i);
     expect(legend).toHaveTextContent(/presencia indígena:.*sin áreas validadas/i); // 6Q-D: lo que no se dibuja se declara; no implica ausencia

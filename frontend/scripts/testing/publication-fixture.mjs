@@ -24,7 +24,7 @@ export function syntheticReview(dataDir) {
     return v;
   };
   for (const path of review.files) {
-    if (path === 'sources.json' || path === 'layers.json' || path === 'periods.json' || path.startsWith('census/') || path.startsWith('geo/base/')) {
+    if (path === 'sources.json' || path === 'layers.json' || path === 'periods.json' || path.startsWith('census/') || path.startsWith('geo/base/') || path.startsWith('geo/referencia/')) {
       if (/\.json$/.test(path)) review.bytes.set(path, Buffer.from(JSON.stringify(clean(review.json(path)))));
     }
   }
