@@ -355,7 +355,7 @@ describe('compuerta de publicación', () => {
     expect(m.required).toBe(false);
     expect(j.componentFiles).toEqual(ENABLED.map((y) => `geo/jurisdicciones/${y}.json`));
     expect(m.componentFiles).toEqual(['jurisdicciones/matriz-estatus.json']);
-    expect(inv.units).toHaveLength(298);
+    expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298);
   });
   it('el componente con geometría sigue BLOQUEADO por la licencia pendiente: la compuerta no se relaja', () => {
     const j = inv.byId.get('component:jurisdicciones')!;

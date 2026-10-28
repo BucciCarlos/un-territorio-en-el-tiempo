@@ -177,14 +177,14 @@ export function EventCard({ rec, pkg, placeNote, correction }: { rec: EventRecor
 }
 
 /** Línea de tiempo tipográfica de un símbolo patrio. No hay imágenes: ninguna tiene fidelidad, procedencia y derechos comprobados. */
-export function SymbolsView({ symbols, catalog, highlight }: { symbols: SymbolRecord[]; catalog: Record<string, SourceEntry>; highlight?: string }) {
+export function SymbolsView({ symbols, catalog, highlight, withCards }: { symbols: SymbolRecord[]; catalog: Record<string, SourceEntry>; highlight?: string; withCards?: boolean }) {
   const srcTitle = (ref: string) => catalog[ref]?.title ?? ref.replace(/^\w+:/, '');
   return (
     <section data-testid="symbols-view">
       <h2 className="panel__title">Bandera, himno y escudo</h2>
       <p className="notice notice--info" data-testid="symbols-noimage">
         <strong>Sin imágenes.</strong> No se muestra ninguna representación gráfica: ninguna tiene fidelidad, procedencia y derechos de reutilización comprobados. Lo que se cuenta es lo que dicen los documentos, con la
-        tipografía de la propia aplicación.
+        tipografía de la propia aplicación.{withCards && ' Más abajo, solo donde el relato las documenta, hay fichas de objetos y fotografías con su autoría, fuente y licencia.'}
       </p>
       {symbols.map((s) => (
         <div key={s.id} data-symbol={s.id} className={s.id === highlight ? 'symbol symbol--on' : 'symbol'}>

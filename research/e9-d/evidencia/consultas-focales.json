@@ -1,0 +1,104 @@
+{
+  "consultadoEl": "2026-10-26",
+  "fuentes": [
+    {
+      "id": "conicet-149867",
+      "url": "https://ri.conicet.gov.ar/server/api/core/items/a6c8ebd2-dca1-46d7-b153-19fbabd3dc4f",
+      "canal": "HTTP directo actual, API DSpace y descarga",
+      "verificado": "Identidad, versión 2026 v2, licencia del ítem, ZIP exacto y 62 miembros del manifiesto",
+      "limite": "No demuestra cadena de derechos previa por borde"
+    },
+    {
+      "id": "cc-by-25-ar",
+      "url": "https://creativecommons.org/licenses/by/2.5/ar/legalcode",
+      "canal": "Herramienta web y HTTP directo",
+      "verificado": "Apartados de licencia sobre adaptación, distribución, atribución y limitaciones de garantías",
+      "limite": "No es un permiso de un tercero ni declaración del autor del atlas"
+    },
+    {
+      "id": "6C:S04",
+      "url": "https://repositorio.unne.edu.ar/server/api/core/bitstreams/3c6f5426-7f15-4d17-966f-858a7105c71c/content",
+      "canal": "Descarga PDF institucional y pdftotext",
+      "verificado": "Portada, página legal, índice, pp. 72–73",
+      "limite": "No lectura integral; discrepancias conservadas y uso anterior no acreditado",
+      "sha256PDF": "e8ef80bbc9524a6a4d93f20199cf91fa2d2ee21278e3b3b9bcebcb74fa00cd39"
+    },
+    {
+      "id": "6C:S06",
+      "url": "https://www2.hum.unrc.edu.ar/ojs/index.php/tefros/article/view/288",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Ficha, autora, publicación, volumen/páginas, resumen y aviso NC-SA",
+      "limite": "No lectura integral del PDF ni aprobación de fechas o traslados"
+    },
+    {
+      "id": "6C:S10",
+      "url": "https://portal.amelica.org/ameli/journal/422/4223444015/html/",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Cabecera, autoría, revista/fecha, sección inicial, aviso NC-ND",
+      "limite": "No permiso para distribuir adaptación del artículo; no lectura integral"
+    },
+    {
+      "id": "6C:S14",
+      "url": "https://sanjosesalta.edu.ar/?p=1075",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Título, institución y carácter conmemorativo de la página",
+      "limite": "No acta ni fuente concluyente; no se adopta su lenguaje valorativo"
+    },
+    {
+      "id": "6D:morales-afro",
+      "url": "https://incihusa.conicet.gov.ar/la-revolucion-de-los-esclavos-mendocinos/",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Firma, fecha y pasajes referidos por los tres párrafos; se distingue ilustración/video",
+      "limite": "No cotejo nuevo del expediente judicial de 1812 ni licencia asumida de imágenes ajenas"
+    },
+    {
+      "id": "natural-earth",
+      "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Declaración de dominio público y condiciones/exenciones de terceros publicadas por proveedor",
+      "limite": "No aprobación editorial del atlas; no nuevo cotejo de ZIP físicos"
+    },
+    {
+      "id": "ley-947-1878",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-947-283649",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Sanción 4-X-1878, materia y referencia al Registro Nacional de 1878",
+      "limite": "Sin texto íntegro en esa ficha; no atribuir por inferencia el carácter de la fecha 5-X"
+    },
+    {
+      "id": "ley-14037-1951",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/texto",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Texto original completo y distinción de declaración, límites y organización posterior; sanción/publicación",
+      "limite": "No aprobación del retenido ni confirmación de la fecha de cada paso de organización"
+    },
+    {
+      "id": "ley-23775-1990",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23775-176/texto",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Ley original y decreto 905/90; promulgación parcial y delimitación observada",
+      "limite": "No geometría acreditada ni resolución de disputas; no cotejo nuevo de Ley 26552"
+    },
+    {
+      "id": "h32-conicet",
+      "url": "https://www.conicet.gov.ar/la-presencia-mapuche-y-de-sus-ancestros-en-mendoza-desde-epocas-precolombinas/",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Alcance regional, presencia continua y evidencia sobre separación de familias durante/después de campañas",
+      "limite": "No extender por sí sola a todas las regiones o afirmaciones del acontecimiento"
+    },
+    {
+      "id": "navarro-floria-2002",
+      "url": "https://revistas.ucm.es/index.php/RCHA/article/view/RCHA0202110139A",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Autor, título, revista/volumen/páginas, resumen y aviso CC BY 4.0",
+      "limite": "Sin nueva lectura integral del artículo; ficha candidata para cierre de s13, no validación de todo su texto"
+    },
+    {
+      "id": "fontana-1986",
+      "url": "https://kellogg.nd.edu/documents/1268",
+      "canal": "Herramienta web, representación rastreada",
+      "verificado": "Autor, fecha, WP 074, resumen y enlace DOI 10.7274/26126953",
+      "limite": "Falló apertura del DOI; sin lectura integral ni permiso de reproducción, candidato aún no añadido al catálogo"
+    }
+  ]
+}

@@ -185,6 +185,9 @@ describe('sincronización y trazabilidad', () => {
       'estados/estados.json',
       // R2-C/E3: fechas estructuradas de la cronología (bloqueado para publicación junto con el catálogo)
       'estados/tiempos.json',
+      // R2-C/E8-I: texto del epílogo y catálogo de fichas de símbolos con sus cuatro imágenes de investigación (derechos por archivo; la compuerta distribuye solo lo aprobado)
+      'epilogo/epilogo.json', 'simbolos/catalogo.json',
+      'simbolos/assets/andes-replica.webp', 'simbolos/assets/buenos-aires-1997.svg', 'simbolos/assets/macha-sucre.webp', 'simbolos/assets/naval-1785.svg',
     ].sort());
   });
 });

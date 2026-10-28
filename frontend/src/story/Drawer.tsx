@@ -1,3 +1,5 @@
+import { SceneSymbolCards } from '../symbols/SceneSymbolCards';
+import { symbolsForScene } from '../symbols/catalog';
 import { HistoricalEvidence } from './HistoricalEvidence';
 import { forwardRef, useRef, type KeyboardEvent } from 'react';
 import type { AtlasData } from '../domain/types';
@@ -415,7 +417,8 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
   const ed = data.editorial!;
   const review = useBuildKind() === 'review';
   const evPkg = data.narrativeEvents;
-  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: scene.symbols && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode });
+  const hasCards = symbolsForScene(data.symbols, scene.id).length > 0;
+  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: (scene.symbols || hasCards) && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode });
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const idx = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const periodStop: HistoryStop = { id: scene.periodId, kind: 'period', grandId: scene.periodId, label: '', title: '', year: null };
@@ -466,7 +469,10 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
         {tab === 'ficha' && activeEvent && (eventStop ? (<>{activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
-        {tab === 'simbolos' && evPkg && <SymbolsView symbols={evPkg.simbolos} catalog={evPkg.fuentes} highlight={activeEvent?.id.includes('himno') ? 'himno-nacional' : activeEvent?.id.includes('sello') ? 'escudo-nacional' : 'bandera-nacional'} />}
+        {tab === 'simbolos' && evPkg && <>
+          <SymbolsView symbols={evPkg.simbolos} catalog={evPkg.fuentes} highlight={activeEvent?.id.includes('himno') ? 'himno-nacional' : activeEvent?.id.includes('sello') ? 'escudo-nacional' : 'bandera-nacional'} withCards={hasCards} />
+          <SceneSymbolCards catalog={data.symbols} sceneId={scene.id} dataBase={dataBase} activeEventKey={activeEvent?.key} />
+        </>}
         {tab === 'lectura' && evPkg && (
           <section data-testid="readings-view">
             <h2 className="panel__title">Lectura ampliada</h2>

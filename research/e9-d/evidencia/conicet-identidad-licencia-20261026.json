@@ -1,0 +1,491 @@
+{
+  "consultadoEl": "2026-10-26",
+  "urlAPI": "https://ri.conicet.gov.ar/server/api/core/items/a6c8ebd2-dca1-46d7-b153-19fbabd3dc4f",
+  "handle": "11336/149867",
+  "uuid": "a6c8ebd2-dca1-46d7-b153-19fbabd3dc4f",
+  "metadatos": {
+    "dc.title": [
+      "Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2022"
+    ],
+    "dc.datacite.version": [
+      "2026 v2"
+    ],
+    "dc.datacite.date": [
+      "2021-2026"
+    ],
+    "dc.identifier.citation": [
+      "Rodriguez, Gonzalo Martin; (2022): Base cartográfica de departamentos para los censos nacionales de la República Argentina  desde 1869 a 2010. Consejo Nacional de Investigaciones Científicas y Técnicas. (dataset). http://hdl.handle.net/11336/149867"
+    ],
+    "dc.identifier.uri": [
+      "http://hdl.handle.net/11336/149867"
+    ],
+    "dc.rights": [
+      "info:eu-repo/semantics/openAccess"
+    ],
+    "dc.rights.uri": [
+      "https://creativecommons.org/licenses/by/2.5/ar/"
+    ],
+    "dc.description.fil": [
+      "Fil: Rodriguez, Gonzalo Martin. Consejo Nacional de Investigaciones Científicas y Técnicas. Oficina de Coordinación Administrativa Saavedra 15. Centro de Estudios Urbanos y Regionales; Argentina"
+    ],
+    "dc.datacite.ContributorName": [
+      "De Grande, Pablo Ernesto"
+    ],
+    "dc.datacite.ContributorType": [
+      "RelatedPerson"
+    ],
+    "dc.datacite.Creator": [
+      "Rodriguez, Gonzalo Martin"
+    ]
+  },
+  "sha256RespuestaAPI": "eeb90abf94cba72229376bff83f3a6e8a8442b16cb4e605a62dd4080cc37f7f1",
+  "verificacionArchivo": {
+    "consultadoEl": "2026-10-26",
+    "url": "https://ri.conicet.gov.ar/server/api/core/bitstreams/1f67c7fe-37d4-45d2-bb5b-6b781d1720d5/content",
+    "bytes": 155302403,
+    "sha256": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594",
+    "md5": "26d83a812aee42a1c54071260efd5a68",
+    "sha256Esperado": "5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594",
+    "coincideConOriginalHistorico": true
+  },
+  "verificacionMiembros": {
+    "count": 62,
+    "allMatch": true,
+    "members": [
+      {
+        "file": "Departamentos_1869.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1869.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.dbf",
+        "bytes": 75790,
+        "sha256": "e2c2bb5493bcca6f8af2a102b6280568c2a3acc1d6c5d9dbf63022b65e25a365",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1869.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1869.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.shp",
+        "bytes": 9893808,
+        "sha256": "202166486e534518da0c1b15669a3f2fafdf7af6d3ba2a0d1663c7a12feff6d6",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1869.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.shp.xml",
+        "bytes": 7567,
+        "sha256": "5bcda766799d73537cd20b24a811ee2debbdc64dba99c22b93352785a72f8a31",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1869.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1869.shx",
+        "bytes": 2428,
+        "sha256": "35ec2dd6cf320952ee5c3f1372dd52996f231bd940ac01ffb8f1f84b79beb77a",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.dbf",
+        "bytes": 110370,
+        "sha256": "a11b1db948e9aff560d6d674511f6f3314eb6b22a880e9107e58235922a3171b",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.shp",
+        "bytes": 11537956,
+        "sha256": "36d083b9183b2790f5f9eba94503fd91571b6a5d5e62a23e5bad0fb2ab541483",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.shp.xml",
+        "bytes": 7567,
+        "sha256": "295955b24b22f629b605ffa073505419a217b5fb7a232b403d5825ebda57f30a",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1895.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1895.shx",
+        "bytes": 3492,
+        "sha256": "2280608b0611750a0eb4577fa9ff3d84914e8df635ee7525f60a95ed1094f0a3",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.dbf",
+        "bytes": 118170,
+        "sha256": "48546fe3abf7314c6d0e713f8929c6cf626ddc634c4f0591878162907cb0382a",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.shp",
+        "bytes": 11916460,
+        "sha256": "d8fcb9c09aafc8fe21006a40b80db984a22e3a17a254b877358f17c88aec6b40",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.shp.xml",
+        "bytes": 7790,
+        "sha256": "6354f16975bc1ba83b23844b909027e89fad40e40a4c2038e4c0d7349296b4c6",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1914.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1914.shx",
+        "bytes": 3732,
+        "sha256": "9e6a209add9676b99fbe78ef76b63cbecc38f67c8a24af9a51e460a7320de3a7",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.dbf",
+        "bytes": 126708,
+        "sha256": "11cd7816dbb8a17e46b3660c27be35a7ee75bc0635dcc4fe68c86b894e95088f",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.shp",
+        "bytes": 14936576,
+        "sha256": "6c0e0a06c1d17c68840d12df6ff1b54496322e3c86f9b0667e123a43db045e3d",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.shp.xml",
+        "bytes": 8455,
+        "sha256": "59ecdf6695f79015a17de5f92f689cf4153428d0766e63768ad3c196965b2191",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1947_2026v2.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1947_2026v2.shx",
+        "bytes": 3964,
+        "sha256": "92a48b4b5c7cf09d5924828f80e6ffd5d1ff3ff7b204da0e0be4bf14ce879b2c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.dbf",
+        "bytes": 132210,
+        "sha256": "5a85d093ab902deb26ec349ec87da2168b79b468ab70dc44cf55c1e50e6bd172",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.shp",
+        "bytes": 15177680,
+        "sha256": "c6485ecb1f886ab6d2dba365d7df776a51fedcc1408edf53c04977fc0b19dfbf",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.shp.xml",
+        "bytes": 7537,
+        "sha256": "3560ab5ef932b06f467e96f197aee24ad9a40e2e57a31d70467dc2fd4c38f292",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1960_2026v2.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1960_2026v2.shx",
+        "bytes": 4164,
+        "sha256": "daa3a632f8751b470e12a4dce470b858db8725e80929e8770c58a3beb12eaa98",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.dbf",
+        "bytes": 132210,
+        "sha256": "3deecc6f3de0c61f9a0b6517c274159f612c1539106cba3c2e5f198ff6794f71",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.shp",
+        "bytes": 15193668,
+        "sha256": "190d60902a313be2362082e980cda1f4de4006af1025d188d2a7137cf3890cbc",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.shp.xml",
+        "bytes": 8060,
+        "sha256": "0302a34cbd6c3584752c1bd42c452acb926e3bbf0e57f938a0b2e136b0440f5c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1970.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1970.shx",
+        "bytes": 4164,
+        "sha256": "cdf5e9f94da5cd2e61f1e5c26543c74520f0fa99c20d49f70ae969d02c8cd9a9",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.dbf",
+        "bytes": 165787,
+        "sha256": "47d2b9bd60b83fa4fa17f1208a3b496a55a3679dae725a0620fbdbae0bbe0ad2",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.shp",
+        "bytes": 15366988,
+        "sha256": "ddff7f8b9f320f1698aafca0fac61d4cb3048615cc784c743ac940e105df2146",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.shp.xml",
+        "bytes": 7567,
+        "sha256": "7fb121edcea44af6a2c3f1b07ed259b1f8c92f2a1da4194781402204e33a8b84",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1980.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1980.shx",
+        "bytes": 4252,
+        "sha256": "a75aeabac132e9d8aa425576593a0e0aedbd126176361ffdbc5d30475187f111",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.dbf",
+        "bytes": 136370,
+        "sha256": "7e23ff0fd7e48dfd880e146686de7898ae8da074910b043a420756c1ded053e9",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.shp",
+        "bytes": 15442400,
+        "sha256": "c4501194e8501ac94f07e6d4728c9a7c58479d73a6b7ea6b726aedb88dc38328",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.shp.xml",
+        "bytes": 7567,
+        "sha256": "b1e00760087745f147d9ad1c12298cb9496f03de5b0a3957189a356e1bf58e01",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_1991.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_1991.shx",
+        "bytes": 4292,
+        "sha256": "f469a229a537bd06f6034b7ecd55db204761ed98267370b235f5cf4e0de7f21c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.dbf",
+        "bytes": 138710,
+        "sha256": "087b5dc75a1c91bf1261e837dbd512a4e8cf127e80d08ea2e86b8811472299f5",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.shp",
+        "bytes": 15504608,
+        "sha256": "95fedaf0110299bc69e8e489f20c284dbee538621f66eec452f6812225cdb03e",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.shp.xml",
+        "bytes": 7567,
+        "sha256": "692ca65ea092a92659546515d7d1af7767ff9478f96633eb9dd1db400fe83223",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2001.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2001.shx",
+        "bytes": 4364,
+        "sha256": "83b840ee1a1ad51d5903099f13de065352d2f66a0d80bb76b28b5422facea597",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.CPG",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.CPG",
+        "bytes": 5,
+        "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.dbf",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.dbf",
+        "bytes": 137150,
+        "sha256": "814781eb5739d6361d02b83a6a1203b8dfdfa276bcf745b6daaa160055a23100",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.prj",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.prj",
+        "bytes": 153,
+        "sha256": "290ec80044946d89b4b6d0daa27ad2242e03165536568c0340ea72603918408c",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.shp",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.shp",
+        "bytes": 15504372,
+        "sha256": "ac2d7c5b147c7eaf8384a07ecb10d9756621cb33c444f1e4f12935bd556e9b69",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.shp.xml",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.shp.xml",
+        "bytes": 7567,
+        "sha256": "4c6f1b8ac7124f1a054bcfa98ab8ed8b2f5d39abed464c473361224a6be75aae",
+        "matches": true
+      },
+      {
+        "file": "Departamentos_2010.shx",
+        "zipMember": "Base deptos 1869-2022/Departamentos_2010.shx",
+        "bytes": 4316,
+        "sha256": "7bc54089a30be1c1ab0011e5f596c85edc6b1366589a4ef0d5493d95b658e015",
+        "matches": true
+      },
+      {
+        "file": "Notas a la versión 2022v1.docx",
+        "zipMember": "Base deptos 1869-2022/Notas a la versión 2022v1.docx",
+        "bytes": 30865,
+        "sha256": "7ffadf3ab1549b2f67b2aba46284883952e6a0b70e4f8134b452742669abac7b",
+        "matches": true
+      },
+      {
+        "file": "Notas a la versión 2026v2.docx",
+        "zipMember": "Base deptos 1869-2022/Notas a la versión 2026v2.docx",
+        "bytes": 17836,
+        "sha256": "13853dba4cf33883d5f6364b6fdad86b28dbed1b09ef25f7fa14fcaacfa4fe8b",
+        "matches": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fecha": "2026-10-26",
+  "typecheck": {
+    "exitCode": 0
+  },
+  "tests": {
+    "fuentes-e9d": 5,
+    "censos-e7p2": 9,
+    "fase7a": 33,
+    "fase7fb": 38,
+    "totalCorrectasAlCierre": 85
+  },
+  "generadores": {
+    "events-check": 0,
+    "geobase-check": 0,
+    "sync-check-baseline-3b": 0,
+    "archivosSync": 17
+  },
+  "publish-check": {
+    "exitCode": 1,
+    "bloqueoEsperado": true,
+    "aprobacionesReales": 0
+  },
+  "planillasConteos": {
+    "derechos-propios-20.csv": 20,
+    "revisiones-censales-11.csv": 11,
+    "unidades-para-revision.csv": 303,
+    "hashes-afectados-19.csv": 19,
+    "acontecimientos-21-seguimiento.csv": 21
+  },
+  "decisionesYFirmasVacias": true,
+  "sinAceptacionE8I": true
+}

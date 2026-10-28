@@ -8,15 +8,17 @@ const data=loadRealData();
 const scenes=buildScenes(data.editorial!,data.narrative!,data.narrativeGeo,data.narrativeEvents,data.narrativeCorrections,data.resources);
 const entries=buildUnifiedTimeline(scenes,data);
 describe('contrato de navegación temporal unificada',()=>{
-  it('conserva 54 escenas y diez censos, con 6R/6S y sin cultura al eje principal',()=>{
-    expect(entries).toHaveLength(64); expect(new Set(entries.map((e)=>e.id)).size).toBe(64);
+  it('conserva 54 escenas y diez censos, con 6R/6S y sin cultura al eje principal, más el epílogo como único hito editorial',()=>{
+    expect(entries).toHaveLength(65); expect(new Set(entries.map((e)=>e.id)).size).toBe(65);
     expect(entries.filter((e)=>e.kind==='scene')).toHaveLength(54);
+    expect(entries.filter((e)=>e.kind==='census')).toHaveLength(10);
+    expect(entries.filter((e)=>e.kind==='epilogue').map((e)=>e.id)).toEqual(['epilogo:malvinas-2026']);
     expect(entries.some((e)=>e.kind==='cultural'||/6[RS]:/.test(e.id))).toBe(false);
     expect(entries.every((e)=>e.publication.publicable===false)).toBe(true);
   });
   it('ordena por inicio documentado, sin reducir ni reagrupar como censos las escenas anteriores a 1869',()=>{
     expect(entries[0]!.id).toBe('scene:s01');
-    const dated=entries.slice(1).flatMap((e)=>e.anchor.earliest?[dayOrder(e.anchor.earliest)]:[]);
+    const dated=entries.slice(1,-1).flatMap((e)=>e.anchor.earliest?[dayOrder(e.anchor.earliest)]:[]); // el epílogo cierra la cronología por decisión editorial, no por orden de fecha
     expect(dated).toEqual([...dated].sort((a,b)=>a-b));
     expect(entries.findIndex((e)=>e.id==='scene:s08')).toBeLessThan(entries.findIndex((e)=>e.id==='census:corte-1869'));
     expect(entries.findIndex((e)=>e.id==='scene:s14')).toBeGreaterThan(entries.findIndex((e)=>e.id==='census:corte-1869'));

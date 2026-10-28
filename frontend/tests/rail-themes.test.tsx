@@ -73,8 +73,9 @@ describe('clasificación conservadora de Rail', () => {
 describe('Rail: activación general y comportamiento existente', () => {
   it('activa los temas por defecto en escenas homogéneas y los diez censos, sin interfaz del piloto', () => {
     const { container } = render(<InteractiveRail />);
-    expect(ticks(container)).toHaveLength(64);
+    expect(ticks(container)).toHaveLength(65);
     expect(container.querySelectorAll('.sx-tick[data-entry-kind="census"][data-rail-glyph="census"]')).toHaveLength(10);
+    expect(container.querySelectorAll('.sx-tick[data-entry-kind="epilogue"]:not([data-rail-glyph])')).toHaveLength(1); // el epílogo no usa glifos de escena ni de censo
     for (const id of ['qc-caboto', 'qc-san-julian']) expect(screen.getByTestId(`rail-${id}`)).toHaveAttribute('data-rail-glyph', 'exploration');
     expect(screen.getByTestId('rail-qc-barco-iii')).toHaveAttribute('data-rail-glyph', 'settlement');
     expect(screen.getByTestId('rail-qc-autonomias')).toHaveAttribute('data-rail-glyph', 'change');
@@ -94,11 +95,11 @@ describe('Rail: activación general y comportamiento existente', () => {
       view.unmount();
     }
   });
-  it('mantiene los 64 IDs y su orden, áreas de selección estructurales y el hilo transversal de Malvinas', () => {
+  it('mantiene los 65 IDs (64 hitos previos más el epílogo) y su orden, áreas de selección estructurales y el hilo transversal de Malvinas', () => {
     const { container } = render(<InteractiveRail />);
     const items = ticks(container);
     expect(items.map((t) => t.dataset.testid)).toEqual(entries.map((e) => `rail-${e.kind === 'census' ? e.periodId : e.kind === 'scene' ? e.sceneId : e.id}`));
-    expect(within(screen.getByTestId('rail')).getAllByRole('radio')).toHaveLength(64);
+    expect(within(screen.getByTestId('rail')).getAllByRole('radio')).toHaveLength(65);
     expect(container.querySelectorAll('.sx-run[data-run="thread"] .sx-tick')).toHaveLength(13);
     expect(container.querySelectorAll('.sx-seg[data-chapter="cap-7"]')).toHaveLength(0);
     for (const id of ['qc-concesiones', 's06', 's07', 's08', 's10', 's11', 's12', 'qc-estados', 's14', 's15', 's16', 's18',

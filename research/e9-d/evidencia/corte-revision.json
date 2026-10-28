@@ -1,0 +1,55 @@
+{
+  "capturadoElUTC": "2026-10-26T21:19:48.787221+00:00",
+  "baseGit": "a3c365d2b5acec669e5a1c85d4acd335106f1603",
+  "inventarioInicial": {
+    "total": 298,
+    "porTipo": {
+      "scene": 54,
+      "event": 144,
+      "child": 7,
+      "symbol": 3,
+      "cultural": 3,
+      "paragraph": 26,
+      "point": 36,
+      "resource": 2,
+      "place": 17,
+      "component": 6
+    },
+    "unidadesConProblemas": 33
+  },
+  "inventarioObservadoConE8IParalelo": {
+    "total": 303,
+    "porTipo": {
+      "scene": 54,
+      "event": 144,
+      "child": 7,
+      "symbol": 3,
+      "cultural": 3,
+      "paragraph": 26,
+      "point": 36,
+      "resource": 2,
+      "place": 17,
+      "epilogue": 1,
+      "symbolcard": 4,
+      "component": 6
+    },
+    "unidadesConProblemas": 14,
+    "aprobaciones": 0,
+    "exclusionesVigentes": [
+      "scene:s13",
+      "event:ret:ley-947-1878",
+      "event:ret:ley-14037-1951",
+      "event:ret:ley-23775-1990",
+      "event:6D:h32-conquista",
+      "event:6E:p1983"
+    ],
+    "nuevasUnidadesDeE8I": [
+      "epilogue:main",
+      "symbolcard:rosario-1812",
+      "symbolcard:sello-1813",
+      "symbolcard:andes-1817",
+      "symbolcard:macha-sucre"
+    ]
+  },
+  "nota": "Snapshot documental, no cierre ni aceptación de E8-I. Recalcular con su entrega final. Las 19 diferencias de hashes en unidades antiguas corresponden a las correcciones bibliográficas y base física de E9-D."
+}

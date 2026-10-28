@@ -172,4 +172,6 @@ export type TimelineEntry = {
   | { kind: 'event'; eventId: string; sceneId?: string; thread: 'main' | 'malvinas' }
   | { kind: 'census'; periodId: string; layerId: string; referenceYear: number }
   | { kind: 'cultural'; eventId: string; optional: true }
+  /** Cierre editorial del recorrido (R2-C/E8-E). No es una escena: sin intervalo, geometría ni estado territorial propios. */
+  | { kind: 'epilogue'; epilogueId: string }
 );

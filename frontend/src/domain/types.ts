@@ -21,6 +21,8 @@ import type { NarrativeAreasPackage } from './narrativeAreas';
 import type { PlacesPackage } from './places';
 import type { NarrativeCorrectionsPackage } from './narrativeCorrections';
 import type { ResourcesPackage } from './resources';
+import type { EpiloguePackage } from './epilogue';
+import type { SymbolCatalog } from '../symbols/model';
 
 /* ───────────────────────── Categorías ───────────────────────── */
 
@@ -361,6 +363,10 @@ export interface AtlasManifest {
     geoBase?: string;
     /** Catálogo de localizaciones históricas (7A; todavía sin datos): hipótesis con fuentes, licencias e incertidumbre. Solo vista local de revisión. */
     places?: string;
+    /** Epílogo editorial (E8-E/E8-I). En la edición pública solo se declara si el autor aprobó su texto exacto. */
+    epilogue?: string;
+    /** Catálogo de fichas de símbolos históricos (E8-S/E8-I). En la edición pública solo trae el subconjunto aprobado, con sus imágenes. */
+    symbols?: string;
   };
 }
 
@@ -389,4 +395,8 @@ export interface AtlasData {
   resources?: ResourcesPackage;
   /** Localizaciones históricas con hipótesis (7A). Ausente mientras no haya datos revisados por el autor. */
   places?: PlacesPackage;
+  /** Texto del epílogo. Ausente = el recorrido no tiene epílogo (p. ej. una compilación pública sin aprobación de su texto). */
+  epilogue?: EpiloguePackage;
+  /** Fichas de símbolos históricos. Ausente = no hay fichas que mostrar. */
+  symbols?: SymbolCatalog;
 }

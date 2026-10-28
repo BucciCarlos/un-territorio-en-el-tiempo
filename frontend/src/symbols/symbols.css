@@ -1,0 +1,54 @@
+.e8-symbol {
+  container-type: inline-size;
+  color: #e9e5d9;
+  background: #0c1b26;
+  border: 1px solid #52616a;
+  border-radius: 6px;
+  padding: clamp(16px, 3vw, 28px);
+  font: 400 0.94rem/1.6 var(--font-ui, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.e8-symbol *, .e8-symbol *::before, .e8-symbol *::after { box-sizing: border-box; }
+.e8-symbol h3 { font: 600 clamp(1.65rem, 5cqi, 2.25rem)/1.12 'Cormorant Garamond', Georgia, serif; margin: 6px 0 10px; color: #f2e9cc; }
+.e8-symbol p, .e8-symbol figure { margin: 0; }
+.e8-symbol__eyebrow { color: #d7c79e; font-size: .69rem; letter-spacing: .1em; text-transform: uppercase; }
+.e8-symbol__entity { color: #cfdddF; }
+.e8-symbol__period { margin-top: 6px !important; color: #e5c982; font-size: .88rem; }
+.e8-symbol__header { padding-bottom: 16px; border-bottom: 1px solid #41515d; }
+.e8-symbol__body { display: grid; gap: 22px; padding-top: 18px; min-width: 0; }
+.e8-symbol__body > * { min-width: 0; }
+.e8-symbol__image-link { display: block; background: #e8e4d9; border: 1px solid #79838a; border-radius: 3px; }
+.e8-symbol img { display: block; width: 100%; height: auto; max-height: 380px; object-fit: contain; }
+.e8-symbol figcaption { display: grid; gap: 5px; padding-top: 10px; font-size: .8rem; line-height: 1.5; color: #d0d9db; }
+.e8-symbol figcaption strong { color: #f2e9cc; font-weight: 600; }
+.e8-symbol a { color: #ecd594; text-underline-offset: .18em; }
+.e8-symbol a:focus-visible, .e8-symbol summary:focus-visible { outline: 3px solid #f3d68a; outline-offset: 4px; border-radius: 2px; }
+.e8-symbol__warnings { padding-left: 20px; margin: 14px 0; color: #e1cfb8; }
+.e8-symbol__warnings li + li { margin-top: 7px; }
+.e8-symbol details { border-top: 1px solid #41515d; padding-top: 12px; font-size: .84rem; }
+.e8-symbol summary { cursor: pointer; color: #ecd594; padding: 4px 0; }
+.e8-symbol details p { margin-top: 10px; }
+.e8-symbol details ul { padding-left: 20px; }
+.e8-symbol__reference, .e8-symbol__image-status { border-left: 2px solid #d4b571; padding: 12px 14px; background: #142733; }
+.e8-symbol__reference p { margin-top: 9px; }
+.e8-symbol__comparison { margin-top: 14px !important; border-left: 2px solid #d4b571; padding-left: 12px; color: #e5c982; }
+@container (min-width: 640px) { .e8-symbol__body { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: start; } }
+@media (max-width: 420px) { .e8-symbol { padding: 16px; } .e8-symbol img { max-height: 320px; } }
+
+/* Dentro del cajón claro del relato la ficha conserva su propia paleta oscura: las reglas del cajón (`.sx-drawer a`, títulos, listas) no la recolorean. */
+.sx-drawer .e8-symbol a { color: #ecd594; }
+.sx-drawer .e8-symbol a:hover { color: #fff; }
+.sx-drawer .e8-symbol h3 { color: #f2e9cc; }
+.sx-drawer .e8-symbol p, .sx-drawer .e8-symbol li, .sx-drawer .e8-symbol span, .sx-drawer .e8-symbol summary { color: inherit; }
+.sx-drawer .e8-symbol summary, .sx-drawer .e8-symbol .e8-symbol__period { color: #ecd594; }
+.sx-drawer .e8-symbol .e8-symbol__period { color: #e5c982; }
+.sx-drawer .e8-symbol .e8-symbol__eyebrow { color: #d7c79e; }
+.sx-drawer .e8-symbol .e8-symbol__entity { color: #cfdddf; }
+.sx-drawer .e8-symbol .e8-symbol__warnings { color: #e1cfb8; }
+.sx-drawer .e8-symbol .e8-symbol__comparison { color: #e5c982; }
+.sx-drawer .e8-symbol figcaption, .sx-drawer .e8-symbol figcaption span { color: #d0d9db; }
+.sx-drawer .e8-symbol figcaption strong { color: #f2e9cc; }
+.e8-scene-symbols { display: grid; gap: 18px; margin-top: 22px; }
+.e8-scene-symbols > .panel__title { margin: 0; }

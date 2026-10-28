@@ -13,6 +13,9 @@ import type { NarrativeCorrectionsPackage } from '../domain/narrativeCorrections
 import type { ResourcesPackage } from '../domain/resources';
 import { validateResources } from '../domain/validateResources';
 import { validatePublicBundle } from '../domain/validatePublic';
+import { validateEpilogue, type EpiloguePackage } from '../domain/epilogue';
+import { validateSymbolCatalog } from '../symbols/catalog';
+import type { SymbolCatalog } from '../symbols/model';
 import { validateNarrative, validateNarrativeAreas, validateNarrativeCorrections, validateNarrativeEvents, validateNarrativeGeo } from '../domain/validateNarrative';
 import type {
   AtlasData,
@@ -148,13 +151,28 @@ export async function loadAtlasData(
     places = await getJSON<PlacesPackage>(fetchImpl, join(dataBase, f.places));
     if (!Array.isArray(places?.places)) throw new AtlasLoadError('parse', 'El catálogo de localizaciones tiene un formato inesperado.');
   }
-  const data: AtlasData = { manifest, periods, layers, events, regions, sources, census, editorial, narrative, narrativeGeo, narrativeEvents, narrativeAreas, narrativeCorrections, resources, places };
+  let epilogue: EpiloguePackage | undefined;
+  if (f.epilogue) {
+    epilogue = await getJSON<EpiloguePackage>(fetchImpl, join(dataBase, f.epilogue));
+    if (!Array.isArray(epilogue?.paragraphs)) throw new AtlasLoadError('parse', 'El epílogo tiene un formato inesperado.');
+  }
+  let symbols: SymbolCatalog | undefined;
+  if (f.symbols) {
+    symbols = await getJSON<SymbolCatalog>(fetchImpl, join(dataBase, f.symbols));
+    if (!Array.isArray(symbols?.symbols) || !Array.isArray(symbols?.assets) || !Array.isArray(symbols?.sources)) throw new AtlasLoadError('parse', 'El catálogo de símbolos tiene un formato inesperado.');
+  }
+  const data: AtlasData = { manifest, periods, layers, events, regions, sources, census, editorial, narrative, narrativeGeo, narrativeEvents, narrativeAreas, narrativeCorrections, resources, places, epilogue, symbols };
+  const extra = (mode: 'review' | 'public') => [
+    ...(epilogue ? validateEpilogue(epilogue, mode).map((message) => ({ severity: 'error' as const, code: 'epilogue', where: 'epilogo', message })) : []),
+    ...(symbols ? validateSymbolCatalog(symbols, mode).map((message) => ({ severity: 'error' as const, code: 'symbols', where: 'simbolos', message })) : []),
+  ];
   // La compilación pública no pasa por los validadores de la vista de revisión (que exigen «en revisión» y «no aprobado»): tiene los suyos,
   // que exigen justo lo contrario (todo aprobado y con su registro) y rechazan cualquier resto de revisión.
   const issues = manifest.build === 'public'
-    ? [...validateAtlasData(data), ...validatePublicBundle(data)]
+    ? [...validateAtlasData(data), ...validatePublicBundle(data), ...extra('public')]
     : [
     ...validateAtlasData(data),
+    ...extra('review'),
     ...(editorial ? validateEditorial(editorial, data) : []),
     ...(narrative ? validateNarrative(narrative, editorial) : []),
     ...(narrativeGeo ? validateNarrativeGeo(narrativeGeo, narrative) : []),

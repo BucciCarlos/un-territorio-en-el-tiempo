@@ -61,6 +61,11 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
   }, [scenes, entries]);
   const items = useMemo(() => entries ? entries.map((entry, index) => {
     const scene = entry.kind === 'scene' ? scenes.find((s) => s.id === entry.sceneId) : undefined;
+    // El epílogo es un hito editorial propio (no escena ni censo): cierra la regla en su propio tramo «Epílogo».
+    if (entry.kind === 'epilogue') return {
+      id: entry.id, index, chapterId: 'cierre', chapterTitle: 'Epílogo', chapterShort: 'Epílogo', chapterOrder: 100, chapterCount: 7,
+      roman: '◇', tone: 7, title: entry.title, position: 'Epílogo editorial', dateLine: entry.anchor.label, kind: 'master', correction: null, entryKind: 'epilogue',
+    };
     return scene ? { ...scene, index, entryKind: 'scene' } : {
       id: entry.kind === 'census' ? entry.periodId : entry.id, index, chapterId: 'censos', chapterTitle: 'Censos nacionales', chapterShort: 'Censos', chapterOrder: 0, chapterCount: 7,
       roman: '◷', tone: 6, title: entry.title, position: 'Estación censal', dateLine: entry.anchor.label, kind: 'master', correction: null, entryKind: 'census',
@@ -96,7 +101,7 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
       }
       return out;
     }
-    const firstMain = items.find((it) => it.entryKind !== 'census' && it.chapterId !== 'cap-7');
+    const firstMain = items.find((it) => it.entryKind === 'scene' && it.chapterId !== 'cap-7');
     for (const it of items) {
       const census = it.entryKind === 'census';
       const thread = !census && it.chapterId === 'cap-7';
@@ -141,11 +146,11 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
       const runW = (r: (typeof segment.runs)[number]) => Math.max(r.items.length * 44, r.caption ? r.caption.length * 6.6 + 16 : 0);
       return <li className="sx-seg" key={segment.key} data-active={active} data-passed={activeIndex > last.index} data-chapter={head.chapterId} data-tone={head.tone}
         style={{ minWidth: Math.max(headW, segment.runs.reduce((n, r) => n + runW(r), 0)), flexGrow: 1.5 + segment.count * 0.8, ['--fill' as string]: activeIndex > last.index ? 1 : active ? (all.findIndex((x) => x.index === activeIndex) + 1) / all.length : 0 }}>
-        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle} aria-label={head.chapterOrder === 0 ? head.chapterTitle : `Capítulo ${head.chapterOrder}: ${head.chapterTitle}`} {...tipProps(head.chapterOrder === 0 ? head.chapterTitle : `Capítulo ${head.chapterOrder} de ${head.chapterCount}: ${head.chapterTitle}`)}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
+        <button type="button" className="sx-seg__head" onClick={() => onGo(head.index)} data-testid={segment.first ? `rail-${head.chapterId}` : undefined} title={head.chapterTitle} aria-label={head.chapterOrder === 0 || head.entryKind === 'epilogue' ? head.chapterTitle : `Capítulo ${head.chapterOrder}: ${head.chapterTitle}`} {...tipProps(head.chapterOrder === 0 || head.entryKind === 'epilogue' ? head.chapterTitle : `Capítulo ${head.chapterOrder} de ${head.chapterCount}: ${head.chapterTitle}`)}><span className="sx-seg__num" aria-hidden="true">{head.roman}</span><span className="sx-seg__label">{head.chapterShort}</span></button>
         <ol className="sx-seg__ticks">{segment.runs.map((run) => <li className="sx-run" key={run.key + ':' + run.items[0]!.id} data-run={run.kind} data-tone={run.tone} style={{ minWidth: runW(run), flexGrow: run.items.length }}>
           <p className="sx-run__cap" aria-hidden="true">{run.caption}</p>
           <ol>{run.items.map((item) => <li key={item.id}><button type="button" className="sx-tick" ref={item.index === activeIndex ? activeTick : undefined}
-          onClick={() => onGo(item.index)} role="radio" tabIndex={item.index === activeIndex ? 0 : -1} aria-checked={item.index === activeIndex} aria-label={item.entryKind === 'census' ? `Corte censal ${item.dateLine}: división estadística reconstruida` : `${item.dateLine}: ${item.title}`} onKeyDown={(e) => {
+          onClick={() => onGo(item.index)} role="radio" tabIndex={item.index === activeIndex ? 0 : -1} aria-checked={item.index === activeIndex} aria-label={item.entryKind === 'census' ? `Corte censal ${item.dateLine}: división estadística reconstruida` : item.entryKind === 'epilogue' ? `Epílogo, ${item.dateLine}: ${item.title}` : `${item.dateLine}: ${item.title}`} onKeyDown={(e) => {
             const radios = Array.from(e.currentTarget.closest('[role="radiogroup"]')!.querySelectorAll<HTMLButtonElement>('[role="radio"]'));
             const at = radios.indexOf(e.currentTarget);
             const next = e.key === 'Home' ? 0 : e.key === 'End' ? radios.length - 1 : e.key === 'ArrowRight' ? Math.min(radios.length - 1, at + 1) : e.key === 'ArrowLeft' ? Math.max(0, at - 1) : -1;

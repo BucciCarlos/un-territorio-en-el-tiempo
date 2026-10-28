@@ -38,6 +38,9 @@ const ALLOWED_DATA = new Set([
   'data/geo/base/base-fisica-sudamerica.json',
   // Localizaciones históricas de la fase 7B-1 (en revisión local): regiones, hipótesis sin punto y referencias de hoy
   'data/localizaciones/catalogo.json',
+  // E8-I: texto del epílogo (propuesta en revisión) y catálogo de fichas de símbolos con sus cuatro imágenes de investigación (derechos por archivo)
+  'data/epilogo/epilogo.json', 'data/simbolos/catalogo.json',
+  'data/simbolos/assets/andes-replica.webp', 'data/simbolos/assets/macha-sucre.webp', 'data/simbolos/assets/naval-1785.svg', 'data/simbolos/assets/buenos-aires-1997.svg',
 ]);
 
 for (const f of files) {

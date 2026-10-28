@@ -25,7 +25,7 @@ const total = (k) => inv.units.filter((u) => u.kind === k);
 const por = (k) => ({ total: total(k).length, excl: total(k).filter((u) => u.denied).length, prob: total(k).filter((u) => !u.denied && u.problems.length).length, ack: total(k).filter((u) => !u.denied && u.acks.length).length });
 L.push('# Impedimentos para publicar el atlas completo', '', `Generado por \`node scripts/publication-impedimentos.mjs --write\` sobre el contenido actual. Aprobaciones registradas: ${ledger.aprobaciones.length}. Declaración pública: ${String(ledger.declaracionPublica ?? '').trim() ? 'sí' : 'no'}.`, '');
 L.push('## Resumen por tipo de unidad', '', '| Tipo | Unidades | Excluidas sin remedio | Con problemas a corregir | Con reconocimientos que el autor debe dar |', '|---|---:|---:|---:|---:|');
-for (const k of ['scene', 'event', 'child', 'symbol', 'cultural', 'paragraph', 'point', 'resource', 'place', 'component']) { const x = por(k); L.push(`| ${k} | ${x.total} | ${x.excl} | ${x.prob} | ${x.ack} |`); }
+for (const k of ['scene', 'event', 'child', 'symbol', 'cultural', 'paragraph', 'point', 'resource', 'place', 'epilogue', 'symbolcard', 'component']) { const x = por(k); L.push(`| ${k} | ${x.total} | ${x.excl} | ${x.prob} | ${x.ack} |`); }
 L.push('', '## Componentes cartográficos y de datos', '');
 for (const u of total('component')) {
   L.push(`### ${u.id}${u.required ? ' (obligatorio)' : ''}`, '', u.title, '');

@@ -1,7 +1,8 @@
 import type { AtlasData } from '../domain/types';
 import type { Scene } from '../story/scenes';
 import { resolveSceneId } from '../story/scenes';
-import { adaptCensuses, adaptEvent, adaptScene } from './adapters';
+import { adaptCensuses, adaptEpilogue, adaptEvent, adaptScene } from './adapters';
+import { EPILOGUE_HASH } from '../story/epilogue';
 import { parseDate, unknownInterval } from './time';
 import type { TimelineEntry } from './model';
 
@@ -36,13 +37,16 @@ export function buildUnifiedTimeline(scenes: Scene[], data: AtlasData): Timeline
     const entry = adaptScene(scene, span);
     return documentDate ? { ...entry, anchor, time: { ...entry.time, documentDate } } : entry;
   });
-  return [...history, ...adaptCensuses(data).entries].sort((a, b) => {
+  const ordered = [...history, ...adaptCensuses(data).entries].sort((a, b) => {
     if (a.kind === 'scene' && scenes.find((s) => s.id === a.sceneId)?.dateLine.startsWith('Antes de')) return -1;
     if (b.kind === 'scene' && scenes.find((s) => s.id === b.sceneId)?.dateLine.startsWith('Antes de')) return 1;
     const x = a.anchor.earliest, y = b.anchor.earliest;
     if (!x || !y) return x ? -1 : y ? 1 : 0;
     return x.year - y.year || x.month - y.month || x.day - y.day;
   });
+  // El epílogo cierra el recorrido: va siempre al final, aunque comparta año (2026) con los últimos pasos de Malvinas, y solo si hay algo que cerrar.
+  // El epílogo existe solo si el paquete lo trae: en la edición pública lo trae únicamente si el autor aprobó su texto exacto (unidad `epilogue:main`).
+  return ordered.length && data.epilogue ? [...ordered, adaptEpilogue(data.epilogue)] : ordered;
 }
 export function focusEntry(scene: Scene, key: string): TimelineEntry | null {
   const event = scene.events.find((e) => !e.retained && (e.key === key || e.id === key || e.record.history?.aliases?.includes(key)));
@@ -53,6 +57,7 @@ export function focusEntry(scene: Scene, key: string): TimelineEntry | null {
 }
 export function entryHash(entry: TimelineEntry | null): string {
   if (!entry) return '';
+  if (entry.kind === 'epilogue') return EPILOGUE_HASH;
   if (entry.kind === 'census') return '#p=' + encodeURIComponent(entry.periodId);
   if (entry.kind === 'scene') return '#h=' + encodeURIComponent(entry.sceneId);
   if (entry.kind === 'event' && entry.sceneId) return '#h=' + encodeURIComponent(entry.sceneId) + '&e=' + encodeURIComponent(entry.eventId);
@@ -60,6 +65,7 @@ export function entryHash(entry: TimelineEntry | null): string {
 }
 export function resolveTemporalHash(hash: string, entries: TimelineEntry[], scenes: Scene[]): TimelineEntry | null {
   const params = new URLSearchParams(hash.replace(/^#/, ''));
+  if (params.has(EPILOGUE_HASH.slice(1)) && !params.has('h') && !params.has('p')) return entries.find((e) => e.kind === 'epilogue') ?? null;
   const period = params.get('p');
   if (period && !params.has('h')) return entries.find((e) => e.kind === 'census' && e.periodId === period) ?? entries.find((e) => e.kind === 'census') ?? null;
   const id = params.get('h');

@@ -24,6 +24,12 @@ export function validatePublicBundle(data: AtlasData): IntegrityIssue[] {
     const sceneIds = new Set(data.narrative?.scenes.map((s) => s.id));
     for (const pl of data.places.places) for (const sid of pl.sceneIds) if (!sceneIds.has(sid)) err('pub-places-scene', `place:${pl.id}`, `El lugar nombra una escena no aprobada: ${sid}.`);
   }
+  // Fichas de símbolos (E8-I): solo las aprobadas una por una, colocadas en escenas aprobadas y con su imagen solo si el archivo trae derechos verificados.
+  if (data.symbols) {
+    const sceneIds = new Set(data.narrative?.scenes.map((s) => s.id));
+    for (const s of data.symbols.symbols) for (const p of s.placements ?? []) if (!sceneIds.has(p.sceneId)) err('pub-symbol-scene', `symbol:${s.id}`, `La ficha se coloca en una escena no aprobada: ${p.sceneId}.`);
+    if (data.symbols.symbols.some((s) => s.proposal || s.connectionNote)) err('pub-symbol-review', 'simbolos', 'La edición pública no lleva propuestas ni notas internas de la investigación.');
+  }
   if (data.narrativeCorrections) err('pub-corrections', 'correcciones', 'El paquete de correcciones de revisión no puede estar en una compilación pública.');
   const n = data.narrative;
   if (!n || n.scenes.length === 0) err('pub-scenes', 'narrative', 'La compilación pública necesita al menos una escena aprobada.');

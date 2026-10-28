@@ -22,6 +22,7 @@ import { join, relative } from 'node:path';
 import { componentDependencies } from './publicationDependencies.mjs';
 import { proyectarBytes, verificarProyeccion } from './estadosPublico.mjs';
 import { buildBibliography, bibliographyForUnit, validateBibliography } from '../../src/bibliography/catalog.mjs';
+import { ASSET_DIR, isRenderableAsset, placementIssues, validateSymbolCatalog } from '../../src/symbols/rules.mjs';
 
 export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 
@@ -47,6 +48,9 @@ export const REQUIRED_SCOPES = {
   resource: ['editorial', 'historico', 'derechos', 'publicacion'],
   component: ['geografico', 'derechos', 'publicacion'],
   place: ['geografico', 'historico', 'derechos', 'publicacion'],
+  // E8-I: el texto del epílogo y cada ficha de símbolo (con su imagen) son unidades editoriales independientes, con los cuatro alcances de una escena.
+  epilogue: ['editorial', 'historico', 'derechos', 'publicacion'],
+  symbolcard: ['editorial', 'historico', 'derechos', 'publicacion'],
 };
 
 /** Archivos de la vista de revisión que JAMÁS viajan a la compilación pública, aprobados o no. */
@@ -142,6 +146,8 @@ export function loadReview(dataDir) {
     areas: json('narrative/areas-originarias.json'),
     resources: json('recursos/catalogo.json'),
     places: json('localizaciones/catalogo.json'),
+    epilogue: json('epilogo/epilogo.json'),
+    symbols: json('simbolos/catalogo.json'),
     ed: {
       events: json('editorial/events.json') ?? [],
       sources: json('editorial/sources.json') ?? [],
@@ -327,6 +333,66 @@ export function buildInventory(review) {
     if (pl.indigenous?.protection?.sensitive) u.acks.push('proteccion:sensible');
     u.warnings.push(`Localización de ${pl.interval.label}: ${pl.hypotheses.length} hipótesis (${pl.hypotheses.map((h) => h.kind).join(', ')}) y ${pl.references.length} referencias de hoy; ningún emplazamiento colonial verificado.`);
     for (const t of pl.pending ?? []) u.warnings.push(`Pendiente: ${t}`);
+    add(u);
+  }
+
+  /* ── Epílogo editorial (E8-I): el texto es una unidad aprobable; su hash cubre el texto exacto ── */
+  if (review.epilogue) {
+    const e = review.epilogue;
+    const content = { id: e.id, kicker: e.kicker, year: e.year, title: e.title, paragraphs: e.paragraphs };
+    const u = unit('epilogue:main', 'epilogue', e.title, content);
+    if (e.id !== 'epilogo:malvinas-2026') u.problems.push('el epílogo debe usar el identificador «epilogo:malvinas-2026» (el de la entrada «sin estado» de E3)');
+    if (e.year !== 2026) u.problems.push('el epílogo conserva la fecha 2026');
+    if (!Array.isArray(e.paragraphs) || !e.paragraphs.length || e.paragraphs.length > 6 || e.paragraphs.some((p) => typeof p !== 'string' || !p.trim())) u.problems.push('el epílogo debe tener entre uno y seis párrafos con texto');
+    if ([e.title, e.kicker].some((t) => typeof t !== 'string' || !t.trim())) u.problems.push('falta el título o el rótulo del epílogo');
+    if (/"(coordinates|features|geometry|geometries)"\s*:/.test(canonical(e))) u.problems.push('el epílogo no puede traer geometría');
+    u.acks.push('epilogo:texto-leido-por-el-autor');
+    u.warnings.push('Texto de cierre propuesto para la revisión del autor. No introduce hechos históricos nuevos ni cita fuentes propias: la aprobación vale solo para este texto exacto.');
+    add(u);
+  }
+
+  /* ── Fichas de símbolos (E8-I): una unidad por ficha CONECTADA; las fichas sin colocación quedan en el catálogo de investigación y no son aprobables ── */
+  for (const sym of review.symbols?.symbols ?? []) {
+    if (!(sym.placements ?? []).length) continue;
+    const asset = sym.assetId ? review.symbols.assets.find((a) => a.id === sym.assetId) ?? null : null;
+    const sources = review.symbols.sources.filter((x) => sym.sourceIds.includes(x.id));
+    const { proposal: _p, connectionNote: _c, publication: _pub, approval: _a, ...publicSymbol } = sym;
+    const content = { symbol: publicSymbol, asset, sources };
+    const u = unit(`symbolcard:${sym.id}`, 'symbolcard', sym.name, content);
+    if (asset) u.fileOf = { path: `${ASSET_DIR}${asset.file}`, sha256: asset.sha256 };
+    // Derechos del archivo: la licencia de la enseña no es la del archivo; sin expediente completo la ficha puede mostrarse sin imagen, pero no con ella.
+    if (sym.assetId && !asset) u.problems.push(`el símbolo nombra una imagen ausente del catálogo: ${sym.assetId}`);
+    if (asset) {
+      if (asset.restriction) u.problems.push(`la imagen ${asset.id} tiene una restricción vigente (${asset.restriction.kind}): ${asset.restriction.note}`);
+      else if (!isRenderableAsset(asset)) u.problems.push(`la imagen ${asset.id} no tiene un expediente de derechos completo y verificado`);
+      const bytes = review.bytes.get(`${ASSET_DIR}${asset.file}`);
+      if (!bytes) u.problems.push(`archivo de imagen ausente: ${ASSET_DIR}${asset.file}`);
+      else if (sha256(bytes) !== asset.sha256 || bytes.length !== asset.bytes) u.problems.push(`el archivo ${asset.file} no coincide con el hash o el tamaño declarados`);
+    }
+    for (const x of sources) if (!/^https:\/\//.test(x.url ?? '')) u.problems.push(`fuente sin enlace público verificable: ${x.id}`);
+    if (sources.length !== new Set(sym.sourceIds).size) u.problems.push('el símbolo cita fuentes ausentes del catálogo');
+    // Pertinencia: cada colocación nombra la escena, el acontecimiento o documento y un día de su ventana documentada. La escena existe y el acontecimiento pertenece a ella.
+    for (const pl of sym.placements) {
+      for (const issue of placementIssues(sym, pl)) u.problems.push(`colocación en ${pl.sceneId}: ${issue}`);
+      if (!story.scenes.some((sc) => sc.id === pl.sceneId)) u.problems.push(`la escena ${pl.sceneId} no existe`);
+      else u.deps.push(`scene:${pl.sceneId}`);
+      if (pl.kind === 'event') {
+        if (!events.events[pl.targetId]) u.problems.push(`el acontecimiento ${pl.targetId} no existe`);
+        else if (!(events.sceneEvents[pl.sceneId] ?? []).includes(pl.targetId)) u.problems.push(`el acontecimiento ${pl.targetId} no pertenece a la escena ${pl.sceneId}`);
+        else u.deps.push(`event:${pl.targetId}`);
+      }
+      if (pl.afterEvent && !(events.sceneEvents[pl.sceneId] ?? []).includes(pl.afterEvent)) u.problems.push(`el acontecimiento de referencia ${pl.afterEvent} no pertenece a la escena ${pl.sceneId}`);
+      if (pl.afterEvent && pl.intent !== 'documentary-comparison') u.problems.push('solo una comparación documental se ordena tras un acontecimiento');
+      if (pl.afterEvent) u.deps.push(`event:${pl.afterEvent}`);
+    }
+    u.deps = [...new Set(u.deps)];
+    // Reconocimientos expresos del autor: reservas históricas, y condiciones de cada licencia y de la naturaleza del objeto.
+    u.acks.push('simbolo:reservas-historicas');
+    if (asset) u.acks.push(`licencia:${asset.license}`);
+    if (asset?.representation === 'photograph-of-replica') u.acks.push('simbolo:replica-no-original');
+    if (sym.placements.some((pl) => pl.intent === 'documentary-comparison')) u.acks.push('simbolo:comparacion-no-acredita-uso');
+    if (asset && /-SA-/.test(asset.license)) u.warnings.push(`${asset.license} (CompartirIgual): las adaptaciones de la imagen deben conservar esa licencia; conservar autoría, enlace de licencia y la indicación de cambios. Revisar su compatibilidad con la modalidad del concurso. No se extiende al resto del atlas.`);
+    if (asset) u.warnings.push(`Imagen: ${asset.author} · ${asset.license}. ${asset.changes}`);
     add(u);
   }
 
@@ -694,6 +760,35 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     put('localizaciones/catalogo.json', { schemaVersion: 2, status: 'compilacion_publica', publicable: true, publicationApproved: true, sources: sourcesOut, places });
   }
 
+  // Epílogo (E8-I): solo si el autor aprobó este texto exacto. Sin aprobación no existe ningún archivo ni referencia en el manifiesto.
+  if (has('epilogue:main')) {
+    const c = inventory.byId.get('epilogue:main').content;
+    put('epilogo/epilogo.json', { schemaVersion: 1, status: 'compilacion_publica', publicationApproved: true, id: c.id, kicker: c.kicker, year: c.year, title: c.title, paragraphs: [...c.paragraphs], approval: approval('epilogue:main') });
+  }
+
+  // Fichas de símbolos (E8-I): solo las aprobadas, con SU imagen y solo las colocaciones en escenas aprobadas. Los archivos de las fichas no aprobadas no se copian.
+  const cardIds = [...A.keys()].filter((i) => i.startsWith('symbolcard:'));
+  if (cardIds.length) {
+    const symbols = [], assets = new Map(), sourceIds = new Set();
+    for (const id of cardIds) {
+      const u = inventory.byId.get(id);
+      const { symbol, asset, sources } = clone(u.content);
+      symbol.placements = symbol.placements.filter((pl) => sceneSet.has(pl.sceneId));
+      if (!symbol.placements.length) continue;
+      symbol.publication = 'approved';
+      symbol.approval = approval(id);
+      symbols.push(symbol);
+      for (const x of sources) sourceIds.add(x.id);
+      if (asset) { assets.set(asset.id, asset); files.set(u.fileOf.path, review.bytes.get(u.fileOf.path)); }
+    }
+    if (symbols.length) {
+      put('simbolos/catalogo.json', {
+        schemaVersion: 1, phase: 'edicion-publica', checkedOn: review.symbols.checkedOn, publication: 'approved-subset',
+        sources: review.symbols.sources.filter((x) => sourceIds.has(x.id)).map(clone), assets: [...assets.values()], symbols,
+      });
+    }
+  }
+
   // Registro de la compilación: qué se aprobó (sin nombres de personas) y qué no
   const record = {
     schemaVersion: 1,
@@ -701,6 +796,7 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     ledgerSha256: sha256(canonical(ledger)),
     units: [...A.keys()].sort().map((id) => ({ id, kind: inventory.byId.get(id).kind, sha256: inventory.byId.get(id).sha256, fecha: String(A.get(id).fecha).slice(0, 10) })),
     counts: { aprobadas: A.size, escenas: sceneIds.length, acontecimientos: eventKeys.size },
+    ...(has('epilogue:main') || cardIds.length ? { extras: { epilogo: has('epilogue:main'), fichasDeSimbolos: cardIds.length } } : {}),
   };
   put('publicacion.json', record);
 
@@ -724,6 +820,9 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     ...(files.has('estados/estados.json') && files.has('estados/tiempos.json') ? { estados: { catalogo: 'estados/estados.json', tiempos: 'estados/tiempos.json' } } : {}),
     ...(files.has('geo/base/base-fisica-sudamerica.json') ? { geoBase: 'geo/base/base-fisica-sudamerica.json' } : {}),
     ...(files.has('localizaciones/catalogo.json') ? { places: 'localizaciones/catalogo.json' } : {}),
+    // E8-I: el visor solo recibe el epílogo y las fichas de símbolos si el autor los aprobó; sin archivo no hay declaración.
+    ...(files.has('epilogo/epilogo.json') ? { epilogue: 'epilogo/epilogo.json' } : {}),
+    ...(files.has('simbolos/catalogo.json') ? { symbols: 'simbolos/catalogo.json' } : {}),
   };
   put('manifest.json', {
     schemaVersion: 1,
@@ -774,6 +873,8 @@ export const REVIEW_MARKERS = [
   /"decisiones"\s*:\s*\[\s*\{/,
   /"instruccion"\s*:/,
   /hitos-culturales/,
+  /"not-approved"/,
+  /"connectionNote"\s*:/,
 ];
 
 /** Texto «distintivo» de una unidad NO aprobada: ninguno de estos tokens puede aparecer en el bundle. */
@@ -788,6 +889,13 @@ function tokensOf(u) {
   if (u.kind === 'paragraph') t.push(`"${u.id.split(':')[2]}"`);
   if (u.kind === 'resource') t.push(`"${u.id.slice(9)}"`);
   if (u.kind === 'place') t.push(`"${u.id.slice(6)}"`);
+  if (u.kind === 'symbolcard') {
+    t.push(`"${u.id.slice(11)}"`);
+    if (u.title && String(u.title).length >= 14) t.push(new RegExp(`"name"\\s*:\\s*"${String(q(u.title)).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`));
+    if (u.content.asset) t.push(`"${u.content.asset.file}"`);
+  }
+  // El texto no aprobado del epílogo no puede aparecer en NINGÚN archivo, ni siquiera en componentes verbatim (ver scanLeaks): cada párrafo es un token.
+  if (u.kind === 'epilogue') t.push(...u.content.paragraphs.map((p) => q(p)), q(u.content.title));
   // El título propio de la unidad, como propiedad de SU registro (`"title": "…"` o `"nombre": "…"`): un título citado dentro de otro texto, o el
   // nombre de una fuente homónima, no es una fuga
   if (u.title && String(u.title).length >= 14) {
@@ -829,6 +937,47 @@ export function scanLeaks(files, inventory, evaluation, review) {
     if (rel.startsWith('recursos/') && rel !== 'recursos/catalogo.json') {
       const owner = inventory.units.find((u) => u.fileOf?.path === rel);
       if (!owner || !evaluation.approved.has(owner.id)) out.push(`archivo de recurso sin aprobación: ${rel}`);
+    }
+  }
+  // E8-I · epílogo y fichas de símbolos: lo no aprobado no existe en el paquete, ni como archivo, ni como texto, ni como imagen.
+  const epilogueUnit = inventory.units.find((u) => u.kind === 'epilogue');
+  if (files.has('epilogo/epilogo.json')) {
+    if (!epilogueUnit || !evaluation.approved.has(epilogueUnit.id)) out.push('epilogo/epilogo.json: el texto del epílogo viaja sin una aprobación vigente');
+    else {
+      const pub = JSON.parse(files.get('epilogo/epilogo.json').toString('utf8'));
+      if (hashOf({ id: pub.id, kicker: pub.kicker, year: pub.year, title: pub.title, paragraphs: pub.paragraphs }) !== hashOf(epilogueUnit.content)) out.push('epilogo/epilogo.json: el texto publicado no es el aprobado');
+      if (pub.approval?.sha256 !== epilogueUnit.sha256) out.push('epilogo/epilogo.json: el registro de aprobación no corresponde a la versión vigente');
+    }
+  }
+  if (epilogueUnit && !(files.has('epilogo/epilogo.json') && evaluation.approved.has(epilogueUnit.id))) {
+    for (const [rel, buf] of files) {
+      if (!/\.(json|geojson|md|txt|html|js|css)$/i.test(rel)) continue;
+      const txt = buf.toString('utf8');
+      for (const frag of [...epilogueUnit.content.paragraphs, epilogueUnit.content.title]) if (txt.includes(JSON.stringify(frag).slice(1, -1))) out.push(`${rel}: aparece texto del epílogo no aprobado «${frag.slice(0, 40)}…»`);
+    }
+  }
+  if (files.has('simbolos/catalogo.json')) {
+    let pub;
+    try { pub = JSON.parse(files.get('simbolos/catalogo.json').toString('utf8')); } catch { out.push('simbolos/catalogo.json: JSON inválido'); }
+    if (pub) {
+      for (const m of validateSymbolCatalog(pub, 'public')) out.push(`simbolos/catalogo.json: ${m}`);
+      for (const sym of pub.symbols ?? []) {
+        const card = inventory.units.find((u) => u.id === `symbolcard:${sym.id}`);
+        if (!card || !evaluation.approved.has(card.id)) out.push(`simbolos/catalogo.json: la ficha ${sym.id} viaja sin aprobación`);
+        else if (sym.approval?.sha256 !== card.sha256) out.push(`simbolos/catalogo.json: la aprobación de ${sym.id} no corresponde a la versión vigente`);
+      }
+      for (const asset of pub.assets ?? []) {
+        const bytes = files.get(`${ASSET_DIR}${asset.file}`);
+        if (!bytes) out.push(`simbolos/catalogo.json: falta el archivo de la imagen ${asset.id}`);
+        else if (sha256(bytes) !== asset.sha256) out.push(`simbolos/assets/${asset.file}: hash distinto del catálogo`);
+        if (!(pub.symbols ?? []).some((s) => s.assetId === asset.id)) out.push(`simbolos/catalogo.json: la imagen ${asset.id} no pertenece a ninguna ficha aprobada`);
+      }
+    }
+  }
+  for (const rel of files.keys()) {
+    if (rel.startsWith('simbolos/') && rel !== 'simbolos/catalogo.json') {
+      const owner = inventory.units.find((u) => u.fileOf?.path === rel);
+      if (!rel.startsWith(ASSET_DIR) || !owner || !evaluation.approved.has(owner.id)) out.push(`archivo de símbolo sin aprobación: ${rel}`);
     }
   }
   const textOf = new Map(generated.map(([rel, buf]) => [rel, buf.toString('utf8')]));

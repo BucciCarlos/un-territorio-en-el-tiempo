@@ -62,7 +62,7 @@ describe('6Q-C: profundidad histórica y límites documentales',()=>{
   expect(data.narrativeAreas!.publicacion).toBe('excluida_de_toda_compilacion_publica');
  });
  it('incorpora todas las nuevas estaciones al enlace, recarga y navegación, con diez censos intactos',()=>{
-  expect(entries).toHaveLength(64);
+  expect(entries).toHaveLength(65);
   for(const e of entries)expect(resolveTemporalHash(entryHash(e),entries,scenes)?.id).toBe(e.id);
   expect(entries.filter(e=>e.kind==='census').map(e=>e.kind==='census'&&e.referenceYear)).toEqual([1869,1895,1914,1947,1960,1970,1980,1991,2001,2010]);
   expect(resolveTemporalHash('#h=mayo-1810-threshold',entries,scenes)?.id).toBe('event:6D:h04-mayo');

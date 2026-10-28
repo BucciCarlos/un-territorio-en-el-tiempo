@@ -61,6 +61,25 @@ for (const f of files.filter((x) => /^assets\/.*\.js$/.test(x))) {
   for (const needle of ['areas-originarias', 'Prototipo interno', 'manchas de pueblos', 'narrative/correcciones', 'Esquema visual provisional', 'Sin validación territorial', 'no es un área del mapa']) if (js.includes(needle)) bad(`${f}: el código público contiene «${needle}»`);
 }
 
+// 4) E8-I: ni el código ni las hojas de estilo arrastran el texto del epílogo o los datos de fichas de símbolos que NO están aprobados (aunque la interfaz no los muestre),
+//    y ninguna imagen de símbolo viaja fuera de lo aprobado (solo data/simbolos/assets/<archivo aprobado>).
+{
+  const approvedIds = evaluation.approved;
+  const ep = inventory.units.find((u) => u.kind === 'epilogue');
+  const frags = [];
+  if (ep && !approvedIds.has(ep.id)) frags.push(...ep.content.paragraphs, ep.content.title);
+  const catalogOnly = (review.symbols?.symbols ?? []).filter((x) => !(x.placements ?? []).length || !approvedIds.has(`symbolcard:${x.id}`));
+  for (const x of catalogOnly) frags.push(x.name, x.id, ...(x.connectionNote ? [x.connectionNote] : []));
+  for (const a of review.symbols?.assets ?? []) if (!inventory.units.some((u) => u.kind === 'symbolcard' && approvedIds.has(u.id) && u.content.asset?.id === a.id)) frags.push(a.file);
+  for (const f of files.filter((x) => /^(index\.html|assets\/.*\.(js|css))$/.test(x))) {
+    const code = readFileSync(join(DIST, f), 'utf8');
+    for (const frag of frags) if (code.includes(frag) || code.includes(JSON.stringify(frag).slice(1, -1))) bad(`${f}: el código público contiene «${String(frag).slice(0, 48)}», que no está aprobado`);
+  }
+  for (const f of files) {
+    if (/\.(webp|svg|png|jpe?g|gif)$/i.test(f) && !f.startsWith('data/simbolos/assets/') && !f.startsWith('data/recursos/')) bad(`imagen fuera de lo aprobado: ${f}`);
+  }
+}
+
 console.log(`Contenido de ${relative(ROOT, DIST) || DIST}: ${files.length} archivos, ${files.filter((f) => f.startsWith('data/')).length} de datos.`);
 if (problems.length) {
   console.error('\n✗ La compilación pública NO pasa la inspección:\n' + problems.map((p) => '  - ' + p).join('\n'));

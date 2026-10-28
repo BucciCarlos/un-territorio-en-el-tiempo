@@ -4,6 +4,7 @@ import type { EventRecord } from '../domain/narrativeEvents';
 import type { Scene } from '../story/scenes';
 import type { GeographicPrecision, PublicationState, TemporalCatalog, TemporalDate, TimelineEntry } from './model';
 import { dateFromParts, parseDate, unknownDate, unknownInterval, validInterval } from './time';
+import type { EpiloguePackage } from '../domain/epilogue';
 
 export const pendingPublication = (legacyUnitIds: string[] = []): PublicationState => ({
   status: 'pending', publicable: false, legacyUnitIds,
@@ -34,6 +35,14 @@ export function adaptEvent(record: EventRecord, thread: 'main' | 'malvinas' | 'c
       status: record.retained || record.state === 'retenido' ? 'excluded' as const : 'pending' as const } };
   return thread === 'cultural' ? { ...common, kind: 'cultural', eventId: record.key, optional: true }
     : { ...common, kind: 'event', eventId: record.key, thread };
+}
+/** Epílogo editorial: una entrada propia de la cronología, con la fecha de cierre (2026) y sin intervalo de escena. */
+export function adaptEpilogue(pkg: EpiloguePackage): TimelineEntry {
+  const anchor = dateFromParts(pkg.year);
+  return {
+    id: pkg.id, kind: 'epilogue', epilogueId: pkg.id, title: pkg.title, anchor, time: { documentDate: anchor },
+    publication: pendingPublication(['epilogue:main']),
+  };
 }
 const censusPrecision: GeographicPrecision = {
   kind: 'source-declared', datum: null, errorMeters: null,

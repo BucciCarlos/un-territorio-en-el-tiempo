@@ -39,15 +39,17 @@ const heads = (c: HTMLElement) => [...c.querySelectorAll('.sx-seg')].map((s) => 
 describe('cronología · una sola línea con capítulos continuos', () => {
   it('los capítulos aparecen una sola vez y en orden: I Antes, II Fundar, III Revolución, IV Pactos, V Estado, VI Estatutos (sin I, II, VII, II, III…)', () => {
     const { container } = renderRail();
-    expect(heads(container).map((h) => `${h.num} ${h.label}`)).toEqual(['I Antes', 'II Fundar', 'III Revolución', 'IV Pactos', 'V Estado', 'VI Estatutos']);
-    expect(new Set(heads(container).map((h) => h.num)).size).toBe(6);
+    // R2-C/E8-E: el epílogo cierra la regla con su propio tramo, sin numeral de capítulo
+    expect(heads(container).map((h) => `${h.num} ${h.label}`)).toEqual(['I Antes', 'II Fundar', 'III Revolución', 'IV Pactos', 'V Estado', 'VI Estatutos', '◇ Epílogo']);
+    expect(new Set(heads(container).map((h) => h.num)).size).toBe(7);
     expect(container.querySelectorAll('.sx-seg[data-chapter="cap-7"], .sx-seg[data-chapter="censos"]')).toHaveLength(0);
+    expect(container.querySelectorAll('.sx-seg[data-chapter="cierre"]')).toHaveLength(1);
   });
 
   it('los censos, el hilo de Malvinas y los hitos de otro capítulo son tramos rotulados DENTRO de la misma línea, con su nombre completo', () => {
     const { container } = renderRail();
     const caps = [...container.querySelectorAll('.sx-run__cap')].map((c) => c.textContent).filter(Boolean);
-    expect(new Set(caps)).toEqual(new Set(['Censos', 'Malvinas', 'Pactos']));
+    expect(new Set(caps)).toEqual(new Set(['Censos', 'Malvinas', 'Pactos'])); // el epílogo es un segmento propio, no un tramo rotulado
     // cada hito censal está en un tramo de censos y cada paso de Malvinas en el del hilo
     for (const t of container.querySelectorAll('.sx-tick[data-entry-kind="census"]')) expect(t.closest('.sx-run')!.getAttribute('data-run')).toBe('census');
     for (const t of container.querySelectorAll('.sx-tick[data-nested="true"]')) expect(t.closest('.sx-run')!.getAttribute('data-run')).toBe('thread');
@@ -59,7 +61,7 @@ describe('cronología · una sola línea con capítulos continuos', () => {
     expect(s12.closest('.sx-run')!.querySelector('.sx-run__cap')!.textContent).toBe('Pactos');
     expect(s12.closest('.sx-seg')!.getAttribute('data-chapter')).toBe('cap-5');
     // los tramos de censos y de Malvinas no repiten numerales ni crean segmentos
-    expect(container.querySelectorAll('.sx-seg')).toHaveLength(6);
+    expect(container.querySelectorAll('.sx-seg')).toHaveLength(7); // los seis capítulos y el epílogo
   });
 
   it('el orden de las entradas no cambió: los hitos siguen la cronología unificada, sin repetir ni perder ninguno', () => {

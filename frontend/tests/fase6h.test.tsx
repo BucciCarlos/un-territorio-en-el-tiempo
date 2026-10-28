@@ -374,12 +374,14 @@ describe('portada y recorrido guiado', () => {
     expect(window.location.hash).toBe('');
   });
 
-  it('Siguiente recorre las 64 estaciones sin perder ninguna escena ni censo', async () => {
+  it('Siguiente recorre las 65 estaciones (54 escenas, diez censos y el epílogo) sin perder ninguna', async () => {
     const user=userEvent.setup(); renderApp('#h=s01'); await screen.findByTestId('hud');
     const ids=[...screen.getByTestId('rail').querySelectorAll('.sx-tick')].map((e)=>e.getAttribute('data-testid')!.replace('rail-',''));
     const seen:string[]=[];
-    for(let i=0;i<64;i++) { seen.push(location.hash.replace(/^#(?:h|p)=/,'')); if(i<63) await next(user); }
+    const idOfHash=()=>location.hash==='#epilogo'?'epilogo:malvinas-2026':location.hash.replace(/^#(?:h|p)=/,'');
+    for(let i=0;i<65;i++) { seen.push(idOfHash()); if(i<64) await next(user); }
     expect(seen).toEqual(ids); expect(screen.getByTestId('nav-next')).toBeDisabled();
+    expect(screen.getByTestId('epilogue')).toBeInTheDocument();
   },40000);
 
   it('cada escena muestra capítulo, posición, fecha, título, síntesis de 6G y la etiqueta de revisión', async () => {
@@ -406,8 +408,9 @@ describe('portada y recorrido guiado', () => {
     const rail = await screen.findByTestId('rail');
     // Cronología continua (7B): seis segmentos —los capítulos I–VI, cada uno una vez y en orden—; los censos y el hilo de Malvinas son tramos rotulados dentro de ellos
     const segs=[...rail.querySelectorAll('.sx-seg')].map((s)=>s.getAttribute('data-chapter'));
-    expect(segs).toEqual(['cap-1','cap-2','cap-3','cap-4','cap-5','cap-6']);
-    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(64);
+    // R2-C/E8-E: el epílogo cierra la regla en su propio tramo («cierre»), fuera de los capítulos I–VI
+    expect(segs).toEqual(['cap-1','cap-2','cap-3','cap-4','cap-5','cap-6','cierre']);
+    expect(rail.querySelectorAll('.sx-tick')).toHaveLength(65);
     expect(rail.querySelectorAll('.sx-tick[data-nested="true"]')).toHaveLength(10);
     expect(screen.getByTestId('story')).toHaveAttribute('data-tone', '1');
     await user.click(screen.getByTestId('rail-cap-5'));
@@ -427,6 +430,9 @@ describe('portada y recorrido guiado', () => {
     await user.keyboard('{ArrowRight}');
     expect(sceneId()).toBe('qc-concesiones');
     await user.keyboard('{End}');
+    expect(screen.getByTestId('epilogue')).toBeInTheDocument(); // Fin llega al epílogo, último hito
+    expect(location.hash).toBe('#epilogo');
+    await user.keyboard('{ArrowLeft}');
     expect(sceneId()).toBe('malvinas-10');
     await user.keyboard('{Home}');
     expect(sceneId()).toBe('s01');

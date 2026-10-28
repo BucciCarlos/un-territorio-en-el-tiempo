@@ -16,11 +16,12 @@ const ledgerBefore = readFileSync(defaultPaths(ROOT).ledger);
 afterEach(() => { expect(readFileSync(defaultPaths(ROOT).ledger)).toEqual(ledgerBefore); });
 
 describe('7F-B · identidad y procedencia sin una segunda copia editable de metadatos', () => {
-  it('fija 195 códigos y seis identidades pendientes sobre 256 aliases, sin colisiones', () => {
+  it('conserva 193 códigos y diez identidades pendientes sobre 258 aliases, sin colisiones', () => {
+    // E7-P2B sustituyó dos informes por cuatro referencias públicas; E9-D no inventa códigos para ellas.
     const m = buildBibliography(input());
-    expect(validateIdentities()).toEqual([]); expect(m.entries).toHaveLength(201);
-    expect(m.entries.filter(e => e.code)).toHaveLength(195); expect(m.byAlias.size).toBe(256);
-    expect(m.entries.filter(e => !e.code)).toHaveLength(6); expect(validateBibliography(m)).toEqual([]);
+    expect(validateIdentities()).toEqual([]); expect(m.entries).toHaveLength(203);
+    expect(m.entries.filter(e => e.code)).toHaveLength(193); expect(m.byAlias.size).toBe(258);
+    expect(m.entries.filter(e => !e.code)).toHaveLength(10); expect(validateBibliography(m)).toEqual([]);
   });
   it('reordenar entradas y catálogos no renumera códigos ni mezcla namespaces', () => {
     const d = input(), a = buildBibliography(d), b = buildBibliography({ ...d, sources: [...d.sources].reverse() }, [...identityRegistry].reverse());
@@ -44,7 +45,7 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(e.variants.some(v => v.alias === 'lugares:unesco-1459-tabla')).toBe(true);
     expect(e.variants.find(v => v.alias === 'lugares:unesco-1459-tabla')!.license).not.toEqual(e.variants.find(v => v.alias === 'lugares:unesco-1459-ficha')!.license);
   });
-  it('retiene Morales sin ficha y cinco referencias nominales sin inventar obras', () => {
+  it('conserva las identidades nominales sin inventar obras, con la ficha de Morales recuperada', () => {
     const m = buildBibliography(input());
     for (const alias of ['6D:morales-afro', 'lugares:igareta', 'lugares:doucet', 'lugares:castiglione', 'lugares:levillier-fortuny', 'lugares:autores-margen-dulce']) {
       expect(m.byAlias.get(alias)?.code).toBeNull(); expect(m.byAlias.get(alias)?.issues.length).toBeGreaterThan(0);
@@ -59,12 +60,13 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(ternavasio.variants[0]).toMatchObject({title:'Las princesas de la Independencia',author:'Marcela Ternavasio',date:'2019-07-09',incomplete:false});
     for (const entry of [mujeres,ternavasio]) expect(entry.variants[0]!.license).toMatch(/pendiente|pending/);
   });
-  it('conserva M02 bloqueada e identifica M04/M06 distinguiendo obra de edición digital', () => {
+  it('recupera la ficha de M02 e identifica M04/M06 distinguiendo obra de edición digital', () => {
     const m=buildBibliography(input());
     expect(m.byAlias.get('6C:S06')).toMatchObject({id:'bib:HIS-116',code:'HIS-116'});
     const michieli=m.byAlias.get('6C:S06')!.variants.find(v=>v.alias==='6C:S06')!;
-    expect(michieli.incomplete).toBe(true);
-    expect(real().events.fuentes['6C:S06']).toMatchObject({malformed:true,title:null});
+    expect(michieli).toMatchObject({author:'Teresa Michieli; Revista TEFROS, 12(2), 25–46',incomplete:false});
+    expect(real().events.fuentes['6C:S06'].lectura).toMatch(/no lectura integral/);
+    expect(michieli.license).toMatch(/CC BY-NC-SA 4.0/);
     const agn=m.byAlias.get('6C:S11')!;
     expect(agn.id).toBe('bib:HIS-083'); expect(agn.id).toBe(m.byAlias.get('6D:agn-colonia')!.id);
     expect(agn.variants.find(v=>v.alias==='6C:S11')).toMatchObject({title:'Fondos Documentales del Departamento Documentos Escritos. Período Colonial',author:'Archivo General de la Nación',date:'2011',edition:'1a edición; volumen 1',incomplete:false});
@@ -73,13 +75,19 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(carrizo.edition).toContain('2003'); expect(carrizo.urls).toHaveLength(2);
     expect(carrizo.license).toMatch(/pending/);
   });
-  it('conserva el bloqueo de M11 y las fuentes B/C/D sin sustituir afirmaciones ni unidades', () => {
+  it('resuelve las fichas E9-D y sigue bloqueando fuentes ausentes o desalineadas, sin aprobar unidades', () => {
     const r=real(), i=buildInventory(r), m=buildBibliography(input(r));
-    expect(r.events.fuentes['6D:morales-afro']).toMatchObject({missing:true});
-    expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems.join(' ')).toMatch(/morales-afro/);
-    for(const alias of ['6C:S04','6C:S10','6C:S14','6C:S19','6C:S20','6C:S21','6C:S22','6S:S47']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(true);
-    expect(i.byId.get('event:6C:mendoza-1561')!.problems.join(' ')).toMatch(/6C:S04/);
-    expect(i.units).toHaveLength(298); expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
+    expect(r.events.fuentes['6D:morales-afro']).toMatchObject({author:'Gabriel Morales; INCIHUSA-CONICET',date:'2016-05-27'});
+    expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems).toEqual([]);
+    for(const alias of ['6C:S04','6C:S10','6C:S14']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(false);
+    for(const alias of ['6C:S19','6C:S20','6C:S21','6C:S22','6S:S47']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(true);
+    expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
+    // Negativos en memoria: recuperar la ficha no relaja la compuerta ante un defecto futuro.
+    r.events.fuentes['6D:morales-afro']={title:null,missing:true};
+    r.events.fuentes['6C:S04']={title:null,malformed:true};
+    const bad=buildInventory(r);
+    expect(bad.byId.get('paragraph:ind-09:ind-09-2')!.problems.join(' ')).toMatch(/morales-afro/);
+    expect(bad.byId.get('event:6C:mendoza-1561')!.problems.join(' ')).toMatch(/6C:S04/);
   });
   it('no deduce fecha o autor de años y apellidos presentes en el título', () => {
     const m = buildBibliography({ sources: [{ id:'sin-identidad',title:'Apellido, Ley 1532 (1884)', license:{name:'Sin cotejar'} }] });
@@ -133,13 +141,15 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
 });
 
 describe('7F-B · dependencias 6P y compilación pública aislada', () => {
-  it('conserva 298 unidades (295 + tres componentes de R2-B1 y R2-C/E1), los seis reconocimientos globales y el bloqueo real', () => {
-    const i = buildInventory(real()); expect(i.units).toHaveLength(298);
+  it('conserva las 298 unidades anteriores a E8-I, los seis reconocimientos globales y el bloqueo real', () => {
+    const i = buildInventory(real()); expect(i.units.filter(u=>u.kind!=='epilogue' && u.kind!=='symbolcard')).toHaveLength(298);
     for (const u of i.units.filter(u => u.kind === 'scene')) expect(u.acks.filter(a => a.startsWith('6I:REV-')).length).toBeGreaterThanOrEqual(6);
     const ledger = JSON.parse(ledgerBefore.toString()); expect(ledger.aprobaciones).toEqual([]); expect(evaluate(i,ledger).ok).toBe(false);
   });
   it('las citas de acontecimientos excluidos no se convierten en aprobaciones implícitas de su escena', () => {
-    const r=syntheticReview(defaultPaths(ROOT).data),i=buildInventory(r);
+    const r=syntheticReview(defaultPaths(ROOT).data);
+    r.events.fuentes['6C:S04']={title:null,malformed:true};
+    const i=buildInventory(r);
     expect(i.byId.get('scene:s02')!.problems).toEqual([]);
     expect(i.byId.get('scene:s02')!.bibliography).toEqual([]);
     expect(i.byId.get('event:6C:sancti-spiritu-1527')!.problems.join(' ')).toContain('6C:S04');

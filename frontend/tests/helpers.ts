@@ -33,6 +33,8 @@ export function loadRealData(): AtlasData {
     narrativeAreas: manifest.files.narrativeAreas ? readJSON(manifest.files.narrativeAreas) : undefined,
     narrativeCorrections: manifest.files.narrativeCorrections ? readJSON(manifest.files.narrativeCorrections) : undefined,
     resources: manifest.files.resources ? readJSON(manifest.files.resources) : undefined,
+    epilogue: manifest.files.epilogue ? readJSON(manifest.files.epilogue) : undefined,
+    symbols: manifest.files.symbols ? readJSON(manifest.files.symbols) : undefined,
   };
 }
 

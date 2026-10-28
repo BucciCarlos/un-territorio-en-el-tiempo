@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 import { REQUIRED_SCOPES, buildInventory, defaultPaths, evaluate, loadReview, readLedgerFile } from './lib/publication.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = join(ROOT, 'docs', 'revision');
+const OUT = process.env.REVIEW_OUT ? resolve(process.env.REVIEW_OUT) : join(ROOT, 'docs', 'revision');
 const paths = defaultPaths(ROOT);
 const review = loadReview(paths.data);
 const inv = buildInventory(review);
@@ -137,6 +137,15 @@ const resourceRows = byKind('resource').map((u) => { const r = u.content; return
 const candRows = cand6O.map((c) => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.clase)}</td><td>${esc(c.titulo)}</td><td>${esc(c.licencia_estado)}</td><td>${esc(INCORPORADOS[c.id] ?? WHY_NOT[c.clase])}</td></tr>`).join('\n');
 const componentRows = byKind('component').map((u) => `<tr><td><code>${esc(u.id)}</code></td><td>${esc(u.title)}</td><td>${u.componentFiles.length} archivos</td><td>${esc(u.content.rights)}</td><td>${badge(u)}</td><td>${hash(u)}</td></tr>`).join('\n');
 
+const epilogueCards = byKind('epilogue').map((u) => `<details class="card" id="${esc(u.id)}" open><summary><strong>El recorrido continúa</strong> · epílogo ${badge(u)} · hash ${hash(u)}</summary>
+  <p class="muted">Identificador ${esc(u.content.id)} · fecha ${esc(String(u.content.year))} · sin geometría ni estado territorial · alcances: ${esc(REQUIRED_SCOPES.epilogue.join(' + '))} · reconocimiento requerido: ${esc(u.acks.join(', '))}</p>
+  <h4>${esc(u.content.kicker)} · ${esc(String(u.content.year))}</h4><h3>${esc(u.content.title)}</h3>${u.content.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}${ul(u.problems)}${ul(u.warnings)}</details>`).join('') || '<p class="muted">Sin epílogo.</p>';
+const symbolCards = byKind('symbolcard').map((u) => { const { symbol: sy, asset: a } = u.content; return `<details class="card" id="${esc(u.id)}"><summary><strong>${esc(sy.name)}</strong> ${badge(u)} <span class="muted">${esc(sy.period.label)}</span> · hash ${hash(u)}</summary>
+  <p>${esc(sy.context)}</p>${ul(sy.warnings)}
+  <p class="muted">Se ofrece en: ${sy.placements.map((p) => esc(`${p.sceneId} · ${p.kind === 'event' ? 'acontecimiento ' + p.targetId : 'documento ' + p.targetId} · ${p.date}${p.intent === 'documentary-comparison' ? ' · comparación documental' : ''}`)).join('; ')}</p>
+  ${a ? `<p><strong>Imagen:</strong> ${esc(a.representationLabel)} (${esc(a.representationDate)}). Autoría: ${esc(a.author)}. Licencia: <a href="${esc(a.licenseUrl)}">${esc(a.license)}</a>. <a href="${esc(a.pageUrl)}">Ficha del archivo</a>. Cambios: ${esc(a.changes)} Archivo ${esc(a.file)} · ${a.bytes} bytes · sha256 ${esc(a.sha256.slice(0, 16))}…</p>` : '<p><strong>Sin imagen incorporada:</strong> ' + esc(sy.referenceOnlyReason ?? '') + '</p>'}
+  <p class="muted">Alcances: ${esc(REQUIRED_SCOPES.symbolcard.join(' + '))} · reconocimientos requeridos: ${esc(u.acks.join(', '))} · depende de: ${esc(u.deps.join(', '))}</p>${ul(u.problems)}${ul(u.warnings)}</details>`; }).join('') || '<p class="muted">Sin fichas conectadas.</p>';
+const unconnectedRows = (review.symbols?.symbols ?? []).filter((x) => !(x.placements ?? []).length).map((x) => `<tr><td>${esc(x.id)}</td><td>${esc(x.name)}</td><td>${esc(x.connectionNote ?? '')}${x.assetId && review.symbols.assets.find((a) => a.id === x.assetId)?.restriction ? ' ' + esc(review.symbols.assets.find((a) => a.id === x.assetId).restriction.note) : ''}</td></tr>`).join('');
 const placeRows = byKind('place').map((u) => { const pl = u.content.place; return `<details class="card" id="${esc(u.id)}"><summary><strong>${esc(pl.title)}</strong> ${badge(u)} <span class="muted">${esc(pl.interval.label)}</span></summary>
   <p class="muted">Escenas: ${esc(pl.sceneIds.join(', '))} · hash ${hash(u)} · encuadre: ayuda de navegación (centro ${esc(pl.view?.center.join(', '))}, radio ${pl.view?.radiusDeg}°)</p>
   <h4>Hipótesis</h4>${ul(pl.hypotheses.map((h) => `${h.name} — ${h.kind.replace(/_/g, ' ')}, ${h.status}. ${h.precision}`))}
@@ -211,6 +220,13 @@ ${byKind('event').filter(u => u.content.record.history).map(u => `<details class
 <h2 id="localizaciones">Localizaciones históricas (7B-1: ${byKind('place').length} lugares)</h2>
 <p class="muted">Hipótesis con fuentes, licencias e incertidumbres, y referencias de hoy aparte. Cada lugar se aprueba por separado y exige reconocer sus hipótesis en disputa y lo pendiente.</p>
 ${placeRows || '<p class="muted">Sin localizaciones.</p>'}
+<h2 id="epilogo-simbolos">Epílogo y fichas de símbolos (E8-I)</h2>
+<p class="muted">El texto del epílogo y cada ficha de símbolo son unidades que se aprueban por separado, sobre su versión exacta (hash). Un texto o ficha sin aprobación no existe en la compilación pública: ni como archivo, ni en el manifiesto, ni en el código. Las fichas sin colocación en una escena quedan en el catálogo de investigación y no son aprobables.</p>
+${epilogueCards}
+<h3>Fichas conectadas a una escena</h3>
+${symbolCards}
+<h3>Fichas de investigación sin conexión (no aprobables)</h3>
+<div class="wrap"><table class="t"><tr><th>Id</th><th>Nombre</th><th>Por qué no se conecta</th></tr>${unconnectedRows}</table></div>
 <h2 id="recursos">Recursos cartográficos y derechos</h2>
 <h3>Recursos de 6O incorporados a la vista local</h3>${resourceRows}
 <h3>Los 19 candidatos evaluados por 6O</h3>

@@ -20,7 +20,7 @@ const problems = (r: Review) => buildInventory(r).byId.get('component:censos')!.
 describe('7P-B · dependencias censales efectivas, sin excepciones para archivos verbatim', () => {
   it('el caso real antes omitido se rechaza incluso con reconocimientos y aprobaciones sintéticas completos', () => {
     const r = loadReview(DATA); const { i, l, e } = check(r);
-    expect(i.units).toHaveLength(298);
+    expect(i.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298); // E8-I suma el epílogo y las fichas de símbolos (unidades propias)
     expect(problems(r)).not.toMatch(/informe-fase1-periodos|informe-fase2b-recomendacion/);
     expect(problems(r)).toMatch(/licencia pendiente/);
     expect(e.ok).toBe(false);
@@ -113,7 +113,7 @@ describe('7P-B · las seis decisiones globales de 6I tienen propietario y hash',
     const r = syntheticReview(DATA); const { i, l } = check(r);
     for (const u of i.units.filter((u) => u.kind === 'scene')) for (const id of GLOBALS) expect(u.acks).toContain(`6I:${id}`);
     r.camera.decisiones.find((d: any) => d.id === GLOBALS[0]).hallazgo += ' Cambio de revisión';
-    const changed = buildInventory(r); expect(changed.units).toHaveLength(298);
+    const changed = buildInventory(r); expect(changed.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298);
     expect(evaluate(changed, l).rejected.map((x) => x.id)).toContain('scene:s02');
   });
   it('quitar una decisión o duplicarla bloquea las escenas', () => {
