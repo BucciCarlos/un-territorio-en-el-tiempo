@@ -1,4 +1,5 @@
 import '../styles/mapBase.css';
+import '../styles/mapa-historico.css';
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { select } from 'd3-selection';
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from 'd3-zoom';
@@ -27,6 +28,9 @@ import { focusTransform, resolveFocus, type FrameSpec } from './frames';
 import type { AreasView, Settlement } from './layers';
 import { ProvisionalCard } from './IndigenousInfo';
 import { BLOB_STOPS, renderAreasImage } from './areasRaster';
+import { HistoricalLayers } from '../map/HistoricalLayers';
+import { layoutHistorical } from '../map/historicalLayout';
+import type { CapasHistoricas } from '../domain/territorios';
 
 /** Límites provinciales ACTUALES de referencia (derivados de la base censal de 2010; ver scripts/build-provincial-reference.mjs). */
 export interface ProvinceReference {
@@ -98,6 +102,8 @@ export interface StoryMapProps {
     onCluster: (ids: string[]) => void;
     badges: Array<{ name: string; total: number; withCoordinates: number }> | null;
   };
+  /** E18: capas históricas de la fecha (organizaciones con sede, asentamientos persistentes y vínculos esquemáticos). `null`/ausente: no se dibujan. */
+  historical?: CapasHistoricas | null;
 }
 
 const SEA_LABELS = [
@@ -496,15 +502,33 @@ export function StoryMap(props: StoryMapProps) {
   const ringAt = focus && focus.ring ? at(focus.center) : null;
   const seaOpacity = Math.max(0, Math.min(1, (2.4 - t.k) / 1.2));
   const gratOpacity = Math.max(0.25, Math.min(1, 2.2 / t.k));
-  const malvinasLabelAt =
-    highlightMalvinas && shapes.malvinasBox
-      ? ([t.applyX(shapes.malvinasBox[1][0]) + 16, t.applyY((shapes.malvinasBox[0][1] + shapes.malvinasBox[1][1]) / 2)] as [number, number])
-      : null;
+  /* E17: el rótulo del anillo de enfoque («Puerto Argentino / Stanley · referencia actual») cae por defecto DEBAJO del anillo; cuando no queda lugar libre (pantallas bajas o angostas:
+     chocaba con el texto de la escena) pasa ARRIBA. Su caja se reserva antes que los rótulos de ciudades y el de «Islas Malvinas», para que no se superpongan. */
+  const ringText0 = focus ? { label: focus.label.replace(/ — .*$/, '').replace(/ \(.*\)$/, ''), sub: focus.sub } : null;
+  const mapBottom = height - insets.bottom;
+  // Lugar libre bajo y sobre el anillo (zona de mapa que deja la interfaz). Dos líneas necesitan ~40 px; una sola, ~22 px.
+  const overX = (o: [number, number, number, number]) => !!ringAt && o[0] < ringAt[0] + 90 && o[2] > ringAt[0] - 90;
+  const floor = ringAt ? Math.min(mapBottom + 6, ...obstacles.filter((o) => overX(o) && o[1] > ringAt[1] + 20).map((o) => o[1])) : 0;
+  const ceil = ringAt ? Math.max(insets.top - 6, ...obstacles.filter((o) => overX(o) && o[3] < ringAt[1] - 20).map((o) => o[3])) : 0;
+  const roomBelow = ringAt ? floor - (ringAt[1] + 44) : 0;
+  const roomAbove = ringAt ? ringAt[1] - 44 - ceil : 0;
+  const ringSide: 'below' | 'above' | null = !ringAt ? 'below' : !compact || roomBelow >= 40 ? 'below' : roomAbove >= 40 ? 'above' : roomBelow >= 22 ? 'below' : roomAbove >= 22 ? 'above' : null;
+  // Si solo cabe una línea (pantallas angostas y bajas) se rotula el nombre y se omite la aclaración «referencia actual», que sigue en el texto de la escena.
+  const ringTwoLines = !ringAt || !compact || (ringSide === 'below' ? roomBelow : roomAbove) >= 40;
+  const ringText = ringText0 && ringSide ? { label: ringText0.label, sub: ringTwoLines ? ringText0.sub : '' } : null;
+  const ringBelow = ringSide !== 'above';
+  const ringLabelBox: [number, number, number, number] | null = ringAt && ringText
+    ? (() => {
+        const w = Math.min(width - 8, Math.max(ringText.label.length * 9.6, ringText.sub.length * 7.4) + 12);
+        const h = ringTwoLines ? 40 : 22;
+        return ringBelow ? [ringAt[0] - w / 2, ringAt[1] + 44, ringAt[0] + w / 2, ringAt[1] + 44 + h] : [ringAt[0] - w / 2, ringAt[1] - 44 - h, ringAt[0] + w / 2, ringAt[1] - 44];
+      })()
+    : null;
 
   /* Ciudades de referencia: las de la escena se resuelven primero (tienen prioridad para su rótulo) y se dibujan encima. Cada rótulo prueba cuatro
      posiciones alrededor de su marcador y se omite si todas pisan a otro rótulo o a otro marcador. `boxes` también lo usan los rótulos de la base física. */
   const layout = (() => {
-    const boxes: Array<[number, number, number, number]> = [...obstacles];
+    const boxes: Array<[number, number, number, number]> = [...obstacles, ...(ringLabelBox ? [ringLabelBox] : [])];
     const hit = (b: [number, number, number, number]) => boxes.some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     const inView = (x: number, y: number, m = 10) => x >= insets.left - m && x <= width - insets.right + m && y >= insets.top - m && y <= height - insets.bottom + m;
     const covered = (x: number, y: number) => obstacles.some((o) => x >= o[0] && x <= o[2] && y >= o[1] && y <= o[3]);
@@ -513,6 +537,26 @@ export function StoryMap(props: StoryMapProps) {
       return p && inView(p[0], p[1]) && !covered(p[0], p[1]) ? [{ c, p }] : [];
     });
     placed.forEach(({ p }) => boxes.push([p[0] - 7, p[1] - 7, p[0] + 7, p[1] + 7]));
+    /* E17: el rótulo «Islas Malvinas» prueba varias posiciones alrededor del archipiélago y reserva su caja: ya no pisa marcadores, el rótulo del anillo ni los nombres de ciudades. */
+    let malvinasLabel: { x: number; y: number; anchor: 'start' | 'end' | 'middle' } | null = null;
+    if (highlightMalvinas && shapes.malvinasBox) {
+      const [[bx0, by0], [bx1, by1]] = shapes.malvinasBox;
+      const x0 = t.applyX(bx0), x1 = t.applyX(bx1), y0 = t.applyY(by0), y1 = t.applyY(by1);
+      const midY = (y0 + y1) / 2;
+      const w = 118;
+      const cands: Array<{ x: number; y: number; anchor: 'start' | 'end' | 'middle' }> = [
+        { x: x1 + 16, y: midY, anchor: 'start' },
+        { x: x1 + 16, y: Math.min(y0, midY) - 10, anchor: 'start' },
+        { x: x0 - 16, y: midY, anchor: 'end' },
+        { x: (x0 + x1) / 2, y: Math.min(y0, y1) - 14, anchor: 'middle' },
+        { x: x1 + 16, y: Math.max(y0, y1) + 14, anchor: 'start' },
+        { x: (x0 + x1) / 2, y: Math.max(y0, y1) + 22, anchor: 'middle' },
+      ];
+      const boxOf = (c: (typeof cands)[number]): [number, number, number, number] => c.anchor === 'start' ? [c.x - 2, c.y - 17, c.x + w, c.y + 6] : c.anchor === 'end' ? [c.x - w, c.y - 17, c.x + 2, c.y + 6] : [c.x - w / 2, c.y - 17, c.x + w / 2, c.y + 6];
+      const fits = (c: (typeof cands)[number]) => { const b = boxOf(c); return b[0] >= 2 && b[2] <= width - 2 && !hit(b); };
+      malvinasLabel = cands.find(fits) ?? cands[0]!;
+      boxes.push(boxOf(malvinasLabel));
+    }
     const ordered = [...placed].sort((a, b) => Number(b.c.kind === 'scene') - Number(a.c.kind === 'scene'));
     const labelled = new Map<string, { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }>();
     for (const { c, p } of ordered) {
@@ -529,7 +573,7 @@ export function StoryMap(props: StoryMapProps) {
       boxes.push(ok.box);
       labelled.set(c.pointId, { dx: ok.dx, dy: ok.dy, anchor: ok.anchor });
     }
-    return { placed, labelled, boxes };
+    return { placed, labelled, boxes, malvinasLabel };
   })();
 
   /* Localizaciones (7B-1): referencias de hoy, fichas de región y rótulo del cauce actual, sin pisar controles, ciudades ni rótulos. */
@@ -554,6 +598,17 @@ export function StoryMap(props: StoryMapProps) {
     view: { left: insets.left, top: insets.top, right: width - insets.right, bottom: height - insets.bottom },
     compact,
   });
+  /* E18 · capas 2, 3 y 5: después de las ciudades de la escena, las localizaciones y los lugares indígenas (que tienen prioridad de rótulo); sus
+     marcadores se dibujan debajo de los de la escena. Con un corte censal, sin rótulos (las unidades y sus nombres ya ocupan el mapa). */
+  const histLayout = props.historical ? layoutHistorical({
+    capas: props.historical,
+    at,
+    boxes: [...(siteShown?.boxes ?? placeShown?.boxes ?? layout.boxes), ...attrLabels.map((l) => labelRect(l, compact ? COMPACT_LABEL.charW : 4.2))],
+    obstacles,
+    view: { left: insets.left, top: insets.top, right: width - insets.right, bottom: height - insets.bottom },
+    compact,
+    quiet: !!census,
+  }) : null;
   const badgeItems = !sites?.badges || !provinces || census || t.k >= 5 ? [] : provinces.labels.flatMap((l) => {
     const agg = sites.badges!.find((b) => normName(b.name) === normName(l.name));
     const pt = agg ? at(l.at) : null;
@@ -572,7 +627,7 @@ export function StoryMap(props: StoryMapProps) {
     const w = l.text.length * 10 + 12;
     const box: [number, number, number, number] = l.rot === 0 ? [x - w / 2, y - 12, x + w / 2, y + 8] : [x - 12, y - w / 2, x + 8, y + w / 2];
     if (x < insets.left + 12 || x > width - insets.right - 12 || y < insets.top + 12 || y > height - insets.bottom - 12) return [];
-    if (areasOn || (placeShown?.boxes ?? layout.boxes).some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
+    if (areasOn || (histLayout?.boxes ?? placeShown?.boxes ?? layout.boxes).some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) return [];
     if (ringAt && Math.hypot(ringAt[0] - x, ringAt[1] - y) < 120) return [];
     return [{ ...l, x, y }];
   });
@@ -632,6 +687,10 @@ export function StoryMap(props: StoryMapProps) {
             {/* Capa de REFERENCIA: el contorno contemporáneo aproximado (base 2010 fundida). No es ninguna frontera de época. */}
             <g className="sx-ref" data-testid="story-reference" data-layer-role="contemporary_reference" data-attribution={attr ? 'true' : undefined} data-tone={refTone} data-emphasis={emphasizeReference ? 'theme' : showProvinces ? 'requested' : 'none'}>
               {/* El resplandor es decorativo y el trazo ancho es lo más caro de pintar: solo se dibuja en la vista general. */}
+              {/* E18 · capa 1: silueta del territorio argentino actual, siempre (desde la primera escena), independiente del interruptor de límites
+                  actuales y de los estados históricos. Solo tinte, sin trazo: no dibuja ninguna línea de frontera. Costa y ríos quedan encima. */}
+              {!emphasizeReference && shapes.land && <path d={shapes.land} className="sx-silueta" data-ref="silhouette" data-testid="ref-silhouette" data-role="geographic_reference" />}
+              {!emphasizeReference && shapes.island && <path d={shapes.island} className="sx-silueta sx-silueta--island" data-ref="silhouette-island" />}
               {emphasizeReference && t.k < 2.5 && <path d={shapes.land + shapes.island} className="sx-ref__halo" vectorEffect="non-scaling-stroke" data-ref="halo" />}
               <path d={shapes.land} className="sx-ref__land" vectorEffect="non-scaling-stroke" data-ref="land" />
               <path d={shapes.island} className="sx-ref__land sx-ref__land--island" vectorEffect="non-scaling-stroke" data-ref="island" />
@@ -717,6 +776,8 @@ export function StoryMap(props: StoryMapProps) {
             })}
           </g>
 
+          {histLayout && <HistoricalLayers layout={histLayout} />}
+
           {settlements.length > 0 && (
             <g className="sx-settlements" data-testid="story-settlements" aria-hidden="true">
               {[...layout.placed].sort((a, b) => Number(a.c.kind === 'scene') - Number(b.c.kind === 'scene')).map(({ c, p }) => {
@@ -747,8 +808,8 @@ export function StoryMap(props: StoryMapProps) {
             <SitesLayer singles={siteShown?.singles ?? []} clusters={siteShown?.clusters ?? []} selectedId={sites.selectedId} onSelect={sites.onSelect} onCluster={sites.onCluster} badges={badgeItems} />
           )}
 
-          {malvinasLabelAt && (
-            <text className="sx-malvinas-label" x={malvinasLabelAt[0]} y={malvinasLabelAt[1]} aria-hidden="true">Islas Malvinas</text>
+          {layout.malvinasLabel && (
+            <text className="sx-malvinas-label" x={layout.malvinasLabel.x} y={layout.malvinasLabel.y} textAnchor={layout.malvinasLabel.anchor} aria-hidden="true">Islas Malvinas</text>
           )}
 
           {/* Anillo de enfoque: tamaño fijo en pantalla. NO es un marcador de sitio ni un área: indica hacia dónde mira la cámara. */}
@@ -756,8 +817,8 @@ export function StoryMap(props: StoryMapProps) {
             <g className="sx-ring" transform={`translate(${ringAt[0]} ${ringAt[1]})`} data-testid="story-ring" aria-hidden="true">
               <circle r={38} className="sx-ring__pulse" />
               <circle r={38} className="sx-ring__line" />
-              <text x={0} y={62} textAnchor="middle" className="sx-ring__label">{focus.label.replace(/ — .*$/, '').replace(/ \(.*\)$/, '')}</text>
-              <text x={0} y={78} textAnchor="middle" className="sx-ring__sub">{focus.sub}</text>
+              {ringText && <text x={0} y={ringBelow ? 62 : ringTwoLines ? -66 : -48} textAnchor="middle" className="sx-ring__label" data-testid="ring-label" data-side={ringBelow ? 'below' : 'above'}>{ringText.label}</text>}
+              {ringText && ringText.sub && <text x={0} y={ringBelow ? 78 : -48} textAnchor="middle" className="sx-ring__sub">{ringText.sub}</text>}
             </g>
           )}
         </svg>

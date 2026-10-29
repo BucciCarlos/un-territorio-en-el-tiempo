@@ -170,14 +170,17 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
   });
 
   it('un acontecimiento con una ficha de fuente ausente o desalineada no es aprobable hasta que se resuelva', () => {
-    // E9-D corrigió la ficha 6C:S04 (antes desalineada); el caso vigente es la ficha ausente 6S:S47.
-    const u = inv.byId.get('event:5D:pacto-flores-1859')!;
-    expect(u.problems.join(' ')).toMatch(/ausente o desalineada: 6S:S47/);
-    const bad = inv.units.filter((x) => x.kind === 'event' && x.problems.length);
-    expect(bad.length).toBeGreaterThanOrEqual(6);
-    const ev = evaluate(inv, ledgerOf(['component:censos', 'scene:s02', 'event:5D:pacto-flores-1859']));
+    // E15-I resolvió las fuentes ausentes (6S:S47 y los informes internos): ningún acontecimiento real queda con problemas de ficha.
+    expect(inv.units.filter((x) => x.kind === 'event' && x.problems.length)).toHaveLength(0);
+    // El defecto se reintroduce de forma sintética: una ficha ausente sigue bloqueando la aprobación de su unidad.
+    const synth = loadReview(paths.data);
+    synth.events.events['5D:pacto-flores-1859'].sources.push({ ref: '6S:S47', locators: [], lectura: null });
+    const invS = buildInventory(synth);
+    const u = invS.byId.get('event:5D:pacto-flores-1859')!;
+    expect(u.problems.join(' ')).toMatch(/sin ficha en el catálogo: 6S:S47/);
+    const ev = evaluate(invS, ledgerOf(['component:censos', 'scene:s02', 'event:5D:pacto-flores-1859'], {}, invS));
     expect(ev.approved.has('event:5D:pacto-flores-1859')).toBe(false);
-    expect(ev.rejected.find((r) => r.id === 'event:5D:pacto-flores-1859')!.reason).toMatch(/problema pendiente.*ausente o desalineada/);
+    expect(ev.rejected.find((r) => r.id === 'event:5D:pacto-flores-1859')!.reason).toMatch(/problema pendiente.*sin ficha en el catálogo/);
   });
 
   it('las 36 decisiones de 6I que bloquean la publicación obligan a un reconocimiento expreso al aprobar la escena', () => {

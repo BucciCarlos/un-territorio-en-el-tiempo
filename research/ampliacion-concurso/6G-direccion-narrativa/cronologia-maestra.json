@@ -367,8 +367,9 @@
           "sourceIds": [
             "S08",
             "S18",
-            "S21",
-            "S22"
+            "S11",
+            "rc-virreinato-1776",
+            "comadran-ruiz"
           ],
           "tier": "secondary"
         },
@@ -450,7 +451,10 @@
           "id": "h04-mayo",
           "sourceIds": [
             "mayo-miembros",
-            "agn-nacional"
+            "agn-nacional",
+            "acta-25-mayo-1810",
+            "circular-27-mayo-1810",
+            "mhn-catalogo"
           ],
           "tier": "secondary"
         },
@@ -458,10 +462,7 @@
           "package": "6C",
           "id": "mayo-1810-threshold",
           "sourceIds": [
-            "S08",
-            "S19",
-            "S20",
-            "S21"
+            "S08"
           ],
           "tier": "secondary"
         }
@@ -831,8 +832,7 @@
           "package": "6D",
           "id": "h28-dos-organizaciones",
           "sourceIds": [
-            "agn-ba",
-            "5c-constitucion"
+            "agn-ba"
           ],
           "tier": "secondary"
         },
@@ -947,7 +947,7 @@
       "chapterId": "cap-5",
       "periodId": "gp-5",
       "tier": "central",
-      "title": "Fronteras en construcción, pueblos desplazados",
+      "title": "La expansión del Estado sobre el sur y el Chaco",
       "date": {
         "display": "1867–1881; normas, guerras y desposesión",
         "precision": "interval"
@@ -969,7 +969,9 @@
           "id": "h32-conquista",
           "sourceIds": [
             "pehuenches-conicet",
-            "5c-calfucura"
+            "vezub-dejong-2019",
+            "ley-947-1878",
+            "navarro-floria-2002"
           ],
           "tier": "central"
         },
@@ -984,13 +986,13 @@
       ],
       "comprehension": "La expansión estatal afectó pueblos indígenas y coexistió con disputas y procesos distintos; financiar una línea no prueba ocupación ni una frontera única.",
       "map": {
-        "evidence": "GeoJSON 6D vacío. Sin rutas de campaña ni polígono de ocupación. La Ley 947 conserva diferencia de fecha 4/5 de octubre.",
+        "evidence": "La escena consulta un estado político-administrativo representativo de 1878. Si existe una geometría aplicable, se utiliza una reconstrucción censal retrospectiva como referencia condicionada, no como frontera política acreditada de 1878 ni como prueba de control efectivo. No se representan rutas de campaña ni polígonos de ocupación. La Ley 1.532 y los procesos posteriores se explican en el texto sin adelantar su cartografía a 1878.",
         "precision": "ríos/regiones nombrados en norma; sin línea exacta",
         "camera": "Aproximación a regiones nombradas sin flechas de avance. Priorizar documentos y pluralidad de voces."
       },
       "copy": {
-        "lead": "En el siglo XIX el Estado extendió su jurisdicción mediante leyes, conflictos y desposesiones.",
-        "expand": "La narrativa de campañas y sus consecuencias queda condicionada a verificación historiográfica y consulta indígena. No usar ‘desierto’ como descripción neutral."
+        "lead": "Entre 1867 y 1881, las leyes de avance de la frontera y las primeras ofensivas militares sobre la Pampa y el norte de la Patagonia comenzaron a desarticular la autonomía territorial indígena. Las campañas posteriores hasta 1885, la creación de los Territorios Nacionales en 1884 y las campañas del Gran Chaco hasta 1911 se explican como consecuencias posteriores, sin adelantar su cartografía a 1878; los pueblos originarios sostuvieron su continuidad histórica.",
+        "expand": "El foco temporal de la escena es 1867–1881 y su mapa consulta el estado político-administrativo de 1878. Entre 1878 y 1885, las campañas militares del Estado sobre la Pampa y la Patagonia —con fases y mandos distintos, denominadas en el discurso estatal «Conquista del Desierto» y conceptualizadas en la memoria mapuche como Awkan— quebraron la autonomía territorial de las sociedades mapuche, ranquel, pehuenche y tehuelche, que mantenían redes diplomáticas, comerciales y epistolares propias. Los procesos siguientes son posteriores a ese foco y no se cartografían en 1878. En el Gran Chaco, el avance estatal siguió otro ritmo temporal: frente a la resistencia qom, pilagá, wichí y mocoví, las campañas militares de ocupación efectiva se extendieron desde la expedición de Benjamín Victorica en 1884 hasta las operaciones de 1911. Mientras el Congreso legitimó el avance bajo la figura de la ocupación de la frontera sur (Ley 215 de 1867 y Ley 947 de 1878, cuyo artículo 8º dispuso la mensura progresiva en lotes de diez mil hectáreas a medida que avanzara la frontera), para los pueblos indígenas el proceso implicó guerra, desposesión territorial, captura de familias y traslados forzados hacia cuarteles, prisiones, obrajes e ingenios. La Ley 1.532 de 1884 dividió esos espacios en nueve gobernaciones dependientes del Poder Ejecutivo Nacional, pero ni la subordinación militar ni la posterior invisibilización censal extinguieron a los pueblos indígenas, cuya preexistencia étnica y cultural y continuidad comunitaria fueron reconocidas en la reforma constitucional de 1994."
       },
       "rights": "6D cita fuentes académicas e informes previos; derechos y uso de testimonios no despejados. Revisión indígena indispensable.",
       "review": {
@@ -1476,6 +1478,21 @@
           "package": "6E",
           "id": "p1982",
           "sourceIds": [
+            "NAM"
+          ],
+          "tier": "secondary"
+        },
+        {
+          "package": "6E",
+          "id": "p1983",
+          "sourceIds": [
+            "alonso-2018",
+            "fontana-1986",
+            "rodriguez-2024",
+            "ley-22847-1983",
+            "ley-22972-1983",
+            "dine-elecciones-1983",
+            "cn-disp-transitoria-1-1994",
             "NAM"
           ],
           "tier": "secondary"

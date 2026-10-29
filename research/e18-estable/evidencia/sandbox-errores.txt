@@ -1,0 +1,134 @@
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/fase6qc.test.tsx [ tests/fase6qc.test.tsx ]
+Error: spawnSync /usr/bin/node EPERM
+ ❯ tests/fase6qc.test.tsx:10:31
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/editorial.test.ts > paquete editorial provisional (Fase 5D) > el paquete publicado coincide con lo que generaría la Fase 4C (scripts/build-editorial.mjs --check)
+Error: spawnSync node EPERM
+ ❯ tests/editorial.test.ts:81:17
+     79|
+     80|   it('el paquete publicado coincide con lo que generaría la Fase 4C (s…
+     81|     const out = execFileSync('node', ['scripts/build-editorial.mjs', '…
+       |                 ^
+     82|     expect(out).toMatch(/coincide con 4C/);
+     83|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  tests/estados-tiempos.test.ts > documento real > «--check» del script termina bien y no escribe
+Error: spawnSync node EPERM
+ ❯ tests/estados-tiempos.test.ts:55:17
+     53|   it('«--check» del script termina bien y no escribe', () => {
+     54|     const antes = sha('public/data/estados/tiempos.json');
+     55|     const out = execFileSync('node', ['scripts/build-estados-tiempos.m…
+       |                 ^
+     56|     expect(out).toMatch(/válidas y coinciden/);
+     57|     expect(sha('public/data/estados/tiempos.json')).toBe(antes);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  tests/fase6h.test.tsx > estructura narrativa 6G integrada (propuesta en revisión) > el paquete publicado coincide con lo que generaría 6G, y los límites provinciales con la base de 2010
+Error: spawnSync node EPERM
+ ❯ tests/fase6h.test.tsx:118:12
+    116|
+    117|   it('el paquete publicado coincide con lo que generaría 6G, y los lím…
+    118|     expect(execFileSync('node', ['scripts/build-narrative.mjs', '--che…
+       |            ^
+    119|     expect(execFileSync('node', ['scripts/build-provincial-reference.m…
+    120|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  tests/fase6j.test.tsx > acontecimientos 6C–6F integrados (candidatos en revisión) > coincide con lo que generan las investigaciones y nada está aprobado ni es publicable
+Error: spawnSync node EPERM
+ ❯ tests/fase6j.test.tsx:64:12
+     62| describe('acontecimientos 6C–6F integrados (candidatos en revisión)', …
+     63|   it('coincide con lo que generan las investigaciones y nada está apro…
+     64|     expect(execFileSync('node', ['scripts/build-events.mjs', '--check'…
+       |            ^
+     65|     expect(evp.publicable).toBe(false);
+     66|     expect(evp.publicationApproved).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  tests/fase6m.test.tsx > correcciones de 6L integradas en textos y chips (nada aprobado) > coincide con 6L: 25 escenas con propuesta completa, 4 pendientes (s01, s05, s15, s18) y s13 excluida
+Error: spawnSync node EPERM
+ ❯ tests/fase6m.test.tsx:392:12
+    390| describe('correcciones de 6L integradas en textos y chips (nada aproba…
+    391|   it('coincide con 6L: 25 escenas con propuesta completa, 4 pendientes…
+    392|     expect(execFileSync('node', ['scripts/build-corrections.mjs', '--c…
+       |            ^
+    393|     expect(cor.publicable).toBe(false);
+    394|     expect(cor.publicationApproved).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  tests/fase7pb.test.ts > 7P-B · Vite público e inspector reales en copia temporal sintética; adulteraciones bloqueadas y ledger real intacto
+AssertionError: expected '' to match /hash distinto|research/
+
+- Expected:
+/hash distinto|research/
+
++ Received:
+""
+
+ ❯ tests/fase7pb.test.ts:152:132
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  tests/publicacion.test.tsx > registro real de aprobaciones del autor: vacío → la compilación pública se BLOQUEA > «publish check» sale con código 1 e imprime el bloqueo; «publish build» no escribe NADA y borra cualquier resultado previo
+AssertionError: expected '' to match /BLOQUEADA/
+
+- Expected:
+/BLOQUEADA/
+
++ Received:
+""
+
+ ❯ tests/publicacion.test.tsx:94:22
+     92|     const r = spawnSync(process.execPath, ['scripts/publish.mjs', 'che…
+     93|     expect(r.status).toBe(1);
+     94|     expect(r.stdout).toMatch(/BLOQUEADA/);
+       |                      ^
+     95|     expect(r.stdout).toMatch(/nunca aprueba por su cuenta/i);
+     96|     const tmp = mkdtempSync(join(tmpdir(), 'pub-'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  tests/publicacion.test.tsx > registro real de aprobaciones del autor: vacío → la compilación pública se BLOQUEA > «vite build --mode public» a mano falla a propósito: no copia public/ (el contenido de revisión) como si fuera público
+AssertionError: expected '' to match /npm run build:public/
+
+- Expected:
+/npm run build:public/
+
++ Received:
+""
+
+ ❯ tests/publicacion.test.tsx:118:38
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  tests/publicacion.test.tsx > separación revisión / pública en el código > el CLI de revisión (inventario de unidades) imprime el hash exacto que el autor debe usar
+Error: spawnSync /usr/bin/node EPERM
+ ❯ tests/publicacion.test.tsx:719:17
+    717|
+    718|   it('el CLI de revisión (inventario de unidades) imprime el hash exac…
+    719|     const out = execFileSync(process.execPath, ['scripts/review-report…
+       |                 ^
+    720|     expect(out).toContain(inv.byId.get('scene:s02')!.sha256);
+    721|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+ Test Files  8 failed | 57 passed (65)
+      Tests  9 failed | 1675 passed (1684)
+   Start at  12:56:01
+   Duration  174.10s (transform 2.82s, setup 6.02s, collect 29.21s, tests 590.06s, environment 38.94s, prepare 5.68s)

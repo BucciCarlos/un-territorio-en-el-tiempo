@@ -76,7 +76,7 @@ describe('acontecimientos 6C–6F integrados (candidatos en revisión)', () => {
     const c = evp.counts as any;
     expect(c.fromPackage).toEqual({ '5D':10, '5H':2, '6C':16, '6D':22, '6E':51, '6F':5, '6R':11, '6S':27 });
     expect(c.battleExpansions).toBe(7);
-    expect(c.malvinasAgregados).toBe(10);
+    expect(c.malvinasAgregados).toBe(9); // E17 (E16-D4): p1983 se asocia expresamente a s20 y deja de agregarse por fecha a malvinas-08
     expect(Object.keys(evp.events).filter((k) => k.startsWith('6E:'))).toHaveLength(51); // Malvinas completa: las 10 subescenas con más contenido
     expect(Object.keys(evp.events).filter((k) => k.startsWith('6D:')).length).toBeLessThan(48); // 6D no se vuelca entero
     expect(scene('malvinas-07').events.length).toBeGreaterThanOrEqual(10);
@@ -306,7 +306,8 @@ describe('acontecimientos en la escena: cámara, síntesis, contexto y fuentes b
     await user.click(screen.getByTestId('open-context'));
     await user.click(screen.getByRole('tab', { name: 'Fuentes' }));
     const list = await screen.findByTestId('scene-sources');
-    expect(list.querySelectorAll('[data-source-ref]').length).toBe(3);
+    // E18-H (E16-D2): Mendoza 1561 suma la descripción archivística (PARES) y la página educativa que la enlaza: 3 + 2.
+    expect(list.querySelectorAll('[data-source-ref]').length).toBe(5);
     expect(list.textContent).toMatch(/Lectura:/);
   });
 

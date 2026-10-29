@@ -11,6 +11,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
 import { reviewMarkerText } from './lib/review-markers.mjs';
+import { OTHER_FILENAME_TERMS, OTHER_TERMS, hasAnida, hasRestricted } from './lib/restricted-terms.mjs';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (!existsSync(DIST)) {
@@ -42,6 +43,8 @@ const ALLOWED_DATA = new Set([
   // E1–E4: archivos territoriales presentes en la vista de revisión. Su publicación
   // sigue dependiendo de las unidades y verificaciones de publication.mjs.
   'data/estados/estados.json', 'data/estados/tiempos.json', 'data/jurisdicciones/matriz-estatus.json',
+  // E18: capa histórica de revisión; su exclusión pública sigue en publication.mjs.
+  'data/territorios/historicos.json',
   ...[1869, 1895, 1947, 1960, 1991].map((y) => `data/geo/jurisdicciones/${y}.json`),
   // E8-I: texto del epílogo (propuesta en revisión) y catálogo de fichas de símbolos con sus cuatro imágenes de investigación (derechos por archivo)
   'data/epilogo/epilogo.json', 'data/simbolos/catalogo.json',
@@ -55,19 +58,19 @@ for (const f of files) {
     bad(`archivo inesperado fuera de data/: ${f}`);
   }
   if (/\.(shp|dbf|prj|shx|sbn|sbx|cpg|zip|xlsx?|csv|map|py|sh|ipynb|kml|gpkg)$/i.test(f)) bad(`extensión no publicable: ${f}`);
-  if (/ipums|indec|anida|original|derived|provenance|node_modules|fixtures|synthetic|\.venv/i.test(f)) bad(`nombre de archivo sospechoso: ${f}`);
+  if (OTHER_FILENAME_TERMS.test(f) || hasAnida(f)) bad(`nombre de archivo sospechoso: ${f}`);
 }
 for (const y of YEARS) if (!files.includes(`data/geo/censos/${y}.geojson`)) bad(`falta el corte ${y}`);
 
 // Marcadores de material restringido en los DATOS (SYNC.json enumera lo excluido y se omite).
 for (const f of files.filter((x) => /^data\/.*\.(json|geojson)$/.test(x) && x !== 'data/census/SYNC.json' && x !== 'data/editorial/sources.json')) {
   const txt = reviewMarkerText(f.slice(5), readFileSync(join(DIST, f), 'utf8'));
-  if (/anida|nc-nd|by-nc|ipums|departamentos_2022|indec_2022|"synthetic"/i.test(txt)) bad(`marcador de material restringido en ${f}`);
+  if (hasRestricted(txt, OTHER_TERMS.distContenido)) bad(`marcador de material restringido en ${f}`);
 }
 // Fuentes bibliográficas editoriales: se citan, no se reproducen. Una licencia NC declarada exige la condición «solo se cita».
 if (files.includes('data/editorial/sources.json')) {
   for (const src of JSON.parse(readFileSync(join(DIST, 'data/editorial/sources.json'), 'utf8'))) {
-    if (/anida|nc-nd|ipums|departamentos_2022|indec_2022/i.test(JSON.stringify(src))) bad(`fuente editorial con marcador restringido: ${src.id}`);
+    if (hasRestricted(JSON.stringify(src), OTHER_TERMS.fuentesEditoriales)) bad(`fuente editorial con marcador restringido: ${src.id}`);
     if (src.license?.status === 'restricted') bad(`fuente editorial con licencia restringida: ${src.id}`);
     if (/by-nc/i.test(src.license?.name ?? '') && !/solo se cita/i.test((src.license.conditions ?? []).join(' '))) bad(`fuente editorial NC sin la condición «solo se cita»: ${src.id}`);
   }

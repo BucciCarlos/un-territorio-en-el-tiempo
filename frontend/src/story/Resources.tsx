@@ -69,7 +69,7 @@ function ResourceCard({ r, dataBase }: { r: HistoricalResource; dataBase: string
     <article className="resource" data-testid={`resource-${r.id}`} data-resource-id={r.id}>
       <p className="eyebrow">{r.tipo === 'facsimil' ? 'Documento de época' : 'Evidencia arqueológica'} · {r.fecha}</p>
       <h3 className="resource__title">{r.titulo}</h3>
-      {review && (
+      {__BUILD_MODE__ !== 'public' && review && (
         <p className="story-badges">
           <span className="badge badge--warn">Recurso de 6O · clase {r.clase6O} de investigación</span>{' '}
           <span className="badge badge--warn">En revisión local · no aprobado</span>
@@ -92,7 +92,7 @@ function ResourceCard({ r, dataBase }: { r: HistoricalResource; dataBase: string
         {r.derechos.escaneo && <p className="notes__line"><strong>Escaneo:</strong> {r.derechos.escaneo}.</p>}
         <p className="notes__line"><strong>Atribución sugerida:</strong> {r.derechos.sugerencia}</p>
         <p className="notes__line"><strong>Alcance:</strong> {r.derechos.alcance}</p>
-        {review && <p className="notes__line">Revisión pendiente: {(r.revisionPendiente ?? []).join(', ')}. Publicación no aprobada.</p>}
+        {__BUILD_MODE__ !== 'public' && review && <p className="notes__line">Revisión pendiente: {(r.revisionPendiente ?? []).join(', ')}. Publicación no aprobada.</p>}
         {r.archivo && <p className="notes__line">SHA-256 del archivo: <code>{r.archivo.sha256}</code></p>}
       </footer>
     </article>

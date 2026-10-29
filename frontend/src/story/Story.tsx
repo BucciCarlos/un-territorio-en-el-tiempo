@@ -12,7 +12,7 @@ import type { CensusMapView } from '../map/CensusLayer';
 import { censusUnitRows } from '../state/selectors';
 import { censusByLayer } from '../state/selectors';
 import { useLayerGeometries, useMediaQuery, useReducedMotion } from '../state/hooks';
-import { buildScenes, resolveSceneId } from './scenes';
+import { buildScenes, labelSequence, resolveSceneId } from './scenes';
 import type { FrameSpec } from './frames';
 import { StoryMap, type ProvinceReference } from './StoryMap';
 import { Hud } from './Hud';
@@ -30,6 +30,7 @@ import type { SiteMarker } from './sitesLayout';
 import { championsFrom } from './champions';
 import { BuildKindContext } from './buildMode';
 import { BibliographyProvider, BibliographyAccess } from '../bibliography/Bibliography';
+import { SobreEsteAtlasButton } from './SobreEsteAtlas';
 import type { Insets } from './camera';
 import { validateGeoBase, type GeoBase } from '../domain/geoBase';
 import { placeForScene, placeGlyphs, placeTags } from '../domain/places';
@@ -44,8 +45,14 @@ import { applicableDrawings } from '../temporal/territory';
 import { DocRefControl } from './DocRefControl';
 import { EstadoLegendRows, estadoHudTexto } from './EstadoTerritorial';
 import { currentLinesNotDrawn } from '../map/attributionPaths';
+import { TERRITORIOS_FILE, useTerritorios } from './mapa/useTerritorios';
+import { contextoDeEscena, rangoDeSeleccion } from './mapa/contexto';
+import { LeyendaHistorica } from './mapa/LeyendaHistorica';
+import { capasEnFecha } from '../domain/territorios';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
+/** E17: móvil apaisado o ventana muy baja: el texto pasa a una columna a la izquierda y el mapa queda a su derecha (en vez de apilarse y dejar un mapa de pocos píxeles). */
+export const SIDE_QUERY = '(max-height: 480px) and (min-width: 560px)';
 const PROVINCES_FILE = 'geo/referencia/limites-provinciales-actuales.json';
 const GEOBASE_FILE = 'geo/base/base-fisica-sudamerica.json';
 
@@ -108,8 +115,11 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const narrative = data.narrative;
   const reduced = useReducedMotion();
   const wide = useMediaQuery(WIDE_QUERY);
-  const scenes = useMemo(() => ed && narrative ? buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places) : [], [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places]);
-  const entries = useMemo(() => buildUnifiedTimeline(scenes, data), [scenes, data]);
+  const side = useMediaQuery(SIDE_QUERY) && !wide;
+  const baseScenes = useMemo(() => ed && narrative ? buildScenes(ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places) : [], [ed, narrative, data.narrativeGeo, data.narrativeEvents, data.narrativeCorrections, data.resources, data.places]);
+  const entries = useMemo(() => buildUnifiedTimeline(baseScenes, data), [baseScenes, data]);
+  // E17: «Escena k de T» sigue el orden cronológico real del recorrido y cuenta solo las escenas de cada modalidad (las de los seis capítulos; Malvinas es un hilo aparte).
+  const scenes = useMemo(() => labelSequence(baseScenes, entries.flatMap((e) => (e.kind === 'scene' ? [e.sceneId] : []))), [baseScenes, entries]);
   const total = entries.length;
   const [temporal, dispatch] = useReducer(temporalReducer, undefined, () => {
     const base = initialTemporalState();
@@ -170,6 +180,10 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const cover = !selection;
   const drawerScene = scene ?? scenes[0]!;
   const malvinasSteps = scenes.filter((s) => s.kind === 'nested' && s.chapterId === 'cap-7');
+  // E17: los contadores salen del conjunto EFECTIVO de escenas de esta modalidad (la compilación pública solo trae las aprobadas), no de los totales del paquete.
+  const mainScenes = useMemo(() => scenes.filter((s) => s.chapterId !== 'cap-7').length, [scenes]);
+  const chapterTotal = useMemo(() => new Set(scenes.filter((s) => s.chapterId !== 'cap-7').map((s) => s.chapterId)).size, [scenes]);
+  const malvinasEntryId = scenes.find((s) => s.chapterId === 'cap-7')?.id ?? null;
   const threadIndex = malvinasSteps.findIndex((s) => s.id === scene?.id);
   // Vista local de revisión (contenido provisional con sus rótulos) o compilación pública (solo lo aprobado, sin la maquinaria de revisión)
   const buildKind = data.manifest.build ?? 'review';
@@ -301,6 +315,22 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   /* El interruptor AGREGA los límites actuales que no caen sobre una línea histórica ya dibujada; nunca sustituye la atribución ni dibuja dos veces el mismo trazo. */
   const currentExtra = useMemo(() => (attribution && provinces && showProvinces ? currentLinesNotDrawn(provinces.lines, attribution.arcos) : null), [attribution, provinces, showProvinces]);
 
+  /* E18 · capas históricas del mapa (organizaciones con sede, asentamientos persistentes, vínculos esquemáticos). Dependen SOLO de la selección
+     (fecha y escena): avanzar, retroceder, saltar o volver de un corte censal da el mismo mapa. En la vista de revisión se pide siempre; en la
+     compilación pública solo si el manifiesto lo declara (hoy no pertenece a ningún componente aprobable, de modo que no viaja). */
+  const territoriosFile = ((data.manifest.files as Record<string, unknown>).territorios as string | undefined) ?? (__BUILD_MODE__ !== 'public' && review ? TERRITORIOS_FILE : null);
+  const territorios = useTerritorios(dataBase, fetchImpl, territoriosFile);
+  const rangoMapa = useMemo(() => rangoDeSeleccion(selection, entries), [selection, entries]);
+  const sceneCityPoints = useMemo(() => settlements.filter((c) => c.kind === 'scene').map((c) => c.pointId), [settlements]);
+  const historical = useMemo(() => {
+    if (!territorios || champMode) return null;
+    const lugares = !censusEntry && scene && data.places ? data.places.places.filter((p) => p.sceneIds.includes(scene.id)).map((p) => p.id) : [];
+    return capasEnFecha(territorios, rangoMapa, contextoDeEscena(censusEntry || epilogue ? null : scene, focusKey, { lugaresEnEscena: lugares, puntosDeAcontecimiento: sceneCityPoints, atribucion: !!attribution }));
+  }, [territorios, champMode, censusEntry, epilogue, scene, focusKey, data.places, rangoMapa, sceneCityPoints, attribution]);
+  // Con las capas históricas, la persistencia de las ciudades la decide su vigencia (fundación, traslado, abandono); la escena solo agrega sus
+  // acontecimientos (capa 4, encima). Sin ellas (p. ej. compilación pública sin ese componente) se conserva el comportamiento anterior.
+  const mapSettlements = territorios ? settlements.filter((c) => c.kind === 'scene') : settlements;
+
   /* ── Navegación ── */
   const goTo = useCallback((i: number) => navigate(i < 0 ? null : entries[Math.min(total - 1, i)] ?? null), [entries, total, navigate]);
   const goId = useCallback((id: string) => {
@@ -350,7 +380,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   }, [entries, scenes, navigate]);
   useEffect(() => {
     document.title = selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
-    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : epilogue ? `Epílogo. ${epilogue.anchor.label}. ${epilogue.title}.` : scene ? `${scene.position}. ${scene.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${scene.chapterOrder} de ${scene.chapterCount}`}. ${scene.dateLine}. ${scene.title}.${review ? ' Propuesta en revisión.' : ''}` : '');
+    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : epilogue ? `Epílogo. ${epilogue.anchor.label}. ${epilogue.title}.` : scene ? `${scene.position}. ${scene.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${scene.chapterOrder} de ${scene.chapterCount}`}. ${scene.dateLine}. ${scene.title}.${__BUILD_MODE__ !== 'public' && review ? ' Propuesta en revisión.' : ''}` : '');
   }, [selection, scene, selectedCut, epilogue, review]);
   useEffect(() => { setFichaKey(null); setUnitFocus(null); setIndFocus(null); setIndSelected(null); }, [selectedSceneId, censusEntry?.id]);
 
@@ -454,9 +484,10 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       : {
           // la fila de controles del mapa queda arriba: la cámara compone por debajo
           top: Math.max(top + 4, (document.querySelector('[data-testid="story-controls"]')?.getBoundingClientRect().bottom ?? 0) + 6, (document.querySelector('[data-testid="indigenous-dock"]')?.getBoundingClientRect().bottom ?? 0) + 6),
-          left: 8,
+          // E17: en la composición «de costado» el texto ocupa una columna a la izquierda y la cámara compone a su derecha, por encima de la línea de tiempo
+          left: side && !drawer && text && text.width > 0 ? Math.round(text.right + 8) : 8,
           right: 8,
-          bottom: drawer ? Math.round((rail?.height ?? 0) + sheetH + 8) : text && text.height > 0 ? Math.max(0, vh - text.top + 4) : Math.max(0, vh - railTop + 8),
+          bottom: side && !drawer ? Math.max(0, vh - railTop + 8) : drawer ? Math.round((rail?.height ?? 0) + sheetH + 8) : text && text.height > 0 ? Math.max(0, vh - text.top + 4) : Math.max(0, vh - railTop + 8),
         };
     // Las estrellas de «Campeones del mundo» flotan arriba de la zona libre; en pantallas anchas el panel de lectura ocupa el Atlántico, a la derecha del mapa.
     // La cámara compone Argentina completa entre el texto de la escena, las estrellas (arriba) y el panel (derecha).
@@ -472,7 +503,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     });
     // Lo que la interfaz superpone al mapa (controles, evidencia y leyenda): ni marcadores ni rótulos se dibujan debajo
     const covers: Array<[number, number, number, number]> = [];
-    for (const id of ['story-controls', 'indigenous-dock', 'map-reference-note']) {
+    // E17: en la composición apilada el texto de la escena (o la portada) también tapa el mapa: los rótulos del mapa no se dibujan debajo de él.
+    for (const id of ['story-controls', 'indigenous-dock', 'map-reference-note', ...(wide ? [] : ['hud', 'cover'])]) {
       const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect();
       if (r && r.width > 0 && r.height > 0) covers.push([Math.round(r.left) - 8, Math.round(r.top) - 8, Math.round(r.right) + 8, Math.round(r.bottom) + 8]);
     }
@@ -489,7 +521,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       const extra = Math.max(0, Math.round(at.getBoundingClientRect().height - line));
       setAttrX((cur) => (cur === extra ? cur : extra));
     }
-  }, [wide, drawer, cover, guided, champMode]);
+  }, [wide, side, drawer, cover, guided, champMode]);
   useLayoutEffect(() => {
     measure();
   }, [measure, index, scene?.id, championsOn]);
@@ -510,7 +542,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   }, [measure, cover, scene?.id, championsOn]);
 
   const description = selectedCut ? `${selectedCut.tituloVisible}. ${selectedCut.etiquetaCorta}. ${unitRows.length} unidades cargadas. Sin fronteras políticas históricas.${attribution ? ' El mapa muestra atribuciones administrativas reconstruidas de forma retrospectiva dentro del contorno actual; no son fronteras de la época.' : ''}` : scene
-    ? `Mapa de referencia con el contorno actual del país${showProvinces && provinces ? ' y las divisiones provinciales actuales' : ''}${__BUILD_MODE__ !== 'public' && areasOn ? ', y un prototipo interno de diseño (manchas sin respaldo documental, que no representan a ningún pueblo)' : ''}${settlements.length > 0 ? `, con ${settlements.length} ${settlements.length === 1 ? 'ciudad' : 'ciudades'} de referencia` : ''}. No muestra fronteras ni jurisdicciones de la época. ${scene.title}. ${
+    ? `Mapa de referencia con el contorno actual del país${showProvinces && provinces ? ' y las divisiones provinciales actuales' : ''}${__BUILD_MODE__ !== 'public' && areasOn ? ', y un prototipo interno de diseño (manchas sin respaldo documental, que no representan a ningún pueblo)' : ''}${settlements.length > 0 ? `, con ${settlements.length} ${settlements.length === 1 ? 'ciudad' : 'ciudades'} de referencia` : ''}. No muestra fronteras ni jurisdicciones de la época.${historical?.ciudades.length ? ` Ciudades existentes en la fecha: ${historical.ciudades.filter((c) => c.estado === 'vigente').length}.` : ''}${historical?.organizaciones.length ? ` Organizaciones de época indicadas solo por su sede: ${[...new Set(historical.organizaciones.map((o) => o.nombre))].join(', ')}.` : ''} ${scene.title}. ${
         scene.place.framed ? `La cámara encuadra de forma aproximada: ${scene.place.label}.` : 'Sin cartografía verificada para esta escena; vista general.'
       }`
     : 'Mapa de referencia con el contorno actual de la Argentina, solo para orientarse; no muestra fronteras de ninguna época.';
@@ -528,7 +560,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
@@ -561,7 +593,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           controlsExtra={wide ? championsSwitch : undefined}
           overviewRequest={overviewReq}
           reviewControls={__BUILD_MODE__ !== 'public' && review && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
-          settlements={champMode ? [] : settlements}
+          settlements={champMode ? [] : mapSettlements}
+          historical={historical}
           obstacles={obstacles}
           geoBase={geoBase}
           placeLayer={champMode ? undefined : placeLayer}
@@ -574,16 +607,20 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           <button type="button" className="sx-wordmark" onClick={() => goTo(-1)} data-testid="wordmark" aria-label="Un territorio en el tiempo: volver a la portada">
             Un territorio <em>en el tiempo</em>
           </button>
-          {review && (
+          {__BUILD_MODE__ !== 'public' && review && (
             <p className="sx-status" data-testid="build-status">
               <span aria-hidden="true">◌</span> <span className="sx-status__long">Vista local de revisión · contenido provisional</span>
               <span className="sx-status__short">En revisión</span>
             </p>
           )}
-          <button type="button" className="sx-btn sx-btn--ghost sx-top__malvinas" onClick={() => goId('malvinas-01')} data-testid="malvinas-access">
-            Malvinas
-          </button>
+          {malvinasEntryId && (
+            <button type="button" className="sx-btn sx-btn--ghost sx-top__malvinas" onClick={() => goId(malvinasEntryId)} data-testid="malvinas-access">
+              Malvinas
+            </button>
+          )}
           {!wide && championsSwitch}
+          {/* E18: acceso a la declaración «Sobre este atlas» en la barra superior (en móvil está en la portada y en el cajón). */}
+          {wide && <SobreEsteAtlasButton className="sx-btn sx-btn--ghost sx-top__about" testid="about-open-top" />}
           <BibliographyAccess />
         </header>
 
@@ -591,11 +628,11 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           <Cover
             review={review}
             ref={coverRef}
-            chapters={narrative?.counts.chapters ?? 0}
-            scenes={narrative?.counts.masterScenes ?? 0}
-            steps={narrative?.counts.nestedScenes ?? 0}
+            chapters={chapterTotal}
+            scenes={mainScenes}
+            steps={malvinasSteps.length}
             onStart={() => goTo(0)}
-            onMalvinas={() => goId('malvinas-01')}
+            onMalvinas={malvinasEntryId ? () => goId(malvinasEntryId) : undefined}
             onCensos={onOpenCensos}
           />
         ) : selectedCut ? (
@@ -639,7 +676,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         {/* Leyenda compacta: lo imprescindible en una línea; «Leyenda» despliega la explicación completa. Las atribuciones están abajo. */}
         <div className="sx-legend" ref={legendRef} data-testid="map-reference-note" role="note" aria-label="Leyenda del mapa: capas distintas" data-open={legendOpen}>
           <div className="sx-legend__rows" id="sx-legend-rows">
-            {!selectedCut && <p className="sx-legend__row" data-mobile="true"><i className="sx-sw sx-sw--ref" data-tone={mapTone} aria-hidden="true" /> <span><strong>Contorno actual</strong> <span className="sx-legend__desc"><span className="sx-long">(referencia aproximada, base 2010): no es frontera de época</span><span className="sx-short">no es frontera de época</span></span></span></p>}
+            {!selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-silueta"><i className="sx-sw sx-sw--silueta" aria-hidden="true" /> <span><strong>Territorio argentino actual</strong><span className="sx-legend__brief"> — referencia geográfica, no frontera de la época</span><span className="sx-legend__desc"><span className="sx-long"> — referencia geográfica, no frontera de la época. Contorno actual (referencia aproximada, base 2010): tinte de orientación, sin línea de límite</span><span className="sx-short"> — referencia, no frontera de la época</span></span></span></p>}
             {!selectedCut && geoBase && <p className="sx-legend__row" data-testid="legend-geobase"><i className="sx-sw sx-sw--base" aria-hidden="true" /> <span><strong>Costa y ríos actuales</strong> <span className="sx-legend__desc">(Natural Earth, dominio público): orientan; no son los de la época</span></span></p>}
             {!selectedCut && placeLayer && (
               <>
@@ -663,7 +700,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             <TerritorialLegend drawings={champMode ? [] : drawnTerritory} currentReferenceEnabled={showProvinces} />
             {territory.error && <p role="status">{territory.error}</p>}
             {epilogue && !champMode && <p className="sx-legend__row" data-mobile="true" data-testid="legend-epilogue"><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>{EPILOGUE_LEGEND.strong}</strong> <span className="sx-legend__brief">{EPILOGUE_LEGEND.short}</span><span className="sx-legend__desc"><span className="sx-long">{EPILOGUE_LEGEND.long}</span><span className="sx-short">{EPILOGUE_LEGEND.short}</span></span></span></p>}
-            {(champMode || !drawnTerritory.length) && !epilogue && !selectedCut && !attribution && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">no dibujadas</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {(champMode || !drawnTerritory.length) && !epilogue && !selectedCut && !attribution && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) || historical?.organizaciones.length ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">{historical?.organizaciones.length ? 'límites no dibujados' : 'no dibujadas'}</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan{historical?.organizaciones.length ? ' sus límites: solo se indica la sede documentada' : ''}</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {historical && !champMode && <LeyendaHistorica capas={historical} open={legendOpen} />}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
             {estado && <EstadoLegendRows vista={estado} attribution={!!attribution} />}
             {attribution && (

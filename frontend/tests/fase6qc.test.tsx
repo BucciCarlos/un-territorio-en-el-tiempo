@@ -76,7 +76,10 @@ describe('6Q-C: profundidad histórica y límites documentales',()=>{
  });
  it('incluye detalles y cámara contextual en hashes; aprobar una escena no aprueba acontecimientos',()=>{
   const r=syntheticReview(DATA_DIR),inv=buildInventory(r);
-  expect(inv.byId.get('event:6S:T34')!.problems.join(' ')).toMatch(/fuente ausente.*6S:S47/);
+  // E15-I: T34 ya no cita 6S:S47; el defecto se reintroduce de forma sintética y sigue detectándose.
+  expect(inv.byId.get('event:6S:T34')!.problems).toEqual([]);
+  const sint=syntheticReview(DATA_DIR);sint.events.events['6S:T34']!.sources.push({ref:'6S:S47',locators:[],lectura:null});
+  expect(buildInventory(sint).byId.get('event:6S:T34')!.problems.join(' ')).toMatch(/fuente (ausente|sin ficha en el catálogo).*6S:S47/);
   const ledger={declaracionPublica:'Prueba sintética',aprobaciones:['component:censos','scene:qc-barco-ii'].map(id=>{const u=inv.byId.get(id)!;return {unidad:id,sha256:u.sha256,alcance:Object.fromEntries(REQUIRED_SCOPES[u.kind]!.map(s=>[s,true])),aprobadoPor:'Prueba sintética',fecha:'2026-10-15',reconoce:u.acks};})};
   const evaluation=evaluate(inv,ledger);expect(evaluation.ok).toBe(true);
   const out=compose(r,inv,evaluation,ledger);expect(scanLeaks(out.files,inv,evaluation,r)).toEqual([]);

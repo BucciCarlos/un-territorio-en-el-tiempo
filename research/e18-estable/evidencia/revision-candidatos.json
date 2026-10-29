@@ -1,0 +1,15 @@
+{
+  "initialFiles": 423,
+  "initialBytes": 115463129,
+  "changedSinceInitial": [
+    "frontend/scripts/inspect-dist.mjs"
+  ],
+  "credentialPatternFindings": [
+    {
+      "file": "frontend/tests/fase7fb.test.tsx",
+      "pattern": "credential_url"
+    }
+  ],
+  "scope": "patterns only; not a certification that arbitrary secrets cannot exist",
+  "credentialPatternReview": "La única coincidencia corresponde al ejemplo negativo https://usuario:clave@example.org/ en frontend/tests/fase7fb.test.tsx:131; no es una credencial real."
+}

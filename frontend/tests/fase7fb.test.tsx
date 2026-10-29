@@ -16,12 +16,15 @@ const ledgerBefore = readFileSync(defaultPaths(ROOT).ledger);
 afterEach(() => { expect(readFileSync(defaultPaths(ROOT).ledger)).toEqual(ledgerBefore); });
 
 describe('7F-B · identidad y procedencia sin una segunda copia editable de metadatos', () => {
-  it('conserva 193 códigos y diez identidades pendientes sobre 258 aliases, sin colisiones', () => {
+  it('conserva 185 códigos y 71 identidades pendientes sobre 315 aliases, sin colisiones', () => {
     // E7-P2B sustituyó dos informes por cuatro referencias públicas; E9-D no inventa códigos para ellas.
+    // E15-I retiró ocho informes internos con código (INT-005…INT-010 y sus pares: ya no se citan) y añadió 37 obras o normas sin código de obra (no se inventan).
+    // E18-H (E16-D1/D2/D3/D4): +25 fuentes verificadas por los informes (fichas de lugares, 6C/6R/6S/6E y el Decreto-ley 2.191/1957), sin código de obra;
+    // se unifican Moreno 2017 (6S:S66 + editorial:moreno-2017) y Navarro Floria 2002; las dos nuevas manifestaciones de la Res. 3160 conservan LEG-021.
     const m = buildBibliography(input());
-    expect(validateIdentities()).toEqual([]); expect(m.entries).toHaveLength(203);
-    expect(m.entries.filter(e => e.code)).toHaveLength(193); expect(m.byAlias.size).toBe(258);
-    expect(m.entries.filter(e => !e.code)).toHaveLength(10); expect(validateBibliography(m)).toEqual([]);
+    expect(validateIdentities()).toEqual([]); expect(m.entries).toHaveLength(256);
+    expect(m.entries.filter(e => e.code)).toHaveLength(185); expect(m.byAlias.size).toBe(315);
+    expect(m.entries.filter(e => !e.code)).toHaveLength(71); expect(validateBibliography(m)).toEqual([]);
   });
   it('reordenar entradas y catálogos no renumera códigos ni mezcla namespaces', () => {
     const d = input(), a = buildBibliography(d), b = buildBibliography({ ...d, sources: [...d.sources].reverse() }, [...identityRegistry].reverse());
@@ -47,7 +50,9 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
   });
   it('conserva las identidades nominales sin inventar obras, con la ficha de Morales recuperada', () => {
     const m = buildBibliography(input());
-    for (const alias of ['6D:morales-afro', 'lugares:igareta', 'lugares:doucet', 'lugares:castiglione', 'lugares:levillier-fortuny', 'lugares:autores-margen-dulce']) {
+    // E15-I sustituyó las fichas incompletas del Barco por obras con autor, año y título; siguen sin código de obra (no se inventan).
+    for (const alias of ['lugares:igareta', 'lugares:doucet', 'lugares:castiglione', 'lugares:levillier-fortuny', 'lugares:autores-margen-dulce']) expect(m.byAlias.get(alias)).toBeUndefined();
+    for (const alias of ['6D:morales-afro', 'lugares:igareta-2012', 'lugares:doucet-1984', 'lugares:castiglione-2012', 'lugares:levillier-1926', 'lugares:gargaro-1950']) {
       expect(m.byAlias.get(alias)?.code).toBeNull(); expect(m.byAlias.get(alias)?.issues.length).toBeGreaterThan(0);
     }
   });
@@ -80,8 +85,8 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(r.events.fuentes['6D:morales-afro']).toMatchObject({author:'Gabriel Morales; INCIHUSA-CONICET',date:'2016-05-27'});
     expect(i.byId.get('paragraph:ind-09:ind-09-2')!.problems).toEqual([]);
     for(const alias of ['6C:S04','6C:S10','6C:S14']) expect(m.byAlias.get(alias)!.variants.some(v=>v.incomplete)).toBe(false);
-    expect(m.byAlias.get('6S:S47')!.variants.some(v=>v.incomplete)).toBe(true);
-    for(const alias of ['6C:S19','6C:S20','6C:S21','6C:S22']) expect(m.byAlias.get(alias)!.variants.some(v=>v.internal)).toBe(true);
+    // E15-I: 6S:S47 y los informes internos 6C:S19–S22 ya no se citan en ninguna unidad, así que no figuran en la bibliografía.
+    for(const alias of ['6S:S47','6C:S19','6C:S20','6C:S21','6C:S22']) expect(m.byAlias.get(alias)).toBeUndefined();
     expect(evaluate(i,JSON.parse(ledgerBefore.toString())).ok).toBe(false);
     // Negativos en memoria: recuperar la ficha no relaja la compuerta ante un defecto futuro.
     r.events.fuentes['6D:morales-afro']={title:null,missing:true};
@@ -135,7 +140,9 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
     expect(()=>buildBibliography({manifest:{build:'public'},sources:[{id:'sintetica',title:'Interna',url:'research/interno.md'}]})).toThrow(/Fuente interna/);
   });
   it('los informes internos nunca se presentan como fuentes públicas', () => {
-    const d = input(); expect(buildBibliography(d).entries.some(e => e.internal)).toBe(true);
+    // E15-I: el catálogo real ya no cita informes internos; se inserta uno sintético para comprobar que sigue rechazándose.
+    const d = input(); d.places = structuredClone(d.places); d.places.sources['auditoria-sintetica'] = { cita: 'Informe sintético', licencia: 'trabajo interno del proyecto; no es una fuente publicable' };
+    expect(buildBibliography(d).entries.some(e => e.internal)).toBe(true);
     expect(() => buildBibliography({ ...d, manifest:{build:'public'} })).toThrow(/Fuente interna/);
     for(const nested of [{fuente:{url:'file:///home/autor/privado.pdf'}},{license:{url:'http://[fd00::1]/privado'}}]) expect(()=>buildBibliography({manifest:{build:'public'},sources:[{id:'fixture',title:'Documento de prueba',...nested}]})).toThrow(/Fuente interna/);
   });
@@ -282,7 +289,7 @@ describe('7F-B · escritorio, teclado y navegación bibliográfica', () => {
     await userEvent.setup().click(screen.getByRole('button',{name:'Volver al mapa'}));await waitFor(()=>expect(screen.getByTestId('bibliography-access')).toHaveFocus());expect(location.hash).toBe('#h=s14');
   });
   it('un enlace a una fuente excluida no recupera datos ajenos al paquete', async()=>{
-    window.history.replaceState(null,'','/#h=s14&fuente=HIS-999');setupUI();expect(await screen.findByRole('alert')).toHaveTextContent('no está en este paquete');
+    window.history.replaceState(null,'','/#h=s14&fuente=HIS-999');setupUI();expect(await screen.findByRole('alert')).toHaveTextContent('No encontramos esa fuente en esta edición del atlas'); // E17: mensaje comprensible para el público
   });
   it('el cierre exterior cancela el gesto que podría reenviarse al mapa y conserva el foco', async()=>{
     setupUI(); const button=code();

@@ -18,6 +18,7 @@ export function externalURL(value: unknown): string | null;
 export function validateIdentities(registry?: BibliographyIdentity[]): string[];
 export function sourceRecords(data: any): Array<{ alias: string; record: any; role: string }>;
 export function citationUses(data: any): CitationUse[];
+export function symbolSourceRefs(symbol: any): string[];
 export function buildBibliography(data: any, registry?: BibliographyIdentity[]): BibliographyModel;
 export function validateBibliography(model: BibliographyModel, mode?: 'review' | 'public'): Array<{ entry: string; alias: string; message: string }>;
 export function bibliographyForUnit(model: BibliographyModel, unitId: string): any[];

@@ -1,0 +1,212 @@
+[
+  {
+    "label": "typecheck",
+    "cmd": [
+      "npm",
+      "run",
+      "typecheck"
+    ],
+    "exit": 0,
+    "seconds": 15.505,
+    "expected": 0
+  },
+  {
+    "label": "provincias:check",
+    "cmd": [
+      "npm",
+      "run",
+      "provincias:check"
+    ],
+    "exit": 0,
+    "seconds": 1.168,
+    "expected": 0
+  },
+  {
+    "label": "jurisdicciones:check",
+    "cmd": [
+      "npm",
+      "run",
+      "jurisdicciones:check"
+    ],
+    "exit": 0,
+    "seconds": 3.856,
+    "expected": 0
+  },
+  {
+    "label": "estados:check",
+    "cmd": [
+      "npm",
+      "run",
+      "estados:check"
+    ],
+    "exit": 0,
+    "seconds": 0.799,
+    "expected": 0
+  },
+  {
+    "label": "estados:tiempos:check",
+    "cmd": [
+      "npm",
+      "run",
+      "estados:tiempos:check"
+    ],
+    "exit": 0,
+    "seconds": 0.908,
+    "expected": 0
+  },
+  {
+    "label": "geobase:check",
+    "cmd": [
+      "npm",
+      "run",
+      "geobase:check"
+    ],
+    "exit": 0,
+    "seconds": 0.827,
+    "expected": 0
+  },
+  {
+    "label": "events:check",
+    "cmd": [
+      "npm",
+      "run",
+      "events:check"
+    ],
+    "exit": 0,
+    "seconds": 0.8,
+    "expected": 0
+  },
+  {
+    "label": "editorial:check",
+    "cmd": [
+      "npm",
+      "run",
+      "editorial:check"
+    ],
+    "exit": 0,
+    "seconds": 0.741,
+    "expected": 0
+  },
+  {
+    "label": "narrative:check",
+    "cmd": [
+      "npm",
+      "run",
+      "narrative:check"
+    ],
+    "exit": 0,
+    "seconds": 0.745,
+    "expected": 0
+  },
+  {
+    "label": "resources:check",
+    "cmd": [
+      "npm",
+      "run",
+      "resources:check"
+    ],
+    "exit": 0,
+    "seconds": 0.71,
+    "expected": 0
+  },
+  {
+    "label": "corrections:check",
+    "cmd": [
+      "npm",
+      "run",
+      "corrections:check"
+    ],
+    "exit": 0,
+    "seconds": 0.802,
+    "expected": 0
+  },
+  {
+    "label": "lugares:check",
+    "cmd": [
+      "npm",
+      "run",
+      "lugares:check"
+    ],
+    "exit": 0,
+    "seconds": 0.809,
+    "expected": 0
+  },
+  {
+    "label": "territorios:check",
+    "cmd": [
+      "npm",
+      "run",
+      "territorios:check"
+    ],
+    "exit": 0,
+    "seconds": 0.661,
+    "expected": 0
+  },
+  {
+    "label": "sync:check",
+    "cmd": [
+      "npm",
+      "run",
+      "sync:check"
+    ],
+    "exit": 0,
+    "seconds": 1.166,
+    "expected": 0
+  },
+  {
+    "label": "e10-expediente",
+    "cmd": [
+      "node",
+      "../research/e10/generar-expediente.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.835,
+    "expected": 0
+  },
+  {
+    "label": "e16-preservacion",
+    "cmd": [
+      "node",
+      "../research/e18/aplicar-e16.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.237,
+    "expected": 0
+  },
+  {
+    "label": "bibliografia",
+    "cmd": [
+      "node",
+      "scripts/check-bibliography.mjs"
+    ],
+    "exit": 0,
+    "seconds": 0.264,
+    "expected": 0
+  },
+  {
+    "label": "publish:check",
+    "cmd": [
+      "npm",
+      "run",
+      "publish:check"
+    ],
+    "exit": 1,
+    "seconds": 1.311,
+    "expected": 1
+  },
+  {
+    "label": "build-review",
+    "cmd": [
+      "node",
+      "node_modules/vite/bin/vite.js",
+      "build",
+      "--outDir",
+      "/tmp/e18-s-20261029/dist-review"
+    ],
+    "exit": 0,
+    "seconds": 3.605,
+    "expected": 0
+  }
+]

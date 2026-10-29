@@ -1,0 +1,3860 @@
+{
+  "schemaVersion": 1,
+  "role": "historical_territories_layers",
+  "status": "revision_local",
+  "publicable": false,
+  "publicationApproved": false,
+  "label": "Capas territoriales históricas del mapa (E18): asentamientos con vigencia, organizaciones de época ancladas en su sede y vínculos esquemáticos",
+  "warning": "Archivo editable de decisiones de representación. No contiene coordenadas propias: cada punto remite a un registro ya existente (narrative/camara.json o localizaciones/catalogo.json) y cada fecha remite a un campo de narrative/eventos.json, que el generador comprueba. Ninguna organización de época tiene polígono: se ancla en su sede documentada (grado C) o se nombra sin ubicar. Ningún vínculo tiene itinerario.",
+  "generadoDe": {
+    "base": "content/territorios-historicos.base.json",
+    "insumos": [
+      "narrative/eventos.json",
+      "narrative/camara.json",
+      "localizaciones/catalogo.json",
+      "estados/estados.json"
+    ],
+    "generador": "scripts/build-territorios-historicos.mjs"
+  },
+  "principios": [
+    "Capa 1 (referencia geográfica): silueta del territorio argentino actual, costa y ríos de hoy. No es frontera de ninguna época.",
+    "Capa 2 (organizaciones de época): solo en su vigencia documentada; sin polígonos interpolados, sin envolventes ni Voronoi, sin provincias actuales como jurisdicciones coloniales.",
+    "Capa 3 (asentamientos): una ciudad se ve desde su fundación (o primera referencia) y sigue visible después; un traslado o un abandono la retiran de su asiento anterior.",
+    "Capa 4 (acontecimientos): los marcadores de la escena se dibujan encima y no reemplazan el contexto.",
+    "Capa 5 (vínculos): relaciones documentadas entre lugares conocidos, sin itinerario; la pertenencia a una red no prueba el origen de una expedición."
+  ],
+  "traspasoAEstados": {
+    "anio": 1862,
+    "segun": "estados/estados.json › alcance.desde",
+    "nota": "Desde el alcance del catálogo de estados (1862) la capa de organizaciones cede su lugar a las atribuciones reconstruidas por corte censal (grado A), que ya tienen su propia lógica de aplicabilidad. Antes de 1862 no hay delimitación documentada: solo sedes."
+  },
+  "recursosExistentes": [
+    {
+      "id": "atribucion-censal",
+      "grado": "A",
+      "representacion": "delimitacion_reconstruida",
+      "capa": "organizaciones",
+      "descripcion": "Atribución administrativa por corte censal (1869–1991) y estados del catálogo 1862–1994: unidades censales agrupadas por jurisdicción según normas citadas.",
+      "archivos": [
+        "geo/jurisdicciones/",
+        "estados/estados.json",
+        "estados/tiempos.json"
+      ],
+      "advertencia": "Reconstrucción retrospectiva dentro del contorno actual: no son fronteras exactas de la época ni control efectivo. Su aplicabilidad la decide el resolutor de estados."
+    },
+    {
+      "id": "lugares-indigenas",
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "capa": "referencia",
+      "descripcion": "Lugares indígenas documentados del catálogo de localizaciones (capa propia del capítulo «Antes»).",
+      "archivos": [
+        "localizaciones/catalogo.json"
+      ],
+      "advertencia": "Puntos de referencia de una fuente; no son territorios ni fronteras de pueblos. Esta capa no los modifica."
+    }
+  ],
+  "asentamientos": [
+    {
+      "id": "sancti-spiritu",
+      "nombre": "Sancti Spíritu",
+      "nombreFundacional": "Fuerte de Sancti Spiritu",
+      "naturaleza": "fuerte",
+      "prioridad": 3,
+      "origen": {
+        "evento": "6C:sancti-spiritu-1527",
+        "tipo": "establecimiento",
+        "fecha": "1527; día de establecimiento discutido"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1527,
+        "hasta": 1529,
+        "fin": "abandono"
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Sancti Spíritu",
+          "desde": {
+            "anio": 1527,
+            "segun": "6C:sancti-spiritu-1527 › start",
+            "valorCitado": "1527-05"
+          },
+          "hasta": {
+            "anio": 1529,
+            "motivo": "abandono",
+            "segun": "6C:sancti-spiritu-1527 › expedicion:caboto-garcia-1526-1530:outcome",
+            "valorCitado": "Exploración y establecimiento temporal; destrucción/abandono en 1529"
+          },
+          "punto": {
+            "lon": -60.8178144085059,
+            "lat": -32.4325244270379,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "gaboto"
+            },
+            "nombreRegistro": "Gaboto — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:sanchez-pinto-cocco-2021",
+        "6R:R4",
+        "6R:R12",
+        "6R:R3",
+        "6R:sancti-spiritu-1527"
+      ],
+      "advertencia": "El punto es la localidad actual de Gaboto, que solo orienta: no es el sitio del fuerte. Destruido o abandonado en 1529: no continúa en escenas posteriores."
+    },
+    {
+      "id": "buenos-aires-1536",
+      "nombre": "Primer asentamiento de Buenos Aires",
+      "nombreFundacional": "Primer asentamiento de Buenos Aires",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "origen": {
+        "evento": "6C:buenos-aires-1536",
+        "tipo": "fundacion",
+        "fecha": "1536 (fecha exacta incierta)"
+      },
+      "grado": "C",
+      "representacion": "sin_representacion",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1536,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [],
+      "fuentes": [
+        "6C:S04",
+        "6C:S15",
+        "6R:buenos-aires-1536"
+      ],
+      "sinPunto": "La localización del asiento de 1536 está pendiente (cobertura «localizacion_pendiente»); el punto de la ciudad actual no lo representa. Abandonado hacia 1541 según el resumen del acontecimiento; no hay continuidad urbana con la ciudad de 1580.",
+      "advertencia": "No se dibuja."
+    },
+    {
+      "id": "barco-i",
+      "nombre": "Ciudad del Barco I",
+      "nombreFundacional": "Ciudad del Barco I",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-i",
+      "origen": {
+        "evento": "6C:el-barco-1550",
+        "tipo": "fundacion",
+        "fecha": "1550"
+      },
+      "grado": "B",
+      "representacion": "etiqueta_regional",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1550,
+        "hasta": 1551,
+        "fin": "traslado"
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco I",
+          "desde": {
+            "anio": 1550,
+            "segun": "6C:el-barco-1550 › start",
+            "valorCitado": "1550"
+          },
+          "hasta": {
+            "anio": 1551,
+            "motivo": "traslado",
+            "segun": "6C:el-barco-1550 › relacion:6R:barco-i-to-ii",
+            "valorCitado": "1551"
+          },
+          "punto": {
+            "lon": -65.45,
+            "lat": -27.1,
+            "clase": "region_documentada",
+            "procedencia": {
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-barco-i/view"
+            },
+            "nombreRegistro": "Piedemonte tucumano",
+            "precision": "región documentada · sin límites medidos",
+            "evidencia": "Encuadre regional del piedemonte del sur de Tucumán: valle de Gualán y entorno de Monteros, Ibatín y Concepción, con las cuencas de los ríos Pueblo Viejo, Gastona y Marapa. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1550.",
+            "descripcionDocumental": "Piedemonte del sur de Tucumán, valle de Gualán: entorno de Monteros, Ibatín y Concepción y cuencas de los ríos Pueblo Viejo, Gastona y Marapa.",
+            "fuentesRegion": [
+              "levillier-1926",
+              "doucet-1984",
+              "unne-maeder",
+              "carmignani-2018",
+              "igareta-2012",
+              "wikipedia-el-barco",
+              "edisalta-barco"
+            ]
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S12",
+        "6C:S04",
+        "6R:R1",
+        "6R:R2",
+        "6R:el-barco-1550"
+      ],
+      "advertencia": "Región documentada, sitio desconocido: el rótulo nombra la región (piedemonte tucumano), no un emplazamiento. Tras el traslado de 1551 no es una ciudad activa."
+    },
+    {
+      "id": "barco-ii",
+      "nombre": "Ciudad del Barco II",
+      "nombreFundacional": "Ciudad del Barco II",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-ii",
+      "origen": {
+        "evento": "6R:barco-ii-1551",
+        "tipo": "traslado",
+        "fecha": "1551"
+      },
+      "grado": "B",
+      "representacion": "etiqueta_regional",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1551,
+        "hasta": 1552,
+        "fin": "traslado"
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco II",
+          "desde": {
+            "anio": 1551,
+            "segun": "6R:barco-ii-1551 › start",
+            "valorCitado": "1551"
+          },
+          "hasta": {
+            "anio": 1552,
+            "motivo": "traslado",
+            "segun": "6R:barco-ii-1551 › relacion:6R:barco-ii-to-iii",
+            "valorCitado": "1552"
+          },
+          "punto": {
+            "lon": -66,
+            "lat": -26,
+            "clase": "region_documentada",
+            "procedencia": {
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-barco-ii/view"
+            },
+            "nombreRegistro": "Valle Calchaquí",
+            "precision": "región documentada · sin límites medidos",
+            "evidencia": "Encuadre regional del valle Calchaquí (Salta): valle de Quiriquiri y corredor entre San Carlos y Angastaco. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1551.",
+            "descripcionDocumental": "Valle Calchaquí (Salta), valle de Quiriquiri; la ubicación dentro del valle no está precisada. Las localidades actuales de San Carlos, Angastaco y Cafayate solo orientan sobre el valle.",
+            "fuentesRegion": [
+              "levillier-1926",
+              "doucet-1984",
+              "unne-maeder",
+              "carmignani-2018",
+              "wikipedia-el-barco",
+              "edisalta-barco"
+            ]
+          }
+        }
+      ],
+      "fuentes": [
+        "6R:R1",
+        "6R:barco-ii-1551"
+      ],
+      "advertencia": "Región documentada (valle Calchaquí), sitio no localizado. Tras el traslado de 1552 no es una ciudad activa."
+    },
+    {
+      "id": "barco-iii",
+      "nombre": "Ciudad del Barco III",
+      "nombreFundacional": "Ciudad del Barco III",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-iii",
+      "origen": {
+        "evento": "6R:barco-iii-1552",
+        "tipo": "traslado",
+        "fecha": "1552"
+      },
+      "grado": "B",
+      "representacion": "etiqueta_regional",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1552,
+        "hasta": 1553,
+        "fin": "traslado"
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco III",
+          "desde": {
+            "anio": 1552,
+            "segun": "6R:barco-iii-1552 › start",
+            "valorCitado": "1552"
+          },
+          "hasta": {
+            "anio": 1553,
+            "motivo": "traslado",
+            "segun": "6R:barco-iii-1552 › relacion:6R:barco-iii-to-santiago",
+            "valorCitado": "1553"
+          },
+          "punto": {
+            "lon": -64.4,
+            "lat": -27.7,
+            "clase": "region_documentada",
+            "procedencia": {
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-barco-iii/view"
+            },
+            "nombreRegistro": "Entorno del río Dulce",
+            "precision": "región documentada · sin límites medidos",
+            "evidencia": "Encuadre regional de la cuenca del río Dulce, en el entorno de Santiago del Estero y La Banda. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1552. El cauce resaltado es el actual (Natural Earth, simplificado), no el de 1552.",
+            "descripcionDocumental": "Cuenca del río Dulce: entorno histórico de Santiago del Estero y La Banda.",
+            "fuentesRegion": [
+              "medina-yocca-unse",
+              "carmignani-2018",
+              "doucet-1984",
+              "igareta-2012",
+              "castiglione-2012",
+              "wikipedia-el-barco",
+              "edisalta-barco"
+            ]
+          }
+        }
+      ],
+      "fuentes": [
+        "6R:R1",
+        "6R:R2",
+        "6R:barco-iii-1552"
+      ],
+      "advertencia": "Región documentada (entorno del río Dulce), punto no identificado. El paso a Santiago del Estero en 1553 (mudanza o refundación) sigue en debate."
+    },
+    {
+      "id": "santiago-del-estero",
+      "nombre": "Santiago del Estero",
+      "nombreFundacional": "Santiago del Estero del Nuevo Maestrazgo",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-santiago-1553",
+      "origen": {
+        "evento": "6C:santiago-del-estero-1553",
+        "tipo": "refundacion",
+        "fecha": "1553"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1553,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Santiago del Estero",
+          "desde": {
+            "anio": 1553,
+            "segun": "6C:santiago-del-estero-1553 › start",
+            "valorCitado": "1553"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -64.259668066644,
+            "lat": -27.787684474002,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "santiago"
+            },
+            "nombreRegistro": "Santiago del Estero — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S12",
+        "6C:S04",
+        "6R:R1",
+        "6R:R2",
+        "6R:R9",
+        "6R:santiago-del-estero-1553"
+      ],
+      "advertencia": "El punto es la ciudad actual; el solar de 1553 no está identificado y el carácter del acto (mudanza o refundación) sigue en debate."
+    },
+    {
+      "id": "mendoza",
+      "nombre": "Mendoza",
+      "nombreFundacional": "Mendoza del Nuevo Valle de La Rioja",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": {
+        "evento": "6C:mendoza-1561",
+        "tipo": "fundacion",
+        "fecha": "2 de marzo de 1561"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1561,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Mendoza",
+          "desde": {
+            "anio": 1561,
+            "segun": "6C:mendoza-1561 › start",
+            "valorCitado": "1561-03-02"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -68.8444442314254,
+            "lat": -32.8897325533642,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "mendoza"
+            },
+            "nombreRegistro": "Mendoza — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S06",
+        "6C:pares-mendoza-1561",
+        "6C:mendoza-edu-1561",
+        "6R:mendoza-1561"
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "san-juan",
+      "nombre": "San Juan",
+      "nombreFundacional": "San Juan de la Frontera",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": {
+        "evento": "6C:san-juan-1562",
+        "tipo": "fundacion",
+        "fecha": "1562 (día por verificar)"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1562,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "San Juan",
+          "desde": {
+            "anio": 1562,
+            "segun": "6C:san-juan-1562 › start",
+            "valorCitado": "1562"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -68.5250172058885,
+            "lat": -31.5372590360945,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "san-juan"
+            },
+            "nombreRegistro": "San Juan — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S06",
+        "6C:S15",
+        "6R:san-juan-1562"
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "san-miguel-de-tucuman",
+      "nombre": "San Miguel de Tucumán",
+      "nombreFundacional": "San Miguel de Tucumán (Ibatín)",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": {
+        "evento": "6C:tucuman-ibatín-1565",
+        "tipo": "fundacion",
+        "fecha": "1565-05-31"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1565,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "San Miguel (Ibatín)",
+          "desde": {
+            "anio": 1565,
+            "segun": "6C:tucuman-ibatín-1565 › start",
+            "valorCitado": "1565-05-31"
+          },
+          "hasta": {
+            "anio": 1685,
+            "motivo": "traslado",
+            "segun": "6C:tucuman-ibatín-1565 › relacion:6R:ibatín-to-la-toma-1685",
+            "valorCitado": "1685"
+          },
+          "punto": {
+            "lon": -65.586944444444,
+            "lat": -27.220555555556,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-barco-i/ref-ibatin"
+            },
+            "nombreRegistro": "Ibatín (yacimiento actual)",
+            "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+            "evidencia": "Coordenada del yacimiento «Parque provincial Ibatín» en Wikidata (Q23843980), contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap a 362 m.",
+            "advertenciaRegistro": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+            "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)"
+          }
+        },
+        {
+          "rotulo": "San Miguel de Tucumán",
+          "desde": {
+            "anio": 1685,
+            "motivo": "traslado",
+            "segun": "6C:tucuman-ibatín-1565 › relacion:6R:ibatín-to-la-toma-1685",
+            "valorCitado": "1685"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -65.2037797033494,
+            "lat": -26.8303887617109,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "tucuman"
+            },
+            "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S16",
+        "6R:R5",
+        "6R:R6",
+        "6R:tucuman-ibatín-1565"
+      ],
+      "advertencia": "Entre 1565 y 1685 la ciudad estuvo en Ibatín (yacimiento identificado; punto del parque arqueológico de hoy). Desde el traslado de 1685, el punto es la ciudad actual."
+    },
+    {
+      "id": "cordoba",
+      "nombre": "Córdoba",
+      "nombreFundacional": "Córdoba de la Nueva Andalucía: acto y traza",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": {
+        "evento": "6C:cordoba-1573",
+        "tipo": "fundacion",
+        "fecha": "Acto fundacional 6 de julio; traza en el emplazamiento definitivo en agosto de 1573"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1573,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Córdoba",
+          "desde": {
+            "anio": 1573,
+            "segun": "6C:cordoba-1573 › start",
+            "valorCitado": "1573-07-06"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -64.1836065316143,
+            "lat": -31.416804474519,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "cordoba"
+            },
+            "nombreRegistro": "Córdoba — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S05",
+        "6C:S13",
+        "6C:S04",
+        "6R:cordoba-1573"
+      ],
+      "advertencia": "Ubicación de la ciudad actual; el sitio puntual del acto fundacional está pendiente."
+    },
+    {
+      "id": "santa-fe",
+      "nombre": "Santa Fe",
+      "nombreFundacional": "Santa Fe de la Vera Cruz: Cayastá y traslado",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": {
+        "evento": "6C:santa-fe-1573",
+        "tipo": "fundacion",
+        "fecha": "15 de noviembre de 1573; traslado gradual entre 1651 y 1660 (fecha exacta debatida)"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1573,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "alta_en_identidad_del_sitio",
+      "ubicaciones": [
+        {
+          "rotulo": "Santa Fe la Vieja",
+          "desde": {
+            "anio": 1573,
+            "segun": "6C:santa-fe-1573 › start",
+            "valorCitado": "1573-11-15"
+          },
+          "hasta": {
+            "anio": 1660,
+            "motivo": "traslado",
+            "segun": "6C:santa-fe-1573 › relacion:6R:santa-fe-old-to-current (fin)",
+            "valorCitado": "1651-1660"
+          },
+          "punto": {
+            "lon": -60.1583161,
+            "lat": -31.2131147,
+            "clase": "emplazamiento_comprobado",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "santa-fe-vieja"
+            },
+            "nombreRegistro": "Santa Fe la Vieja: parque sobre el asiento histórico",
+            "precision": "escala_de_sitio_no_punto_del_acto",
+            "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+            "evidencia": "SF-PARQUE y SF-RUINAS identifican el asiento histórico; OSM identifica el mismo parque. No es un punto de plaza, acta ni edificio colonial particular.",
+            "licencia": "ODbL 1.0",
+            "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto representativo ODbL 1.0."
+          }
+        },
+        {
+          "rotulo": "Santa Fe",
+          "desde": {
+            "anio": 1651,
+            "motivo": "traslado",
+            "segun": "6C:santa-fe-1573 › relacion:6R:santa-fe-old-to-current (inicio)",
+            "valorCitado": "1651-1660"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -60.7104784410123,
+            "lat": -31.6574749533861,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "santa-fe"
+            },
+            "nombreRegistro": "Santa Fe — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S15",
+        "6R:R7",
+        "6R:R19",
+        "6R:santa-fe-1573"
+      ],
+      "advertencia": "El asiento de Cayastá (Santa Fe la Vieja) es un emplazamiento comprobado; el traslado fue gradual entre 1651 y 1660 y en ese intervalo se muestran ambos asientos."
+    },
+    {
+      "id": "buenos-aires",
+      "nombre": "Buenos Aires",
+      "nombreFundacional": "Ciudad de la Trinidad en el puerto de Santa María de Buenos Aires",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": {
+        "evento": "6C:buenos-aires-1580",
+        "tipo": "fundacion",
+        "fecha": "1580-06-11"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1580,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Buenos Aires",
+          "desde": {
+            "anio": 1580,
+            "segun": "6C:buenos-aires-1580 › start",
+            "valorCitado": "1580-06-11"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -58.3721346807736,
+            "lat": -34.608416378045,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "buenos-aires"
+            },
+            "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S15",
+        "6R:R17",
+        "6R:buenos-aires-1580"
+      ],
+      "advertencia": "Ubicación de la ciudad actual (punto registrado para la Ciudad de Buenos Aires de hoy), no el sitio de 1580. El asentamiento de 1536 es otro proceso y no se dibuja."
+    },
+    {
+      "id": "salta",
+      "nombre": "Salta",
+      "nombreFundacional": "Ciudad de Lerma en el Valle de Salta",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": {
+        "evento": "6C:salta-1582",
+        "tipo": "fundacion",
+        "fecha": "16 de abril de 1582 (fecha conmemorada; alternativa bibliográfica 1580)"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1582,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Salta",
+          "desde": {
+            "anio": 1582,
+            "segun": "6C:salta-1582 › start",
+            "valorCitado": "1582-04-16"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -65.4102860355135,
+            "lat": -24.7892720320797,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "salta"
+            },
+            "nombreRegistro": "Salta — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S14",
+        "6R:salta-1582"
+      ],
+      "advertencia": "Ubicación de la ciudad actual. La fecha conmemorada es 1582; la bibliografía registra la alternativa 1580."
+    },
+    {
+      "id": "corrientes",
+      "nombre": "Corrientes",
+      "nombreFundacional": "San Juan de Vera de las Siete Corrientes",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": {
+        "evento": "6C:corrientes-1588",
+        "tipo": "fundacion",
+        "fecha": "3 de abril de 1588"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1588,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Corrientes",
+          "desde": {
+            "anio": 1588,
+            "segun": "6C:corrientes-1588 › start",
+            "valorCitado": "1588-04-03"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -58.8394728460849,
+            "lat": -27.4633450136008,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "corrientes"
+            },
+            "nombreRegistro": "Corrientes — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S07",
+        "6C:S09",
+        "6R:corrientes-1588"
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "la-rioja",
+      "nombre": "La Rioja",
+      "nombreFundacional": "Todos los Santos de la Nueva Rioja",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": {
+        "evento": "6R:la-rioja-1591",
+        "tipo": "fundacion",
+        "fecha": "1591"
+      },
+      "grado": "C",
+      "representacion": "sin_representacion",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1591,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [],
+      "fuentes": [
+        "6C:S04",
+        "6R:R18",
+        "6R:la-rioja-1591"
+      ],
+      "sinPunto": "No hay punto registrado para La Rioja en camara.json ni en el catálogo de localizaciones; no se inventa uno.",
+      "advertencia": "No se dibuja; consta en la leyenda completa."
+    },
+    {
+      "id": "jujuy",
+      "nombre": "San Salvador de Jujuy",
+      "nombreFundacional": "San Salvador de Jujuy",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": {
+        "evento": "6C:jujuy-1593",
+        "tipo": "fundacion",
+        "fecha": "1593; el 19 de abril es la fecha conmemorativa, pendiente de cotejo del acta"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1593,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Jujuy",
+          "desde": {
+            "anio": 1593,
+            "segun": "6C:jujuy-1593 › start",
+            "valorCitado": "1593"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -65.2994830799205,
+            "lat": -24.1858286711634,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "jujuy"
+            },
+            "nombreRegistro": "San Salvador de Jujuy — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S04",
+        "6C:S17",
+        "6C:unju-conmemoracion-1593",
+        "6R:jujuy-1593"
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    }
+  ],
+  "organizaciones": [
+    {
+      "entidad": "6S:E-TUC-COL",
+      "nombre": "Gobernación del Tucumán, Juríes y Diaguitas",
+      "rotulo": "Gobernación del Tucumán (sede inicial)",
+      "tipo": "gobernacion",
+      "nivel": "gobernacion",
+      "prioridad": 1,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Santiago del Estero; traslado a Salta por precisar",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        },
+        "nota": "Sede inicial documentada; el traslado a Salta está por precisar: el rótulo marca la sede inicial, no la sede en cada año."
+      },
+      "vigencia": {
+        "desde": 1563,
+        "hasta": 1783,
+        "regla": "solo_con_referencia",
+        "inicioRegistrado": "1563-08-29",
+        "finRegistrado": "1783",
+        "motivo": "La vigencia 1563–1783 está registrada, pero la sede se trasladó a Salta en una fecha por precisar: anclar el rótulo en Santiago en cualquier año de ese intervalo afirmaría una sede no documentada. Solo se muestra en escenas cuyos acontecimientos nombran la gobernación."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S11",
+        "6S:S12"
+      ],
+      "limitaciones": "Dependencia de Audiencia de Charcas no equivale a ocupación efectiva de todos los valles.",
+      "eventos": [
+        "6R:gobernacion-tucuman-1563",
+        "6S:T10"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-RP1617",
+      "nombre": "Gobernación del Río de la Plata",
+      "rotulo": "Gobernación del Río de la Plata",
+      "tipo": "gobernacion",
+      "nivel": "gobernacion",
+      "prioridad": 1,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1617,
+        "hasta": 1782,
+        "regla": "documentada",
+        "inicioRegistrado": "1617",
+        "finRegistrado": "1782"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S18",
+        "6S:S20"
+      ],
+      "limitaciones": "Fecha de instalación distinta del acto de separación; transformación en intendencia no instantánea.",
+      "eventos": [
+        "6S:T07"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CUYO-COL",
+      "nombre": "Cuyo bajo jurisdicción de Chile",
+      "rotulo": "Cuyo (jurisdicción de Chile)",
+      "tipo": "corregimiento_contextual",
+      "nivel": "gobernacion",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Mendoza",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": 1776,
+        "regla": "solo_con_referencia",
+        "inicioRegistrado": "",
+        "finRegistrado": "1776",
+        "motivo": "Sin fecha de inicio en los datos: solo se muestra en escenas cuyos acontecimientos la nombran."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S16",
+        "6S:S17",
+        "6S:S20"
+      ],
+      "limitaciones": "No se cerró norma de creación ni fecha de instalación del corregimiento; no usar 1561 como creación automática.",
+      "eventos": [
+        "6C:virreinato-1776"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-VRP",
+      "nombre": "Virreinato del Río de la Plata",
+      "rotulo": "Virreinato del Río de la Plata",
+      "tipo": "virreinato",
+      "nivel": "virreinato",
+      "prioridad": 1,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1776,
+        "hasta": null,
+        "regla": "solo_con_referencia",
+        "inicioRegistrado": "1776-08-01",
+        "finRegistrado": "",
+        "motivo": "Los datos no registran una fecha de extinción (la Revolución no extingue a la vez todas las dependencias): solo se muestra en escenas cuyos acontecimientos lo nombran."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S19",
+        "6S:S20"
+      ],
+      "limitaciones": "Revolución 1810 no extingue simultáneamente todas las dependencias; perspectiva de autoridades concurrentes.",
+      "eventos": [
+        "5D:ordenanza-intendentes-1782",
+        "6C:virreinato-1776",
+        "6D:h04-mayo"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-I-BA",
+      "nombre": "Intendencia de Buenos Aires",
+      "rotulo": "Intendencia de Buenos Aires",
+      "tipo": "intendencia",
+      "nivel": "intendencia",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1782,
+        "hasta": 1820,
+        "regla": "documentada",
+        "inicioRegistrado": "1782",
+        "finRegistrado": "1820"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "limitaciones": "Fecha de disposición; instalación y posteriores cambios no cerrados. Sin polígono.",
+      "eventos": [
+        "5D:ordenanza-intendentes-1782",
+        "6D:h04-mayo",
+        "6S:T14",
+        "6S:T16",
+        "6S:T17"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-PLAN-MZA",
+      "nombre": "Intendencia proyectada de Mendoza",
+      "rotulo": "Intendencia proyectada de Mendoza",
+      "tipo": "intendencia_plan_1782",
+      "nivel": "plan",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Mendoza",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1782,
+        "hasta": 1783,
+        "regla": "documentada",
+        "inicioRegistrado": "1782",
+        "finRegistrado": "1783-08-05"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "limitaciones": "Plan modificado; no representar como administración plenamente instalada.",
+      "eventos": [
+        "5D:ordenanza-intendentes-1782",
+        "6S:T10"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-PLAN-TUC",
+      "nombre": "Intendencia proyectada de San Miguel del Tucumán",
+      "rotulo": "Intendencia proyectada de Tucumán",
+      "tipo": "intendencia_plan_1782",
+      "nivel": "plan",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Miguel del Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1782,
+        "hasta": 1783,
+        "regla": "documentada",
+        "inicioRegistrado": "1782",
+        "finRegistrado": "1783-08-05"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "limitaciones": "Plan modificado; no representar como administración plenamente instalada.",
+      "eventos": [
+        "5D:ordenanza-intendentes-1782",
+        "6S:T10"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-I-CBA",
+      "nombre": "Intendencia de Córdoba del Tucumán",
+      "rotulo": "Intendencia de Córdoba del Tucumán",
+      "tipo": "intendencia",
+      "nivel": "intendencia",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Córdoba",
+        "punto": {
+          "lon": -64.1836065316143,
+          "lat": -31.416804474519,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "cordoba"
+          },
+          "nombreRegistro": "Córdoba — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1783,
+        "hasta": 1820,
+        "regla": "documentada",
+        "inicioRegistrado": "1783-08-05",
+        "finRegistrado": "1820"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "limitaciones": "Fecha de disposición; instalación y posteriores cambios no cerrados. Sin polígono.",
+      "eventos": [
+        "6S:T10",
+        "6S:T13",
+        "6S:T22",
+        "6S:T21"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-I-SALTA",
+      "nombre": "Intendencia de Salta del Tucumán",
+      "rotulo": "Intendencia de Salta del Tucumán",
+      "tipo": "intendencia",
+      "nivel": "intendencia",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Salta",
+        "punto": {
+          "lon": -65.4102860355135,
+          "lat": -24.7892720320797,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "salta"
+          },
+          "nombreRegistro": "Salta — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1783,
+        "hasta": 1814,
+        "regla": "documentada",
+        "inicioRegistrado": "1783-08-05",
+        "finRegistrado": "1814-10-08"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "limitaciones": "Fecha de disposición; instalación y posteriores cambios no cerrados. Sin polígono.",
+      "eventos": [
+        "6S:T10",
+        "6S:T15"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CUYO1813",
+      "nombre": "Gobierno Intendencia de Cuyo",
+      "rotulo": "Gobierno Intendencia de Cuyo",
+      "tipo": "intendencia_revolucionaria",
+      "nivel": "intendencia",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Mendoza",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1813,
+        "hasta": 1820,
+        "regla": "documentada",
+        "inicioRegistrado": "1813-11-29",
+        "finRegistrado": "1820"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S22"
+      ],
+      "limitaciones": "Capital conocida a escala ciudad; no se suministran coordenadas.",
+      "eventos": [
+        "6S:T13",
+        "6S:T18",
+        "6S:T20",
+        "6S:T19"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CORR",
+      "nombre": "Provincia de Corrientes",
+      "rotulo": "Provincia de Corrientes",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Corrientes; residencia en Candelaria en guerra según decreto",
+        "punto": {
+          "lon": -58.8394728460849,
+          "lat": -27.4633450136008,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "corrientes"
+          },
+          "nombreRegistro": "Corrientes — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1814,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1814-09-10",
+        "finRegistrado": "",
+        "motivo": "Provincia que continúa: sin fecha de extinción porque no se extinguió."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S24",
+        "6S:S25",
+        "6S:S26"
+      ],
+      "limitaciones": "Ámbito normativo y control artiguista/directorial distintos; no polígono actual.",
+      "eventos": [
+        "6D:h25-pacto-federal",
+        "6S:T14"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-SALTA1814",
+      "nombre": "Provincia de Salta",
+      "rotulo": "Provincia de Salta",
+      "tipo": "provincia_intendencia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Salta",
+        "punto": {
+          "lon": -65.4102860355135,
+          "lat": -24.7892720320797,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "salta"
+          },
+          "nombreRegistro": "Salta — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1814,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1814-10-08",
+        "finRegistrado": "",
+        "motivo": "Provincia que continúa (en 1834 se separa Jujuy, sin extinción de Salta)."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S23",
+        "6S:S40"
+      ],
+      "limitaciones": "Inclusión legal no acredita control; Tarija y Santa María requieren historia jurisdiccional propia.",
+      "eventos": [
+        "6S:T15",
+        "6S:T27"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-TUC1814",
+      "nombre": "Provincia del Tucumán",
+      "rotulo": "Provincia del Tucumán",
+      "tipo": "provincia_intendencia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Miguel de Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1814,
+        "hasta": 1821,
+        "regla": "documentada",
+        "inicioRegistrado": "1814-10-08",
+        "finRegistrado": "1821"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S23",
+        "6S:S37",
+        "6S:S39"
+      ],
+      "limitaciones": "No confundir con Tucumán actual ni omitir secesiones de 1820–1821.",
+      "eventos": [
+        "6S:T15",
+        "6S:T23",
+        "6S:T25"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-SF",
+      "nombre": "Provincia de Santa Fe",
+      "rotulo": "Provincia de Santa Fe",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Santa Fe",
+        "punto": {
+          "lon": -60.7104784410123,
+          "lat": -31.6574749533861,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santa-fe"
+          },
+          "nombreRegistro": "Santa Fe — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1815,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1815",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S27",
+        "6S:S28"
+      ],
+      "limitaciones": "Proceso marzo–abril; 26 de abril es fecha conmemorativa; control disputado.",
+      "eventos": [
+        "6D:h25-pacto-federal",
+        "6S:T16"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-BA",
+      "nombre": "Provincia de Buenos Aires",
+      "rotulo": "Provincia de Buenos Aires",
+      "tipo": "provincia_identidad_continuada",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1820",
+        "finRegistrado": "",
+        "motivo": "Identidad provincial continuada; entre 1852 y 1860 la reemplaza en el mapa su fase como Estado de Buenos Aires."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S61",
+        "6S:S63",
+        "6S:S41"
+      ],
+      "limitaciones": "Identidad continúa a través del Estado 1852–1860; sólo cambian relaciones institucionales.",
+      "eventos": [
+        "5D:pacto-flores-1859",
+        "6D:h25-pacto-federal",
+        "6D:h28-dos-organizaciones",
+        "6S:T17",
+        "6S:T34",
+        "6S:T37"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CBA",
+      "nombre": "Provincia de Córdoba",
+      "rotulo": "Provincia de Córdoba",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Córdoba",
+        "punto": {
+          "lon": -64.1836065316143,
+          "lat": -31.416804474519,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "cordoba"
+          },
+          "nombreRegistro": "Córdoba — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1820",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S36"
+      ],
+      "limitaciones": "18 de marzo conmemorativo no es creación comprobada en 1820.",
+      "eventos": [
+        "6S:T22",
+        "6S:T37"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-TUC-REP",
+      "nombre": "República del Tucumán",
+      "rotulo": "República del Tucumán",
+      "tipo": "organizacion_provincial_contextual",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Miguel de Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": 1821,
+        "regla": "documentada",
+        "inicioRegistrado": "1820",
+        "finRegistrado": "1821"
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S60"
+      ],
+      "limitaciones": "S60 refiere etapa constitucional septiembre1820–agosto1821; actos previos y control territorial pendientes.",
+      "eventos": [
+        "6S:T24"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-MZA",
+      "nombre": "Provincia de Mendoza",
+      "rotulo": "Provincia de Mendoza",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Mendoza",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1820-03",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S33"
+      ],
+      "limitaciones": "Resolución mensual; no adjudicar un mismo día a las tres autonomías.",
+      "eventos": [
+        "6S:T20"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-SJ",
+      "nombre": "Provincia de San Juan",
+      "rotulo": "Provincia de San Juan",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Juan",
+        "punto": {
+          "lon": -68.5250172058885,
+          "lat": -31.5372590360945,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "san-juan"
+          },
+          "nombreRegistro": "San Juan — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1820-03-01",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S32"
+      ],
+      "limitaciones": "Cotejar acta: la página institucional contiene una inconsistencia en otra fecha.",
+      "eventos": [
+        "6S:T19"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-SDE",
+      "nombre": "Provincia de Santiago del Estero",
+      "rotulo": "Provincia de Santiago del Estero",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1820-04-27",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S37",
+        "6S:S38"
+      ],
+      "limitaciones": "Día convencional inferido; acta sin fecha según Gargaro.",
+      "eventos": [
+        "6S:T23"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-TUC",
+      "nombre": "Provincia de Tucumán tras las separaciones",
+      "rotulo": "Provincia de Tucumán",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Miguel de Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1821,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1821",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa tras las separaciones de 1820–1821."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S23",
+        "6S:S38",
+        "6S:S39"
+      ],
+      "limitaciones": "Entidad residual analítica; 1821 es fase de consolidación, no acta de creación nueva.",
+      "eventos": [
+        "6S:T25"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-JUJ",
+      "nombre": "Provincia de Jujuy",
+      "rotulo": "Provincia de Jujuy",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Salvador de Jujuy",
+        "punto": {
+          "lon": -65.2994830799205,
+          "lat": -24.1858286711634,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "jujuy"
+          },
+          "nombreRegistro": "San Salvador de Jujuy — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1834,
+        "hasta": null,
+        "regla": "continua",
+        "inicioRegistrado": "1834-11-18",
+        "finRegistrado": "",
+        "motivo": "Provincia autónoma que continúa."
+      },
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S40"
+      ],
+      "limitaciones": "Acta y reconocimiento de Salta no cotejados; litigios no resueltos.",
+      "eventos": [
+        "6S:T27"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-BA-EST",
+      "nombre": "Estado de Buenos Aires",
+      "rotulo": "Estado de Buenos Aires",
+      "tipo": "estado_separado_fase_de_E_BA",
+      "nivel": "estado",
+      "prioridad": 1,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "vigencia": {
+        "desde": 1852,
+        "hasta": 1860,
+        "regla": "documentada",
+        "inicioRegistrado": "1852",
+        "finRegistrado": "1860"
+      },
+      "sustituye": "6S:E-BA",
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S41",
+        "6S:S04"
+      ],
+      "limitaciones": "Separación 1852, constitución 1854, pacto 1859 y reforma 1860; implementación conflictiva hasta 1862. Fin aquí es cambio constitucional, no control instantáneo.",
+      "eventos": [
+        "5D:pacto-flores-1859",
+        "6D:h28-dos-organizaciones",
+        "6S:T31",
+        "6S:T34"
+      ],
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    }
+  ],
+  "organizacionesSinUbicar": [
+    {
+      "entidad": "6S:E-PERU",
+      "nombre": "Virreinato del Perú",
+      "tipo": "virreinato",
+      "sede": "Lima",
+      "desde": 1542,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Lima: no hay punto registrado.",
+      "fuentes": [
+        "6S:S15"
+      ],
+      "eventos": [
+        "6C:virreinato-1776",
+        "6R:gobernacion-tucuman-1563",
+        "6S:T04"
+      ]
+    },
+    {
+      "entidad": "6S:E-CHILE",
+      "nombre": "Gobernación de Chile",
+      "tipo": "gobernacion",
+      "sede": "Santiago",
+      "desde": 1541,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Santiago de Chile: no hay punto registrado.",
+      "fuentes": [
+        "6S:S16",
+        "6S:S17"
+      ],
+      "eventos": [
+        "6R:gobernacion-tucuman-1563",
+        "6S:T03",
+        "6S:T05"
+      ]
+    },
+    {
+      "entidad": "6S:E-NLEON",
+      "nombre": "Nueva León: concesión a Alcazaba",
+      "tipo": "gobernacion_concedida",
+      "sede": "",
+      "desde": 1534,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Concesión: conceder una jurisdicción no es ocuparla; sin sede.",
+      "fuentes": [
+        "6S:S13"
+      ],
+      "eventos": [
+        "6S:T02"
+      ]
+    },
+    {
+      "entidad": "6S:E-NAND",
+      "nombre": "Nueva Andalucía: concesión a Mendoza",
+      "tipo": "gobernacion_concedida",
+      "sede": "",
+      "desde": 1534,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Concesión: conceder una jurisdicción no es ocuparla; sin sede.",
+      "fuentes": [
+        "6S:S14"
+      ],
+      "eventos": [
+        "6S:T01"
+      ]
+    },
+    {
+      "entidad": "6S:E-RP-PY",
+      "nombre": "Gobernación del Río de la Plata y Paraguay",
+      "tipo": "gobernacion_contextual",
+      "sede": "Asunción",
+      "desde": null,
+      "hasta": 1617,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Asunción: no hay punto registrado.",
+      "fuentes": [
+        "6S:S14",
+        "6S:S18"
+      ],
+      "eventos": [
+        "6S:T07"
+      ]
+    },
+    {
+      "entidad": "6S:E-PY1617",
+      "nombre": "Gobernación del Paraguay",
+      "tipo": "gobernacion",
+      "sede": "Asunción",
+      "desde": 1617,
+      "hasta": 1782,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Asunción: no hay punto registrado.",
+      "fuentes": [
+        "6S:S18",
+        "6S:S20"
+      ],
+      "eventos": [
+        "6S:T07"
+      ]
+    },
+    {
+      "entidad": "6S:E-I-ASU",
+      "nombre": "Intendencia de Paraguay",
+      "tipo": "intendencia",
+      "sede": "Asunción",
+      "desde": 1782,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Asunción: no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "5D:ordenanza-intendentes-1782"
+      ]
+    },
+    {
+      "entidad": "6S:E-I-POT",
+      "nombre": "Intendencia de Potosí",
+      "tipo": "intendencia",
+      "sede": "Potosí",
+      "desde": 1782,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Potosí: no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "5D:ordenanza-intendentes-1782"
+      ]
+    },
+    {
+      "entidad": "6S:E-I-PAZ",
+      "nombre": "Intendencia de La Paz",
+      "tipo": "intendencia",
+      "sede": "La Paz",
+      "desde": 1782,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en La Paz: no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "5D:ordenanza-intendentes-1782"
+      ]
+    },
+    {
+      "entidad": "6S:E-I-CHA",
+      "nombre": "Intendencia de La Plata / Charcas",
+      "tipo": "intendencia",
+      "sede": "La Plata",
+      "desde": 1782,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en La Plata (Charcas): no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "5D:ordenanza-intendentes-1782"
+      ]
+    },
+    {
+      "entidad": "6S:E-I-COCHA",
+      "nombre": "Intendencia de Cochabamba",
+      "tipo": "intendencia",
+      "sede": "Cochabamba",
+      "desde": 1783,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Cochabamba: no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-PLAN-SCZ",
+      "nombre": "Intendencia proyectada de Santa Cruz de la Sierra",
+      "tipo": "intendencia_plan_1782",
+      "sede": "Santa Cruz de la Sierra",
+      "desde": 1782,
+      "hasta": 1783,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede proyectada en Santa Cruz de la Sierra: no hay punto registrado.",
+      "fuentes": [
+        "6S:S20",
+        "6S:S21"
+      ],
+      "eventos": [
+        "5D:ordenanza-intendentes-1782",
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-G-MON",
+      "nombre": "Gobierno de Montevideo",
+      "tipo": "gobierno_regimen_especial",
+      "sede": "",
+      "desde": null,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Gobierno de régimen especial sin sede registrada.",
+      "fuentes": [
+        "6S:S20"
+      ],
+      "eventos": [
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-G-MIS",
+      "nombre": "Gobierno de Misiones",
+      "tipo": "gobierno_regimen_especial",
+      "sede": "",
+      "desde": null,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Gobierno de régimen especial sin sede registrada.",
+      "fuentes": [
+        "6S:S20"
+      ],
+      "eventos": [
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-G-MOX",
+      "nombre": "Gobierno de Moxos",
+      "tipo": "gobierno_regimen_especial",
+      "sede": "",
+      "desde": null,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Gobierno de régimen especial sin sede registrada.",
+      "fuentes": [
+        "6S:S20"
+      ],
+      "eventos": [
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-G-CHI",
+      "nombre": "Gobierno de Chiquitos",
+      "tipo": "gobierno_regimen_especial",
+      "sede": "",
+      "desde": null,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Gobierno de régimen especial sin sede registrada.",
+      "fuentes": [
+        "6S:S20"
+      ],
+      "eventos": [
+        "6S:T10"
+      ]
+    },
+    {
+      "entidad": "6S:E-ER",
+      "nombre": "Provincia de Entre Ríos",
+      "tipo": "provincia",
+      "sede": "Concepción del Uruguay según decreto; cambios posteriores pendientes",
+      "desde": 1814,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes): no hay punto registrado.",
+      "fuentes": [
+        "6S:S24",
+        "6S:S25",
+        "6S:S26",
+        "6S:S03",
+        "6S:S42"
+      ],
+      "eventos": [
+        "6D:h25-pacto-federal",
+        "6S:T14",
+        "6S:T30",
+        "6S:T32",
+        "6S:T37"
+      ]
+    },
+    {
+      "entidad": "6S:E-ER-REP",
+      "nombre": "República de Entre Ríos",
+      "tipo": "union_provincial_contextual",
+      "sede": "",
+      "desde": 1820,
+      "hasta": 1821,
+      "motivo": "sin_sede",
+      "detalle": "Unión provincial contextual, por corroborar; sin sede registrada.",
+      "fuentes": [
+        "6S:S59"
+      ],
+      "eventos": [
+        "6S:T24"
+      ]
+    },
+    {
+      "entidad": "6S:E-SL",
+      "nombre": "Provincia de San Luis",
+      "tipo": "provincia_autonoma",
+      "sede": "San Luis",
+      "desde": 1820,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en San Luis: no hay punto registrado.",
+      "fuentes": [
+        "6S:S29",
+        "6S:S30",
+        "6S:S31"
+      ],
+      "eventos": [
+        "6S:T18"
+      ]
+    },
+    {
+      "entidad": "6S:E-LR",
+      "nombre": "Provincia de La Rioja",
+      "tipo": "provincia_autonoma",
+      "sede": "La Rioja",
+      "desde": 1820,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en La Rioja: no hay punto registrado.",
+      "fuentes": [
+        "6S:S34",
+        "6S:S35"
+      ],
+      "eventos": [
+        "6S:T21"
+      ]
+    },
+    {
+      "entidad": "6S:E-CAT",
+      "nombre": "Provincia de Catamarca",
+      "tipo": "provincia_autonoma",
+      "sede": "Catamarca",
+      "desde": 1821,
+      "hasta": null,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Catamarca: no hay punto registrado.",
+      "fuentes": [
+        "6S:S39"
+      ],
+      "eventos": [
+        "6S:T25"
+      ]
+    },
+    {
+      "entidad": "6S:E-CONF",
+      "nombre": "Confederación Argentina",
+      "tipo": "vinculo_interprovincial",
+      "sede": "Sede nacional Paraná en fase 1854–1861; no capital única para toda la etapa",
+      "desde": 1831,
+      "hasta": null,
+      "motivo": "sin_sede",
+      "detalle": "Vínculo interprovincial sin capital única para toda la etapa (Paraná solo en 1854–1861, sin punto registrado).",
+      "fuentes": [
+        "6S:S58",
+        "6S:S56",
+        "6S:S55"
+      ],
+      "eventos": [
+        "5D:constitucion-1853",
+        "5D:pacto-flores-1859",
+        "6D:h25-pacto-federal",
+        "6D:h28-dos-organizaciones",
+        "6S:T30",
+        "6S:T34",
+        "6S:T37"
+      ]
+    },
+    {
+      "entidad": "6S:E-NAC1862",
+      "nombre": "Territorios fuera de límites o posesión provinciales",
+      "tipo": "categoria_juridica_no_poligono",
+      "sede": "",
+      "desde": 1862,
+      "hasta": null,
+      "motivo": "categoria_juridica",
+      "detalle": "Categoría jurídica, no una entidad con sede ni polígono.",
+      "fuentes": [
+        "6S:S43"
+      ],
+      "eventos": [
+        "5D:ley-28-1862",
+        "6S:T36"
+      ]
+    },
+    {
+      "entidad": "6S:E-ER-FED",
+      "nombre": "Entre Ríos federalizada",
+      "tipo": "estado_institucional_federal",
+      "sede": "Paraná",
+      "desde": 1854,
+      "hasta": 1858,
+      "motivo": "sede_sin_punto",
+      "detalle": "Sede en Paraná: no hay punto registrado.",
+      "fuentes": [
+        "6S:S42"
+      ],
+      "eventos": [
+        "6S:T30",
+        "6S:T32"
+      ]
+    }
+  ],
+  "redes": [
+    {
+      "id": "red-tucuman",
+      "nombre": "Red de ciudades del Tucumán",
+      "rotulo": "Red de ciudades del Tucumán",
+      "nota": "Santiago del Estero como referencia de la red de fundaciones del Tucumán («Madre de Ciudades»). Cada vínculo es institucional y regional: no prueba que la expedición fundadora partiera de Santiago (los datos registran direct = false y sin origen de expedición).",
+      "ventana": {
+        "desde": 1565,
+        "hasta": 1593,
+        "segun": "primera y última fecha de los vínculos registrados de la red"
+      }
+    }
+  ],
+  "conexiones": [
+    {
+      "id": "red-tucuman-ibatin",
+      "tipo": "vinculo_red",
+      "red": "red-tucuman",
+      "evento": "6C:tucuman-ibatín-1565",
+      "eventos": [
+        "6C:tucuman-ibatín-1565"
+      ],
+      "fecha": {
+        "desde": 1565,
+        "hasta": 1565,
+        "texto": "1565-05-31"
+      },
+      "origen": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "asentamiento": "san-miguel-de-tucuman",
+        "rotulo": "San Miguel (Ibatín)",
+        "punto": {
+          "lon": -65.586944444444,
+          "lat": -27.220555555556,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-i/ref-ibatin"
+          },
+          "nombreRegistro": "Ibatín (yacimiento actual)",
+          "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+          "evidencia": "Coordenada del yacimiento «Parque provincial Ibatín» en Wikidata (Q23843980), contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap a 362 m.",
+          "advertenciaRegistro": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+          "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)"
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "conexion": {
+        "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
+        "directa": false,
+        "origenExpedicion": null,
+        "actores": [
+          "Diego de Villarroel"
+        ],
+        "nota": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago."
+      },
+      "certeza": "vinculo_regional_no_expedicion",
+      "fuentes": [
+        "6C:S04",
+        "6C:S16",
+        "6R:R5",
+        "6R:R6"
+      ],
+      "advertencia": "Vínculo institucional y regional: la pertenencia a la red no prueba que la expedición fundadora partiera de Santiago del Estero. No es una ruta."
+    },
+    {
+      "id": "red-tucuman-cordoba",
+      "tipo": "vinculo_red",
+      "red": "red-tucuman",
+      "evento": "6C:cordoba-1573",
+      "eventos": [
+        "6C:cordoba-1573"
+      ],
+      "fecha": {
+        "desde": 1573,
+        "hasta": 1573,
+        "texto": "1573-07-06"
+      },
+      "origen": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "asentamiento": "cordoba",
+        "rotulo": "Córdoba",
+        "punto": {
+          "lon": -64.1836065316143,
+          "lat": -31.416804474519,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "cordoba"
+          },
+          "nombreRegistro": "Córdoba — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "conexion": {
+        "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
+        "directa": false,
+        "origenExpedicion": null,
+        "actores": [
+          "Jerónimo Luis de Cabrera"
+        ],
+        "nota": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago."
+      },
+      "certeza": "vinculo_regional_no_expedicion",
+      "fuentes": [
+        "6C:S05",
+        "6C:S13",
+        "6C:S04"
+      ],
+      "advertencia": "Vínculo institucional y regional: la pertenencia a la red no prueba que la expedición fundadora partiera de Santiago del Estero. No es una ruta."
+    },
+    {
+      "id": "red-tucuman-salta",
+      "tipo": "vinculo_red",
+      "red": "red-tucuman",
+      "evento": "6C:salta-1582",
+      "eventos": [
+        "6C:salta-1582"
+      ],
+      "fecha": {
+        "desde": 1582,
+        "hasta": 1582,
+        "texto": "1582-04-16"
+      },
+      "origen": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "asentamiento": "salta",
+        "rotulo": "Salta",
+        "punto": {
+          "lon": -65.4102860355135,
+          "lat": -24.7892720320797,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "salta"
+          },
+          "nombreRegistro": "Salta — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "conexion": {
+        "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
+        "directa": false,
+        "origenExpedicion": null,
+        "actores": [
+          "Hernando de Lerma"
+        ],
+        "nota": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago."
+      },
+      "certeza": "vinculo_regional_no_expedicion",
+      "fuentes": [
+        "6C:S04",
+        "6C:S14"
+      ],
+      "advertencia": "Vínculo institucional y regional: la pertenencia a la red no prueba que la expedición fundadora partiera de Santiago del Estero. No es una ruta."
+    },
+    {
+      "id": "red-tucuman-la-rioja",
+      "tipo": "vinculo_red",
+      "red": "red-tucuman",
+      "evento": "6R:la-rioja-1591",
+      "eventos": [
+        "6R:la-rioja-1591"
+      ],
+      "fecha": {
+        "desde": 1591,
+        "hasta": 1591,
+        "texto": "1591"
+      },
+      "origen": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "asentamiento": "la-rioja",
+        "rotulo": "La Rioja",
+        "punto": null
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": false,
+      "motivoNoDibujable": "Un extremo no tiene punto registrado: el vínculo se nombra en la leyenda, no se dibuja.",
+      "conexion": {
+        "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
+        "directa": false,
+        "origenExpedicion": null,
+        "actores": [
+          "Juan Ramírez de Velasco"
+        ],
+        "nota": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago."
+      },
+      "certeza": "vinculo_regional_no_expedicion",
+      "fuentes": [
+        "6C:S04",
+        "6R:R18"
+      ],
+      "advertencia": "Vínculo institucional y regional: la pertenencia a la red no prueba que la expedición fundadora partiera de Santiago del Estero. No es una ruta."
+    },
+    {
+      "id": "red-tucuman-jujuy",
+      "tipo": "vinculo_red",
+      "red": "red-tucuman",
+      "evento": "6C:jujuy-1593",
+      "eventos": [
+        "6C:jujuy-1593"
+      ],
+      "fecha": {
+        "desde": 1593,
+        "hasta": 1593,
+        "texto": "1593"
+      },
+      "origen": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "asentamiento": "jujuy",
+        "rotulo": "Jujuy",
+        "punto": {
+          "lon": -65.2994830799205,
+          "lat": -24.1858286711634,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "jujuy"
+          },
+          "nombreRegistro": "San Salvador de Jujuy — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "conexion": {
+        "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
+        "directa": false,
+        "origenExpedicion": null,
+        "actores": [
+          "Francisco de Argañarás y Murguía; antecedente de Ciudad de Nieva (1561) por Juan Pérez de Zurita"
+        ],
+        "nota": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago."
+      },
+      "certeza": "vinculo_regional_no_expedicion",
+      "fuentes": [
+        "6C:S04",
+        "6C:S17",
+        "6C:unju-conmemoracion-1593"
+      ],
+      "advertencia": "Vínculo institucional y regional: la pertenencia a la red no prueba que la expedición fundadora partiera de Santiago del Estero. No es una ruta."
+    },
+    {
+      "id": "traslado-santa-fe",
+      "tipo": "traslado",
+      "evento": "6R:santa-fe-old-to-current",
+      "eventos": [
+        "6C:santa-fe-1573",
+        "6R:santa-fe-old-to-current"
+      ],
+      "fecha": {
+        "desde": 1651,
+        "hasta": 1660,
+        "texto": "1651-1660"
+      },
+      "origen": {
+        "asentamiento": "santa-fe",
+        "rotulo": "Santa Fe la Vieja",
+        "punto": {
+          "lon": -60.1583161,
+          "lat": -31.2131147,
+          "clase": "emplazamiento_comprobado",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santa-fe-vieja"
+          },
+          "nombreRegistro": "Santa Fe la Vieja: parque sobre el asiento histórico",
+          "precision": "escala_de_sitio_no_punto_del_acto",
+          "confianza": "alta_en_identidad_del_sitio_media_en_coordenada",
+          "evidencia": "SF-PARQUE y SF-RUINAS identifican el asiento histórico; OSM identifica el mismo parque. No es un punto de plaza, acta ni edificio colonial particular.",
+          "licencia": "ODbL 1.0",
+          "atribucion": "© OpenStreetMap contributors; openstreetmap.org/copyright; punto representativo ODbL 1.0."
+        }
+      },
+      "destino": {
+        "asentamiento": "santa-fe",
+        "rotulo": "Santa Fe",
+        "punto": {
+          "lon": -60.7104784410123,
+          "lat": -31.6574749533861,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santa-fe"
+          },
+          "nombreRegistro": "Santa Fe — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6R:santa-fe-old-to-current",
+        "tipo": "traslado gradual",
+        "origenContinua": false,
+        "descripcion": "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo."
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6R:R7",
+        "6R:R19"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "traslado-san-miguel",
+      "tipo": "traslado",
+      "evento": "6R:ibatín-to-la-toma-1685",
+      "eventos": [
+        "6C:tucuman-ibatín-1565",
+        "6R:ibatín-to-la-toma-1685"
+      ],
+      "fecha": {
+        "desde": 1685,
+        "hasta": 1685,
+        "texto": "1685"
+      },
+      "origen": {
+        "asentamiento": "san-miguel-de-tucuman",
+        "rotulo": "San Miguel (Ibatín)",
+        "punto": {
+          "lon": -65.586944444444,
+          "lat": -27.220555555556,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-i/ref-ibatin"
+          },
+          "nombreRegistro": "Ibatín (yacimiento actual)",
+          "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+          "evidencia": "Coordenada del yacimiento «Parque provincial Ibatín» en Wikidata (Q23843980), contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap a 362 m.",
+          "advertenciaRegistro": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+          "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)"
+        }
+      },
+      "destino": {
+        "asentamiento": "san-miguel-de-tucuman",
+        "rotulo": "San Miguel de Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6R:ibatín-to-la-toma-1685",
+        "tipo": "traslado",
+        "origenContinua": false,
+        "descripcion": "Turismo oficial identifica Ibatín y traslado a La Toma"
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6R:R5"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "barco-i-ii",
+      "tipo": "traslado",
+      "evento": "6C:el-barco-1550",
+      "eventos": [
+        "6C:el-barco-1550",
+        "6R:barco-ii-1551"
+      ],
+      "fecha": {
+        "desde": 1551,
+        "hasta": 1551,
+        "texto": "1551"
+      },
+      "origen": {
+        "asentamiento": "barco-i",
+        "rotulo": "El Barco I",
+        "punto": {
+          "lon": -65.45,
+          "lat": -27.1,
+          "clase": "region_documentada",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-i/view"
+          },
+          "nombreRegistro": "Piedemonte tucumano",
+          "precision": "región documentada · sin límites medidos",
+          "evidencia": "Encuadre regional del piedemonte del sur de Tucumán: valle de Gualán y entorno de Monteros, Ibatín y Concepción, con las cuencas de los ríos Pueblo Viejo, Gastona y Marapa. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1550.",
+          "descripcionDocumental": "Piedemonte del sur de Tucumán, valle de Gualán: entorno de Monteros, Ibatín y Concepción y cuencas de los ríos Pueblo Viejo, Gastona y Marapa.",
+          "fuentesRegion": [
+            "levillier-1926",
+            "doucet-1984",
+            "unne-maeder",
+            "carmignani-2018",
+            "igareta-2012",
+            "wikipedia-el-barco",
+            "edisalta-barco"
+          ]
+        }
+      },
+      "destino": {
+        "asentamiento": "barco-ii",
+        "rotulo": "El Barco II",
+        "punto": {
+          "lon": -66,
+          "lat": -26,
+          "clase": "region_documentada",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-ii/view"
+          },
+          "nombreRegistro": "Valle Calchaquí",
+          "precision": "región documentada · sin límites medidos",
+          "evidencia": "Encuadre regional del valle Calchaquí (Salta): valle de Quiriquiri y corredor entre San Carlos y Angastaco. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1551.",
+          "descripcionDocumental": "Valle Calchaquí (Salta), valle de Quiriquiri; la ubicación dentro del valle no está precisada. Las localidades actuales de San Carlos, Angastaco y Cafayate solo orientan sobre el valle.",
+          "fuentesRegion": [
+            "levillier-1926",
+            "doucet-1984",
+            "unne-maeder",
+            "carmignani-2018",
+            "wikipedia-el-barco",
+            "edisalta-barco"
+          ]
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": false,
+      "motivoNoDibujable": "Origen y destino son regiones con sitio desconocido: un arco entre centros de encuadre sugeriría una distancia y un sentido que la fuente no da (decisión 7B-1: ni rutas ni flechas en la secuencia del Barco). La secuencia se lee en el indicador de estados y en los rótulos regionales atenuados.",
+      "relacion": {
+        "id": "6R:barco-i-to-ii",
+        "tipo": "traslado",
+        "origenContinua": false,
+        "descripcion": "Carmignani registra paso al valle Calchaquí/Quiriquiri; itinerario desconocido."
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6R:R1"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "barco-ii-iii",
+      "tipo": "traslado",
+      "evento": "6R:barco-ii-1551",
+      "eventos": [
+        "6R:barco-ii-1551",
+        "6R:barco-iii-1552"
+      ],
+      "fecha": {
+        "desde": 1552,
+        "hasta": 1552,
+        "texto": "1552"
+      },
+      "origen": {
+        "asentamiento": "barco-ii",
+        "rotulo": "El Barco II",
+        "punto": {
+          "lon": -66,
+          "lat": -26,
+          "clase": "region_documentada",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-ii/view"
+          },
+          "nombreRegistro": "Valle Calchaquí",
+          "precision": "región documentada · sin límites medidos",
+          "evidencia": "Encuadre regional del valle Calchaquí (Salta): valle de Quiriquiri y corredor entre San Carlos y Angastaco. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1551.",
+          "descripcionDocumental": "Valle Calchaquí (Salta), valle de Quiriquiri; la ubicación dentro del valle no está precisada. Las localidades actuales de San Carlos, Angastaco y Cafayate solo orientan sobre el valle.",
+          "fuentesRegion": [
+            "levillier-1926",
+            "doucet-1984",
+            "unne-maeder",
+            "carmignani-2018",
+            "wikipedia-el-barco",
+            "edisalta-barco"
+          ]
+        }
+      },
+      "destino": {
+        "asentamiento": "barco-iii",
+        "rotulo": "El Barco III",
+        "punto": {
+          "lon": -64.4,
+          "lat": -27.7,
+          "clase": "region_documentada",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-iii/view"
+          },
+          "nombreRegistro": "Entorno del río Dulce",
+          "precision": "región documentada · sin límites medidos",
+          "evidencia": "Encuadre regional de la cuenca del río Dulce, en el entorno de Santiago del Estero y La Banda. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1552. El cauce resaltado es el actual (Natural Earth, simplificado), no el de 1552.",
+          "descripcionDocumental": "Cuenca del río Dulce: entorno histórico de Santiago del Estero y La Banda.",
+          "fuentesRegion": [
+            "medina-yocca-unse",
+            "carmignani-2018",
+            "doucet-1984",
+            "igareta-2012",
+            "castiglione-2012",
+            "wikipedia-el-barco",
+            "edisalta-barco"
+          ]
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": false,
+      "motivoNoDibujable": "Regiones con sitio desconocido; ver barco-i-ii.",
+      "relacion": {
+        "id": "6R:barco-ii-to-iii",
+        "tipo": "traslado",
+        "origenContinua": false,
+        "descripcion": "Paso del valle a llanos/río Dulce; explicaciones en disputa; itinerario desconocido."
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6R:R1"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "barco-iii-santiago",
+      "tipo": "traslado",
+      "evento": "6R:barco-iii-1552",
+      "eventos": [
+        "6C:santiago-del-estero-1553",
+        "6R:barco-iii-1552"
+      ],
+      "fecha": {
+        "desde": 1553,
+        "hasta": 1553,
+        "texto": "1553"
+      },
+      "origen": {
+        "asentamiento": "barco-iii",
+        "rotulo": "El Barco III",
+        "punto": {
+          "lon": -64.4,
+          "lat": -27.7,
+          "clase": "region_documentada",
+          "procedencia": {
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-barco-iii/view"
+          },
+          "nombreRegistro": "Entorno del río Dulce",
+          "precision": "región documentada · sin límites medidos",
+          "evidencia": "Encuadre regional de la cuenca del río Dulce, en el entorno de Santiago del Estero y La Banda. Es una ayuda de navegación: no es un perímetro histórico medido ni indica dónde estuvo el asentamiento de 1552. El cauce resaltado es el actual (Natural Earth, simplificado), no el de 1552.",
+          "descripcionDocumental": "Cuenca del río Dulce: entorno histórico de Santiago del Estero y La Banda.",
+          "fuentesRegion": [
+            "medina-yocca-unse",
+            "carmignani-2018",
+            "doucet-1984",
+            "igareta-2012",
+            "castiglione-2012",
+            "wikipedia-el-barco",
+            "edisalta-barco"
+          ]
+        }
+      },
+      "destino": {
+        "asentamiento": "santiago-del-estero",
+        "rotulo": "Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": false,
+      "motivoNoDibujable": "Origen regional con punto no identificado y acto en debate (mudanza o refundación de 1553); ver barco-i-ii.",
+      "relacion": {
+        "id": "6R:barco-iii-to-santiago",
+        "tipo": "traslado/refundación",
+        "origenContinua": false,
+        "descripcion": "Aguirre muda/refunda; número de asientos varía entre síntesis; itinerario desconocido."
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6R:R1",
+        "6R:R2"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "dependencia-cuyo-1776",
+      "tipo": "dependencia",
+      "evento": "6C:virreinato-1776",
+      "eventos": [
+        "6C:virreinato-1776"
+      ],
+      "fecha": {
+        "desde": 1776,
+        "hasta": 1776,
+        "texto": "1776-08-01"
+      },
+      "origen": {
+        "organizacion": "6S:E-CUYO-COL",
+        "rotulo": "Cuyo (jurisdicción de Chile)",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-VRP",
+        "rotulo": "Virreinato del Río de la Plata",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R04",
+        "tipo": "transferencia dependencia",
+        "origenContinua": false,
+        "descripcion": "Cesa aquí la etapa bajo Chile, no la región ni una entidad física."
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S20"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "separacion-cuyo-1813",
+      "tipo": "separacion",
+      "evento": "6S:T13",
+      "eventos": [
+        "6S:T13"
+      ],
+      "fecha": {
+        "desde": 1813,
+        "hasta": 1813,
+        "texto": "1813-11-29"
+      },
+      "origen": {
+        "organizacion": "6S:E-I-CBA",
+        "rotulo": "Intendencia de Córdoba del Tucumán",
+        "punto": {
+          "lon": -64.1836065316143,
+          "lat": -31.416804474519,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "cordoba"
+          },
+          "nombreRegistro": "Córdoba — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-CUYO1813",
+        "rotulo": "Gobierno Intendencia de Cuyo",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R11",
+        "tipo": "separacion",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S22"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "separacion-corrientes-1814",
+      "tipo": "separacion",
+      "evento": "6S:T14",
+      "eventos": [
+        "6S:T14"
+      ],
+      "fecha": {
+        "desde": 1814,
+        "hasta": 1814,
+        "texto": "1814-09-10"
+      },
+      "origen": {
+        "organizacion": "6S:E-I-BA",
+        "rotulo": "Intendencia de Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-CORR",
+        "rotulo": "Provincia de Corrientes",
+        "punto": {
+          "lon": -58.8394728460849,
+          "lat": -27.4633450136008,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "corrientes"
+          },
+          "nombreRegistro": "Corrientes — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R12",
+        "tipo": "separacion",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S24"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "division-tucuman-1814",
+      "tipo": "separacion",
+      "evento": "6S:T15",
+      "eventos": [
+        "6S:T15"
+      ],
+      "fecha": {
+        "desde": 1814,
+        "hasta": 1814,
+        "texto": "1814-10-08"
+      },
+      "origen": {
+        "organizacion": "6S:E-I-SALTA",
+        "rotulo": "Intendencia de Salta del Tucumán",
+        "punto": {
+          "lon": -65.4102860355135,
+          "lat": -24.7892720320797,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "salta"
+          },
+          "nombreRegistro": "Salta — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-TUC1814",
+        "rotulo": "Provincia del Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R13",
+        "tipo": "division",
+        "origenContinua": false,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S23"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "autonomia-santa-fe-1815",
+      "tipo": "separacion",
+      "evento": "6S:T16",
+      "eventos": [
+        "6S:T16"
+      ],
+      "fecha": {
+        "desde": 1815,
+        "hasta": 1815,
+        "texto": "1815"
+      },
+      "origen": {
+        "organizacion": "6S:E-I-BA",
+        "rotulo": "Intendencia de Buenos Aires",
+        "punto": {
+          "lon": -58.3721346807736,
+          "lat": -34.608416378045,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "buenos-aires"
+          },
+          "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-SF",
+        "rotulo": "Provincia de Santa Fe",
+        "punto": {
+          "lon": -60.7104784410123,
+          "lat": -31.6574749533861,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santa-fe"
+          },
+          "nombreRegistro": "Santa Fe — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R14",
+        "tipo": "autonomia proceso",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S27",
+        "6S:S28"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "autonomia-san-juan-1820",
+      "tipo": "separacion",
+      "evento": "6S:T19",
+      "eventos": [
+        "6S:T19"
+      ],
+      "fecha": {
+        "desde": 1820,
+        "hasta": 1820,
+        "texto": "1820-03-01"
+      },
+      "origen": {
+        "organizacion": "6S:E-CUYO1813",
+        "rotulo": "Gobierno Intendencia de Cuyo",
+        "punto": {
+          "lon": -68.8444442314254,
+          "lat": -32.8897325533642,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "mendoza"
+          },
+          "nombreRegistro": "Mendoza — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-SJ",
+        "rotulo": "Provincia de San Juan",
+        "punto": {
+          "lon": -68.5250172058885,
+          "lat": -31.5372590360945,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "san-juan"
+          },
+          "nombreRegistro": "San Juan — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R17",
+        "tipo": "autonomia",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S32"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "autonomia-santiago-1820",
+      "tipo": "separacion",
+      "evento": "6S:T23",
+      "eventos": [
+        "6S:T23"
+      ],
+      "fecha": {
+        "desde": 1820,
+        "hasta": 1820,
+        "texto": "1820-04-27"
+      },
+      "origen": {
+        "organizacion": "6S:E-TUC1814",
+        "rotulo": "Provincia del Tucumán",
+        "punto": {
+          "lon": -65.2037797033494,
+          "lat": -26.8303887617109,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "tucuman"
+          },
+          "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-SDE",
+        "rotulo": "Provincia de Santiago del Estero",
+        "punto": {
+          "lon": -64.259668066644,
+          "lat": -27.787684474002,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "santiago"
+          },
+          "nombreRegistro": "Santiago del Estero — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R21",
+        "tipo": "autonomia",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S37",
+        "6S:S38"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    },
+    {
+      "id": "separacion-jujuy-1834",
+      "tipo": "separacion",
+      "evento": "6S:T27",
+      "eventos": [
+        "6S:T27"
+      ],
+      "fecha": {
+        "desde": 1834,
+        "hasta": 1834,
+        "texto": "1834-11-18"
+      },
+      "origen": {
+        "organizacion": "6S:E-SALTA1814",
+        "rotulo": "Provincia de Salta",
+        "punto": {
+          "lon": -65.4102860355135,
+          "lat": -24.7892720320797,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "salta"
+          },
+          "nombreRegistro": "Salta — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "destino": {
+        "organizacion": "6S:E-JUJ",
+        "rotulo": "Provincia de Jujuy",
+        "punto": {
+          "lon": -65.2994830799205,
+          "lat": -24.1858286711634,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "narrative/camara.json",
+            "id": "jujuy"
+          },
+          "nombreRegistro": "San Salvador de Jujuy — referencia actual",
+          "precision": "ciudad_o_toponimo_actual",
+          "confianza": "media",
+          "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+          "licencia": "CC BY 4.0",
+          "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+        }
+      },
+      "grado": "C",
+      "representacion": "arco_esquematico",
+      "itinerario": "desconocido",
+      "exacta": false,
+      "dibujable": true,
+      "relacion": {
+        "id": "6S:R26",
+        "tipo": "separacion",
+        "origenContinua": true,
+        "descripcion": ""
+      },
+      "certeza": "relacion_documentada_sin_itinerario",
+      "fuentes": [
+        "6S:S40"
+      ],
+      "advertencia": "Relación documentada entre dos lugares; el arco es esquemático: no representa un itinerario ni un recorrido."
+    }
+  ],
+  "secuencias": [
+    {
+      "id": "barco-santiago",
+      "miembros": [
+        {
+          "orden": 1,
+          "lugar": "lugar-barco-i",
+          "escenas": [
+            "s03"
+          ]
+        },
+        {
+          "orden": 2,
+          "lugar": "lugar-barco-ii",
+          "escenas": [
+            "qc-barco-ii"
+          ]
+        },
+        {
+          "orden": 3,
+          "lugar": "lugar-barco-iii",
+          "escenas": [
+            "qc-barco-iii"
+          ]
+        },
+        {
+          "orden": 4,
+          "lugar": "lugar-santiago-1553",
+          "escenas": [
+            "qc-santiago"
+          ]
+        }
+      ],
+      "escenas": [
+        "s03",
+        "qc-barco-ii",
+        "qc-barco-iii",
+        "qc-santiago"
+      ]
+    }
+  ],
+  "counts": {
+    "asentamientos": 16,
+    "asentamientosDibujables": 14,
+    "organizaciones": 23,
+    "organizacionesSinUbicar": 24,
+    "conexiones": 18,
+    "conexionesDibujables": 14
+  }
+}

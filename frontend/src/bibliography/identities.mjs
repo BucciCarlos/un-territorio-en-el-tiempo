@@ -1,4 +1,7 @@
 // Identidades de presentación fijadas en 7F-A. Sin metadatos duplicados ni aprobaciones.
+// E18-H (E16-D2 §5): identidades verificadas sin código de obra (no se inventan códigos). Unificadas por ser la misma obra y el mismo PDF/artículo:
+// 6S:S66 + editorial:moreno-2017 (Moreno 2017, ReDeA) y 5D/6D:navarro-floria-2002 (mismo artículo RCHA0202110139A). La transcripción de educ.ar del Pacto
+// de Flores conserva identidad propia (no se agrupa por tratar el mismo pacto). Los demás alias nuevos de E15-I se registran con identidad propia.
 export const identities = [
   {
     "id": "bib:HIS-012",
@@ -729,7 +732,9 @@ export const identities = [
     "id": "bib:LEG-021",
     "code": "LEG-021",
     "aliases": [
-      "6E:UN-3160"
+      "6E:UN-3160",
+      "6E:UN-3160-iri",
+      "6E:UN-3160-mandatos"
     ]
   },
   {
@@ -1475,6 +1480,57 @@ export const identities = [
     "code": "HIS-020",
     "aliases": [
       "recurso:colton-1855"
+    ]
+  },
+  {
+    "id": "unresolved:6S:S66",
+    "code": null,
+    "aliases": [
+      "6S:S66",
+      "editorial:moreno-2017"
+    ]
+  },
+  {
+    "id": "unresolved:6D:navarro-floria-2002",
+    "code": null,
+    "aliases": [
+      "6D:navarro-floria-2002",
+      "5D:navarro-floria-2002"
+    ]
+  },
+  {
+    "id": "unresolved:6C:rc-virreinato-1776",
+    "code": null,
+    "aliases": [
+      "6C:rc-virreinato-1776"
+    ]
+  },
+  {
+    "id": "unresolved:6C:comadran-ruiz",
+    "code": null,
+    "aliases": [
+      "6C:comadran-ruiz"
+    ]
+  },
+  {
+    "id": "unresolved:6D:acta-25-mayo-1810",
+    "code": null,
+    "aliases": [
+      "6D:acta-25-mayo-1810"
+    ]
+  },
+  {
+    "id": "unresolved:6D:circular-27-mayo-1810",
+    "code": null,
+    "aliases": [
+      "6D:circular-27-mayo-1810"
+    ]
+  },
+  {
+    "id": "unresolved:editorial:pacto-flores-1859-educar",
+    "code": null,
+    "aliases": [
+      "editorial:pacto-flores-1859-educar"
     ]
   }
 ];

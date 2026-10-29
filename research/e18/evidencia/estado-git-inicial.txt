@@ -1,0 +1,103 @@
+ M frontend/PUBLICACION-IMPEDIMENTOS.md
+ M frontend/content/censos-resumenes.base.json
+ M frontend/content/layers.base.json
+ M frontend/content/localizaciones.base.json
+ M frontend/content/periods.base.json
+ M frontend/docs/revision/index.html
+ M frontend/docs/revision/unidades.csv
+ M frontend/docs/revision/unidades.json
+ M frontend/public/data/census/SYNC.json
+ M frontend/public/data/editorial/README.json
+ M frontend/public/data/editorial/events.json
+ M frontend/public/data/editorial/periods.json
+ M frontend/public/data/editorial/sources.json
+ M frontend/public/data/estados/tiempos.json
+ M frontend/public/data/layers.json
+ M frontend/public/data/localizaciones/catalogo.json
+ M frontend/public/data/narrative/correcciones.json
+ M frontend/public/data/narrative/eventos.json
+ M frontend/public/data/narrative/story.json
+ M frontend/public/data/periods.json
+ M frontend/scripts/build-events.mjs
+ M frontend/scripts/inspect-dist.mjs
+ M frontend/scripts/lib/estados.mjs
+ M frontend/scripts/lib/estadosTiempos.mjs
+ M frontend/scripts/lib/history.mjs
+ M frontend/scripts/lib/jurisdicciones.mjs
+ M frontend/scripts/lib/publication.mjs
+ M frontend/scripts/sync-data.mjs
+ M frontend/src/bibliography/Bibliography.tsx
+ M frontend/src/bibliography/catalog.d.mts
+ M frontend/src/bibliography/catalog.mjs
+ M frontend/src/components/HistoryPanel.tsx
+ M frontend/src/story/Champions.tsx
+ M frontend/src/story/Cover.tsx
+ M frontend/src/story/Drawer.tsx
+ M frontend/src/story/EventViews.tsx
+ M frontend/src/story/Hud.tsx
+ M frontend/src/story/IndigenousSites.tsx
+ M frontend/src/story/Resources.tsx
+ M frontend/src/story/Story.tsx
+ M frontend/src/story/StoryMap.tsx
+ M frontend/src/story/scenes.ts
+ M frontend/src/styles/story.css
+ M frontend/tests/censos-e7p2.test.ts
+ M frontend/tests/data-integrity.test.ts
+ M frontend/tests/estados-tiempos.test.ts
+ M frontend/tests/fase6h.test.tsx
+ M frontend/tests/fase6j.test.tsx
+ M frontend/tests/fase6m.test.tsx
+ M frontend/tests/fase6qc.test.tsx
+ M frontend/tests/fase7b1.test.tsx
+ M frontend/tests/fase7b2.test.tsx
+ M frontend/tests/fase7fb.test.tsx
+ M frontend/tests/fase7pb.test.ts
+ M frontend/tests/fuentes-e9d.test.ts
+ M frontend/tests/publicacion.test.tsx
+ M research/ampliacion-concurso/6C-origenes-colonias/eventos.candidatos.json
+ M research/ampliacion-concurso/6C-origenes-colonias/fuentes.csv
+ M research/ampliacion-concurso/6D-conflictos-territorio/eventos.candidatos.json
+ M research/ampliacion-concurso/6D-conflictos-territorio/fuentes.csv
+ M research/ampliacion-concurso/6E-malvinas/cronologia.candidata.json
+ M research/ampliacion-concurso/6E-malvinas/fuentes.csv
+ M research/ampliacion-concurso/6G-direccion-narrativa/cronologia-maestra.json
+ M research/ampliacion-concurso/6G-direccion-narrativa/matriz-consolidacion.csv
+ M research/ampliacion-concurso/6R-fundaciones-traslados/cronologia-fundaciones.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/entidades-historicas.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/fuentes-y-documentos.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/transformaciones-territoriales.csv
+ M research/contenido-editorial/events.review.json
+ M research/contenido-editorial/sources.review.json
+ M research/e10/APORTES-Y-REVISIONES-CENSALES.md
+ M research/e10/BLOQUES-DE-REVISION.md
+ M research/e10/bloques/B02.md
+ M research/e10/bloques/B03.md
+ M research/e10/bloques/B04.md
+ M research/e10/bloques/B05.md
+ M research/e10/bloques/B06.md
+ M research/e10/bloques/B07.md
+ M research/e10/bloques/B08.md
+ M research/e10/bloques/B10.md
+ M research/e10/bloques/B12.md
+ M research/e10/decisiones-bloques.csv
+ M research/e10/evidencia/estado-editorial.json
+ M research/e10/evidencia/inventario-unidades-completo.json
+ M research/e10/inventario-bloques.json
+?? frontend/scripts/check-public-texts.d.mts
+?? frontend/scripts/check-public-texts.mjs
+?? frontend/scripts/lib/history.d.mts
+?? frontend/scripts/lib/restricted-terms.d.mts
+?? frontend/scripts/lib/restricted-terms.mjs
+?? frontend/tests/e17-b-actores.test.ts
+?? frontend/tests/e17-b-simbolos-fuentes.test.ts
+?? frontend/tests/e17-b-terminos-restringidos.test.ts
+?? frontend/tests/e17-public-texts.test.ts
+?? frontend/tests/e17-ui-public.test.tsx
+?? frontend/tests/e17-ui-review.test.tsx
+?? research/contenido-editorial/fichas-retenidas.review.json
+?? research/e12/
+?? research/e14/
+?? research/e15/
+?? research/e16/
+?? research/e17/

@@ -317,7 +317,7 @@ Titulares, aportes, asistencia, excepciones, modalidad de autorización, atribuc
 
 ## Revisión — precolonial
 
-Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `e7266b07b3e6513f6c8e5de197e0335781eee36f4e94db094ab8f1b087910107` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `ac05c3d31d14b919f9f983d0aea37891f6e699ea09b635a51b68bd546980ed54` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -353,8 +353,15 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
     "constitucion-texto-oficial"
   ],
   "license": {
-    "name": "Texto del proyecto — licencia por definir",
-    "status": "pending"
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
+    "conditions": [
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias."
+    ]
   },
   "uncertainty": {
     "level": "high",
@@ -372,7 +379,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — colonizacion-temprana
 
-Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `e4c4270801258db7ce2cb062bc2ce54e9989c9fcdc174e2c69a099ff896065ca` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `69e27b665bbed52eafdf008daf624bb16b3448396ed667b324d22ab7e79403d3` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -414,8 +421,15 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
     "museo-casa-rosada-fuerte"
   ],
   "license": {
-    "name": "Texto del proyecto — licencia por definir",
-    "status": "pending"
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
+    "conditions": [
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias."
+    ]
   },
   "uncertainty": {
     "level": "high",
@@ -432,7 +446,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — virreinato
 
-Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `362224a655f3eca569dd17055c424e480517b9f6ae990b89339cf6294fbf99bf` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `a385a5eed89d1a1ac76bd75ed7e307a3f09ed981fecd262d0bdfcca99c6afa36` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -475,8 +489,15 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
     "mecon-revolucion-mayo"
   ],
   "license": {
-    "name": "Texto del proyecto — licencia por definir",
-    "status": "pending"
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
+    "conditions": [
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias."
+    ]
   },
   "uncertainty": {
     "level": "unknown",
@@ -493,7 +514,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — independencia
 
-Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `f0760dcdaa2bd134742890792989fe10c860f6789d3323802f23395b9ffd9af1` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `c9beb043d81fcc7f1dc0f6f9a4b4a5a89342f9e1b58d3d7042dd3b13ea473a67` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -536,8 +557,15 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
     "sigen-independencia-1816"
   ],
   "license": {
-    "name": "Texto del proyecto — licencia por definir",
-    "status": "pending"
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
+    "conditions": [
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias."
+    ]
   },
   "uncertainty": {
     "level": "high",
@@ -554,7 +582,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — actualidad
 
-Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `53a4114110659b1a78332b61731dbe90b05d6e8367b3c12f5f5f28fd2e932df0` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/periods.json`; hash del REGISTRO COMPLETO actual: `0ac74842c2bd0211802a43a4c129f4c9f9b9618a4ecee84e22f9ac055e33811e` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -589,8 +617,15 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
     "ign-capas-sig"
   ],
   "license": {
-    "name": "Texto del proyecto — licencia por definir",
-    "status": "pending"
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
+    "conditions": [
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias."
+    ]
   },
   "uncertainty": {
     "level": "low",
@@ -605,7 +640,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — jurisdicciones-administrativas
 
-Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `fc7a1ddc47f6076a4e27c3a8967aa24e7b2b6eb7b6316365d6dbc28b4d96d859` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `c317f8a81dc016e4e327cec6527d96bfe84683b5f9f3fdda9c475b2faf7d21cf` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -640,10 +675,14 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
   "category": "administrative_jurisdiction",
   "sourceIds": [],
   "license": {
-    "name": "Textos de la ranura del proyecto — derechos pendientes de ratificación; sin geometría incorporada",
-    "status": "pending",
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
     "conditions": [
-      "Pendiente de ratificación de los derechos del texto y revisión editorial del proyecto.",
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias.",
       "No hay geometría incorporada en esta ranura: este pendiente no identifica una licencia de cartografía de terceros por conseguir."
     ]
   },
@@ -660,7 +699,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — control-territorial
 
-Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `29fb683ce5dcd06e6ee500448511f3b41b3cc8215571ddaf682ad2216c13191a` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `7c39a9beaf55245137974f3197b7c5597e44ef15afb80c5c90be1cd5d5a66e81` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -695,10 +734,14 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
   "category": "territorial_control",
   "sourceIds": [],
   "license": {
-    "name": "Textos de la ranura del proyecto — derechos pendientes de ratificación; sin geometría incorporada",
-    "status": "pending",
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
     "conditions": [
-      "Pendiente de ratificación de los derechos del texto y revisión editorial del proyecto.",
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias.",
       "No hay geometría incorporada en esta ranura: este pendiente no identifica una licencia de cartografía de terceros por conseguir."
     ]
   },
@@ -715,7 +758,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — presencia-areas-culturales
 
-Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `1763c03297f490453f794cd0a55bfb63fb6e0678749eed1e77a25bb38b938fe3` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `8328cf9e0eb7fa21374a74b0b8ee40f148536d6c23f255e3db6882abf3dcf136` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -750,10 +793,14 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
   "category": "cultural_presence",
   "sourceIds": [],
   "license": {
-    "name": "Textos de la ranura del proyecto — derechos pendientes de ratificación; sin geometría incorporada",
-    "status": "pending",
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
     "conditions": [
-      "Pendiente de ratificación de los derechos del texto y revisión editorial del proyecto.",
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias.",
       "No hay geometría incorporada en esta ranura: este pendiente no identifica una licencia de cartografía de terceros por conseguir."
     ]
   },
@@ -770,7 +817,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — reclamados-disputados
 
-Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `02067266fc555465f5455bcd5696275176b27dacc4b1b86d05771b8f415c4fe4` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `6e1bd28524390f2bcb64a8dbb3ef3c896456bd67f9217552468d543aa09fab79` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -804,10 +851,14 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
   "category": "claimed_or_disputed",
   "sourceIds": [],
   "license": {
-    "name": "Textos de la ranura del proyecto — derechos pendientes de ratificación; sin geometría incorporada",
-    "status": "pending",
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
     "conditions": [
-      "Pendiente de ratificación de los derechos del texto y revisión editorial del proyecto.",
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias.",
       "No hay geometría incorporada en esta ranura: este pendiente no identifica una licencia de cartografía de terceros por conseguir."
     ]
   },
@@ -824,7 +875,7 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
 
 ## Revisión — acontecimientos
 
-Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `e8e0b3e40b7f05f18ad467de8a5d57c4a0fa0ac3611e3f91e71b95eca257a1e1` (distinto del hash parcial histórico de E9-D).
+Archivo: `frontend/public/data/layers.json`; hash del REGISTRO COMPLETO actual: `87c9a46f22ccf901fbc5670d4480c9cf4c7a414c3d9e8eac549f0ca5f060fbb4` (distinto del hash parcial histórico de E9-D).
 
 Leer definición, fuentes, licencia, incertidumbre y promesas de representación. Decidir: revisión suficiente con reservas documentadas / corrección concreta / revisión competente pendiente. No valida un polígono ausente ni autoriza material de terceros.
 
@@ -858,10 +909,14 @@ Leer definición, fuentes, licencia, incertidumbre y promesas de representación
   "category": "point_event",
   "sourceIds": [],
   "license": {
-    "name": "Textos de la ranura del proyecto — derechos pendientes de ratificación; sin geometría incorporada",
-    "status": "pending",
+    "name": "CC BY 4.0 — texto propio del proyecto",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "attribution": "Carlos Matías Bucci (responsable editorial), «Un territorio en el tiempo: cómo se formó la Argentina»",
     "conditions": [
-      "Pendiente de ratificación de los derechos del texto y revisión editorial del proyecto.",
+      "Se concede en la medida en que el proyecto puede conceder esos derechos sobre sus textos propios.",
+      "Texto elaborado con asistencia de herramientas de inteligencia artificial, bajo revisión y responsabilidad editorial de Carlos Matías Bucci.",
+      "La licencia no se extiende a la cartografía, los datos, las fotografías ni los documentos de terceros, que conservan sus propias licencias.",
       "No hay geometría incorporada en esta ranura: este pendiente no identifica una licencia de cartografía de terceros por conseguir."
     ]
   },

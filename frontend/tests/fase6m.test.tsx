@@ -176,7 +176,11 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     expect(screen.queryByTestId('toggle-pueblos')).toBeNull();
     expect(lobes(container).length).toBe(0);
     expect(screen.queryByTestId('legend-areas')).toBeNull();
-    expect(container.querySelectorAll('.sx-city').length).toBe(3);
+    // E18 (cambio intencional): las ciudades de la escena son las de sus acontecimientos (Mendoza y San Juan); las anteriores siguen por su vigencia
+    // en la capa histórica (Santiago del Estero) y Sancti Spíritu (abandonado en 1529) ya no se arrastra.
+    expect(container.querySelectorAll('.sx-city').length).toBe(2);
+    await waitFor(() => expect(container.querySelector('[data-asentamiento="santiago-del-estero"]')).not.toBeNull());
+    expect(container.querySelector('[data-asentamiento="sancti-spiritu"], [data-testid="settlement-gaboto"]')).toBeNull();
   });
 
   it('6Q-D: las manchas se retiran al salir de s01, no se reactivan sobre escenas posteriores y vuelven solas al regresar a s01', async () => {
@@ -258,9 +262,11 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const user = userEvent.setup();
     const { container } = renderApp('#h=s04');
     await waitReady(container);
-    const cities = () => [...container.querySelectorAll('.sx-city')].map((c) => c.getAttribute('data-testid')).join('|');
+    // E18: también las ciudades persistentes de la capa histórica (.sx-hcity) son independientes del interruptor.
+    await waitFor(() => expect(container.querySelector('.sx-hcity')).not.toBeNull());
+    const cities = () => [...container.querySelectorAll('.sx-city, .sx-hcity')].map((c) => c.getAttribute('data-testid')).join('|');
     const base = cities();
-    expect(base.split('|').length).toBe(3);
+    expect(container.querySelectorAll('.sx-city').length).toBe(2); // Mendoza y San Juan (acontecimientos de la escena)
     await user.click(screen.getByTestId('toggle-limites'));
     expect(cities()).toBe(base);
     await user.click(screen.getByTestId('toggle-limites'));
@@ -298,7 +304,8 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const { container } = renderApp('#h=s04', f.fn);
     await waitReady(container);
     expect(screen.getByTestId('toggle-limites')).toBeDisabled();
-    expect(container.querySelectorAll('.sx-city').length).toBe(3);
+    expect(container.querySelectorAll('.sx-city').length).toBe(2); // E18: ver arriba
+    await waitFor(() => expect(container.querySelector('[data-asentamiento="santiago-del-estero"]')).not.toBeNull());
   });
 });
 
@@ -416,7 +423,7 @@ describe('correcciones de 6L integradas en textos y chips (nada aprobado)', () =
       const s = scene(id);
       if (c.grupo === 'C') {
         expect(s.excluded).toBe(true);
-        expect(s.synthesis).toMatch(/excluida de la propuesta pública/i);
+        expect(s.synthesis).toBe(''); // E17: la escena excluida no tiene narración; su aviso es una insignia de revisión (badge / hud-pending)
         expect(s.expand).toBe('');
         expect(s.events).toEqual([]);
         expect(s.symbols).toBe(false);
@@ -478,7 +485,9 @@ describe('correcciones de 6L integradas en textos y chips (nada aprobado)', () =
     await user.click(screen.getByTestId('rail-s13'));
     expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's13');
     expect(screen.getByTestId('hud-pending')).toHaveAttribute('data-grupo', 'C');
-    expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/excluida de la propuesta pública/i);
+    expect(screen.queryByTestId('hud-synthesis')).toBeNull(); // E17: ningún párrafo narrativo para la escena excluida
+    expect(screen.getByTestId('hud-pending')).toHaveTextContent(/excluida.*no se muestra su desarrollo/i);
+    expect(screen.getByTestId('hud-pending')).not.toHaveTextContent(/bloqueo|6L|fase/i);
     expect(screen.queryByTestId('hud-events')).toBeNull();
     expect(screen.getByTestId('rail-s13')).toHaveAttribute('data-pending', 'C');
     await user.click(screen.getByTestId('nav-next'));

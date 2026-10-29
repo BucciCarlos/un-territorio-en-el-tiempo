@@ -1,0 +1,63 @@
+/* E18 · Mapa histórico: capas temporales.
+   1) Silueta del territorio argentino actual: tinte discreto, sin trazo (no dibuja ninguna línea de frontera); costa y ríos de la base
+      quedan encima. Independiente de «Mostrar límites actuales» y del tono de la escena.
+   2) Organizaciones de época con sede documentada: halo discontinuo cobre y rótulo en versalitas. Nunca la línea blanca continua de una
+      delimitación reconstruida (atribución censal).
+   3) Asentamientos persistentes: punto pequeño; atenuados si están en traslado o son anteriores de su secuencia.
+   5) Vínculos esquemáticos: punteado (red), continuo con punta (traslado), discontinuo con punta (separación o dependencia). */
+
+.sx:not([data-champions="true"]) .sx-ref .sx-silueta { fill: rgb(132 166 190 / 0.17); stroke: none; pointer-events: none; }
+.sx:not([data-champions="true"]) .sx-ref .sx-silueta--island { fill: rgb(132 166 190 / 0.12); }
+.sx[data-mode="censos"] .sx-ref .sx-silueta { fill: rgb(132 166 190 / 0.1); }
+
+.sx-hist { pointer-events: none; }
+.sx-hist text { paint-order: stroke; stroke: #07111d; stroke-linejoin: round; }
+
+/* Vínculos */
+.sx-hlink__curve { fill: none; stroke-linecap: round; }
+.sx-hlink[data-tipo="vinculo_red"] .sx-hlink__curve { stroke: rgb(205 220 228 / 0.62); stroke-width: 1.4; stroke-dasharray: 0.1 4.2; stroke-width: 1.8; }
+.sx-hlink[data-tipo="traslado"] .sx-hlink__curve { stroke: rgb(240 205 140 / 0.9); stroke-width: 1.5; }
+.sx-hlink[data-tipo="traslado"] .sx-hlink__head { fill: rgb(240 205 140 / 0.95); }
+.sx-hlink[data-tipo="separacion"] .sx-hlink__curve, .sx-hlink[data-tipo="dependencia"] .sx-hlink__curve { stroke: rgb(146 204 192 / 0.85); stroke-width: 1.3; stroke-dasharray: 5 3; }
+.sx-hlink[data-tipo="separacion"] .sx-hlink__head, .sx-hlink[data-tipo="dependencia"] .sx-hlink__head { fill: rgb(146 204 192 / 0.95); }
+.sx-hlink[data-tipo="dependencia"] .sx-hlink__curve { stroke-dasharray: 7 2 1.5 2; }
+.sx-hlink[data-enfasis="red"] { opacity: 0.5; }
+.sx-hlink__year { font: 600 10px var(--font-mono); letter-spacing: 0.04em; fill: rgb(240 222 170 / 0.85); stroke-width: 3px; }
+
+/* Organizaciones de época (sede documentada) */
+.sx-horg__halo { fill: rgb(222 168 104 / 0.07); stroke: rgb(222 168 104 / 0.75); stroke-width: 1.1; stroke-dasharray: 3 3; }
+.sx-horg[data-plan="true"] .sx-horg__halo { stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
+.sx-horg[data-estado="transicion"] { opacity: 0.6; }
+.sx-horg__label tspan[data-estado="transicion"] { opacity: 0.55; font-style: italic; }
+.sx-horg__label { font: 600 9.5px var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; fill: #ecc890; stroke-width: 3.2px; }
+.sx-horg[data-plan="true"] .sx-horg__label { font-style: italic; fill: rgb(236 200 144 / 0.72); }
+
+/* Asentamientos persistentes */
+.sx-hcity__dot { fill: rgb(236 225 196 / 0.82); stroke: #07111d; stroke-width: 1; }
+.sx-hcity[data-class="emplazamiento_comprobado"] .sx-hcity__dot { fill: rgb(240 210 140 / 0.85); }
+.sx-hcity[data-state="transicion"] .sx-hcity__dot, .sx-hcity[data-state="antecedente"] .sx-hcity__dot { fill: none; stroke: rgb(236 225 196 / 0.55); stroke-width: 1.1; stroke-dasharray: 1.6 1.6; }
+.sx-hcity__label { font: 500 11px var(--font-ui); fill: rgb(236 225 196 / 0.7); stroke-width: 3px; }
+.sx-hcity[data-state="transicion"] .sx-hcity__label, .sx-hcity[data-state="antecedente"] .sx-hcity__label { font-style: italic; fill: rgb(236 225 196 / 0.5); }
+.sx-hcity[data-class="region_documentada"] .sx-hcity__label { font-style: italic; letter-spacing: 0.04em; fill: rgb(200 216 226 / 0.62); }
+
+.sx[data-wide="false"] .sx-horg__label { font-size: 8.5px; letter-spacing: 0.05em; stroke-width: 2.8px; }
+.sx[data-wide="false"] .sx-hcity__label { font-size: 10px; stroke-width: 2.6px; }
+
+/* Leyenda */
+.sx-legend .sx-sw--silueta { background: rgb(132 166 190 / 0.32); border: 0; border-radius: 2px; }
+.sx-legend .sx-sw--horg { width: 12px; height: 12px; margin-inline: 5px; border-radius: 50%; border: 1.2px dashed rgb(222 168 104 / 0.9); background: rgb(222 168 104 / 0.08); }
+.sx-legend .sx-sw--horg-plan { width: 12px; height: 12px; margin-inline: 5px; border-radius: 50%; border: 1.4px dotted rgb(222 168 104 / 0.8); }
+.sx-legend .sx-sw--hcity { width: 6px; height: 6px; margin-inline: 8px; border-radius: 50%; background: rgb(236 225 196 / 0.85); }
+.sx-legend .sx-sw--hcity-old { width: 7px; height: 7px; margin-inline: 7px; border-radius: 50%; border: 1px dashed rgb(236 225 196 / 0.6); }
+.sx-legend .sx-sw--hregion { height: 0; border-top: 0; width: 22px; }
+.sx-legend .sx-sw--hregion::before { content: "≈"; font: italic 12px var(--font-ui); color: rgb(200 216 226 / 0.7); }
+.sx-legend .sx-sw--hlink-red { height: 0; border-top: 2px dotted rgb(205 220 228 / 0.75); transform: translateY(-2px); }
+.sx-legend .sx-sw--hlink-traslado { height: 0; border-top: 1.5px solid rgb(240 205 140 / 0.95); transform: translateY(-2px); }
+.sx-legend .sx-sw--hlink-sep { height: 0; border-top: 1.5px dashed rgb(146 204 192 / 0.95); transform: translateY(-2px); }
+.sx-legend .sx-sw--hnone { height: 0; border-top: 0; }
+.sx[data-wide="false"] .sx-legend .sx-sw--horg, .sx[data-wide="false"] .sx-legend .sx-sw--horg-plan { width: 9px; height: 9px; border-radius: 50%; }
+.sx[data-wide="false"] .sx-legend .sx-sw--hcity, .sx[data-wide="false"] .sx-legend .sx-sw--hcity-old { width: 6px; height: 6px; margin-inline: 4px 0.6rem; }
+.sx[data-wide="false"] .sx-legend .sx-sw--hlink-red, .sx[data-wide="false"] .sx-legend .sx-sw--hlink-traslado, .sx[data-wide="false"] .sx-legend .sx-sw--hlink-sep { height: 0; transform: translateY(-2px); }
+/* La fila de la silueta es la única que en móvil puede ocupar dos líneas: su texto es la advertencia principal del mapa. */
+.sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"], .sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"] * { white-space: normal; text-overflow: clip; }
+.sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"] { padding-right: 46px; }

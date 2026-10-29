@@ -42,13 +42,11 @@ describe('E9-D · referencias corregidas sin acreditación histórica ni permiso
 
   it('no transforma informes internos ni S47 ausente en fuentes públicas completas', () => {
     expect(data.sourceCatalogsMalformed['6C'] ?? []).toEqual([]);
-    for (const id of ['6C:S19', '6C:S20', '6C:S21', '6C:S22']) {
-      expect(data.fuentes[id].malformed).not.toBe(true);
-      expect(data.fuentes[id].url).toBe(''); // El generador no transporta rutas internas como URL pública.
-    }
+    // E15-I: ninguna unidad cita ya los informes internos 6C:S19–S22 ni la ficha ausente 6S:S47, de modo que el generador no los publica como fuentes;
+    // sus unidades (virreinato-1776, h04-mayo y las cuatro de Buenos Aires 1852–1860) no tienen problemas de fuente.
+    for (const id of ['6C:S19', '6C:S20', '6C:S21', '6C:S22', '6S:S47']) expect(data.fuentes[id]).toBeUndefined();
     const inventory = buildInventory(loadReview(resolve(root, 'public/data')));
-    for (const id of ['event:6C:virreinato-1776', 'event:6D:h04-mayo']) expect(inventory.byId.get(id)!.problems.length).toBeGreaterThan(0);
-    expect(data.fuentes['6S:S47'].missing).toBe(true);
+    for (const id of ['event:6C:virreinato-1776', 'event:6D:h04-mayo', 'event:5D:pacto-flores-1859', 'event:6D:h28-dos-organizaciones', 'event:6S:T31', 'event:6S:T34']) expect(inventory.byId.get(id)!.problems).toEqual([]);
     expect(data.events['ret:ley-14037-1951'].retained).toBe(true);
     expect(data.events['ret:ley-23775-1990'].retained).toBe(true);
   });

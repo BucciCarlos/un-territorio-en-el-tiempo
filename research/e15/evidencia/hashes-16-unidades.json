@@ -1,0 +1,190 @@
+[
+  {
+    "id": "scene:s13",
+    "origen": "E12-RC",
+    "sha256": "7d89ca16016709773d69cd1170606b7ef921d7e9d64c822426803a6af492a26f",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "6I:REV-csv6c",
+      "6I:REV-licencias",
+      "6I:REV-gates",
+      "6I:REV-cartografia",
+      "6I:REV-fuentes6d",
+      "6I:REV-sinfuentecoordenada",
+      "6I:REV-s13"
+    ]
+  },
+  {
+    "id": "event:6D:h32-conquista",
+    "origen": "E12-RC",
+    "sha256": "0e0f3489faea27e988c0df92515377ecb6502b744e0e8d848a0b4abaa8ce0ac1",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "estado:condicionado"
+    ]
+  },
+  {
+    "id": "event:6E:p1983",
+    "origen": "E12-RC",
+    "sha256": "aba248ccbe68336e31f0f9b882cb6305a704885475de75cba40bccbcb8ee9f6a",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "estado:condicionado"
+    ]
+  },
+  {
+    "id": "event:ret:ley-947-1878",
+    "origen": "E12-RC",
+    "sha256": "8d111f9e4ed846a594e21015f795671952ea8c6ad893d160e96f95e01cb3230f",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": []
+  },
+  {
+    "id": "event:ret:ley-14037-1951",
+    "origen": "E12-RC",
+    "sha256": "45421e025a049b17b1e72a88d60b71bef029db52a01030879ae6568562f44223",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "6L:pendiente"
+    ]
+  },
+  {
+    "id": "event:ret:ley-23775-1990",
+    "origen": "E12-RC",
+    "sha256": "85703f4ed949875d0112b4b900e2ecfcff40cb56ee3ec1fff2a73de34ceafc92",
+    "denegada": true,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "6L:pendiente"
+    ]
+  },
+  {
+    "id": "event:6C:virreinato-1776",
+    "origen": "E14-R",
+    "sha256": "e350f4b8833d544abb0d25a20c85c7942c5c39de9d519a6692ed8760e8d96695",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": []
+  },
+  {
+    "id": "event:6D:h04-mayo",
+    "origen": "E14-R",
+    "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "estado:condicionado"
+    ]
+  },
+  {
+    "id": "event:5D:pacto-flores-1859",
+    "origen": "E14-R",
+    "sha256": "19d3d406b738f15b8345fd99b225f904e9088dc79afa83d29c0528d2a8c53dda",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": []
+  },
+  {
+    "id": "event:6D:h28-dos-organizaciones",
+    "origen": "E14-R",
+    "sha256": "0a7e3805ab3c9a9564194f4f70f6b8783a93494bfcd94c2f7e043b56da43174a",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": [
+      "estado:condicionado"
+    ]
+  },
+  {
+    "id": "event:6S:T31",
+    "origen": "E14-R",
+    "sha256": "6425967e43715433ec1bda4dc76c6b0b9ad868f2f2525adcae65a3a275743c4f",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": []
+  },
+  {
+    "id": "event:6S:T34",
+    "origen": "E14-R",
+    "sha256": "2c373c2883d2062b9a448093898188c87268414cb12fe8704df6b1a1c5cb354a",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [],
+    "reconocimientos": []
+  },
+  {
+    "id": "place:lugar-barco-i",
+    "origen": "E14-R",
+    "sha256": "3f475442166797724c36796a6ade1604f899535f0ffe8064b569897f49b91154",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [
+      "scene:s03"
+    ],
+    "reconocimientos": [
+      "estado:en_disputa",
+      "pendiente:revision"
+    ]
+  },
+  {
+    "id": "place:lugar-barco-ii",
+    "origen": "E14-R",
+    "sha256": "e7e8d89570be005697e08c6b4259761072ebf62d5dca68d208001cd103cc6647",
+    "denegada": false,
+    "problemas": [
+      "fuente de localización sin documento público o ficha bibliográfica enlazada: fortuny-1966"
+    ],
+    "dependencias": [
+      "scene:qc-barco-ii"
+    ],
+    "reconocimientos": [
+      "pendiente:revision"
+    ]
+  },
+  {
+    "id": "place:lugar-barco-iii",
+    "origen": "E14-R",
+    "sha256": "b28697bd1b2f2945eee3789f10e88f6557e99e68eae056f62e8a11ec76e3aaa0",
+    "denegada": false,
+    "problemas": [
+      "fuente de localización sin documento público o ficha bibliográfica enlazada: castiglione-2011",
+      "fuente de localización sin documento público o ficha bibliográfica enlazada: christensen-1918"
+    ],
+    "dependencias": [
+      "scene:qc-barco-iii"
+    ],
+    "reconocimientos": [
+      "estado:en_disputa",
+      "pendiente:revision"
+    ]
+  },
+  {
+    "id": "place:lugar-santiago-1553",
+    "origen": "E14-R",
+    "sha256": "daab96477c604bfd59aee03658c06213f10ceb142db163725607dd4bcc0cb5d0",
+    "denegada": false,
+    "problemas": [],
+    "dependencias": [
+      "scene:qc-santiago"
+    ],
+    "reconocimientos": [
+      "estado:en_disputa",
+      "pendiente:revision"
+    ]
+  }
+]

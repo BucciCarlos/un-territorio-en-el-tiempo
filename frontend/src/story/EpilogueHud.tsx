@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { SobreEsteAtlasButton } from './SobreEsteAtlas';
 import { useBibliography } from '../bibliography/Bibliography';
 import type { EpiloguePackage } from '../domain/epilogue';
 
@@ -23,6 +24,7 @@ export const EpilogueHud = forwardRef<HTMLElement, Props>(function EpilogueHud({
       <div className="sx-hud__text">
         <h1 className="sx-hud__title sx-epilogue__title" id="sx-scene-title">{epilogue.title}</h1>
         {epilogue.paragraphs.map((text, i) => <p key={i} className="sx-hud__synth sx-epilogue__p" data-testid={`epilogue-p${i + 1}`}>{text}</p>)}
+        <p className="sx-epilogue__about"><SobreEsteAtlasButton testid="epilogue-about" /></p>
       </div>
       <div className="sx-nav sx-epilogue__nav">
         <button type="button" className="sx-btn" onClick={onPrev} data-testid="nav-prev" disabled={first} aria-label="Hito anterior">← Anterior</button>

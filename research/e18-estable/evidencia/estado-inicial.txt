@@ -1,0 +1,424 @@
+## integracion-7-i2...origin/integracion-7-i2
+ M frontend/PUBLICACION-IMPEDIMENTOS.md
+ M frontend/content/censos-resumenes.base.json
+ M frontend/content/layers.base.json
+ M frontend/content/localizaciones.base.json
+ M frontend/content/periods.base.json
+ M frontend/docs/revision/index.html
+ M frontend/docs/revision/unidades.csv
+ M frontend/docs/revision/unidades.json
+ M frontend/package.json
+ M frontend/public/data/census/SYNC.json
+ M frontend/public/data/editorial/README.json
+ M frontend/public/data/editorial/events.json
+ M frontend/public/data/editorial/periods.json
+ M frontend/public/data/editorial/sources.json
+ M frontend/public/data/estados/tiempos.json
+ M frontend/public/data/layers.json
+ M frontend/public/data/localizaciones/catalogo.json
+ M frontend/public/data/narrative/correcciones.json
+ M frontend/public/data/narrative/eventos.json
+ M frontend/public/data/narrative/story.json
+ M frontend/public/data/periods.json
+ M frontend/scripts/build-events.mjs
+ M frontend/scripts/inspect-dist.mjs
+ M frontend/scripts/lib/estados.mjs
+ M frontend/scripts/lib/estadosTiempos.mjs
+ M frontend/scripts/lib/history.mjs
+ M frontend/scripts/lib/jurisdicciones.mjs
+ M frontend/scripts/lib/publication.mjs
+ M frontend/scripts/sync-data.mjs
+ M frontend/src/bibliography/Bibliography.tsx
+ M frontend/src/bibliography/catalog.d.mts
+ M frontend/src/bibliography/catalog.mjs
+ M frontend/src/bibliography/identities.mjs
+ M frontend/src/components/HistoryPanel.tsx
+ M frontend/src/story/Champions.tsx
+ M frontend/src/story/Cover.tsx
+ M frontend/src/story/Drawer.tsx
+ M frontend/src/story/EpilogueHud.tsx
+ M frontend/src/story/EventViews.tsx
+ M frontend/src/story/Hud.tsx
+ M frontend/src/story/IndigenousSites.tsx
+ M frontend/src/story/Resources.tsx
+ M frontend/src/story/Story.tsx
+ M frontend/src/story/StoryMap.tsx
+ M frontend/src/story/scenes.ts
+ M frontend/src/styles/story.css
+ M frontend/tests/censos-e7p2.test.ts
+ M frontend/tests/data-integrity.test.ts
+ M frontend/tests/estados-tiempos.test.ts
+ M frontend/tests/fase6h.test.tsx
+ M frontend/tests/fase6j.test.tsx
+ M frontend/tests/fase6m.test.tsx
+ M frontend/tests/fase6qc.test.tsx
+ M frontend/tests/fase7a.test.tsx
+ M frontend/tests/fase7b1.test.tsx
+ M frontend/tests/fase7b2.test.tsx
+ M frontend/tests/fase7fb.test.tsx
+ M frontend/tests/fase7pb.test.ts
+ M frontend/tests/fuentes-e9d.test.ts
+ M frontend/tests/publicacion.test.tsx
+ M research/ampliacion-concurso/6C-origenes-colonias/eventos.candidatos.json
+ M research/ampliacion-concurso/6C-origenes-colonias/fuentes.csv
+ M research/ampliacion-concurso/6D-conflictos-territorio/eventos.candidatos.json
+ M research/ampliacion-concurso/6D-conflictos-territorio/fuentes.csv
+ M research/ampliacion-concurso/6E-malvinas/cronologia.candidata.json
+ M research/ampliacion-concurso/6E-malvinas/fuentes.csv
+ M research/ampliacion-concurso/6G-direccion-narrativa/cronologia-maestra.json
+ M research/ampliacion-concurso/6G-direccion-narrativa/matriz-consolidacion.csv
+ M research/ampliacion-concurso/6L-correcciones-publicacion/correcciones-chips.json
+ M research/ampliacion-concurso/6R-fundaciones-traslados/cronologia-fundaciones.csv
+ M research/ampliacion-concurso/6R-fundaciones-traslados/fuentes-bibliograficas.csv
+ M research/ampliacion-concurso/6R-fundaciones-traslados/relaciones-y-traslados.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/entidades-historicas.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/fuentes-y-documentos.csv
+ M research/ampliacion-concurso/6S-jurisdicciones-historicas/transformaciones-territoriales.csv
+ M research/contenido-editorial/events.review.json
+ M research/contenido-editorial/sources.review.json
+ M research/e10/APORTES-Y-REVISIONES-CENSALES.md
+ M research/e10/BLOQUES-DE-REVISION.md
+ M research/e10/bloques/B02.md
+ M research/e10/bloques/B03.md
+ M research/e10/bloques/B04.md
+ M research/e10/bloques/B05.md
+ M research/e10/bloques/B06.md
+ M research/e10/bloques/B07.md
+ M research/e10/bloques/B08.md
+ M research/e10/bloques/B10.md
+ M research/e10/bloques/B12.md
+ M research/e10/decisiones-bloques.csv
+ M research/e10/evidencia/estado-editorial.json
+ M research/e10/evidencia/inventario-unidades-completo.json
+ M research/e10/inventario-bloques.json
+?? frontend/content/territorios-historicos.base.json
+?? frontend/public/data/territorios/historicos.json
+?? frontend/scripts/build-territorios-historicos.d.mts
+?? frontend/scripts/build-territorios-historicos.mjs
+?? frontend/scripts/check-public-texts.d.mts
+?? frontend/scripts/check-public-texts.mjs
+?? frontend/scripts/lib/history.d.mts
+?? frontend/scripts/lib/restricted-terms.d.mts
+?? frontend/scripts/lib/restricted-terms.mjs
+?? frontend/src/domain/territorios.ts
+?? frontend/src/map/HistoricalLayers.tsx
+?? frontend/src/map/historicalLayout.ts
+?? frontend/src/story/SobreEsteAtlas.tsx
+?? frontend/src/story/mapa/LeyendaHistorica.tsx
+?? frontend/src/story/mapa/contexto.ts
+?? frontend/src/story/mapa/useTerritorios.ts
+?? frontend/src/story/publicText.ts
+?? frontend/src/story/sobreEsteAtlas.ts
+?? frontend/src/styles/mapa-historico.css
+?? frontend/tests/e17-b-actores.test.ts
+?? frontend/tests/e17-b-simbolos-fuentes.test.ts
+?? frontend/tests/e17-b-terminos-restringidos.test.ts
+?? frontend/tests/e17-public-texts.test.ts
+?? frontend/tests/e17-ui-public.test.tsx
+?? frontend/tests/e17-ui-review.test.tsx
+?? frontend/tests/e18-historia-actores.test.ts
+?? frontend/tests/e18-historia-contenido.test.ts
+?? frontend/tests/e18-mapa-territorios.test.ts
+?? frontend/tests/e18-mapa-ui.test.tsx
+?? frontend/tests/e18-publico-sobre.test.tsx
+?? frontend/tests/e18-publico-textos.test.ts
+?? research/contenido-editorial/fichas-retenidas.review.json
+?? research/e12/INFORME-E12-RC.md
+?? research/e14/INFORME-E14-R.md
+?? research/e15/INFORME-E15-I.md
+?? research/e15/RESULTADO-PRUEBAS.txt
+?? research/e15/RESUMEN-16-UNIDADES.md
+?? research/e15/aplicar-acontecimientos-e14.mjs
+?? research/e15/aplicar-localizaciones.mjs
+?? research/e15/aplicar-unidades-e12.mjs
+?? research/e15/evidencia/capturas/desktop-qc-barco-ii.png
+?? research/e15/evidencia/capturas/desktop-qc-barco-iii.png
+?? research/e15/evidencia/capturas/desktop-qc-estados.png
+?? research/e15/evidencia/capturas/desktop-qc-santiago.png
+?? research/e15/evidencia/capturas/desktop-s03-barco-i.png
+?? research/e15/evidencia/capturas/desktop-s04-mayo.png
+?? research/e15/evidencia/capturas/desktop-s05-virreinato.png
+?? research/e15/evidencia/capturas/desktop-s13.png
+?? research/e15/evidencia/capturas/informe-visual.json
+?? research/e15/evidencia/capturas/movil-qc-barco-ii.png
+?? research/e15/evidencia/capturas/movil-qc-barco-iii.png
+?? research/e15/evidencia/capturas/movil-qc-estados.png
+?? research/e15/evidencia/capturas/movil-qc-santiago.png
+?? research/e15/evidencia/capturas/movil-s03-barco-i.png
+?? research/e15/evidencia/capturas/movil-s04-mayo.png
+?? research/e15/evidencia/capturas/movil-s05-virreinato.png
+?? research/e15/evidencia/capturas/movil-s13.png
+?? research/e15/evidencia/hashes-16-unidades.json
+?? research/e15/generar-resumen.mjs
+?? research/e15/lib-csv.mjs
+?? research/e15/lib-informes.mjs
+?? research/e16/E16-D1-barco-santiago.md
+?? research/e16/E16-D2-fundaciones-actores-autonomias.md
+?? research/e16/E16-D3-expansion-leyes-retenciones.md
+?? research/e16/E16-D4-malvinas-transicion.md
+?? research/e16/INDICE.md
+?? research/e17/AGENTE-A.md
+?? research/e17/AGENTE-B.md
+?? research/e17/INFORME-E17.md
+?? research/e17/MATRIZ-RESPONSABILIDADES.md
+?? research/e17/aplicar-derechos.mjs
+?? research/e17/aplicar-p1983-s20.py
+?? research/e17/evidencia/capturas-ui/after-cover-desk.png
+?? research/e17/evidencia/capturas-ui/after-cover-low.png
+?? research/e17/evidencia/capturas-ui/after-cover-mob.png
+?? research/e17/evidencia/capturas-ui/after-cover-small.png
+?? research/e17/evidencia/capturas-ui/after-cover-tab.png
+?? research/e17/evidencia/capturas-ui/after-fuente-desk.png
+?? research/e17/evidencia/capturas-ui/after-fuente-mob.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-02-low.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-02-mob.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-02-small.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-07-desk.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-07-low.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-07-mob.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-07-small.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-07-tab.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-08-mob.png
+?? research/e17/evidencia/capturas-ui/after-malvinas-08-small.png
+?? research/e17/evidencia/capturas-ui/after-s01-desk.png
+?? research/e17/evidencia/capturas-ui/after-s01-low.png
+?? research/e17/evidencia/capturas-ui/after-s01-mob.png
+?? research/e17/evidencia/capturas-ui/after-s01-tab.png
+?? research/e17/evidencia/capturas-ui/after-s05-mob.png
+?? research/e17/evidencia/capturas-ui/after-s10-low.png
+?? research/e17/evidencia/capturas-ui/after-s10-mob.png
+?? research/e17/evidencia/capturas-ui/after-s10-small.png
+?? research/e17/evidencia/capturas-ui/after-s13-desk.png
+?? research/e17/evidencia/capturas-ui/after-s13-low.png
+?? research/e17/evidencia/capturas-ui/after-s13-mob.png
+?? research/e17/evidencia/capturas-ui/after-s13-tab.png
+?? research/e17/evidencia/capturas-ui/after-s16-desk.png
+?? research/e17/evidencia/capturas-ui/after-s16-low.png
+?? research/e17/evidencia/capturas-ui/after-s16-mob.png
+?? research/e17/evidencia/capturas-ui/after-s16-small.png
+?? research/e17/evidencia/capturas-ui/after-s16-tab.png
+?? research/e17/evidencia/capturas-ui/base-cover-desk.png
+?? research/e17/evidencia/capturas-ui/base-cover-low.png
+?? research/e17/evidencia/capturas-ui/base-cover-mob.png
+?? research/e17/evidencia/capturas-ui/base-cover-tab.png
+?? research/e17/evidencia/capturas-ui/base-fuente-desk.png
+?? research/e17/evidencia/capturas-ui/base-fuente-mob.png
+?? research/e17/evidencia/capturas-ui/base-mal07-mob.png
+?? research/e17/evidencia/capturas-ui/base-mal08-mob.png
+?? research/e17/evidencia/capturas-ui/base-mal08-tab.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-02-mob.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-02-small.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-02-tab.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-04-mob.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-04-small.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-04-tab.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-06-mob.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-07-low.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-07-small.png
+?? research/e17/evidencia/capturas-ui/base-malvinas-07-tab.png
+?? research/e17/evidencia/capturas-ui/base-s01-desk.png
+?? research/e17/evidencia/capturas-ui/base-s01-low.png
+?? research/e17/evidencia/capturas-ui/base-s01-mob.png
+?? research/e17/evidencia/capturas-ui/base-s01-tab.png
+?? research/e17/evidencia/capturas-ui/base-s13-desk.png
+?? research/e17/evidencia/capturas-ui/base-s13-mob.png
+?? research/e17/evidencia/capturas-ui/base-s16-low.png
+?? research/e17/evidencia/capturas-ui/base-s16-mob.png
+?? research/e17/evidencia/capturas-ui/base-s18-mob.png
+?? research/e17/evidencia/capturas-ui/base-s20-mob.png
+?? research/e17/evidencia/derechos-pendientes-e17.json
+?? research/e17/evidencia/estado-git-inicial.txt
+?? research/e17/evidencia/hashes-cambiados.json
+?? research/e17/evidencia/unidades-final.json
+?? research/e17/evidencia/unidades-inicial.json
+?? research/e18/AGENTE-H.md
+?? research/e18/AGENTE-M.md
+?? research/e18/AGENTE-P.md
+?? research/e18/INFORME-E18.md
+?? research/e18/aplicar-e16.mjs
+?? research/e18/evidencia/archivos-tocados-e18.txt
+?? research/e18/evidencia/capturas-mapa/antes-corte-1869-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-corte-1869-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-informe.json
+?? research/e18/evidencia/capturas-mapa/antes-malvinas-07-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-malvinas-07-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-autonomias-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-autonomias-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-cordoba-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-cordoba-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-estados-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-estados-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-red-norte-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-red-norte-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-santiago-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-qc-santiago-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s01-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s01-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s02-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s02-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s03-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s03-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s04-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s04-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s05-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s05-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s06-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s06-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s07-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s07-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s11-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s11-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s14-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s14-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s16-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s16-mob.png
+?? research/e18/evidencia/capturas-mapa/antes-s19-desk.png
+?? research/e18/evidencia/capturas-mapa/antes-s19-mob.png
+?? research/e18/evidencia/capturas-mapa/capturar.mjs
+?? research/e18/evidencia/capturas-mapa/despues-corte-1869-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-corte-1869-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-informe.json
+?? research/e18/evidencia/capturas-mapa/despues-malvinas-07-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-malvinas-07-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-autonomias-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-autonomias-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-cordoba-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-cordoba-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-estados-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-estados-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-red-norte-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-red-norte-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-santiago-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-qc-santiago-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s01-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s01-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s02-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s02-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s03-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s03-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s04-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s04-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s05-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s05-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s06-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s06-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s07-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s07-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s11-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s11-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s14-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s14-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s16-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s16-mob.png
+?? research/e18/evidencia/capturas-mapa/despues-s19-desk.png
+?? research/e18/evidencia/capturas-mapa/despues-s19-mob.png
+?? research/e18/evidencia/capturas-publico/desk-01-s01-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-01-s01.png
+?? research/e18/evidencia/capturas-publico/desk-07-qc-peru-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-09-s03.png
+?? research/e18/evidencia/capturas-publico/desk-13-s04-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-17-qc-red-norte.png
+?? research/e18/evidencia/capturas-publico/desk-19-qc-santa-fe-traslado-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-25-qc-reforma-intendencias-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-25-qc-reforma-intendencias.png
+?? research/e18/evidencia/capturas-publico/desk-31-s09-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-33-qc-autonomias.png
+?? research/e18/evidencia/capturas-publico/desk-37-qc-jujuy-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-41-qc-antes-censo.png
+?? research/e18/evidencia/capturas-publico/desk-43-s14-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-49-s20-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-49-s20.png
+?? research/e18/evidencia/capturas-publico/desk-55-malvinas-07-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-57-malvinas-09.png
+?? research/e18/evidencia/capturas-publico/desk-61-malvinas-01-drawer.png
+?? research/e18/evidencia/capturas-publico/desk-biblioteca.png
+?? research/e18/evidencia/capturas-publico/desk-cover-sobre.png
+?? research/e18/evidencia/capturas-publico/desk-cover.png
+?? research/e18/evidencia/capturas-publico/desk-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/desk-final.png
+?? research/e18/evidencia/capturas-publico/mob-01-s01-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-01-s01.png
+?? research/e18/evidencia/capturas-publico/mob-07-qc-peru-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-09-s03.png
+?? research/e18/evidencia/capturas-publico/mob-13-s04-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-17-qc-red-norte.png
+?? research/e18/evidencia/capturas-publico/mob-19-qc-santa-fe-traslado-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-25-qc-reforma-intendencias-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-25-qc-reforma-intendencias.png
+?? research/e18/evidencia/capturas-publico/mob-31-s09-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-33-qc-autonomias.png
+?? research/e18/evidencia/capturas-publico/mob-37-qc-jujuy-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-41-qc-antes-censo.png
+?? research/e18/evidencia/capturas-publico/mob-43-s14-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-49-s20-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-49-s20.png
+?? research/e18/evidencia/capturas-publico/mob-55-malvinas-07-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-57-malvinas-09.png
+?? research/e18/evidencia/capturas-publico/mob-61-malvinas-01-drawer.png
+?? research/e18/evidencia/capturas-publico/mob-biblioteca.png
+?? research/e18/evidencia/capturas-publico/mob-cover-sobre.png
+?? research/e18/evidencia/capturas-publico/mob-cover.png
+?? research/e18/evidencia/capturas-publico/mob-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/mob-final.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-cajon-mapa.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-cajon-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-cajon.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-epilogo.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-escena.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-portada-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-360x640-portada.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-cajon-mapa.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-cajon-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-cajon.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-epilogo.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-escena.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-portada-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-390x844-portada.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-cajon-mapa.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-cajon-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-cajon.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-epilogo.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-escena.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-portada-sobre.png
+?? research/e18/evidencia/capturas-publico/movil-740x360-portada.png
+?? research/e18/evidencia/capturas-publico/small-01-s01-drawer.png
+?? research/e18/evidencia/capturas-publico/small-01-s01.png
+?? research/e18/evidencia/capturas-publico/small-07-qc-peru-drawer.png
+?? research/e18/evidencia/capturas-publico/small-09-s03.png
+?? research/e18/evidencia/capturas-publico/small-13-s04-drawer.png
+?? research/e18/evidencia/capturas-publico/small-17-qc-red-norte.png
+?? research/e18/evidencia/capturas-publico/small-19-qc-santa-fe-traslado-drawer.png
+?? research/e18/evidencia/capturas-publico/small-25-qc-reforma-intendencias-drawer.png
+?? research/e18/evidencia/capturas-publico/small-25-qc-reforma-intendencias.png
+?? research/e18/evidencia/capturas-publico/small-31-s09-drawer.png
+?? research/e18/evidencia/capturas-publico/small-33-qc-autonomias.png
+?? research/e18/evidencia/capturas-publico/small-37-qc-jujuy-drawer.png
+?? research/e18/evidencia/capturas-publico/small-41-qc-antes-censo.png
+?? research/e18/evidencia/capturas-publico/small-43-s14-drawer.png
+?? research/e18/evidencia/capturas-publico/small-49-s20-drawer.png
+?? research/e18/evidencia/capturas-publico/small-49-s20.png
+?? research/e18/evidencia/capturas-publico/small-55-malvinas-07-drawer.png
+?? research/e18/evidencia/capturas-publico/small-57-malvinas-09.png
+?? research/e18/evidencia/capturas-publico/small-61-malvinas-01-drawer.png
+?? research/e18/evidencia/capturas-publico/small-biblioteca.png
+?? research/e18/evidencia/capturas-publico/small-cover-sobre.png
+?? research/e18/evidencia/capturas-publico/small-cover.png
+?? research/e18/evidencia/capturas-publico/small-epilogo-sobre.png
+?? research/e18/evidencia/capturas-publico/small-final.png
+?? research/e18/evidencia/construir-publica-completa.mjs
+?? research/e18/evidencia/estado-git-inicial.txt
+?? research/e18/evidencia/hashes-cambiados-e16-agente-h.json
+?? research/e18/evidencia/hashes-cambiados.json
+?? research/e18/evidencia/huellas-protegidas.txt
+?? research/e18/evidencia/recorrer-publica.mjs
+?? research/e18/evidencia/retenciones-publico.txt
+?? research/e18/evidencia/unidades-final.json
+?? research/e18/evidencia/unidades-inicial.json
+?? research/e18/evidencia/verificacion-movil-publico.json
+?? research/e18/evidencia/verificar-movil-publico.mjs
+?? research/e18/evidencia/verificar-retenciones.mjs
+?? research/e18/textos-e16.mjs

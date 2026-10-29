@@ -1,0 +1,21 @@
+E15-I — resultado de la suite completa (2026-10-28)
+
+Línea base (antes de tocar nada):  npx vitest run                 → 53 archivos, 1481/1481, 123 s
+Tras la integración, paralelismo reducido para evitar saturación de CPU (carga media 16 en la máquina):
+  npx vitest run --maxWorkers=5 --minWorkers=1:
+   Test Files  53 passed (53)
+        Tests  1481 passed (1481)
+     Duration  154.12s (transform 2.97s, setup 6.26s, collect 29.55s, tests 639.01s, environment 40.91s, prepare 5.43s)
+
+Corridas intermedias con paralelismo completo (carga alta): 1–2 pruebas distintas por corrida agotaron el límite de 5 s:
+  corrida 2: tests/uxm1.test.tsx (móvil 1869)  → sola: 14/14, dos veces
+  corrida 3: tests/atribucion.test.tsx (1869) y tests/epilogo-e8e.test.tsx → timeouts de 5000 ms; ninguna asertación falló
+No se modificó ningún límite de tiempo (misma clase de saturación que E13-TC §2).
+
+Corrida final de confirmación (tras la última regeneración de derivados), npx vitest run --maxWorkers=5 --minWorkers=1:
+  Test Files  53 passed (53)
+       Tests  1481 passed (1481)
+    Duration  145.81s
+
+Otras comprobaciones finales: typecheck=0; provincias/jurisdicciones/estados/estados:tiempos/geobase/events/editorial/narrative/resources/corrections/lugares :check = 0;
+sync:check (ATLAS_DATA_DIR=../data/derived/fase5b/baseline-3b) = 0; generar-expediente --check = 0; publish:check = 1 (BLOQUEADA, esperado); e2e-publicacion = 31/31.

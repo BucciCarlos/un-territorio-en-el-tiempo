@@ -1,0 +1,587 @@
+[
+  {
+    "sha": "cf4f36f",
+    "files": [
+      {
+        "path": "research/fase-7b2-datos/.gitignore",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "e98e408245010da3ed80079f17f394c5a6c83cd7d013ea3aec5e5c1f69593d9c",
+        "E18_sha256": "e98e408245010da3ed80079f17f394c5a6c83cd7d013ea3aec5e5c1f69593d9c"
+      },
+      {
+        "path": "research/fase-7b2-datos/INFORME-7B-2A.md",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "d9a9ea68872f0b7bfdd418a26a9557dc5c00d190b1fbc4e4533ef3886dbde250",
+        "E18_sha256": "d9a9ea68872f0b7bfdd418a26a9557dc5c00d190b1fbc4e4533ef3886dbde250"
+      },
+      {
+        "path": "research/fase-7b2-datos/catalogo-candidato.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "a836b84260b760294a2f1ddaadb04fb2bc306251be14ba9fbdf0a9ff3a5a8a43",
+        "E18_sha256": "a836b84260b760294a2f1ddaadb04fb2bc306251be14ba9fbdf0a9ff3a5a8a43"
+      },
+      {
+        "path": "research/fase-7b2-datos/discrepancias-r2.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "d66caf56a08f0513207b077050b88bcb930dd8f3f295622cf35865f12840bd53",
+        "E18_sha256": "d66caf56a08f0513207b077050b88bcb930dd8f3f295622cf35865f12840bd53"
+      },
+      {
+        "path": "research/fase-7b2-datos/evidencia/coordenadas-fuente.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "47c5be1494b905fecd0aa39d7484552b33af949c3c3e449b15a94b0f01bd1c0d",
+        "E18_sha256": "47c5be1494b905fecd0aa39d7484552b33af949c3c3e449b15a94b0f01bd1c0d"
+      },
+      {
+        "path": "research/fase-7b2-datos/evidencia/manifest.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "82f375c054c8561e2ad6d7d786c212fb394fbed390e60df0afa8d76846b2269f",
+        "E18_sha256": "82f375c054c8561e2ad6d7d786c212fb394fbed390e60df0afa8d76846b2269f"
+      },
+      {
+        "path": "research/fase-7b2-datos/exclusiones.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "1bae0c811dc6bf384e1c46d98625fbd4eae70bf597b93727cacf8c4a62d83c0a",
+        "E18_sha256": "1bae0c811dc6bf384e1c46d98625fbd4eae70bf597b93727cacf8c4a62d83c0a"
+      },
+      {
+        "path": "research/fase-7b2-datos/fuentes.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "e0b8021371f385cbf41862e3ac9dbe4012242cc25d2e859c95a92850df2cd8c6",
+        "E18_sha256": "e0b8021371f385cbf41862e3ac9dbe4012242cc25d2e859c95a92850df2cd8c6"
+      },
+      {
+        "path": "research/fase-7b2-datos/inai/COBERTURA.md",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "cad7c098d665d5b0fe31bbf7b9570d88818ac7e3c8fe31026021c8aee90082d6",
+        "E18_sha256": "cad7c098d665d5b0fe31bbf7b9570d88818ac7e3c8fe31026021c8aee90082d6"
+      },
+      {
+        "path": "research/fase-7b2-datos/inai/cobertura-20240223.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "74ee16f7f7ed29808e721cc98235ccbb7fa63d5ade309319241b60e858362f00",
+        "E18_sha256": "74ee16f7f7ed29808e721cc98235ccbb7fa63d5ade309319241b60e858362f00"
+      },
+      {
+        "path": "research/fase-7b2-datos/propuesta-7a.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "b6480750c44532b2974df590824ff19d8da94db87ae48348e3052a0c26ebf964",
+        "E18_sha256": "b6480750c44532b2974df590824ff19d8da94db87ae48348e3052a0c26ebf964"
+      },
+      {
+        "path": "research/fase-7b2-datos/scripts/inai.py",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4af24faf46c3b4183da522edbb1e79bced33ada25dd108eb140669b40a4696db",
+        "E18_sha256": "4af24faf46c3b4183da522edbb1e79bced33ada25dd108eb140669b40a4696db"
+      },
+      {
+        "path": "research/fase-7b2-datos/scripts/proponer_7a.py",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "ab7ddbf0b1b7f51cb526173ad048098d7cfa6df0c9f32b5807c4f0b2e0329c36",
+        "E18_sha256": "ab7ddbf0b1b7f51cb526173ad048098d7cfa6df0c9f32b5807c4f0b2e0329c36"
+      },
+      {
+        "path": "research/fase-7b2-datos/scripts/validar.py",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "739aeef71a4b6729e93e1596ce2f5f383a1c480e329b626032b555eacdefea0a",
+        "E18_sha256": "739aeef71a4b6729e93e1596ce2f5f383a1c480e329b626032b555eacdefea0a"
+      },
+      {
+        "path": "research/fase-7b2-datos/scripts/verificar_7a.mjs",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "7c3a4e549c736c27beaaa3e44e9870aa0fcf0eb5df91408992b79ef9b3348dfb",
+        "E18_sha256": "7c3a4e549c736c27beaaa3e44e9870aa0fcf0eb5df91408992b79ef9b3348dfb"
+      },
+      {
+        "path": "research/fase-7b2-datos/tests/test_datos.py",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "7fade17074cef036aaf5620943a679268848010a9d7d8e7e670f68559b0a9037",
+        "E18_sha256": "7fade17074cef036aaf5620943a679268848010a9d7d8e7e670f68559b0a9037"
+      }
+    ]
+  },
+  {
+    "sha": "ccde843",
+    "files": [
+      {
+        "path": "research/fase-7c-piloto/.gitignore",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "4cad133d4f0a6cf4bba15f1b8bbae48d6a55f20b94f75487c51a93cc6a5af59f",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/INFORME-7C-P.md",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "500df9a3b49a3f0ba7878ceade05d4a1cacb38bb1322618ec4033d032caf0e3f",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/MODELO-E-INTEGRACION.md",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "da90c7ddfa0958b28ec4ccd26f39c8e0371487f3dc1b6171b290c9e751a5ee80",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/catalogo-segmentos.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "3b6a398b00e47b3a42b30c9ed2ceb5da64afbec006a0a434d022dad244faf74d",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/discrepancias-r2.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "b70fa267e31de1345a9e98f899f8c155dd3c9dd3d21905e8b9e55dcd62303ddb",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/anclas.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "8a324df42431320ad88b5fe3b59946cc91e76872fc7539634c99ffa7a6e45322",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/costas-actuales-insumo.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "a0762143b3adf4bb1a2af50928320f004977b73e882b3df7bc1dc85331ed63ca",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/documentos.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "7175e363ea59d759450ef19d3b6add56018e04d8aee6e949b00f18486f607579",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/geonames/3835170.rdf",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "d249a53f65a04cde4bcf18134217d2c16fb8e0ab3db5ea6917c15c9a3ed237fb",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/geonames/3839037.rdf",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "dd3498b11ac83061732a94b7c2abc7d17305082a85d89e8e490b341ec816e8b8",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/intersecciones-costas-actuales.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "ed663c4939f84e5d7c427e43bfb87d97313178195200410aaea108979afc42a9",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/evidencias/validacion-ejecutada.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "3141cfc7c2c08e2ddbe58db60d407a25f75552fa89b97d5a02bff691e31b1c62",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/fuentes.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "b7324f38100044330933ca037c66cdcbbf831963583875984c51e116850caf70",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/geometrias-candidatas.geojson",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "b55a301bd83189b320267956258c1c332ebd00408d2db15067d11e0e6537872e",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/meridiano-buenos-aires.json",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "9437c491a0cd4e6f92d7312a812d566fea2767d0709f4773d110e43326379dc0",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/requirements.txt",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "5f5d31f57901f202910e8b5402004ff94674c82586f3d9a484498dd477ecf3d4",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/scripts/construir.py",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "c485c71345eb15128849814760e7566acb1e6fad57ff1292203eb647e2eb2ec8",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/scripts/validar.py",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "f34a660a3c69d7b8d9d1037532c24370ecac10d39a6f2e521c05a560eb69fae6",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/segmentos-bloqueados.md",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "454cf7801a1d586201217ba8812f28cac77e6a3edde2a71436a15c8d164c730f",
+        "E18_sha256": null
+      },
+      {
+        "path": "research/fase-7c-piloto/tests/test_piloto.py",
+        "exists_E18": false,
+        "identical": false,
+        "old_sha256": "8795d7df8cd43b3a5c888c6ae2645351fbfc6fb1e0efb89b019b0111776436a8",
+        "E18_sha256": null
+      }
+    ]
+  },
+  {
+    "sha": "38ebec0",
+    "files": [
+      {
+        "path": "research/fase-7fb-auditoria/CASOS-Y-DEPENDENCIAS.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "2dba33c531cc270cb45fad9477519edde08ba31f7611331a6c6e4515b2c594c9",
+        "E18_sha256": "2dba33c531cc270cb45fad9477519edde08ba31f7611331a6c6e4515b2c594c9"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/CORPUS-Y-CONTROL.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "6b1fabd030661717f21162851da4d1dbb3a3b3d5fb102ba0e442812712319205",
+        "E18_sha256": "6b1fabd030661717f21162851da4d1dbb3a3b3d5fb102ba0e442812712319205"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/DELIMITACION-6C.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "aa95e92235444928c485ed4125475f935cab5716f52dd7b9e75d7c12fe29598e",
+        "E18_sha256": "aa95e92235444928c485ed4125475f935cab5716f52dd7b9e75d7c12fe29598e"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/EVIDENCIAS.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "0d17455b999015c3bfdbe4104380888c58ef25e31d66e9f5b73a1028ac9d4b7c",
+        "E18_sha256": "0d17455b999015c3bfdbe4104380888c58ef25e31d66e9f5b73a1028ac9d4b7c"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/FICHAS-5F-RECUPERADAS.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "78f4cf28958c74ab120b8824296cb755004e43c346013a0ef3e66a33b3720721",
+        "E18_sha256": "78f4cf28958c74ab120b8824296cb755004e43c346013a0ef3e66a33b3720721"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/INFORME-7FB-B2.md",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "65b460b1cca264560f49aad866d5e80531a83b7965183025c48f55250808b117",
+        "E18_sha256": "65b460b1cca264560f49aad866d5e80531a83b7965183025c48f55250808b117"
+      },
+      {
+        "path": "research/fase-7fb-auditoria/PROPUESTAS-METADATOS.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "40a5b0a819c008b51f56c65ff170817f983b4e04098784b5f7a7a1770c301053",
+        "E18_sha256": "40a5b0a819c008b51f56c65ff170817f983b4e04098784b5f7a7a1770c301053"
+      }
+    ]
+  },
+  {
+    "sha": "8a448c0",
+    "files": [
+      {
+        "path": "frontend/scripts/e2e-fase7a.mjs",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "0f036f8fc2cc68d2f7813518ce0854b99437d8a1cc4ec27a833c5353a15d8074",
+        "E18_sha256": "0f036f8fc2cc68d2f7813518ce0854b99437d8a1cc4ec27a833c5353a15d8074"
+      },
+      {
+        "path": "frontend/scripts/e2e-fase7fb.mjs",
+        "exists_E18": true,
+        "identical": false,
+        "old_sha256": "eb66d7dab5b89e6f330dc1268f46ed74f0c912bc8a3a8d194d6c0c4fe9512dcb",
+        "E18_sha256": "54e18f1d955df65612ca16e2dc3df3ffdc61a04c9f0e64c598225c411b057c7b"
+      },
+      {
+        "path": "frontend/scripts/performance-fase7fb.mjs",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "3ab00f36ad0e0ee8a7b8c62db824cbaa10515e59c1153aded0d95c5cbcc411a9",
+        "E18_sha256": "3ab00f36ad0e0ee8a7b8c62db824cbaa10515e59c1153aded0d95c5cbcc411a9"
+      },
+      {
+        "path": "frontend/src/bibliography/Bibliography.tsx",
+        "exists_E18": true,
+        "identical": false,
+        "old_sha256": "43cf45a15132e9c21a8a6ddf7a723f86498361b1b293df97970ffa05844b0901",
+        "E18_sha256": "05135a383c77bc6169a4433e344c715c484cf3acb5362e653166645f5f06ce49"
+      },
+      {
+        "path": "frontend/tests/fase7fb.test.tsx",
+        "exists_E18": true,
+        "identical": false,
+        "old_sha256": "c44fc69a934325818db2a3cbc4aead46a6e5529189e9d0bc47bb4d765e9450b0",
+        "E18_sha256": "3e0f0a683174bb3f326f188f29816548e572ded499828c08b6f8ba487d839fa9"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/INFORME-7FB-B1.md",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "3ea1b2f7a66f81f5a46e05ef712d99650fc6994d1a64679cdce8af7e88e10420",
+        "E18_sha256": "3ea1b2f7a66f81f5a46e05ef712d99650fc6994d1a64679cdce8af7e88e10420"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/6q.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "350a762c2ef947bd11e1e0d856922419694e2ecededdc5278c767d7e775cc5e2",
+        "E18_sha256": "350a762c2ef947bd11e1e0d856922419694e2ecededdc5278c767d7e775cc5e2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/6qc.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "ac944f7b752ec23e04dc08f882606131545407e559237da1b11308d18486862e",
+        "E18_sha256": "ac944f7b752ec23e04dc08f882606131545407e559237da1b11308d18486862e"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/6qd.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "a562126c396557c13d95f82c66f10c6b5db7dcad597c9a7259dc8cca20101bf3",
+        "E18_sha256": "a562126c396557c13d95f82c66f10c6b5db7dcad597c9a7259dc8cca20101bf3"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/7a-after.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "fe20aec88e3b20a44d1499387b4db6e1f171b3fc515b85e2e6a6e57f1c57212c",
+        "E18_sha256": "fe20aec88e3b20a44d1499387b4db6e1f171b3fc515b85e2e6a6e57f1c57212c"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/7a-before.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "307c64f9b9f76d43dcd9ec3761f3153ca1772a7ad8a8e7690ff82d13cffaf962",
+        "E18_sha256": "307c64f9b9f76d43dcd9ec3761f3153ca1772a7ad8a8e7690ff82d13cffaf962"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/7b1-after.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4077d4cd2464d5eede19d432dc4df7475de2e812b9f9cd3465bb418344b95540",
+        "E18_sha256": "4077d4cd2464d5eede19d432dc4df7475de2e812b9f9cd3465bb418344b95540"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/7b2-after.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "a4c3f873e19af5bf41d81dfc3bea5fa9b16e8bad8f0db7a67ca5d8e213130e47",
+        "E18_sha256": "a4c3f873e19af5bf41d81dfc3bea5fa9b16e8bad8f0db7a67ca5d8e213130e47"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/7fb-final.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "e4c395583e21780320cca9507a04e8f8ed8ff3da1995d68b7833a0edde1e31e1",
+        "E18_sha256": "e4c395583e21780320cca9507a04e8f8ed8ff3da1995d68b7833a0edde1e31e1"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/after.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4146b2d39c66c0149bfa474475fd4d3724fab7ee3813325a3306a9ba174675da",
+        "E18_sha256": "4146b2d39c66c0149bfa474475fd4d3724fab7ee3813325a3306a9ba174675da"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/before.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "e18c1c222be38dea9f4b035064c477dbaefe5a141c3f1422eeef8f5c15f9a989",
+        "E18_sha256": "e18c1c222be38dea9f4b035064c477dbaefe5a141c3f1422eeef8f5c15f9a989"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/bibliografia.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "bc140933e6e17391b89cd9f94759f6b4164e6ca0511f822ab68e49d1d3582b0d",
+        "E18_sha256": "bc140933e6e17391b89cd9f94759f6b4164e6ca0511f822ab68e49d1d3582b0d"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/build-final.txt",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "ad6a345e31869078b6561feff7ad3a5743fda18537dd92c756ad8655fd16d400",
+        "E18_sha256": "ad6a345e31869078b6561feff7ad3a5743fda18537dd92c756ad8655fd16d400"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/bundle-provenance.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "073182b7720f4fa7d83c2513c17c8b8e596a7fcc261eb6a980e566b99f4931c2",
+        "E18_sha256": "073182b7720f4fa7d83c2513c17c8b8e596a7fcc261eb6a980e566b99f4931c2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/campeones-before.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "b04a96d98da94ef4364e6a64e19990ffd1d40da734a794756a8b772a3cb30ce2",
+        "E18_sha256": "b04a96d98da94ef4364e6a64e19990ffd1d40da734a794756a8b772a3cb30ce2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/campeones-final.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "2086e2205ae0f51d7a6fb2b4087e804bd8232a0a93d346c6edcb1bc4ecc619e0",
+        "E18_sha256": "2086e2205ae0f51d7a6fb2b4087e804bd8232a0a93d346c6edcb1bc4ecc619e0"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/cdp-disconnect-control.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "638dd11f554d910044a2a088997ade3040d5bfe51d00986c6e4175185ba7d7b2",
+        "E18_sha256": "638dd11f554d910044a2a088997ade3040d5bfe51d00986c6e4175185ba7d7b2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/cronologia.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "9f6b9974b354b5275d5e88b9166afe40cd42e5ed945148c7afd92b6fcdc22eac",
+        "E18_sha256": "9f6b9974b354b5275d5e88b9166afe40cd42e5ed945148c7afd92b6fcdc22eac"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/disconnect-control.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "99a796ae3bd5fea5d4714dfbb4545951bfc7b1c9ad2a2dd97a93c76b7d330525",
+        "E18_sha256": "99a796ae3bd5fea5d4714dfbb4545951bfc7b1c9ad2a2dd97a93c76b7d330525"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/foco-inicial.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4cce1a9404e3fda2ba6743a5f8508340a796ca4cfe84c72ae74ec581b12b266a",
+        "E18_sha256": "4cce1a9404e3fda2ba6743a5f8508340a796ca4cfe84c72ae74ec581b12b266a"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/frame-detached-control.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4523dc7458f0a085682dbdeb515cee8f773041c3cba0c9b9574b8c3d2adabd3f",
+        "E18_sha256": "4523dc7458f0a085682dbdeb515cee8f773041c3cba0c9b9574b8c3d2adabd3f"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/frame-detached-historico.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "42d59b0eea8809b3b230bd747d6dd9c6a4cf75f62e82e760f2106523f52c4547",
+        "E18_sha256": "42d59b0eea8809b3b230bd747d6dd9c6a4cf75f62e82e760f2106523f52c4547"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/inspect.txt",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "e2901c175461a2710258b6d2ae1ae6b6f8e9c02d98d52033df1d3e41d5bbb0a2",
+        "E18_sha256": "e2901c175461a2710258b6d2ae1ae6b6f8e9c02d98d52033df1d3e41d5bbb0a2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/performance.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "4ac15f2ebfd3f2e7774969ee88a514f26e581611bc4b2978aeafc78740459b98",
+        "E18_sha256": "4ac15f2ebfd3f2e7774969ee88a514f26e581611bc4b2978aeafc78740459b98"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/publish-check.txt",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "8d9c119b2c9353390821dad227d81e40d11db1e9dbdd7c13fd07afda3fa7ab0b",
+        "E18_sha256": "8d9c119b2c9353390821dad227d81e40d11db1e9dbdd7c13fd07afda3fa7ab0b"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/ramas-preservadas.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "1ea179d461e7caf3f8da619d7c94f94cb889848421c6b8692fcbe0d735ba65e2",
+        "E18_sha256": "1ea179d461e7caf3f8da619d7c94f94cb889848421c6b8692fcbe0d735ba65e2"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/regresiones-mapa.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "38642a23f70ffee1a124bbe3459991cf58dc68496f5bca43e3635e86fddf9cbb",
+        "E18_sha256": "38642a23f70ffee1a124bbe3459991cf58dc68496f5bca43e3635e86fddf9cbb"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/tested-source-sha256.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "ce610e207068d5cdc91338676f1e2f42ca56948de1dbffcf02f42b9a2b6ec127",
+        "E18_sha256": "ce610e207068d5cdc91338676f1e2f42ca56948de1dbffcf02f42b9a2b6ec127"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/typecheck.txt",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "ae24bced56ba112dc6a65855823a48cb15a5beab204b3cc9e8a31d9567d9373b",
+        "E18_sha256": "ae24bced56ba112dc6a65855823a48cb15a5beab204b3cc9e8a31d9567d9373b"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/unitarios.txt",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "f649b719b9c5c909434e75ba1a0e4ccde072b874370bc7025183e88ce02c2b80",
+        "E18_sha256": "f649b719b9c5c909434e75ba1a0e4ccde072b874370bc7025183e88ce02c2b80"
+      },
+      {
+        "path": "research/fase-7fb-estabilizacion/evidencias/validacion-final.json",
+        "exists_E18": true,
+        "identical": true,
+        "old_sha256": "819a92914679a933705d13eceeaee8d7aea282aff9c2f7395d8e496e0651deae",
+        "E18_sha256": "819a92914679a933705d13eceeaee8d7aea282aff9c2f7395d8e496e0651deae"
+      }
+    ]
+  },
+  {
+    "sha": "6e0a6b6",
+    "files": [
+      {
+        "path": "frontend/README.md",
+        "exists_E18": true,
+        "identical": false,
+        "old_sha256": "0d9a7bee300bfe80ef4df58373f9abdc9cce85654734401394b069b5aa593917",
+        "E18_sha256": "7f5692386a658fa074285f522239685277bc30c98861327126abf011f272b09c"
+      }
+    ]
+  }
+]

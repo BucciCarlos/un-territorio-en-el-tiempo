@@ -10,6 +10,7 @@
  */
 import { createHash } from 'node:crypto';
 import { fechaBounds } from './estados.mjs';
+import { OTHER_TERMS, hasRestricted } from './restricted-terms.mjs';
 
 export const CRITERIOS = ['dia_del_acontecimiento', 'inicio_del_acontecimiento', 'fecha_de_norma', 'corte_censal', 'inicio_de_la_escena', 'fin_de_la_escena', 'lectura_representativa'];
 /**
@@ -27,7 +28,7 @@ const TIPOS_FECHA = ['dia', 'mes', 'anio', 'intervalo'];
 const CERTEZAS = ['alta', 'media', 'baja', 'sin_dato'];
 const MAX_INTERVALO_DIAS = 366;
 const ISO = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/;
-const SEGURO = /anida|nc-nd|by-nc|ipums|research\/|ampliacion-concurso|R2-[A-Z]|pendiente de revisi/i;
+const SEGURO = { test: (text) => hasRestricted(text, OTHER_TERMS.seguro) };
 const SEGURO_MAYUS = /\b(?:TODO|FIXME)\b/;
 
 export const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');

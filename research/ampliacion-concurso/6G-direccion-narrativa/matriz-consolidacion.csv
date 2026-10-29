@@ -1,6 +1,6 @@
 paquete,id_origen,titulo_origen,fecha_textual,source_ids,cluster_equivalencia,escena_6g,publicable_origen
 6C,precolonial-diversity,Territorios y sociedades antes de la colonización,Antes de la colonización española,S01;S02;S03,6C:precolonial-diversity,s01,false
-6C,sancti-spiritu-1527,Fuerte de Sancti Spiritu,9 de mayo de 1527 (fecha tradicional; confirmar acta),S04,6C:sancti-spiritu-1527,s02,false
+6C,sancti-spiritu-1527,Fuerte de Sancti Spiritu,1527; día de establecimiento discutido,S04,6C:sancti-spiritu-1527,s02,false
 6C,el-barco-1550,El Barco: primer asentamiento de la serie fundacional de Santiago,1550; secuencia y fechas de traslados por verificar,S12;S04,6C:el-barco-1550,s03,false
 6C,santiago-del-estero-1553,Santiago del Estero: fundación celebrada en 1553,25 de julio de 1553 (fecha tradicional; relación con El Barco discutida),S12;S04,6C:santiago-del-estero-1553,s03,false
 6C,mendoza-1561,Mendoza del Nuevo Valle de La Rioja,2 de marzo de 1561,S04;S06,6C:mendoza-1561,s04,false
@@ -14,19 +14,19 @@ paquete,id_origen,titulo_origen,fecha_textual,source_ids,cluster_equivalencia,es
 6C,buenos-aires-1580,Ciudad de la Trinidad y puerto de Buenos Aires,11 de junio de 1580,S04;S15,6C:buenos-aires-1580,secondary_or_deferred,false
 6C,salta-1582,Ciudad de Lerma en el Valle de Salta,16 de abril de 1582 (fecha conmemorada; alternativa bibliográfica 1580),S04;S14,6C:salta-1582,s04,false
 6C,la-rioja-1591,Todos los Santos de la Nueva Rioja,1591 (día por verificar),S04,6C:la-rioja-1591,secondary_or_deferred,false
-6C,jujuy-1593,San Salvador de Jujuy,1593 (día por verificar),S04;S17,6C:jujuy-1593,s04,false
+6C,jujuy-1593,San Salvador de Jujuy,"1593; el 19 de abril es la fecha conmemorativa, pendiente de cotejo del acta",S04;S17,6C:jujuy-1593,s04,false
 6C,corrientes-1588,San Juan de Vera de las Siete Corrientes,3 de abril de 1588,S07;S09,6C:corrientes-1588,s04,false
 6C,san-luis-1594,San Luis de la Punta,Probablemente 1594,S04;S06,6C:san-luis-1594,secondary_or_deferred,false
 6C,catamarca-1683,San Fernando del Valle de Catamarca,1683 (día por verificar),S04,6C:catamarca-1683,secondary_or_deferred,false
 6C,orán-1794,San Ramón de la Nueva Orán,31 de agosto de 1794 (por cotejar),S04,6C:orán-1794,secondary_or_deferred,false
-6C,virreinato-1776,Creación del Virreinato del Río de la Plata,1776; confirmación/organización por cédula de 1777,S08;S18;S21;S22,6C:virreinato-1776,s05,false
+6C,virreinato-1776,Creación del Virreinato del Río de la Plata,1776; confirmación/organización por cédula de 1777,S08;S18;S11;rc-virreinato-1776;comadran-ruiz,6C:virreinato-1776,s05,false
 6C,intendencias-1782-1784,Ordenanza de Intendentes y reorganización administrativa,Ordenanza de 1782; modificaciones en 1783; implantación desde 1784,S08;S09;S10;S11,CR-INTENDENCIAS,s05,false
-6C,mayo-1810-threshold,Crisis de autoridad y Revolución de Mayo,25 de mayo de 1810; no equivale a declaración de independencia,S08;S19;S20;S21,CR-MAYO,s06,false
+6C,mayo-1810-threshold,Crisis de autoridad y Revolución de Mayo,25 de mayo de 1810; no equivale a declaración de independencia,S08,CR-MAYO,s06,false
 6D,h03-crisis-imperial,Milicias y crisis de la monarquía,1806,mhn-catalogo;agn-colonia,6D:h03-crisis-imperial,secondary_or_deferred,false
 6D,6d-invasiones-britanicas-1806,Primera invasión británica y reconquista de Buenos Aires,,web-invasiones-1806;web-agn-invasiones,6D:6d-invasiones-britanicas-1806,s06,false
 6D,6d-defensa-buenos-aires-1807,Segunda invasión británica y defensa de Buenos Aires,,web-defensa-1807;web-invasiones-1806,6D:6d-defensa-buenos-aires-1807,s06,false
 6D,h05-primer-norte,Hacia el Alto Perú: victorias y retrocesos,1810,suipacha;mhn-catalogo,6D:h05-primer-norte,secondary_or_deferred,false
-6D,h04-mayo,Mayo: una junta busca obediencia,1810-05-25,mayo-miembros;agn-nacional,CR-MAYO,s06,false
+6D,h04-mayo,Revolución de Mayo y Junta Provisional Gubernativa,1810-05-25,mayo-miembros;agn-nacional;acta-25-mayo-1810;circular-27-mayo-1810;mhn-catalogo,CR-MAYO,s06,false
 6D,h06-gobiernos,De juntas a triunviratos y Directorio,1811-09-23,agn-nacional;mhn-catalogo,6D:h06-gobiernos,secondary_or_deferred,false
 6D,h07-exodo,El Éxodo Jujeño: la guerra desplaza a la población,1812-08-23,exodo;mata-salta,6D:h07-exodo,s07,false
 6D,h08-tucuman,Tucumán: sostener la revolución,1812-09-24,tucuman,6D:h08-tucuman,s07,false
@@ -51,13 +51,13 @@ paquete,id_origen,titulo_origen,fecha_textual,source_ids,cluster_equivalencia,es
 6D,h25-pacto-federal,"La Confederación, un vínculo entre provincias",1831-01-04,pacto-federal;mhn-catalogo,6D:h25-pacto-federal,s11,false
 6D,h26-malvinas-1833,Malvinas: fuerza y controversia de soberanía,1833-01-03,malvinas-ar-historia;malvinas-uk-historia;malvinas-academia,CR-MALVINAS-1833,secondary_or_deferred,false
 6D,acuerdo-san-nicolas-1852,Acuerdo de San Nicolás de los Arroyos,31 de mayo de 1852,acuerdo-san-nicolas-1852,CR-acuerdo-san-nicolas-1852,s11,false
-6D,h28-dos-organizaciones,Buenos Aires separado; una Constitución federal,1852-09,agn-ba;5c-constitucion,6D:h28-dos-organizaciones,s11,false
+6D,h28-dos-organizaciones,Confederación Argentina y Estado de Buenos Aires: dos organizaciones coexistentes,1852-09,agn-ba,6D:h28-dos-organizaciones,s11,false
 6D,constitucion-1853,Constitución de la Confederación Argentina de 1853,1 de mayo de 1853,constitucion-1853,CR-constitucion-1853,s11,false
 6D,pacto-flores-1859,Pacto de San José de Flores (noviembre de 1859),noviembre de 1859 (las fuentes lo fechan el 10 y lo citan «del 11»),pacto-flores-1859;pacto-flores-1859-educar;moreno-2017,CR-pacto-flores-1859,s12,false
 6D,h30-pavon-mitre,Pavón y la presidencia de Mitre,1861-09-17,agn-ba;pavon;presidentes;derqui,6D:h30-pavon-mitre,s12,false
 6D,ley-28-1862,Ley 28: los territorios fuera de las provincias son nacionales,13 de octubre de 1862 (sanción),ley-28-1862;navarro-floria-1999,CR-ley-28-1862,s12,false
 6D,h31-paraguay,Guerra del Paraguay y arreglo de límites,1865,organizacion-estado;hayes,6D:h31-paraguay,s12,false
-6D,h32-conquista,Conquista estatal y desposesión indígena,1878,pehuenches-conicet;5c-calfucura,6D:h32-conquista,s13,false
+6D,h32-conquista,"Campañas militares sobre Pampa y Patagonia (1878–1885): cautiverios, traslados y desposesión",1878,pehuenches-conicet;vezub-dejong-2019;ley-947-1878;navarro-floria-2002,6D:h32-conquista,s13,false
 6D,ley-947-1878,Ley 947: fondos para la línea de fronteras sobre los ríos Negro y Neuquén (octubre de 1878),"octubre de 1878 (el día, 4 o 5, difiere según la transcripción)",ley-947-1878-rn;ley-947-1878;ley-215-1867-educar;navarro-floria-2002,CR-ley-947-1878,s13,false
 6D,h33-capital,"Buenos Aires, capital federal",1880-09-20,ley-capital,6D:h33-capital,s14,false
 6D,h34-chile,Delimitar con Chile,1881,ley-chile,6D:h34-chile,s15,false
@@ -108,7 +108,7 @@ paquete,id_origen,titulo_origen,fecha_textual,source_ids,cluster_equivalencia,es
 6E,g0611,Combates finales en las alturas,1982-06-11,NAM,6E:g0611,malvinas-07,false
 6E,g0614,Rendición argentina en Puerto Argentino / Stanley,1982-06-14,ACTAS-1982;NAM,6E:g0614,malvinas-08,false
 6E,p1982-onu,Resolución 37/9,1982-11-04,UN-379,6E:p1982-onu,secondary_or_deferred,false
-6E,p1983,Derrota militar y transición política,1983,NAM,6E:p1983,secondary_or_deferred,false
+6E,p1983,Crisis de la dictadura pos-Malvinas y transición a la democracia,1983,alonso-2018;fontana-1986;rodriguez-2024;ley-22847-1983;ley-22972-1983;dine-elecciones-1983;cn-disp-transitoria-1-1994;NAM,6E:p1983,s20,false
 6E,p1989,Declaración de Madrid y salvaguardia,1989-10-19,AR-MADRID;UK-2024,6E:p1989,malvinas-09,false
 6E,p1990,Restablecimiento de relaciones diplomáticas,1990-02-15,AR-MADRID,6E:p1990,malvinas-09,false
 6E,p1990-provincia,Promulgación parcial de la provincialización fueguina,1990-05-10,DEC-905;LEY-23775,6E:p1990-provincia,secondary_or_deferred,false

@@ -190,6 +190,20 @@ const childrenOf = (parentId) =>
     sources: uniqSources((b.claims ?? []).flatMap((c) => (c.fuentes ?? []).map((f) => ({ ref: srcRef('6D', f.sourceId), locator: f.locator, lectura: f.lectura })))),
   }));
 
+/* E15-I: la ficha final de un acontecimiento retenido viaja como PROPUESTA (`fichaPropuesta`) con sus fuentes. No lo promueve: sigue `retained` y
+   `state:'retenido'`; solo hace que el hash de la unidad cubra el texto que el autor debe revisar antes de autorizar el cambio de retención. */
+const FICHAS_RETENIDAS = join(ROOT, '..', 'research', 'contenido-editorial', 'fichas-retenidas.review.json');
+const fichasRetenidas = existsSync(FICHAS_RETENIDAS) ? JSON.parse(readFileSync(FICHAS_RETENIDAS, 'utf8')) : [];
+const proposalOf = (key) => {
+  const p = fichasRetenidas.find((f) => f.key === key);
+  if (!p) return {};
+  const sources = Object.entries(p.sources).map(([sid, src]) => {
+    const ref = `5D:${sid}`;
+    usedSources.set(ref, { title: src.title, author: '', url: src.url, lectura: 'Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.', licencia: '', cautela: 'Fuente de una ficha propuesta bajo retención: no está aprobada.' });
+    return { ref, locators: [], lectura: null };
+  });
+  return { sources, fichaPropuesta: { record: p.record, ficha: p.ficha } };
+};
 const retainedIds = new Set(JSON.parse(readFileSync(join(ROOT, 'public/data/editorial/excluded.json'), 'utf8')).conditioned.map((c) => c.id));
 for (const sc of story.scenes) {
   const keys = [];
@@ -203,7 +217,7 @@ for (const sc of story.scenes) {
     const key = `${h.package}:${h.id}`;
     if (h.retained || retainedIds.has(h.id)) {
       keys.push(`ret:${h.id}`);
-      events[`ret:${h.id}`] ??= { key: `ret:${h.id}`, id: h.id, pkg: h.package, title: h.title, date: h.date, retained: true, state: 'retenido', review: REVIEW };
+      events[`ret:${h.id}`] ??= { key: `ret:${h.id}`, id: h.id, pkg: h.package, title: h.title, date: h.date, retained: true, state: 'retenido', ...proposalOf(`ret:${h.id}`), review: REVIEW };
       continue;
     }
     keys.push(key);

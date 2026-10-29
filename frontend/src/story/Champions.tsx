@@ -220,7 +220,7 @@ export function ChampionsView({ champions, pkg, idx, onIdx, request, reducedMoti
             <span className="champ-article__year">{c.year}</span> <span>{c.record.title.replace(/ de \d{4}$/, '')}</span>
           </h3>
           <p className="story-badges">
-            {review && <><span className="badge badge--neutral">{STATE_LABEL[c.record.state]}</span> <span className="badge badge--warn">En revisión · no aprobado</span></>}
+            {__BUILD_MODE__ !== 'public' && review && <><span className="badge badge--neutral">{STATE_LABEL[c.record.state]}</span> <span className="badge badge--warn">En revisión · no aprobado</span></>}
           </p>
           <EventBody rec={c.record} />
           <details className="champ-notes"><summary>Fuentes y notas</summary><EventNotes rec={c.record} pkg={pkg} /></details>

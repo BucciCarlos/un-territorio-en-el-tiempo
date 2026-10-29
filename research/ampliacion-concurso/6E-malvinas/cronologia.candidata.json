@@ -533,20 +533,35 @@
         "precision": "referencia_toponimica",
         "nota": "Establecimientos de los siglos XVIII–XIX; la localidad actual orienta, no georreferencia edificios históricos."
       },
-      "resumen": "La intervención del Lexington siguió a la captura de barcos loberos estadounidenses por Vernet.",
+      "resumen": "Tras la captura de buques loberos estadounidenses dispuesta por Vernet, la corbeta estadounidense Lexington, al mando de Silas Duncan, intervino en Puerto Soledad a fines de 1831 y comienzos de 1832. Sus hombres detuvieron a personas vinculadas al asentamiento e inutilizaron armamento.",
       "contexto": "Conflicto por autoridad y explotación de recursos.",
-      "consecuencias": "Dañó el asentamiento y originó reclamaciones.",
+      "consecuencias": "Hubo reclamaciones y versiones contrapuestas sobre otros daños y sobre las circunstancias de la salida de habitantes.",
       "tipoAfirmacion": "hecho_documentado",
       "fuentes": [
         {
           "fuenteId": "AGN-INTRO",
-          "localizador": "pasajes Silas Duncan y barcos loberos",
-          "alcance": "secuencia del incidente"
+          "localizador": "pasajes sobre las medidas de Vernet, Silas Duncan y los barcos loberos",
+          "alcance": "perspectiva argentina: secuencia del incidente, daños a instalaciones y detenciones"
+        },
+        {
+          "fuenteId": "DANFS-DUNCAN",
+          "localizador": "ficha Duncan (I): llegada de la Lexington a fines de 1831, detención de Brisbane y otras personas, inutilización de cañones y pólvora",
+          "alcance": "contraste estadounidense; distingue el diario naval de testimonios posteriores sobre daños a propiedad privada"
+        },
+        {
+          "fuenteId": "FPNA-1",
+          "localizador": "caso 1, pp. 116–117",
+          "alcance": "captura de tres barcos estadounidenses, desembarco, siete detenidos y traslado de personas a Montevideo (reconstrucción posterior, perspectiva estadounidense)"
+        },
+        {
+          "fuenteId": "DUNCAN-INFORME",
+          "localizador": "informe del 3 de febrero de 1832 (transcripción)",
+          "alcance": "justificación y versión de Duncan sobre las personas embarcadas; no es una constatación independiente"
         }
       ],
       "estadoCerteza": {
         "estado": "condicionado",
-        "reserva": "Falta cotejar archivos estadounidenses y daños específicos; no repetir destrucción total como dato cuantificado."
+        "reserva": "Las fuentes consultadas no permiten describir de forma cerrada el daño a cada edificio ni las circunstancias individuales de todas las personas; no repetir destrucción total como dato cuantificado. Falta cotejar expedientes originales estadounidenses y el manuscrito del informe de Duncan."
       },
       "derechosUso": {
         "texto": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
@@ -685,20 +700,20 @@
         "precision": "sin_georreferenciar",
         "nota": "Lugar nombrado; no se inventa una coordenada. Evento disponible solo en cronología/ficha."
       },
-      "resumen": "Una lista registra tropa, familias y otros individuos que llegaron desde las islas.",
+      "resumen": "Una lista fechada en Buenos Aires el 16 de enero de 1833 registra tropa, familiares, peones y otros individuos que venían de las islas en la Sarandí. También distingue a militares presos transportados en la goleta Rapid.",
       "contexto": "El documento permite estudiar el desplazamiento de personas.",
       "consecuencias": "Impide reducir lo ocurrido a un cambio de banderas sin consecuencias humanas.",
       "tipoAfirmacion": "hecho_documentado",
       "fuentes": [
         {
           "fuenteId": "AGN",
-          "localizador": "doc.37 pp.168–170; transcripción p.170, AGN III-2013",
-          "alcance": "existencia, fecha y categorías de la lista"
+          "localizador": "doc. 37, pp. 168–170; transcripción en p. 170 (AGN III-2013); Buenos Aires, 16 de enero de 1833",
+          "alcance": "existencia, fecha y categorías de la lista (transcripción editorial)"
         }
       ],
       "estadoCerteza": {
         "estado": "documentado_con_reservas",
-        "reserva": "La fecha es documental, no día de salida. Sin publicar nombres ni derivar totales o nacionalidades; no es censo de quienes permanecieron."
+        "reserva": "La fecha corresponde al registro. La lista no identifica a toda la población de las islas ni a quienes permanecieron; tampoco establece por sí sola la fecha de salida o las circunstancias individuales de cada persona. El carácter forzado del embarque proviene del rótulo editorial de la publicación del AGN, no de la lista transcrita. Sin publicar nombres ni derivar totales o nacionalidades. No se consultó el manuscrito original ni se hizo cotejo paleográfico."
       },
       "derechosUso": {
         "texto": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
@@ -1014,20 +1029,25 @@
         "precision": "sin_georreferenciar",
         "nota": "Lugar nombrado; no se inventa una coordenada. Evento disponible solo en cronología/ficha."
       },
-      "resumen": "La Asamblea General pidió acelerar las negociaciones sobre soberanía.",
+      "resumen": "La Resolución 3160 de la Asamblea General declaró necesario acelerar las negociaciones entre la Argentina y el Reino Unido para una solución pacífica de la disputa de soberanía e instó a ambos gobiernos a proseguirlas sin demora.",
       "contexto": "Continuidad del marco de 2065.",
       "consecuencias": "Reiteró la búsqueda de solución pacífica.",
       "tipoAfirmacion": "acto_internacional",
       "fuentes": [
         {
-          "fuenteId": "UN-3160",
-          "localizador": "A/9601, párrafo In resolution 3160…",
-          "alcance": "contenido limitado de la resolución"
+          "fuenteId": "UN-3160-iri",
+          "localizador": "Resolución 3160 (XXVIII), 14 de diciembre de 1973: preámbulo y cuatro párrafos operativos",
+          "alcance": "texto completo de la resolución"
+        },
+        {
+          "fuenteId": "UN-3160-mandatos",
+          "localizador": "Resolución A/RES/3160(XXVIII): párrafos operativos 1–4",
+          "alcance": "contraste oficial de los párrafos operativos"
         }
       ],
       "estadoCerteza": {
         "estado": "condicionado",
-        "reserva": "Resumen oficial en extracto, no resolución íntegra cotejada; completar antes de publicar."
+        "reserva": "Texto íntegro cotejado en una reproducción de la resolución conservada por el Instituto de Relaciones Internacionales de la UNLP, y sus cuatro párrafos operativos contrastados con el registro oficial de mandatos de las Naciones Unidas; el PDF original de la ONU fue localizado pero no fue accesible directamente. La resolución no adjudica el título de soberanía a una de las partes."
       },
       "derechosUso": {
         "texto": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
@@ -1108,7 +1128,7 @@
         "precision": "sin_georreferenciar",
         "nota": "Lugar nombrado; no se inventa una coordenada. Evento disponible solo en cronología/ficha."
       },
-      "resumen": "El balance citado registra 649 argentinos, 255 británicos y tres civiles isleños muertos.",
+      "resumen": "El National Army Museum registra, para la guerra de 1982, 649 argentinos, 255 integrantes británicos de las fuerzas armadas y tres civiles isleñas fallecidos. El balance argentino comprende personas de distintas fuerzas y también civiles.",
       "contexto": "Son categorías del balance del conflicto, no de mortalidad posterior.",
       "consecuencias": "El duelo y las secuelas continuaron tras el cese de combates.",
       "tipoAfirmacion": "hecho_documentado",
@@ -1117,11 +1137,21 @@
           "fuenteId": "NAM",
           "localizador": "Aftermath",
           "alcance": "cifras de fallecidos"
+        },
+        {
+          "fuenteId": "RAF-2022",
+          "localizador": "balance de fallecidos de la guerra",
+          "alcance": "reproduce el mismo balance general"
+        },
+        {
+          "fuenteId": "UNLP-649",
+          "localizador": "p. 16 del PDF",
+          "alcance": "composición de los 649 fallecidos argentinos: fuerzas armadas y de seguridad y civiles, incluidos miembros de la Marina Mercante"
         }
       ],
       "estadoCerteza": {
         "estado": "documentado_con_reservas",
-        "reserva": "No inferir suicidios, total de afectados o causalidades individuales. Requiere cotejo de nóminas y definición de categorías."
+        "reserva": "No inferir suicidios, total de afectados o causalidades individuales. Las desagregaciones consultadas usan criterios diferentes: no publicar un desglose numérico por fuerza o condición hasta reconciliarlos. Requiere cotejo de nóminas y definición de categorías."
       },
       "derechosUso": {
         "texto": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
@@ -1881,20 +1911,55 @@
         "fin": null,
         "precision": "anio"
       },
-      "titulo": "Derrota militar y transición política",
+      "titulo": "Crisis de la dictadura pos-Malvinas y transición a la democracia",
       "hilo": "posguerra",
       "lugar": {
-        "nombre": "Argentina y Reino Unido",
+        "nombre": "Argentina",
         "lugarId": null,
         "coordenadas": null,
         "precision": "sin_georreferenciar",
         "nota": "Lugar nombrado; no se inventa una coordenada. Evento disponible solo en cronología/ficha."
       },
-      "resumen": "La derrota debilitó a la dictadura argentina; el país recuperó la democracia en 1983.",
-      "contexto": "La crisis del régimen tenía también causas anteriores a la guerra.",
-      "consecuencias": "La cuestión continuó bajo gobiernos democráticos.",
+      "resumen": "La derrota militar de junio de 1982 precipitó la salida de Leopoldo Galtieri y profundizó la crisis y las disputas internas de la dictadura. Esa crisis se articuló con el desgaste económico y político previo, la movilización sindical y partidaria, y los reclamos de los organismos de derechos humanos frente al terrorismo de Estado. En ese proceso, el gobierno de facto de Reynaldo Bignone convocó elecciones para el 30 de octubre de 1983; Raúl Alfonsín asumió la presidencia constitucional el 10 de diciembre.",
+      "contexto": "La transición fue un proceso multicausal y debatido, con antecedentes anteriores a la guerra y cambios durante y después de ella. La derrota militar no explica por sí sola la democratización.",
+      "consecuencias": "La asunción de autoridades elegidas abrió una nueva etapa constitucional y democrática. Las demandas de verdad y justicia por los crímenes de la dictadura, así como la cuestión de Malvinas, continuaron durante los gobiernos democráticos.",
       "tipoAfirmacion": "interpretacion_historica",
       "fuentes": [
+        {
+          "fuenteId": "alonso-2018",
+          "localizador": "pp. 59–60, 64–68 y 71–77",
+          "alcance": "explicaciones no monocausales: crisis económica, movilizaciones, organismos de derechos humanos y Multipartidaria"
+        },
+        {
+          "fuenteId": "fontana-1986",
+          "localizador": "Abstract / Resumen",
+          "alcance": "resumen oficial: conflictos intramilitares tras la derrota y cuestión de derechos humanos (texto completo no consultado)"
+        },
+        {
+          "fuenteId": "rodriguez-2024",
+          "localizador": "introducción y nota 2 (pp. 3–4 del PDF)",
+          "alcance": "la guerra como parte de la transición, a partir del caso de las juventudes políticas de Neuquén"
+        },
+        {
+          "fuenteId": "ley-22847-1983",
+          "localizador": "art. 1º",
+          "alcance": "convocatoria a las elecciones del 30-X-1983"
+        },
+        {
+          "fuenteId": "ley-22972-1983",
+          "localizador": "art. 1º (sustituye el art. 9º de la Ley 22.847)",
+          "alcance": "juramento y toma de posesión el 10-XII-1983"
+        },
+        {
+          "fuenteId": "dine-elecciones-1983",
+          "localizador": "Elecciones 1983",
+          "alcance": "elecciones de 1983"
+        },
+        {
+          "fuenteId": "cn-disp-transitoria-1-1994",
+          "localizador": "Disposición Transitoria Primera (1994)",
+          "alcance": "posición constitucional de 1994 sobre la recuperación por medios pacíficos; no sustenta por sí sola lo ocurrido desde 1983"
+        },
         {
           "fuenteId": "NAM",
           "localizador": "Legacy",
@@ -1903,7 +1968,7 @@
       ],
       "estadoCerteza": {
         "estado": "condicionado",
-        "reserva": "No proponer la guerra como causa única de democratización; ampliar bibliografía argentina de historia política antes de publicar."
+        "reserva": "Explicación multicausal respaldada por bibliografía argentina de historia política; de Fontana (1986) se leyó solo el resumen oficial y el estudio de Rodríguez (2024) es un caso situado (juventudes políticas de Neuquén), no prueba de una experiencia uniforme. La referencia constitucional de 1994 tiene fecha propia y no sustenta por sí sola lo ocurrido desde 1983. Retenida (grupo C de 6L): pendiente de revisión y de decisión expresa del autor."
       },
       "derechosUso": {
         "texto": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",

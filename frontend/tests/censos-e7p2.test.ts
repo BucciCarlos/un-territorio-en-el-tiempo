@@ -24,7 +24,8 @@ describe('E7-P2 · resúmenes documentados sin autorización inferida', () => {
       for (const field of ['start', 'end', 'uncertainty', 'validation']) expect(after[field]).toEqual(before[field]);
       expect(after.summary).toBe(draft.summary);
       expect(after.summaryStatus).toBe('drafted');
-      expect(after.license.status).toBe('pending');
+      // E17: el autor concedió CC BY 4.0 a los textos propios; la licencia geométrica (CC BY 2.5 AR) no se traslada al texto.
+      expect(after.license).toMatchObject({ status: 'verified', name: expect.stringMatching(/^CC BY 4\.0/) });
       expect(after.sourceIds).toEqual(before.sourceIds);
       expect(draft.evidence.length).toBeGreaterThan(1);
       for (const evidence of draft.evidence) expect(existsSync(resolve(ROOT, '..', evidence.archivo))).toBe(true);
@@ -56,7 +57,7 @@ describe('E7-P2 · resúmenes documentados sin autorización inferida', () => {
     const layers = json(join(ROOT, 'public/data/layers.json'));
     for (const draft of drafts().cortes) {
       expect(layers.find((x: any) => x.id === `division-censal-${draft.year}`).license.status).toBe('verified');
-      expect(draft.license.status).toBe('pending');
+      expect(draft.license.name).toMatch(/^CC BY 4\.0/); expect(draft.license.name).not.toMatch(/2\.5/);
     }
   });
 
@@ -68,7 +69,8 @@ describe('E7-P2 · resúmenes documentados sin autorización inferida', () => {
     expect(evaluate(inventory, ledger).ok).toBe(false);
     const problems = inventory.byId.get('component:censos')!.problems.join('\n');
     expect(problems).not.toMatch(/census\/SYNC.json: marcador/);
-    expect(problems).toMatch(/licencia pendiente o incompleta/);
+    // E17: resueltas las licencias de los textos propios, siguen bloqueando las once revisiones `validation: pending` (marcadores).
+    expect(problems).toMatch(/licencia pendiente o incompleta|marcador de contenido de revisión/);
     expect(problems).not.toMatch(/informe-fase1-periodos|informe-fase2b-recomendacion/);
   });
 

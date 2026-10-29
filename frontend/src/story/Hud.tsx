@@ -135,11 +135,13 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         {scene.dateLine !== scene.display && <p className="sx-hud__dateline" data-testid="hud-dateline">{scene.dateLine}</p>}
         {estado && <p className="sx-hud__estado" data-testid="hud-estado"><button type="button" className="sx-link" onClick={() => onOpenTab('mapa')}><span className="sx-long">{estado.largo}</span><span className="sx-short">{estado.corto}</span></button></p>}
         <h2 className="sx-hud__title" id="sx-scene-title" data-testid="hud-title">{scene.title}</h2>
-        <p className="sx-hud__synth" data-testid="hud-synthesis">{scene.synthesis}</p>
-        {scene.correction && scene.correction.grupo !== 'A' && (
-          <p className="sx-hud__pending" data-testid="hud-pending" data-grupo={scene.correction.grupo}>
-            <span aria-hidden="true">◌</span>{' '}
-            <span><strong>{scene.correction.grupo === 'B' ? 'Pendiente.' : 'Excluida.'}</strong> {scene.correction.grupo === 'B' ? 'Texto provisional: falta revisión especializada.' : 'Sin desarrollo mientras persista el bloqueo editorial.'}</span>{' '}
+        {scene.synthesis && <p className="sx-hud__synth" data-testid="hud-synthesis">{scene.synthesis}</p>}
+        {/* E17: avisos de revisión. Existen solo en la vista de revisión (la compilación pública no contiene este texto) y se presentan como aviso rotulado,
+            nunca como párrafo de la historia: una escena retenida no tiene narración, solo este aviso. */}
+        {__BUILD_MODE__ !== 'public' && review && scene.correction && scene.correction.grupo !== 'A' && (
+          <p className="sx-hud__pending" data-testid="hud-pending" data-grupo={scene.correction.grupo} role="note" aria-label="Aviso de revisión">
+            <span className="sx-hud__pending-tag">Revisión</span>{' '}
+            <span><strong>{scene.correction.grupo === 'B' ? 'Pendiente.' : 'Excluida.'}</strong> {scene.correction.grupo === 'B' ? 'Texto provisional: falta revisión especializada.' : 'No se muestra su desarrollo: queda fuera de la propuesta pública hasta resolver sus reservas.'}</span>{' '}
             <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-pending">Qué falta</button>
           </p>
         )}
@@ -194,7 +196,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         {focusEvent && (
           <div className="sx-hud__focus" data-testid="hud-focus" data-state={focusEvent.state}>
             <p className="sx-hud__focus-kicker">
-              Acontecimiento en foco · {focusEvent.date} · <span data-testid="hud-focus-state">{STATE_SHORT[focusEvent.state]}</span>
+              Acontecimiento en foco · {focusEvent.date}{(review || focusEvent.state === 'condicionado' || focusEvent.state === 'documentado_con_reservas') && <> · <span data-testid="hud-focus-state">{STATE_SHORT[focusEvent.state]}</span></>}
             </p>
             <p className="sx-hud__focus-title">{focusEvent.title}</p>
             {focusEvent.synthesis && <p className="sx-hud__focus-synth" data-testid="hud-focus-synth">{focusEvent.synthesis}</p>}
@@ -226,7 +228,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
           </p>
         )}
         <p className="sx-hud__count-hechos">
-          <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-hechos">{events.length} {events.length === 1 ? 'acontecimiento' : 'acontecimientos'} · contexto y fuentes</button>
+          <button type="button" className="sx-link" onClick={() => onOpenTab('escena')} data-testid="open-hechos">{scene.excluded ? 'Contexto y fuentes' : `${events.length} ${events.length === 1 ? 'acontecimiento' : 'acontecimientos'} · contexto y fuentes`}</button>
           {scene.placeId && <button type="button" className="sx-link" onClick={() => onOpenTab('mapa')} data-testid="open-place">Localización: fuentes e incertidumbres</button>}
           {scene.symbols && <button type="button" className="sx-link" onClick={() => onOpenTab('simbolos')} data-testid="open-symbols">Bandera, himno y escudo</button>}
           {scene.readings.length > 0 && <button type="button" className="sx-link" onClick={() => onOpenTab('lectura')} data-testid="open-readings">Lectura ampliada</button>}
@@ -255,8 +257,11 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
         <button type="button" className="sx-btn sx-btn--quiet" onClick={onToggleDrawer} aria-expanded={drawerOpen} aria-controls="sx-drawer" data-testid="open-context">
           {drawerOpen ? 'Cerrar contexto' : (<><span className="sx-long">Fuentes y reservas</span><span className="sx-short">Contexto</span></>)}
         </button>
-        {/* 7T-D: la declaración general («Vista local de revisión · contenido provisional») ya está en la barra superior y en la portada; aquí solo se repite un estado ESPECÍFICO (borrador pendiente o excluida). */}
-        {review && scene.badge && (scene.correction?.grupo === 'B' || scene.correction?.grupo === 'C') && <p className="sx-hud__badge" data-testid="hud-badge"><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction?.grupo === 'B' ? 'Pendiente · no aprobada' : scene.correction?.grupo === 'C' ? 'Excluida · no aprobada' : 'En revisión · no aprobada'}</span></p>}
+        {/* 7T-D: la declaración general («Vista local de revisión · contenido provisional») está en la barra superior y en la portada; aquí se repite un estado ESPECÍFICO (borrador pendiente o retenida).
+            E17: en pantallas angostas la barra superior no tiene lugar para esa declaración: la insignia general (`hud-review-state`) se muestra solo allí y la específica se ve siempre. */}
+        {__BUILD_MODE__ !== 'public' && review && scene.badge && (scene.correction?.grupo === 'B' || scene.correction?.grupo === 'C'
+          ? <p className="sx-hud__badge" data-testid="hud-badge" data-grupo={scene.correction.grupo}><span aria-hidden="true">◌</span> <span className="sx-long">{scene.badge}</span><span className="sx-short">{scene.correction.grupo === 'B' ? 'Borrador · no aprobada' : 'Excluida · no aprobada'}</span></p>
+          : <p className="sx-hud__badge sx-hud__badge--general" data-testid="hud-review-state"><span aria-hidden="true">◌</span> En revisión · contenido provisional</p>)}
       </div>
     </section>
   );
@@ -291,10 +296,17 @@ function ProcessSteps({ steps, currentId, onGo }: { steps: NonNullable<Scene['co
 /** Posición dentro de los diez pasos de Malvinas: puntos discretos, con el paso actual nombrado. Solo organiza la lectura. */
 function ThreadSteps({ steps, index, onGo }: { steps: Array<{ id: string; title: string; date: string }>; index: number; onGo: (id: string) => void }) {
   const cur = steps[index];
+  const list = useRef<HTMLOListElement>(null);
+  // E17: los puntos miden 44 px de ancho (área táctil): en pantallas angostas la fila se desplaza y el paso actual se mantiene a la vista.
+  useEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>('[aria-current="step"]');
+    const box = list.current;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2);
+  }, [index]);
   return (
     <nav className="sx-thread" aria-label="Pasos del hilo de Malvinas" data-testid="malvinas-steps">
       <p className="sx-thread__label"><strong>Paso {index + 1} de {steps.length}</strong>{cur && <span> · {cur.date}</span>}</p>
-      <ol>
+      <ol ref={list}>
         {steps.map((st, i) => (
           <li key={st.id} data-done={i < index ? 'true' : undefined}>
             <button type="button" aria-current={i === index ? 'step' : undefined} onClick={() => onGo(st.id)} aria-label={`Paso ${i + 1}: ${st.date}. ${st.title}`} title={`${st.date} · ${st.title}`}><i aria-hidden="true" /></button>

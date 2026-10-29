@@ -1,0 +1,2074 @@
+{
+  "forbidden": [],
+  "warnings": [
+    {
+      "file": "assets/index-DpqnAEIH.js",
+      "label": "marcador not_approved",
+      "match": "not_approved"
+    },
+    {
+      "file": "assets/index-DpqnAEIH.js",
+      "label": "marcador unresolved:",
+      "match": "unresolved:"
+    },
+    {
+      "file": "assets/index-DpqnAEIH.js",
+      "label": "código de fase en una cadena",
+      "match": "\"Adaptación 6Q-A para revisión. La decisión humana sigue en el control 6P.\""
+    }
+  ],
+  "dataIssues": [
+    {
+      "file": "data/geo/referencia/limites-provinciales-actuales.json",
+      "label": "declaración o texto de prueba (fixture)",
+      "match": "CC0 1.0 (solo fixture)",
+      "path": "license.name",
+      "exposure": "fixture_sintetico"
+    },
+    {
+      "file": "data/manifest.json",
+      "label": "declaración o texto de prueba (fixture)",
+      "match": "Compilación de PRUEBA con unidades sintéticas (E18-P); no es ",
+      "path": "statement",
+      "exposure": "fixture_sintetico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "estado de revisión en una fecha o localizador",
+      "match": "Noviembre de 1859; día en revisión",
+      "path": "events.5D:pacto-flores-1859.date",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:precolonial-diversity.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:precolonial-diversity.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:precolonial-diversity.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:precolonial-diversity.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:precolonial-diversity.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:precolonial-diversity.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:sancti-spiritu-1527.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:sancti-spiritu-1527.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia al paquete de investigación como destino",
+      "match": "sado en esta tabla; campo pendiente de cotejo",
+      "path": "events.6C:sancti-spiritu-1527.history.expeditions[1].origin",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:buenos-aires-1536.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:buenos-aires-1536.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:buenos-aires-1536.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:buenos-aires-1536.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:el-barco-1550.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:el-barco-1550.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:el-barco-1550.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:el-barco-1550.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44",
+      "path": "events.6C:santiago-del-estero-1553.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44",
+      "path": "events.6C:santiago-del-estero-1553.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44",
+      "path": "events.6C:santiago-del-estero-1553.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "6C candidato preservado; Carmignani p. 27; Rossi-Banzato p. 44",
+      "path": "events.6C:santiago-del-estero-1553.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:santa-fe-1573.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:santa-fe-1573.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:santa-fe-1573.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:santa-fe-1573.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:mendoza-1561.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:mendoza-1561.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:mendoza-1561.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:mendoza-1561.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:san-juan-1562.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:san-juan-1562.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:san-juan-1562.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:san-juan-1562.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:san-juan-1562.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:san-juan-1562.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:tucuman-ibatín-1565.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:tucuman-ibatín-1565.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:tucuman-ibatín-1565.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:tucuman-ibatín-1565.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:cordoba-1573.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:cordoba-1573.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:cordoba-1573.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:cordoba-1573.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:salta-1582.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:salta-1582.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:salta-1582.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:salta-1582.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:corrientes-1588.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:corrientes-1588.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:corrientes-1588.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:corrientes-1588.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:jujuy-1593.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:jujuy-1593.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:jujuy-1593.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:jujuy-1593.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "instrucción de producción al equipo (animar / reutilizar polígonos)",
+      "match": " abiertas pre-1884; no reutilizar polígonos.",
+      "path": "events.6C:virreinato-1776.reservas[1]",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "aviso al equipo (completar antes de publicar / no reutilizar polígonos)",
+      "match": "5G identifica problemas en geometrías abiertas pre-1884; no reu",
+      "path": "events.6C:virreinato-1776.reservas[1]",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:virreinato-1776.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:virreinato-1776.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:virreinato-1776.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:virreinato-1776.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:virreinato-1776.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:virreinato-1776.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6C:virreinato-1776.sources[5].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6C:virreinato-1776.sources[6].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6C:virreinato-1776.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6C:virreinato-1776.sources[8].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6C:virreinato-1776.sources[9].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:intendencias-1782-1784.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:intendencias-1782-1784.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:intendencias-1782-1784.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:intendencias-1782-1784.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:intendencias-1782-1784.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:intendencias-1782-1784.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:intendencias-1782-1784.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:intendencias-1782-1784.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6D:h04-mayo.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6D:h04-mayo.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h04-mayo.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h04-mayo.sources[8].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h04-mayo.sources[9].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[2].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[8].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[9].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[10].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[11].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[12].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[13].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h25-pacto-federal.sources[14].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[2].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[3].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[4].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6D:h28-dos-organizaciones.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2009.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1764.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1765.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1766.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1767.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1770.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1771.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1774.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1811.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1820.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1829.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1831.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1833-02.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1833-03.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1833-16.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1833-protesta.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:h1841.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1965.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0402.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0502.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0614.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1982.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1989.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2016.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2021.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2024.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1960.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1966.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "instrucción de redacción al equipo (verbo en infinitivo al comienzo)",
+      "match": "Separar declaración de 1/7 y aprobación de 5/8; no dibuja",
+      "path": "events.6E:d1971.reservas[0]",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1971.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1973.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:d1976.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0403-onu.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "estado de revisión en una fecha o localizador",
+      "match": "4 de abril de 1982; precisión pendiente",
+      "path": "events.6E:g0403-georgias.date",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0403-georgias.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0504.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0521.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0528.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0608.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0611.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0405.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0425.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0501.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:g0526.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1982-onu.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1990.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1999.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1990-provincia.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p1994.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2013.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2026-ar.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "licencia del proyecto marcada como pendiente",
+      "match": " ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "path": "events.6E:p2026-uk.rights",
+      "exposure": "filtrada_en_ficha_derechos"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[3].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[4].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6R:gobernacion-tucuman-1563.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:buenos-aires-1580.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:buenos-aires-1580.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6C:buenos-aires-1580.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6C:buenos-aires-1580.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": " independientemente por 6R",
+      "path": "events.6R:la-rioja-1591.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (candidato heredado / preservado)",
+      "match": "Candidato heredado 6C; no verificado independientemente por 6",
+      "path": "events.6R:la-rioja-1591.sources[0].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T02.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T01.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T03.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T03.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T04.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T07.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T07.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T10.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T10.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T10.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T10.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T13.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T13.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T13.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[2].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T14.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T15.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T16.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T16.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T16.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T16.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T17.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T17.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T17.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T17.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T17.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T22.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T22.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T22.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T18.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T18.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T18.sources[2].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T18.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T20.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T20.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T19.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T21.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T21.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T21.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T21.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T23.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T23.sources[1].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T23.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T23.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T25.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T25.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T25.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T27.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T30.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T32.sources[0].locators[1]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T32.sources[1].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T32.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T32.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T32.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[8].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T34.sources[9].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T36.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[2].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[3].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[4].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[5].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[6].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[7].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[8].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[9].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[10].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[11].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[12].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "pista de navegación interna usada como dato",
+      "match": "Ver fuentes y acontecimientos asociados",
+      "path": "events.6S:T37.sources[13].locators[0]",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "s no se consultaron en 6D",
+      "path": "fuentes.6D:web-agn-invasiones.lectura",
+      "exposure": "fuente_filtrado_parcial_y_bibliografia_sin_filtro"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "l Pilar, copia GCBA heredada de 5H",
+      "path": "fuentes.6S:S63.title",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/eventos.json",
+      "label": "nota interna de fuente (registro o ficha leída sin cotejo)",
+      "match": "l Pilar, copia GCBA heredada de 5H",
+      "path": "fuentes.6S:S63.title",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[0].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "estado de revisión en una fecha o localizador",
+      "match": "1527; día no fijado en esta propuesta",
+      "path": "scenes[4].date.display",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[4].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia al paquete de investigación como destino",
+      "match": "es nombrados en los registros 6C",
+      "path": "scenes[12].protagonists[0]",
+      "exposure": "visible_o_consultable_en_publico"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[12].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[20].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[23].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[24].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[26].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[27].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[28].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[30].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[32].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[36].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[37].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[38].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[39].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[40].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[41].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[42].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[43].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[44].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[45].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[46].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[47].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[48].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[49].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[50].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[51].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    },
+    {
+      "file": "data/narrative/story.json",
+      "label": "referencia a una fase de la investigación en un texto (p. ej. «según 6I»)",
+      "match": "eferencia candidata según 6I; no representa límites ni posiciones hi",
+      "path": "scenes[52].map.evidence",
+      "exposure": "filtrada_en_mapa_dato_descargable"
+    }
+  ],
+  "retained": []
+}

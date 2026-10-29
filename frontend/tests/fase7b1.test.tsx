@@ -402,7 +402,7 @@ describe('7B-1 · se distingue el lugar histórico del de hoy y se pueden consul
     expect(c).toHaveAttribute('data-status', 'en_disputa');
     expect(c.textContent).toMatch(/Gargaro.*Palacio.*Christensen.*Castiglione/s);
     expect(c.textContent).toMatch(/No se elige ninguna como definitiva/);
-    expect(c.textContent).toMatch(/Argon R1 fueron retiradas en R2/);
+    expect(c.textContent).toMatch(/no se usan coordenadas calculadas sin respaldo/);
     const m = screen.getByTestId('place-hypothesis-hipotesis-margen-derecha');
     expect(m.textContent).toMatch(/cauce actual no es una afirmación sobre el recorrido del río en 1552/);
     expect(container.querySelector('[data-testid*="margen"]:not([data-testid^="place-hypothesis"])')).toBeNull();
@@ -419,7 +419,7 @@ describe('7B-1 · se distingue el lugar histórico del de hoy y se pueden consul
     const f = await screen.findByTestId('place-hypothesis-solar-fundacional-desconocido');
     expect(f).toHaveAttribute('data-kind', 'emplazamiento_desconocido');
     expect(f.textContent).toMatch(/erosión y los cambios del río Dulce/);
-    expect(f.textContent).toMatch(/Argon R1 fue descartada/);
+    expect(f.textContent).toMatch(/no se adopta ninguna coordenada aproximada sin respaldo/);
     const ref = screen.getByTestId('place-reference-ref-plaza-libertad');
     expect(ref.textContent).toMatch(/No es el solar fundacional de 1553/);
     expect(ref.textContent).toMatch(/a 3,1 m|3,1 m/);
@@ -634,17 +634,24 @@ describe('7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compi
     for (const u of places) expect(ev.approved.has(u.id)).toBe(false);
   });
 
-  it('cada lugar depende de su escena, exige reconocer lo disputado y lo pendiente, y no se puede aprobar mientras cite la auditoría interna R2 como fuente', () => {
+  it('cada lugar depende de su escena, exige reconocer lo disputado y lo pendiente, y no se puede aprobar mientras alguna obra citada carezca de ficha pública; ninguno cita ya la auditoría interna R2', () => {
     for (const st of STAGES) {
       const u = inv.byId.get(`place:${st.place}`)!;
       expect(u.deps).toEqual([`scene:${st.scene}`]);
       expect(u.acks).toContain('pendiente:revision');
-      expect(u.problems.join(' ')).toMatch(/fuente interna.*r2-auditoria.*no es verificable públicamente/);
+      // E15-I: la auditoría interna R2 ya no es fuente de ningún lugar; no queda ninguna cita interna.
+      expect(u.problems.join(' ')).not.toMatch(/fuente interna|r2-auditoria/);
     }
     expect(inv.byId.get('place:lugar-barco-iii')!.acks).toContain('estado:en_disputa');
-    const ev = evaluate(inv, ledgerOf(['component:censos', 'scene:qc-barco-ii', 'place:lugar-barco-ii']));
-    expect(ev.rejected.map((r) => r.id)).toContain('place:lugar-barco-ii');
-    expect(ev.rejected.find((r) => r.id === 'place:lugar-barco-ii')!.reason).toMatch(/fuente interna/);
+    // E18-H (E16-D1): Fortuny, Christensen y Castiglione ya tienen ficha pública, de modo que el Barco II ya no se rechaza por ese motivo.
+    expect(inv.byId.get('place:lugar-barco-ii')!.problems.join(' ')).not.toMatch(/sin documento público/);
+    // La regresión se reintroduce de forma sintética (sin enlace para Fortuny): mientras falte la ficha pública, el lugar no se puede aprobar.
+    const rSin = { ...review, places: clone(review.places) } as typeof review;
+    (rSin.places.sources as any)['fortuny-1966'].url = '';
+    const invSin = buildInventory(rSin);
+    const evSin = evaluate(invSin, ledgerOf(['component:censos', 'scene:qc-barco-ii', 'place:lugar-barco-ii'], invSin));
+    expect(evSin.rejected.map((r) => r.id)).toContain('place:lugar-barco-ii');
+    expect(evSin.rejected.find((r) => r.id === 'place:lugar-barco-ii')!.reason).toMatch(/fortuny-1966.*sin documento público|sin documento público.*fortuny-1966/);
     // aprobar la escena no aprueba su lugar
     expect(evaluate(inv, ledgerOf(['component:censos', 'scene:qc-barco-ii'])).approved.has('place:lugar-barco-ii')).toBe(false);
     // sin reconocer lo pendiente tampoco

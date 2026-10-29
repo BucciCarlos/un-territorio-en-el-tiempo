@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { indexCensusSummaries } from './lib/censusSummaries.mjs';
+import { OTHER_TERMS, hasRestricted } from './lib/restricted-terms.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(process.env.ATLAS_DATA_DIR ?? join(ROOT, '..', 'data'));
@@ -33,7 +34,8 @@ const AUTHORIZED = [
   'layers.json', 'periods.json', 'sources.json', 'viewer-metadata.json', 'integrity.json',
 ];
 /** Marcadores de material que NO debe llegar al frontend. */
-const RESTRICTED = /anida|nc-nd|by-nc|ipums|synthetic|"sintétic/i;
+// E17-B: «ANIDA» se detecta como término propio (scripts/lib/restricted-terms.mjs); el resto, como siempre.
+const RESTRICTED = { test: (text) => hasRestricted(text, OTHER_TERMS.sync) };
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
 const problems = [];

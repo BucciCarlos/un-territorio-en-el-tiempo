@@ -7,14 +7,14 @@ Generado por `node scripts/publication-impedimentos.mjs --write` sobre el conten
 | Tipo | Unidades | Excluidas sin remedio | Con problemas a corregir | Con reconocimientos que el autor debe dar |
 |---|---:|---:|---:|---:|
 | scene | 54 | 1 | 0 | 53 |
-| event | 144 | 5 | 6 | 21 |
+| event | 144 | 5 | 0 | 21 |
 | child | 7 | 0 | 0 | 6 |
 | symbol | 3 | 0 | 0 | 0 |
 | cultural | 3 | 0 | 0 | 0 |
 | paragraph | 26 | 0 | 0 | 22 |
 | point | 36 | 0 | 0 | 0 |
 | resource | 2 | 0 | 0 | 0 |
-| place | 17 | 0 | 4 | 17 |
+| place | 17 | 0 | 0 | 17 |
 | epilogue | 1 | 0 | 0 | 1 |
 | symbolcard | 4 | 0 | 0 | 4 |
 | component | 6 | 0 | 4 | 0 |
@@ -26,18 +26,7 @@ Generado por `node scripts/publication-impedimentos.mjs --write` sobre el conten
 Paquete de cortes censales 1869–2010 (periodos, capas, fuentes, metadatos y 10 GeoJSON)
 
 - layers.json: marcador de contenido de revisión /"pending"/
-- layers.json[10].license: licencia pendiente o incompleta
-- layers.json[11].license: licencia pendiente o incompleta
-- layers.json[12].license: licencia pendiente o incompleta
-- layers.json[13].license: licencia pendiente o incompleta
-- layers.json[14].license: licencia pendiente o incompleta
 - periods.json: marcador de contenido de revisión /"pending"/
-- periods.json[0].license: licencia pendiente o incompleta
-- periods.json[1].license: licencia pendiente o incompleta
-- periods.json[2].license: licencia pendiente o incompleta
-- periods.json[3].license: licencia pendiente o incompleta
-- periods.json[4].license: licencia pendiente o incompleta
-- … y 10 más del mismo tipo
 
 ### component:limites-actuales
 
@@ -104,9 +93,7 @@ Ninguna.
 
 ## Acontecimientos con problemas
 
-- 4× Ficha bibliográfica ausente o desalineada: 6S:S47 — `event:5D:pacto-flores-1859`, `event:6D:h28-dos-organizaciones`, `event:6S:T31`, `event:6S:T34`
-- 1× Fuente interna no publicable: 6C:S21 — `event:6C:virreinato-1776`
-- 1× Fuente interna no publicable: 6C:S19 — `event:6D:h04-mayo`
+Ninguno.
 
 ## Qué reconocimientos expresos pide la compuerta (el autor los escribe en su aprobación)
 

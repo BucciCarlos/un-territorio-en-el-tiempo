@@ -2,10 +2,11 @@ import { HistoricalEvidence } from './HistoricalEvidence';
 import { Citation, useBibliography } from '../bibliography/Bibliography';
 import type { ChipCorrection } from '../domain/narrativeCorrections';
 import { useBuildKind } from './buildMode';
+import { cleanLectura, cleanLocators, cleanRights, isPublicView } from './publicText';
 import type { EventRecord, EventSourceRef, EventState, NarrativeEventsPackage, SourceEntry, SymbolRecord } from '../domain/narrativeEvents';
 
-export const STATE_LABEL: Record<EventState, string> = {
-  ficha_5d: 'Con ficha 5D',
+export const STATE_LABEL: Record<EventState, string> = __BUILD_MODE__ === 'public' ? ({} as Record<EventState, string>) : {
+  ficha_5d: 'Con ficha editorial',
   corroborado: 'Corroborado en fuentes (no es aprobación)',
   condicionado: 'Condicionado: requiere verificación',
   documentado_con_reservas: 'Documentado con reservas',
@@ -20,7 +21,7 @@ export const STATE_SHORT: Record<EventState, string> = {
   candidato: 'candidato',
   retenido: 'retenido',
 };
-const PKG_LABEL: Record<string, string> = { '5D': 'Paquete editorial 5D', '6C': 'Orígenes y colonias (6C)', '6D': 'Conflictos y territorio (6D)', '6E': 'Malvinas (6E)', '6F': 'Símbolos y cultura (6F)' };
+const PKG_LABEL: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : { '5D': 'Paquete editorial 5D', '6C': 'Orígenes y colonias (6C)', '6D': 'Conflictos y territorio (6D)', '6E': 'Malvinas (6E)', '6F': 'Símbolos y cultura (6F)' };
 
 /**
  * Fuentes citadas, en forma COMPACTA y secundaria (tipografía chica, contraste suave): título enlazado, autoría y una sola línea de
@@ -29,16 +30,18 @@ const PKG_LABEL: Record<string, string> = { '5D': 'Paquete editorial 5D', '6C': 
  */
 export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; catalog: Record<string, SourceEntry>; testid?: string }) {
   const bibliography = useBibliography();
-  if (refs.length === 0) return <p className="muted refs__empty">Sin fuentes registradas en el paquete.</p>;
+  const pub = isPublicView(useBuildKind() === 'review');
+  if (refs.length === 0) return <p className="muted refs__empty">{pub ? 'Sin fuentes registradas.' : 'Sin fuentes registradas en el paquete.'}</p>;
   if (bibliography) return <ol className="refs" data-testid={testid}>{refs.map(r => {
     const s = catalog[r.ref];
-    return <li key={r.ref} className="refs__item" data-source-ref={r.ref}><Citation alias={r.ref} locators={r.locators} />
-      {r.locators.length > 0 && <span className="refs__notes"> Localizador: {r.locators.join(' · ')}</span>}
-      {(r.lectura || s?.lectura) && <span className="refs__notes"> Lectura: {String(r.lectura ?? s?.lectura).replace(/_/g, ' ')}</span>}
+    const locators = cleanLocators(r.locators, pub);
+    return <li key={r.ref} className="refs__item" data-source-ref={r.ref}><Citation alias={r.ref} locators={locators} />
+      {locators.length > 0 && <span className="refs__notes"> Localizador: {locators.join(' · ')}</span>}
+      {cleanLectura(r.lectura ?? s?.lectura, pub) && <span className="refs__notes"> Lectura: {String(cleanLectura(r.lectura ?? s?.lectura, pub)).replace(/_/g, ' ')}</span>}
       {s?.licencia && <span className="refs__notes"> Licencia / derechos: {s.licencia}</span>}
       {s?.cautela && <span className="refs__notes"> {s.cautela}</span>}
-      {s?.malformed && <span className="refs__warn"> La ficha de esta fuente tiene campos desalineados en el paquete de origen; solo se conserva su identificador. No se interpreta.</span>}
-      {(!s || s.missing) && <span className="refs__warn"> Sin ficha de fuente en el catálogo del paquete.</span>}
+      {s?.malformed && <span className="refs__warn"> {pub ? 'La ficha de esta fuente está incompleta; solo se conserva su identificador. No se interpreta.' : 'La ficha de esta fuente tiene campos desalineados en el paquete de origen; solo se conserva su identificador. No se interpreta.'}</span>}
+      {(!s || s.missing) && <span className="refs__warn"> {pub ? 'Sin ficha de esta fuente en el catálogo.' : 'Sin ficha de fuente en el catálogo del paquete.'}</span>}
     </li>;
   })}</ol>;
   return (
@@ -47,8 +50,8 @@ export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; 
         const s = catalog[r.ref];
         const title = s?.title ?? `Fuente ${r.ref.replace(/^\w+:/, '')}`;
         const notes = [
-          r.locators.length > 0 ? `Localizador: ${r.locators.join(' · ')}` : null,
-          r.lectura || s?.lectura ? `Lectura: ${String(r.lectura ?? s?.lectura).replace(/_/g, ' ')}` : null,
+          cleanLocators(r.locators, pub).length > 0 ? `Localizador: ${cleanLocators(r.locators, pub).join(' · ')}` : null,
+          cleanLectura(r.lectura ?? s?.lectura, pub) ? `Lectura: ${String(cleanLectura(r.lectura ?? s?.lectura, pub)).replace(/_/g, ' ')}` : null,
           s?.licencia ? `Licencia / derechos: ${s.licencia}` : null,
           s?.cautela || null,
         ].filter(Boolean);
@@ -61,8 +64,8 @@ export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; 
             )}
             {s?.author && <span className="refs__author"> — {s.author}</span>}
             {notes.length > 0 && <span className="refs__notes"> {notes.join(' · ')}</span>}
-            {s?.malformed && <span className="refs__warn"> La ficha de esta fuente tiene campos desalineados en el paquete de origen; solo se conserva su identificador. No se interpreta.</span>}
-            {s?.missing && <span className="refs__warn"> Sin ficha de fuente en el catálogo del paquete.</span>}
+            {s?.malformed && <span className="refs__warn"> {pub ? 'La ficha de esta fuente está incompleta; solo se conserva su identificador. No se interpreta.' : 'La ficha de esta fuente tiene campos desalineados en el paquete de origen; solo se conserva su identificador. No se interpreta.'}</span>}
+            {s?.missing && <span className="refs__warn"> {pub ? 'Sin ficha de esta fuente en el catálogo.' : 'Sin ficha de fuente en el catálogo del paquete.'}</span>}
           </li>
         );
       })}
@@ -88,9 +91,10 @@ export function CorrectionNote({ c }: { c: ChipCorrection }) {
  * interpretación (se quedan PRÓXIMAS al relato, no se esconden) → episodios relacionados. Las fuentes NO van aquí: están en `EventNotes`.
  */
 export function EventBody({ rec, placeNote, correction }: { rec: EventRecord; placeNote?: string; correction?: ChipCorrection }) {
+  const pub = isPublicView(useBuildKind() === 'review');
   return (
     <>
-      {correction && <CorrectionNote c={correction} />}
+      {__BUILD_MODE__ !== 'public' && correction && <CorrectionNote c={correction} />}
       {(correction?.summary ?? rec.summary) && <p className="summary" data-testid="record-summary">{correction?.summary ?? rec.summary}</p>}
       {rec.marcador && <p className="story-meta"><strong>Resultado registrado:</strong> {rec.marcador}</p>}
       {correction?.summary && rec.summary && correction.summary !== rec.summary && (
@@ -122,7 +126,7 @@ export function EventBody({ rec, placeNote, correction }: { rec: EventRecord; pl
               <li key={c.id} className="source">
                 <p className="source__title">{c.title} · {c.date}</p>
                 <p className="source__note">{c.summary}</p>
-                <p className="muted"><span className={`badge badge--${c.state === 'condicionado' ? 'warn' : 'neutral'}`}>{c.state}</span> Localización de combate no verificada: no se ubica en el mapa.</p>
+                <p className="muted">{(!pub || c.state === 'condicionado') && <><span className={`badge badge--${c.state === 'condicionado' ? 'warn' : 'neutral'}`}>{STATE_SHORT[c.state] ?? c.state}</span>{' '}</>}Localización de combate no verificada: no se ubica en el mapa.</p>
               </li>
             ))}
           </ul>
@@ -135,13 +139,14 @@ export function EventBody({ rec, placeNote, correction }: { rec: EventRecord; pl
 /** Fuentes y notas documentales: UN bloque al final de la sección, con tipografía secundaria. */
 export function EventNotes({ rec, pkg }: { rec: EventRecord; pkg: NarrativeEventsPackage }) {
   const review = useBuildKind() === 'review';
+  const pub = isPublicView(review);
   return (
     <footer className="notes" data-testid="record-notes">
       <h3 className="notes__title">Fuentes y notas documentales</h3>
       <RefSources refs={rec.sources ?? []} catalog={pkg.fuentes} testid="record-sources" />
-      {rec.rights && <p className="notes__line" data-testid="record-rights"><strong>Derechos:</strong> {rec.rights}</p>}
-      {rec.agregadoPorFecha && <p className="notes__line">Detalle agregado a este paso por la fecha del acontecimiento; la estructura 6G no lo había asignado.</p>}
-      {review && <p className="notes__line">Revisión: editorial, histórica y de derechos pendientes; publicación no aprobada.</p>}
+      {rec.rights && cleanRights(rec.rights, pub) && <p className="notes__line" data-testid="record-rights"><strong>Derechos:</strong> {cleanRights(rec.rights, pub)}</p>}
+      {rec.agregadoPorFecha && <p className="notes__line">Detalle agregado a este paso por la fecha del acontecimiento.</p>}
+      {__BUILD_MODE__ !== 'public' && review && <p className="notes__line">Revisión: editorial, histórica y de derechos pendientes; publicación no aprobada.</p>}
     </footer>
   );
 }
@@ -155,18 +160,18 @@ export function EventCard({ rec, pkg, placeNote, correction }: { rec: EventRecor
         <p className="eyebrow">Acontecimiento retenido · {rec.date}</p>
         <h2 className="panel__title">{rec.title}</h2>
         <p className="notice notice--warn" data-testid="record-retained">
-          La Fase 5D lo mantiene como <strong>condicionado</strong>: requiere verificación y consulta de especialistas. Se nombra para que la escena sea transparente, pero no se resume ni se presenta como hecho establecido.
+          Se lo mantiene como <strong>condicionado</strong>: requiere verificación y consulta de especialistas. Se nombra para que la escena sea transparente, pero no se resume ni se presenta como hecho establecido.
         </p>
       </article>
     );
   }
   return (
     <article className="hito-card" data-testid="record-card" data-event-key={rec.key}>
-      <p className="eyebrow">{review ? `${PKG_LABEL[rec.pkg] ?? rec.pkg} · ` : ''}{rec.date}</p>
+      <p className="eyebrow">{__BUILD_MODE__ !== 'public' && review ? `${PKG_LABEL[rec.pkg] ?? rec.pkg} · ` : ''}{rec.date}</p>
       <h2 className="panel__title">{rec.title}</h2>
       <p className="story-badges">
-        {review && <span className={`badge badge--${rec.state === 'condicionado' ? 'warn' : 'neutral'}`} data-testid="record-state">{STATE_LABEL[rec.state]}</span>}{' '}
-        {review && <span className="badge badge--warn">En revisión · no aprobado</span>}
+        {__BUILD_MODE__ !== 'public' && review && <span className={`badge badge--${rec.state === 'condicionado' ? 'warn' : 'neutral'}`} data-testid="record-state">{STATE_LABEL[rec.state]}</span>}{' '}
+        {__BUILD_MODE__ !== 'public' && review && <span className="badge badge--warn">En revisión · no aprobado</span>}
         {rec.hilo && <> <span className="badge badge--neutral" data-testid="record-hilo">Plano: {rec.hilo === 'guerra1982' ? 'guerra de 1982' : rec.hilo}</span></>}
       </p>
       <EventBody rec={rec} placeNote={placeNote} correction={correction} />

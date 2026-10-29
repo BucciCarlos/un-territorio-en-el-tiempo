@@ -22,7 +22,7 @@ describe('7P-B · dependencias censales efectivas, sin excepciones para archivos
     const r = loadReview(DATA); const { i, l, e } = check(r);
     expect(i.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298); // E8-I suma el epílogo y las fichas de símbolos (unidades propias)
     expect(problems(r)).not.toMatch(/informe-fase1-periodos|informe-fase2b-recomendacion/);
-    expect(problems(r)).toMatch(/licencia pendiente/);
+    expect(problems(r)).toMatch(/licencia pendiente|marcador de contenido de revisión/); // E17: quedan las revisiones pendientes
     expect(e.ok).toBe(false);
     expect(() => compose(r, i, { ...e, ok: true }, l)).toThrow(/bloqueada/);
   });
@@ -89,10 +89,16 @@ describe('7P-B · dependencias censales efectivas, sin excepciones para archivos
     geo.features[0].properties.sourceIds = ['fuente-ausente-en-feature']; put(r, 'geo/censos/1869.geojson', geo);
     expect(problems(r)).toMatch(/fuente-ausente-en-feature/); expect(check(r).e.ok).toBe(false);
   });
-  it('sustituir solo R2 no hace verificables las otras fichas incompletas del Barco', () => {
-    const r = syntheticReview(DATA); r.places.sources['r2-auditoria'].url = 'https://example.org/synthetic-r2';
+  it('completar la ficha de una obra no hace verificables las otras fichas incompletas del Barco', () => {
+    // E18-H (E16-D1): Fortuny, Christensen y Castiglione ya tienen ficha pública; la regresión se reintroduce de forma sintética
+    // (se les quita el enlace) para seguir probando que completar una ficha no completa las demás.
+    const r = syntheticReview(DATA);
+    for (const id of ['fortuny-1966', 'castiglione-2012']) r.places.sources[id].url = '';
+    expect(buildInventory(r).byId.get('place:lugar-barco-ii')!.problems.join(' ')).toMatch(/fortuny-1966/);
+    r.places.sources['fortuny-1966'].url = 'https://example.org/synthetic-fortuny';
     const i = buildInventory(r);
-    expect(i.byId.get('place:lugar-barco-ii')!.problems.join(' ')).toMatch(/sin documento público/);
+    expect(i.byId.get('place:lugar-barco-ii')!.problems).toEqual([]);
+    expect(i.byId.get('place:lugar-barco-iii')!.problems.join(' ')).toMatch(/sin documento público/);
   });
   it('el escáner detecta marcadores y alteraciones en los archivos copiados, y el compositor rechaza inventarios viejos', () => {
     const r = syntheticReview(DATA); const { i, l, e } = check(r); const out = compose(r, i, e, l);

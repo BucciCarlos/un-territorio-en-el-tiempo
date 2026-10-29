@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 1,
+  "role": "historical_territories_layers_base",
+  "label": "Capas territoriales históricas del mapa (E18): asentamientos con vigencia, organizaciones de época ancladas en su sede y vínculos esquemáticos",
+  "warning": "Archivo editable de decisiones de representación. No contiene coordenadas propias: cada punto remite a un registro ya existente (narrative/camara.json o localizaciones/catalogo.json) y cada fecha remite a un campo de narrative/eventos.json, que el generador comprueba. Ninguna organización de época tiene polígono: se ancla en su sede documentada (grado C) o se nombra sin ubicar. Ningún vínculo tiene itinerario.",
+  "principios": [
+    "Capa 1 (referencia geográfica): silueta del territorio argentino actual, costa y ríos de hoy. No es frontera de ninguna época.",
+    "Capa 2 (organizaciones de época): solo en su vigencia documentada; sin polígonos interpolados, sin envolventes ni Voronoi, sin provincias actuales como jurisdicciones coloniales.",
+    "Capa 3 (asentamientos): una ciudad se ve desde su fundación (o primera referencia) y sigue visible después; un traslado o un abandono la retiran de su asiento anterior.",
+    "Capa 4 (acontecimientos): los marcadores de la escena se dibujan encima y no reemplazan el contexto.",
+    "Capa 5 (vínculos): relaciones documentadas entre lugares conocidos, sin itinerario; la pertenencia a una red no prueba el origen de una expedición."
+  ],
+  "traspasoAEstados": {
+    "anio": 1862,
+    "segun": "estados/estados.json › alcance.desde",
+    "nota": "Desde el alcance del catálogo de estados (1862) la capa de organizaciones cede su lugar a las atribuciones reconstruidas por corte censal (grado A), que ya tienen su propia lógica de aplicabilidad. Antes de 1862 no hay delimitación documentada: solo sedes."
+  },
+  "recursosExistentes": [
+    {
+      "id": "atribucion-censal",
+      "grado": "A",
+      "representacion": "delimitacion_reconstruida",
+      "capa": "organizaciones",
+      "descripcion": "Atribución administrativa por corte censal (1869–1991) y estados del catálogo 1862–1994: unidades censales agrupadas por jurisdicción según normas citadas.",
+      "archivos": ["geo/jurisdicciones/", "estados/estados.json", "estados/tiempos.json"],
+      "advertencia": "Reconstrucción retrospectiva dentro del contorno actual: no son fronteras exactas de la época ni control efectivo. Su aplicabilidad la decide el resolutor de estados."
+    },
+    {
+      "id": "lugares-indigenas",
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "capa": "referencia",
+      "descripcion": "Lugares indígenas documentados del catálogo de localizaciones (capa propia del capítulo «Antes»).",
+      "archivos": ["localizaciones/catalogo.json"],
+      "advertencia": "Puntos de referencia de una fuente; no son territorios ni fronteras de pueblos. Esta capa no los modifica."
+    }
+  ],
+  "asentamientos": [
+    {
+      "id": "sancti-spiritu",
+      "nombre": "Sancti Spíritu",
+      "naturaleza": "fuerte",
+      "prioridad": 3,
+      "origen": { "evento": "6C:sancti-spiritu-1527", "tipo": "establecimiento" },
+      "ubicaciones": [
+        {
+          "rotulo": "Sancti Spíritu",
+          "desde": { "anio": 1527, "segun": { "evento": "6C:sancti-spiritu-1527", "campo": "start" } },
+          "hasta": { "anio": 1529, "motivo": "abandono", "segun": { "evento": "6C:sancti-spiritu-1527", "campo": "expedicion:caboto-garcia-1526-1530:outcome" } },
+          "punto": { "fuente": "camara", "id": "gaboto" }
+        }
+      ],
+      "advertencia": "El punto es la localidad actual de Gaboto, que solo orienta: no es el sitio del fuerte. Destruido o abandonado en 1529: no continúa en escenas posteriores."
+    },
+    {
+      "id": "buenos-aires-1536",
+      "nombre": "Primer asentamiento de Buenos Aires",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "origen": { "evento": "6C:buenos-aires-1536", "tipo": "fundacion" },
+      "ubicaciones": [],
+      "sinPunto": "La localización del asiento de 1536 está pendiente (cobertura «localizacion_pendiente»); el punto de la ciudad actual no lo representa. Abandonado hacia 1541 según el resumen del acontecimiento; no hay continuidad urbana con la ciudad de 1580.",
+      "advertencia": "No se dibuja."
+    },
+    {
+      "id": "barco-i",
+      "nombre": "Ciudad del Barco I",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-i",
+      "origen": { "evento": "6C:el-barco-1550", "tipo": "fundacion" },
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco I",
+          "desde": { "anio": 1550, "segun": { "evento": "6C:el-barco-1550", "campo": "start" } },
+          "hasta": { "anio": 1551, "motivo": "traslado", "segun": { "evento": "6C:el-barco-1550", "campo": "relacion:6R:barco-i-to-ii" } },
+          "punto": { "fuente": "catalogo-vista", "lugar": "lugar-barco-i" }
+        }
+      ],
+      "advertencia": "Región documentada, sitio desconocido: el rótulo nombra la región (piedemonte tucumano), no un emplazamiento. Tras el traslado de 1551 no es una ciudad activa."
+    },
+    {
+      "id": "barco-ii",
+      "nombre": "Ciudad del Barco II",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-ii",
+      "origen": { "evento": "6R:barco-ii-1551", "tipo": "traslado" },
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco II",
+          "desde": { "anio": 1551, "segun": { "evento": "6R:barco-ii-1551", "campo": "start" } },
+          "hasta": { "anio": 1552, "motivo": "traslado", "segun": { "evento": "6R:barco-ii-1551", "campo": "relacion:6R:barco-ii-to-iii" } },
+          "punto": { "fuente": "catalogo-vista", "lugar": "lugar-barco-ii" }
+        }
+      ],
+      "advertencia": "Región documentada (valle Calchaquí), sitio no localizado. Tras el traslado de 1552 no es una ciudad activa."
+    },
+    {
+      "id": "barco-iii",
+      "nombre": "Ciudad del Barco III",
+      "naturaleza": "asiento",
+      "prioridad": 3,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-barco-iii",
+      "origen": { "evento": "6R:barco-iii-1552", "tipo": "traslado" },
+      "ubicaciones": [
+        {
+          "rotulo": "El Barco III",
+          "desde": { "anio": 1552, "segun": { "evento": "6R:barco-iii-1552", "campo": "start" } },
+          "hasta": { "anio": 1553, "motivo": "traslado", "segun": { "evento": "6R:barco-iii-1552", "campo": "relacion:6R:barco-iii-to-santiago" } },
+          "punto": { "fuente": "catalogo-vista", "lugar": "lugar-barco-iii" }
+        }
+      ],
+      "advertencia": "Región documentada (entorno del río Dulce), punto no identificado. El paso a Santiago del Estero en 1553 (mudanza o refundación) sigue en debate."
+    },
+    {
+      "id": "santiago-del-estero",
+      "nombre": "Santiago del Estero",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "secuencia": "barco-santiago",
+      "lugarCatalogo": "lugar-santiago-1553",
+      "origen": { "evento": "6C:santiago-del-estero-1553", "tipo": "refundacion" },
+      "ubicaciones": [
+        {
+          "rotulo": "Santiago del Estero",
+          "desde": { "anio": 1553, "segun": { "evento": "6C:santiago-del-estero-1553", "campo": "start" } },
+          "hasta": null,
+          "punto": { "fuente": "camara", "id": "santiago" }
+        }
+      ],
+      "advertencia": "El punto es la ciudad actual; el solar de 1553 no está identificado y el carácter del acto (mudanza o refundación) sigue en debate."
+    },
+    {
+      "id": "mendoza",
+      "nombre": "Mendoza",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": { "evento": "6C:mendoza-1561", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Mendoza", "desde": { "anio": 1561, "segun": { "evento": "6C:mendoza-1561", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "mendoza" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "san-juan",
+      "nombre": "San Juan",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": { "evento": "6C:san-juan-1562", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "San Juan", "desde": { "anio": 1562, "segun": { "evento": "6C:san-juan-1562", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "san-juan" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "san-miguel-de-tucuman",
+      "nombre": "San Miguel de Tucumán",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": { "evento": "6C:tucuman-ibatín-1565", "tipo": "fundacion" },
+      "ubicaciones": [
+        {
+          "rotulo": "San Miguel (Ibatín)",
+          "desde": { "anio": 1565, "segun": { "evento": "6C:tucuman-ibatín-1565", "campo": "start" } },
+          "hasta": { "anio": 1685, "motivo": "traslado", "segun": { "evento": "6C:tucuman-ibatín-1565", "campo": "relacion:6R:ibatín-to-la-toma-1685" } },
+          "punto": { "fuente": "catalogo", "lugar": "lugar-barco-i", "referencia": "ref-ibatin" }
+        },
+        {
+          "rotulo": "San Miguel de Tucumán",
+          "desde": { "anio": 1685, "motivo": "traslado", "segun": { "evento": "6C:tucuman-ibatín-1565", "campo": "relacion:6R:ibatín-to-la-toma-1685" } },
+          "hasta": null,
+          "punto": { "fuente": "camara", "id": "tucuman" }
+        }
+      ],
+      "advertencia": "Entre 1565 y 1685 la ciudad estuvo en Ibatín (yacimiento identificado; punto del parque arqueológico de hoy). Desde el traslado de 1685, el punto es la ciudad actual."
+    },
+    {
+      "id": "cordoba",
+      "nombre": "Córdoba",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": { "evento": "6C:cordoba-1573", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Córdoba", "desde": { "anio": 1573, "segun": { "evento": "6C:cordoba-1573", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "cordoba" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual; el sitio puntual del acto fundacional está pendiente."
+    },
+    {
+      "id": "santa-fe",
+      "nombre": "Santa Fe",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": { "evento": "6C:santa-fe-1573", "tipo": "fundacion" },
+      "ubicaciones": [
+        {
+          "rotulo": "Santa Fe la Vieja",
+          "desde": { "anio": 1573, "segun": { "evento": "6C:santa-fe-1573", "campo": "start" } },
+          "hasta": { "anio": 1660, "motivo": "traslado", "segun": { "evento": "6C:santa-fe-1573", "campo": "relacion:6R:santa-fe-old-to-current", "extremo": "fin" } },
+          "punto": { "fuente": "camara", "id": "santa-fe-vieja" }
+        },
+        {
+          "rotulo": "Santa Fe",
+          "desde": { "anio": 1651, "motivo": "traslado", "segun": { "evento": "6C:santa-fe-1573", "campo": "relacion:6R:santa-fe-old-to-current", "extremo": "inicio" } },
+          "hasta": null,
+          "punto": { "fuente": "camara", "id": "santa-fe" }
+        }
+      ],
+      "advertencia": "El asiento de Cayastá (Santa Fe la Vieja) es un emplazamiento comprobado; el traslado fue gradual entre 1651 y 1660 y en ese intervalo se muestran ambos asientos."
+    },
+    {
+      "id": "buenos-aires",
+      "nombre": "Buenos Aires",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": { "evento": "6C:buenos-aires-1580", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Buenos Aires", "desde": { "anio": 1580, "segun": { "evento": "6C:buenos-aires-1580", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "buenos-aires" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual (punto registrado para la Ciudad de Buenos Aires de hoy), no el sitio de 1580. El asentamiento de 1536 es otro proceso y no se dibuja."
+    },
+    {
+      "id": "salta",
+      "nombre": "Salta",
+      "naturaleza": "ciudad",
+      "prioridad": 1,
+      "origen": { "evento": "6C:salta-1582", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Salta", "desde": { "anio": 1582, "segun": { "evento": "6C:salta-1582", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "salta" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual. La fecha conmemorada es 1582; la bibliografía registra la alternativa 1580."
+    },
+    {
+      "id": "corrientes",
+      "nombre": "Corrientes",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": { "evento": "6C:corrientes-1588", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Corrientes", "desde": { "anio": 1588, "segun": { "evento": "6C:corrientes-1588", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "corrientes" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "la-rioja",
+      "nombre": "La Rioja",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": { "evento": "6R:la-rioja-1591", "tipo": "fundacion" },
+      "ubicaciones": [],
+      "sinPunto": "No hay punto registrado para La Rioja en camara.json ni en el catálogo de localizaciones; no se inventa uno.",
+      "advertencia": "No se dibuja; consta en la leyenda completa."
+    },
+    {
+      "id": "jujuy",
+      "nombre": "San Salvador de Jujuy",
+      "naturaleza": "ciudad",
+      "prioridad": 2,
+      "origen": { "evento": "6C:jujuy-1593", "tipo": "fundacion" },
+      "ubicaciones": [
+        { "rotulo": "Jujuy", "desde": { "anio": 1593, "segun": { "evento": "6C:jujuy-1593", "campo": "start" } }, "hasta": null, "punto": { "fuente": "camara", "id": "jujuy" } }
+      ],
+      "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    }
+  ],
+  "organizaciones": [
+    { "entidad": "6S:E-TUC-COL", "rotulo": "Gobernación del Tucumán (sede inicial)", "nivel": "gobernacion", "prioridad": 1, "sede": { "punto": { "fuente": "camara", "id": "santiago" }, "coincide": "Santiago del Estero", "nota": "Sede inicial documentada; el traslado a Salta está por precisar: el rótulo marca la sede inicial, no la sede en cada año." }, "vigencia": "solo_con_referencia", "motivoVigencia": "La vigencia 1563–1783 está registrada, pero la sede se trasladó a Salta en una fecha por precisar: anclar el rótulo en Santiago en cualquier año de ese intervalo afirmaría una sede no documentada. Solo se muestra en escenas cuyos acontecimientos nombran la gobernación." },
+    { "entidad": "6S:E-RP1617", "rotulo": "Gobernación del Río de la Plata", "nivel": "gobernacion", "prioridad": 1, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-CUYO-COL", "rotulo": "Cuyo (jurisdicción de Chile)", "nivel": "gobernacion", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "solo_con_referencia", "motivoVigencia": "Sin fecha de inicio en los datos: solo se muestra en escenas cuyos acontecimientos la nombran." },
+    { "entidad": "6S:E-VRP", "rotulo": "Virreinato del Río de la Plata", "nivel": "virreinato", "prioridad": 1, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "solo_con_referencia", "motivoVigencia": "Los datos no registran una fecha de extinción (la Revolución no extingue a la vez todas las dependencias): solo se muestra en escenas cuyos acontecimientos lo nombran." },
+    { "entidad": "6S:E-I-BA", "rotulo": "Intendencia de Buenos Aires", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-PLAN-MZA", "rotulo": "Intendencia proyectada de Mendoza", "nivel": "plan", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-PLAN-TUC", "rotulo": "Intendencia proyectada de Tucumán", "nivel": "plan", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel del Tucumán" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-I-CBA", "rotulo": "Intendencia de Córdoba del Tucumán", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "cordoba" }, "coincide": "Córdoba" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-I-SALTA", "rotulo": "Intendencia de Salta del Tucumán", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "salta" }, "coincide": "Salta" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-CUYO1813", "rotulo": "Gobierno Intendencia de Cuyo", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-CORR", "rotulo": "Provincia de Corrientes", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "corrientes" }, "coincide": "Corrientes" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa: sin fecha de extinción porque no se extinguió." },
+    { "entidad": "6S:E-SALTA1814", "rotulo": "Provincia de Salta", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "salta" }, "coincide": "Salta" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa (en 1834 se separa Jujuy, sin extinción de Salta)." },
+    { "entidad": "6S:E-TUC1814", "rotulo": "Provincia del Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-SF", "rotulo": "Provincia de Santa Fe", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santa-fe" }, "coincide": "Santa Fe" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-BA", "rotulo": "Provincia de Buenos Aires", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "continua", "motivoVigencia": "Identidad provincial continuada; entre 1852 y 1860 la reemplaza en el mapa su fase como Estado de Buenos Aires." },
+    { "entidad": "6S:E-CBA", "rotulo": "Provincia de Córdoba", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "cordoba" }, "coincide": "Córdoba" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-TUC-REP", "rotulo": "República del Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "documentada" },
+    { "entidad": "6S:E-MZA", "rotulo": "Provincia de Mendoza", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-SJ", "rotulo": "Provincia de San Juan", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "san-juan" }, "coincide": "San Juan" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-SDE", "rotulo": "Provincia de Santiago del Estero", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santiago" }, "coincide": "Santiago del Estero" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-TUC", "rotulo": "Provincia de Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa tras las separaciones de 1820–1821." },
+    { "entidad": "6S:E-JUJ", "rotulo": "Provincia de Jujuy", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "jujuy" }, "coincide": "San Salvador de Jujuy" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-BA-EST", "rotulo": "Estado de Buenos Aires", "nivel": "estado", "prioridad": 1, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "documentada", "sustituye": "6S:E-BA" }
+  ],
+  "organizacionesSinUbicar": [
+    { "entidad": "6S:E-PERU", "motivo": "sede_sin_punto", "detalle": "Sede en Lima: no hay punto registrado." },
+    { "entidad": "6S:E-CHILE", "motivo": "sede_sin_punto", "detalle": "Sede en Santiago de Chile: no hay punto registrado." },
+    { "entidad": "6S:E-NLEON", "motivo": "sin_sede", "detalle": "Concesión: conceder una jurisdicción no es ocuparla; sin sede." },
+    { "entidad": "6S:E-NAND", "motivo": "sin_sede", "detalle": "Concesión: conceder una jurisdicción no es ocuparla; sin sede." },
+    { "entidad": "6S:E-RP-PY", "motivo": "sede_sin_punto", "detalle": "Sede en Asunción: no hay punto registrado." },
+    { "entidad": "6S:E-PY1617", "motivo": "sede_sin_punto", "detalle": "Sede en Asunción: no hay punto registrado." },
+    { "entidad": "6S:E-I-ASU", "motivo": "sede_sin_punto", "detalle": "Sede en Asunción: no hay punto registrado." },
+    { "entidad": "6S:E-I-POT", "motivo": "sede_sin_punto", "detalle": "Sede en Potosí: no hay punto registrado." },
+    { "entidad": "6S:E-I-PAZ", "motivo": "sede_sin_punto", "detalle": "Sede en La Paz: no hay punto registrado." },
+    { "entidad": "6S:E-I-CHA", "motivo": "sede_sin_punto", "detalle": "Sede en La Plata (Charcas): no hay punto registrado." },
+    { "entidad": "6S:E-I-COCHA", "motivo": "sede_sin_punto", "detalle": "Sede en Cochabamba: no hay punto registrado." },
+    { "entidad": "6S:E-PLAN-SCZ", "motivo": "sede_sin_punto", "detalle": "Sede proyectada en Santa Cruz de la Sierra: no hay punto registrado." },
+    { "entidad": "6S:E-G-MON", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
+    { "entidad": "6S:E-G-MIS", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
+    { "entidad": "6S:E-G-MOX", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
+    { "entidad": "6S:E-G-CHI", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
+    { "entidad": "6S:E-ER", "motivo": "sede_sin_punto", "detalle": "Sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes): no hay punto registrado." },
+    { "entidad": "6S:E-ER-REP", "motivo": "sin_sede", "detalle": "Unión provincial contextual, por corroborar; sin sede registrada." },
+    { "entidad": "6S:E-SL", "motivo": "sede_sin_punto", "detalle": "Sede en San Luis: no hay punto registrado." },
+    { "entidad": "6S:E-LR", "motivo": "sede_sin_punto", "detalle": "Sede en La Rioja: no hay punto registrado." },
+    { "entidad": "6S:E-CAT", "motivo": "sede_sin_punto", "detalle": "Sede en Catamarca: no hay punto registrado." },
+    { "entidad": "6S:E-CONF", "motivo": "sin_sede", "detalle": "Vínculo interprovincial sin capital única para toda la etapa (Paraná solo en 1854–1861, sin punto registrado)." },
+    { "entidad": "6S:E-NAC1862", "motivo": "categoria_juridica", "detalle": "Categoría jurídica, no una entidad con sede ni polígono." },
+    { "entidad": "6S:E-ER-FED", "motivo": "sede_sin_punto", "detalle": "Sede en Paraná: no hay punto registrado." }
+  ],
+  "redes": [
+    {
+      "id": "red-tucuman",
+      "nombre": "Red de ciudades del Tucumán",
+      "rotulo": "Red de ciudades del Tucumán",
+      "nota": "Santiago del Estero como referencia de la red de fundaciones del Tucumán («Madre de Ciudades»). Cada vínculo es institucional y regional: no prueba que la expedición fundadora partiera de Santiago (los datos registran direct = false y sin origen de expedición)."
+    }
+  ],
+  "conexiones": [
+    { "id": "red-tucuman-ibatin", "tipo": "vinculo_red", "red": "red-tucuman", "evento": "6C:tucuman-ibatín-1565", "dato": "conexion:San Miguel en Ibatín", "origen": { "asentamiento": "santiago-del-estero" }, "destino": { "asentamiento": "san-miguel-de-tucuman" } },
+    { "id": "red-tucuman-cordoba", "tipo": "vinculo_red", "red": "red-tucuman", "evento": "6C:cordoba-1573", "dato": "conexion:Córdoba", "origen": { "asentamiento": "santiago-del-estero" }, "destino": { "asentamiento": "cordoba" } },
+    { "id": "red-tucuman-salta", "tipo": "vinculo_red", "red": "red-tucuman", "evento": "6C:salta-1582", "dato": "conexion:Salta", "origen": { "asentamiento": "santiago-del-estero" }, "destino": { "asentamiento": "salta" } },
+    { "id": "red-tucuman-la-rioja", "tipo": "vinculo_red", "red": "red-tucuman", "evento": "6R:la-rioja-1591", "dato": "conexion:La Rioja", "origen": { "asentamiento": "santiago-del-estero" }, "destino": { "asentamiento": "la-rioja" } },
+    { "id": "red-tucuman-jujuy", "tipo": "vinculo_red", "red": "red-tucuman", "evento": "6C:jujuy-1593", "dato": "conexion:Jujuy", "origen": { "asentamiento": "santiago-del-estero" }, "destino": { "asentamiento": "jujuy" } },
+    { "id": "traslado-santa-fe", "tipo": "traslado", "evento": "6R:santa-fe-old-to-current", "dato": "relacion:6R:santa-fe-old-to-current", "origen": { "asentamiento": "santa-fe", "ubicacion": 0 }, "destino": { "asentamiento": "santa-fe", "ubicacion": 1 } },
+    { "id": "traslado-san-miguel", "tipo": "traslado", "evento": "6R:ibatín-to-la-toma-1685", "dato": "relacion:6R:ibatín-to-la-toma-1685", "origen": { "asentamiento": "san-miguel-de-tucuman", "ubicacion": 0 }, "destino": { "asentamiento": "san-miguel-de-tucuman", "ubicacion": 1 } },
+    { "id": "barco-i-ii", "tipo": "traslado", "evento": "6C:el-barco-1550", "dato": "relacion:6R:barco-i-to-ii", "origen": { "asentamiento": "barco-i" }, "destino": { "asentamiento": "barco-ii" }, "noDibujar": "Origen y destino son regiones con sitio desconocido: un arco entre centros de encuadre sugeriría una distancia y un sentido que la fuente no da (decisión 7B-1: ni rutas ni flechas en la secuencia del Barco). La secuencia se lee en el indicador de estados y en los rótulos regionales atenuados." },
+    { "id": "barco-ii-iii", "tipo": "traslado", "evento": "6R:barco-ii-1551", "dato": "relacion:6R:barco-ii-to-iii", "origen": { "asentamiento": "barco-ii" }, "destino": { "asentamiento": "barco-iii" }, "noDibujar": "Regiones con sitio desconocido; ver barco-i-ii." },
+    { "id": "barco-iii-santiago", "tipo": "traslado", "evento": "6R:barco-iii-1552", "dato": "relacion:6R:barco-iii-to-santiago", "origen": { "asentamiento": "barco-iii" }, "destino": { "asentamiento": "santiago-del-estero" }, "noDibujar": "Origen regional con punto no identificado y acto en debate (mudanza o refundación de 1553); ver barco-i-ii." },
+    { "id": "dependencia-cuyo-1776", "tipo": "dependencia", "evento": "6C:virreinato-1776", "dato": "relacion:6S:R04", "origen": { "organizacion": "6S:E-CUYO-COL" }, "destino": { "organizacion": "6S:E-VRP" } },
+    { "id": "separacion-cuyo-1813", "tipo": "separacion", "evento": "6S:T13", "dato": "relacion:6S:R11", "origen": { "organizacion": "6S:E-I-CBA" }, "destino": { "organizacion": "6S:E-CUYO1813" } },
+    { "id": "separacion-corrientes-1814", "tipo": "separacion", "evento": "6S:T14", "dato": "relacion:6S:R12", "origen": { "organizacion": "6S:E-I-BA" }, "destino": { "organizacion": "6S:E-CORR" } },
+    { "id": "division-tucuman-1814", "tipo": "separacion", "evento": "6S:T15", "dato": "relacion:6S:R13", "origen": { "organizacion": "6S:E-I-SALTA" }, "destino": { "organizacion": "6S:E-TUC1814" } },
+    { "id": "autonomia-santa-fe-1815", "tipo": "separacion", "evento": "6S:T16", "dato": "relacion:6S:R14", "origen": { "organizacion": "6S:E-I-BA" }, "destino": { "organizacion": "6S:E-SF" } },
+    { "id": "autonomia-san-juan-1820", "tipo": "separacion", "evento": "6S:T19", "dato": "relacion:6S:R17", "origen": { "organizacion": "6S:E-CUYO1813" }, "destino": { "organizacion": "6S:E-SJ" } },
+    { "id": "autonomia-santiago-1820", "tipo": "separacion", "evento": "6S:T23", "dato": "relacion:6S:R21", "origen": { "organizacion": "6S:E-TUC1814" }, "destino": { "organizacion": "6S:E-SDE" } },
+    { "id": "separacion-jujuy-1834", "tipo": "separacion", "evento": "6S:T27", "dato": "relacion:6S:R26", "origen": { "organizacion": "6S:E-SALTA1814" }, "destino": { "organizacion": "6S:E-JUJ" } }
+  ]
+}

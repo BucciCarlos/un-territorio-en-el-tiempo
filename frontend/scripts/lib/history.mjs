@@ -45,6 +45,115 @@ const aliases = {
 };
 // IDs heredados se conservan incluso cuando los nuevos registros aportan evidencia más precisa.
 const legacyIds = new Set(['precolonial-diversity','sancti-spiritu-1527','el-barco-1550','santiago-del-estero-1553','mendoza-1561','san-juan-1562','tucuman-ibatín-1565','cordoba-1573','santa-fe-1573','buenos-aires-1536','buenos-aires-1580','salta-1582','jujuy-1593','corrientes-1588','virreinato-1776','intendencias-1782-1784']);
+
+// E18-H (decisión E16-D2 §1). `actors` de un acontecimiento 6S NO se deriva de `entities[].authority`: esa autoridad puede ser la de una entidad
+// ANTERIOR (p. ej. «Carlos III» en un acto de 1814) y atribuiría al personaje un acto que no protagonizó. Cada lista es explícita, por
+// acontecimiento y con su fundamento. Criterio: la autoridad de la(s) entidad(es) que el acto crea o constituye (fecha de creación = fecha del
+// acto) o, si el acto es la propia norma de una entidad ya existente, la autoridad contemporánea de esa entidad. Las autoridades de origen
+// siguen en `history.entities[].authority`, rotuladas como dato de la entidad. Un acontecimiento sin entrada queda sin actores (no hay respaldo).
+//   origen 'D2'  = lista aprobada en E16-D2 §1 (12 listas).
+//   origen 'E18' = examen de los otros acontecimientos 6S (research/e18/AGENTE-H.md); pendiente de confirmación del autor.
+export const ACTORES_6S = {
+  T10: { origen: 'D2', actors: ['Carlos III', 'Corona'], fundamento: 'Carlos III: intendencias de 1783; Corona: gobiernos de Montevideo, Misiones, Moxos y Chiquitos. Se retira Felipe II, de la gobernación antecedente de 1563.' },
+  T13: { origen: 'D2', actors: ['Segundo Triunvirato'], fundamento: 'Gobierno Intendencia de Cuyo (1813-11-29). Se retira Carlos III, de Córdoba del Tucumán (entidad antecedente).' },
+  T14: { origen: 'D2', actors: ['Posadas; luego autoridades provinciales'], fundamento: 'Provincias de Entre Ríos y Corrientes (1814-09-10). Se retira Carlos III, de la intendencia de Buenos Aires.' },
+  T15: { origen: 'D2', actors: ['Gervasio A. de Posadas'], fundamento: 'Provincias de Salta y del Tucumán (1814-10-08). Se retira Carlos III, de la intendencia de Salta.' },
+  T16: { origen: 'D2', actors: ['Cabildo y autoridades locales'], fundamento: 'Provincia de Santa Fe (1815). Se retira Carlos III, de la intendencia de Buenos Aires.' },
+  T17: { origen: 'D2', actors: ['Autoridades provinciales'], fundamento: 'Provincia de Buenos Aires (1820). Se retira Carlos III, de la intendencia de Buenos Aires.' },
+  T19: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de San Juan (1820-03-01). Se retira el Segundo Triunvirato, de la entidad cuyana antecedente.' },
+  T21: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de La Rioja (1820-03-01). Se retira Carlos III, de Córdoba del Tucumán.' },
+  T22: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de Córdoba (1820). Se retira Carlos III, de Córdoba del Tucumán.' },
+  T23: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de Santiago del Estero (1820-04-27). Se retira Posadas, de la reorganización de 1814.' },
+  T25: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de Catamarca (1821-08-25). Se retira Posadas, de la reorganización de 1814.' },
+  T27: { origen: 'D2', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de Jujuy (1834-11-18). Se retira Posadas: no se lo acredita como actor del acto de 1834.' },
+  T01: { origen: 'E18', actors: ['Carlos I'], fundamento: 'Nueva Andalucía: concesión a Mendoza (1534-05-21), creada por el acto; Carlos I reina entre 1516 y 1556.' },
+  T02: { origen: 'E18', actors: ['Carlos I'], fundamento: 'Nueva León: concesión a Alcazaba (1534), creada por el acto; Carlos I reina entre 1516 y 1556.' },
+  T03: { origen: 'E18', actors: ['Cabildo / Corona; título confirmado posteriormente'], fundamento: 'Gobernación de Chile (1541), constituida por el acto; la autoridad conserva la reserva «título confirmado posteriormente».' },
+  T04: { origen: 'E18', actors: ['Carlos I'], fundamento: 'Virreinato del Perú (1542-11-20), creado por el acto; Carlos I reina entre 1516 y 1556.' },
+  T07: { origen: 'E18', actors: ['Felipe III'], fundamento: 'Gobernaciones del Río de la Plata y del Paraguay (1617), creadas por la división; Felipe III reina entre 1598 y 1621. Se omite «Corona» de la entidad dividida.' },
+  T18: { origen: 'E18', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de San Luis (1820-02-26). Se omite el Segundo Triunvirato, de la entidad cuyana antecedente (mismo criterio que T19).' },
+  T20: { origen: 'E18', actors: ['Autoridades provinciales / cabildo'], fundamento: 'Provincia de Mendoza (1820-03). Se omite el Segundo Triunvirato, de la entidad cuyana antecedente (mismo criterio que T19).' },
+  T24: { origen: 'E18', actors: ['Francisco Ramírez; sucesión posterior por precisar', 'Bernabé Aráoz'], fundamento: 'República de Entre Ríos y República del Tucumán (1820), creadas por los actos; sus autoridades son contemporáneas.' },
+  T30: { origen: 'E18', actors: ['Autoridades de la Confederación'], fundamento: 'Entre Ríos federalizada (1854-03-24), creada por el acto. Se omite la autoridad antecedente de la provincia de 1814.' },
+  T31: { origen: 'E18', actors: ['Autoridades bonaerenses'], fundamento: 'Estado de Buenos Aires (1852–1860): la Constitución de 1854 es acto de esa entidad; autoridad contemporánea.' },
+  T32: { origen: 'E18', actors: ['Autoridades de la Confederación'], fundamento: 'Cese de la federalización (1858-09-29) por norma de la Confederación; se omite la autoridad antecedente de la provincia de 1814.' },
+  T34: { origen: 'E18', actors: ['Autoridades bonaerenses', 'Provincias pactantes; autoridades nacionales desde 1853'], fundamento: 'Reforma y reincorporación de 1860: el Estado de Buenos Aires y la Confederación, entidades activas en 1860. Se omite la autoridad genérica de la provincia de 1820.' },
+  T36: { origen: 'E18', actors: ['Congreso y Poder Ejecutivo nacional'], fundamento: 'Ley 215 (1867): norma del Congreso y del Poder Ejecutivo; autoridad contemporánea de los territorios nacionales.' },
+  // Sin entrada (actors vacío), por falta de respaldo contemporáneo: T05 (EVIDENCIA INSUFICIENTE en E16-D2; el instrumento de 1548 no está identificado)
+  // y T37 (las autoridades de las entidades afectadas son genéricas o anacrónicas; solo el título nombra a Oroño, sin pasaje que lo verifique).
+};
+// Períodos de vigencia de las autoridades con nombre propio: ningún acontecimiento 6S puede atribuirlas fuera de ellos (prueba e18-historia-actores).
+export const VIGENCIA_AUTORIDADES = {
+  'Carlos I': [1516, 1556], 'Felipe II': [1556, 1598], 'Felipe III': [1598, 1621], 'Carlos III': [1759, 1788],
+  'Segundo Triunvirato': [1812, 1814], 'Gervasio A. de Posadas': [1814, 1815], 'Posadas; luego autoridades provinciales': [1814, 1830],
+};
+
+// E18-H (E16-D2 §5, E16-D3 «T31, T34»). Localizador por fuente y por acontecimiento: sustituye al localizador genérico (el resumen completo
+// del acontecimiento o «Candidato heredado 6C…») solo en las fuentes listadas. No eleva ninguna lectura parcial, transcripción o extracto a consulta
+// directa del original: cada texto dice qué se consultó. Falla si el acontecimiento no cita la fuente.
+export const LOCALIZADORES_E16 = {
+  '6C:virreinato-1776': {
+    '6C:rc-virreinato-1776': ['disposición de 1 de agosto de 1776, transcripción'],
+    '6C:comadran-ruiz': ['apartado IV, pp. 159–163'],
+  },
+  '6C:sancti-spiritu-1527': { '6C:sanchez-pinto-cocco-2021': ['pp. 5–7 y 17–19 del PDF: fechas propuestas por la historiografía, Pentecostés (9 de junio) e hipótesis de llegada el 14–15 de mayo; no confirma el 9 de mayo'] },
+  '6C:mendoza-1561': {
+    '6C:pares-mendoza-1561': ['descripción archivística: plano y acta de fundación fechados el 2 de marzo de 1561 (AGI, MP-BUENOS_AIRES,221); imagen no consultada'],
+    '6C:mendoza-edu-1561': ['página educativa que enlaza una transcripción del acta; no basta como única evidencia'],
+  },
+  '6C:jujuy-1593': { '6C:unju-conmemoracion-1593': ['conmemoración institucional del 19 de abril de 1593 (San Salvador de Velazco en el Valle de Jujuy); no es una edición crítica del acta'] },
+  '6C:buenos-aires-1580': { '6R:R17': ['acta, inicio y disposición de fundación (transcripción; no el original)'] },
+  '6R:la-rioja-1591': { '6R:R18': ['pasaje del acta que fecha el acto el 20 de mayo de 1591; remite a la transcripción de Razori, Historia de la Ciudad Argentina, t. I, p. 265 (extracto indexado)'] },
+  '6R:santa-fe-old-to-current': { '6R:R19': ['p. 113: establecimiento del Cabildo en el nuevo sitio en 1660 y permanencia de habitantes en el antiguo'] },
+  '6R:gobernacion-tucuman-1563': {
+    '6R:R15': ['p. 757 y nota 39: real provisión del 29 de agosto de 1563 (referencia secundaria; no el instrumento original)'],
+    '6R:R16': ['descripción archivística de la real provisión del 29 de agosto de 1563; acceso directo limitado'],
+  },
+  '6S:T05': {
+    '6S:S16': ['reseña sobre Pedro de Valdivia: La Gasca confirmó a Valdivia como gobernador; no identifica por sí sola el instrumento exacto ni sus límites (extracto indexado)'],
+    '6S:S17': ['extracto indexado; sin pasaje específico identificado para esta afirmación'],
+  },
+  '6S:T07': {
+    '6S:S18': ['Cancillería del Paraguay, límites durante la colonia (extracto indexado); perspectiva institucional'],
+    '6S:S67': ['capítulos sobre la división del gobierno: transcripción secundaria de la cédula fechada en Madrid el 16 de diciembre de 1617; no se consultó la cédula original'],
+  },
+  '6S:T19': {
+    '6S:S32': ['historia legislativa de la Cámara de Diputados de San Juan (extracto indexado): separación del 1 de marzo de 1820; su cronología interna contiene una inconsistencia en otra fecha'],
+    '6S:S68': ['comienzo del acta: 1 de marzo de 1820; distingue la independencia de hecho previa de la declaración adoptada (transcripción; no se consultó el original)'],
+    '6S:S69': ['material educativo provincial: otra fecha de marzo para la autonomía (extracto indexado)'],
+  },
+  '6S:T24': {
+    '6S:S59': ['p. 5; cuadro 1; período de la República 1820–1821 (extracto indexado): Ramírez hasta julio de 1821 y López Jordán después'],
+    '6S:S60': ['efeméride de septiembre; período septiembre de 1820–agosto de 1821 (extracto indexado)'],
+    '6S:S70': ['historia institucional (extracto indexado): sanción de la constitución tucumana el 6 de septiembre de 1820'],
+    '6S:S71': ['apartado sobre el reglamento y el censo de 1820 en Entre Ríos: jurisdicciones y prácticas de gobierno que no equivalen a una unión de provincias actuales'],
+  },
+  '6S:T25': {
+    '6S:S39': ['sesión del Senado de Catamarca del 26-08-2021 (extracto indexado): 25-08-1821; fuente conmemorativa'],
+    '6S:S72': ['Archivo Histórico de Catamarca, libro de actas capitulares 9, ff. 259v–261; 25 de agosto de 1821 (identificación secundaria; no se consultó el libro original)'],
+  },
+  '6S:T27': {
+    '6S:S40': ['conmemoración de la autonomía en la Legislatura de Jujuy (extracto indexado)'],
+    '6S:S73': ['apartado sobre el cabildo abierto que decidió la separación y nombró a Fascio gobernador provisorio'],
+    '6S:S74': ['relato institucional: fecha de la separación y reconocimiento salteño del 2 de diciembre; contradicción interna sobre la fecha de Castañares'],
+  },
+  '6S:T31': {
+    '6S:S41': ['arts. 1–2: soberanía declarada y ámbito territorial reclamado; no acredita administración efectiva sobre toda la extensión'],
+    '6S:S64': ['documento del AGN sobre el gobierno de Obligado; lectura parcial declarada, sin cotejo nuevo'],
+    '6S:S66': ['extracto local de Moreno (pp. 21–24): contexto de 1854–1860; sin pasaje específico identificado para esta afirmación'],
+    '6S:S04': ['mapa del territorio administrado del Estado de Buenos Aires en 1858 (no de 1854): distingue frontera defensiva y tolderías; no cerrar todo el marco como dominio efectivo'],
+  },
+  '6S:T34': {
+    '6S:S57': ['Pacto de San José de Flores, art. 5 (examen de la Constitución de 1853 por una convención provincial) y Convenio de Unión de 1860: firma del 6 de junio y aprobación y promulgación del 8 y 9 de junio; su art. 10 prescribe una jura futura y no acredita por sí solo que ocurriera el 21 de octubre'],
+    '6S:S65': ['texto de las reformas sancionadas por la Convención Nacional ad hoc, fechado el 23 de septiembre de 1860; otra fuente sitúa la aprobación formal el 24: pendiente de cotejo con el facsímil de la Biblioteca del Congreso y las actas; el contenido del enlace no se pudo comprobar'],
+    '6S:S66': ['extracto local de Moreno: sesiones de septiembre de 1860 y desenlace posterior; no respalda todas las fechas y artículos del resumen'],
+  },
+};
+
+// E18-H (E16-D2 §2). Texto de escenas 6Q-C que el informe corrige sin cambiar su fecha ni su ancla.
+export const AJUSTES_ESCENAS_E16 = {
+  'qc-tucuman': { lead: 'Una real provisión del 29 de agosto de 1563 incluyó Tucumán, Juríes y Diaguitas en el distrito de la Audiencia de Charcas, al separarlos de la gobernación de Chile. La disposición no demuestra por sí sola una aplicación inmediata ni control uniforme.' },
+};
 export function canonicalHistoryKey(key) {
  if(aliases[key])return canonicalHistoryKey(aliases[key]);
  if(key.startsWith('6R:')&&legacyIds.has(key.slice(3)))return '6C:'+key.slice(3);
@@ -73,7 +182,10 @@ export function normalizeHistory() {
   if(es.some(e=>!e))throw Error('Entidad 6S ausente');
   const rels=changes.filter(x=>x.acontecimiento_id===r.id).map(relation);
   const sources=[...refs(r.fuente_ids,refS,r.observaciones||r.titulo),...es.flatMap(e=>refs(e.fuente_ids,refS,e.fundamento)),...changes.filter(x=>x.acontecimiento_id===r.id).flatMap(x=>refs(x.fuente_ids,refS,x.observaciones||x.tipo_relacion))];
-  records.push({origin:'6S:'+r.id,key:canonicalHistoryKey('6S:'+r.id),id:r.id,pkg:'6S',title:r.titulo,date:r.fecha_juridica_o_historica,state:r.tipo_cambio==='organizacion_condicionada'||r.tipo_cambio==='transferencia_por_corroborrar'?'condicionado':'documentado_con_reservas',summary:r.observaciones||r.titulo+'. Se registra una transformación institucional, sin perímetro histórico verificado.',place:'Dependencias documentales; sin polígono de jurisdicción.',actors:[...new Set(es.map(e=>e.autoridad))],sources,reservas:es.map(e=>e.controversias).filter(Boolean),rights:'Hechos y síntesis propios. Documentos citados para consulta; ninguna lámina o transcripción se redistribuye.',review:{...baseReview},history:{kind:r.tipo_cambio,fromResearch:['6S:'+r.id],start:r.fecha_juridica_o_historica,end:r.fecha_hasta,precision:r.precision_fecha,locationPrecision:'entidad sin polígono',representation:{kind:'none',reason:'Dependencia nominal, reclamo y control efectivo son afirmaciones distintas. No hay geometría verificada.'},entities:es.map(entity),relations:rels,expeditions:[]}});
+  // E17: `actors` NO se deriva de `entities[].authority` (autoridad de la entidad antecedente, p. ej. «Carlos I» en un acontecimiento
+  // posterior): atribuiría a ese personaje un acto que no protagonizó. E18-H: las listas explícitas por acontecimiento están en ACTORES_6S
+  // (E16-D2); sin entrada no hay actores. La autoridad de origen se conserva en history.entities[].authority.
+  records.push({origin:'6S:'+r.id,key:canonicalHistoryKey('6S:'+r.id),id:r.id,pkg:'6S',title:r.titulo,date:r.fecha_juridica_o_historica,state:r.tipo_cambio==='organizacion_condicionada'||r.tipo_cambio==='transferencia_por_corroborrar'?'condicionado':'documentado_con_reservas',summary:r.observaciones||r.titulo+'. Se registra una transformación institucional, sin perímetro histórico verificado.',place:'Dependencias documentales; sin polígono de jurisdicción.',actors:[...(ACTORES_6S[r.id]?.actors??[])],sources,reservas:es.map(e=>e.controversias).filter(Boolean),rights:'Hechos y síntesis propios. Documentos citados para consulta; ninguna lámina o transcripción se redistribuye.',review:{...baseReview},history:{kind:r.tipo_cambio,fromResearch:['6S:'+r.id],start:r.fecha_juridica_o_historica,end:r.fecha_hasta,precision:r.precision_fecha,locationPrecision:'entidad sin polígono',representation:{kind:'none',reason:'Dependencia nominal, reclamo y control efectivo son afirmaciones distintas. No hay geometría verificada.'},entities:es.map(entity),relations:rels,expeditions:[]}});
  }
  // Traslados son acontecimientos independientes de la fundación inicial.
  for(const r of relocations.filter(r=>!r.relation_id.startsWith('barco-'))) {
@@ -84,7 +196,7 @@ export function normalizeHistory() {
 }
 export const historyInputHashes=()=>Object.fromEntries(['6R-fundaciones-traslados/cronologia-fundaciones.csv','6R-fundaciones-traslados/emplazamientos-historicos.csv','6R-fundaciones-traslados/relaciones-y-traslados.csv','6R-fundaciones-traslados/expediciones-documentadas.csv','6R-fundaciones-traslados/fuentes-bibliograficas.csv','6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv','6S-jurisdicciones-historicas/entidades-historicas.csv','6S-jurisdicciones-historicas/transformaciones-territoriales.csv','6S-jurisdicciones-historicas/fuentes-y-documentos.csv'].map(p=>[p,createHash('sha256').update(readFileSync(new URL(p,research))).digest('hex')]).concat([['historia-6qc.json',createHash('sha256').update(JSON.stringify(plan)).digest('hex')]]));
 export function integrateHistoryStory(story) {
- const additions=plan.scenes.map(p=>({cameraContext:p.frame==='south-america'?{pointId:'bolivia',radiusDeg:27,label:'Contexto sudamericano',note:'Ventana regional de orientación; sin extensión jurisdiccional representada.'}:undefined,id:p.id,kind:'master',chapterId:p.chapter,periodId:story.chapters.find(c=>c.id===p.chapter)?.sceneIds.map(id=>story.scenes.find(s=>s.id===id)?.periodId).find(Boolean),tier:'principal',title:p.title,date:{display:p.date,precision:'intervalo narrativo documentado'},lead:p.lead,comprehension:p.lead,expand:p.expand,protagonists:[],map:{evidence:'Hechos y relaciones documentales; sin geometría histórica nueva.',precision:'Sin sitio puntual ni fronteras verificadas.',camera:p.frame==='south-america'?'Contexto sudamericano documental; no representa extensión jurisdiccional.':'Vista general; sin pin de acontecimiento.'},rights:'Síntesis propia; fuentes en las fichas; ninguna imagen nueva.',review:{...baseReview},hechos:[],sourceScene:'6Q-C'}));
+ const additions=plan.scenes.map(p=>({cameraContext:p.frame==='south-america'?{pointId:'bolivia',radiusDeg:27,label:'Contexto sudamericano',note:'Ventana regional de orientación; sin extensión jurisdiccional representada.'}:undefined,id:p.id,kind:'master',chapterId:p.chapter,periodId:story.chapters.find(c=>c.id===p.chapter)?.sceneIds.map(id=>story.scenes.find(s=>s.id===id)?.periodId).find(Boolean),tier:'principal',title:p.title,date:{display:p.date,precision:'intervalo narrativo documentado'},lead:AJUSTES_ESCENAS_E16[p.id]?.lead??p.lead,comprehension:AJUSTES_ESCENAS_E16[p.id]?.lead??p.lead,expand:p.expand,protagonists:[],map:{evidence:'Hechos y relaciones documentales; sin geometría histórica nueva.',precision:'Sin sitio puntual ni fronteras verificadas.',camera:p.frame==='south-america'?'Contexto sudamericano documental; no representa extensión jurisdiccional.':'Vista general; sin pin de acontecimiento.'},rights:'Síntesis propia; fuentes en las fichas; ninguna imagen nueva.',review:{...baseReview},hechos:[],sourceScene:'6Q-C'}));
  // Orden de lectura por capítulo y fecha declarada; el hilo Malvinas conserva exactamente su orden.
  story.scenes=[...story.scenes,...additions].sort((a,b)=>Number(a.chapterId.slice(4))-Number(b.chapterId.slice(4))||(a.chapterId==='cap-7'?0:Number(a.date.display.match(/^\d{4}/)?.[0]??0)-Number(b.date.display.match(/^\d{4}/)?.[0]??0)));
  story.sequence=story.scenes.map(s=>s.id);
@@ -134,6 +246,16 @@ export function integrateHistoryEvents(out) {
   e.sources=[...grouped.values()];
   for(const s of e.sources??[])if(!out.fuentes[s.ref])throw Error('Fuente 6Q-C ausente: '+s.ref);
   if(e.cobertura?.localizaciones?.includes('santiago'))e.cobertura={clase:'sin_respaldo',localizaciones:[],necesidad:'sin_vuelo_documental'};
+ }
+ // E18-H: localizadores específicos por fuente (tabla LOCALIZADORES_E16); un acontecimiento que no cite la fuente indicada es un error de integración.
+ for(const [key,byRef] of Object.entries(LOCALIZADORES_E16)) {
+  const e=out.events[key];
+  if(!e?.sources)throw Error('E16: acontecimiento sin fuentes: '+key);
+  for(const [ref,locators] of Object.entries(byRef)) {
+   const s=e.sources.find(x=>x.ref===ref);
+   if(!s)throw Error(`E16: ${key} no cita ${ref}`);
+   s.locators=[...locators];
+  }
  }
  out.counts.events=Object.keys(out.events).length;out.counts.sources=Object.keys(out.fuentes).length;
  out.counts.fromPackage=Object.fromEntries([...new Set(Object.values(out.events).map(e=>e.pkg))].map(pkg=>[pkg,Object.values(out.events).filter(e=>e.pkg===pkg).length]));

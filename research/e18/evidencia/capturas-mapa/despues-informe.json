@@ -1,0 +1,660 @@
+[
+ {
+  "view": "desk",
+  "name": "s01",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "s02",
+  "silhouette": true,
+  "hcities": [
+   "sancti-spiritu:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "gaboto"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "s03",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "qc-santiago",
+  "silhouette": true,
+  "hcities": [
+   "barco-iii:0:transicion"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "s04",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-juan:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "mendoza",
+   "san-juan"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "qc-cordoba",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:0:vigente",
+   "cordoba:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:0:vigente"
+  ],
+  "orgs": [],
+  "links": [
+   "red-tucuman-ibatin",
+   "red-tucuman-cordoba"
+  ],
+  "cities": [
+   "cordoba",
+   "santa-fe-vieja"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "qc-red-norte",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:0:vigente",
+   "cordoba:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:0:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [],
+  "links": [
+   "red-tucuman-ibatin",
+   "red-tucuman-cordoba",
+   "red-tucuman-salta",
+   "red-tucuman-jujuy"
+  ],
+  "cities": [
+   "salta",
+   "jujuy",
+   "corrientes"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "s05",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "mendoza",
+   "cordoba",
+   "salta",
+   "tucuman"
+  ],
+  "links": [
+   "dependencia-cuyo-1776"
+  ],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "s06",
+  "silhouette": true,
+  "hcities": [
+   "buenos-aires:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires"
+  ],
+  "links": [],
+  "cities": [
+   "buenos-aires"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "s07",
+  "silhouette": true,
+  "hcities": [
+   "salta:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [
+   "salta"
+  ],
+  "links": [],
+  "cities": [
+   "salta",
+   "jujuy"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "qc-autonomias",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "cordoba",
+   "mendoza",
+   "corrientes",
+   "salta",
+   "tucuman",
+   "santa-fe",
+   "san-juan",
+   "santiago"
+  ],
+  "links": [
+   "autonomia-san-juan-1820",
+   "autonomia-santiago-1820"
+  ],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "s11",
+  "silhouette": true,
+  "hcities": [
+   "santa-fe:1:vigente"
+  ],
+  "orgs": [
+   "santa-fe"
+  ],
+  "links": [],
+  "cities": [
+   "santa-fe"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "qc-estados",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "corrientes",
+   "salta",
+   "santa-fe",
+   "cordoba",
+   "mendoza",
+   "san-juan",
+   "santiago",
+   "tucuman",
+   "jujuy"
+  ],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "corte-1869",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "s14",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "buenos-aires"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "s16",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "desk",
+  "name": "malvinas-07",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "san-carlos",
+   "goose-green"
+  ]
+ },
+ {
+  "view": "desk",
+  "name": "s19",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "puerto-soledad"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s01",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "s02",
+  "silhouette": true,
+  "hcities": [
+   "sancti-spiritu:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "gaboto"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s03",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "qc-santiago",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "s04",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-juan:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "mendoza",
+   "san-juan"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "qc-cordoba",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:0:vigente",
+   "cordoba:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:0:vigente"
+  ],
+  "orgs": [],
+  "links": [
+   "red-tucuman-cordoba"
+  ],
+  "cities": [
+   "cordoba",
+   "santa-fe-vieja"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "qc-red-norte",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:0:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "salta:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:0:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [],
+  "links": [
+   "red-tucuman-cordoba",
+   "red-tucuman-salta",
+   "red-tucuman-jujuy"
+  ],
+  "cities": [
+   "salta",
+   "jujuy",
+   "corrientes"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s05",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "mendoza",
+   "cordoba",
+   "tucuman"
+  ],
+  "links": [
+   "dependencia-cuyo-1776"
+  ],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "s06",
+  "silhouette": true,
+  "hcities": [
+   "buenos-aires:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires"
+  ],
+  "links": [],
+  "cities": [
+   "buenos-aires"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s07",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "salta:0:vigente",
+   "corrientes:0:vigente",
+   "jujuy:0:vigente"
+  ],
+  "orgs": [
+   "salta",
+   "corrientes",
+   "tucuman"
+  ],
+  "links": [],
+  "cities": [
+   "salta",
+   "jujuy",
+   "tucuman"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "qc-autonomias",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "cordoba",
+   "mendoza",
+   "corrientes",
+   "tucuman",
+   "santa-fe",
+   "san-juan",
+   "santiago"
+  ],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "s11",
+  "silhouette": true,
+  "hcities": [
+   "mendoza:0:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "santa-fe",
+   "cordoba",
+   "mendoza",
+   "san-juan"
+  ],
+  "links": [],
+  "cities": [
+   "santa-fe",
+   "san-nicolas",
+   "buenos-aires"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "qc-estados",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [
+   "buenos-aires",
+   "corrientes",
+   "santa-fe",
+   "cordoba",
+   "mendoza",
+   "san-juan",
+   "santiago",
+   "tucuman"
+  ],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "corte-1869",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "s14",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "buenos-aires"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s16",
+  "silhouette": true,
+  "hcities": [
+   "santiago-del-estero:0:vigente",
+   "mendoza:0:vigente",
+   "san-miguel-de-tucuman:1:vigente",
+   "cordoba:0:vigente",
+   "buenos-aires:0:vigente",
+   "san-juan:0:vigente",
+   "santa-fe:1:vigente",
+   "corrientes:0:vigente"
+  ],
+  "orgs": [],
+  "links": [],
+  "cities": []
+ },
+ {
+  "view": "mob",
+  "name": "malvinas-07",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "san-carlos",
+   "goose-green"
+  ]
+ },
+ {
+  "view": "mob",
+  "name": "s19",
+  "silhouette": true,
+  "hcities": [],
+  "orgs": [],
+  "links": [],
+  "cities": [
+   "puerto-soledad"
+  ]
+ }
+]

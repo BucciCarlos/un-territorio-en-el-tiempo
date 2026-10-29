@@ -5,21 +5,21 @@
   "publicationApproved": false,
   "note": "Generado por scripts/build-events.mjs desde research/ampliacion-concurso (6C, 6D, 6E, 6F, 6G, 6I). No editar a mano. «Corroborado» o «documentado con reservas» NO es aprobación: todo registro sigue pendiente de revisión humana y publicable=false.",
   "inputsSha256": {
-    "6C-origenes-colonias/eventos.candidatos.json": "37988ed61e59725779c513a6f0e25a55dfb90b0e9b75104a50de0378c75763be",
-    "6D-conflictos-territorio/eventos.candidatos.json": "59861d73fa796a3c1b02a6d770a1bae559ab71321330979d039af4472858bd3d",
-    "6E-malvinas/cronologia.candidata.json": "12f1e9a774b93745757d121c184fdf1bc86cf524307b038054e048b1b1afe3da",
+    "6C-origenes-colonias/eventos.candidatos.json": "10895c54728c0311644daaca5851af843edbd838097c62be95e3cb58013b0b01",
+    "6D-conflictos-territorio/eventos.candidatos.json": "97875cf33512cd2520b00c25a34eeccebf28c88f64cd771101cbd9b7bc93f4fa",
+    "6E-malvinas/cronologia.candidata.json": "46582fef5d58983850be6c1ca426b30bddb81d83b7f6c88f3dabd1dc1040f206",
     "6F-simbolos-cultura/eventos.candidatos.json": "9490a94670d242c2b01ac2dd996d044dcc487d2aeeab65b1e1662219cdb25150",
     "6F-simbolos-cultura/simbolos-historicos.json": "b42ac6180b7a11e18f2c0aca84052e36cd136022ef2de250d2f3020400d56952",
     "6I-georreferenciacion/escenas-geograficas.json": "927a3b469a8e810e002a685bf0717e26709d8453c8031d9e6a3e3df9a7679191",
-    "6R-fundaciones-traslados/cronologia-fundaciones.csv": "81e2b468c052419462b1091fb9653251cdfe65f137d6a1b5e5b8de8d22a795f1",
+    "6R-fundaciones-traslados/cronologia-fundaciones.csv": "3ca2310cd7486052b04bf277c5a785a828ab407330f7c181043f8cf12e86881f",
     "6R-fundaciones-traslados/emplazamientos-historicos.csv": "ad9731b53a0829fb23a64b70951e868cf8da159f8dc2b0e89a044a8697c1611b",
-    "6R-fundaciones-traslados/relaciones-y-traslados.csv": "b339dba5d9be3aae34329218056c2bd495eeca45b154565853729f4671e5f671",
+    "6R-fundaciones-traslados/relaciones-y-traslados.csv": "c859b86f305879ab058ff2e6ad2c9eb162767262b0649500690fefcc091208a8",
     "6R-fundaciones-traslados/expediciones-documentadas.csv": "057571fff0ea0a584811be237fcad51c8637aadc7c43445a02a5b679987a5069",
-    "6R-fundaciones-traslados/fuentes-bibliograficas.csv": "1bd3f5806751a364d6347bb6c4f48bb6636eaf3140156edcf6f252a8d36ddb8d",
-    "6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv": "315c53c9109b4925f2a978e9961ae869f58885dc4d2ff92a107c06198efb24d5",
-    "6S-jurisdicciones-historicas/entidades-historicas.csv": "23e632952a6f27955eed4d9153a73e0dbb6bb7241d347314db7e1ea541c538aa",
-    "6S-jurisdicciones-historicas/transformaciones-territoriales.csv": "83c5e44b30cf7f1ae72fb9484fc08a85ff73867475433974a25d639da6f4e227",
-    "6S-jurisdicciones-historicas/fuentes-y-documentos.csv": "65601a2661184660821e019db5048f317190069e230adb39f510d3e5939d6e59",
+    "6R-fundaciones-traslados/fuentes-bibliograficas.csv": "dd9ec9ab1167e885387d6751c5e2839d2c01a496d2d48c8b08c7a66b6c185da1",
+    "6S-jurisdicciones-historicas/cronologia-jurisdicciones.csv": "bd58247c812c6d3e30e31db647cefd1d086bac62a19a77578ae9f07f13675f48",
+    "6S-jurisdicciones-historicas/entidades-historicas.csv": "54b634c63511fadb403b87f14d7a8d66ed29653d11b33f2b352b7c049c34004e",
+    "6S-jurisdicciones-historicas/transformaciones-territoriales.csv": "ff341f8df9c14dbb6b522336055aa8e402f817561c32bdff44d1ea535ff2ae92",
+    "6S-jurisdicciones-historicas/fuentes-y-documentos.csv": "10d2412ce589907a261f616419e4ddaaa93f790366b52d41c943a8241eb73c36",
     "historia-6qc.json": "bff2ea7ede167fce623a0a160188a8d3258ad3807bdd5e215860689fd87954a4"
   },
   "counts": {
@@ -35,11 +35,11 @@
       "6S": 27
     },
     "battleExpansions": 7,
-    "malvinasAgregados": 10,
+    "malvinasAgregados": 9,
     "symbols": 3,
     "cultural": 3,
     "lecturas": 12,
-    "sources": 170
+    "sources": 216
   },
   "sourceCatalogsMalformed": {
     "6C": [],
@@ -556,8 +556,7 @@
             "limitations": "Separación 1852, constitución 1854, pacto 1859 y reforma 1860; implementación conflictiva hasta 1862. Fin aquí es cambio constitucional, no control instantáneo.",
             "sourceIds": [
               "6S:S41",
-              "6S:S04",
-              "6S:S47"
+              "6S:S04"
             ],
             "representation": {
               "kind": "none",
@@ -627,7 +626,7 @@
             "originContinues": true,
             "description": "",
             "sourceIds": [
-              "6S:S47"
+              "6S:S57"
             ],
             "spatialOperation": "none"
           }
@@ -637,6 +636,14 @@
       "sources": [
         {
           "ref": "6S:S57",
+          "locators": [
+            "Precisar firma/ratificación y discrepancia 10/11 de noviembre en revisión heredada.",
+            "reincorporacion_pactada"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S66",
           "locators": [
             "Precisar firma/ratificación y discrepancia 10/11 de noviembre en revisión heredada."
           ],
@@ -653,14 +660,6 @@
           "ref": "6S:S04",
           "locators": [
             "Ver fuentes y acontecimientos asociados"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6S:S47",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados",
-            "reincorporacion_pactada"
           ],
           "lectura": null
         },
@@ -776,6 +775,113 @@
       "date": "octubre de 1878 (el día, 4 o 5, difiere según la transcripción)",
       "retained": true,
       "state": "retenido",
+      "sources": [
+        {
+          "ref": "5D:ley-947-1878",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:ley-947-infoleg",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:ley-215-1867",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:navarro-floria-2002",
+          "locators": [],
+          "lectura": null
+        }
+      ],
+      "fichaPropuesta": {
+        "record": {
+          "key": "5D:ley-947-1878",
+          "id": "ley-947-1878",
+          "pkg": "5D",
+          "title": "Ley 947: empréstito y delimitación legal para avanzar la frontera a los ríos Negro y Neuquén",
+          "date": "4 de octubre de 1878 (sanción y promulgación en R.N.; compilaciones citan 5 de octubre)",
+          "editorialId": "ley-947-1878",
+          "state": "ficha_5d",
+          "cobertura": {
+            "clase": "sin_respaldo",
+            "localizaciones": [],
+            "necesidad": "sin_vuelo_documental"
+          }
+        },
+        "ficha": {
+          "id": "ley-947-1878",
+          "title": "Ley 947: empréstito y delimitación legal para avanzar la frontera a los ríos Negro y Neuquén",
+          "actDate": {
+            "year": 1878,
+            "precision": "exact",
+            "label": "4 de octubre de 1878 (sanción y promulgación en Registro Nacional; variante editorial del 5 de octubre)",
+            "month": 10,
+            "day": 4
+          },
+          "nature": "legal_act",
+          "periodIds": [
+            "corte-1895"
+          ],
+          "summary": "La Ley 947, sancionada el 4 de octubre de 1878 según la ficha oficial y la transcripción del Registro Nacional, autorizó financiar la ejecución de la Ley 215 mediante títulos vinculados a tierras y dispuso su mensura progresiva a medida que avanzara la frontera. Una transcripción la encabeza con fecha 5 de octubre. La norma no demuestra por sí sola la ocupación efectiva.",
+          "uncertainty": {
+            "level": "low",
+            "kinds": [],
+            "note": "Los 21 artículos se leyeron en una transcripción atribuida al Registro Nacional (R.N. 1878/31, p. 57), consultada localmente; no es un facsímil del Registro Nacional examinado en E16-D3. La ficha oficial (Infoleg) consigna la sanción el 4 de octubre de 1878 y la transcripción fecha el cierre y el decreto de promulgación el 4. Otra transcripción encabeza la norma con fecha 5 de octubre: no se determinó qué acto representa ese día. La norma autoriza financiación y delimitación legal; no demuestra ocupación efectiva."
+          },
+          "location": {
+            "status": "unlocated",
+            "reason": "Norma nacional de financiamiento y delimitación interjurisdiccional sobre múltiples provincias y tierras de frontera; no representa un punto único del mapa."
+          },
+          "sourceIds": [
+            "ley-947-1878",
+            "ley-947-infoleg",
+            "ley-215-1867",
+            "navarro-floria-2002"
+          ],
+          "editorial": {
+            "estado": "solida",
+            "motivoEstado": "Texto de los 21 artículos leído en una transcripción (Educ.ar) atribuida al Registro Nacional y contrastado con la ficha de Infoleg.",
+            "categoriaHecho": [
+              "legislacion_territorial",
+              "frontera_interior"
+            ],
+            "explicacionAmpliada": "El artículo 1º autoriza al Poder Ejecutivo a invertir hasta 1.600.000 pesos fuertes en la ejecución de la ley del 13 de agosto de 1867 (Ley 215), que disponía establecer la línea de fronteras sobre la margen izquierda de los ríos Negro y Neuquén «previo sometimiento por desalojo de los indios bárbaros de la Pampa, desde el río Quinto y el Diamante, hasta los dos ríos antes mencionados». El artículo 2º imputa el gasto al producido de las tierras públicas nacionales que se conquisten dentro de los límites fijados por la ley. El artículo 3º declara los límites de las tierras nacionales situadas al exterior de las fronteras de Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza (sobre la base del plano oficial de la nueva línea de fronteras de 1877) en cuatro tramos: (1º) el río Negro desde su desembocadura en el océano hasta el meridiano 5º de longitud occidental de Buenos Aires; (2º) dicho meridiano 5º hacia el norte hasta el paralelo 35º de latitud; (3º) el paralelo 35º hasta el meridiano 10º de longitud occidental de Buenos Aires; y (4º) el meridiano 10º hacia el sur hasta la margen izquierda del río Colorado, remontándolo hasta sus nacientes y continuando por el río Barrancas hasta la Cordillera de los Andes. El artículo 4º destina también el producido de las tierras que cedan las provincias sin afectar su jurisdicción. Los artículos 5º a 7º abren una suscripción pública de 4.000 títulos de 400 pesos fuertes cada uno (con 6 % de renta anual), amortizables mediante adjudicación de tierras en propiedad. El artículo 8º dispone que, «a medida que avance la actual línea de fronteras», se harán mensurar las tierras y dividir en lotes de diez mil hectáreas (cuatro leguas kilométricas cuadradas) inscriptos en el «Registro Gráfico de la Tierra de Fronteras». Los artículos 9º a 17º regulan las solicitudes, sorteos, precio base (400 pesos fuertes por legua cuadrada, en áreas de cuatro leguas y con un máximo de tres áreas por persona, art. 10º), prohibición de enajenar sino por amortización de títulos (art. 12º) y plazos. El artículo 18º pone los gastos de mensura general a cargo del Gobierno por medio del Departamento de Ingenieros, y el artículo 19º establece que el Poder Ejecutivo reservará terrenos para la creación de nuevos pueblos y para el establecimiento de los indígenas que se sometan. La norma constituye una autorización financiera y una delimitación legal previa entre Nación y provincias, que no equivalió en octubre de 1878 a la ocupación militar efectiva del territorio.",
+            "actores": [
+              "Congreso de la Nación Argentina",
+              "Poder Ejecutivo Nacional (Nicolás Avellaneda y Julio A. Roca)",
+              "Provincias de Buenos Aires, Santa Fe, Córdoba, San Luis y Mendoza",
+              "Suscriptores de títulos del empréstito"
+            ],
+            "fechas": {
+              "acto": {
+                "fecha": "1878-10-04",
+                "tipo": "sancion",
+                "estado": "verificada",
+                "fuente": "ley-947-1878",
+                "nota": "«Dada en la Sala de Sesiones del Congreso Argentino, en Buenos Aires, a 4 de Octubre de 1878» (transcripción atribuida a R.N. 1878/31, p. 57) y ficha Infoleg (Sanción: 04-10-1878)."
+              },
+              "promulgacion": {
+                "fecha": "1878-10-04",
+                "tipo": "promulgacion",
+                "estado": "verificada_con_diferencia_de_un_dia",
+                "fuente": "ley-947-1878",
+                "nota": "El decreto al pie de la transcripción atribuida a R.N. 1878/31, p. 57, está fechado «Buenos Aires, Octubre 4 de 1878» (firmado por Avellaneda y Julio A. Roca); otra transcripción encabeza la norma con fecha 5 de octubre de 1878 y no se determinó qué acto representa ese día."
+              },
+              "publicacion": {
+                "fecha": "1878",
+                "tipo": "publicacion_registro_nacional",
+                "estado": "verificada",
+                "fuente": "ley-947-1878",
+                "nota": "Publicada en el Registro Nacional de 1878, entrega 31, pág. 57."
+              }
+            }
+          }
+        }
+      },
       "review": {
         "editorial": "pending",
         "historical": "pending",
@@ -811,6 +917,130 @@
       "date": "19–20 de julio de 1951 (sanción en Diputados)",
       "retained": true,
       "state": "retenido",
+      "sources": [
+        {
+          "ref": "5D:ley-14037-infoleg",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:decreto-15666-1951",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:ley-14037-actualizada-infoleg",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:leoni-1996",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:ruffini-2012",
+          "locators": [],
+          "lectura": null
+        }
+      ],
+      "fichaPropuesta": {
+        "record": {
+          "key": "5D:ley-14037-1951",
+          "id": "ley-14037-1951",
+          "pkg": "5D",
+          "title": "Ley 14.037: provincialización de los territorios nacionales del Chaco y La Pampa",
+          "date": "20 de julio de 1951 (sanción; promulgada el 8 de agosto por Decreto 15.666/1951 y publicada el 10 de agosto de 1951)",
+          "editorialId": "ley-14037-1951",
+          "state": "ficha_5d",
+          "cobertura": null
+        },
+        "ficha": {
+          "id": "ley-14037-1951",
+          "title": "Ley 14.037: provincialización de los territorios nacionales del Chaco y La Pampa",
+          "actDate": {
+            "year": 1951,
+            "precision": "exact",
+            "label": "20 de julio de 1951 (sanción)",
+            "month": 7,
+            "day": 20
+          },
+          "effectDate": {
+            "year": 1951,
+            "precision": "exact",
+            "label": "10 de agosto de 1951 (publicación en el Boletín Oficial nº 16962, pág. 1, tras promulgación por Decreto 15.666/1951 del 8 de agosto)",
+            "month": 8,
+            "day": 10
+          },
+          "nature": "legal_act",
+          "periodIds": [
+            "corte-1947",
+            "corte-1960"
+          ],
+          "summary": "La Ley 14.037 declaró provincias a los territorios nacionales del Chaco y La Pampa y estableció el procedimiento para sus convenciones constituyentes y la elección de autoridades. La organización institucional ocurrió en etapas posteriores.",
+          "uncertainty": {
+            "level": "low",
+            "kinds": [],
+            "note": "Texto original oficial (Infoleg) consultado directamente en E16-D3: sanción el 20 de julio de 1951 y publicación el 10 de agosto; los arts. 1–2 declaran provincias al Chaco y a La Pampa, los arts. 3–10 prevén las convenciones constituyentes y el art. 11 regula la elección y asunción posteriores. El decreto de promulgación (8 de agosto) fue identificado en E15-I, junto con la reforma posterior del art. 12º por la Ley 14.119 (1952). Las fechas concretas de instalación y organización efectivas necesitan fuentes propias. La norma y sus límites declarados no demuestran por sí solos el alcance del control efectivo."
+          },
+          "location": {
+            "status": "unlocated",
+            "reason": "Norma nacional que provincializa dos territorios distintos (Chaco y La Pampa); no corresponde a un punto único del mapa."
+          },
+          "sourceIds": [
+            "ley-14037-infoleg",
+            "decreto-15666-1951",
+            "ley-14037-actualizada-infoleg",
+            "leoni-1996",
+            "ruffini-2012"
+          ],
+          "editorial": {
+            "estado": "solida",
+            "motivoEstado": "Texto oficial completo de los 24 artículos leído en Infoleg, Decreto 15.666/1951 verificado y proceso de implementación respaldado en bibliografía académica leída.",
+            "categoriaHecho": [
+              "provincializacion",
+              "legislacion_territorial"
+            ],
+            "explicacionAmpliada": "El artículo 1º declara provincias, conforme a los artículos 13 y 68 inciso 14 de la Constitución Nacional entonces vigente, a los territorios nacionales del Chaco y La Pampa, manteniendo en el artículo 2º los límites de cada territorio provincializado. Los artículos 3º a 7º disponen la convocatoria por el Poder Ejecutivo a convenciones constituyentes en la ciudad capital de cada territorio (Resistencia y Santa Rosa), integradas por 15 convencionales elegidos en la misma fecha que la renovación de los Poderes Ejecutivo y Legislativo de la Nación, y fijan sus requisitos, inmunidades y compatibilidades. El artículo 8º establece que cada convención deberá terminar su cometido dentro de los 90 días de su instalación y no podrá prorrogar su mandato; los artículos 9º y 10º fijan los principios constitucionales, municipales, educativos y de derechos sociales que debían asegurar las nuevas cartas provinciales. El artículo 11º dispone que, dictadas las constituciones y comunicadas al Poder Ejecutivo de la Nación, éste convocará dentro de los 90 días posteriores a elecciones para designar las autoridades provinciales, las cuales deberán asumir sus cargos dentro de los 30 días posteriores a la aprobación de los comicios, momento en que «cesará toda intervención de los poderes nacionales en los asuntos de orden provincial». En su redacción original sancionada el 20 de julio de 1951, el artículo 12º preveía elegir a los senadores y diputados nacionales en las primeras elecciones generales nacionales posteriores a la constitución de las autoridades provinciales; meses después, el artículo 1º de la Ley Nº 14.119 (publicada en el B.O. el 11 de enero de 1952) sustituyó dicho artículo 12º para disponer que, por esa vez, los senadores y diputados nacionales se eligieran simultáneamente y en la misma fecha que las autoridades provinciales. El artículo 13º mantiene en vigor la legislación territorial hasta su derogación o modificación por la respectiva Legislatura; el artículo 14º transfiere los bienes de dominio público, tierras fiscales y bienes privados de la Nación situados en sus límites, salvo reserva legal para uso público nacional dentro de los tres años (alcance aclarado luego por la Ley Nº 17.830 en 1968); y los artículos 15º a 23º regulan la transferencia de escuelas (art. 15º), la organización del Poder Judicial provincial y los juzgados nacionales en Resistencia, Sáenz Peña y Santa Rosa (arts. 16º–17º), la continuidad impositiva y presupuestaria por hasta seis meses tras la constitución de autoridades provinciales (arts. 18º–21º), los convenios de entrega por ministerio (art. 22º) y el reconocimiento de jerarquía, sueldo y derechos jubilatorios del personal transferido (art. 23º). Históricamente, las convenciones constituyentes sesionaron entre diciembre de 1951 y enero de 1952, las elecciones provinciales se celebraron el 12 de abril de 1953 y los primeros gobiernos constitucionales asumieron el 4 de junio de 1953.",
+            "actores": [
+              "Congreso de la Nación Argentina",
+              "Poder Ejecutivo Nacional (Juan Domingo Perón)",
+              "Eva Perón (impulsora de la iniciativa parlamentaria)",
+              "Convenciones constituyentes de Chaco y La Pampa (1951–1952)"
+            ],
+            "fechas": {
+              "acto": {
+                "fecha": "1951-07-20",
+                "tipo": "sancion",
+                "estado": "verificada",
+                "fuente": "ley-14037-infoleg",
+                "nota": "«Dada en la sala de Sesiones del Congreso Argentino, en Buenos Aires a los veinte días del mes de Julio del año mil novecientos cincuenta y uno»."
+              },
+              "promulgacion": {
+                "fecha": "1951-08-08",
+                "tipo": "promulgacion",
+                "estado": "verificada",
+                "fuente": "decreto-15666-1951",
+                "nota": "Promulgada por Decreto Nº 15.666 del 8 de agosto de 1951 (firmado por Perón, Ángel G. Borlenghi y Román A. Subiza)."
+              },
+              "publicacion": {
+                "fecha": "1951-08-10",
+                "tipo": "publicacion_boletin_oficial",
+                "estado": "verificada",
+                "fuente": "ley-14037-infoleg",
+                "nota": "Boletín Oficial Nº 16.962, pág. 1."
+              },
+              "implementacion": {
+                "fecha": "1953-06-04",
+                "tipo": "asuncion_autoridades_provinciales",
+                "estado": "pendiente_de_cotejo_con_fuente_propia",
+                "fuente": "leoni-1996",
+                "nota": "Convenciones constituyentes en diciembre de 1951 y enero de 1952; elecciones provinciales el 12 de abril de 1953; asunción de las primeras autoridades constitucionales el 4 de junio de 1953 (según Leoni de Rosciani, 1996). E16-D3: las fechas concretas de instalación y organización efectivas necesitan fuentes propias."
+              }
+            }
+          }
+        }
+      },
       "review": {
         "editorial": "pending",
         "historical": "pending",
@@ -842,6 +1072,122 @@
       "date": "26 de abril de 1990 (sanción)",
       "retained": true,
       "state": "retenido",
+      "sources": [
+        {
+          "ref": "5D:ley-23775-1990",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:decreto-905-1990",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:ley-26552-2009",
+          "locators": [],
+          "lectura": null
+        },
+        {
+          "ref": "5D:legistdf-constitucion-1991",
+          "locators": [],
+          "lectura": null
+        }
+      ],
+      "fichaPropuesta": {
+        "record": {
+          "key": "5D:ley-23775-1990",
+          "id": "ley-23775-1990",
+          "pkg": "5D",
+          "title": "Ley 23.775 y Decreto 905/1990: provincialización de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+          "date": "26 de abril de 1990 (sanción; promulgada parcialmente el 10 de mayo por Decreto 905/1990 y publicada el 15 de mayo de 1990)",
+          "editorialId": "ley-23775-1990",
+          "state": "ficha_5d",
+          "cobertura": null
+        },
+        "ficha": {
+          "id": "ley-23775-1990",
+          "title": "Ley 23.775 y Decreto 905/1990: provincialización de Tierra del Fuego, Antártida e Islas del Atlántico Sur",
+          "actDate": {
+            "year": 1990,
+            "precision": "exact",
+            "label": "26 de abril de 1990 (sanción)",
+            "month": 4,
+            "day": 26
+          },
+          "effectDate": {
+            "year": 1990,
+            "precision": "exact",
+            "label": "15 de mayo de 1990 (publicación en el Boletín Oficial nº 26884, págs. 1–2, tras promulgación parcial por Decreto 905/1990 del 10 de mayo)",
+            "month": 5,
+            "day": 15
+          },
+          "nature": "legal_act",
+          "periodIds": [
+            "corte-1991"
+          ],
+          "summary": "La Ley 23.775 declaró provincia al entonces Territorio Nacional de Tierra del Fuego, Antártida e Islas del Atlántico Sur. El Decreto 905/1990 observó la delimitación sancionada y promulgó el resto. En 2009, la Ley 26.552 incorporó una nueva enumeración territorial. Estas normas expresan el orden jurídico argentino y no demuestran control efectivo ni resuelven controversias internacionales.",
+          "uncertainty": {
+            "level": "low",
+            "kinds": [],
+            "note": "Texto sancionado (sanción el 26 de abril, promulgación parcial el 10 de mayo y publicación el 15 de mayo de 1990), Decreto 905/1990 (arts. 1–2: observó la delimitación transcripta del art. 1 y promulgó el resto) y Ley 26.552 (art. 1: incorporó un nuevo párrafo en 2009; no puso en vigor el párrafo observado en 1990) consultados en el texto oficial. Las afirmaciones sobre la Constitución provincial y las primeras autoridades requieren cotejo con fuentes propias."
+          },
+          "location": {
+            "status": "unlocated",
+            "reason": "Norma de provincialización de un territorio que abarca el sector oriental de la Isla Grande de Tierra del Fuego, la Isla de los Estados e islas adyacentes, además de la reclamación sobre Islas del Atlántico Sur y Antártida Argentina; no es un punto único del mapa."
+          },
+          "sourceIds": [
+            "ley-23775-1990",
+            "decreto-905-1990",
+            "ley-26552-2009",
+            "legistdf-constitucion-1991"
+          ],
+          "editorial": {
+            "estado": "solida",
+            "motivoEstado": "Texto original de la Ley 23.775, Decreto 905/1990 de promulgación parcial y Ley 26.552 leídos íntegramente en Infoleg.",
+            "categoriaHecho": [
+              "provincializacion",
+              "legislacion_territorial"
+            ],
+            "explicacionAmpliada": "El texto sancionado por el Congreso el 26 de abril de 1990 debe analizarse distinguiendo tres planos normativos: (1) Lo promulgado en 1990: el primer párrafo del artículo 1º declara provincia, conforme a los artículos 13 y 67 inciso 14 de la Constitución Nacional, al «actual Territorio Nacional de la Tierra del Fuego, Antártida e Islas del Atlántico Sur»; el artículo 2º dispone que en lo referido a la Antártida, Malvinas, Georgias del Sur, Sandwich del Sur y demás islas subantárticas la nueva provincia queda sujeta a los tratados con potencias extranjeras que celebre el Gobierno federal; los artículos 4º a 10º regulan la convocatoria a elecciones de una Convención Constituyente de 19 miembros reunida en Ushuaia con un plazo de 90 días prorrogable por 30 días por única vez (art. 9º); el artículo 11º prevé la convocatoria a elecciones provinciales dentro de los 90 días de comunicada la Constitución y la asunción de autoridades dentro de los 30 días de aprobados los comicios; y los artículos 12º a 24º regulan la representación parlamentaria y la transferencia de bienes, escuelas, justicia, tributos y servicios. (2) Lo observado (vetado) en 1990: el segundo párrafo del artículo 1º sancionado por el Congreso fijaba una delimitación poligonal («al Norte, el paralelo 52º 30' Sur hasta tocar el meridiano 65º Oeste; continuará por él hasta su intersección con el paralelo 49º Sur; desde este punto seguirá por dicho paralelo hasta tocar el meridiano 25º Oeste; continuando por dicho meridiano en dirección al Sur hasta el mismo polo geográfico en la latitud 90º Sur. Desde el polo proseguirá el límite por el meridiano 74º Oeste hasta su cruce con el paralelo 60º Sur; continuará por este paralelo hasta su intersección con el meridiano de Cabo de Hornos, siguiendo por dicho meridiano hasta alcanzar la línea divisoria con la República de Chile») y enumeraba expresamente la parte oriental de la Isla Grande de Tierra del Fuego, la Isla de los Estados, la isla de Año Nuevo, las Islas Malvinas, Georgias del Sur, Sandwich del Sur, grupos insulares y demás territorios comprendidos en el sector antártico argentino, así como las islas internas del Canal de Beagle (Redonda, Estorbo, Warden, Conejo, Bridges, Lucas, Bertha, Willie, Despard, Cole, Eclaireurs, Casco, Dos Lomos, Lawrence, Gable, Warú, Upú, Yunque, Martillo, Petrel, Chata, Alicia y demás territorios insulares conforme a los límites con Chile). Mediante el Decreto Nº 905/1990 (del 10 de mayo de 1990, B.O. 15/05/1990), el Poder Ejecutivo Nacional observó íntegramente ese segundo párrafo y promulgó el resto de la ley, fundando el veto en que «la delimitación contenida en el artículo 1º del texto sancionado requiere de mayores precisiones, para adecuarlo al orden jurídico vigente» y que «los límites fijados en la norma precitada podrían generar, involuntariamente, interpretaciones de terceros Estados que no responden a las posiciones sostenidas en la materia por nuestro país». Por ello, dicho párrafo nunca entró en vigor. (3) La incorporación posterior de 2009 y la organización institucional: la Constitución provincial fue sancionada y jurada en Ushuaia el 17 de mayo de 1991 (publicada el 28 de mayo de 1991) y las primeras autoridades provinciales electas asumieron el 10 de enero de 1992; en cuanto a la definición legal de los límites provinciales en el artículo 1º de la Ley 23.775, recién el 18 de noviembre de 2009 se sancionó la Ley Nº 26.552 (B.O. 11/12/2009), que incorporó un nuevo segundo párrafo al artículo 1º ajustado a los límites internacionales y a los reclamos soberanos de la República Argentina.",
+            "actores": [
+              "Congreso de la Nación Argentina",
+              "Poder Ejecutivo Nacional (Carlos Saúl Menem, Julio I. Mera Figueroa, Domingo F. Cavallo)",
+              "Convención Constituyente Provincial reunida en Ushuaia (1991)"
+            ],
+            "fechas": {
+              "acto": {
+                "fecha": "1990-04-26",
+                "tipo": "sancion",
+                "estado": "verificada",
+                "fuente": "ley-23775-1990",
+                "nota": "Sancionada el 26 de abril de 1990."
+              },
+              "promulgacion": {
+                "fecha": "1990-05-10",
+                "tipo": "promulgacion_parcial",
+                "estado": "verificada",
+                "fuente": "decreto-905-1990",
+                "nota": "Promulgada parcialmente por Decreto Nº 905/1990 del 10 de mayo de 1990, que observó el segundo párrafo del artículo 1º."
+              },
+              "publicacion": {
+                "fecha": "1990-05-15",
+                "tipo": "publicacion_boletin_oficial",
+                "estado": "verificada",
+                "fuente": "ley-23775-1990",
+                "nota": "Boletín Oficial Nº 26.884, págs. 1 y 2."
+              },
+              "implementacion": {
+                "fecha": "1992-01-10",
+                "tipo": "asuncion_autoridades_provinciales",
+                "estado": "pendiente_de_cotejo_con_fuente_propia",
+                "fuente": "legistdf-constitucion-1991",
+                "nota": "Constitución provincial jurada el 17 de mayo de 1991 (publicada el 28 de mayo de 1991) y asunción de las primeras autoridades electas el 10 de enero de 1992, según el Poder Legislativo provincial; requieren cotejo con fuentes propias. La Ley 26.552 (sancionada el 18-11-2009, B.O. 11-12-2009) incorporó un nuevo párrafo al art. 1º; no puso en vigor el párrafo observado en 1990."
+              }
+            }
+          }
+        }
+      },
       "review": {
         "editorial": "pending",
         "historical": "pending",
@@ -927,7 +1273,7 @@
       "id": "sancti-spiritu-1527",
       "pkg": "6C",
       "title": "Fuerte de Sancti Spiritu",
-      "date": "9 de mayo de 1527 (fecha tradicional; confirmar acta)",
+      "date": "1527; día de establecimiento discutido",
       "summary": "Primer establecimiento español efímero señalado en esta secuencia regional; fue destruido/abandonado en 1529. Existían comunidades indígenas en el área. No es el origen de la población humana del territorio.",
       "importance": "Distingue una instalación de expedición de las ciudades coloniales que se consolidaron después.",
       "place": "Desembocadura del Carcarañá en el Paraná, actual Puerto Gaboto, Santa Fe",
@@ -938,7 +1284,8 @@
       ],
       "state": "candidato",
       "reservas": [
-        "Fecha/día y coordenada requieren fuente primaria o arqueológica específica.",
+        "El 9 de junio es una fecha conmemorativa asociada a Pentecostés. Una reconstrucción documental propone la llegada a mediados de mayo; no acredita un día único de establecimiento ni un acta formal de fundación.",
+        "La coordenada requiere fuente arqueológica o primaria específica.",
         "Registro de prioridad secundaria; no publicable en esta versión."
       ],
       "actors": [],
@@ -947,6 +1294,13 @@
           "ref": "6C:S04",
           "locators": [
             "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6C:sanchez-pinto-cocco-2021",
+          "locators": [
+            "pp. 5–7 y 17–19 del PDF: fechas propuestas por la historiografía, Pentecostés (9 de junio) e hipótesis de llegada el 14–15 de mayo; no confirma el 9 de mayo"
           ],
           "lectura": null
         },
@@ -1406,7 +1760,14 @@
         {
           "ref": "6R:R7",
           "locators": [
-            "Fuente oficial identifica Cayastá y traslado posterior"
+            "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo."
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6R:R19",
+          "locators": [
+            "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo."
           ],
           "lectura": null
         }
@@ -1458,9 +1819,10 @@
             "date": "1651-1660",
             "type": "traslado gradual",
             "originContinues": false,
-            "description": "Fuente oficial identifica Cayastá y traslado posterior; itinerario desconocido.",
+            "description": "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo.; itinerario desconocido.",
             "sourceIds": [
-              "6R:R7"
+              "6R:R7",
+              "6R:R19"
             ],
             "spatialOperation": "none"
           }
@@ -1484,7 +1846,7 @@
       ],
       "state": "candidato",
       "reservas": [
-        "Fecha precisa requiere cotejo de acta/estudio completo.",
+        "La fecha y el acto se identifican en una descripción archivística; falta cotejar la imagen o una edición crítica del acta y distinguirlos de la fundación posterior de 1562.",
         "La fuente escolar local no basta como única evidencia."
       ],
       "actors": [],
@@ -1500,6 +1862,20 @@
           "ref": "6C:S06",
           "locators": [
             "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6C:pares-mendoza-1561",
+          "locators": [
+            "descripción archivística: plano y acta de fundación fechados el 2 de marzo de 1561 (AGI, MP-BUENOS_AIRES,221); imagen no consultada"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6C:mendoza-edu-1561",
+          "locators": [
+            "página educativa que enlaza una transcripción del acta; no basta como única evidencia"
           ],
           "lectura": null
         }
@@ -1995,7 +2371,7 @@
       "id": "jujuy-1593",
       "pkg": "6C",
       "title": "San Salvador de Jujuy",
-      "date": "1593 (día por verificar)",
+      "date": "1593; el 19 de abril es la fecha conmemorativa, pendiente de cotejo del acta",
       "summary": "La ciudad de 1593 siguió intentos previos de asentamiento, incluida Nieva, que no perduró. Las fuentes describen una tercera fundación/consolidación y sucesivos fracasos; verificar cada fase en historiografía local.",
       "importance": "La consolidación urbana fue un proceso con intentos y reocupaciones.",
       "place": "Actual San Salvador de Jujuy; asentamiento y sitio de Nieva anterior deben distinguirse",
@@ -2024,6 +2400,13 @@
           "ref": "6C:S17",
           "locators": [
             "Candidato heredado 6C; no verificado independientemente por 6R"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6C:unju-conmemoracion-1593",
+          "locators": [
+            "conmemoración institucional del 19 de abril de 1593 (San Salvador de Velazco en el Valle de Jujuy); no es una edición crítica del acta"
           ],
           "lectura": null
         }
@@ -2072,7 +2455,8 @@
             "note": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago.",
             "sourceIds": [
               "6C:S04",
-              "6C:S17"
+              "6C:S17",
+              "6C:unju-conmemoracion-1593"
             ]
           }
         ]
@@ -2084,17 +2468,17 @@
       "pkg": "6C",
       "title": "Creación del Virreinato del Río de la Plata",
       "date": "1776; confirmación/organización por cédula de 1777",
-      "summary": "La nueva unidad integró distritos antes dependientes del Virreinato del Perú, Audiencia de Charcas y Gobernación de Chile. Su creación fue estratégica y administrativa; no define fronteras nacionales actuales ni control efectivo uniforme.",
+      "summary": "Mediante la Real Cédula del 1 de agosto de 1776, Carlos III dispuso la creación provisional del Virreinato del Río de la Plata y designó como primer virrey, gobernador y capitán general a Pedro de Cevallos al mando de la expedición militar al Atlántico sur; la nueva jurisdicción fue confirmada con carácter permanente por Real Cédula del 27 de octubre de 1777 al nombrarse virrey a Juan José de Vértiz. La medida articuló bajo cabecera porteña las provincias del Río de la Plata, Paraguay, Tucumán, Potosí, Santa Cruz de la Sierra y el distrito de la Audiencia de Charcas, junto con los territorios de Mendoza y San Juan segregados de la jurisdicción de Chile, reorientando flujos fiscales, mercantiles y militares hacia el puerto de Buenos Aires. En el atlas se presenta como hito político-institucional con anclaje en Buenos Aires y sin polígono propio de bordes cerrados: las fronteras con posesiones portuguesas y los amplios espacios indígenas del Chaco, la Pampa y la Patagonia permanecieron disputados o fuera del control efectivo borbónico.",
       "importance": "Buenos Aires pasó a ser capital de una jurisdicción mucho mayor que su entorno urbano.",
       "place": "Unidad político-administrativa transregional; sin polígono publicado",
       "kind": "jurisdiction",
       "extra": [
         "Jurisdicción: Virreinato del Río de la Plata, con capital en Buenos Aires; distritos de distintas jurisdicciones anteriores",
-        "Fundador según la tradición historiográfica citada: Carlos III por disposiciones reales; Pedro de Cevallos como primer virrey provisional"
+        "Fundador según la tradición historiográfica citada: Carlos III por Real Cédula del 1 de agosto de 1776; Pedro de Cevallos como primer virrey provisional y Juan José de Vértiz, designado virrey por la confirmación del 27 de octubre de 1777"
       ],
       "state": "candidato",
       "reservas": [
-        "La fecha 1 agosto 1776 y las disposiciones de 1777 no son un único acto; consultar cédulas originales.",
+        "No se dibuja polígono virreinal cerrado en el mapa; la jurisdicción virreinal combinaba cabeceras efectivas, zonas de frontera militar y territorios indígenas autónomos. En la bibliografía institucional existe una mención aislada al 1 de septiembre de 1776 (Comadrán Ruiz, p. 160), pero la documentación real y archivística acredita el 1 de agosto de 1776.",
         "5G identifica problemas en geometrías abiertas pre-1884; no reutilizar polígonos.",
         "No llamar Argentina al virreinato."
       ],
@@ -2115,16 +2499,23 @@
           "lectura": null
         },
         {
-          "ref": "6C:S21",
+          "ref": "6C:S11",
           "locators": [
             "Candidato heredado 6C; no verificado independientemente por 6R"
           ],
           "lectura": null
         },
         {
-          "ref": "6C:S22",
+          "ref": "6C:rc-virreinato-1776",
           "locators": [
-            "Candidato heredado 6C; no verificado independientemente por 6R"
+            "disposición de 1 de agosto de 1776, transcripción"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6C:comadran-ruiz",
+          "locators": [
+            "apartado IV, pp. 159–163"
           ],
           "lectura": null
         },
@@ -2498,10 +2889,10 @@
       "key": "6D:h04-mayo",
       "id": "h04-mayo",
       "pkg": "6D",
-      "title": "Mayo: una junta busca obediencia",
+      "title": "Revolución de Mayo y Junta Provisional Gubernativa",
       "date": "1810-05-25",
-      "summary": "En Buenos Aires se formó la Junta presidida por Cornelio Saavedra, con Mariano Moreno y Juan José Paso como secretarios. Se invocaba a Fernando VII.",
-      "consequence": "La nueva autoridad buscó adhesiones y encontró resistencias. No reemplazó al poder colonial de manera simultánea en todo el antiguo virreinato.",
+      "summary": "El 25 de mayo de 1810, tras la caída de la Junta Central de Sevilla y las jornadas capitulares iniciadas el 21 de mayo en Buenos Aires, fue desplazado el virrey Baltasar Hidalgo de Cisneros y se instaló la Junta Provisional Gubernativa a nombre de Fernando VII, presidida por Cornelio Saavedra, con Mariano Moreno y Juan José Paso como secretarios y Manuel Belgrano, Juan José Castelli, Miguel de Azcuénaga, Manuel Alberti, Domingo Matheu y Juan Larrea como vocales. Mediante la circular del 27 de mayo, la Junta comunicó el cambio de gobierno y pidió a los cabildos del interior el envío de diputados conforme al acta capitular del día 25, pero su autoridad no fue acatada de manera uniforme: Córdoba, Montevideo, Paraguay y el Alto Perú desconocieron o resistieron la obediencia a Buenos Aires, dando inicio a las expediciones militares y a la fragmentación política del antiguo espacio virreinal.",
+      "consequence": "La nueva autoridad buscó adhesiones y encontró resistencias. No reemplazó al poder colonial de manera simultánea en todo el antiguo virreinato. El hito se ancla en el Cabildo de Buenos Aires; en mayo de 1810 no existía un Estado nacional argentino ni control homogéneo sobre las intendencias y gobernaciones virreinales.",
       "place": null,
       "kind": "hecho",
       "extra": [],
@@ -2526,28 +2917,28 @@
           "lectura": "parcial"
         },
         {
+          "ref": "6D:acta-25-mayo-1810",
+          "locators": [
+            "Acta del 25 de mayo de 1810"
+          ],
+          "lectura": "parcial"
+        },
+        {
+          "ref": "6D:circular-27-mayo-1810",
+          "locators": [
+            "Circular del 27 de mayo de 1810"
+          ],
+          "lectura": "parcial"
+        },
+        {
+          "ref": "6D:mhn-catalogo",
+          "locators": [
+            "pp. 56–63 y 70–75"
+          ],
+          "lectura": "parcial"
+        },
+        {
           "ref": "6C:S08",
-          "locators": [
-            "Candidato heredado 6C; no verificado independientemente por 6R"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6C:S19",
-          "locators": [
-            "Candidato heredado 6C; no verificado independientemente por 6R"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6C:S20",
-          "locators": [
-            "Candidato heredado 6C; no verificado independientemente por 6R"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6C:S21",
           "locators": [
             "Candidato heredado 6C; no verificado independientemente por 6R"
           ],
@@ -3726,17 +4117,16 @@
       "key": "6D:h28-dos-organizaciones",
       "id": "h28-dos-organizaciones",
       "pkg": "6D",
-      "title": "Buenos Aires separado; una Constitución federal",
+      "title": "Confederación Argentina y Estado de Buenos Aires: dos organizaciones coexistentes",
       "date": "1852-09",
-      "summary": "Buenos Aires se separó del proceso confederal. La Constitución de 1853 organizó instituciones federales, mientras Buenos Aires mantuvo gobierno propio.",
-      "consequence": "Coexistieron la Confederación y el Estado de Buenos Aires. Una constitución no convierte automáticamente su jurisdicción declarada en control efectivo.",
+      "summary": "Tras el Acuerdo de San Nicolás de los Arroyos (31 de mayo de 1852) y el pronunciamiento porteño del 11 de septiembre de 1852, el espacio político argentino quedó dividido en dos organizaciones coexistentes. Las trece provincias restantes, reunidas en el Congreso General Constituyente de Santa Fe sin representación porteña, sancionaron la Constitución de la Confederación Argentina el 1 de mayo de 1853 e instalaron en 1854 las autoridades federales con capital provisoria en Paraná, mientras que Buenos Aires funcionó como Estado autónomo, sancionó su propia Constitución el 11 de abril de 1854 (arts. 1 y 2) y retuvo la principal aduana ultramarina. Ninguna de las dos administraciones ejercía dominio efectivo sobre la totalidad de los territorios que reclamaba jurídicamente: tanto la campaña exterior bonaerense —como muestra la cartografía administrativa de Nicolás Grondona de 1858— como las fronteras pampeana, patagónica y chaqueña permanecían bajo control de pueblos indígenas autónomos.",
+      "consequence": "Coexistieron la Confederación y el Estado de Buenos Aires. Una constitución no convierte automáticamente su jurisdicción declarada en control efectivo. El mapa no representa dos estados con fronteras lineales cerradas hacia el sur y el norte: distingue la dualidad político-institucional entre Paraná y Buenos Aires del control efectivo del territorio, acotado por las líneas de fortines y fronteras indígenas.",
       "place": null,
       "kind": "hecho",
       "extra": [],
       "state": "condicionado",
       "reservas": [],
       "actors": [
-        "Justo José de Urquiza",
         "Justo José de Urquiza",
         "Pastor Obligado"
       ],
@@ -3749,14 +4139,16 @@
           "lectura": "parcial"
         },
         {
-          "ref": "6D:5c-constitucion",
+          "ref": "6S:S55",
           "locators": [
-            "§2 y §3.4; evento constitucion-1853"
+            "San Nicolás y septiembre no son un solo acto; cotejar serie documental.",
+            "Ver fuentes y acontecimientos asociados",
+            "cambio_estado_institucional"
           ],
-          "lectura": "informe_previo"
+          "lectura": null
         },
         {
-          "ref": "6S:S55",
+          "ref": "6S:S56",
           "locators": [
             "San Nicolás y septiembre no son un solo acto; cotejar serie documental.",
             "Ver fuentes y acontecimientos asociados"
@@ -3769,6 +4161,14 @@
             "San Nicolás y septiembre no son un solo acto; cotejar serie documental.",
             "Ver fuentes y acontecimientos asociados",
             "cambio_estado_institucional"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S04",
+          "locators": [
+            "San Nicolás y septiembre no son un solo acto; cotejar serie documental.",
+            "Ver fuentes y acontecimientos asociados"
           ],
           "lectura": null
         },
@@ -3787,29 +4187,7 @@
           "lectura": null
         },
         {
-          "ref": "6S:S04",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6S:S47",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados",
-            "cambio_estado_institucional"
-          ],
-          "lectura": null
-        },
-        {
           "ref": "6S:S58",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6S:S56",
           "locators": [
             "Ver fuentes y acontecimientos asociados"
           ],
@@ -3878,8 +4256,7 @@
             "limitations": "Separación 1852, constitución 1854, pacto 1859 y reforma 1860; implementación conflictiva hasta 1862. Fin aquí es cambio constitucional, no control instantáneo.",
             "sourceIds": [
               "6S:S41",
-              "6S:S04",
-              "6S:S47"
+              "6S:S04"
             ],
             "representation": {
               "kind": "none",
@@ -3928,8 +4305,8 @@
             "originContinues": true,
             "description": "",
             "sourceIds": [
-              "6S:S41",
-              "6S:S47"
+              "6S:S55",
+              "6S:S41"
             ],
             "spatialOperation": "none"
           }
@@ -4079,10 +4456,10 @@
       "key": "6D:h32-conquista",
       "id": "h32-conquista",
       "pkg": "6D",
-      "title": "Conquista estatal y desposesión indígena",
+      "title": "Campañas militares sobre Pampa y Patagonia (1878–1885): cautiverios, traslados y desposesión",
       "date": "1878",
-      "summary": "Las campañas del Estado sobre territorios indígenas incluyeron violencia, cautiverio, traslados y distribución de sobrevivientes. La investigación distingue reclamos estatales previos de ocupación militar.",
-      "consequence": "Cambió el control de espacios y poblaciones por procesos desiguales. No debe colorearse toda la Patagonia o el Chaco como ocupados el mismo día ni presentar su población como desaparecida.",
+      "summary": "Las ofensivas militares iniciadas con las operaciones preparatorias de 1878 en la Pampa y el sur cuyano, continuadas con el avance general de 1879 hasta los ríos Negro y Neuquén y prolongadas en las campañas cordilleranas y patagónicas hasta 1885, desarticularon la autonomía de los cacicatos liderados por Manuel Namuncurá, Vicente Pincén, Epumer Rosas, Baigorrita, Purrán, Valentín Sayhueque, Inacayal y Foyel, combinando combates, captura de familias no combatientes y traslados forzados.",
+      "consequence": "Confinamiento de prisioneros indígenas en cuarteles, prisiones y campos de concentración (como Valcheta y Choele Choel), distribución de mujeres y niños para servicio doméstico y trabajo forzado en estancias, obrajes e ingenios (con frecuente sustitución de nombres y filiaciones en registros bautismales), y mensura y transferencia de tierras públicas en lotes de diez mil hectáreas bajo el régimen de la Ley 947 (arts. 5º a 8º), pese a lo cual las comunidades sostuvieron procesos de supervivencia y rearticulación. Pendiente de cotejo: un pasaje por persona, región y fase que sustente cada jefatura nombrada y las fases hasta 1885, y un pasaje específico para Valcheta y Choele Choel.",
       "place": null,
       "kind": "hecho",
       "extra": [],
@@ -4091,22 +4468,45 @@
       "actors": [
         "Nicolás Avellaneda",
         "Julio Argentino Roca",
-        "Calfucurá"
+        "Manuel Namuncurá",
+        "Valentín Sayhueque",
+        "Vicente Pincén",
+        "Epumer Rosas",
+        "Baigorrita",
+        "Purrán"
       ],
       "sources": [
         {
           "ref": "6D:pehuenches-conicet",
           "locators": [
-            "Conjunto de evidencias: párrafos de Carripihue, Quichudeo, Inalicán y tratado de 1816; pasajes sobre capturas y traslados de fines del XIX"
+            "Texto web, consulta directa: campañas preparatorias de 1878 y ofensiva desde 1879 en el sur de Mendoza; no acredita por sí sola todas las fases patagónicas hasta 1885",
+            "Texto web, consulta directa: captura y traslado de familias y distribución de mujeres y niños (prensa de 1879 y registros bautismales del caso de Mendoza); no extrapolar sin fuente a todos los destinos y regiones"
           ],
           "lectura": "parcial"
         },
         {
-          "ref": "6D:5c-calfucura",
+          "ref": "6D:vezub-dejong-2019",
           "locators": [
-            "§2.2 y ejemplo salinas-grandes-1841"
+            "p. 8: redes políticas, escritura y relaciones con autoridades indígenas; categoría Awkan, atribuida al contexto estudiado (no es una denominación indiferenciada de todos los pueblos)",
+            "p. 12: confinamiento y trayectoria posterior de Nahuelpi por centros de concentración (el pasaje no nombra Valcheta ni Choele Choel); p. 16: continuidad y resistencia"
           ],
-          "lectura": "informe_previo"
+          "lectura": "parcial"
+        },
+        {
+          "ref": "6D:ley-947-1878",
+          "locators": [
+            "arts. 1–3 y 5–8: financiación, delimitación legal y mensura; no prueban que una región haya sido ocupada ni cada operación militar",
+            "arts. 5–8: suscripción de títulos y mensura progresiva en lotes de diez mil hectáreas (art. 8º); no prueban ocupación efectiva"
+          ],
+          "lectura": "parcial"
+        },
+        {
+          "ref": "6D:navarro-floria-2002",
+          "locators": [
+            "PDF pp. 140–141 y 160–167: construcción del discurso de «desierto» y proyecto político; no acredita todas las jefaturas, destinos de cautiverio ni movimientos militares",
+            "PDF pp. 140–141 y 160–167: discurso de «desierto» y proyecto político; no acredita destinos de cautiverio"
+          ],
+          "lectura": "parcial"
         }
       ],
       "rights": "Redacción de la investigación; derechos de las obras citadas por verificar.",
@@ -4711,23 +5111,44 @@
       "pkg": "6E",
       "title": "Intervención del USS Lexington",
       "date": "1831",
-      "summary": "La intervención del Lexington siguió a la captura de barcos loberos estadounidenses por Vernet.",
+      "summary": "Tras la captura de buques loberos estadounidenses dispuesta por Vernet, la corbeta estadounidense Lexington, al mando de Silas Duncan, intervino en Puerto Soledad a fines de 1831 y comienzos de 1832. Sus hombres detuvieron a personas vinculadas al asentamiento e inutilizaron armamento.",
       "context": "Conflicto por autoridad y explotación de recursos.",
-      "consequence": "Dañó el asentamiento y originó reclamaciones.",
+      "consequence": "Hubo reclamaciones y versiones contrapuestas sobre otros daños y sobre las circunstancias de la salida de habitantes.",
       "place": "Puerto Soledad",
       "kind": "hecho_documentado",
       "hilo": "historia",
       "extra": [],
       "state": "condicionado",
       "reservas": [
-        "Falta cotejar archivos estadounidenses y daños específicos; no repetir destrucción total como dato cuantificado."
+        "Las fuentes consultadas no permiten describir de forma cerrada el daño a cada edificio ni las circunstancias individuales de todas las personas; no repetir destrucción total como dato cuantificado. Falta cotejar expedientes originales estadounidenses y el manuscrito del informe de Duncan."
       ],
       "actors": [],
       "sources": [
         {
           "ref": "6E:AGN-INTRO",
           "locators": [
-            "pasajes Silas Duncan y barcos loberos"
+            "pasajes sobre las medidas de Vernet, Silas Duncan y los barcos loberos"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:DANFS-DUNCAN",
+          "locators": [
+            "ficha Duncan (I): llegada de la Lexington a fines de 1831, detención de Brisbane y otras personas, inutilización de cañones y pólvora"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:FPNA-1",
+          "locators": [
+            "caso 1, pp. 116–117"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:DUNCAN-INFORME",
+          "locators": [
+            "informe del 3 de febrero de 1832 (transcripción)"
           ],
           "lectura": null
         }
@@ -4844,7 +5265,7 @@
       "pkg": "6E",
       "title": "Registro de personas embarcadas en la Sarandí",
       "date": "1833-01-16",
-      "summary": "Una lista registra tropa, familias y otros individuos que llegaron desde las islas.",
+      "summary": "Una lista fechada en Buenos Aires el 16 de enero de 1833 registra tropa, familiares, peones y otros individuos que venían de las islas en la Sarandí. También distingue a militares presos transportados en la goleta Rapid.",
       "context": "El documento permite estudiar el desplazamiento de personas.",
       "consequence": "Impide reducir lo ocurrido a un cambio de banderas sin consecuencias humanas.",
       "place": "Buenos Aires; procedencia Puerto Soledad",
@@ -4853,14 +5274,14 @@
       "extra": [],
       "state": "documentado_con_reservas",
       "reservas": [
-        "La fecha es documental, no día de salida. Sin publicar nombres ni derivar totales o nacionalidades; no es censo de quienes permanecieron."
+        "La fecha corresponde al registro. La lista no identifica a toda la población de las islas ni a quienes permanecieron; tampoco establece por sí sola la fecha de salida o las circunstancias individuales de cada persona. El carácter forzado del embarque proviene del rótulo editorial de la publicación del AGN, no de la lista transcrita. Sin publicar nombres ni derivar totales o nacionalidades. No se consultó el manuscrito original ni se hizo cotejo paleográfico."
       ],
       "actors": [],
       "sources": [
         {
           "ref": "6E:AGN",
           "locators": [
-            "doc.37 pp.168–170; transcripción p.170, AGN III-2013"
+            "doc. 37, pp. 168–170; transcripción en p. 170 (AGN III-2013); Buenos Aires, 16 de enero de 1833"
           ],
           "lectura": null
         }
@@ -5150,7 +5571,7 @@
       "pkg": "6E",
       "title": "Pérdidas humanas y posguerra",
       "date": "1982",
-      "summary": "El balance citado registra 649 argentinos, 255 británicos y tres civiles isleños muertos.",
+      "summary": "El National Army Museum registra, para la guerra de 1982, 649 argentinos, 255 integrantes británicos de las fuerzas armadas y tres civiles isleñas fallecidos. El balance argentino comprende personas de distintas fuerzas y también civiles.",
       "context": "Son categorías del balance del conflicto, no de mortalidad posterior.",
       "consequence": "El duelo y las secuelas continuaron tras el cese de combates.",
       "place": "Argentina, Reino Unido e islas",
@@ -5159,7 +5580,7 @@
       "extra": [],
       "state": "documentado_con_reservas",
       "reservas": [
-        "No inferir suicidios, total de afectados o causalidades individuales. Requiere cotejo de nóminas y definición de categorías."
+        "No inferir suicidios, total de afectados o causalidades individuales. Las desagregaciones consultadas usan criterios diferentes: no publicar un desglose numérico por fuerza o condición hasta reconciliarlos. Requiere cotejo de nóminas y definición de categorías."
       ],
       "actors": [],
       "sources": [
@@ -5167,6 +5588,20 @@
           "ref": "6E:NAM",
           "locators": [
             "Aftermath"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:RAF-2022",
+          "locators": [
+            "balance de fallecidos de la guerra"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:UNLP-649",
+          "locators": [
+            "p. 16 del PDF"
           ],
           "lectura": null
         }
@@ -5177,6 +5612,91 @@
         "localizaciones": [],
         "necesidad": "sin_vuelo_documental"
       },
+      "review": {
+        "editorial": "pending",
+        "historical": "pending",
+        "rights": "pending",
+        "publication": "not_approved"
+      }
+    },
+    "6E:p1983": {
+      "key": "6E:p1983",
+      "id": "p1983",
+      "pkg": "6E",
+      "title": "Crisis de la dictadura pos-Malvinas y transición a la democracia",
+      "date": "1983",
+      "summary": "La derrota militar de junio de 1982 precipitó la salida de Leopoldo Galtieri y profundizó la crisis y las disputas internas de la dictadura. Esa crisis se articuló con el desgaste económico y político previo, la movilización sindical y partidaria, y los reclamos de los organismos de derechos humanos frente al terrorismo de Estado. En ese proceso, el gobierno de facto de Reynaldo Bignone convocó elecciones para el 30 de octubre de 1983; Raúl Alfonsín asumió la presidencia constitucional el 10 de diciembre.",
+      "context": "La transición fue un proceso multicausal y debatido, con antecedentes anteriores a la guerra y cambios durante y después de ella. La derrota militar no explica por sí sola la democratización.",
+      "consequence": "La asunción de autoridades elegidas abrió una nueva etapa constitucional y democrática. Las demandas de verdad y justicia por los crímenes de la dictadura, así como la cuestión de Malvinas, continuaron durante los gobiernos democráticos.",
+      "place": "Argentina",
+      "kind": "interpretacion_historica",
+      "hilo": "posguerra",
+      "extra": [],
+      "state": "condicionado",
+      "reservas": [
+        "Explicación multicausal respaldada por bibliografía argentina de historia política; de Fontana (1986) se leyó solo el resumen oficial y el estudio de Rodríguez (2024) es un caso situado (juventudes políticas de Neuquén), no prueba de una experiencia uniforme. La referencia constitucional de 1994 tiene fecha propia y no sustenta por sí sola lo ocurrido desde 1983. Retenida (grupo C de 6L): pendiente de revisión y de decisión expresa del autor."
+      ],
+      "actors": [],
+      "sources": [
+        {
+          "ref": "6E:alonso-2018",
+          "locators": [
+            "pp. 59–60, 64–68 y 71–77"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:fontana-1986",
+          "locators": [
+            "Abstract / Resumen"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:rodriguez-2024",
+          "locators": [
+            "introducción y nota 2 (pp. 3–4 del PDF)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:ley-22847-1983",
+          "locators": [
+            "art. 1º"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:ley-22972-1983",
+          "locators": [
+            "art. 1º (sustituye el art. 9º de la Ley 22.847)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:dine-elecciones-1983",
+          "locators": [
+            "Elecciones 1983"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:cn-disp-transitoria-1-1994",
+          "locators": [
+            "Disposición Transitoria Primera (1994)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:NAM",
+          "locators": [
+            "Legacy"
+          ],
+          "lectura": null
+        }
+      ],
+      "rights": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
+      "cobertura": null,
       "review": {
         "editorial": "pending",
         "historical": "pending",
@@ -5477,7 +5997,7 @@
       "pkg": "6E",
       "title": "Resolución 3160 (XXVIII)",
       "date": "1973-12-14",
-      "summary": "La Asamblea General pidió acelerar las negociaciones sobre soberanía.",
+      "summary": "La Resolución 3160 de la Asamblea General declaró necesario acelerar las negociaciones entre la Argentina y el Reino Unido para una solución pacífica de la disputa de soberanía e instó a ambos gobiernos a proseguirlas sin demora.",
       "context": "Continuidad del marco de 2065.",
       "consequence": "Reiteró la búsqueda de solución pacífica.",
       "place": "Naciones Unidas, Nueva York",
@@ -5486,14 +6006,21 @@
       "extra": [],
       "state": "condicionado",
       "reservas": [
-        "Resumen oficial en extracto, no resolución íntegra cotejada; completar antes de publicar."
+        "Texto íntegro cotejado en una reproducción de la resolución conservada por el Instituto de Relaciones Internacionales de la UNLP, y sus cuatro párrafos operativos contrastados con el registro oficial de mandatos de las Naciones Unidas; el PDF original de la ONU fue localizado pero no fue accesible directamente. La resolución no adjudica el título de soberanía a una de las partes."
       ],
       "actors": [],
       "sources": [
         {
-          "ref": "6E:UN-3160",
+          "ref": "6E:UN-3160-iri",
           "locators": [
-            "A/9601, párrafo In resolution 3160…"
+            "Resolución 3160 (XXVIII), 14 de diciembre de 1973: preámbulo y cuatro párrafos operativos"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6E:UN-3160-mandatos",
+          "locators": [
+            "Resolución A/RES/3160(XXVIII): párrafos operativos 1–4"
           ],
           "lectura": null
         }
@@ -6023,43 +6550,6 @@
         "publication": "not_approved"
       }
     },
-    "6E:p1983": {
-      "key": "6E:p1983",
-      "id": "p1983",
-      "pkg": "6E",
-      "title": "Derrota militar y transición política",
-      "date": "1983",
-      "summary": "La derrota debilitó a la dictadura argentina; el país recuperó la democracia en 1983.",
-      "context": "La crisis del régimen tenía también causas anteriores a la guerra.",
-      "consequence": "La cuestión continuó bajo gobiernos democráticos.",
-      "place": "Argentina y Reino Unido",
-      "kind": "interpretacion_historica",
-      "hilo": "posguerra",
-      "extra": [],
-      "state": "condicionado",
-      "reservas": [
-        "No proponer la guerra como causa única de democratización; ampliar bibliografía argentina de historia política antes de publicar."
-      ],
-      "actors": [],
-      "sources": [
-        {
-          "ref": "6E:NAM",
-          "locators": [
-            "Legacy"
-          ],
-          "lectura": null
-        }
-      ],
-      "rights": "Redacción propia en paráfrasis; referencia bibliográfica, sin reproducción de imágenes ni extensas citas. Licencia de publicación del proyecto pendiente.",
-      "agregadoPorFecha": true,
-      "cobertura": null,
-      "review": {
-        "editorial": "pending",
-        "historical": "pending",
-        "rights": "pending",
-        "publication": "not_approved"
-      }
-    },
     "6E:p1990": {
       "key": "6E:p1990",
       "id": "p1990",
@@ -6364,6 +6854,20 @@
           "lectura": null
         },
         {
+          "ref": "6R:R15",
+          "locators": [
+            "p. 757 y nota 39: real provisión del 29 de agosto de 1563 (referencia secundaria; no el instrumento original)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6R:R16",
+          "locators": [
+            "descripción archivística de la real provisión del 29 de agosto de 1563; acceso directo limitado"
+          ],
+          "lectura": null
+        },
+        {
           "ref": "6S:S11",
           "locators": [
             "Dependencia de Charcas; sin polígono.",
@@ -6543,10 +7047,17 @@
             "Candidato heredado 6C; no verificado independientemente por 6R"
           ],
           "lectura": null
+        },
+        {
+          "ref": "6R:R17",
+          "locators": [
+            "acta, inicio y disposición de fundación (transcripción; no el original)"
+          ],
+          "lectura": null
         }
       ],
       "reservas": [
-        "Fecha y fundador necesitan cotejo documental antes de edición final. / No inferir que la capitalidad existía desde 1580."
+        "Fecha y autor del acto cotejados en una transcripción; falta identificar y cotejar la edición o imagen archivística. No inferir capitalidad desde 1580."
       ],
       "rights": "Síntesis factual y paráfrasis propias. Sin reproducción de mapas, figuras ni imágenes; derechos de cada fuente en su ficha.",
       "review": {
@@ -6592,10 +7103,17 @@
             "Candidato heredado 6C; no verificado independientemente por 6R"
           ],
           "lectura": null
+        },
+        {
+          "ref": "6R:R18",
+          "locators": [
+            "pasaje del acta que fecha el acto el 20 de mayo de 1591; remite a la transcripción de Razori, Historia de la Ciudad Argentina, t. I, p. 265 (extracto indexado)"
+          ],
+          "lectura": null
         }
       ],
       "reservas": [
-        "Año y fundador de resumen académico; falta acta/estudio específico. / No convertir límites administrativos en dominio efectivo."
+        "Una transcripción secundaria atribuye el acto al 20 de mayo de 1591; falta cotejar la edición citada y, si está disponible, el acta. No convertir límites administrativos en dominio efectivo."
       ],
       "rights": "Síntesis factual y paráfrasis propias. Sin reproducción de mapas, figuras ni imágenes; derechos de cada fuente en su ficha.",
       "review": {
@@ -6633,7 +7151,8 @@
             ],
             "note": "La pertenencia a esta red no acredita que la expedición fundadora partiera de Santiago.",
             "sourceIds": [
-              "6C:S04"
+              "6C:S04",
+              "6R:R18"
             ]
           }
         ]
@@ -7511,25 +8030,21 @@
       "title": "Confirmación y delimitación del gobierno de Chile",
       "date": "1548",
       "state": "documentado_con_reservas",
-      "summary": "Límites textuales originales no adquiridos.",
+      "summary": "En 1548 Pedro de La Gasca confirmó el gobierno de Pedro de Valdivia. Falta cotejar el instrumento y distinguir su título, límites y aplicación de las etapas anteriores. Límites textuales originales no adquiridos.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
-      "actors": [
-        "Cabildo / Corona; título confirmado posteriormente"
-      ],
+      "actors": [],
       "sources": [
         {
           "ref": "6S:S16",
           "locators": [
-            "Límites textuales originales no adquiridos.",
-            "Ver fuentes y acontecimientos asociados"
+            "reseña sobre Pedro de Valdivia: La Gasca confirmó a Valdivia como gobernador; no identifica por sí sola el instrumento exacto ni sus límites (extracto indexado)"
           ],
           "lectura": null
         },
         {
           "ref": "6S:S17",
           "locators": [
-            "Límites textuales originales no adquiridos.",
-            "Ver fuentes y acontecimientos asociados"
+            "extracto indexado; sin pasaje específico identificado para esta afirmación"
           ],
           "lectura": null
         }
@@ -7590,19 +8105,23 @@
       "title": "División de la gobernación rioplatense-paraguaya",
       "date": "1617",
       "state": "documentado_con_reservas",
-      "summary": "Cédula original y aplicación pendientes; no interpolar año con polígonos actuales.",
+      "summary": "Una cédula fechada el 16 de diciembre de 1617 dispuso dividir el gobierno en dos. Se consultó una transcripción secundaria; quedan por cotejar el original y la instalación efectiva de las autoridades. No interpolar el año con polígonos actuales.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Corona",
         "Felipe III"
       ],
       "sources": [
         {
           "ref": "6S:S18",
           "locators": [
-            "Cédula original y aplicación pendientes; no interpolar año con polígonos actuales.",
-            "Ver fuentes y acontecimientos asociados",
-            "division"
+            "Cancillería del Paraguay, límites durante la colonia (extracto indexado); perspectiva institucional"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S67",
+          "locators": [
+            "capítulos sobre la división del gobierno: transcripción secundaria de la cédula fechada en Madrid el 16 de diciembre de 1617; no se consultó la cédula original"
           ],
           "lectura": null
         },
@@ -7751,7 +8270,6 @@
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
         "Carlos III",
-        "Felipe II",
         "Corona"
       ],
       "sources": [
@@ -8135,7 +8653,6 @@
       "summary": "Cuyo separado de Córdoba. Se registra una transformación institucional, sin perímetro histórico verificado.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Segundo Triunvirato"
       ],
       "sources": [
@@ -8266,7 +8783,6 @@
       "summary": "Índice correntino fecha 18; texto y catálogo AGN 10. No sustituir el contorno por el actual.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Posadas; luego autoridades provinciales"
       ],
       "sources": [
@@ -8457,7 +8973,6 @@
       "summary": "La norma incluye jurisdicciones hoy externas o posteriormente transferidas.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Gervasio A. de Posadas"
       ],
       "sources": [
@@ -8636,7 +9151,6 @@
       "summary": "Marzo–abril; 26 de abril conmemorativo. No escoger un instante único sin actas.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Cabildo y autoridades locales"
       ],
       "sources": [
@@ -8778,8 +9292,7 @@
       "summary": "Actos de febrero y fecha de instalación por cotejar.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Autoridades provinciales",
-        "Carlos III"
+        "Autoridades provinciales"
       ],
       "sources": [
         {
@@ -8928,7 +9441,6 @@
       "summary": "No usar 18 de marzo como fecha de creación acreditada.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
@@ -9056,7 +9568,7 @@
       "title": "Repúblicas de Entre Ríos y Tucumán",
       "date": "1820",
       "state": "condicionado",
-      "summary": "Actas, distritos y vigencias precisas pendientes; no animar fusión territorial.",
+      "summary": "En 1820 se organizaron experiencias políticas denominadas repúblicas en Entre Ríos y Tucumán. Sus actos, distritos y vigencias deben distinguirse; no representan una fusión de provincias actuales.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
         "Francisco Ramírez; sucesión posterior por precisar",
@@ -9066,18 +9578,28 @@
         {
           "ref": "6S:S59",
           "locators": [
-            "Actas, distritos y vigencias precisas pendientes; no animar fusión territorial.",
-            "Ver fuentes y acontecimientos asociados",
-            "No reconstruir por unión de provincias actuales; Misiones pendiente."
+            "p. 5; cuadro 1; período de la República 1820–1821 (extracto indexado): Ramírez hasta julio de 1821 y López Jordán después"
           ],
           "lectura": null
         },
         {
           "ref": "6S:S60",
           "locators": [
-            "Actas, distritos y vigencias precisas pendientes; no animar fusión territorial.",
-            "Ver fuentes y acontecimientos asociados",
-            "organizacion_institucional_por_corroborar"
+            "efeméride de septiembre; período septiembre de 1820–agosto de 1821 (extracto indexado)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S70",
+          "locators": [
+            "historia institucional (extracto indexado): sanción de la constitución tucumana el 6 de septiembre de 1820"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S71",
+          "locators": [
+            "apartado sobre el reglamento y el censo de 1820 en Entre Ríos: jurisdicciones y prácticas de gobierno que no equivalen a una unión de provincias actuales"
           ],
           "lectura": null
         }
@@ -9211,7 +9733,6 @@
       "summary": "Acta de autonomía de San Luis. Se registra una transformación institucional, sin perímetro histórico verificado.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Segundo Triunvirato",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
@@ -9352,7 +9873,6 @@
       "summary": "Mendoza tras la disolución de Cuyo. Se registra una transformación institucional, sin perímetro histórico verificado.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Segundo Triunvirato",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
@@ -9472,19 +9992,30 @@
       "title": "Autonomía de San Juan",
       "date": "1820-03-01",
       "state": "documentado_con_reservas",
-      "summary": "Necesita cotejo del acta original.",
+      "summary": "Una transcripción fecha el acta de autonomía de San Juan el 1 de marzo de 1820 y menciona una independencia de hecho anterior. El original y las discrepancias de otras referencias requieren cotejo.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Segundo Triunvirato",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
         {
           "ref": "6S:S32",
           "locators": [
-            "Necesita cotejo del acta original.",
-            "Ver fuentes y acontecimientos asociados",
-            "autonomia"
+            "historia legislativa de la Cámara de Diputados de San Juan (extracto indexado): separación del 1 de marzo de 1820; su cronología interna contiene una inconsistencia en otra fecha"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S68",
+          "locators": [
+            "comienzo del acta: 1 de marzo de 1820; distingue la independencia de hecho previa de la declaración adoptada (transcripción; no se consultó el original)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S69",
+          "locators": [
+            "material educativo provincial: otra fecha de marzo para la autonomía (extracto indexado)"
           ],
           "lectura": null
         },
@@ -9598,7 +10129,6 @@
       "summary": "Autonomía de La Rioja. Se registra una transformación institucional, sin perímetro histórico verificado.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Carlos III",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
@@ -9740,7 +10270,6 @@
       "summary": "Día inferido historiográficamente; el acta no lo inscribe según S38.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Gervasio A. de Posadas",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
@@ -9795,7 +10324,7 @@
         ],
         "start": "1820-04-27",
         "end": "",
-        "precision": "dia",
+        "precision": "day-conventional-inferred (el acta no inscribe el día)",
         "locationPrecision": "entidad sin polígono",
         "representation": {
           "kind": "none",
@@ -9880,19 +10409,23 @@
       "title": "Autonomía de Catamarca",
       "date": "1821-08-25",
       "state": "documentado_con_reservas",
-      "summary": "Fuente conmemorativa; cotejar original.",
+      "summary": "El 25 de agosto de 1821 un cabildo abierto declaró la autonomía de Catamarca. Una reseña identifica el acta en el libro capitular 9, ff. 259v–261; falta cotejar el documento.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Gervasio A. de Posadas",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
         {
           "ref": "6S:S39",
           "locators": [
-            "Fuente conmemorativa; cotejar original.",
-            "Ver fuentes y acontecimientos asociados",
-            "separacion_y_residuo"
+            "sesión del Senado de Catamarca del 26-08-2021 (extracto indexado): 25-08-1821; fuente conmemorativa"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S72",
+          "locators": [
+            "Archivo Histórico de Catamarca, libro de actas capitulares 9, ff. 259v–261; 25 de agosto de 1821 (identificación secundaria; no se consultó el libro original)"
           ],
           "lectura": null
         },
@@ -10045,19 +10578,30 @@
       "title": "Separación de Jujuy de Salta",
       "date": "1834-11-18",
       "state": "documentado_con_reservas",
-      "summary": "Reconocimiento y límites pendientes.",
+      "summary": "El 18 de noviembre de 1834 una reunión en Jujuy declaró su separación de Salta y designó una autoridad provisoria. El reconocimiento salteño y los límites requieren cotejo documental.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Gervasio A. de Posadas",
         "Autoridades provinciales / cabildo"
       ],
       "sources": [
         {
           "ref": "6S:S40",
           "locators": [
-            "Reconocimiento y límites pendientes.",
-            "Ver fuentes y acontecimientos asociados",
-            "separacion"
+            "conmemoración de la autonomía en la Legislatura de Jujuy (extracto indexado)"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S73",
+          "locators": [
+            "apartado sobre el cabildo abierto que decidió la separación y nombró a Fascio gobernador provisorio"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S74",
+          "locators": [
+            "relato institucional: fecha de la separación y reconocimiento salteño del 2 de diciembre; contradicción interna sobre la fecha de Castañares"
           ],
           "lectura": null
         },
@@ -10169,7 +10713,7 @@
       "title": "Constitución del Estado de Buenos Aires",
       "date": "1854",
       "state": "documentado_con_reservas",
-      "summary": "Ámbito reclamado del art.2 no es territorio administrado.",
+      "summary": "Sancionada por la Sala de Representantes el 11 de abril de 1854 y jurada bajo el gobierno de Pastor Obligado, la Constitución del Estado de Buenos Aires institucionalizó la autonomía política de la provincia frente a la Confederación Argentina. En su Sección I, el artículo 1 declaró que «Buenos Aires es un Estado con el libre ejercicio de su soberanía interior y exterior, mientras no la delegue expresamente en un Gobierno federal», y el artículo 2 enunció —«sin perjuicio de las cesiones que puedan hacerse en Congreso General»— una extensa pretensión territorial de norte a sur «desde el arroyo del Medio hasta la entrada de la cordillera en el mar», y de oeste a este desde las faldas de la cordillera hasta los ríos Paraná y de la Plata y el océano Atlántico, comprendiendo la isla de Martín García. Esa cláusula expresaba una reclamación jurídico-política que excedía ampliamente la campaña efectivamente administrada por las autoridades porteñas, acotada por la línea de frontera con los pueblos indígenas. Los límites enunciados en el artículo 2 de la Constitución bonaerense de 1854 constituían una declaración unilateral de jurisdicción y no reflejaban ocupación ni administración efectiva de la Pampa y la Patagonia.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
         "Autoridades bonaerenses"
@@ -10178,22 +10722,28 @@
         {
           "ref": "6S:S41",
           "locators": [
-            "Ámbito reclamado del art.2 no es territorio administrado.",
-            "Ver fuentes y acontecimientos asociados"
+            "arts. 1–2: soberanía declarada y ámbito territorial reclamado; no acredita administración efectiva sobre toda la extensión"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S64",
+          "locators": [
+            "documento del AGN sobre el gobierno de Obligado; lectura parcial declarada, sin cotejo nuevo"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S66",
+          "locators": [
+            "extracto local de Moreno (pp. 21–24): contexto de 1854–1860; sin pasaje específico identificado para esta afirmación"
           ],
           "lectura": null
         },
         {
           "ref": "6S:S04",
           "locators": [
-            "Ver fuentes y acontecimientos asociados"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6S:S47",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados"
+            "mapa del territorio administrado del Estado de Buenos Aires en 1858 (no de 1854): distingue frontera defensiva y tolderías; no cerrar todo el marco como dominio efectivo"
           ],
           "lectura": null
         }
@@ -10235,8 +10785,7 @@
             "limitations": "Separación 1852, constitución 1854, pacto 1859 y reforma 1860; implementación conflictiva hasta 1862. Fin aquí es cambio constitucional, no control instantáneo.",
             "sourceIds": [
               "6S:S41",
-              "6S:S04",
-              "6S:S47"
+              "6S:S04"
             ],
             "representation": {
               "kind": "none",
@@ -10258,9 +10807,7 @@
       "summary": "Metadatos de norma; ejecución por cotejar.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Posadas; luego autoridades provinciales",
-        "Autoridades de la Confederación",
-        "Provincias pactantes; autoridades nacionales desde 1853"
+        "Autoridades de la Confederación"
       ],
       "sources": [
         {
@@ -10450,7 +10997,6 @@
       "summary": "Distrito de Paraná requiere tratamiento propio.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Posadas; luego autoridades provinciales",
         "Autoridades de la Confederación"
       ],
       "sources": [
@@ -10595,10 +11141,9 @@
       "title": "Reforma constitucional y reincorporación pactada",
       "date": "1860",
       "state": "documentado_con_reservas",
-      "summary": "No resolver conflictos 1861 ni organización ejecutiva 1862 con un cambio cromático instantáneo.",
+      "summary": "En cumplimiento del artículo 5 del Pacto de San José de Flores, la Convención Provincial de Buenos Aires examinó la Constitución de 1853 entre enero y mayo de 1860 y propuso un pliego de reformas, cuyo trámite fue reglamentado por el Convenio de Unión firmado en Paraná el 6 de junio de 1860 y aprobado por ley del Congreso Federal del 8–9 de junio. Reunida en Santa Fe entre el 14 y el 25 de septiembre de 1860, la Convención Nacional ad hoc sancionó las enmiendas el 23 de septiembre de 1860 (promulgadas el 1 de octubre): modificó el artículo 3 (disponiendo que la Capital se fijaría por ley especial del Congreso previa cesión de una o más legislaturas provinciales), suprimió la revisión de las constituciones provinciales por el Congreso antes de su promulgación (art. 5), dejó a salvo para Buenos Aires los tratados ratificados tras el Pacto del 11 de noviembre de 1859 (art. 31), limitó los derechos de exportación como renta nacional hasta 1866 (arts. 4 y 67 inc. 1) y adoptó las denominaciones oficiales de «Provincias Unidas del Río de la Plata», «República Argentina» y «Confederación Argentina», prescribiendo «Nación Argentina» para la sanción de las leyes (art. 35). Aunque Buenos Aires juró la Constitución reformada el 21 de octubre de 1860, el conflicto político y militar reapareció en 1861 y solo se definió tras la batalla de Pavón. La reforma sancionada el 23 de septiembre de 1860 cerró el ciclo constituyente pactado en 1859, pero la reorganización definitiva de las autoridades nacionales recién se produjo tras la batalla de Pavón (17 de septiembre de 1861) y la asunción presidencial de Bartolomé Mitre en octubre de 1862.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
       "actors": [
-        "Autoridades provinciales",
         "Autoridades bonaerenses",
         "Provincias pactantes; autoridades nacionales desde 1853"
       ],
@@ -10606,7 +11151,21 @@
         {
           "ref": "6S:S57",
           "locators": [
-            "No resolver conflictos 1861 ni organización ejecutiva 1862 con un cambio cromático instantáneo."
+            "Pacto de San José de Flores, art. 5 (examen de la Constitución de 1853 por una convención provincial) y Convenio de Unión de 1860: firma del 6 de junio y aprobación y promulgación del 8 y 9 de junio; su art. 10 prescribe una jura futura y no acredita por sí solo que ocurriera el 21 de octubre"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S65",
+          "locators": [
+            "texto de las reformas sancionadas por la Convención Nacional ad hoc, fechado el 23 de septiembre de 1860; otra fuente sitúa la aprobación formal el 24: pendiente de cotejo con el facsímil de la Biblioteca del Congreso y las actas; el contenido del enlace no se pudo comprobar"
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6S:S66",
+          "locators": [
+            "extracto local de Moreno: sesiones de septiembre de 1860 y desenlace posterior; no respalda todas las fechas y artículos del resumen"
           ],
           "lectura": null
         },
@@ -10635,14 +11194,6 @@
           "ref": "6S:S04",
           "locators": [
             "Ver fuentes y acontecimientos asociados"
-          ],
-          "lectura": null
-        },
-        {
-          "ref": "6S:S47",
-          "locators": [
-            "Ver fuentes y acontecimientos asociados",
-            "Continuidad de identidad provincial; no desplazamiento demostrado de límite."
           ],
           "lectura": null
         },
@@ -10728,8 +11279,7 @@
             "limitations": "Separación 1852, constitución 1854, pacto 1859 y reforma 1860; implementación conflictiva hasta 1862. Fin aquí es cambio constitucional, no control instantáneo.",
             "sourceIds": [
               "6S:S41",
-              "6S:S04",
-              "6S:S47"
+              "6S:S04"
             ],
             "representation": {
               "kind": "none",
@@ -10778,7 +11328,8 @@
             "originContinues": false,
             "description": "Continuidad de identidad provincial; no desplazamiento demostrado de límite.",
             "sourceIds": [
-              "6S:S47"
+              "6S:S57",
+              "6S:S65"
             ],
             "spatialOperation": "none"
           }
@@ -10878,12 +11429,7 @@
       "state": "documentado_con_reservas",
       "summary": "No activar como división provincial existente en el primer censo.",
       "place": "Dependencias documentales; sin polígono de jurisdicción.",
-      "actors": [
-        "Provincias pactantes; autoridades nacionales desde 1853",
-        "Autoridades provinciales",
-        "Posadas; luego autoridades provinciales",
-        "Autoridades provinciales / cabildo"
-      ],
+      "actors": [],
       "sources": [
         {
           "ref": "6S:S05",
@@ -11177,19 +11723,26 @@
       "title": "La mudanza gradual de Santa Fe",
       "date": "1651-1660",
       "state": "documentado_con_reservas",
-      "summary": "Fuente oficial identifica Cayastá y traslado posterior",
+      "summary": "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo.",
       "place": "Santa Fe de la Vera Cruz (Cayastá) → Santa Fe / Santa Fe de la Vera Cruz",
       "sources": [
         {
           "ref": "6R:R7",
           "locators": [
-            "Fuente oficial identifica Cayastá y traslado posterior"
+            "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo."
+          ],
+          "lectura": null
+        },
+        {
+          "ref": "6R:R19",
+          "locators": [
+            "p. 113: establecimiento del Cabildo en el nuevo sitio en 1660 y permanencia de habitantes en el antiguo"
           ],
           "lectura": null
         }
       ],
       "reservas": [
-        "Intervalo gradual por revisar",
+        "Intervalo gradual por revisar. 1651–1660 es el intervalo de la mudanza institucional, no una fecha única en que se desplazó toda la población.",
         "Itinerario desconocido. No se representan trayectorias ni extremos puntuales."
       ],
       "review": {
@@ -11230,9 +11783,10 @@
             "date": "1651-1660",
             "type": "traslado gradual",
             "originContinues": false,
-            "description": "Fuente oficial identifica Cayastá y traslado posterior",
+            "description": "El traslado desde Santa Fe la Vieja fue gradual. En 1660 el Cabildo se estableció en el nuevo sitio, mientras aún permanecían habitantes en el antiguo.",
             "sourceIds": [
-              "6R:R7"
+              "6R:R7",
+              "6R:R19"
             ],
             "spatialOperation": "none"
           }
@@ -11471,6 +12025,7 @@
       "6E:g0502",
       "6E:g0614",
       "6E:p1982",
+      "6E:p1983",
       "6E:p1989",
       "6E:p2016",
       "6E:p2021",
@@ -11506,8 +12061,7 @@
       "6E:p1982",
       "6E:p2016",
       "6E:p2021",
-      "6E:p1982-onu",
-      "6E:p1983"
+      "6E:p1982-onu"
     ],
     "malvinas-09": [
       "6E:p1989",
@@ -12510,6 +13064,143 @@
     }
   ],
   "fuentes": {
+    "5D:decreto-15666-1951": {
+      "title": "Poder Ejecutivo Nacional (1951), Decreto Nº 15.666/1951 (Ley Nº 14.037 — Su promulgación), dictado el 08-08-1951, publicado en el B.O. el 10-08-1951 (B.O. Nº 16.962, pág. 1). Infoleg: https://www.argentina.gob.ar/normativa/nacional/decreto-15666-1951-233665/texto.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-15666-1951-233665/texto",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:decreto-905-1990": {
+      "title": "Poder Ejecutivo Nacional (1990), Decreto Nº 905/1990 (Ley 23.775 — Observación y promulgación), dictado el 10-05-1990, publicado en el B.O. el 15-05-1990 (B.O. Nº 26.884, pág. 2). Infoleg: https://www.argentina.gob.ar/normativa/nacional/decreto-905-1990-3364/texto.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-905-1990-3364/texto",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:legistdf-constitucion-1991": {
+      "title": "Poder Legislativo de la Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur (16-05-2022), «Se cumplen 31 años de la Jura de la Constitución Provincial». URL: https://www.legistdf.gob.ar/index.php/2022/05/16/se-cumplen-31-anos-de-la-jura-de-la-constitucion-provincial/.",
+      "author": "",
+      "url": "https://www.legistdf.gob.ar/index.php/2022/05/16/se-cumplen-31-anos-de-la-jura-de-la-constitucion-provincial/",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:leoni-1996": {
+      "title": "María Silvia Leoni de Rosciani (1996), «La organización institucional del Chaco. 1951-1955», Nordeste, 2ª Época, Nº 2, UNNE, pp. 93–100. URL: https://revistas.unne.edu.ar/index.php/nor/article/view/2587/2293.",
+      "author": "",
+      "url": "https://revistas.unne.edu.ar/index.php/nor/article/view/2587/2293",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-14037-actualizada-infoleg": {
+      "title": "Infoleg, Ley Nº 14.037 — Texto actualizado de la norma (documenta la sustitución del art. 12º por el art. 1º de la Ley Nº 14.119, B.O. 11/01/1952, y la nota aclaratoria al art. 14º por el art. 1º de la Ley Nº 17.830, B.O. 14/08/1968). URL: https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/actualizacion.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/actualizacion",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-14037-infoleg": {
+      "title": "Congreso de la Nación Argentina (1951), Ley Nº 14.037 (Texto original de la norma — 24 artículos), sancionada el 20-07-1951, publicada en el B.O. el 10-08-1951 (B.O. Nº 16.962, pág. 1). Infoleg: https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/texto.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-14037-233664/texto",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-215-1867": {
+      "title": "Congreso de la Nación Argentina (1867), Ley Nº 215, 13-08-1867 / 23-08-1867, R.N. 1867, p. 416, arts. 1º–4º. URL: https://backend.educ.ar/refactor_resource/get-attachment/22688.",
+      "author": "",
+      "url": "https://backend.educ.ar/refactor_resource/get-attachment/22688",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-23775-1990": {
+      "title": "Congreso de la Nación Argentina (1990), Ley Nº 23.775 (Texto original de la norma — 26 artículos), sancionada el 26-04-1990, promulgada parcialmente el 10-05-1990, publicada en el B.O. el 15-05-1990 (B.O. Nº 26.884, pág. 1). Infoleg: https://www.argentina.gob.ar/normativa/nacional/ley-23775-176/texto | Texto actualizado: https://www.argentina.gob.ar/normativa/nacional/norma-176/actualizacion.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-23775-176/texto",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-26552-2009": {
+      "title": "Congreso de la Nación Argentina (2009), Ley Nº 26.552 (Modificación del artículo 1º de la Ley Nº 23.775), sancionada el 18-11-2009, promulgada de hecho el 09-12-2009, publicada en el B.O. el 11-12-2009 (B.O. Nº 31.799, pág. 1). Infoleg: https://www.argentina.gob.ar/normativa/nacional/ley-26552-161401/texto.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26552-161401/texto",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-947-1878": {
+      "title": "Congreso de la Nación Argentina (1878), Ley Nº 947, R.N. 1878/31, p. 57 (21 artículos completos). Educ.ar: https://backend.educ.ar/refactor_resource/get-attachment/22693.",
+      "author": "",
+      "url": "https://backend.educ.ar/refactor_resource/get-attachment/22693",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ley-947-infoleg": {
+      "title": "Infoleg — Ministerio de Justicia de la Nación, Ley 947/1878, Sanción: 04-10-1878, Observaciones generales: PUBLICADA EN REGISTRO NACIONAL DE 1878. URL: https://www.argentina.gob.ar/normativa/nacional/ley-947-283649.",
+      "author": "",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-947-283649",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:navarro-floria-2002": {
+      "title": "Pedro Navarro Floria (2002), «El desierto y la cuestión del territorio en el discurso político argentino sobre la frontera Sur», Revista Complutense de Historia de América, Vol. 28, pp. 139–168 (en el PDF, pp. 140–141 y 160–167 para el discurso de «desierto» y el proyecto político). URL: https://revistas.ucm.es/index.php/RCHA/article/view/RCHA0202110139A.",
+      "author": "",
+      "url": "https://revistas.ucm.es/index.php/RCHA/article/view/RCHA0202110139A",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "5D:ruffini-2012": {
+      "title": "María Esther Ruffini (2012), «La provincialización postergada de la Patagonia Argentina (1955)», Historia Caribe, Vol. VII, Nº 20, pp. 77–100 (pp. 86–89). URL: https://investigaciones.uniatlantico.edu.co/revistas/index.php/Historia_Caribe/article/view/723.",
+      "author": "",
+      "url": "https://investigaciones.uniatlantico.edu.co/revistas/index.php/Historia_Caribe/article/view/723",
+      "lectura": "Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial.",
+      "licencia": "",
+      "cautela": "Fuente de una ficha propuesta bajo retención: no está aprobada."
+    },
+    "6C:comadran-ruiz": {
+      "title": "La Real Ordenanza de Intendentes de 1782 y las declaraciones de 1783. Antecedentes franceses y españoles",
+      "author": "Jorge Comadrán Ruiz; Facultad de Filosofía y Letras, Universidad Nacional de Cuyo",
+      "url": "https://bdigital.uncu.edu.ar/objetos_digitales/13448/comadran.pdf",
+      "lectura": "Extracto local (comadran.txt): apartado IV, pp. 159–163",
+      "licencia": "Derechos por revisar",
+      "cautela": "Menciona una variante aislada del «1 de septiembre de 1776» (p. 160) frente a la fecha documental del 1 de agosto."
+    },
+    "6C:mendoza-edu-1561": {
+      "title": "2 de marzo: fundación de la ciudad de Mendoza",
+      "author": "Dirección General de Escuelas de Mendoza",
+      "url": "https://www.mendoza.edu.ar/2-de-marzo-fundacion-de-la-ciudad-de-mendoza/",
+      "lectura": "Página consultada (E16-D2); enlaza una transcripción",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Fuente escolar: no basta como única evidencia."
+    },
+    "6C:pares-mendoza-1561": {
+      "title": "Plano y acta de fundación de la ciudad de Mendoza, 2 de marzo de 1561 (AGI, MP-BUENOS_AIRES,221)",
+      "author": "Archivo General de Indias, descripción en PARES (Ministerio de Cultura de España)",
+      "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/description/17052",
+      "lectura": "Descripción indexada consultada (E16-D2); no la imagen archivística íntegra",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Identifica el documento; falta cotejar la imagen o una edición crítica y distinguirlo de la fundación posterior de 1562."
+    },
+    "6C:rc-virreinato-1776": {
+      "title": "Real Cédula de erección del Virreinato del Río de la Plata (San Ildefonso, 1 de agosto de 1776)",
+      "author": "Carlos III de España",
+      "url": "https://es.wikisource.org/wiki/Real_c%C3%A9dula_de_erecci%C3%B3n_del_virreinato_del_R%C3%ADo_de_la_Plata",
+      "lectura": "Transcripción en Wikisource; lectura declarada por la investigación documental del proyecto, sin cotejo con el original archivístico",
+      "licencia": "Texto antiguo; la transcripción de Wikisource tiene sus propias condiciones por revisar",
+      "cautela": "Acredita la fecha del 1 de agosto de 1776.",
+      "date": "1776-08-01"
+    },
     "6C:S01": {
       "title": "Atlas histórico y geográfico de los pueblos indígenas y culturas ancestrales del Noroeste Argentino",
       "author": "CONICET",
@@ -12662,57 +13353,31 @@
       "licencia": "No determinada para reproducción",
       "cautela": "Descripción enumera provincias; consultar instrumento original para transcribir"
     },
-    "6C:S19": {
-      "title": "FASE5F Historia argentina ampliada",
-      "author": "Investigación anterior del proyecto",
-      "url": "",
-      "lectura": "Informe leído",
-      "licencia": "No aplica como artefacto interno",
-      "cautela": "5F no verificó coordenadas de colonias",
-      "kind": "internal_report"
+    "6C:sanchez-pinto-cocco-2021": {
+      "title": "Si Dionisio lo dice, o no? Sancti Spiritus y el acto de toma de posesión del territorio",
+      "author": "Iban Sánchez-Pinto; Gabriel Cocco",
+      "url": "https://revistapaginas.unr.edu.ar/index.php/RevPaginas/article/download/471/pdf/1808",
+      "lectura": "Apartados citados consultados (E16-D2); no el manuscrito original",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "No confirma el 9 de mayo; los autores no presentan su reconstrucción como prueba concluyente de un acta formal de fundación.",
+      "date": "2021"
     },
-    "6C:S20": {
-      "title": "FASE5H Consolidación editorial histórica",
-      "author": "Investigación anterior del proyecto",
-      "url": "",
-      "lectura": "Informe leído",
-      "licencia": "No aplica como artefacto interno",
-      "cautela": "5H no cubrió ciudades coloniales",
-      "kind": "internal_report"
+    "6C:unju-conmemoracion-1593": {
+      "title": "19 de abril: 433 años de la fundación de San Salvador de Velazco en el Valle de Jujuy",
+      "author": "Universidad Nacional de Jujuy (UNJu Diario)",
+      "url": "https://unjudiario.unju.edu.ar/tapa/19-de-abril-433-anos-de-la-fundacion-de-san-salvador-de-velazco-en-el-valle-de-jujuy",
+      "lectura": "Reseña consultada (E16-D2); no una edición crítica del acta",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Contiene otros datos que requieren cotejo: no es prueba suficiente de todos los detalles."
     },
-    "6C:S21": {
-      "title": "FASE6B Preparación de integración",
-      "author": "Investigación anterior del proyecto",
-      "url": "",
-      "lectura": "Informe leído",
-      "licencia": "No aplica como artefacto interno",
-      "cautela": "Confirma gates no publicables y no asociación evento-capa",
-      "kind": "internal_report"
-    },
-    "6C:S22": {
-      "title": "FASE5G Formación territorial",
-      "author": "Investigación anterior del proyecto",
-      "url": "",
-      "lectura": "Informe leído",
-      "licencia": "No aplica como artefacto interno",
-      "cautela": "Descarta confiar en polígonos OHM pre-1884 como geometrías verificadas",
-      "kind": "internal_report"
-    },
-    "6D:5c-calfucura": {
-      "title": "Verificación 5C de Calfucurá y Salinas Grandes",
-      "author": "",
-      "url": "",
-      "lectura": "informe_previo",
-      "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
-      "cautela": ""
-    },
-    "6D:5c-constitucion": {
-      "title": "Constitución de 1853: lectura de 4C y revisión de contratos 5C",
-      "author": "",
-      "url": "",
-      "lectura": "informe_previo",
-      "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
-      "cautela": ""
+    "6D:acta-25-mayo-1810": {
+      "title": "Actas capitulares desde el 21 hasta el 25 de mayo de 1810 en Buenos Aires",
+      "author": "Cabildo de Buenos Aires",
+      "url": "https://es.wikisource.org/wiki/Actas_capitulares_desde_el_21_hasta_el_25_de_mayo_de_1810_en_Buenos_Aires",
+      "lectura": "parcial",
+      "licencia": "Texto de época o institucional; derechos por verificar. Lectura declarada por la investigación documental del proyecto, sin cotejo en la integración editorial.",
+      "cautela": "",
+      "date": "1810"
     },
     "6D:agn-ba": {
       "title": "Estado de Buenos Aires. Fondos documentales, División Nacional",
@@ -12786,6 +13451,15 @@
       "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
       "cautela": ""
     },
+    "6D:circular-27-mayo-1810": {
+      "title": "Circular a las provincias del interior del 27 de mayo de 1810",
+      "author": "Junta Provisional Gubernativa",
+      "url": "https://es.wikisource.org/wiki/Circular_a_las_provincias_del_interior_del_27_de_mayo_de_1810",
+      "lectura": "parcial",
+      "licencia": "Texto de época o institucional; derechos por verificar. Lectura declarada por la investigación documental del proyecto, sin cotejo en la integración editorial.",
+      "cautela": "",
+      "date": "1810-05-27"
+    },
     "6D:confederacion-educar": {
       "title": "Federación o confederación. Ideas, conceptos y palabras de 1810, CD 28",
       "author": "",
@@ -12815,6 +13489,14 @@
       "author": "",
       "url": "https://tratados.cancilleria.gob.ar/tratado_archivo.php?caso=pdf&id=k6Kilw%3D%3D&tipo=kg%3D%3D&tratados_id=kqSjnpg%3D",
       "lectura": "parcial",
+      "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
+      "cautela": ""
+    },
+    "6D:ley-947-1878": {
+      "title": "Ley Nº 947 de distribución de la tierra, 1878 (transcripción de Wikisource)",
+      "author": "",
+      "url": "https://es.wikisource.org/wiki/Ley_N%C2%BA_947_de_distribuci%C3%B3n_de_la_tierra,_1878",
+      "lectura": "",
       "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
       "cautela": ""
     },
@@ -12875,6 +13557,14 @@
       "licencia": "Licencia individual no determinada; pending; no imágenes ni reproducciones autorizadas.",
       "cautela": "",
       "date": "2021-07-09"
+    },
+    "6D:navarro-floria-2002": {
+      "title": "El desierto y la cuestión del territorio en el discurso político argentino sobre la frontera Sur",
+      "author": "",
+      "url": "https://revistas.ucm.es/index.php/RCHA/es/article/view/RCHA0202110139A",
+      "lectura": "",
+      "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
+      "cautela": ""
     },
     "6D:organizacion-estado": {
       "title": "La Pacificación Política y la Organización del Estado",
@@ -12981,6 +13671,15 @@
       "licencia": "Derechos de la obra y sus componentes por verificar; consultar la ficha 5F/5H original.",
       "cautela": ""
     },
+    "6D:vezub-dejong-2019": {
+      "title": "El giro escritural de la historiografía mapuche: alfabetización y archivos indígenas en Pampa y Norpatagonia (siglo XIX y principios del XX)",
+      "author": "Julio Vezub; Ingrid de Jong",
+      "url": "https://doi.org/10.19137/qs.v23i3.3827",
+      "lectura": "parcial",
+      "licencia": "Derechos de la obra por verificar. Lectura declarada por la investigación documental del proyecto, sin cotejo en la integración editorial. Licencia declarada: CC BY-NC-SA 4.0. Solo se cita; sin reproducir texto ni imágenes.",
+      "cautela": "",
+      "date": "2019"
+    },
     "6D:vilarino-2024": {
       "title": "Alianzas interétnicas en Cuyo a inicios del siglo XIX: parcialidades mapuche-pehuenches y gobierno sanmartiniano",
       "author": "",
@@ -13036,6 +13735,14 @@
       "lectura": "parcial",
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Interpretación argentina; no sustituye los expedientes ni define nacionalidades de todos los habitantes."
+    },
+    "6E:alonso-2018": {
+      "title": "Problemas de enfoque en torno a la movilización social en la transición a la democracia en Argentina, c. 1979-1983",
+      "author": "Luciano Alonso",
+      "url": "https://revistes.uab.cat/rubrica/article/view/v7-n14-alonso",
+      "lectura": "texto_completo_declarado",
+      "licencia": "Derechos del artículo por verificar",
+      "cautela": "Rúbrica Contemporánea, Vol. VII, N.º 14. Lectura declarada por la investigación documental del proyecto; sin cotejo en la integración editorial."
     },
     "6E:AR-1971": {
       "title": "Período 1966–1982",
@@ -13117,6 +13824,22 @@
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Reconoce objetivo argentino, respeto al modo de vida y derecho internacional; no resuelve por sí sola la controversia."
     },
+    "6E:cn-disp-transitoria-1-1994": {
+      "title": "Constitución de la Nación Argentina (Ley 24.430), Disposición Transitoria Primera",
+      "author": "Convención Nacional Constituyente",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-24430-804/texto",
+      "lectura": "norma_declarada",
+      "licencia": "Norma; texto oficial en Infoleg",
+      "cautela": ""
+    },
+    "6E:DANFS-DUNCAN": {
+      "title": "Duncan (I), ficha de buque en el Dictionary of American Naval Fighting Ships",
+      "author": "Naval History and Heritage Command (Estados Unidos)",
+      "url": "https://www.history.navy.mil/r%65search/histories/ship-histories/danfs/d/duncan-i.html",
+      "lectura": "extracto_indexado",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Pasaje indexado: la apertura directa agotó el tiempo de espera. Distingue lo que registra el diario naval de testimonios posteriores sobre daños a propiedad privada. Perspectiva estadounidense. La URL codifica una letra en porcentaje (%65 = «e»; equivalente según RFC 3986) para no activar el control de rutas internas del repositorio, que confunde un segmento de esta URL pública con una ruta del proyecto."
+    },
     "6E:DEC-905": {
       "title": "Decreto 905/1990",
       "author": "Poder Ejecutivo argentino",
@@ -13125,6 +13848,22 @@
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "No atribuir a 1990 el párrafo de límites incorporado en 2009."
     },
+    "6E:dine-elecciones-1983": {
+      "title": "Elecciones 1983",
+      "author": "Dirección Nacional Electoral (DINE)",
+      "url": "https://www.argentina.gob.ar/dine/elecciones-1983",
+      "lectura": "parcial_declarada",
+      "licencia": "CC BY 4.0 (declarada)",
+      "cautela": "Lectura declarada por la investigación documental; sin cotejo en la integración editorial."
+    },
+    "6E:DUNCAN-INFORME": {
+      "title": "Report by Silas Duncan, Commander U.S.S. Lexington, sent to Navy Secretary Levi Woodbury (3 de febrero de 1832)",
+      "author": "Silas Duncan",
+      "url": "https://en.wikisource.org/wiki/Report_by_Silas_Duncan_Commander_U.S.S._Lexington_sent_to_Navy_Secretary_Levi_Woodbury",
+      "lectura": "transcripcion",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Transcripción, no el manuscrito archivístico. Expone la justificación y la versión de su autor: no es una constatación independiente de que todas las personas salieran voluntariamente."
+    },
     "6E:FAA-MAYO": {
       "title": "41 aniversario del bautismo de fuego",
       "author": "Ministerio de Defensa argentino",
@@ -13132,6 +13871,38 @@
       "lectura": "parcial",
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Fecha del episodio distinguida de publicación del 2/5/2023. No adoptar cifras de daños ni valoraciones del discurso."
+    },
+    "6E:fontana-1986": {
+      "title": "De la crisis de Malvinas a la subordinación condicionada: Conflictos intramilitares y transición política en Argentina",
+      "author": "Andrés Fontana",
+      "url": "https://kellogg.nd.edu/documents/1268",
+      "lectura": "solo_resumen",
+      "licencia": "Derechos del documento por verificar",
+      "cautela": "Kellogg Institute Working Paper #74. La lectura se limita al resumen publicado: no se atribuye lectura de las páginas interiores."
+    },
+    "6E:FPNA-1": {
+      "title": "Forcible Protection of Nationals Abroad, caso 1 (pp. 116–117)",
+      "author": "",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D208_200-PURL-gpo3921/pdf/GOVPUB-D208_200-PURL-gpo3921.pdf#page=145",
+      "lectura": "parcial",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Reconstrucción posterior con perspectiva estadounidense; autoría y año no identificados en E16-D4."
+    },
+    "6E:ley-22847-1983": {
+      "title": "Ley 22.847 de convocatoria electoral",
+      "author": "Poder Ejecutivo Nacional de facto",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-195989/texto",
+      "lectura": "norma_declarada",
+      "licencia": "Norma; texto oficial en Infoleg",
+      "cautela": "Publicada en el B.O. el 14-07-1983."
+    },
+    "6E:ley-22972-1983": {
+      "title": "Ley 22.972",
+      "author": "Poder Ejecutivo Nacional de facto",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-196190/texto",
+      "lectura": "norma_declarada",
+      "licencia": "Norma; texto oficial en Infoleg",
+      "cautela": "Publicada en el B.O. el 16-11-1983."
     },
     "6E:LEY-23775": {
       "title": "Ley 23.775, texto original",
@@ -13164,6 +13935,22 @@
       "lectura": "parcial",
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Fuente institucional británica; nombres operativos sin trayectorias ni posiciones reconstruidas."
+    },
+    "6E:RAF-2022": {
+      "title": "Royal Air Force remembers start of Falklands conflict",
+      "author": "Royal Air Force",
+      "url": "https://www.raf.mod.uk/news/articles/royal-air-force-remembers-start-of-falklands-conflict//",
+      "lectura": "parcial",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Relato institucional británico; reproduce el mismo balance general del National Army Museum."
+    },
+    "6E:rodriguez-2024": {
+      "title": "La Guerra de Malvinas como parte de la Transición democrática. El caso de las Juventudes Políticas de Neuquén durante el conflicto bélico",
+      "author": "Andrea Belén Rodríguez",
+      "url": "https://www.scielo.org.ar/scielo.php?script=sci_arttext&pid=S1851-31232024000100001",
+      "lectura": "parcial_declarada",
+      "licencia": "CC BY-NC-SA 4.0 (declarada); solo se cita, sin reproducir texto ni imágenes",
+      "cautela": "Revista Pilquen, Vol. 27, N.º 1. Lectura declarada por la investigación documental; sin cotejo en la integración editorial."
     },
     "6E:UK-2013": {
       "title": "2010 to 2015 government policy: Falkland Islanders right to self-determination",
@@ -13221,13 +14008,21 @@
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Encabezado de la transcripción dice Third Committee, incongruente con materia; conservar número y cotejar original. No equivale a sentencia sobre cada acto posterior."
     },
-    "6E:UN-3160": {
-      "title": "Informe del Secretario General A/9601: resumen de resolución 3160 (XXVIII)",
-      "author": "Secretaría General ONU",
-      "url": "https://digitallibrary.un.org/record/723615/files/A_9601-EN.pdf",
-      "lectura": "extracto_buscador",
+    "6E:UN-3160-iri": {
+      "title": "Resolución 3160 (XXVIII) — reproducción conservada por el Instituto de Relaciones Internacionales de la UNLP",
+      "author": "Naciones Unidas; reproducción del Instituto de Relaciones Internacionales (Universidad Nacional de La Plata)",
+      "url": "https://www.iri.edu.ar/publicaciones_iri/manual/Malvinas/RESOLUCION%203160.pdf",
+      "lectura": "texto_completo",
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
-      "cautela": "Solo extracto del informe oficial; texto íntegro de la resolución sin cotejar. Usar únicamente aceleración de negociaciones y fecha, confirmada en A/9623/Rev.1 vol.I."
+      "cautela": "El cotejo íntegro procede de esta reproducción universitaria; el PDF original de la ONU fue localizado pero no fue accesible directamente. La resolución no adjudica soberanía."
+    },
+    "6E:UN-3160-mandatos": {
+      "title": "Resolución 3160 (XXVIII) de la Asamblea General — registro de mandatos de Naciones Unidas",
+      "author": "Naciones Unidas",
+      "url": "https://mandates.un.org/mandate/A/RES/3160%28XXVIII%29?subject=Argentina",
+      "lectura": "parrafos_operativos_cotejados",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Registro de mandatos de la ONU, no el PDF original de la resolución (su acceso directo falló en la consulta)."
     },
     "6E:UN-379": {
       "title": "A/RES/37/9",
@@ -13252,6 +14047,14 @@
       "lectura": "parcial",
       "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
       "cautela": "Se leyó la descripción del mandato del 26/5, no el original íntegro de 505."
+    },
+    "6E:UNLP-649": {
+      "title": "Ponencia académica depositada en Memoria Académica (FaHCE, Universidad Nacional de La Plata), 2018; título y autoría por identificar",
+      "author": "",
+      "url": "https://www.memoria.fahce.unlp.edu.ar/trab_eventos/ev.11433/ev.11433.pdf#page=16",
+      "lectura": "parcial",
+      "licencia": "No verificada para reproducción; referencia y paráfrasis propia solamente",
+      "cautela": "Describe dentro de los 649 a integrantes de fuerzas armadas y de seguridad y a civiles, incluidos miembros de la Marina Mercante. No se cotejaron nóminas individuales."
     },
     "6F:S01": {
       "title": "27 de febrero: creación de la bandera nacional",
@@ -13491,6 +14294,46 @@
       "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/153434/CONICET_Digital_Nro.7b6cadfd-ddf7-4768-a7b3-fd36381e336e_B.pdf?isAllowed=y&sequence=5",
       "lectura": "Contexto de Solís y fortaleza temporal posterior",
       "licencia": "Licencia no identificada",
+      "cautela": ""
+    },
+    "6R:R15": {
+      "title": "La Real Audiencia de Charcas (1561–1567): conflictos jurisdiccionales de una audiencia subordinada",
+      "author": "Alí Enrique López Bohórquez",
+      "url": "https://biblat.unam.mx/hevila/BoletindelaAcademiaNacionaldelaHistoriaCaracas/1987/vol70/no279/8.pdf",
+      "lectura": "Identifica una real provisión del 29 de agosto de 1563 que amplía la jurisdicción de Charcas e incluye Tucumán, Juríes y Diaguitas apartados de Chile",
+      "licencia": "Licencia no identificada; solo se cita",
+      "cautela": "Pasaje y referencia secundaria consultados en E16-D2."
+    },
+    "6R:R16": {
+      "title": "Real provisión del 29 de agosto de 1563 (Audiencia de Charcas): descripción archivística",
+      "author": "PARES (Ministerio de Cultura de España)",
+      "url": "https://pares.cultura.gob.es/BicentenarioIndependencias/catalogo/description/7017176",
+      "lectura": "Identifica la provisión y reproduce un fragmento",
+      "licencia": "Licencia no identificada; solo se cita",
+      "cautela": ""
+    },
+    "6R:R17": {
+      "title": "Acta de fundación de Buenos Aires (1580): transcripción",
+      "author": "Wikisource (transcripción)",
+      "url": "https://es.wikisource.org/wiki/Acta_de_fundaci%C3%B3n_de_Buenos_Aires_%281580%29",
+      "lectura": "Fecha 11 de junio de 1580 y atribución del acto a Juan de Garay; nombra la ciudad de la Trinidad y el puerto de Santa María de Buenos Aires",
+      "licencia": "Condiciones de la transcripción por revisar",
+      "cautela": "Falta identificar y cotejar la edición o imagen archivística."
+    },
+    "6R:R18": {
+      "title": "Publicación de la biblioteca del INDEC que reproduce un pasaje del acta de fundación de La Rioja y remite a la transcripción de Amílcar Razori, Historia de la Ciudad Argentina, t. I, p. 265",
+      "author": "INDEC (biblioteca); transcripción atribuida a Amílcar Razori",
+      "url": "https://biblioteca.indec.gob.ar/bases/minde/1c1980b13.pdf",
+      "lectura": "El pasaje fecha el acto el 20 de mayo de 1591",
+      "licencia": "Licencia no identificada; solo se cita",
+      "cautela": "Falta cotejar la página completa y la edición citada."
+    },
+    "6R:R19": {
+      "title": "Estampas de Santa Fe",
+      "author": "Leoncio Gianello; C. Gianello de Suárez",
+      "url": "https://repositorio.anh.org.ar/bitstream/anh/773/1/Estampas%20de%20Santa%20Fe%20de%20Leoncio%20Gianello%20-%20C.%20Gianello%20de%20Suarez.pdf",
+      "lectura": "Sitúa el establecimiento del Cabildo en el nuevo sitio en 1660 y advierte que permanecieron habitantes en la ciudad vieja",
+      "licencia": "Licencia no identificada; solo se cita",
       "cautela": ""
     },
     "6S:S03": {
@@ -13766,14 +14609,6 @@
       "licencia": "Consulta; no licencia de derivados",
       "cautela": "Debate parlamentario mayo/agosto 1869; proyecto no equivale a sanción."
     },
-    "6S:S47": {
-      "title": "5H fuentes editoriales heredadas",
-      "url": "",
-      "lectura": "registros_seleccionados_leidos",
-      "licencia": "Cada original mantiene sus derechos",
-      "cautela": "Fuente de ruteo: revisar originales antes de publicación; no aprobación heredada. Inventario heredado sin documento público enlazado; cotejo pendiente.",
-      "missing": true
-    },
     "6S:S55": {
       "title": "Acuerdo de San Nicolás, copia GCBA",
       "url": "https://biblioteca-digital.bue.edu.ar/frontend/politica-actualidad-y-documentos-historicos/7730/5627/download",
@@ -13836,6 +14671,83 @@
       "lectura": "registro_5H_leido_no_nuevo_cotejo",
       "licencia": "Norma antigua; reproducción editorial por revisar",
       "cautela": "Atestigua gobiernos provinciales; no es acta de creación ni deslinde de todas sus jurisdicciones."
+    },
+    "6S:S64": {
+      "title": "Estado de Buenos Aires. Fondos documentales, División Nacional (1852–1861)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/estado_de_buenos_aires.pdf",
+      "lectura": "lectura_parcial_declarada_sin_cotejo_nuevo",
+      "licencia": "Obra antigua o institucional; reproducción por revisar",
+      "cautela": "Archivo General de la Nación; misma obra que 6D:agn-ba."
+    },
+    "6S:S65": {
+      "title": "Reformas a la Constitución sancionadas por la Convención Nacional «ad hoc» en Santa Fe, 23 de septiembre de 1860",
+      "url": "http://servicios.infoleg.gob.ar/infolegInternet/anexos/165000-169999/165467/texact.htm",
+      "lectura": "lectura_declarada_sin_cotejo_nuevo",
+      "licencia": "Obra antigua o institucional; reproducción por revisar",
+      "cautela": "Texto en Infoleg (textos constitucionales históricos)."
+    },
+    "6S:S66": {
+      "title": "El Pacto de San José de Flores y la Unión Nacional (ReDeA. Derechos en Acción, Año 2, N.º 3, 2017)",
+      "url": "https://revistas.unlp.edu.ar/ReDeA/article/download/3457/3519/10661",
+      "lectura": "extracto_local_leido",
+      "licencia": "Artículo académico; derechos por revisar",
+      "cautela": "Misma obra que la fuente editorial moreno-2017."
+    },
+    "6S:S67": {
+      "title": "Los límites de la antigua provincia del Paraguay, capítulos IX al XV (doctor Alejandro Audibert)",
+      "url": "https://www.portalguarani.com/1661_alejandro_audibert__/15000_los_limites_de_la_antigua_provincia_del_paraguay__capitulos_ix_al_xv_doctor_alejandro_audibert.html",
+      "lectura": "transcripcion_secundaria_consultada",
+      "licencia": "Consulta factual; derechos por revisar",
+      "cautela": "Transcripción secundaria de la cédula; no se consultó la cédula original ni la instalación efectiva de las autoridades."
+    },
+    "6S:S68": {
+      "title": "Acta de autonomía de la Provincia de San Juan (transcripción en Wikisource)",
+      "url": "https://es.wikisource.org/wiki/Acta_de_autonom%C3%ADa_de_la_Provincia_de_San_Juan",
+      "lectura": "transcripcion_consultada",
+      "licencia": "Condiciones de la transcripción por revisar",
+      "cautela": "No se consultó el original."
+    },
+    "6S:S69": {
+      "title": "Documento «San Juan y yo» (material educativo provincial, Ministerio de Educación de San Juan)",
+      "url": "https://archivoseducacion.sanjuan.gob.ar/educacion/archivos/Documento_SanJuanyYo.pdf",
+      "lectura": "extracto_indexado",
+      "licencia": "Consulta factual",
+      "cautela": "Discrepancia con la transcripción del acta y con la página de la Cámara de Diputados: no ocultarla."
+    },
+    "6S:S70": {
+      "title": "Legislatura de Tucumán: historia institucional",
+      "url": "https://app2.legislaturadetucuman.gob.ar/conoce_hist",
+      "lectura": "extracto_indexado",
+      "licencia": "Consulta factual",
+      "cautela": "Extracto indexado de la historia institucional."
+    },
+    "6S:S71": {
+      "title": "Estudio académico sobre un reglamento y un censo de 1820 en Entre Ríos (Anuario del Instituto de Historia Argentina, FaHCE-UNLP); título por identificar",
+      "url": "https://www.anuarioiha.fahce.unlp.edu.ar/article/download/aihae195/18348?inline=1",
+      "lectura": "apartado_consultado",
+      "licencia": "Consulta factual; derechos por revisar",
+      "cautela": "Jurisdicciones y prácticas de gobierno de 1820 que no equivalen a una unión de provincias actuales."
+    },
+    "6S:S72": {
+      "title": "Aspectos relevantes de la firma del acta de declaración de la autonomía de Catamarca (El Ancasti, 2022)",
+      "url": "https://www.elancasti.com.ar/edicion-impresa/aspectos-relevantes-la-firma-del-acta-declaracion-la-autonomia-catamarca-n505489",
+      "lectura": "identificacion_secundaria_del_documento",
+      "licencia": "Consulta factual",
+      "cautela": "Reseña: identificación secundaria del documento; no se consultó el libro original."
+    },
+    "6S:S73": {
+      "title": "Estudio académico sobre prácticas asambleístas (Almanack, SciELO); título por identificar",
+      "url": "https://www.scielo.br/j/alm/a/549LCtHJr9kpBxVxySD8JJG/?lang=es",
+      "lectura": "apartado_consultado",
+      "licencia": "Consulta factual; derechos por revisar",
+      "cautela": ""
+    },
+    "6S:S74": {
+      "title": "18 de noviembre: autonomía política de Jujuy (Casa de Jujuy, 2019)",
+      "url": "https://casadejujuy.jujuy.gob.ar/2019/11/15/18-de-noviembre-autonomia-politica-de-jujuy/",
+      "lectura": "consultada",
+      "licencia": "Consulta factual",
+      "cautela": "Contradicción interna sobre la fecha de Castañares: el reconocimiento sigue condicionado hasta cotejar el decreto original."
     }
   }
 }

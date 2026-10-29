@@ -7,6 +7,7 @@ import { CENSUS_FLAGS } from '../src/domain/census';
 import { CENSUS_YEARS, DATA_DIR, loadRealData, readCensusGeo, readJSON, walk } from './helpers';
 import { relative } from 'node:path';
 import { reviewMarkerText } from '../scripts/lib/review-markers.mjs';
+import { OTHER_TERMS, restrictedHits } from '../scripts/lib/restricted-terms.mjs';
 
 const data = loadRealData();
 const censusLayers = data.layers.filter((l) => l.category === 'census_division_reconstruction');
@@ -190,6 +191,8 @@ describe('sincronización y trazabilidad', () => {
       // R2-C/E8-I: texto del epílogo y catálogo de fichas de símbolos con sus cuatro imágenes de investigación (derechos por archivo; la compuerta distribuye solo lo aprobado)
       'epilogo/epilogo.json', 'simbolos/catalogo.json',
       'simbolos/assets/andes-replica.webp', 'simbolos/assets/buenos-aires-1997.svg', 'simbolos/assets/macha-sucre.webp', 'simbolos/assets/naval-1785.svg',
+      // E18: capas territoriales históricas del mapa (vista de revisión; sin componente aprobable, no viaja a la compilación pública)
+      'territorios/historicos.json',
     ].sort());
   });
 });
@@ -211,13 +214,14 @@ describe('ausencia de datos ficticios y de material restringido', () => {
     // SYNC.json enumera lo EXCLUIDO (trazabilidad); no es material incorporado.
     for (const f of walk(DATA_DIR).filter((x) => /\.(json|geojson)$/i.test(x) && !x.endsWith('census/SYNC.json') && !x.endsWith('editorial/sources.json'))) {
       const txt = reviewMarkerText(relative(DATA_DIR, f), readFileSync(f, 'utf8'));
-      expect(txt, f).not.toMatch(/anida|nc-nd|by-nc|ipums|departamentos_2022|indec_2022/i);
+      // E17-B: «ANIDA» como término propio (no «Humanidades», «anidado»…); el resto de términos sin cambios.
+      expect(restrictedHits(txt, OTHER_TERMS.datos), f).toEqual([]);
     }
     for (const s of data.sources) expect(s.license.status, s.id).not.toBe('restricted');
     // Fuentes bibliográficas del paquete editorial: se CITAN (no se reproducen). Si el registro declara una licencia NC, debe constar «solo se cita».
     const edSources = JSON.parse(readFileSync(`${DATA_DIR}/editorial/sources.json`, 'utf8')) as Array<{ id: string; license: { name: string; status: string; conditions?: string[] } }>;
     for (const s of edSources) {
-      expect(JSON.stringify(s), s.id).not.toMatch(/anida|nc-nd|ipums|departamentos_2022|indec_2022/i);
+      expect(restrictedHits(JSON.stringify(s), OTHER_TERMS.fuentesEditoriales), s.id).toEqual([]);
       expect(s.license.status, s.id).not.toBe('restricted');
       if (/by-nc/i.test(s.license.name)) expect((s.license.conditions ?? []).join(' '), s.id).toMatch(/solo se cita/i);
     }

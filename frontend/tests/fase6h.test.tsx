@@ -125,8 +125,12 @@ describe('estructura narrativa 6G integrada (propuesta en revisión)', () => {
     expect(retained).toEqual([['s16', 'ley-14037-1951'], ['s17', 'ley-23775-1990']]);
     for (const s of scenes) for (const e of s.events) if (e.retained) { expect(e.editorialId).toBeUndefined(); expect(e.synthesis).toBe(''); expect(e.frame).toBeNull(); expect(e.hasFicha).toBe(false); }
     expect(scenes.flatMap((s) => s.events).filter((e) => e.editorialId).every((e) => ed.events.some((x) => x.id === e.editorialId))).toBe(true);
-    // Salinas Grandes y el alzamiento diaguita no están en ninguna escena
-    expect(JSON.stringify(narrative)).not.toMatch(/Salinas Grandes|Diaguita/i);
+    // Salinas Grandes (1841) y el Gran Alzamiento Diaguita (1630), condicionados en 5D, no están en ninguna escena.
+    // E18: se comprueba por id y por título de esos acontecimientos; el nombre histórico «Tucumán, Juríes y Diaguitas» (real provisión
+    // de 1563, texto aprobado de qc-tucuman) es legítimo y no equivale a presentar el alzamiento como hecho.
+    const refs = JSON.stringify(narrative.scenes.map((s: any) => s.hechos ?? []));
+    expect(refs).not.toMatch(/salinas-grandes-1841|alzamiento-diaguita-1630/);
+    expect(JSON.stringify(narrative)).not.toMatch(/Salinas Grandes|Gran Alzamiento Diaguita|alzamiento diaguita/i);
   });
 
   it('el texto de cada escena sale de 6G con las correcciones propuestas por 6L (A completa, B borrador, C sin texto); el destino de cámara sale de 6I según su clase', () => {
@@ -364,7 +368,7 @@ describe('portada y recorrido guiado', () => {
     renderApp('');
     expect(await screen.findByRole('heading', { level: 1, name: /un territorio en el tiempo/i })).toBeInTheDocument();
     expect(screen.getByTestId('cover-start')).toHaveTextContent(/comenzar el recorrido guiado/i);
-    expect(screen.getByTestId('cover')).toHaveTextContent(/7 capítulos · 44 escenas · 10 pasos sobre Malvinas/);
+    expect(screen.getByTestId('cover')).toHaveTextContent(/6 capítulos cronológicos · 41 escenas · recorrido temático de Malvinas: 10 pasos/); // E17: seis capítulos cronológicos; Malvinas es un hilo temático, no un capítulo
     expect(screen.getByTestId('cover')).toHaveTextContent(/nada está aprobado para publicar/i);
     expect(screen.queryByTestId('hud')).toBeNull();
     expect(screen.getByTestId('malvinas-access')).toBeInTheDocument();
@@ -388,7 +392,7 @@ describe('portada y recorrido guiado', () => {
     const user = userEvent.setup();
     renderApp('#h=s10');
     await screen.findByTestId('hud');
-    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 6.*Provincias, pactos y dos organizaciones.*Escena 29 de 44/);
+    expect(screen.getByTestId('hud-kicker')).toHaveTextContent(/Capítulo 4 de 6.*Provincias, pactos y dos organizaciones.*Escena 29 de 41/); // E17: la numeración cuenta solo las escenas de los capítulos cronológicos
     expect(screen.getByTestId('hud-display')).toHaveTextContent('1820–1825');
     expect(screen.getByTestId('hud-title')).toHaveTextContent('Después de 1820, las provincias negocian');
     expect(screen.getByTestId('hud-synthesis')).toHaveTextContent(/Tras la crisis de 1820, las provincias concertaron pactos/);
@@ -436,7 +440,7 @@ describe('portada y recorrido guiado', () => {
     expect(sceneId()).toBe('malvinas-10');
     await user.keyboard('{Home}');
     expect(sceneId()).toBe('s01');
-    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 44.*Capítulo 1 de 6/));
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Escena 1 de 41.*Capítulo 1 de 6/));
     screen.getByTestId('story-svg').focus();
     await user.keyboard('{ArrowRight}');
     expect(sceneId()).toBe('s01');

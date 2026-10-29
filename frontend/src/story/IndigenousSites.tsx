@@ -264,8 +264,8 @@ export function SiteSheet({ pl, pkg, review, localized, onLocalize, onBack, onCl
         const s = pkg.sources[r.ref];
         return s ? <span key={r.ref}>{i > 0 && '; '}<Citation alias={`lugares:${r.ref}`} locators={[r.aporta]} /> <em>({s.licencia})</em></span> : null;
       })}</p>
-      <p className="sx-card__source" data-testid="site-state">Estado editorial: {pl.editorialState === 'aprobada' ? 'aprobado por el autor' : 'en revisión local, sin aprobar'}.</p>
-      {review && (pl.pending?.length ?? 0) > 0 && (
+      <p className="sx-card__source" data-testid="site-state">Estado editorial: {pl.editorialState === 'aprobada' ? 'aprobado por el autor' : __BUILD_MODE__ !== 'public' ? 'en revisión local, sin aprobar' : 'en revisión'}.</p>
+      {__BUILD_MODE__ !== 'public' && review && (pl.pending?.length ?? 0) > 0 && (
         <details className="sx-sites__review" data-testid="site-pending"><summary>Pendiente de verificación (revisión local)</summary>
           <ul>{pl.pending!.map((t) => <li key={t}>{t}</li>)}</ul>
           {(ind.reviewNotes?.length ?? 0) > 0 && <><p><strong>Contraste con la auditoría R2</strong></p><ul>{ind.reviewNotes!.map((t) => <li key={t}>{t}</li>)}</ul></>}

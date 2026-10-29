@@ -15,6 +15,7 @@
  *  - nada es publicable sin una decisión humana: `derechos.publicable` es siempre false en este catálogo.
  */
 import { ORD, certezaMaxima, fundamentos } from './jurisdicciones.mjs';
+import { OTHER_TERMS, hasRestricted } from './restricted-terms.mjs';
 
 export const VIGENTE_AL_CIERRE = 'vigente_al_cierre_del_alcance';
 export const ANTERIOR_AL_ALCANCE = 'anterior_al_alcance';
@@ -332,7 +333,7 @@ export function validateEstados(cat, ctx) {
   /* confusión censo ↔ frontera: la tabla debe seguir declarándose retrospectiva */
   if (jur.geometria?.fronterasHistoricasAcreditadas !== false) err('la tabla de atribuciones no declara fronterasHistoricasAcreditadas=false');
   /* material no publicable en el texto del catálogo */
-  if (/anida|nc-nd|by-nc|ipums/i.test(JSON.stringify(cat.estados) + JSON.stringify(cat.cambios) + JSON.stringify(cat.conflictos))) err('el catálogo menciona material no publicable (ANIDA, NC-ND, IPUMS)');
+  if (hasRestricted(JSON.stringify(cat.estados) + JSON.stringify(cat.cambios) + JSON.stringify(cat.conflictos), OTHER_TERMS.estados)) err('el catálogo menciona material no publicable (ANIDA, NC-ND, IPUMS)');
   info.estados = estados;
   info.cambios = cambios;
   return { errors, warnings, info };

@@ -1,0 +1,53 @@
+[
+  {
+    "path": "/home/bucci/respaldos/e17-20261029-004441",
+    "HEAD": "0b2f96b9f139f5fc8d7d04ae6de9f0ca63e9a0c6",
+    "status_identical": true,
+    "patch_identical": true,
+    "sums": [
+      {
+        "file": "arbol-completo.tar.gz",
+        "sha256": "78c0f9bc8c7f2ef3ce919f8938f9ecd0eba3e05ba79b6c87a2fe3e07865dc347",
+        "match": true
+      },
+      {
+        "file": "modificados.tar.gz",
+        "sha256": "0a6d939cda48ee1a2f591ea13171b5b5a93743e3887169755bb282659d6529e3",
+        "match": true
+      },
+      {
+        "file": "no-rastreados.tar.gz",
+        "sha256": "2fa367e26242bb03a32ecd7571c298af92c3ed41d1c75931322f6f222cc2b17c",
+        "match": true
+      },
+      {
+        "file": "cambios-rastreados.patch",
+        "sha256": "4a28f0bc035995f0b7cc733ea7e283cc9cd15ae2a0bd28ae0b225eaea127057b",
+        "match": true
+      }
+    ]
+  },
+  {
+    "path": "/home/bucci/respaldos/e18-20261029-062316",
+    "HEAD": "0b2f96b9f139f5fc8d7d04ae6de9f0ca63e9a0c6",
+    "status_identical": true,
+    "patch_identical": true,
+    "sums": [
+      {
+        "file": "arbol-completo.tar.gz",
+        "sha256": "9646d57229749c3d4bd619a842b935e5be0e82b1406f7a1072c04aeb79cad583",
+        "match": true
+      },
+      {
+        "file": "no-rastreados.tar.gz",
+        "sha256": "6f3074d24055d31fb86bbfe29e70cace4733bb75a444b68624f457f97b94bb85",
+        "match": true
+      },
+      {
+        "file": "cambios-rastreados.patch",
+        "sha256": "e355b1eb4b7ff4d074abe1c7e532870b39ac399891b7974b9863b331b0bcf42f",
+        "match": true
+      }
+    ]
+  }
+]

@@ -264,12 +264,21 @@ describe('7A · los marcadores y las capas históricas mantienen su prioridad vi
     // los marcadores y rótulos de la escena están fuera del grupo transformado, es decir, encima de todo el mundo dibujado
     const world = screen.getByTestId('story-world');
     const svg = screen.getByTestId('story-svg');
+    // E18 (cambio intencional): s05 ya no arrastra las ciudades de escenas anteriores como marcadores de la escena; las muestra la capa histórica
+    // por su vigencia. Ambas capas de marcadores están fuera del grupo transformado; los acontecimientos de la escena, encima de la capa histórica.
     window.history.replaceState(null, '', '#h=s05');
+    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    await waitFor(() => expect(container.querySelector('[data-testid="historical-layers"]')).not.toBeNull());
+    const hist = container.querySelector('[data-testid="historical-layers"]')!;
+    expect(svg.contains(hist) && !world.contains(hist)).toBe(true);
+    expect(before(world, hist)).toBe(true);
+    window.history.replaceState(null, '', '#h=s04');
     window.dispatchEvent(new HashChangeEvent('hashchange'));
     await waitFor(() => expect(container.querySelector('[data-testid="story-settlements"]')).not.toBeNull());
     const settle = container.querySelector('[data-testid="story-settlements"]')!;
     expect(svg.contains(settle) && !world.contains(settle)).toBe(true);
     expect(before(world, settle)).toBe(true);
+    expect(before(container.querySelector('[data-testid="historical-layers"]')!, settle)).toBe(true);
   });
 
   it('la base no capta el puntero ni el foco, no anima y no se anuncia (no estorba a los marcadores ni al teclado)', async () => {
@@ -292,7 +301,13 @@ describe('7A · los marcadores y las capas históricas mantienen su prioridad vi
     await waitReady(container);
     await waitBase();
     const labels = [...container.querySelectorAll<SVGTextElement>('[data-testid="story-geobase-labels"] text')];
-    const dots = [...container.querySelectorAll('[data-testid="story-settlements"] .sx-city')].map((g) => (g.getAttribute('transform') ?? '').match(/translate\(([-\d.]+) ([-\d.]+)\)/)!.slice(1).map(Number));
+    await waitFor(() => expect(container.querySelector('.sx-hcity')).not.toBeNull());
+    const dots = [
+      ...[...container.querySelectorAll('[data-testid="story-settlements"] .sx-city')].map((g) => (g.getAttribute('transform') ?? '').match(/translate\(([-\d.]+) ([-\d.]+)\)/)!.slice(1).map(Number)),
+      // E18: también los puntos de la capa histórica (ciudades vigentes en la fecha)
+      ...[...container.querySelectorAll('.sx-hcity circle, .sx-hcity rect')].map((d) => d.tagName === 'circle' ? [Number(d.getAttribute('cx')), Number(d.getAttribute('cy'))] : [Number(d.getAttribute('x')) + 3, Number(d.getAttribute('y')) + 3]),
+    ];
+    expect(dots.length).toBeGreaterThan(0);
     for (const l of labels) {
       const x = Number(l.getAttribute('x')); const y = Number(l.getAttribute('y'));
       for (const [dx, dy] of dots) expect(Math.hypot(dx! - x, dy! - y)).toBeGreaterThan(14);

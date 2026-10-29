@@ -4,6 +4,13 @@ import { romanOf, type HistoryStop } from '../history/model';
 import { SourceList } from './SourceList';
 import { Citation, useBibliography } from '../bibliography/Bibliography';
 import { UncertaintyBlock } from './UncertaintyBlock';
+import { useBuildKind } from '../story/buildMode';
+
+/** E17: los rótulos y avisos de revisión existen solo en la vista de revisión (en la compilación pública ni se renderizan ni viajan en el paquete). */
+function useReview(): boolean {
+  const kind = useBuildKind();
+  return __BUILD_MODE__ !== 'public' && kind === 'review';
+}
 
 interface Props {
   tab: PanelTab;
@@ -33,13 +40,14 @@ function Pending({ items, title }: { items: string[]; title: string }) {
 
 function EventCard({ e, ed }: { e: EditorialEvent; ed: EditorialData }) {
   const bibliography = useBibliography();
+  const review = useReview();
   const src = (id: string) => ed.sources.find((s) => s.id === id);
   const ed_ = e.editorial;
   return (
     <article className="hito-card" data-testid="hito-card" data-event-id={e.id}>
       <p className="eyebrow">Hito documentado · {e.actDate.label}</p>
       <h2 className="panel__title">{e.title}</h2>
-      <p><span className="badge badge--warn" data-validation={e.validation.status}>En revisión · no validado</span>{' '}
+      <p>{__BUILD_MODE__ !== 'public' && review && <><span className="badge badge--warn" data-validation={e.validation.status}>En revisión · no validado</span>{' '}</>}
         <span className="badge badge--neutral">Evidencia: {ed_.tipoEvidencia.nivel === 'primary_document' ? 'documento primario' : ed_.tipoEvidencia.nivel} · lectura {ed_.tipoEvidencia.lectura.replace(/_/g, ' ')}</span></p>
       <p className="summary">{e.summary}</p>
       <div className="notice notice--info" data-testid="hito-cartography">
@@ -80,8 +88,12 @@ function EventCard({ e, ed }: { e: EditorialEvent; ed: EditorialData }) {
       <UncertaintyBlock uncertainty={e.uncertainty} />
       <h3>Qué no permite concluir</h3>
       <p>{ed_.queNoPermiteConcluir}</p>
-      <h3>Revisión humana pendiente</h3>
-      <ul className="warning-list">{ed_.revisionHumana.map((r) => <li key={r}>{r}</li>)}</ul>
+      {__BUILD_MODE__ !== 'public' && review && (
+        <>
+          <h3>Revisión humana pendiente</h3>
+          <ul className="warning-list">{ed_.revisionHumana.map((r) => <li key={r}>{r}</li>)}</ul>
+        </>
+      )}
       <p className="muted">Ubicación: {e.location.status === 'unlocated' ? e.location.reason : ''}</p>
     </article>
   );
@@ -106,18 +118,19 @@ function ThreadView({ t }: { t: ThreadPackage }) {
 }
 
 function PeriodView({ p, ed, onSelectStop, statement }: { p: GrandPeriod; ed: EditorialData; onSelectStop: (id: string) => void; statement: string }) {
+  const review = useReview();
   const evs = p.eventIds.map((id) => ed.events.find((e) => e.id === id)).filter((e): e is EditorialEvent => !!e);
   return (
     <section>
       <p className="eyebrow">Etapa {romanOf(p.order)} de {ed.periods.length} · agrupación narrativa · {p.spanLabel}</p>
       <h2 className="panel__title">{p.title}</h2>
-      <p><span className="badge badge--warn" data-validation={p.validation.status}>En revisión · no validado</span></p>
+      {__BUILD_MODE__ !== 'public' && review && <p><span className="badge badge--warn" data-validation={p.validation.status}>En revisión · no validado</span></p>}
       {p.relato.texts.length > 0 ? (
         p.relato.texts.map((t, i) => <p key={i} className="summary">{t}</p>)
       ) : (
-        <p className="summary summary--pending" data-testid="summary-pending">Relato de esta etapa: pendiente de fuentes verificadas y de revisión. No se muestra historia sin respaldo.</p>
+        <p className="summary summary--pending" data-testid="summary-pending">{__BUILD_MODE__ !== 'public' && review ? 'Relato de esta etapa: pendiente de fuentes verificadas y de revisión. No se muestra historia sin respaldo.' : 'Esta etapa no tiene un relato propio en esta edición: no se muestra historia sin respaldo.'}</p>
       )}
-      {p.relato.extractedFrom && <p className="muted">Procedencia del texto: {p.relato.extractedFrom}. Borrador de la investigación, sin validar.</p>}
+      {__BUILD_MODE__ !== 'public' && review && p.relato.extractedFrom && <p className="muted">Procedencia del texto: {p.relato.extractedFrom}. Borrador de la investigación, sin validar.</p>}
       <div className="notice notice--warn" data-testid="period-cartography"><strong>Sin cartografía verificada.</strong> {p.cartography.note}</div>
       <h3>Hitos documentados</h3>
       {evs.length === 0 ? (
@@ -131,13 +144,14 @@ function PeriodView({ p, ed, onSelectStop, statement }: { p: GrandPeriod; ed: Ed
           ))}
         </ul>
       )}
-      <Pending items={p.pending} title="Qué falta para contar y mapear esta etapa" />
+      {__BUILD_MODE__ !== 'public' && review && <Pending items={p.pending} title="Qué falta para contar y mapear esta etapa" />}
       <p className="notice notice--info" data-testid="completeness-note">{statement}</p>
     </section>
   );
 }
 
 export function HistoryPanel({ tab, ed, stop, stops, statement, onSelectStop }: Props) {
+  const review = useReview();
   const gp = ed.periods.find((p) => p.id === stop.grandId);
   const event = stop.kind === 'event' ? ed.events.find((e) => e.id === stop.id) : undefined;
   const thread = stop.kind === 'thread' ? ed.threads.find((t) => t.id === stop.id) : undefined;
@@ -163,12 +177,13 @@ export function HistoryPanel({ tab, ed, stop, stops, statement, onSelectStop }: 
       <section>
         <h2 className="panel__title">Fuentes de esta parada</h2>
         <SourceList sources={list} empty={thread ? 'Este hilo todavía no tiene fuentes verificadas.' : 'Esta etapa no tiene fuentes incorporadas.'} />
-        <p className="muted">Las licencias de los textos del proyecto están por definir; las fuentes se citan, no se reproducen.</p>
+        <p className="muted">{__BUILD_MODE__ !== 'public' && review ? 'Las licencias de los textos del proyecto están por definir; las fuentes se citan, no se reproducen.' : 'Las fuentes se citan, no se reproducen. Las condiciones de uso de los textos del proyecto figuran en «Sobre este atlas».'}</p>
       </section>
     );
   }
   if (tab === 'scope') {
-    return (
+    // «Qué no se muestra» es una lista de la revisión (acontecimientos condicionados y candidatos excluidos): la edición pública no nombra contenido que no publica.
+    return __BUILD_MODE__ === 'public' || !review ? null : (
       <section data-testid="scope-panel">
         <h2 className="panel__title">Qué no se muestra</h2>
         <p className="muted">{ed.excluded.note}</p>
@@ -183,7 +198,7 @@ export function HistoryPanel({ tab, ed, stop, stops, statement, onSelectStop }: 
     );
   }
   // 'period' (y cualquier otra) → etapa o hilo
-  if (thread) return <ThreadView t={thread} />;
+  if (thread) return __BUILD_MODE__ !== 'public' && review ? <ThreadView t={thread} /> : null;
   if (event) return gp ? <PeriodView p={gp} ed={ed} onSelectStop={onSelectStop} statement={statement} /> : null;
   return gp ? <PeriodView p={gp} ed={ed} onSelectStop={onSelectStop} statement={statement} /> : null;
 }

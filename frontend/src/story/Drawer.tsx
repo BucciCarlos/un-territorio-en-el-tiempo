@@ -18,6 +18,8 @@ import { useBuildKind } from './buildMode';
 import { EvidenceCardView, evidenceCardsFor } from './IndigenousInfo';
 import type { GeoBase } from '../domain/geoBase';
 import { EstadoTerritorial } from './EstadoTerritorial';
+import { SobreEsteAtlasButton } from './SobreEsteAtlas';
+import { cleanRights, isPublicView } from './publicText';
 import type { VistaEstado } from '../temporal/estadoAtlas';
 
 export type DrawerTab = 'censo' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
@@ -65,7 +67,7 @@ export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: 
         { id: 'mapa', label: 'Mapa y límites' },
       ];
 
-const GATE_LABEL: Record<string, string> = {
+const GATE_LABEL: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : {
   editorial: 'Revisión editorial',
   historical: 'Revisión histórica',
   geographic: 'Evidencia geográfica',
@@ -73,7 +75,7 @@ const GATE_LABEL: Record<string, string> = {
   rights: 'Derechos',
   publication: 'Publicación',
 };
-const GATE_VALUE: Record<string, string> = { pending: 'pendiente', not_approved: 'no aprobada', not_applicable: 'no aplica', approved: 'aprobada', rejected: 'rechazada' };
+const GATE_VALUE: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : { pending: 'pendiente', not_approved: 'no aprobada', not_applicable: 'no aplica', approved: 'aprobada', rejected: 'rechazada' };
 
 function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; data: AtlasData; onOpenEvent: (key: string) => void; onFocusEvent: (key: string) => void }) {
   const review = useBuildKind() === 'review';
@@ -82,24 +84,25 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
     <section data-testid="scene-tab">
       <p className="eyebrow">{scene.kicker}</p>
       <h2 className="panel__title">{scene.title}</h2>
-      {review && (
-        <>
+      {__BUILD_MODE__ !== 'public' && review && (
+        <section className="notice notice--warn review-info" data-testid="scene-review-info" aria-label="Información de revisión">
+          <p className="review-info__tag">Información de revisión · no forma parte de la narración</p>
           <p>
             <span className="badge badge--warn" data-testid="scene-status">{scene.badge}</span>{' '}
-            <span className="badge badge--neutral">Período 5D: {scene.periodId.replace('gp-', 'etapa ')}</span>
+            <span className="badge badge--neutral">Etapa histórica {scene.periodId.replace('gp-', '')}</span>
           </p>
-          <p className="notice notice--warn" data-testid="scene-gates-note">
-            Propuesta narrativa de la Fase 6G con las correcciones propuestas por 6L. <strong>Ninguna revisión está aprobada</strong> (editorial, histórica, de derechos ni de publicación) y nada de esto está listo para publicar.
+          <p data-testid="scene-gates-note">
+            Propuesta narrativa con correcciones propuestas. <strong>Ninguna revisión está aprobada</strong> (editorial, histórica, de derechos ni de publicación) y nada de esto está listo para publicar.
           </p>
-        </>
-      )}
-      {review && scene.correction && (
-        <p className={`notice notice--${scene.correction.grupo === 'A' ? 'info' : 'warn'}`} data-testid="scene-correction" data-grupo={scene.correction.grupo}>
-          <strong>{scene.correction.label}.</strong>{' '}
-          {scene.correction.grupo === 'A' && 'Es una versión textual acotada propuesta por la fase de correcciones (6L), lista para revisión humana: no es una aprobación y no cubre todas las afirmaciones originales.'}
-          {scene.correction.grupo === 'B' && `Esta escena sigue pendiente: el texto es un borrador para discutir, no una versión completa. Falta: ${scene.correction.pending ?? 'revisión especializada'}`}
-          {scene.correction.grupo === 'C' && `No se muestra su desarrollo ni sus acontecimientos mientras persista el bloqueo. Motivo registrado: ${scene.correction.pending ?? 'bloqueo editorial'}`}
-        </p>
+          {scene.correction && (
+            <p data-testid="scene-correction" data-grupo={scene.correction.grupo}>
+              <strong>{scene.correction.label}.</strong>{' '}
+              {scene.correction.grupo === 'A' && 'Es una versión textual acotada, lista para revisión humana: no es una aprobación y no cubre todas las afirmaciones originales.'}
+              {scene.correction.grupo === 'B' && `Esta escena sigue pendiente: el texto es un borrador para discutir, no una versión completa. Falta: ${scene.correction.pending ?? 'revisión especializada'}`}
+              {scene.correction.grupo === 'C' && `No se muestra su desarrollo ni sus acontecimientos mientras siga excluida. Motivo registrado: ${scene.correction.pending ?? 'reserva editorial'}`}
+            </p>
+          )}
+        </section>
       )}
       <h3>Fecha</h3>
       <p>{scene.dateLine}</p>
@@ -122,15 +125,15 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
         {scene.events.map((e) => (
           <li key={e.key} className="source" data-hecho-id={e.id} data-event-key={e.key}>
             <p className="source__title">{e.title}</p>
-            <p className="source__note"><strong>Fecha{review ? (e.correction?.date ? ' (corrección propuesta por 6L)' : ' según el paquete') : ''}:</strong> {e.date}</p>
+            <p className="source__note"><strong>Fecha{__BUILD_MODE__ !== 'public' && review ? (e.correction?.date ? ' (corrección propuesta por 6L)' : ' según el paquete') : ''}:</strong> {e.date}</p>
             {(review || e.frame) && (
               <p className="muted">
-                {review && <span className={`badge badge--${e.state === 'condicionado' || e.retained ? 'warn' : 'neutral'}`}>{STATE_SHORT[e.state]}</span>} {e.place.noteShort}
+                {__BUILD_MODE__ !== 'public' && review && <span className={`badge badge--${e.state === 'condicionado' || e.retained ? 'warn' : 'neutral'}`}>{STATE_SHORT[e.state]}</span>} {e.place.noteShort}
               </p>
             )}
             {e.retained ? (
               <p className="notice notice--warn" data-testid="hecho-retenido">
-                Retenido: la Fase 5D lo mantiene como <strong>condicionado</strong> (requiere verificación). Se nombra, pero no se presenta como hecho establecido.
+                Retenido: se lo mantiene como <strong>condicionado</strong> (requiere verificación). Se nombra, pero no se presenta como hecho establecido.
               </p>
             ) : (
               <p>
@@ -141,7 +144,7 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
           </li>
         ))}
       </ul>
-      {review && malvinas && (
+      {__BUILD_MODE__ !== 'public' && review && malvinas && (
         <>
           <h3>Tres planos que no se mezclan</h3>
           <ul className="warning-list" data-testid="scene-planes">
@@ -149,7 +152,7 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
           </ul>
         </>
       )}
-      {review && (
+      {__BUILD_MODE__ !== 'public' && review && (
         <>
           <h3>Estado de revisión</h3>
           <dl className="facts" data-testid="scene-review">
@@ -162,15 +165,15 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
           </dl>
         </>
       )}
-      {scene.rights && (
+      {scene.rights && cleanRights(scene.rights, isPublicView(review)) && (
         <>
           <h3>Derechos y restricciones</h3>
-          <p className="muted" data-testid="scene-rights">{scene.rights}</p>
+          <p className="muted" data-testid="scene-rights">{cleanRights(scene.rights, isPublicView(review))}</p>
         </>
       )}
-      {review && scene.geo && scene.geo.decisiones.length > 0 && (
+      {__BUILD_MODE__ !== 'public' && review && scene.geo && scene.geo.decisiones.length > 0 && (
         <>
-          <h3>Revisión humana pendiente (georreferenciación 6I)</h3>
+          <h3>Revisión humana pendiente (ubicación de la cámara)</h3>
           <ul className="warning-list" data-testid="scene-decisions">
             {scene.geo.decisiones.map((d) => (
               <li key={d.id}>
@@ -202,7 +205,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
       <ul className="warning-list" data-testid="notes-layers">
         <li><strong>Referencia actual.</strong> Contorno y divisiones provinciales aproximados, derivados de la base 2010. Las divisiones se muestran solo al activar «Mostrar límites actuales»; no son límites oficiales IGN ni describen la organización de una época anterior o el control efectivo.</li>
         {data.narrativeAreas && __BUILD_MODE__ !== 'public' && <li><strong>Prototipo interno de diseño (manchas).</strong> Solo en la vista local de revisión, y de forma automática en la escena inicial: manchas difusas dibujadas por el frontend <em>sin respaldo documental</em>; no son evidencia ni representan a ningún pueblo en ninguna fecha, no se retiran por la presencia colonial y quedan excluidas de toda compilación pública. {data.narrativeAreas.basis} Se activa con «Prototipo: manchas de pueblos».</li>}
-        <li><strong>Jurisdicción colonial o división de época.</strong> <em>No se dibuja ninguna en la compilación pública:</em> los insumos integrados no traen geometría verificada y autorizada de virreinatos, gobernaciones, intendencias ni provincias de época. La vista local puede mostrar documentos históricos de investigación, con fecha y reservas en su leyenda; no acreditan vigencia posterior ni se reemplazan con provincias actuales.</li>
+        <li><strong>Jurisdicción colonial o división de época.</strong> <em>No se dibuja ninguna:</em> no hay geometría verificada y autorizada de virreinatos, gobernaciones, intendencias ni provincias de época, y no se las reemplaza con provincias actuales.{__BUILD_MODE__ !== 'public' && ' La vista local puede mostrar documentos históricos de investigación, con fecha y reservas en su leyenda; no acreditan vigencia posterior.'}</li>
         <li><strong>Ciudades.</strong> Puntos en la ubicación de la ciudad <em>actual</em>: orientan, no marcan el sitio de la fundación ni del hecho.</li>
       </ul>
       {geoBase && (
@@ -236,10 +239,11 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
       {!cover && (
         <>
           <h3>Evidencia geográfica de esta escena</h3>
-          <p data-testid="notes-evidence">{scene.map.evidence}</p>
+          {/* E17: en la edición pública no se muestran códigos internos de fase («según 6I»). La corrección de fondo es del dato (correcciones.json); esto es una red de seguridad de presentación. */}
+          <p data-testid="notes-evidence">{review ? scene.map.evidence : scene.map.evidence.replace(/\s+según\s+[5-7][A-Z]\b/g, '')}</p>
           <p className="muted"><strong>Precisión:</strong> {scene.map.precision}</p>
           <h3>Cámara</h3>
-          {review && <p className="muted"><strong>Intención narrativa (6G):</strong> {scene.map.camera}</p>}
+          {__BUILD_MODE__ !== 'public' && review && <p className="muted"><strong>Intención narrativa:</strong> {scene.map.camera}</p>}
           {framed ? (
             <p data-testid="notes-basis">{scene.frame.kind === 'point' ? scene.frame.basis : ''}</p>
           ) : (
@@ -251,7 +255,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
       )}
       {!cover && geo && scene.geo && (
         <>
-          <h3>{review ? 'Destino de cámara (georreferenciación 6I, candidata)' : 'Ubicación de referencia de la cámara'}</h3>
+          <h3>{__BUILD_MODE__ !== 'public' && review ? 'Destino de cámara (ubicación candidata, en revisión)' : 'Ubicación de referencia de la cámara'}</h3>
           <p data-testid="notes-geo-class">
             <span className="badge badge--warn">{scene.geo.clase.replace(/_/g, ' ')}</span>{' '}
             {scene.geo.principalId && geo.points[scene.geo.principalId] ? (
@@ -264,9 +268,9 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
           {frameDetails(scene, geo)}
         </>
       )}
-      {review && geo && (
+      {__BUILD_MODE__ !== 'public' && review && geo && (
         <p className="notice notice--warn" data-testid="notes-geo-pending">
-          <strong>Pendiente:</strong> {geo.counts.decisionesPendientes} decisiones humanas de la georreferenciación (editoriales, históricas, geográficas, de derechos) siguen abiertas; ninguna se resolvió en esta
+          <strong>Información de revisión:</strong> {geo.counts.decisionesPendientes} decisiones humanas de la georreferenciación (editoriales, históricas, geográficas, de derechos) siguen abiertas; ninguna se resolvió en esta
           versión. Además se registran discrepancias de fechas y alcances entre escenas, y {geo.anomaliasCsv6C.length} fichas de fuentes del paquete 6C con campos desalineados ({geo.anomaliasCsv6C.join(', ')}). Nada de esto se corrigió
           aquí: están en el paquete de investigación para su revisión.
         </p>
@@ -275,7 +279,7 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
       {cut && (
         <p className="source__attr" data-testid="notes-attribution">
           <strong>Contorno y límites provinciales:</strong> {cut.licencia.atribucion}{' '}
-          <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre} (declarada en la fuente; correspondencia del paquete 3B y versión remota pendientes). El contorno se fundió a partir de las unidades de 2010 procesadas para la web y los límites provinciales se derivaron de sus lados compartidos, sin recortarlos a un contorno anterior (cambios respecto del original).
+          <Citation alias={`general:${cut.fuente.id}`} /> · {cut.licencia.nombre} {isPublicView(review) ? '(declarada por la fuente)' : '(declarada en la fuente; correspondencia del paquete 3B y versión remota pendientes)'}. El contorno se fundió a partir de las unidades de 2010 procesadas para la web y los límites provinciales se derivaron de sus lados compartidos, sin recortarlos a un contorno anterior (cambios respecto del original).
         </p>
       )}
       {(scene.frame.kind === 'point' || scene.events.some((e) => e.frame?.kind === 'point')) && (
@@ -285,10 +289,10 @@ function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: {
         </p>
       )}
       {src && <SourceList sources={[src]} empty="" />}
-      <h3>Alcance</h3>
+      <h3>{__BUILD_MODE__ !== 'public' && review ? 'Alcance de esta versión de revisión' : 'Alcance'}</h3>
       <p className="notice notice--warn" data-testid="completeness-note">{data.manifest.statement}</p>
       <p className="muted">
-        Tipografía: Cormorant Garamond (SIL Open Font License 1.1). El mapa no se generó con inteligencia artificial: es la geometría del paquete de datos. Las divisiones censales
+        Tipografía: Cormorant Garamond (SIL Open Font License 1.1). El mapa no se generó con inteligencia artificial: es la geometría {isPublicView(review) ? 'de los datos cartográficos del proyecto' : 'del paquete de datos'}. Las divisiones censales
         1869–2010 se exploran en este mismo mapa y no son las provincias ni las jurisdicciones de cada época.
       </p>
     </section>
@@ -364,7 +368,7 @@ function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
     <section data-testid="notes-place" aria-label={`Localización: ${pl.title}`}>
       <h3>Localización de esta escena: {pl.title}</h3>
       <p className="notice notice--info" data-testid="notes-place-aid">{pl.view?.note}</p>
-      <p className="muted"><strong>Intervalo:</strong> {pl.interval.label} · <strong>estado editorial:</strong> {pl.editorialState === 'aprobada' ? 'aprobada por el autor' : 'en revisión local, sin aprobar'}</p>
+      <p className="muted"><strong>Intervalo:</strong> {pl.interval.label}{!isPublicView(review) && <> · <strong>estado editorial:</strong> {pl.editorialState === 'aprobada' ? 'aprobada por el autor' : 'en revisión local, sin aprobar'}</>}</p>
       <h4>Qué se sabe del lugar histórico (hipótesis)</h4>
       <ul className="warning-list" data-testid="notes-place-hypotheses">
         {pl.hypotheses.map((h) => (
@@ -444,7 +448,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
   return (
     <aside className="sx-drawer" id="sx-drawer" ref={ref} aria-label="Contexto ampliado" data-open={open} aria-hidden={!open} data-testid="drawer" tabIndex={-1}>
       <header className="sx-drawer__head">
-        <p className="sx-drawer__eyebrow">{review ? 'Contexto ampliado · en revisión' : 'Contexto ampliado'}</p>
+        <p className="sx-drawer__eyebrow">{__BUILD_MODE__ !== 'public' && review ? 'Contexto ampliado · en revisión' : 'Contexto ampliado'}</p>
         <button type="button" className="sx-drawer__close" onClick={onClose} data-testid="close-context">
           <span aria-hidden="true">✕</span> <span>Cerrar</span>
         </button>
@@ -468,7 +472,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
       </div>
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
-        {tab === 'ficha' && activeEvent && (eventStop ? (<>{activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
+        {tab === 'ficha' && activeEvent && (eventStop ? (<>{__BUILD_MODE__ !== 'public' && activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
         {tab === 'simbolos' && evPkg && <>
           <SymbolsView symbols={evPkg.simbolos} catalog={evPkg.fuentes} highlight={activeEvent?.id.includes('himno') ? 'himno-nacional' : activeEvent?.id.includes('sello') ? 'escudo-nacional' : 'bandera-nacional'} withCards={hasCards} />
           <SceneSymbolCards catalog={data.symbols} sceneId={scene.id} dataBase={dataBase} activeEventKey={activeEvent?.key} />
@@ -476,7 +480,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         {tab === 'lectura' && evPkg && (
           <section data-testid="readings-view">
             <h2 className="panel__title">Lectura ampliada</h2>
-            <p className="notice notice--warn">Texto de la investigación 6D sobre la independencia: provisional, con afirmaciones condicionadas que requieren verificación y revisión de especialistas. No es la narración principal.</p>
+            <p className="notice notice--warn">Lectura de apoyo sobre la independencia: {__BUILD_MODE__ !== 'public' && review ? 'provisional, ' : ''}con afirmaciones condicionadas que requieren verificación y revisión de especialistas. No es la narración principal.</p>
             {evPkg.lecturas.filter((l) => scene.readings.includes(l.id)).map((l) => (
               <details key={l.id} className="reading" data-reading-id={l.id}>
                 <summary>{l.title}</summary>
@@ -535,6 +539,9 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
           </>
         )}
       </div>
+      <footer className="sx-drawer__foot">
+        <SobreEsteAtlasButton testid="drawer-about" />
+      </footer>
     </aside>
   );
 });

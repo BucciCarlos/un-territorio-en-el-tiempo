@@ -19,6 +19,7 @@ import { buildScenes } from '../src/story/scenes';
 import { layoutSites } from '../src/story/sitesLayout';
 import { REQUIRED_SCOPES, buildInventory, compose, defaultPaths, evaluate, scanLeaks, type Ledger } from '../scripts/lib/publication.mjs';
 import { diskFetch, loadRealData, memoryFetch, readJSON } from './helpers';
+import { OTHER_TERMS, restrictedHits } from '../scripts/lib/restricted-terms.mjs';
 
 const ROOT = resolve(__dirname, '..');
 const BASE = '/data';
@@ -146,7 +147,7 @@ describe('7B-2 · el catálogo fusiona Barco + lugares indígenas y cumple el co
       expect(s.aporta).toBeTruthy();
     }
     for (const id of ['unesco-1459-tabla', 'unesco-936', 'unesco-275-tabla', 'politis-2016', 'zaburlin-2009', 'tilcara-oficial', 'inai-20240223', 'galarza-2025']) expect(catalog.sources[id], id).toBeDefined();
-    expect(JSON.stringify(catalog)).not.toMatch(/anida|ipums|by-nc|nc-nd|indec_2022|departamentos_2022/i);
+    expect(restrictedHits(JSON.stringify(catalog), OTHER_TERMS.datos)).toEqual([]);
     expect(catalog.sources['inai-20240223']!.cita).toMatch(/2024|INAI/);
   });
 

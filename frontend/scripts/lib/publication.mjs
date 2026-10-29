@@ -21,7 +21,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { componentDependencies } from './publicationDependencies.mjs';
 import { proyectarBytes, verificarProyeccion } from './estadosPublico.mjs';
-import { buildBibliography, bibliographyForUnit, validateBibliography } from '../../src/bibliography/catalog.mjs';
+import { buildBibliography, bibliographyForUnit, symbolSourceRefs, validateBibliography } from '../../src/bibliography/catalog.mjs';
 import { ASSET_DIR, isRenderableAsset, placementIssues, validateSymbolCatalog } from '../../src/symbols/rules.mjs';
 
 export const sha256 = (data) => createHash('sha256').update(data).digest('hex');
@@ -232,6 +232,8 @@ export function buildInventory(review) {
       parentSceneId: s.parentSceneId ?? null,
       stepNumber: s.stepNumber ?? null,
       text: grupo === 'C' ? null : { title: t?.title ?? s.title, date: t?.date ?? s.date, lead: t?.lead ?? s.lead, comprehension: t?.comprehension ?? s.comprehension, expand: t?.expand ?? s.expand, protagonists: t?.protagonists ?? s.protagonists, map: t?.map ?? s.map },
+      // E15-I: una escena excluida (6L, grupo C) sigue sin texto aprobable (`text: null`); el texto final integrado viaja aparte para que su hash lo cubra y el autor lo revise.
+      textoRetenido: grupo === 'C' ? { title: t?.title ?? s.title, date: t?.date ?? s.date, lead: t?.lead ?? s.lead, comprehension: t?.comprehension ?? s.comprehension, expand: t?.expand ?? s.expand, protagonists: t?.protagonists ?? s.protagonists, map: t?.map ?? s.map } : undefined,
       rights: s.rights,
       eventKeys: grupo === 'C' ? [] : eventKeys,
       readings: (events.lecturas ?? []).filter((l) => l.sceneIds.includes(s.id)).map((l) => l.id),
@@ -282,7 +284,8 @@ export function buildInventory(review) {
 
   /* ── Símbolos, capa «Campeones del mundo» y lecturas ── */
   for (const s of events.simbolos ?? []) {
-    const refs = [...new Set((s.hitos ?? []).flatMap((h) => h.fuentes ?? []))];
+    // E17: incluye también `representaciones[].fuente` (p. ej. 6F:S02); una representación sin fuente no recibe respaldo.
+    const refs = symbolSourceRefs(s);
     const u = unit(`symbol:${s.id}`, 'symbol', s.nombre, { symbol: s, sources: resolveSources(refs) });
     u.problems.push(...sourceProblems(refs));
     if ((s.representaciones ?? []).some((r) => r.imagenDisponible !== false)) u.problems.push('declara una imagen disponible: sin derechos verificados no se publica');
@@ -681,7 +684,8 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
   }
   const simbolos = [...A.keys()].filter((i) => i.startsWith('symbol:')).map((i) => {
     const s = clone(inventory.byId.get(i).content.symbol);
-    for (const h of s.hitos) for (const f of h.fuentes) usedSources.add(f);
+    // E17-B: el paquete público lleva también las fichas de `representaciones[].fuente` que la unidad ya cita (misma regla que buildInventory).
+    for (const f of symbolSourceRefs(s)) usedSources.add(f);
     s.approval = approval(i);
     return s;
   });

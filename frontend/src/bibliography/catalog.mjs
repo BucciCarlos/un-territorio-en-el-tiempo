@@ -44,6 +44,14 @@ export function sourceRecords(data) {
   for (const p of Object.values(data.narrativeGeo?.points ?? {})) add(`6I:${p.fuenteCoordenadas}@${p.id}`, { title:p.fuenteCoordenadas, licencia:p.licencia, attribution:p.atribucion, note:p.justificacion, changes:p.metodo }, 'procedencia de coordenada');
   return records;
 }
+/** Fuentes que respaldan un símbolo: las de sus hitos y las de cada representación histórica (`representaciones[].fuente`).
+ *  Una representación sin `fuente` no aporta respaldo; una referencia a una ficha inexistente se conserva para que se informe como problema. */
+export function symbolSourceRefs(symbol) {
+  const refs = [];
+  for (const h of symbol?.hitos ?? []) refs.push(...(h.fuentes ?? []));
+  for (const r of symbol?.representaciones ?? []) if (r?.fuente) refs.push(r.fuente);
+  return [...new Set(refs.map(x => x.ref ?? x))];
+}
 /** Relaciones técnicas explícitas; el localizador pertenece al uso, nunca a toda la obra. */
 export function citationUses(data) {
   const uses = [];
@@ -68,7 +76,7 @@ export function citationUses(data) {
   }
   for (const r of pkg?.cultural?.eventos ?? []) refs(r.sources, `cultural:${r.key}`);
   for (const r of pkg?.lecturas ?? []) for (const p of r.paragraphs) refs(p.sources, `paragraph:${r.id}:${p.id}`);
-  for (const r of pkg?.simbolos ?? []) for (const h of r.hitos) refs(h.fuentes, `symbol:${r.id}`);
+  for (const r of pkg?.simbolos ?? []) refs(symbolSourceRefs(r), `symbol:${r.id}`);
   for (const r of data.editorial?.events ?? []) {
     refs(r.sourceIds, `event:5D:${r.id}`, 'editorial:');
     for (const f of r.editorial?.fuentes ?? []) add(`editorial:${f.sourceId}`, `event:5D:${r.id}`, [f.locator ?? f.localizador].filter(Boolean));

@@ -12,6 +12,7 @@
  * Nada de lo que se genera es una frontera política de la época ni indica control efectivo.
  */
 import { createHash } from 'node:crypto';
+import { hasAnida } from './restricted-terms.mjs';
 
 export const ORD = ['sin_dato', 'baja', 'media', 'alta'];
 const DIGITS = 5;
@@ -117,7 +118,7 @@ export function validateTable(table, featuresOf = () => null) {
       try { host = new URL(n.url_oficial).hostname; } catch { err(`${w}: URL inválida`); }
       if (host && !OFFICIAL.test(host)) err(`${w}: URL no oficial en una norma sin leer`);
     }
-    if (/anida/i.test(JSON.stringify(n))) err(`${w}: referencia a ANIDA (material restringido)`);
+    if (hasAnida(JSON.stringify(n))) err(`${w}: referencia a ANIDA (material restringido)`);
   }
   for (const [id, f] of Object.entries(table.filas)) if (!f.nombre || !['actual', 'espacio_historico'].includes(f.tipo)) err(`fila ${id}: forma inválida`);
   for (const [id, text] of Object.entries(table.limitaciones)) if (!String(text).trim()) err(`limitación ${id}: vacía`);

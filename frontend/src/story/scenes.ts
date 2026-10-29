@@ -116,13 +116,23 @@ export interface SceneCorrectionInfo {
   pending: string | null;
 }
 
-const CORRECTION_LABEL: Record<CorrectionGroup, string> = {
-  A: 'Texto corregido (6L) · en revisión',
-  B: 'Borrador pendiente de revisión especializada',
-  C: 'Escena excluida de la propuesta',
-};
-
-const EXCLUDED_SYNTHESIS = 'Esta escena está excluida de la propuesta pública mientras persista el bloqueo editorial registrado en la fase de correcciones (6L). No se muestra su desarrollo ni sus acontecimientos.';
+/** E17: los rótulos de revisión existen solo en la vista de revisión; la compilación pública no los contiene (Vite elimina esta rama). */
+const REVIEW_BUILD = __BUILD_MODE__ !== 'public';
+const CORRECTION_LABEL: Record<CorrectionGroup, string> = REVIEW_BUILD
+  ? {
+      A: 'Texto corregido · en revisión',
+      B: 'Borrador pendiente de revisión especializada',
+      C: 'Escena excluida de la propuesta',
+    }
+  : { A: '', B: '', C: '' };
+const REVIEW_BADGE: Record<CorrectionGroup | 'none', string> = REVIEW_BUILD
+  ? {
+      A: 'Propuesta en revisión · no aprobada',
+      B: 'Borrador pendiente · no aprobada',
+      C: 'Excluida de la propuesta · no aprobada',
+      none: 'Propuesta en revisión · no aprobada',
+    }
+  : { A: '', B: '', C: '', none: '' };
 
 const CHAPTER_SHORT: Record<string, string> = {
   'cap-1': 'Antes',
@@ -223,7 +233,7 @@ function sceneEvent(rec: EventRecord, ed: EditorialData, geo: NarrativeGeoPackag
   } else if (cob) {
     place = { label: null, note: 'Acto, norma o documento sin localización puntual: pausa documental; la cámara se queda en la escena.', noteShort: 'Pausa documental: sin localización puntual.', clase: 'sin_destino' };
   } else {
-    place = { label: null, note: 'Sin localización asignada en la georreferenciación (6I): la cámara se queda en la escena.', noteShort: 'Sin localización asignada.', clase: 'sin_destino' };
+    place = { label: null, note: 'Sin localización asignada: la cámara se queda en la escena.', noteShort: 'Sin localización asignada.', clase: 'sin_destino' };
   }
   return {
     key: rec.key,
@@ -295,7 +305,7 @@ function withSettlementFrames(scenes: Scene[]): Scene[] {
       placeLabel: 'Ciudades de la escena',
       sub: 'vista de conjunto',
       clase: 'conjunto',
-      basis: `Vista de conjunto de ${cities.length} ciudades de referencia actual (6I). La ventana de la cámara no es un territorio ni una jurisdicción.`,
+      basis: `Vista de conjunto de ${cities.length} ciudades de referencia actual. La ventana de la cámara no es un territorio ni una jurisdicción.`,
     };
     const place = {
       label: 'Vista de conjunto',
@@ -351,8 +361,9 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
     const text = sc?.propuesto ?? null;
     const correction: SceneCorrectionInfo | null = sc ? { grupo: sc.grupo, status: sc.status, label: CORRECTION_LABEL[sc.grupo], pending: sc.grupo === 'A' ? null : sc.problema } : null;
     const chapterCount = narrative.chapters.filter((c) => c.id !== 'cap-7').length;
-    const chapterLabel = s.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${ch.order} de ${chapterCount}`;
-    const position = s.kind === 'master' ? `Escena ${masters.findIndex((m) => m.id === s.id) + 1} de ${masters.length}` : `Paso ${s.stepNumber} de ${nested.length}`;
+    const chapterLabel = s.chapterId === 'cap-7' ? MALVINAS_THREAD : `Capítulo ${ch.order} de ${chapterCount}`;
+    // E17: la numeración «Escena N de M» se reasigna en `labelSequence` con el orden cronológico REAL del recorrido (aquí es un valor provisional por orden de redacción).
+    const position = s.kind === 'master' ? `Escena ${masters.findIndex((m) => m.id === s.id) + 1} de ${masters.length}` : `Paso ${nested.findIndex((m) => m.id === s.id) + 1} de ${nested.length}`;
     const place = g6i?.place ?? { label: null, note: 'Sin localización respaldada en el mapa: la escena se cuenta con texto y documentos (el detalle de la evidencia está en «Mapa y límites»).', noteShort: 'Sin localización respaldada en el mapa.', framed: false };
     return {
       id: s.id,
@@ -367,13 +378,14 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
       tone: ch.toneOrder ?? ch.order,
       roman: romanOf(ch.order),
       kicker: `${chapterLabel} · ${ch.title} · ${position}`,
-      kickerShort: `${s.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Cap. ${ch.order} de ${chapterCount}`} · ${position}`,
+      kickerShort: `${s.chapterId === 'cap-7' ? MALVINAS_THREAD : `Cap. ${ch.order} de ${chapterCount}`} · ${position}`,
       position,
       display: bigDisplay(text?.date.display ?? s.date.display).display,
       displaySize: bigDisplay(text?.date.display ?? s.date.display).size,
       dateLine: text?.date.display ?? s.date.display,
       title: text?.title ?? s.title,
-      synthesis: excluded ? EXCLUDED_SYNTHESIS : (text?.lead ?? s.lead),
+      // E17: una escena retenida NO tiene narración: su aviso es una insignia de revisión (`correction`), nunca un párrafo de la historia.
+      synthesis: excluded ? '' : (text?.lead ?? s.lead),
       comprehension: excluded ? '' : (text?.comprehension ?? s.comprehension),
       expand: excluded ? '' : (text?.expand ?? s.expand),
       protagonists: excluded ? [] : (text?.protagonists ?? s.protagonists),
@@ -388,11 +400,39 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
       symbols: !excluded && SYMBOL_SCENES.has(s.id),
       readings: excluded ? [] : (evPkg?.lecturas ?? []).filter((l) => l.sceneIds.includes(s.id)).map((l) => l.id),
       resources: excluded ? [] : (resPkg?.recursos ?? []).filter((r) => r.escenas.includes(s.id)).map((r) => r.id),
-      badge: s.review.publication === 'approved' ? '' : sc?.grupo === 'B' ? 'Borrador pendiente · no aprobada' : sc?.grupo === 'C' ? 'Excluida de la propuesta · no aprobada' : 'Propuesta en revisión · no aprobada',
+      badge: !REVIEW_BUILD || s.review.publication === 'approved' ? '' : REVIEW_BADGE[sc?.grupo ?? 'none'],
       geo: g6i?.info ?? null,
       correction,
       excluded,
     };
+  });
+}
+
+/** Nombre del recorrido temático (no es un capítulo cronológico). */
+export const MALVINAS_THREAD = 'Hilo de Malvinas';
+const isThread = (s: Pick<Scene, 'chapterId'>) => s.chapterId === 'cap-7';
+
+/**
+ * E17: numeración coherente de capítulos y escenas, sobre el conjunto EFECTIVO de cada modalidad (en la compilación pública solo las escenas presentes).
+ *  · Seis capítulos cronológicos: «Capítulo N de 6 · … · Escena k de T», donde k sigue el orden en que se recorre el atlas (`order`: ids en orden cronológico) y T cuenta
+ *    solo las escenas de los capítulos cronológicos. Así «Siguiente» nunca salta de «Escena 20» a «Escena 42» ni vuelve atrás.
+ *  · Un recorrido temático de Malvinas: sus diez pasos («Paso k de 10») y sus escenas de contexto («Escena de Malvinas k de 3») no se cuentan como capítulo ni como escenas del capítulo.
+ */
+export function labelSequence(scenes: Scene[], order: readonly string[]): Scene[] {
+  const rank = new Map(order.map((id, i) => [id, i]));
+  const byTime = (a: Scene, b: Scene) => (rank.get(a.id) ?? a.index) - (rank.get(b.id) ?? b.index);
+  const main = scenes.filter((s) => !isThread(s)).sort(byTime);
+  const steps = scenes.filter((s) => isThread(s) && s.kind === 'nested');
+  const context = scenes.filter((s) => isThread(s) && s.kind === 'master');
+  const position = new Map<string, string>();
+  main.forEach((s, i) => position.set(s.id, `Escena ${i + 1} de ${main.length}`));
+  steps.forEach((s, i) => position.set(s.id, `Paso ${i + 1} de ${steps.length}`));
+  context.forEach((s, i) => position.set(s.id, `Escena de Malvinas ${i + 1} de ${context.length}`));
+  return scenes.map((s) => {
+    const pos = position.get(s.id) ?? s.position;
+    const kicker = isThread(s) ? `${MALVINAS_THREAD} · ${s.chapterTitle} · ${pos}` : `Capítulo ${s.chapterOrder} de ${s.chapterCount} · ${s.chapterTitle} · ${pos}`;
+    const kickerShort = isThread(s) ? `${MALVINAS_THREAD} · ${pos}` : `Cap. ${s.chapterOrder} de ${s.chapterCount} · ${pos}`;
+    return pos === s.position && kicker === s.kicker ? s : { ...s, position: pos, kicker, kickerShort };
   });
 }
 
