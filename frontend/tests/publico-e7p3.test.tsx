@@ -188,28 +188,35 @@ describe('visor público: paridad funcional con la revisión', () => {
     expect(mem.calls.filter((c) => c === 'estados/tiempos.json')).toHaveLength(1);
     expect(mem.calls.every((c) => !/research|ign|anida|preview/i.test(c))).toBe(true);
   });
-  it('escena sin geometría disponible (s14): informa el estado y la fecha incierta, no dibuja y conserva su advertencia', async () => {
+  /* E19 (cambio intencional, contrato parcial-v1 compartido por revisión y público): s14 ya no queda en blanco; los territorios de la Ley 1532 en
+     transición siguen sin dibujarse y las jurisdicciones independientes conservan la referencia condicionada de 1895. */
+  it('escena con fecha incierta (s14): informa la fecha incierta, dibuja solo lo aplicable (sin los territorios en transición) y conserva su advertencia', async () => {
     const { out } = compilar();
     await open('#h=s14', out.files);
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(screen.queryByTestId('attribution-layer')).toBeNull();
+    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    expect(l.dataset.contrato).toBe('parcial-v1');
+    // E19 tanda 2 (aplicabilidad declarada por H5): las formas de 1869 valen hasta 1884-10-15 y las de 1895 desde 1884-10-16; en la consulta incierta
+    // 1–16-X-1884 solo cubren todo el intervalo las de 1869 de Buenos Aires, Salta y Malvinas. Invariante: ningún territorio en transición dibujado.
+    expect(l.dataset.corte).toBe('1869');
+    const grupos = [...l.querySelectorAll('[data-group]')].map((e) => (e as HTMLElement).dataset.group!);
+    for (const t of ['formosa', 'misiones', 'la-pampa', 'chubut', 'tierra-del-fuego', 'neuquen', 'rio-negro', 'santa-cruz', 'patagonia']) expect(grupos.some((g) => g.endsWith(`-${t}`))).toBe(false);
     expect(screen.getByTestId('legend-estado').textContent).toMatch(/fecha incierta/);
-    expect(screen.getByTestId('hud-estado').textContent).toMatch(/sin mapa político/);
   });
-  it('entradas sin estado (s01) no consultan ni heredan; el orden no cronológico (1869 → s14 → 1960 → s01) siempre dibuja solo su portador', async () => {
+  it('entradas sin estado (s01) no consultan ni heredan; el orden no cronológico (1869 → malvinas-07 → 1960 → s01) siempre dibuja solo su portador', async () => {
     const { out } = compilar();
     await open('#h=s01', out.files);
     await new Promise((r) => setTimeout(r, 200));
     expect(screen.queryByTestId('hud-estado')).toBeNull();
     go('#p=corte-1869'); await waitFor(() => expect(screen.getByTestId('attribution-layer').dataset.corte).toBe('1869'));
-    go('#h=s14'); await waitFor(() => expect(screen.queryByTestId('attribution-layer')).toBeNull());
+    go('#h=malvinas-07'); await waitFor(() => expect(screen.queryByTestId('attribution-layer')).toBeNull()); // E19 tanda 2: escena sin geometría
     go('#p=corte-1960'); await waitFor(() => expect(screen.getByTestId('attribution-layer').dataset.corte).toBe('1960'));
     go('#h=s01'); await waitFor(() => expect(screen.queryByTestId('attribution-layer')).toBeNull());
   });
   it('los diez cortes censales: los cinco con portador propio lo dibujan, 1970 y 1980 usan la referencia condicionada de 1960 y 1914/2001/2010 informan sin dibujar', { timeout: 90000 }, async () => {
     const { out } = compilar();
     await open('#p=corte-1869', out.files);
-    const esperado: Record<number, [string | null, string | null]> = { 1895: ['1895', 'observacion_exacta'], 1947: ['1947', 'observacion_exacta'], 1960: ['1960', 'observacion_exacta'], 1970: ['1960', 'referencia_condicionada'], 1980: ['1960', 'referencia_condicionada'], 1991: ['1991', 'observacion_exacta'], 1914: [null, null], 2001: [null, null], 2010: [null, null] };
+    const esperado: Record<number, [string | null, string | null]> = { 1895: ['1895', 'observacion_exacta'], 1947: ['1947', 'observacion_exacta'], 1960: ['1960', 'observacion_exacta'], 1970: ['1960', 'referencia_condicionada'], 1980: ['1960', 'referencia_condicionada'], 1991: ['1991', 'observacion_exacta'], 1914: ['1895', 'referencia_condicionada'] /* E19: parcial, Los Andes sin geometría */, 2001: [null, null], 2010: [null, null] };
     for (const [y, [corte, uso]] of Object.entries(esperado)) {
       go(`#p=corte-${y}`);
       if (corte) await waitFor(() => { const c = screen.getByTestId('attribution-layer'); expect(c.dataset.corte).toBe(corte); expect(c.dataset.uso).toBe(uso); }, { timeout: 8000 });

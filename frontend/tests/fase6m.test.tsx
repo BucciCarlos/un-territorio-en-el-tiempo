@@ -178,8 +178,10 @@ describe('prototipo interno de manchas (6P): sin respaldo documental, solo en la
     expect(screen.queryByTestId('legend-areas')).toBeNull();
     // E18 (cambio intencional): las ciudades de la escena son las de sus acontecimientos (Mendoza y San Juan); las anteriores siguen por su vigencia
     // en la capa histórica (Santiago del Estero) y Sancti Spíritu (abandonado en 1529) ya no se arrastra.
-    expect(container.querySelectorAll('.sx-city').length).toBe(2);
-    await waitFor(() => expect(container.querySelector('[data-asentamiento="santiago-del-estero"]')).not.toBeNull());
+    // E19 (cambio intencional): la escena consulta su fecha de estado (2-III-1561): Mendoza; San Juan (1562) todavía no se muestra como ocurrida.
+    expect(container.querySelectorAll('.sx-city').length).toBe(1);
+    // E19 tanda 2: el encuadre de s04 (Cuyo, sin Gaboto) deja a Santiago fuera del recuadro; Mendoza sigue en la capa histórica.
+    await waitFor(() => expect(container.querySelector('[data-asentamiento="mendoza"]')).not.toBeNull());
     expect(container.querySelector('[data-asentamiento="sancti-spiritu"], [data-testid="settlement-gaboto"]')).toBeNull();
   });
 
@@ -266,7 +268,7 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     await waitFor(() => expect(container.querySelector('.sx-hcity')).not.toBeNull());
     const cities = () => [...container.querySelectorAll('.sx-city, .sx-hcity')].map((c) => c.getAttribute('data-testid')).join('|');
     const base = cities();
-    expect(container.querySelectorAll('.sx-city').length).toBe(2); // Mendoza y San Juan (acontecimientos de la escena)
+    expect(container.querySelectorAll('.sx-city').length).toBe(1); // E19: Mendoza (acontecimiento ya ocurrido en la fecha de la escena)
     await user.click(screen.getByTestId('toggle-limites'));
     expect(cities()).toBe(base);
     await user.click(screen.getByTestId('toggle-limites'));
@@ -304,8 +306,9 @@ describe('«Mostrar límites actuales»: capa de referencia independiente de las
     const { container } = renderApp('#h=s04', f.fn);
     await waitReady(container);
     expect(screen.getByTestId('toggle-limites')).toBeDisabled();
-    expect(container.querySelectorAll('.sx-city').length).toBe(2); // E18: ver arriba
-    await waitFor(() => expect(container.querySelector('[data-asentamiento="santiago-del-estero"]')).not.toBeNull());
+    expect(container.querySelectorAll('.sx-city').length).toBe(1); // E19: ver arriba
+    // E19 tanda 2: el encuadre de s04 (Cuyo, sin Gaboto) deja a Santiago fuera del recuadro; Mendoza sigue en la capa histórica.
+    await waitFor(() => expect(container.querySelector('[data-asentamiento="mendoza"]')).not.toBeNull());
   });
 });
 

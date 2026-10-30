@@ -304,7 +304,9 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     const user=userEvent.setup(); const {container}=renderApp('#h=s16'); await waitReady(container);
     expect(screen.getByTestId('toggle-limites')).toHaveAttribute('aria-checked','false');
     await user.click(screen.getByTestId('toggle-limites'));
-    expect(await screen.findByTestId('story-province-labels')).toHaveTextContent(/Buenos Aires|Córdoba|Chubut/);
+    // E19 (cambio intencional): s16 (28-II-1957) tiene ahora reconstrucción parcial aplicable; los límites actuales se AGREGAN como trazado secundario
+    // y sus nombres solo aparecen si no repiten uno de la reconstrucción. La elección explícita sigue siendo necesaria.
+    expect(await screen.findByTestId('story-provinces')).toHaveAttribute('class', expect.stringMatching(/sx-prov/));
   });
 
   it('en la apertura precolonial los límites actuales están ocultos; la elección de la persona se conserva entre escenas', async () => {
@@ -328,7 +330,9 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     const svg = screen.getByTestId('story-svg');
     // 7A: la base geográfica física (costa, lagos y ríos de HOY, sin fronteras) también se dibuja como trazado, siempre como referencia de orientación
     // 7T-D: los símbolos del piloto de iconografía (bandera, monumento, espadas) son marcas de 14 px, no trazados territoriales
-    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line, .sx-evicon path')];
+    // E19 (cambio intencional): s12 (13-X-1862) dibuja la atribución retrospectiva aplicable por jurisdicción (AT, `data-boundaries="retrospective"`);
+    // sigue sin haber fronteras de época ni otras capas territoriales.
+    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line, .sx-evicon path, [data-testid="attribution-layer"][data-boundaries="retrospective"] path, path.sx-prov')]; // límites actuales agregados (secundarios) sobre la atribución
     for (const p of svg.querySelectorAll('path')) expect(allowed.includes(p), p.outerHTML.slice(0, 80)).toBe(true);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-layer-role', 'contemporary_reference');
     expect(container.querySelector('[data-layer-category], [data-layer-id], .marker, .shape--census')).toBeNull();

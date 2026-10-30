@@ -25,7 +25,8 @@
 .sx-hlink__year { font: 600 10px var(--font-mono); letter-spacing: 0.04em; fill: rgb(240 222 170 / 0.85); stroke-width: 3px; }
 
 /* Organizaciones de época (sede documentada) */
-.sx-horg__halo { fill: rgb(222 168 104 / 0.07); stroke: rgb(222 168 104 / 0.75); stroke-width: 1.1; stroke-dasharray: 3 3; }
+/* E19 · SE: aro pequeño de tamaño fijo en pantalla, sin relleno: marca la sede, no un área (un halo grande se leería como jurisdicción). */
+.sx-horg__halo { fill: none; stroke: rgb(222 168 104 / 0.85); stroke-width: 1.3; stroke-dasharray: 2.2 1.8; }
 .sx-horg[data-plan="true"] .sx-horg__halo { stroke-dasharray: 1 3; stroke-linecap: round; fill: none; }
 .sx-horg[data-estado="transicion"] { opacity: 0.6; }
 .sx-horg__label tspan[data-estado="transicion"] { opacity: 0.55; font-style: italic; }
@@ -45,7 +46,7 @@
 
 /* Leyenda */
 .sx-legend .sx-sw--silueta { background: rgb(132 166 190 / 0.32); border: 0; border-radius: 2px; }
-.sx-legend .sx-sw--horg { width: 12px; height: 12px; margin-inline: 5px; border-radius: 50%; border: 1.2px dashed rgb(222 168 104 / 0.9); background: rgb(222 168 104 / 0.08); }
+.sx-legend .sx-sw--horg { width: 10px; height: 10px; margin-inline: 6px; border-radius: 50%; border: 1.3px dashed rgb(222 168 104 / 0.95); background: none; }
 .sx-legend .sx-sw--horg-plan { width: 12px; height: 12px; margin-inline: 5px; border-radius: 50%; border: 1.4px dotted rgb(222 168 104 / 0.8); }
 .sx-legend .sx-sw--hcity { width: 6px; height: 6px; margin-inline: 8px; border-radius: 50%; background: rgb(236 225 196 / 0.85); }
 .sx-legend .sx-sw--hcity-old { width: 7px; height: 7px; margin-inline: 7px; border-radius: 50%; border: 1px dashed rgb(236 225 196 / 0.6); }
@@ -61,3 +62,36 @@
 /* La fila de la silueta es la única que en móvil puede ocupar dos líneas: su texto es la advertencia principal del mapa. */
 .sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"], .sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"] * { white-space: normal; text-overflow: clip; }
 .sx[data-wide="false"] .sx-legend__row[data-testid="legend-silueta"] { padding-right: 46px; }
+
+/* E19 · BT sobre una ciudad vigente: insignia desplazada en pantalla con una guía corta hacia la localidad (no ubica el campo de batalla). */
+.sx-city[data-insignia="desplazada"] .sx-city__leader { stroke: rgb(240 222 170 / 0.7); stroke-width: 1; }
+
+/* E19 · FC: esquema de dirección general fuera de la métrica del mapa (no es un recorrido). */
+.sx-fc { position: absolute; z-index: 6; max-width: min(320px, calc(100vw - 32px)); padding: 0.45rem 0.65rem; border: 1px solid rgb(205 220 228 / 0.28);
+  border-radius: 6px; background: rgb(7 17 29 / 0.82); color: var(--parch-hi, #ece1c4); font: 500 12px/1.35 var(--font-ui); pointer-events: auto; }
+.sx-fc__esquema { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; font-weight: 600; letter-spacing: 0.01em; }
+.sx-fc__flecha { color: rgb(240 205 140 / 0.95); font-weight: 400; }
+.sx-fc__nota { display: block; margin-top: 0.2rem; font-size: 11px; opacity: 0.78; font-style: italic; }
+.sx[data-wide="false"] .sx-fc { font-size: 11.5px; }
+
+/* E19 · leyenda contextual: las filas P2 solo en la leyenda completa; la atribución parcial lleva su resumen. */
+.sx-legend__row[data-testid="legend-attribution-parcial"] .sx-legend__desc { font-style: italic; }
+
+/* E19 tanda 2 · sede posible (fuente secundaria o candidata): aro de puntos, más tenue; nunca un área. */
+.sx-horg[data-sede="posible"] .sx-horg__halo { stroke-dasharray: 0.8 2.4; stroke-linecap: round; stroke: rgb(222 168 104 / 0.7); }
+.sx-horg[data-sede="posible"] .sx-horg__label { font-style: italic; fill: rgb(236 200 144 / 0.78); }
+.sx-legend .sx-sw--horg-posible { width: 10px; height: 10px; margin-inline: 6px; border-radius: 50%; border: 1.4px dotted rgb(222 168 104 / 0.85); background: none; }
+
+/* E19 · F4: anillo de foco sin relleno y de radio fijo pequeño: señala, no delimita. */
+.sx .sx-ring__line { fill: none; stroke-dasharray: 2 3; }
+.sx .sx-ring__label { font-size: 17px; }
+
+/* E19 · F4: más mapa en pantallas angostas (390×844, 360×640). El texto de la escena conserva todo su contenido con desplazamiento propio;
+   la fecha grande se reduce. No cambia el significado de ninguna capa (E19-VR §3, regla 7). */
+.sx[data-wide="false"] .sx-hud { max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; }
+.sx[data-wide="false"] .sx-hud__display { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+.sx[data-wide="false"] .sx-hud__display[data-size="span"] { font-size: clamp(1.8rem, 8.5vw, 2.6rem); }
+@media (max-height: 700px) {
+  .sx[data-wide="false"] .sx-hud { max-height: 36dvh; }
+  .sx[data-wide="false"] .sx-hud__display { font-size: clamp(2rem, 10vw, 2.8rem); }
+}

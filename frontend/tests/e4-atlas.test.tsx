@@ -33,6 +33,29 @@ const open = async (hash: string, fetchImpl: unknown = diskFetch()) => {
 };
 const go = (hash: string) => act(() => { window.history.replaceState(null, '', hash); window.dispatchEvent(new PopStateEvent('popstate')); });
 const layer = () => screen.queryByTestId('attribution-layer');
+/* E19 · contrato parcial-v1: invariantes derivados del catálogo (no de la salida del resolutor). Una entidad cuyo estado cambia DENTRO de la consulta
+   (transición o conflicto) no puede tener grupo dibujado; todo grupo dibujado pertenece a una entidad con un único estado cierto en la consulta. */
+const CAT = JSON.parse(readFileSync(resolve(ROOT, 'public/data/estados/estados.json'), 'utf8'));
+const cambioCotas = (id: string) => { const f = CAT.cambios.find((c: any) => c.id === id).fecha; return f.tipo === 'intervalo' ? [f.desde, f.hasta] : f.tipo === 'dia' ? [f.valor, f.valor] : [`${f.valor}-01-01`, `${f.valor}-12-31`]; };
+const posibleDe = (s: any) => [s.vigencia.desde.cambio ? cambioCotas(s.vigencia.desde.cambio)[0] : CAT.alcance.desde, s.vigencia.hasta.cambio ? cambioCotas(s.vigencia.hasta.cambio)[1] : CAT.alcance.hasta];
+const enTransicion = (d: string, h: string) => new Set(Object.keys(CAT.entidades).filter((ent) => {
+  const st = CAT.estados.filter((s: any) => s.entidad === ent);
+  const cierto = st.some((s: any) => { const t = s.vigencia.tramoCierto; return t.desde && t.hasta && t.desde <= d && h <= t.hasta; });
+  const toca = st.some((s: any) => { const [a, b] = posibleDe(s); return a <= h && b >= d; });
+  // abiertas: candidatas de un conflicto también dejan la entidad en transición; el criterio de arriba ya las cubre por sus cotas
+  return toca && !cierto;
+}));
+const entidadDeGrupo = (g: string) => CAT.estados.find((s: any) => s.geometria.some((x: any) => x.grupo === g))?.entidad;
+const gruposDibujados = () => [...(layer()?.querySelectorAll('[data-group]') ?? [])].map((e) => (e as HTMLElement).dataset.group!);
+const verificarParcial = (d: string, h: string) => {
+  const l = layer()!;
+  expect(l.dataset.contrato).toBe('parcial-v1');
+  const dib = gruposDibujados();
+  expect(dib.length).toBeGreaterThan(0);
+  const trans = enTransicion(d, h);
+  for (const g of dib) expect(trans.has(entidadDeGrupo(g)), `${g} pertenece a una entidad en transición`).toBe(false);
+  return dib;
+};
 const toggle = () => screen.getByTestId('toggle-limites');
 
 describe('escenas con marco aplicable', () => {
@@ -76,24 +99,27 @@ describe('escenas con marco aplicable', () => {
 });
 
 describe('sin geometría aplicable, sin estado y fuera de alcance', () => {
-  it('s14 (Ley 1532, fecha incierta): informa el estado, no dibuja ninguna geometría y lo explica', async () => {
+  /* E19 (cambio intencional, contrato parcial-v1): antes ningún grupo se dibujaba porque UNA entidad incierta invalidaba el marco completo. Ahora
+     las jurisdicciones en transición (Ley 1532) siguen sin dibujarse y se explican; las independientes conservan su reconstrucción aplicable. */
+  it('s14 (Ley 1532, fecha incierta): los territorios en transición no se dibujan y se explican; las jurisdicciones independientes conservan su reconstrucción', async () => {
     await open('#h=s14');
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(layer()).toBeNull();
-    expect(screen.getByTestId('legend-estado').dataset.naturaleza).toBe('sin_geometria');
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    const dib = verificarParcial('1884-10-01', '1884-10-16');
+    for (const t of ['formosa', 'misiones', 'la-pampa', 'chubut', 'tierra-del-fuego', 'neuquen', 'rio-negro', 'santa-cruz']) expect(dib.map(entidadDeGrupo)).not.toContain(t);
+    expect(layer()!.dataset.uso).toBe('referencia_condicionada');
     expect(screen.getByTestId('legend-estado').textContent).toMatch(/fecha incierta/);
-    expect(screen.getByTestId('legend-estado').textContent).toMatch(/en transición o es discutida|no existe una reconstrucción/);
-    expect(screen.getByTestId('hud-estado').textContent).toMatch(/sin mapa político/);
-    expect(screen.getByTestId('legend-historical')).toBeInTheDocument(); // la base física y la referencia actual siguen sin jurisdicciones de época
+    expect(screen.getByTestId('legend-attribution-parcial').textContent).toMatch(/jurisdicciones/);
   });
 
-  it('s15 y s16 tampoco dibujan; el contorno actual y la base física permanecen', async () => {
+  it('s15 y s16: solo grupos de entidades con estado cierto; el contorno actual y la base física permanecen', async () => {
     await open('#h=s15');
-    await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(layer()).toBeNull();
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    verificarParcial('1884-10-01', '1884-10-16');
     go('#h=s16');
     await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's16'));
-    expect(layer()).toBeNull();
+    await waitFor(() => expect(layer()?.dataset.corte).toBe('1960'));
+    verificarParcial('1957-02-28', '1957-02-28');
     expect(screen.getByTestId('story-reference')).toBeInTheDocument();
   });
 
@@ -109,7 +135,10 @@ describe('sin geometría aplicable, sin estado y fuera de alcance', () => {
     const user = userEvent.setup();
     await open('#h=s12');
     await waitFor(() => expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/));
-    expect(layer()).toBeNull();
+    // E19: los siete espacios de la Ley 28 (en transición ese día) no se dibujan; sí las provincias independientes de ese cambio.
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    const dib = verificarParcial('1862-10-13', '1862-10-13');
+    for (const t of ['chaco', 'formosa', 'misiones', 'la-pampa', 'tierra-del-fuego', 'chubut', 'patagonia']) expect(dib.map(entidadDeGrupo)).not.toContain(t);
     await user.click(screen.getByTestId('open-context'));
     await user.click(screen.getByRole('tab', { name: 'Mapa y límites' }));
     const p = await screen.findByTestId('estado-territorial');
@@ -120,9 +149,10 @@ describe('sin geometría aplicable, sin estado y fuera de alcance', () => {
 
 describe('navegación: el mapa sigue a la selección y no hereda', () => {
   it('de una escena con marco a una sin marco el relleno anterior desaparece; volver recupera el portador correcto', async () => {
+    // E19 tanda 2: la escena «sin marco» es malvinas-07 (supresión de 1982); s14 ya tiene reconstrucción parcial.
     await open('#h=qc-antes-censo');
     await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
-    go('#h=s14');
+    go('#h=malvinas-07');
     await waitFor(() => expect(layer()).toBeNull());
     go('#h=qc-antes-censo');
     await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
@@ -147,8 +177,8 @@ describe('navegación: el mapa sigue a la selección y no hereda', () => {
     await open('#h=qc-antes-censo', net.fn);
     await waitFor(() => expect(net.calls).toContain('geo/jurisdicciones/1869.json'));
     expect(layer()).toBeNull();
-    go('#h=s14');
-    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 's14'));
+    go('#h=malvinas-07'); // E19 tanda 2: escena sin geometría (s14 ya usa el portador 1869)
+    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 'malvinas-07'));
     await act(async () => { net.release('geo/jurisdicciones/1869.json'); await new Promise((r) => setTimeout(r, 120)); });
     expect(layer()).toBeNull();
   });
@@ -157,7 +187,7 @@ describe('navegación: el mapa sigue a la selección y no hereda', () => {
     const net = controlledFetch();
     await open('#h=qc-antes-censo', net.fn);
     await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
-    go('#h=s14'); await waitFor(() => expect(layer()).toBeNull());
+    go('#h=malvinas-07'); await waitFor(() => expect(layer()).toBeNull()); // E19 tanda 2: escena sin geometría
     go('#h=qc-antes-censo'); await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
     expect(net.calls.filter((c) => c === 'geo/jurisdicciones/1869.json')).toHaveLength(1);
     expect(net.calls.filter((c) => c === 'estados/estados.json')).toHaveLength(1);
@@ -174,17 +204,19 @@ describe('navegación: el mapa sigue a la selección y no hereda', () => {
 });
 
 describe('acontecimientos: su fecha propia prevalece sobre la de la escena', () => {
-  it('s12 sin marco (13-10-1862); su acontecimiento de 1865 usa SU fecha y la referencia condicionada de 1869; al volver a la escena el marco desaparece', async () => {
+  it('s12 (13-10-1862, Ley 28 en curso): parcial; su acontecimiento de 1865 usa SU fecha y dibuja más grupos; al volver a la escena vuelve el parcial', async () => {
     await open('#h=s12');
     await waitFor(() => expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/));
-    expect(layer()).toBeNull();
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    const enEscena = verificarParcial('1862-10-13', '1862-10-13').length;
     go('#h=s12&e=6D%3Ah31-paraguay');
-    const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    await waitFor(() => expect(screen.getByTestId('hud-estado').textContent).toMatch(/1865/));
+    await waitFor(() => expect(gruposDibujados().length).toBeGreaterThan(enEscena));
+    const l = layer()!;
     expect(l.dataset.corte).toBe('1869');
     expect(l.dataset.uso).toBe('referencia_condicionada');
-    expect(screen.getByTestId('hud-estado').textContent).toMatch(/1865/);
     go('#h=s12');
-    await waitFor(() => expect(layer()).toBeNull());
+    await waitFor(() => expect(gruposDibujados().length).toBe(enEscena));
     expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/);
   });
   it('malvinas-05: la escena y su acontecimiento de 1960 usan el censo de 1960 como observación en la fecha del hecho', async () => {
@@ -214,10 +246,13 @@ describe('censos', () => {
     expect((await screen.findByTestId('attribution-panel')).textContent).toMatch(/Referencia del censo de 1960 para la fecha consultada \(1970\)/);
     expect(screen.getByTestId('attribution-referencia').textContent).toMatch(/No es una geometría de esa fecha/);
   });
-  it('1914 y 2010: sin geometría; explican el motivo (Los Andes / fuera del alcance) sin dibujar ni heredar', async () => {
+  it('1914 (atribución propia deshabilitada) usa la referencia condicionada de 1895 solo para lo aplicable; Los Andes sin geometría; 2010 fuera del alcance', async () => {
     await open('#p=corte-1914');
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(layer()).toBeNull();
+    await waitFor(() => expect(layer()?.dataset.corte).toBe('1895'));
+    expect(layer()!.dataset.uso).toBe('referencia_condicionada');
+    const dib = verificarParcial('1914-06-01', '1914-06-01').map(entidadDeGrupo);
+    for (const t of ['los-andes', 'puna', 'salta', 'jujuy', 'catamarca']) expect(dib).not.toContain(t); // la Ley 3906 (1900) acota sus grupos de 1895
     go('#p=corte-2010');
     await waitFor(() => expect(screen.getByTestId('legend-estado').textContent).toMatch(/1862–1994/));
     expect(layer()).toBeNull();
@@ -250,13 +285,13 @@ describe('límites actuales', () => {
     expect(document.body.textContent).not.toMatch(/ref\. 1[78]\d\d/); // ninguna referencia anterior de otra época
   });
   it('encendido en una escena sin geometría histórica: son solo referencia, no se presentan como límites de la época', async () => {
-    await open('#h=s14');
+    await open('#h=malvinas-07'); // E19: s14 ya tiene reconstrucción parcial; la guerra de 1982 conserva su supresión geométrica
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
     fireEvent.click(toggle());
     const prov = await screen.findByTestId('story-provinces');
     expect(prov.getAttribute('class')).not.toMatch(/secondary/);
     expect(screen.getByTestId('legend-provinces').textContent).toMatch(/nunca las de la época/);
-    expect(screen.getByTestId('legend-estado').textContent).toMatch(/sin dibujarlos|no se dibuja una configuración/);
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/sin dibujarlos|no se dibuja una configuración|sin dibujar la reconstrucción/);
   });
 });
 

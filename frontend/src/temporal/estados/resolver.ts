@@ -2,11 +2,11 @@ import { comparar, copiar, indicesDe, planoDe } from './catalogo';
 import type { Indices, RangoEstado } from './catalogo';
 import { fechaCatACotas, fechaEstadoAConsulta, ordinal, validarRango } from './dates';
 import { construirLeyenda } from './leyenda';
-import { ProxyParcialNoHabilitado } from './types';
+import { ContratoParcialDesconocido, ProxyParcialNoHabilitado } from './types';
 import type {
-  Aviso, CatalogoIndexado, CambioCat, CambioResumen, ConsultaEstado, ControlEnFecha, DecisionMarco,
-  EntidadEnFecha, EstadoCat, EstadoEnFecha, EstadosDoc, FuenteEnFecha, GeometriaCat, Impedimento,
-  MotivoSinDibujo, ResultadoEstado, TiemposDoc,
+  Aviso, CatalogoIndexado, CambioCat, CambioResumen, CondicionParcial, ConsultaEstado, ControlEnFecha, DecisionMarco, DecisionParcial,
+  EntidadEnFecha, EntidadParcial, EstadoCat, EstadoEnFecha, EstadosDoc, FuenteEnFecha, GeometriaCat, GrupoParcial, Impedimento,
+  MotivoParcial, MotivoSinDibujo, ResultadoEstado, TiemposDoc, TramoAplicable,
 } from './types';
 
 const intersecta = (a: number, b: number, c: number, d: number) => a <= d && c <= b;
@@ -166,10 +166,116 @@ function elegirMarco(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFech
   };
 }
 
+/* ───────────────────────── E19 · contrato parcial versionado ───────────────────────── */
+/** Condiciones de selección del contrato `parcial-v1`, todas comprobadas por `elegirParcial` (no es un interruptor permisivo). */
+export const CONDICIONES_PARCIAL_V1: readonly CondicionParcial[] = Object.freeze([
+  'estado_cierto_en_toda_la_consulta', 'geometria_del_mismo_estado', 'aplicabilidad_declarada_cubre_la_consulta',
+  'un_solo_portador_sin_mosaico', 'arcos_solo_entre_grupos_dibujados', 'supresion_de_la_entrada', 'sin_calculo_en_compilacion_publica',
+]);
+const CONTRATOS = new Set(['parcial-v1']);
+const DIA = (n: number) => { // ordinal → ISO (inverso de `ordinal`)
+  let y = Math.floor(n / 365.2425) + 1;
+  while (ordinal(`${String(y).padStart(4, '0')}-01-01`) > n) y--;
+  while (ordinal(`${String(y + 1).padStart(4, '0')}-01-01`) <= n) y++;
+  let m = 1;
+  while (m < 12 && ordinal(`${String(y).padStart(4, '0')}-${String(m + 1).padStart(2, '0')}-01`) <= n) m++;
+  const d = n - ordinal(`${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-01`) + 1;
+  return `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+};
+
+/** Ventanas de uso de un grupo: su observación más la referencia condicionada calculada o, si la hay, los tramos DECLARADOS (nunca la ventana del estado). */
+function usosDeGrupo(g: GeometriaCat): Array<GrupoParcial['aplicabilidad']> {
+  const obs = { desde: g.observadaEn.desde, hasta: g.observadaEn.hasta, cotaInferior: null, cotaSuperior: null };
+  const a = g.aplicabilidad;
+  if (a?.declarada) return [...(g.reutilizacion ? [] : [obs]), ...(a.tramos ?? []).map((t) => ({ desde: t.desde, hasta: t.hasta, cotaInferior: null, cotaSuperior: t.continuaPorRegla ?? null, declarada: true, certezaEspacial: t.certezaEspacial, fundamento: t.fundamento }))];
+  const ref = a?.referencia;
+  return ref ? [{ desde: ref.desde, hasta: ref.hasta, cotaInferior: ref.cotaInferior, cotaSuperior: ref.cotaSuperior }]
+    : [{ ...obs, cotaInferior: a?.motivoSinReferencia?.cotaInferior ?? null, cotaSuperior: a?.motivoSinReferencia?.cotaSuperior ?? null }];
+}
+
+function vacioParcial(motivo: MotivoParcial, entidades: EntidadEnFecha[] = []): DecisionParcial {
+  return {
+    contrato: 'parcial-v1', condiciones: CONDICIONES_PARCIAL_V1, portador: null, grupos: [], gruposConocidos: [], arcos: 'solo_entre_grupos_dibujados',
+    entidades: entidades.map((e) => ({ entidad: e.entidad, nombre: e.nombre, representacion: 'sin_atribucion_dibujada', motivo, tramos: [] })),
+    candidatos: [], motivoSinDibujo: motivo,
+  };
+}
+
+/**
+ * Resolución por entidad: cada jurisdicción conserva la mejor representación sustentable con independencia de las demás. Una entidad incierta o
+ * sin geometría queda sin dibujar CON MOTIVO y no invalida a las otras. Se elige UN portador (el que dibuja más entidades con aplicabilidad
+ * declarada; a igualdad, el más cercano y luego el de corte menor): no se forman mosaicos de portadores de fechas distintas.
+ */
+function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFecha[], desde: string, hasta: string): DecisionParcial {
+  const q1 = ordinal(desde), q2 = ordinal(hasta);
+  const ciertos = new Map(entidades.filter((e) => e.vigencia === 'cierta').map((e) => [e.entidad, e.estados.find((s) => s.vigencia === 'cierta')!]));
+  const porPortador = new Map<string, GrupoParcial[]>();
+  const tramos = new Map<string, TramoAplicable[]>();
+  for (const [id] of Object.entries(doc.portadores).sort(([a], [b]) => comparar(a, b))) {
+    const lista: GrupoParcial[] = [];
+    for (const { estado, geometria: g } of indices.grupos.get(id) ?? []) {
+      const r = indices.rangos.get(estado.id)!;
+      const usos = usosDeGrupo(g);
+      for (const u of usos) {
+        // Tramos parciales: intersección de la consulta, de cada uso del grupo y del tramo CIERTO de su estado.
+        const lo = Math.max(q1, ordinal(u.desde), r.ciertoDesde ?? Infinity), hi = Math.min(q2, ordinal(u.hasta), r.ciertoHasta ?? -Infinity);
+        if (lo > hi) continue;
+        const obs = ordinal(g.observadaEn.desde) <= lo && hi <= ordinal(g.observadaEn.hasta);
+        const t = tramos.get(estado.entidad) ?? [];
+        if (!t.some((x) => x.desde === DIA(lo) && x.hasta === DIA(hi) && x.portador === id && x.grupo === g.grupo)) t.push({ desde: DIA(lo), hasta: DIA(hi), portador: id, grupo: g.grupo, uso: obs ? 'observacion' : 'referencia_condicionada' });
+        tramos.set(estado.entidad, t);
+      }
+      if (ciertos.get(estado.entidad)?.estadoId !== estado.id) continue;          // geometria_del_mismo_estado + estado_cierto
+      const u = usos.find((x) => ordinal(x.desde) <= q1 && q2 <= ordinal(x.hasta));
+      if (!u) continue;                                                          // aplicabilidad_declarada_cubre_la_consulta
+      if (lista.some((x) => x.entidad === estado.entidad)) continue;              // una forma por entidad
+      const obs = ordinal(g.observadaEn.desde) <= q1 && q2 <= ordinal(g.observadaEn.hasta);
+      const control = entidades.find((e) => e.entidad === estado.entidad)!.planos.controlEfectivo;
+      lista.push({
+        grupo: g.grupo, entidad: estado.entidad, estadoId: estado.id, regla: g.regla, certezaLimites: g.certezaLimites, limitaciones: g.limitaciones,
+        ...(Array.isArray(control) && control.length ? { control } : {}), uso: obs ? 'observacion' : 'referencia_condicionada', aplicabilidad: u,
+        ...(g.reutilizacion ? { reutilizacion: g.reutilizacion } : {}),
+      });
+    }
+    porPortador.set(id, lista.sort((x, y) => comparar(x.grupo, y.grupo)));
+  }
+  const candidatos = [...porPortador].map(([portador, grupos]) => {
+    const p = doc.portadores[portador]!;
+    return { portador, grupos: grupos.length, distanciaDias: Math.max(ordinal(p.fechaCorte.desde) - q2, q1 - ordinal(p.fechaCorte.hasta), 0) };
+  });
+  const elegido = [...candidatos].filter((c) => c.grupos > 0)
+    .sort((a, b) => b.grupos - a.grupos || a.distanciaDias - b.distanciaDias || doc.portadores[a.portador]!.corte - doc.portadores[b.portador]!.corte)[0];
+  const grupos = elegido ? porPortador.get(elegido.portador)! : [];
+  const p = elegido ? doc.portadores[elegido.portador]! : null;
+  const lista: EntidadParcial[] = entidades.map((e) => {
+    const t = (tramos.get(e.entidad) ?? []).sort((a, b) => comparar(a.desde, b.desde) || comparar(a.portador, b.portador));
+    const g = grupos.find((x) => x.entidad === e.entidad);
+    if (g) return { entidad: e.entidad, nombre: e.nombre, representacion: 'atribucion', grupo: g.grupo, uso: g.uso, tramos: t };
+    let motivo: MotivoParcial;
+    if (e.vigencia !== 'cierta') motivo = 'estado_posible_no_cierto';
+    else if (!indices.estados.get(ciertos.get(e.entidad)!.estadoId)!.geometria.length) motivo = 'estado_sin_geometria';
+    else if ([...porPortador.values()].some((l) => l.some((x) => x.entidad === e.entidad))) motivo = 'aplicable_en_otro_portador';
+    else motivo = 'aplicabilidad_no_cubre_la_consulta';
+    return { entidad: e.entidad, nombre: e.nombre, representacion: 'sin_atribucion_dibujada', motivo, tramos: t };
+  });
+  return {
+    contrato: 'parcial-v1', condiciones: CONDICIONES_PARCIAL_V1, grupos, arcos: 'solo_entre_grupos_dibujados', entidades: lista,
+    gruposConocidos: elegido ? [...new Set((indices.grupos.get(elegido.portador) ?? []).map((x) => x.geometria.grupo))].sort(comparar) : [],
+    candidatos: candidatos.sort((a, b) => comparar(a.portador, b.portador)),
+    motivoSinDibujo: grupos.length ? null : entidades.some((e) => e.vigencia !== 'cierta') && !entidades.some((e) => e.vigencia === 'cierta') ? 'estado_posible_no_cierto' : 'aplicabilidad_no_cubre_la_consulta',
+    portador: p && elegido ? { id: elegido.portador, archivo: p.archivo, corte: p.corte, fechaCorte: p.fechaCorte, uso: desde >= p.fechaCorte.desde && hasta <= p.fechaCorte.hasta ? 'observacion_exacta' : 'referencia_condicionada', naturaleza: 'retrospectiva_censal', fronteraAcreditada: false } : null,
+  };
+}
+
 export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado): ResultadoEstado {
   if ((consulta.opciones as { proxyParcial?: boolean } | undefined)?.proxyParcial === true) {
     const error = new ProxyParcialNoHabilitado('H0 solo habilita el marco completo; proxyParcial está reservado.');
     error.name = 'ProxyParcialNoHabilitado'; throw error;
+  }
+  const contrato = (consulta.opciones as { contrato?: unknown } | undefined)?.contrato;
+  if (contrato !== undefined && !CONTRATOS.has(contrato as string)) {
+    const error = new ContratoParcialDesconocido(`Contrato parcial desconocido: ${String(contrato)}. Versiones admitidas: ${[...CONTRATOS].join(', ')}.`);
+    error.name = 'ContratoParcialDesconocido'; throw error;
   }
   if (!['revision', 'publica'].includes(consulta.compilacion) || !['estado', 'sin_estado'].includes(consulta.modo) || !['permitida', 'suprimida'].includes(consulta.geometria)) throw new Error('Consulta de estado incompatible con H0');
   const indices = indicesDe(cat), doc = cat.doc;
@@ -177,6 +283,7 @@ export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado):
   const alcance = { desde: doc.alcance.desde, hasta: doc.alcance.hasta };
   let catalogo: ResultadoEstado['catalogo'] = 'dentro_del_alcance';
   let marco = vacio('consulta_sin_fecha');
+  let parcial: DecisionParcial | undefined = contrato ? vacioParcial('consulta_sin_fecha') : undefined;
   let entidades: EntidadEnFecha[] = [];
   const f = consulta.modo === 'estado' ? consulta.fecha : null;
   if (f) validarRango(f.desde, f.hasta);
@@ -189,11 +296,14 @@ export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado):
   if (consulta.compilacion === 'publica') {
     // Defensa en profundidad: no se calculan ni devuelven fichas, candidatos, archivos o fuentes de investigación.
     marco = vacio('compilacion_publica_sin_aprobacion');
+    if (parcial) parcial = vacioParcial('compilacion_publica_sin_aprobacion');
   } else if (catalogo === 'sin_estado_por_entrada') {
     marco = vacio('entrada_editorial');
+    if (parcial) parcial = vacioParcial('entrada_editorial');
     avisos.push({ codigo: 'entrada_editorial', nivel: 'info', texto: 'Esta entrada es editorial y no representa un estado territorial.' });
   } else if (catalogo === 'antes_del_alcance' || catalogo === 'despues_del_alcance') {
     marco = vacio('consulta_fuera_del_alcance');
+    if (parcial) parcial = vacioParcial('consulta_fuera_del_alcance');
     avisos.push({ codigo: 'fuera_del_alcance_del_catalogo', nivel: 'impide_dibujo', texto: 'La fecha queda fuera del alcance documental del catálogo; no se extrapolan estados.' });
   } else if (f) {
     const desde = f.desde < alcance.desde ? alcance.desde : f.desde;
@@ -203,6 +313,7 @@ export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado):
     entidades = entidadesEnFecha(doc, indices, ordinal(desde), ordinal(hasta), avisos);
     marco = elegirMarco(doc, indices, entidades, desde, hasta);
     if (consulta.geometria === 'suprimida') marco = { ...marco, aplicable: false, portador: null, grupos: [], motivoSinDibujo: 'suprimida_por_la_entrada' };
+    if (parcial) parcial = consulta.geometria === 'suprimida' ? vacioParcial('suprimida_por_la_entrada', entidades) : elegirParcial(doc, indices, entidades, desde, hasta);
     for (const e of entidades) {
       const grupo = marco.grupos.find(g => g.entidad === e.entidad);
       e.dibujo = grupo ? { dibujar: true, grupo: grupo.grupo } : { dibujar: false, motivoSinDibujo: marco.motivoSinDibujo ?? 'estado_sin_geometria_en_el_portador' };
@@ -212,7 +323,7 @@ export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado):
   }
   const unicos = [...new Map(avisos.map(a => [JSON.stringify(a), a])).values()];
   // Copia de salida: ni el consumidor ni una consulta posterior comparten objetos mutables con el índice.
-  return copiar({ version: 1, consulta, catalogo, alcance, entidades, marco, avisos: unicos,
+  return copiar({ version: 1, consulta, catalogo, alcance, entidades, marco, ...(parcial ? { parcial } : {}), avisos: unicos,
     leyenda: construirLeyenda(doc.warning, consulta, marco), derechos: { publicable: false, bloqueos, restricciones: indices.restricciones },
   });
 }

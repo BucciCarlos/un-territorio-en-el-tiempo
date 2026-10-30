@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildEstadosDoc, stable, validateEstados } from './lib/estados.mjs';
+import { adyacenciasDe, buildEstadosDoc, stable, validateEstados } from './lib/estados.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const CAT = join(ROOT, 'content/estados.base.json');
@@ -23,7 +23,13 @@ const fail = (m) => { console.error('✗ ' + m); process.exitCode = 1; };
 const cat = JSON.parse(readFileSync(CAT, 'utf8'));
 const jur = JSON.parse(readFileSync(JUR, 'utf8'));
 const eventos = existsSync(EVENTOS) ? JSON.parse(readFileSync(EVENTOS, 'utf8')).events : null;
-const ctx = { jur, eventos };
+/* E19 · vecindad de los grupos de cada portador habilitado, leída de las líneas compartidas (`arcos`) del archivo de atribución ya generado
+   (salida de build-jurisdicciones; solo lectura). Sin el archivo, los grupos de ese corte quedan limitados a su observación. */
+const adyacencias = adyacenciasDe(jur, (corte) => {
+  const geo = join(ROOT, `public/data/geo/jurisdicciones/${corte}.json`);
+  return existsSync(geo) ? JSON.parse(readFileSync(geo, 'utf8')) : null;
+});
+const ctx = { jur, eventos, adyacencias };
 const { errors, warnings } = validateEstados(cat, ctx);
 for (const w of warnings) console.warn('! ' + w);
 if (errors.length) {

@@ -394,9 +394,9 @@
    "fecha": {
     "tipo": "intervalo",
     "desde": "1872-10-11",
-    "hasta": "1873-12-31",
+    "hasta": "1872-10-18",
     "certeza": "media",
-    "nota": "Sanción 11-10-1872 (ficha oficial); la publicación consta en el Registro Nacional 1870–1873, sin fecha."
+    "nota": "Sanción 11-10-1872 (ficha oficial); aprobación del Departamento del Interior «octubre 18 de 1872» según la transcripción de Wikisource (lectura parcial, propuesta E19 H5 1862-1913 › transformaciones C-1872-ley-576). La publicación en el Registro Nacional sigue sin fecha leída: cotejo pendiente."
    },
    "fuentes": [
     {
@@ -557,7 +557,7 @@
     {
      "ref": "ley-1532-1884",
      "relacion": "constitutiva",
-     "localizador": "ficha oficial: «Territorios nacionales – organización» (articulado no leído)"
+     "localizador": "ficha oficial: «Territorios nacionales – organización»; texto: transcripción del Registro Nacional 1882/84, p. 857 (educ.ar), cierre «Sanción: 1 de octubre de 1884 / Promulgación: 16 de octubre de 1884»"
     }
    ],
    "afecta": [
@@ -598,7 +598,8 @@
     ]
    },
    "legal": {
-    "sancion": "1884-10-01"
+    "sancion": "1884-10-01",
+    "promulgacion": "1884-10-16"
    },
    "conflicto": "CF-LEY-1532"
   },
@@ -3333,14 +3334,15 @@
      "nivel": "interna"
     }
    ],
-   "resolucion": "abierta",
+   "resolucion": "resuelta",
    "nota": "El catálogo conserva ambas cotas; la corrección de las escenas no se aplica aquí.",
    "afecta": {
     "cambios": [
      "C-1884-ley-1532"
     ],
     "estados": []
-   }
+   },
+   "justificacion": "No es un conflicto documental: el cierre de la transcripción del Registro Nacional 1882/84 (educ.ar, p. 857) da sanción el 1-10-1884 y promulgación el 16-10-1884. El intervalo 1–16 de octubre se conserva como transición entre sanción y promulgación (propuesta E19 H5, decisión D3)."
   },
   {
    "id": "CF-LEY-14408",

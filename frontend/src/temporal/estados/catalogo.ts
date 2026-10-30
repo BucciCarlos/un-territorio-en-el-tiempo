@@ -108,6 +108,20 @@ export function indexarCatalogo(doc: EstadosDoc): CatalogoIndexado {
         const w = g.usoComoReferencia.ventana;
         if (w.desde !== null) ordinal(w.desde); if (w.hasta !== null) ordinal(w.hasta);
         exigir(certezas.includes(g.certezaLimites) && lista(g.limitaciones) && g.limitaciones.every(id => typeof doc.limitaciones[id] === 'string'), `limitaciones/certeza de geometría inválidas en ${s.id}`);
+        if (g.aplicabilidad !== undefined) {
+          const a = g.aplicabilidad;
+          exigir(a && a.version === 1 && a.noAcredita === 'frontera_historica' && a.observacion, `aplicabilidad inválida en ${s.id}/${g.grupo}`);
+          validarRango(a.observacion.desde, a.observacion.hasta);
+          exigir(a.observacion.desde === g.observadaEn.desde && a.observacion.hasta === g.observadaEn.hasta, `aplicabilidad de ${g.grupo}: la observación no coincide con el operativo`);
+          if (a.declarada) {
+            exigir(Array.isArray(a.tramos), `aplicabilidad de ${g.grupo}: declarada sin tramos`);
+            for (const t of a.tramos!) { validarRango(t.desde, t.hasta); exigir(['aplicable', 'aplicable_con_advertencia'].includes(t.modo) && certezas.includes(t.certezaEspacial) && !!t.fundamento?.propuesta, `aplicabilidad de ${g.grupo}: tramo declarado inválido`); }
+          } else if (a.referencia !== null) {
+            validarRango(a.referencia.desde, a.referencia.hasta);
+            // La referencia contiene a la observación: nunca la reemplaza ni la desplaza.
+            exigir(a.referencia.desde <= a.observacion.desde && a.observacion.hasta <= a.referencia.hasta, `aplicabilidad de ${g.grupo}: la referencia no contiene la observación`);
+          } else exigir(!!a.motivoSinReferencia?.tipo, `aplicabilidad de ${g.grupo}: sin referencia y sin motivo`);
+        }
       }
       exigir(Array.isArray(s.control) || s.control?.estado === 'no_evaluado', `control inválido en ${s.id}`);
       if (Array.isArray(s.control)) for (const c of s.control) {

@@ -19,8 +19,10 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { componentDependencies } from './publicationDependencies.mjs';
-import { proyectarBytes, verificarProyeccion } from './estadosPublico.mjs';
+import { componentDependencies, dependenciasTerritoriales } from './publicationDependencies.mjs';
+import {
+  TERRITORIOS_ARCHIVO, documentoPublicoTerritorios, proyectarBytes, retencionesDeBytes, universoTerritorios, verificarProyeccion, verificarTerritorios,
+} from './estadosPublico.mjs';
 import { buildBibliography, bibliographyForUnit, symbolSourceRefs, validateBibliography } from '../../src/bibliography/catalog.mjs';
 import { ASSET_DIR, isRenderableAsset, placementIssues, validateSymbolCatalog } from '../../src/symbols/rules.mjs';
 
@@ -52,6 +54,17 @@ export const REQUIRED_SCOPES = {
   epilogue: ['editorial', 'historico', 'derechos', 'publicacion'],
   symbolcard: ['editorial', 'historico', 'derechos', 'publicacion'],
 };
+
+/**
+ * E19-F5 · Capas territoriales históricas (E18/E19): componente aprobable con PROYECCIÓN pública filtrada por aprobación (ver estadosPublico.mjs).
+ * Además de lo cartográfico, afirma vigencias, sedes y relaciones históricas y lleva textos propios (advertencias, notas): exige también los alcances
+ * editorial e histórico. Su archivo de revisión no se copia nunca: lo que viaja se compone a partir de su contenido aprobado y de las unidades aprobadas.
+ */
+export const TERRITORIOS_COMPONENT = 'component:territorios-historicos';
+export const TERRITORIOS_SCOPES = ['editorial', 'historico', 'geografico', 'derechos', 'publicacion'];
+const TERRITORIOS_RIGHTS = 'Elaboración del proyecto: decisiones de representación (grados, reglas de vigencia, sedes, vínculos esquemáticos) sobre fechas y entidades citadas de acontecimientos del atlas. Sin coordenadas propias: cada punto es el de un punto de cámara o de un lugar del catálogo, con la licencia de ese registro (Georef CC BY 4.0, OpenStreetMap ODbL o Wikidata CC0 según el caso), que se aprueba en su propia unidad. Sin polígonos ni itinerarios: las sedes no indican límites ni control efectivo y los puntos son referencias actuales, no sitios históricos.';
+/** Alcances que exige una unidad concreta (por defecto, los de su tipo). */
+export const requiredScopesOf = (u) => u.requiredScopes ?? REQUIRED_SCOPES[u.kind];
 
 /** Archivos de la vista de revisión que JAMÁS viajan a la compilación pública, aprobados o no. */
 export const NEVER_PUBLIC_FILES = [
@@ -411,6 +424,35 @@ export function buildInventory(review) {
     add(u);
   }
 
+  /* ── E19-F5 · Capas territoriales históricas: un componente cuyo contenido aprobable es el UNIVERSO proyectado (sin campos de revisión, sin rastro
+     de lo retenido, sin registros atados a unidades sin versión aprobable) y cuyas dependencias se declaran POR REGISTRO. Lo que viaja se filtra
+     en `compose` con las aprobaciones vigentes de esas dependencias. ── */
+  const terrDoc = review.json(TERRITORIOS_ARCHIVO);
+  if (terrDoc) {
+    const byIdNow = new Map(units.map((x) => [x.id, x]));
+    const aprobable = (id) => byIdNow.has(id) && !byIdNow.get(id).denied;
+    const deps = (d) => dependenciasTerritoriales(d, review);
+    const raw = deps(terrDoc);
+    let universo = null, sinVersionAprobable = null, sinProyeccion = [], failure = null;
+    try {
+      ({ universo, sinVersionAprobable, sinProyeccion } = universoTerritorios(terrDoc, retencionesDeBytes(review.sourceBytes?.get('estados/estados.json') ?? review.bytes.get('estados/estados.json'), review.sourceBytes?.get('estados/tiempos.json') ?? review.bytes.get('estados/tiempos.json')), deps, aprobable));
+    } catch (error) { failure = String(error.message ?? error); }
+    const registros = universo ? deps(universo).registros : {};
+    const content = { proyeccion: universo, dependencias: registros, sinVersionAprobable, sinProyeccion, archivoPublico: TERRITORIOS_ARCHIVO, rights: TERRITORIOS_RIGHTS };
+    const u = unit(TERRITORIOS_COMPONENT, 'component', 'Capas territoriales históricas del mapa (asentamientos con vigencia, organizaciones de época en su sede y vínculos esquemáticos; proyección pública filtrada por las aprobaciones de sus dependencias)', content, { required: false, componentFiles: [], requiredScopes: TERRITORIOS_SCOPES, projection: 'territorios' });
+    if (failure) u.problems.push(`proyección pública no disponible: ${failure}`);
+    u.problems.push(...raw.problems);
+    const missing = [...new Set(Object.values(raw.registros).flatMap((r) => [...r.todas, ...r.alguna, ...r.referencias]))].filter((id) => !byIdNow.has(id)).sort();
+    if (missing.length) u.problems.push(`cita unidades inexistentes en el inventario: ${missing.join(', ')}`);
+    if (universo) for (const re of REVIEW_MARKERS) if (re.test(JSON.stringify(universo, null, 2))) u.problems.push(`la proyección conserva un marcador de contenido de revisión ${re}`);
+    u.acks.push('territorios:puntos-son-referencias-actuales', 'territorios:sedes-sin-limites', 'territorios:continuidad-sin-clasificar', 'territorios:proyeccion-filtrada-por-aprobacion');
+    u.warnings.push(`Derechos: ${TERRITORIOS_RIGHTS}`);
+    u.warnings.push('La compilación pública solo incluye los registros cuyas dependencias declaradas están aprobadas; un registro con una dependencia sin aprobar se omite entero (no se trunca su vigencia ni se deduce nada). Aprobar este componente no aprueba ninguna de sus dependencias.');
+    if (sinVersionAprobable?.registros.length) u.warnings.push(`Registros sin versión aprobable, FUERA del contenido aprobable (no viajan aunque se apruebe el componente): ${sinVersionAprobable.registros.length} — ${sinVersionAprobable.registros.map((r) => `${r.registro} [${r.motivos[0]}]`).join('; ')}.`);
+    if (sinProyeccion.length) u.warnings.push(`Campos del documento de revisión sin proyección pública declarada (no viajan): ${sinProyeccion.join(', ')}.`);
+    add(u);
+  }
+
   for (const u of units.filter((u) => u.kind === 'component')) {
     const check = componentDependencies(review, u, units, REVIEW_MARKERS);
     if (u.id === 'component:estados' && review.projectionError) u.problems.push(`proyección pública no disponible: ${review.projectionError}`);
@@ -480,7 +522,7 @@ export function evaluate(inventory, ledger) {
     if (u.denied) why.push(`exclusión vigente: ${u.denied}`);
     if (a.sha256 !== u.sha256) why.push(`la versión aprobada (${String(a.sha256).slice(0, 12)}…) no es la actual (${u.sha256.slice(0, 12)}…): el contenido cambió y hay que revisarlo de nuevo`);
     const scopes = a.alcance ?? {};
-    const missing = REQUIRED_SCOPES[u.kind].filter((s) => scopes[s] !== true);
+    const missing = requiredScopesOf(u).filter((s) => scopes[s] !== true);
     if (missing.length) why.push(`alcance incompleto: falta ${missing.join(', ')}`);
     if (!String(a.aprobadoPor ?? '').trim() || !/^\d{4}-\d{2}-\d{2}/.test(String(a.fecha ?? ''))) why.push('falta quién aprueba (aprobadoPor) o la fecha (AAAA-MM-DD)');
     const ack = new Set(a.reconoce ?? []);
@@ -797,6 +839,14 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     }
   }
 
+  // E19-F5 · Capas territoriales históricas: SOLO la proyección filtrada por las aprobaciones vigentes (nunca el archivo de revisión). Si no queda
+  // ningún registro con sus dependencias aprobadas, no viaja ningún archivo ni declaración (el visor conserva su comportamiento sin la capa).
+  if (has(TERRITORIOS_COMPONENT)) {
+    const tu = inventory.byId.get(TERRITORIOS_COMPONENT);
+    const bytes = tu.content.proyeccion ? documentoPublicoTerritorios(tu.content.proyeccion, tu.content.dependencias, has) : null;
+    if (bytes) { files.set(TERRITORIOS_ARCHIVO, bytes); componentsIncluded.push(TERRITORIOS_COMPONENT); }
+  }
+
   // Registro de la compilación: qué se aprobó (sin nombres de personas) y qué no
   const record = {
     schemaVersion: 1,
@@ -831,6 +881,8 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     // E8-I: el visor solo recibe el epílogo y las fichas de símbolos si el autor los aprobó; sin archivo no hay declaración.
     ...(files.has('epilogo/epilogo.json') ? { epilogue: 'epilogo/epilogo.json' } : {}),
     ...(files.has('simbolos/catalogo.json') ? { symbols: 'simbolos/catalogo.json' } : {}),
+    // E19-F5: el visor público solo pide la capa territorial si viaja su proyección aprobada.
+    ...(files.has(TERRITORIOS_ARCHIVO) ? { territorios: TERRITORIOS_ARCHIVO } : {}),
   };
   put('manifest.json', {
     schemaVersion: 1,
@@ -921,7 +973,7 @@ function tokensOf(u) {
 export function scanLeaks(files, inventory, evaluation, review) {
   const out = [];
   for (const u of inventory.units.filter((u) => u.kind === 'component')) {
-    for (const f of u.content.files) {
+    for (const f of u.content.files ?? []) {
       if (!files.has(f.path)) {
         if (evaluation.approved.has(u.id)) out.push(`${f.path}: archivo aprobado ausente`);
         continue;
@@ -937,6 +989,27 @@ export function scanLeaks(files, inventory, evaluation, review) {
   if (files.has('estados/estados.json') || files.has('estados/tiempos.json')) {
     if (!files.has('estados/estados.json') || !files.has('estados/tiempos.json')) out.push('estados: el catálogo y las fechas de estado viajan juntos o no viajan');
     else out.push(...verificarProyeccion(files.get('estados/estados.json'), files.get('estados/tiempos.json')).map((p) => `estados: ${p}`));
+  }
+  // E19-F5 · capas territoriales: solo con el componente aprobado, exactamente la proyección de lo aprobado y con TODAS sus referencias aprobadas
+  // (verificación independiente sobre los bytes que viajan); el manifiesto la declara si y solo si viaja.
+  {
+    const tu = inventory.units.find((u) => u.id === TERRITORIOS_COMPONENT);
+    const ok = (id) => evaluation.approved.has(id);
+    if (files.has(TERRITORIOS_ARCHIVO)) {
+      if (!tu || !ok(TERRITORIOS_COMPONENT)) out.push(`${TERRITORIOS_ARCHIVO}: las capas territoriales viajan sin la aprobación de ${TERRITORIOS_COMPONENT}`);
+      const ret = retencionesDeBytes(review?.sourceBytes?.get('estados/estados.json') ?? review?.bytes?.get('estados/estados.json'), review?.sourceBytes?.get('estados/tiempos.json') ?? review?.bytes?.get('estados/tiempos.json'));
+      out.push(...verificarTerritorios(files.get(TERRITORIOS_ARCHIVO), { aprobada: ok, dependencias: (d) => dependenciasTerritoriales(d, review), ret }).map((p) => `${TERRITORIOS_ARCHIVO}: ${p}`));
+      if (tu && ok(TERRITORIOS_COMPONENT)) {
+        const expected = tu.content.proyeccion ? documentoPublicoTerritorios(tu.content.proyeccion, tu.content.dependencias, ok) : null;
+        if (!expected || sha256(expected) !== sha256(files.get(TERRITORIOS_ARCHIVO))) out.push(`${TERRITORIOS_ARCHIVO}: no es la proyección de lo aprobado (hash distinto)`);
+      }
+    }
+    if (files.has('manifest.json')) {
+      let declared;
+      try { declared = JSON.parse(files.get('manifest.json').toString('utf8')).files?.territorios; } catch { declared = undefined; }
+      if (declared !== undefined && (declared !== TERRITORIOS_ARCHIVO || !files.has(TERRITORIOS_ARCHIVO))) out.push(`manifest.json: declara una capa territorial que no viaja (${declared})`);
+      if (declared === undefined && files.has(TERRITORIOS_ARCHIVO)) out.push(`manifest.json: ${TERRITORIOS_ARCHIVO} viaja sin declararse`);
+    }
   }
   const generated = [...files.entries()].filter(([rel]) => /\.(json|geojson|md|txt)$/i.test(rel));
   for (const rel of NEVER_PUBLIC_FILES) if (files.has(rel)) out.push(`archivo que nunca viaja a la compilación pública: ${rel}`);

@@ -49,7 +49,9 @@ describe('E18 · generador y contrato', () => {
     expect(JSON.stringify(doc)).not.toMatch(/"(Polygon|MultiPolygon|LineString|coordinates|ruta|route)"/);
     for (const c of doc.conexiones) expect(c.itinerario).toBe('desconocido');
     // Ninguna organización usa una provincia ACTUAL como jurisdicción de época: todas son entidades 6S registradas en eventos.json.
-    for (const o of doc.organizaciones) expect(o.entidad).toMatch(/^6S:E-/);
+    // E19 tanda 2: además, sedes de jurisdicciones del catálogo 1862–1994 («E19:sede-*»), siempre enlazadas a una entidad del catálogo de estados.
+    const ent = JSON.parse(readFileSync(resolve(ROOT, 'public/data/estados/estados.json'), 'utf8')).entidades;
+    for (const o of doc.organizaciones) if (!/^6S:E-/.test(o.entidad)) { expect(o.entidad).toMatch(/^E19:sede-/); expect(Object.keys(ent)).toContain(o.entidadEstados); }
   });
 
   it('no inventa coordenadas: cada punto es un registro de camara.json o del catálogo, con su clase (referencia ≠ emplazamiento)', () => {
@@ -59,9 +61,16 @@ describe('E18 · generador y contrato', () => {
       if (p.procedencia.archivo === 'narrative/camara.json') {
         expect([p.lon, p.lat]).toEqual([cam[p.procedencia.id].lon, cam[p.procedencia.id].lat]);
         expect(p.clase).toBe(cam[p.procedencia.id].clase === 'emplazamiento_comprobado' ? 'emplazamiento_comprobado' : 'referencia_contemporanea');
+      } else if (p.procedencia.archivo === 'georef:INDEC' || p.procedencia.archivo === 'geo/jurisdicciones/1869.json') {
+        // E19 tanda 2: puntos adoptados de las propuestas (Georef, clase referencia contemporánea) o el rótulo de un grupo censal (región); el
+        // generador comprueba que la propuesta cite ese registro y esas coordenadas.
+        const q = Object.values<any>((JSON.parse(readFileSync(resolve(ROOT, 'content/territorios-historicos.base.json'), 'utf8')).e19.puntos)).find((x) => x.registro === p.procedencia.id);
+        expect([p.lon, p.lat]).toEqual([q.lon, q.lat]);
+        expect(['referencia_contemporanea', 'region_documentada']).toContain(p.clase);
       } else expect(p.procedencia.archivo).toBe('localizaciones/catalogo.json');
     }
-    expect(doc.asentamientos.find((a) => a.id === 'la-rioja')!.ubicaciones).toEqual([]);
+    // E19 tanda 2: La Rioja recibe el centroide Georef 46014010 como referencia contemporánea (decisión documentada).
+    expect(doc.asentamientos.find((a) => a.id === 'la-rioja')!.ubicaciones[0]!.punto!.procedencia.id).toBe('georef:46014010');
   });
 
   it('el generador rechaza años que no coinciden con el dato citado, puntos inexistentes, sedes distintas y entidades sin decisión', () => {
@@ -71,7 +80,8 @@ describe('E18 · generador y contrato', () => {
     expect(mut((b) => { b.asentamientos.find((a: any) => a.id === 'cordoba').ubicaciones[0].punto.id = 'cordoba-inventada'; })).toMatch(/punto inexistente/);
     expect(mut((b) => { b.asentamientos.find((a: any) => a.id === 'cordoba').ubicaciones[0].punto = { fuente: 'camara', id: 'patagonia' }; })).toMatch(/región aproximada/);
     expect(mut((b) => { b.organizaciones.find((o: any) => o.entidad === '6S:E-I-CBA').sede.coincide = 'Santiago del Estero'; })).toMatch(/no coincide con la registrada/);
-    expect(mut((b) => { b.organizacionesSinUbicar = b.organizacionesSinUbicar.filter((o: any) => o.entidad !== '6S:E-LR'); })).toMatch(/E-LR .*sin decisión/);
+    expect(mut((b) => { b.organizacionesSinUbicar = b.organizacionesSinUbicar.filter((o: any) => o.entidad !== '6S:E-PERU'); })).toMatch(/E-PERU .*sin decisión/); // E19: E-LR ya está representada
+    expect(mut((b) => { b.e19.puntos['la-rioja'].lon = -66.9; })).toMatch(/no menciona/); // E19: una coordenada que la propuesta no cita se rechaza
     expect(mut((b) => { b.conexiones.find((c: any) => c.id === 'separacion-cuyo-1813').destino.organizacion = '6S:E-SJ'; })).toMatch(/no coinciden con la relación/);
   });
 
@@ -137,15 +147,16 @@ describe('E18 · vigencia de las capas en cada escena', () => {
     expect(capas('qc-ibatin-traslado').conexiones.map((c) => c.id)).toContain('traslado-san-miguel');
   });
 
-  it('red de ciudades del Tucumán (Santiago «Madre de Ciudades»): vínculos sin expedición, solo en su ventana; La Rioja se nombra sin dibujar', () => {
+  // E19 tanda 2: La Rioja tiene punto de referencia contemporánea (Georef): su vínculo de red se dibuja como los demás (nodo vigente desde 1591).
+  it('red de ciudades del Tucumán (Santiago «Madre de Ciudades»): vínculos sin expedición, solo en su ventana; La Rioja con su referencia actual', () => {
     const r = capas('qc-red-norte');
     const red = r.conexiones.filter((c) => c.tipo === 'vinculo_red');
-    expect(red.map((c) => c.id).sort()).toEqual(['red-tucuman-cordoba', 'red-tucuman-ibatin', 'red-tucuman-jujuy', 'red-tucuman-salta']);
+    expect(red.map((c) => c.id).sort()).toEqual(['red-tucuman-cordoba', 'red-tucuman-ibatin', 'red-tucuman-jujuy', 'red-tucuman-la-rioja', 'red-tucuman-salta']);
     expect(red.every((c) => c.rotuloOrigen === 'Santiago del Estero')).toBe(true);
     expect(red.find((c) => c.id === 'red-tucuman-salta')!.enfasis).toBe('escena');
     expect(red.find((c) => c.id === 'red-tucuman-cordoba')!.enfasis).toBe('red');
     expect(doc.conexiones.filter((c) => c.tipo === 'vinculo_red').every((c) => /no prueba que la expedición/.test(c.advertencia))).toBe(true);
-    expect(r.sinUbicar.map((s) => s.nombre).join(' ')).toMatch(/La Rioja/);
+    expect(r.sinUbicar.map((s) => s.nombre).join(' ')).not.toMatch(/La Rioja/);
     expect(capas('s04').conexiones).toEqual([]);
     expect(capas('qc-gobernaciones').conexiones.filter((c) => c.tipo === 'vinculo_red')).toEqual([]);
     // la secuencia del Barco no se dibuja como trayecto (sitios desconocidos)
@@ -157,14 +168,18 @@ describe('E18 · vigencia de las capas en cada escena', () => {
     expect(rev).toEqual(expect.arrayContaining(['6S:E-I-CBA', '6S:E-CUYO1813', '6S:E-I-BA', '6S:E-CORR', '6S:E-TUC1814']));
     expect(capas('s11').organizaciones.map((o) => o.entidad)).not.toContain('6S:E-I-CBA'); // extinguida en 1820
     expect(capas('s05').organizaciones.map((o) => o.entidad)).toContain('6S:E-VRP'); // la escena lo nombra
-    // sin fecha de extinción registrada: solo donde los acontecimientos de la escena lo nombran (nunca se extiende por inferencia)
+    // E19 tanda 2: el Virreinato está documentado desde 1776-08-01 (fin desconocido) y su SEDE en Buenos Aires hasta 1810-05-25 (H3/H4): se muestra
+    // en toda escena cuya fecha cae en esa fase de sede, nombrada o no; después la sede es desconocida y no se extiende.
     for (const sc of scenes) {
-      const named = sc.events.some((e) => (e.record.history?.entities ?? []).some((x) => x.id === '6S:E-VRP'));
+      const entry = entries.find((e) => e.kind === 'scene' && e.sceneId === sc.id)!;
+      const r = rangoDeSeleccion(entry, entries); // este ayudante consulta el período de años de la escena (forma legada)
       const shown = capas(sc.id).organizaciones.some((o) => o.entidad === '6S:E-VRP');
-      if (shown) expect(named, sc.id).toBe(true);
+      if (shown) expect(!!r && r.desde <= 1810 && r.hasta >= 1776, sc.id).toBe(true);
     }
-    expect(capas('s07').organizaciones.map((o) => o.entidad)).not.toContain('6S:E-VRP');
-    expect(capas('qc-red-norte').organizaciones.map((o) => o.entidad)).not.toContain('6S:E-TUC-COL'); // sede trasladada en fecha por precisar
+    // E19: s07 consulta 1812 (su fecha de estado); el período 1810–1815 del ayudante legado incluye el cierre de la sede en 1810 (transición).
+    expect(capasEnFecha(doc, { desde: 1812, hasta: 1812 }, contextoDeEscena(scenes.find((x) => x.id === 's07')!, null, { atribucion: false })).organizaciones.map((o) => o.entidad)).not.toContain('6S:E-VRP');
+    // E19 tanda 2: la Gobernación del Tucumán tiene sede POSIBLE en Santiago (fase 1563–c. 1700, fuente terciaria): aro punteado, nunca documentada.
+    expect(capas('qc-red-norte').organizaciones.filter((o) => o.entidad === '6S:E-TUC-COL').map((o) => o.sedeEstado)).toEqual(['posible']);
     expect(capas('qc-estados').organizaciones.map((o) => o.entidad)).toContain('6S:E-BA-EST');
     expect(capas('qc-estados').organizaciones.map((o) => o.entidad)).not.toContain('6S:E-BA'); // la fase la sustituye
     expect(capas('s11').organizaciones.map((o) => o.entidad)).toEqual(expect.arrayContaining(['6S:E-BA', '6S:E-BA-EST'])); // 1831–1853: ambas

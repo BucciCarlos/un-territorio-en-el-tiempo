@@ -150,7 +150,7 @@ describe('7F-B · identidad y procedencia sin una segunda copia editable de meta
 
 describe('7F-B · dependencias 6P y compilación pública aislada', () => {
   it('conserva las 298 unidades anteriores a E8-I, los seis reconocimientos globales y el bloqueo real', () => {
-    const i = buildInventory(real()); expect(i.units.filter(u=>u.kind!=='epilogue' && u.kind!=='symbolcard')).toHaveLength(298);
+    const i = buildInventory(real()); expect(i.units.filter(u=>u.kind!=='epilogue' && u.kind!=='symbolcard' && u.id!=='component:territorios-historicos' /* E19: unidad nueva enumerada aparte */)).toHaveLength(298);
     for (const u of i.units.filter(u => u.kind === 'scene')) expect(u.acks.filter(a => a.startsWith('6I:REV-')).length).toBeGreaterThanOrEqual(6);
     const ledger = JSON.parse(ledgerBefore.toString()); expect(ledger.aprobaciones).toEqual([]); expect(evaluate(i,ledger).ok).toBe(false);
   });

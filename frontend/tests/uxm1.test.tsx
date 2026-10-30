@@ -103,10 +103,13 @@ describe('rótulos por fecha en la aplicación', () => {
     expect(new Set(hist).size).toBe(hist.length);
     for (const t of screen.queryAllByTestId('story-province-labels').flatMap((g) => [...g.querySelectorAll('text')])) { expect(t.textContent).toMatch(/ · hoy$/); expect(hist).not.toContain(t.textContent!.replace(/ · hoy$/, '').toLowerCase()); }
   });
-  it('sin geometría aplicable (s14) no hay rótulos de una época; con el interruptor solo los actuales, todos «· hoy» o sin atribución', async () => {
+  /* E19 (cambio intencional): s14 tiene reconstrucción parcial; solo se rotulan las jurisdicciones dibujadas, nunca los territorios en transición. */
+  it('fecha incierta (s14): solo se rotulan jurisdicciones dibujadas; ningún territorio en transición; sin rótulos territoriales de documentos', async () => {
     await open('#h=s14', false);
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(screen.queryByTestId('attribution-labels')).toBeNull();
+    await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
+    const labels = [...(screen.queryByTestId('attribution-labels')?.querySelectorAll('text') ?? [])].map((t) => t.textContent!);
+    for (const t of ['Formosa', 'Misiones', 'La Pampa', 'Chubut', 'Neuquén', 'Río Negro', 'Santa Cruz', 'Tierra del Fuego']) expect(labels).not.toContain(t);
     expect(screen.queryByTestId('territorial-labels')).toBeNull();
   });
   it('la leyenda móvil marca las categorías como chips y el estado usa la fecha corta', async () => {

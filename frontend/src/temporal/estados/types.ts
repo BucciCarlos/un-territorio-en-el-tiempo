@@ -34,6 +34,28 @@ export interface GeometriaCat {
   observadaEn: { desde: Iso; hasta: Iso };
   usoComoReferencia: { condicionada: true; ventana: { desde: Iso | null; hasta: Iso | null; abiertoDesde: boolean; abiertoHasta: boolean }; requiere: string };
   naturaleza: 'retrospectiva_censal'; fronteraAcreditada: false; certezaLimites: Certeza; limitaciones: string[];
+  /** E19 · uso espacial del grupo, independiente del tramo del estado (política `cotas-por-cambios-v1`). Ausente ⇒ solo su observación. */
+  aplicabilidad?: AplicabilidadCat;
+  /** E19 tanda 2 · forma de otro estado de la misma entidad reutilizada por contorno homólogo medido (sin ventana legada). */
+  reutilizacion?: { homologo: string; fundamento: { propuesta: string; agente?: string; texto?: string } };
+}
+/** E19 tanda 2 · tramo de uso declarado por una propuesta con fundamento (sustituye a la regla calculada para ese grupo). */
+export interface TramoDeclarado { desde: Iso; hasta: Iso; modo: 'aplicable' | 'aplicable_con_advertencia'; certezaEspacial: Certeza; fundamento: { propuesta: string; agente?: string; grupo?: string; tramo?: number; texto?: string }; continuaPorRegla?: CotaAplicabilidad }
+/** E19 · por qué termina (en cada sentido) el uso de un grupo fuera de su operativo censal. */
+export interface CotaAplicabilidad {
+  tipo: 'cambio' | 'alcance_del_catalogo' | 'restriccion_documental' | 'observacion_de_otro_portador';
+  cambio?: string; relacion?: 'propia' | 'vecina'; entidades?: string[]; limitacion?: string; motivo?: string; corte?: number;
+}
+export interface AplicabilidadCat {
+  version: 1; politica: string | null;
+  observacion: { desde: Iso; hasta: Iso };
+  /** null ⇒ el grupo describe solo su operativo (motivo en `motivoSinReferencia`). No acredita fronteras. */
+  referencia: { desde: Iso; hasta: Iso; cotaInferior: CotaAplicabilidad; cotaSuperior: CotaAplicabilidad } | null;
+  motivoSinReferencia?: { tipo: string; cotaInferior?: CotaAplicabilidad; cotaSuperior?: CotaAplicabilidad };
+  noAcredita: 'frontera_historica';
+  /** true ⇒ los `tramos` declarados (además de la observación) son la ÚNICA aplicabilidad del grupo. */
+  declarada?: boolean;
+  tramos?: TramoDeclarado[];
 }
 export interface ControlCat {
   agente: string; tipo: string; ambito: string; certeza: Certeza;
@@ -106,7 +128,9 @@ export interface ConsultaEstado {
   modo: 'estado' | 'sin_estado';
   geometria: 'permitida' | 'suprimida';
   compilacion: 'revision' | 'publica';
-  opciones?: { proxyParcial?: false };   // `true` NO se admite: el resolutor lanza ProxyParcialNoHabilitado
+  /** `proxyParcial: true` NO se admite (interruptor permisivo): el resolutor lanza ProxyParcialNoHabilitado. La resolución por entidad se pide con un
+   *  CONTRATO versionado (`contrato: 'parcial-v1'`), cuyas condiciones están declaradas en CONDICIONES_PARCIAL_V1; una versión desconocida lanza. */
+  opciones?: { proxyParcial?: false; contrato?: ContratoParcialId };
 }
 export type CatalogoEstado = 'dentro_del_alcance' | 'antes_del_alcance' | 'despues_del_alcance' | 'sin_fecha' | 'sin_estado_por_entrada';
 export type MotivoSinDibujo =
@@ -149,6 +173,48 @@ export interface DecisionMarco {
   impedimentos: Impedimento[];                     // vacío si aplicable
   candidatos: Array<{ portador: string; aplicable: boolean; impedimentos: Impedimento[]; distanciaDias: number }>;
 }
+/* ── E19 · contrato parcial versionado (resolución por entidad y por representación aplicable) ── */
+export type ContratoParcialId = 'parcial-v1';
+export type CondicionParcial =
+  | 'estado_cierto_en_toda_la_consulta'          // un estado posible (transición o conflicto) no se dibuja
+  | 'geometria_del_mismo_estado'                 // el grupo pertenece al estado cierto de su entidad
+  | 'aplicabilidad_declarada_cubre_la_consulta'  // observación o referencia condicionada (AplicabilidadCat) cubren todo el intervalo consultado
+  | 'un_solo_portador_sin_mosaico'               // todos los grupos dibujados son del mismo portador
+  | 'arcos_solo_entre_grupos_dibujados'          // una línea compartida se traza solo si sus dos lados se dibujan
+  | 'supresion_de_la_entrada'                    // `geometria: suprimida` en la entrada temporal anula todo dibujo
+  | 'sin_calculo_en_compilacion_publica';        // documento sin proyectar en compilación pública: respuesta vacía
+export type MotivoParcial =
+  | 'estado_posible_no_cierto' | 'estado_sin_geometria' | 'aplicabilidad_no_cubre_la_consulta' | 'aplicable_en_otro_portador'
+  | 'suprimida_por_la_entrada' | 'consulta_fuera_del_alcance' | 'consulta_sin_fecha' | 'entrada_editorial' | 'compilacion_publica_sin_aprobacion';
+export interface TramoAplicable { desde: Iso; hasta: Iso; portador: string; grupo: string; uso: 'observacion' | 'referencia_condicionada' }
+export interface GrupoParcial extends GrupoDibujable {
+  uso: 'observacion' | 'referencia_condicionada';
+  aplicabilidad: { desde: Iso; hasta: Iso; cotaInferior: CotaAplicabilidad | null; cotaSuperior: CotaAplicabilidad | null; declarada?: boolean; certezaEspacial?: Certeza; fundamento?: TramoDeclarado['fundamento'] };
+  /** Reutilización homóloga (forma de otro estado de la misma entidad). */
+  reutilizacion?: GeometriaCat['reutilizacion'];
+}
+export interface EntidadParcial {
+  entidad: string; nombre: string;
+  representacion: 'atribucion' | 'sin_atribucion_dibujada';
+  grupo?: string; uso?: GrupoParcial['uso'];
+  motivo?: MotivoParcial;
+  /** Partes del intervalo consultado en que algún grupo SÍ sería aplicable (consultas anuales): no se elige un día representativo. */
+  tramos: TramoAplicable[];
+}
+export interface DecisionParcial {
+  contrato: ContratoParcialId;
+  condiciones: readonly CondicionParcial[];
+  portador: PortadorElegido | null;
+  grupos: GrupoParcial[];
+  /** Todos los grupos del portador elegido que el catálogo enlaza a algún estado. Un grupo del archivo FUERA de esta lista no tiene estado
+   *  (p. ej. `reglasSinEstado`): solo se dibuja, con su categoría propia, en la observación exacta de su censo. */
+  gruposConocidos: string[];
+  arcos: 'solo_entre_grupos_dibujados';
+  entidades: EntidadParcial[];
+  candidatos: Array<{ portador: string; grupos: number; distanciaDias: number }>;
+  motivoSinDibujo: MotivoParcial | null;
+}
+
 export interface ResultadoEstado {
   version: 1;
   consulta: ConsultaEstado;
@@ -156,6 +222,8 @@ export interface ResultadoEstado {
   alcance: { desde: Iso; hasta: Iso };
   entidades: EntidadEnFecha[];                     // orden estable: tipo, nombre
   marco: DecisionMarco;
+  /** E19 · solo si la consulta pidió un contrato parcial. `marco` conserva el comportamiento legado. */
+  parcial?: DecisionParcial;
   avisos: Aviso[];
   /** Textos obligatorios ya redactados: E4 los muestra, no los compone. */
   leyenda: { advertencia: string; estadoAl: string | null; geometria: string | null };
@@ -172,3 +240,4 @@ export declare function fechaEstadoAConsulta(f: FechaEstado): FechaConsulta;
 export declare function temporalDateACotas(d: import('../model').TemporalDate): Cotas | null;   // null ⇒ fecha desconocida o anterior al año 1
 export declare function cotasATemporalDate(c: Cotas, etiqueta: string): import('../model').TemporalDate;  // semiabierta ⇒ unknownDate(etiqueta)
 export class ProxyParcialNoHabilitado extends Error {}
+export class ContratoParcialDesconocido extends Error {}

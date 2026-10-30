@@ -1,0 +1,3627 @@
+{
+  "tramo": "1862-1913",
+  "agente": "H5",
+  "version": "propuesta-1",
+  "fechaConsulta": "2026-10-29",
+  "advertenciaDeFormato": "Extiende el FORMATO.md provisional con secciones adicionales (inventario, aplicabilidadEspacial, transformaciones, sedes, hallazgos, expectativasDePrueba, decisionesParaElIntegrador). `lectura` de fuentes externas es 'indirecta' o 'parcial' (resúmenes de herramienta); ningún dato externo se promueve a documentado.",
+  "contratoDefinitivo": "research/e19/CONTRATO-E19.md no existía al preparar esta propuesta.",
+  "convenciones": {
+    "intervalos": "desde y hasta inclusivos, en ISO; 'hasta' = 1913-12-31 significa 'límite del tramo H5', no fin histórico",
+    "modos": {
+      "aplicable": "la forma puede usarse como representación retrospectiva de esa entidad en el intervalo, con la etiqueta general",
+      "aplicable_con_advertencia": "ídem, con una limitación específica que debe verse en la ficha o la leyenda",
+      "indeterminado": "el intervalo es de transición legal; mostrar ambas posibilidades o ninguna, nunca una sola con certeza",
+      "no_aplicable": "no usar la forma; mostrar el motivo de ausencia",
+      "sustituido": "otra forma pasa a representar la entidad desde esa fecha"
+    },
+    "certezas": "certezaTemporal: del intervalo; certezaEspacial: de que la forma represente la extensión de la entidad (no es frontera)"
+  },
+  "inventario": {
+    "alcanceCatalogo": "estados.base.json cubre 1862-01-01 a 1994-12-31; este tramo toma 1862-01-01 a 1913-12-31.",
+    "entidadesEnElTramo": {
+      "cantidad": 28,
+      "de": 29,
+      "provincias": [
+        "buenos-aires",
+        "catamarca",
+        "cordoba",
+        "corrientes",
+        "entre-rios",
+        "jujuy",
+        "la-rioja",
+        "mendoza",
+        "salta",
+        "san-juan",
+        "san-luis",
+        "santa-fe",
+        "santiago-del-estero",
+        "tucuman"
+      ],
+      "especial": [
+        "ciudad-de-buenos-aires"
+      ],
+      "espaciosYTerritorios": [
+        "chaco",
+        "formosa",
+        "misiones",
+        "la-pampa",
+        "neuquen",
+        "rio-negro",
+        "chubut",
+        "santa-cruz",
+        "tierra-del-fuego",
+        "patagonia"
+      ],
+      "otras": [
+        "puna",
+        "los-andes",
+        "antartida-islas"
+      ],
+      "fuera": [
+        "zona-militar-comodoro-rivadavia (1944, H6)"
+      ]
+    },
+    "estadosQueSeSolapanConElTramo": {
+      "cantidad": 36,
+      "ids": [
+        "E-buenos-aires-1 y los 13 E-<provincia>-1 de provincias",
+        "E-chaco-1",
+        "E-formosa-1",
+        "E-misiones-1",
+        "E-la-pampa-1",
+        "E-tierra-del-fuego-1",
+        "E-chubut-1",
+        "E-patagonia-1",
+        "E-chaco-2",
+        "E-patagonia-2",
+        "E-formosa-2",
+        "E-misiones-2",
+        "E-la-pampa-2",
+        "E-tierra-del-fuego-2",
+        "E-chubut-2",
+        "E-neuquen-1",
+        "E-rio-negro-1",
+        "E-santa-cruz-1",
+        "E-ciudad-de-buenos-aires-1",
+        "E-ciudad-de-buenos-aires-2",
+        "E-puna-1",
+        "E-los-andes-1",
+        "E-antartida-islas-1"
+      ],
+      "nota": "Los estados provinciales son «anterior_al_alcance» (certeza media, Constitución 1853 art. 34). Los territorios -2 y E-neuquen-1/E-rio-negro-1/E-santa-cruz-1 comienzan por C-1884-ley-1532."
+    },
+    "cambiosEnElTramo": [
+      "C-1862-ley-28",
+      "C-1872-ley-576",
+      "C-1878-ley-954",
+      "C-1880-ley-1029",
+      "C-1881-ley-1149",
+      "C-1884-ley-1532",
+      "C-1900-ley-3906"
+    ],
+    "conflictosEnElTramo": [
+      "CF-LEY-1532",
+      "CF-LEY-954",
+      "CF-LEY-1149",
+      "CF-CABA-1880",
+      "CF-LEY-1265"
+    ],
+    "relaciones": [
+      "R-1884-patagonia (divide)",
+      "R-1900-puna (incorpora)"
+    ],
+    "representacionesExistentes": {
+      "atribucion-1869": {
+        "grupos": 22,
+        "unidades": 291,
+        "naturaleza": "retrospectiva censal dentro del contorno actual; 8 grupos «territorio_reclamado» son inferencia del proyecto; 14 de provincia (BA incluye la ciudad)",
+        "geometriaPorEstado": "vinculada a E-chaco-1, E-formosa-1, E-misiones-1, E-la-pampa-1, E-tierra-del-fuego-1, E-chubut-1, E-patagonia-1, E-antartida-islas-1 y provincias; E-patagonia-2, E-ciudad-1 y E-los-andes-1 no tienen geometría"
+      },
+      "atribucion-1895": {
+        "grupos": 27,
+        "unidades": 424,
+        "nota": "9 territorios nacionales, Capital Federal, Puna (referencia estadística), Martín García (referencia estadística), Malvinas, 14 provincias; E-chaco-2 ya la usa con ventana desde 1873-12-31"
+      },
+      "atribucion-1914": "deshabilitada por decisión del autor hasta validar Los Andes (jurisdicciones.base.json › invariantes); fuera del tramo salvo para fijar la candidata de Los Andes",
+      "areas1869y1895": "De los 21 grupos con homólogo en 1895, 18 tienen el mismo contorno (área idéntica ±3 km², coincidencia de vértices 0,91-1,00); Buenos Aires difiere solo por la Capital (188 km², que pasa a grupo propio); Salta pierde 5.081 km² hacia la unidad La Poma/Puna; el 1869 «Chubut» (191 km²) no es comparable con el territorio de 1884 (223.750 km²). El 1869 «Patagonia» (764.001 km²) no tiene homólogo y coincide en 99,2 % de vértices con la unión de Neuquén, Río Negro, Chubut y Santa Cruz de 1895 (Neuquén y Río Negro y Santa Cruz no existen como grupos en 1869)."
+    },
+    "fechasDeEstado": [
+      "census:corte-1869 (1869-09-15/17)",
+      "census:corte-1895 (1895-05-10)",
+      "event:5D:ley-28-1862 (1862-10-13)",
+      "event:6S:T36 (1867-08-13)",
+      "event:6D:h33-capital (1880-09-20)",
+      "event:5D:ley-1532-1884 (1884-10-01/16)",
+      "event:ret:ley-947-1878 (retenido)",
+      "scene:qc-antes-censo (consulta 1869-09-15/17)",
+      "scene:s12 (consulta 1862-10-13)",
+      "scene:s14 y s15 (consulta 1884-10-01/16)",
+      "scene:s13 (retenida)"
+    ],
+    "unidadesEditoriales": {
+      "escenas": [
+        "qc-antes-censo",
+        "s12 (1859-1865, parte H4)",
+        "s13 (RETENIDA)",
+        "s14",
+        "s15"
+      ],
+      "acontecimientos": [
+        "5D:ley-28-1862",
+        "6S:T36",
+        "6S:T37",
+        "ret:ley-947-1878 (RETENIDO)",
+        "6D:h31-paraguay",
+        "6D:h32-conquista (RETENIDO)",
+        "6D:h33-capital",
+        "6D:h34-chile",
+        "5D:ley-1532-1884"
+      ],
+      "nota": "Las tres retenciones (s13, h32, ley-947) no se usan como fundamento en ninguna aplicabilidad de este documento."
+    },
+    "asentamientosYSedesE18EnElTramo": "Ninguno: los 16 asentamientos E18 son de 1527-1593 y las 23 organizaciones con sede son coloniales/1810-1860 (el «traspaso a estados» cede desde 1862). Quedan provinciales continuas con punto (Córdoba, Santa Fe, Corrientes, Mendoza, San Juan, Salta, Jujuy, Tucumán, Santiago, Buenos Aires) y 8 provincias «sede_sin_punto» (E-ER, E-SL, E-LR, E-CAT, E-ER-FED, E-CONF...).",
+    "puntosExistentesUtiles": [
+      "buenos-aires",
+      "cordoba",
+      "mendoza",
+      "san-juan",
+      "salta",
+      "corrientes",
+      "jujuy",
+      "tucuman",
+      "santiago",
+      "santa-fe",
+      "ushuaia",
+      "rosario",
+      "flores"
+    ],
+    "recursosNoIntegradosDelRepo": [
+      "research/cartografia-historica-2/muestra/territorios-1884.geojson (OHM CC0, 8 gobernaciones; «NO_INTEGRAR»)",
+      "rásteres de época Larsch 1876 y Cadot 1879 (Commons; sin evaluar para 1861-1880)",
+      "candidatos 6S G01, G03, G06, G07 (pre-1870; sin georreferenciación validada)"
+    ]
+  },
+  "fuentes": [
+    {
+      "id": "ley-28",
+      "ref": "ley-28-1862 (frontend/content/jurisdicciones.base.json › normas)",
+      "lectura": "catalogo",
+      "localizador": "ficha oficial; sanción 1862-10-13; promulgación 1862-10-17 en la transcripción 6S S43"
+    },
+    {
+      "id": "ley-19",
+      "ref": "ley-19-1862 (catálogo de normas)",
+      "lectura": "catalogo",
+      "localizador": "ficha oficial; 1862-10-01; sin norma 1862-1880 que dé jurisdicción federal a la ciudad"
+    },
+    {
+      "id": "ley-215",
+      "ref": "ley-215-1867 (catálogo de normas; 6S T36)",
+      "lectura": "catalogo",
+      "localizador": "sanción 1867-08-13; registro impreso 1869; art. 9 condiciona la ejecución"
+    },
+    {
+      "id": "ley-576-cat",
+      "ref": "ley-576-1872 (catálogo de normas)",
+      "lectura": "catalogo",
+      "localizador": "ficha oficial; sanción 1872-10-11"
+    },
+    {
+      "id": "ley-954-cat",
+      "ref": "ley-954-1878 (catálogo de normas)",
+      "lectura": "catalogo",
+      "localizador": "ficha oficial; sanción 1878-10-09; promulgación 1878-10-11"
+    },
+    {
+      "id": "ley-1029",
+      "ref": "ley-1029-1880 (catálogo de normas)",
+      "lectura": "directa",
+      "localizador": "art. 1 (límites actuales del municipio) y art. 8 (vigencia condicionada a la cesión de la Legislatura bonaerense); texto leído por el catálogo; sanción 1880-09-20, promulgación 1880-09-21"
+    },
+    {
+      "id": "ley-1149",
+      "ref": "Ley 1149 (1881) — texto oficial",
+      "lectura": "parcial",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/norma-234919/texto",
+      "localizador": "art. 1 (límites de Corrientes: Pindapá/Chimiray y Uruguay al este; Mocoretá, Las Tunas, Basualdo, Guayquiraró al sur), art. 2 (organizar la parte de Misiones fuera de Corrientes), art. 3 (Gobernación General por el PEN); encabezado 20-12-1881, línea de fecha 22-12-1881",
+      "nota": "Leído en esta ronda mediante resumen de herramienta sobre el texto oficial; el catálogo ya lo marca como texto leído."
+    },
+    {
+      "id": "ley-1532-texto",
+      "ref": "Ley 1532 (1884), transcripción educ.ar Archivo histórico de Registro Nacional 1882/84, p. 857",
+      "lectura": "directa",
+      "url": "https://backend.educ.ar/refactor_resource/get-attachment/22718",
+      "localizador": "copia local research/revision-editorial/muestras/educar_22718.txt: art. 1 incs. 1-9 (límites), art. 2 (el PEN designa las capitales), art. 4 (60.000 habitantes), cierre «Sanción: 1 de octubre de 1884 / Promulgación: 16 de octubre de 1884»",
+      "nota": "Texto leído completo por esta ronda en la copia local; errata aparente en el art. 1 inc. 4 (Chubut, sur «paralelo 42º»; el 46º es el único coherente). Ya consta como leída en research/historia/fuentes-academicas.md."
+    },
+    {
+      "id": "ley-3906",
+      "ref": "ley-3906-1900 (catálogo de normas)",
+      "lectura": "catalogo",
+      "localizador": "ficha; Boletín Oficial 1900-01-17; delimitación del 24-03-1899"
+    },
+    {
+      "id": "decreto-9375",
+      "ref": "decreto-9375-1943 (catálogo de normas)",
+      "lectura": "directa",
+      "localizador": "art. 1: Susques (Jujuy), Pastos Grandes y San Antonio de los Cobres (Salta), Antofagasta de la Sierra (Catamarca); art. 3 deroga la Ley 3906"
+    },
+    {
+      "id": "estados-base",
+      "ref": "frontend/content/estados.base.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "estados-pub",
+      "ref": "frontend/public/data/estados/estados.json (tramoCierto y geometria por estado)",
+      "lectura": "directa"
+    },
+    {
+      "id": "juris-base",
+      "ref": "frontend/content/jurisdicciones.base.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "geo-1869",
+      "ref": "frontend/public/data/geo/jurisdicciones/1869.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "geo-1895",
+      "ref": "frontend/public/data/geo/jurisdicciones/1895.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "geo-censo-1914",
+      "ref": "frontend/public/data/geo/censos/1914.geojson (unidades 1914-10164, 38331, 66485, 66900)",
+      "lectura": "directa"
+    },
+    {
+      "id": "e16-d3",
+      "ref": "research/e16/E16-D3-expansion-leyes-retenciones.md",
+      "lectura": "directa"
+    },
+    {
+      "id": "e5e-validacion",
+      "ref": "research/cartografia-historica-2/validacion-historica.md y muestra/territorios-1884.geojson (OHM, CC0; «NO_INTEGRAR»)",
+      "lectura": "directa",
+      "nota": "Ya contrasta Ley 1532 art. 1 contra paralelos/meridianos (La Pampa, Río Negro, Chubut, Santa Cruz: coinciden); marca la muestra 1884 «LISTO PARA INTEGRAR» con condiciones. No es del catálogo integrado."
+    },
+    {
+      "id": "territorios-e18",
+      "ref": "frontend/content/territorios-historicos.base.json (organizaciones y asentamientos E18)",
+      "lectura": "directa"
+    },
+    {
+      "id": "camara",
+      "ref": "frontend/public/data/narrative/camara.json (puntos existentes)",
+      "lectura": "directa"
+    },
+    {
+      "id": "eventos",
+      "ref": "frontend/public/data/narrative/eventos.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "tiempos",
+      "ref": "frontend/content/estados-tiempos.base.json",
+      "lectura": "directa"
+    },
+    {
+      "id": "6s-csv",
+      "ref": "research/ampliacion-concurso/6S-jurisdicciones-historicas/*.csv (T35, T36, T37, E-NAC1862, M14, M15)",
+      "lectura": "directa"
+    },
+    {
+      "id": "wikisource-ley-576",
+      "ref": "Ley estableciendo un gobierno en el territorio del Chaco (1872), Wikisource",
+      "lectura": "parcial",
+      "url": "https://es.wikisource.org/wiki/Ley_estableciendo_un_gobierno_en_el_territorio_del_Chaco_(1872)",
+      "localizador": "arts. 1-14; cierre «11 de octubre de 1872»; aprobación del Departamento del Interior «octubre 18 de 1872»; no fija límites ni capital",
+      "nota": "Resumen de herramienta; cotejar con Registro Nacional 1870-1873 antes de cerrar la fecha 1872-10-18."
+    },
+    {
+      "id": "presidencia-954",
+      "ref": "Presidencia de la Nación, Día Nacional de la Patagonia (cita secundaria de la Ley 954)",
+      "lectura": "indirecta",
+      "url": "https://www.argentina.gob.ar/node/162958",
+      "localizador": "«desde el océano por el Este hasta la Cordillera por el Oeste, y desde los ríos Negro y Neuquén por el Norte hasta el Cabo de Hornos por el Sur»; sede en Mercedes de Patagones",
+      "nota": "Cita secundaria; el texto de la Ley 954 no fue leído."
+    },
+    {
+      "id": "rionegro-historia",
+      "ref": "Gobierno de Río Negro, Historia de Río Negro",
+      "lectura": "indirecta",
+      "url": "https://rionegro.gov.ar/historia-de-rio-negro",
+      "localizador": "Mercedes de Patagones rebautizada Viedma por decreto del 4-07-1879 (dato de resumen)"
+    },
+    {
+      "id": "vias-pais-barros",
+      "ref": "Vía País, Día Nacional de la Patagonia",
+      "lectura": "indirecta",
+      "url": "https://viapais.com.ar/ushuaia/1332884-11-de-octubre-dia-nacional-de-la-patagonia/",
+      "localizador": "Barros asume el 26-01-1879 (dato de resumen)"
+    },
+    {
+      "id": "hispanopedia-chaco",
+      "ref": "Hispanopedia, Provincia del Chaco / Ciudad de Resistencia (espejo de Wikipedia)",
+      "lectura": "indirecta",
+      "url": "https://es.hispanopedia.com/wiki/Provincia_del_Chaco",
+      "localizador": "Villa Occidental ocupada en 10-1869 y rebautizada Villa Argentina; capital en Isla del Cerrito hasta la fundación de Formosa (08-04-1879); capital asentada en Resistencia el 25-11-1884",
+      "nota": "Enciclopedia colaborativa; dato de resumen de búsqueda. No hay decreto leído."
+    },
+    {
+      "id": "ecured-resistencia",
+      "ref": "EcuRed, Resistencia (Argentina)",
+      "lectura": "indirecta",
+      "url": "https://www.ecured.cu/Resistencia_(Argentina)",
+      "localizador": "fundación como colonia el 2 de febrero de 1878"
+    },
+    {
+      "id": "uncu-formosa",
+      "ref": "Revista de Historia Universal (UNCuyo), artículo sobre Fontana y la fundación de Formosa",
+      "lectura": "indirecta",
+      "url": "https://revistas.uncu.edu.ar/ojs3/index.php/revhistuniv/article/download/9057/7612/46572",
+      "localizador": "fundación de Villa Formosa por Luis Jorge Fontana el 8-04-1879 (dato de resumen)"
+    },
+    {
+      "id": "wikipedia-territorios",
+      "ref": "Wikipedia, Territorios nacionales de Argentina",
+      "lectura": "indirecta",
+      "url": "https://es.wikipedia.org/wiki/Territorios_nacionales_de_Argentina",
+      "localizador": "Gran Chaco creado por decreto del 31-01-1872; Posadas cedida por Corrientes en 1882 y capital de Misiones en 1884 (Ley 1437); gobernadores toman posesión el 24-11-1884 (datos de resumen)",
+      "nota": "Fuente terciaria: usar solo para formular fechas candidatas."
+    },
+    {
+      "id": "lanacion-flores-belgrano",
+      "ref": "La Nación, Belgrano y Flores, dos pueblos que terminaron siendo barrios",
+      "lectura": "indirecta",
+      "url": "https://www.lanacion.com.ar/revista-lugares/belgrano-y-flores-dos-pueblos-que-terminaron-siendo-barrios-nid27012025/",
+      "localizador": "incorporación a la Capital el 11-02-1888 (dato de resumen)"
+    },
+    {
+      "id": "gba-ley-1887",
+      "ref": "Normas PBA, registro legislativo bonaerense (cesión de Belgrano y Flores, 1887-09-28)",
+      "lectura": "indirecta",
+      "url": "https://normas.gba.gob.ar/ar-b/ley/1887/1899/14174",
+      "localizador": "número de ley discrepante entre 1889 y 1899; Ley nacional 2089 (dato de resumen)"
+    },
+    {
+      "id": "uai-la-plata",
+      "ref": "Universidad Abierta Interamericana, entrega sobre la fundación de La Plata (PDF no legible por la herramienta)",
+      "lectura": "indirecta",
+      "url": "https://noticias.uai.edu.ar/media/105510/entrega_fundacion_la_plata_optimizado.pdf",
+      "localizador": "cesión de noviembre de 1880 (ley provincial 1335 según resumen); Ensenada capital por ley de 1882-03-01; fundación 1882-11-19",
+      "nota": "El PDF no pudo leerse; los datos provienen del resumen de una búsqueda web. Verificar en la compilación de leyes bonaerenses."
+    },
+    {
+      "id": "ruta0-santa-rosa",
+      "ref": "Kiddle/Ruta0 sobre Santa Rosa (La Pampa)",
+      "lectura": "indirecta",
+      "url": "https://www.ruta0.com/santa-rosa.htm",
+      "localizador": "fundación 22-04-1892; capital desde 1900 (decisión del gobernador Luro), confirmada 1903/1904 (discrepancia)",
+      "nota": "Fuentes de divulgación; baja certeza."
+    },
+    {
+      "id": "entrerios-capital",
+      "ref": "Secretaría de Cultura de Entre Ríos y Revista de Indias (resumen de búsqueda)",
+      "lectura": "indirecta",
+      "url": "https://www.entrerios.gov.ar/cultura/?p=11605",
+      "localizador": "Concepción del Uruguay capital desde la Constitución de 1860 hasta 1883; Paraná desde 1883"
+    },
+    {
+      "id": "georef",
+      "ref": "Servicio Georef (INDEC/argentina.gob.ar), centroides de localidades, CC BY 4.0",
+      "lectura": "directa",
+      "url": "https://apis.datos.gob.ar/georef/api/localidades",
+      "localizador": "consultas de esta ronda (2026-10-29)"
+    }
+  ],
+  "aplicabilidadEspacial": {
+    "portador1869": [
+      {
+        "grupo": "1869-antartida-islas",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "antartida-islas",
+        "estados": [
+          "E-antartida-islas-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 11830,
+          "area1895km2": 11830,
+          "coincidenciaVertices": 1.0,
+          "cubre": "solo el archipiélago de las Malvinas; no Georgias, Sandwich ni sector antártico"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1913-12-31",
+            "modo": "aplicable_con_advertencia",
+            "representa": "espacio reclamado por Argentina; administración británica desde 1833-01-03 (control del catálogo, certeza media)",
+            "fundamento": "E-antartida-islas-1 (reclamo, certeza baja) vigente desde anterior_al_alcance; control UK documentado en el propio estado; la forma es la única unidad censal de las islas.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-antartida-islas; 1895-antartida-islas es idéntica",
+            "advertencias": [
+              "No colorear como jurisdicción argentina efectiva; mostrar «reclamo / administración británica».",
+              "No extender la forma a Georgias del Sur, Sandwich ni Antártida."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1869-patagonia",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "patagonia",
+        "estados": [
+          "E-patagonia-1",
+          "E-patagonia-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 764001,
+          "bbox1869": [
+            -73.57,
+            -52.4,
+            -62.79,
+            -36.11
+          ],
+          "coincidenciaConUnion1895": "99,2 % de vértices con Neuquén+Río Negro+Chubut+Santa Cruz de 1895 (unión 764.190 km²)",
+          "ley954SegunCitaSecundaria": "norte: ríos Negro y Neuquén; sur: Cabo de Hornos (incluiría Tierra del Fuego); la forma 1869 incluye además la franja norte de Neuquén (hasta 36,11° S) que quedaría fuera de ese límite y excluye Tierra del Fuego y la colonia del Chubut"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-16",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría «territorio nacional / espacio declarado nacional» no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1878-10-08",
+            "modo": "aplicable_con_advertencia",
+            "representa": "espacio declarado nacional sin organización («Patagonia reclamada»), inferencia del proyecto",
+            "fundamento": "E-patagonia-1 tramo cierto 1862-10-17/1878-10-08; la forma es el único espacio patagónico del corte 1869; la Ley 215 (1867, art. 9 condiciona la ejecución) apunta a los ríos Negro y Neuquén pero no es ocupación.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-patagonia",
+            "zonaIncierta": {
+              "desde": "1862-10-13",
+              "hasta": "1862-10-16",
+              "motivo": "sanción 13-10 y promulgación 17-10 de la Ley 28"
+            },
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Etiqueta obligatoria: «reconstrucción censal retrospectiva dentro del contorno actual; no es frontera de la época ni control efectivo».",
+              "El contorno occidental es la frontera actual con Chile (el tratado de 1881 y el laudo de 1902 son posteriores); no hay control efectivo (AGN 1869)."
+            ]
+          },
+          {
+            "desde": "1878-10-09",
+            "hasta": "1878-10-10",
+            "modo": "indeterminado",
+            "representa": "sanción (9-10) sin promulgación (11-10)",
+            "fundamento": "Ley 954: ficha oficial da sanción 9-10-1878 y la Ley 25.394 da promulgación 11-10; el catálogo cierra E-patagonia-1 el 8-10.",
+            "certezaTemporal": "alta",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1878-10-11",
+            "hasta": "1884-10-15",
+            "modo": "no_aplicable",
+            "representa": "Gobernación de la Patagonia (Ley 954), jurisdicción nominal",
+            "fundamento": "E-patagonia-2 no tiene límites en fuente leída (limitación espacio-sin-norma-de-limites); el texto de la Ley 954 no fue leído; una cita secundaria la extiende de los ríos Negro y Neuquén al Cabo de Hornos, lo que no coincide con la forma 1869. Por la regla «la existencia de una ley no es una delimitación» no se dibuja.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "sin_dato",
+            "advertencias": [
+              "Mostrar como entidad con motivo de ausencia: «gobernación creada por la Ley 954; extensión no incorporada»; sede Mercedes de Patagones/Viedma (ver sedes).",
+              "OPCIÓN B (solo si el autor lo decide y tras leer la Ley 954): unión de 1869-patagonia + 1869-tierra-del-fuego + 1869-chubut recortada al norte por el río Neuquén; no existe ese recorte hoy."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "sustituido",
+            "representa": "dividida en Neuquén, Río Negro, Chubut y Santa Cruz",
+            "fundamento": "R-1884-patagonia (divide); Ley 1532 art. 1 incs. 2-5 (texto leído) define cuatro gobernaciones por paralelos y ríos. Usar las formas 1895-neuquen, -rio-negro, -chubut, -santa-cruz.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          }
+        ],
+        "notas": [
+          "El grupo 1869 «Patagonia» deja de ser aplicable desde la promulgación de la Ley 1532 (1884-10-16); la franja 1884-10-01/15 es sanción sin promulgación: tratar como transición, no como estado nuevo."
+        ]
+      },
+      {
+        "grupo": "1869-chubut",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "chubut",
+        "estados": [
+          "E-chubut-1",
+          "E-chubut-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 191,
+          "area1895km2": 223750,
+          "coincidenciaVertices": 0.005,
+          "bbox1869": [
+            -65.23,
+            -43.35,
+            -64.96,
+            -43.21
+          ],
+          "rotuloEn": [
+            -65.1046,
+            -43.2809
+          ]
+        },
+        "tramos": [
+          {
+            "desde": "1862-10-17",
+            "hasta": "1884-10-15",
+            "modo": "no_aplicable",
+            "representa": "la forma de 191 km² es un lugar (colonia galesa de 1865), no una jurisdicción",
+            "fundamento": "Limitación colonia-chubut del catálogo: «colonia galesa de 1865 dentro del espacio patagónico: sin estatus jurisdiccional propio comprobado»; la forma no es comparable con el Chubut de 1884.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "advertencias": [
+              "Representarlo como asentamiento con punto (ver asentamientos: colonia-galesa-chubut), no como polígono de jurisdicción.",
+              "No sustituir por 1895-chubut antes de 1884-10-16."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "sustituido",
+            "representa": "Gobernación/Territorio Nacional del Chubut",
+            "fundamento": "Ley 1532 art. 1 inc. 4 (límites paralelos 42° y 46°; errata «42º» en el sur). Usar 1895-chubut (223.750 km²): coincide con los paralelos según la validación 5E.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-chubut"
+          }
+        ]
+      },
+      {
+        "grupo": "1869-tierra-del-fuego",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "tierra-del-fuego",
+        "estados": [
+          "E-tierra-del-fuego-1",
+          "E-tierra-del-fuego-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 20579,
+          "area1895km2": 20582,
+          "coincidenciaVertices": 0.959,
+          "bbox1869": [
+            -68.61,
+            -55.05,
+            -63.8,
+            -52.66
+          ]
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-12",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría 'territorio nacional / espacio declarado nacional' no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1881-07-22",
+            "modo": "aplicable_con_advertencia",
+            "representa": "parte argentina actual de la isla (e Isla de los Estados), espacio declarado nacional sin organización",
+            "fundamento": "E-tierra-del-fuego-1 vigente; la forma sigue la división de 1881, que no existía antes: la isla estaba en disputa con Chile.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-tierra-del-fuego",
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Antes del tratado de 1881 la isla estaba en disputa; la línea de la forma es retroproyectada.",
+              "Entre 1878-10-11 y 1884-10-15 la Ley 954 (según cita secundaria, 'hasta el Cabo de Hornos') puede comprenderla: condición incierta, ver E-patagonia-2."
+            ]
+          },
+          {
+            "desde": "1881-07-23",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "ídem, con límite internacional fijado por el tratado del 23-07-1881 (citado en Ley 1532 art. 1 inc. 6)",
+            "fundamento": "El tratado no se leyó en el repo; su fecha de ratificación no consta.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-tierra-del-fuego"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de la Tierra del Fuego",
+            "fundamento": "Ley 1532 art. 1 inc. 6: «sus límites naturales, según tratado del 23 de julio de 1881, y además la Isla de los Estados». Usar 1895-tierra-del-fuego (mismo contorno).",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-tierra-del-fuego",
+            "zonaIncierta": {
+              "desde": "1884-10-01",
+              "hasta": "1884-10-15",
+              "motivo": "sanción sin promulgación"
+            },
+            "advertencias": [
+              "Control efectivo no representado (la Subprefectura de Ushuaia y la gobernación efectiva no están documentadas aquí)."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1869-chaco",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "chaco",
+        "estados": [
+          "E-chaco-1",
+          "E-chaco-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 123559,
+          "area1895km2": 123559,
+          "coincidenciaVertices": 0.956,
+          "bbox": [
+            -63.47,
+            -28.07,
+            -58.38,
+            -24.08
+          ],
+          "ley1532": "art. 1 inc. 9: sur en el arroyo del Rey y el paralelo 28°15' (-28,25°) y línea San Miguel-Otumpa; la forma llega a -28,07° (≈20 km más al norte) y su límite oeste/sur no se cotejó: la forma sigue unidades censales, no la ley",
+          "limitacion": "chaco-limite-sur: parte del área hoy de Santiago del Estero figura en este grupo"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-12",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría 'territorio nacional / espacio declarado nacional' no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-13",
+            "hasta": "1862-10-16",
+            "modo": "indeterminado",
+            "representa": "sanción sin promulgación de la Ley 28",
+            "fundamento": "C-1862-ley-28 intervalo 1862-10-13/17.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1872-10-10",
+            "modo": "aplicable_con_advertencia",
+            "representa": "espacio declarado nacional sin organización (Chaco), inferencia del proyecto",
+            "fundamento": "E-chaco-1 tramo cierto; forma 1869-chaco.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-chaco",
+            "zonaIncierta": {
+              "desde": "1872-01-31",
+              "hasta": "1872-10-10",
+              "motivo": "fuentes secundarias (Wikipedia, Hispanopedia) mencionan un decreto del 31-01-1872 que crearía el Territorio del Gran Chaco con gobernador; no se leyó el decreto"
+            },
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Villa Occidental/Argentina (ocupada en 10-1869 según fuente secundaria) está fuera del contorno actual."
+            ]
+          },
+          {
+            "desde": "1872-10-11",
+            "hasta": "1872-10-18",
+            "modo": "aplicable_con_advertencia",
+            "representa": "transición: Ley 576 sancionada el 11-10, aprobada por el PEN el 18-10 (según Wikisource)",
+            "fundamento": "Wikisource: «Departamento del Interior, Buenos Aires, octubre 18 de 1872». El catálogo guarda 1872-10-11/1873-12-31 solo por no haber hallado la fecha de publicación.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-chaco"
+          },
+          {
+            "desde": "1872-10-19",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Territorio/gobernación del Chaco (Ley 576); forma de núcleo austral",
+            "fundamento": "Mismo contorno que 1895-chaco (área idéntica, 95,6 % de vértices); E-chaco-2 ya enlaza 1895-chaco. La Ley 576 no fija límites ni capital (texto leído en Wikisource) y fuentes secundarias extienden la gobernación de 1872 desde el río Verde (norte) hasta el arroyo del Rey: en ese caso incluiría el espacio de Formosa hasta 1884.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1895-chaco (sustituye a 1869-chaco)",
+            "advertencias": [
+              "Forma = Chaco de 1884; la extensión de la gobernación de 1872-1884 no consta en fuente leída.",
+              "Resolver la incompatibilidad actual: el portador 1869 exige E-chaco-1, que termina el 1872-10-10; con esta forma el Chaco deja de invalidar el marco de 1874-1880."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional del Chaco (Ley 1532 art. 1 inc. 9)",
+            "fundamento": "Texto leído: límites este (ríos Paraguay y Paraná), sur y oeste (arroyo del Rey, paralelo 28°15', línea San Miguel-Otumpa), norte (línea Barrancas-Fuerte Belgrano). Forma 1895-chaco.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-chaco",
+            "advertencias": [
+              "Control efectivo no representado (el repo cita campañas en el Chaco hasta 1911 en E16-D3)."
+            ]
+          }
+        ],
+        "notas": [
+          "Con 1895-chaco en 1872-10-19/1884-10-15, 20 de los 22 grupos de 1869 más Chaco quedan aplicables en enero de 1880; solo Patagonia queda sin forma."
+        ]
+      },
+      {
+        "grupo": "1869-formosa",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "formosa",
+        "estados": [
+          "E-formosa-1",
+          "E-formosa-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 75645,
+          "area1895km2": 75646,
+          "coincidenciaVertices": 0.976,
+          "bbox": [
+            -62.35,
+            -26.87,
+            -57.56,
+            -22.47
+          ]
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-12",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría 'territorio nacional / espacio declarado nacional' no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Chaco Boreal, espacio declarado nacional sin organización (inferencia)",
+            "fundamento": "E-formosa-1 tramo cierto 1862-10-17/1884-09-30; forma 1869-formosa.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-formosa",
+            "zonaIncierta": {
+              "desde": "1872-01-31",
+              "hasta": "1884-10-15",
+              "motivo": "si la gobernación del Chaco de 1872 llegaba al río Verde (fuentes secundarias), este espacio estaba dentro de ella y «sin organización» no sería su condición"
+            },
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Conflicto sin registrar: E-formosa-1 (sin organizar hasta 1884) vs. gobernación del Chaco de 1872 que la comprendería. Proponer CF nuevo; no dibujar con color de «sin organizar» hasta resolverlo."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de Formosa (Ley 1532 art. 1 inc. 8)",
+            "fundamento": "Texto leído: río Paraguay, Pilcomayo y línea con Bolivia, línea sur por el Fuerte Belgrano hasta el Bermejo, Bermejo/Teuco. Forma 1895-formosa.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-formosa",
+            "advertencias": [
+              "La línea 'por el Fuerte Belgrano' no se cotejó con el borde oeste de la forma."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1869-la-pampa",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "la-pampa",
+        "estados": [
+          "E-la-pampa-1",
+          "E-la-pampa-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 143253,
+          "area1895km2": 143254,
+          "coincidenciaVertices": 0.91,
+          "bbox": [
+            -68.29,
+            -39.33,
+            -63.38,
+            -35.0
+          ],
+          "ley1532": "norte 35°/36°, este meridiano 5° de Buenos Aires (≈ -63,37°), oeste meridiano 10° (≈ -68,37°), sur río Colorado: la forma coincide con tolerancia ≤0,09° (validación 5E)"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-12",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría 'territorio nacional / espacio declarado nacional' no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "«Pampa central», espacio declarado nacional sin organización (inferencia)",
+            "fundamento": "E-la-pampa-1; la forma 1869 coincide con los límites que fijó recién la Ley 1532, es decir, es una retroproyección del recorte de 1884 sobre unidades censales.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-pampa",
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Antes de 1884 no consta en fuente leída ningún límite con Buenos Aires, Córdoba, San Luis o Mendoza; el borde este es la frontera de hecho. La Ley 215 (1867) y la Ley 947 (retenida) no se usan.",
+              "CF-LEY-1265 (1882) permanece abierto: no usar como fundamento."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de La Pampa (Ley 1532 art. 1 inc. 1)",
+            "fundamento": "Texto leído; coincidencia numérica con paralelos y meridianos. Forma 1895-la-pampa.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-la-pampa"
+          }
+        ]
+      },
+      {
+        "grupo": "1869-misiones",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "misiones",
+        "estados": [
+          "E-misiones-1",
+          "E-misiones-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 29797,
+          "area1895km2": 29797,
+          "coincidenciaVertices": 0.951
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1862-10-12",
+            "modo": "no_aplicable",
+            "representa": "—",
+            "fundamento": "La categoría 'territorio nacional / espacio declarado nacional' no existe antes de la Ley 28 (noAntes 1862-10-13); el catálogo no tiene estado previo para este espacio.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1862-10-17",
+            "hasta": "1881-12-19",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Misiones, espacio declarado nacional sin organización (inferencia)",
+            "fundamento": "E-misiones-1; el límite con Corrientes lo fija recién la Ley 1149 (art. 1): la Ley 1149 art. 2 habla de «la parte del territorio de Misiones que queda fuera de los límites de Corrientes», lo que implica que antes la extensión de cada una era disputada.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-misiones",
+            "advertencias": [
+              "Clasificación inferida por el proyecto a partir de normas posteriores; no es dato histórico acreditado (limitación inferencia-1869).",
+              "Frontera con Brasil y Paraguay: contorno actual; no consta aquí el estado de las controversias de la época."
+            ]
+          },
+          {
+            "desde": "1881-12-20",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Misiones con Gobernación General ordenada por la Ley 1149 art. 3",
+            "fundamento": "El catálogo (C-1881-ley-1149) no cambia la condición: no se acredita la instalación antes de 1884.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-misiones",
+            "zonaIncierta": {
+              "desde": "1881-12-20",
+              "hasta": "1884-10-15",
+              "motivo": "fecha de instalación de la Gobernación General: no consta; fecha de la ley 20-12 (sanción) o 22-12 (promulgación)"
+            }
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de Misiones (Ley 1532 art. 1 inc. 7: «con sus límites actuales»)",
+            "fundamento": "«Actuales» = los de la Ley 1149 (lectura inferida). Forma 1895-misiones.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-misiones"
+          }
+        ]
+      },
+      {
+        "grupo": "1869-buenos-aires",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "buenos-aires",
+        "estados": [
+          "E-buenos-aires-1",
+          "E-ciudad-de-buenos-aires-1",
+          "E-ciudad-de-buenos-aires-2"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 306326,
+          "area1895km2": 306138,
+          "capital1895km2": 188,
+          "coincidenciaVertices": 0.875,
+          "nota": "1869-buenos-aires + 1895-ciudad = 1895-buenos-aires (misma unión)"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1880-09-19",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Buenos Aires, con el municipio de la ciudad dentro",
+            "fundamento": "E-buenos-aires-1 y E-ciudad-de-buenos-aires-1 (parte de otra entidad); invariante: la categoría jurisdiccion_especial es prohibida en 1869.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-buenos-aires",
+            "advertencias": [
+              "Inicio de 1862: el Estado de Buenos Aires (E-BA-EST) termina por cambio constitucional en 1860 y la implementación es conflictiva hasta 1862 (6S); coordinar con H4.",
+              "El límite oeste (meridiano 5°) lo fija la Ley 1532 en 1884; antes no consta en fuente leída."
+            ]
+          },
+          {
+            "desde": "1880-09-20",
+            "hasta": "1888-02-10",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Buenos Aires; el municipio de la Capital (de límites anteriores a 1888) no se distingue",
+            "fundamento": "Ley 1029 art. 8: vigencia condicionada a la cesión bonaerense (fecha abierta: noviembre/diciembre de 1880 según secundarias); art. 1: Capital «bajo sus límites actuales» de 1880, que NO son los de hoy.",
+            "certezaTemporal": "baja",
+            "certezaEspacial": "baja",
+            "forma": "1869-buenos-aires",
+            "zonaIncierta": {
+              "desde": "1880-09-20",
+              "hasta": "1888-02-10",
+              "motivo": "cesión de la Legislatura (CF-CABA-1880) y extensión posterior de la Capital"
+            },
+            "advertencias": [
+              "No dibujar 1895-ciudad-de-buenos-aires en este intervalo: incluye Flores y Belgrano, incorporados en 1887-1888."
+            ]
+          },
+          {
+            "desde": "1888-02-11",
+            "hasta": "1913-12-31",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Buenos Aires (sin Capital) + Capital Federal",
+            "fundamento": "Cesión bonaerense de Belgrano y Flores el 1887-09-28 (registro legislativo bonaerense; ley n.º discrepante) e incorporación efectiva el 1888-02-11 (La Nación); Ley nacional 2089. Formas 1895-buenos-aires y 1895-ciudad-de-buenos-aires.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-buenos-aires + 1895-ciudad-de-buenos-aires",
+            "zonaIncierta": {
+              "desde": "1887-09-28",
+              "hasta": "1888-02-10",
+              "motivo": "cesión legal vs. incorporación efectiva de Flores y Belgrano"
+            }
+          }
+        ],
+        "notas": [
+          "La forma 1895 de la Capital (188 km²) es la actual; no equivale a la ciudad de 1880. La Ley 1585 (1884) que citaría el catálogo para los límites no está comprobada."
+        ]
+      },
+      {
+        "grupo": "1869-catamarca",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "catamarca",
+        "estados": [
+          "E-catamarca-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 74431,
+          "area1895km2": 74432,
+          "coincidenciaVertices": 0.995
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Catamarca",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-catamarca",
+            "advertencias": [
+              "La Puna meridional (Antofagasta) no está en la forma de 1869 ni 1895: no inferir que no existiera, está sin atribuir (E-puna-1)."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Catamarca",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-catamarca",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "La forma excluye la zona de Antofagasta de la Sierra (≈28.120 km²) que en 1900-1943 es parte del territorio de Los Andes; en 1869 es un hueco sin atribución (Puna disputada)."
+        ]
+      },
+      {
+        "grupo": "1869-cordoba",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "cordoba",
+        "estados": [
+          "E-cordoba-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 164843,
+          "area1895km2": 164843,
+          "coincidenciaVertices": 0.959
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Córdoba",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-cordoba",
+            "advertencias": [
+              "Proyecto de Oroño (1869, T37) no es división vigente."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Córdoba",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-cordoba",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Límite sur con La Pampa: paralelo 35° fijado por la Ley 1532 (1884); antes no consta."
+        ]
+      },
+      {
+        "grupo": "1869-corrientes",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "corrientes",
+        "estados": [
+          "E-corrientes-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 89389,
+          "area1895km2": 89390,
+          "coincidenciaVertices": 0.967
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Corrientes",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-corrientes",
+            "zonaIncierta": {
+              "desde": "1862-01-01",
+              "hasta": "1881-12-19",
+              "motivo": "límite oriental/norte con Misiones y sur con Entre Ríos sin norma leída antes de la Ley 1149"
+            },
+            "advertencias": [
+              "No se cotejó el contorno de la forma con los accidentes de la Ley 1149 (arroyos Pindapá, Chimiray, Basualdo)."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Corrientes",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-corrientes",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Ley 1149 (texto leído) fija los límites de Corrientes el 1881-12-20: este (arroyos Pindapá y Chimiray y río Uruguay), sur (Mocoretá, Las Tunas, Basualdo, Guayquiraró)."
+        ]
+      },
+      {
+        "grupo": "1869-entre-rios",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "entre-rios",
+        "estados": [
+          "E-entre-rios-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 78468,
+          "area1895km2": 78468,
+          "coincidenciaVertices": 0.982
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Entre Ríos",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-entre-rios"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Entre Ríos",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-entre-rios",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Capital: Concepción del Uruguay 1860-1883, Paraná desde 1883 (secundaria): ver sedes."
+        ]
+      },
+      {
+        "grupo": "1869-jujuy",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "jujuy",
+        "estados": [
+          "E-jujuy-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 43202,
+          "area1895km2": 43202,
+          "coincidenciaVertices": 1.0
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Jujuy",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-jujuy"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Jujuy",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-jujuy",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Forma idéntica en 1869 y 1895; Susques (10.219 km²) es hueco sin atribuir hasta Los Andes (1900)."
+        ]
+      },
+      {
+        "grupo": "1869-la-rioja",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "la-rioja",
+        "estados": [
+          "E-la-rioja-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 91358,
+          "area1895km2": 91357,
+          "coincidenciaVertices": 0.974
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de La Rioja",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-la-rioja",
+            "advertencias": [
+              "Defecto de la fuente: dos contornos limítrofes de La Rioja y San Juan se cruzan en un punto (~28,4° S, 69,6° O); no corregir."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de La Rioja",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-la-rioja",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1869-mendoza",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "mendoza",
+        "estados": [
+          "E-mendoza-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 149431,
+          "area1895km2": 149431,
+          "coincidenciaVertices": 0.984
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Mendoza",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-mendoza"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Mendoza",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-mendoza",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Límite sur: curso del río Barrancas según la Ley 1532 art. 1 inc. 2 (la forma llega a -37,57°, coherente); antes de 1884 no consta."
+        ]
+      },
+      {
+        "grupo": "1869-salta",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "salta",
+        "estados": [
+          "E-salta-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 131479,
+          "area1895km2": 126398,
+          "diferenciaKm2": -5081,
+          "coincidenciaVertices": 0.814,
+          "nota": "los 5.081 km² pasan a la unidad La Poma (referencia estadística de la Puna) en 1895"
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1895-05-09",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Salta",
+            "fundamento": "Constitución 1853; forma 1869 (certeza de límites baja en el catálogo). NO intercambiable con 1895-salta.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-salta",
+            "advertencias": [
+              "La Puna estaba en disputa internacional (resuelta 1899-1900); la zona de diferencia con 1895 no se atribuye."
+            ]
+          },
+          {
+            "desde": "1895-05-10",
+            "hasta": "1913-12-31",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Salta (sin la Puna estadística)",
+            "fundamento": "Forma 1895-salta (certeza de límites media). Desde 1900-01-17 la Puna pasa al Territorio de Los Andes (Ley 3906); la parte salteña de 1914 incluye San Antonio de los Cobres y Pastos Grandes como Los Andes.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-salta",
+            "zonaIncierta": {
+              "desde": "1900-01-09",
+              "hasta": "1900-01-16",
+              "motivo": "sanción 1900-01-09 y publicación 1900-01-17 de la Ley 3906"
+            }
+          }
+        ],
+        "notas": [
+          "Es el único grupo provincial con salto de forma entre cortes: cambiarlo en 1895-05-10 (fecha del corte) es una decisión de portador, no un hecho histórico."
+        ]
+      },
+      {
+        "grupo": "1869-san-juan",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "san-juan",
+        "estados": [
+          "E-san-juan-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 88568,
+          "area1895km2": 88568,
+          "coincidenciaVertices": 0.991
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de San Juan",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-san-juan"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de San Juan",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-san-juan",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1869-san-luis",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "san-luis",
+        "estados": [
+          "E-san-luis-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 75241,
+          "area1895km2": 75242,
+          "coincidenciaVertices": 0.983
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de San Luis",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-san-luis"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de San Luis",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-san-luis",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Límite sur: paralelo 36° según la Ley 1532 art. 1 inc. 1; antes no consta."
+        ]
+      },
+      {
+        "grupo": "1869-santa-fe",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "santa-fe",
+        "estados": [
+          "E-santa-fe-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 133430,
+          "area1895km2": 133429,
+          "coincidenciaVertices": 0.947
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Santa Fe",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-santa-fe",
+            "advertencias": [
+              "El grupo 1869 de Santa Fe tiene 4 unidades gruesas (1895: 18); la forma coincide pero su precisión interna es menor."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Santa Fe",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-santa-fe",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Límite norte con el Chaco: paralelo 28°15' según la Ley 1532 art. 1 inc. 9; la forma llega a -28,0° (≈28 km más al norte): diferencia por resolver. Certeza de límites 'baja' en el corte 1869."
+        ]
+      },
+      {
+        "grupo": "1869-santiago-del-estero",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "santiago-del-estero",
+        "estados": [
+          "E-santiago-del-estero-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 112608,
+          "area1895km2": 112608,
+          "coincidenciaVertices": 0.95
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Santiago del Estero",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1869-santiago-del-estero",
+            "advertencias": [
+              "La forma de Santiago es menor que su superficie actual; la diferencia está en el grupo Chaco. No trasladar límites actuales."
+            ]
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Santiago del Estero",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-santiago-del-estero",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ],
+        "notas": [
+          "Parte del área hoy santiagueña figura en el grupo Chaco (limitación chaco-limite-sur). La Ley 1532 fija el límite Chaco/Santiago sin nombrarlo: línea San Miguel (Salado)-Otumpa-28°15'."
+        ]
+      },
+      {
+        "grupo": "1869-tucuman",
+        "portador": "atribucion-1869",
+        "entidadCatalogo": "tucuman",
+        "estados": [
+          "E-tucuman-1"
+        ],
+        "evidenciaEspacial": {
+          "area1869km2": 22649,
+          "area1895km2": 22648,
+          "coincidenciaVertices": 0.973
+        },
+        "tramos": [
+          {
+            "desde": "1862-01-01",
+            "hasta": "1884-10-15",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Provincia de Tucumán",
+            "fundamento": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1869-tucuman"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Provincia de Tucumán",
+            "fundamento": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-tucuman",
+            "advertencias": [
+              "Entre 1884-10-16 y 1895 el repo no documenta cambios de la entidad; los límites con territorios nacionales son los de la Ley 1532."
+            ]
+          }
+        ]
+      }
+    ],
+    "portador1895": [
+      {
+        "grupo": "1895-neuquen",
+        "portador": "atribucion-1895",
+        "entidadCatalogo": "neuquen",
+        "estados": [
+          "E-neuquen-1"
+        ],
+        "evidenciaEspacial": {
+          "area1895km2": 94177,
+          "bbox": [
+            -71.96,
+            -41.1,
+            -68.0,
+            -36.11
+          ],
+          "ley1532": "norte curso del Barrancas/Colorado, este meridiano 10° y río Neuquén, sur Limay y lago Nahuel Huapi, oeste Cordillera; no verificable con constante simple (5E)"
+        },
+        "tramos": [
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional del Neuquén (Ley 1532 art. 1 inc. 2)",
+            "fundamento": "Texto leído; E-neuquen-1 comienza en C-1884-ley-1532. Antes de esa fecha el espacio pertenece al grupo 1869-patagonia (sin aplicabilidad propia de Neuquén).",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-neuquen",
+            "zonaIncierta": {
+              "desde": "1884-10-01",
+              "hasta": "1884-10-15",
+              "motivo": "sanción sin promulgación"
+            },
+            "advertencias": [
+              "Frontera con Chile = contorno actual; control efectivo no representado."
+            ]
+          }
+        ]
+      },
+      {
+        "grupo": "1895-rio-negro",
+        "portador": "atribucion-1895",
+        "entidadCatalogo": "rio-negro",
+        "estados": [
+          "E-rio-negro-1"
+        ],
+        "evidenciaEspacial": {
+          "area1895km2": 202533,
+          "ley1532": "sur paralelo 42°; validación 5E: coincide"
+        },
+        "tramos": [
+          {
+            "desde": "1878-10-11",
+            "hasta": "1884-10-15",
+            "modo": "no_aplicable",
+            "representa": "la sede de la Gobernación de la Patagonia (Viedma) está en este espacio",
+            "fundamento": "Ver 1869-patagonia: sin forma aplicable para la gobernación de 1878.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "sin_dato"
+          },
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de Río Negro (Ley 1532 art. 1 inc. 3)",
+            "fundamento": "Texto leído.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-rio-negro",
+            "zonaIncierta": {
+              "desde": "1884-10-01",
+              "hasta": "1884-10-15",
+              "motivo": "sanción sin promulgación"
+            }
+          }
+        ]
+      },
+      {
+        "grupo": "1895-santa-cruz",
+        "portador": "atribucion-1895",
+        "entidadCatalogo": "santa-cruz",
+        "estados": [
+          "E-santa-cruz-1"
+        ],
+        "evidenciaEspacial": {
+          "area1895km2": 243730,
+          "ley1532": "norte paralelo 46°, sur 52° hasta punta Dungeness; validación 5E: coincide"
+        },
+        "tramos": [
+          {
+            "desde": "1884-10-16",
+            "hasta": "1913-12-31",
+            "modo": "aplicable",
+            "representa": "Gobernación/Territorio Nacional de Santa Cruz (Ley 1532 art. 1 inc. 5)",
+            "fundamento": "Texto leído.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "media",
+            "forma": "1895-santa-cruz",
+            "zonaIncierta": {
+              "desde": "1884-10-01",
+              "hasta": "1884-10-15",
+              "motivo": "sanción sin promulgación"
+            }
+          }
+        ]
+      },
+      {
+        "grupo": "1895-ciudad-de-buenos-aires",
+        "portador": "atribucion-1895",
+        "entidadCatalogo": "ciudad-de-buenos-aires",
+        "estados": [
+          "E-ciudad-de-buenos-aires-2"
+        ],
+        "evidenciaEspacial": {
+          "area1895km2": 188,
+          "nota": "contorno de la Ciudad actual (incluye Flores y Belgrano)"
+        },
+        "tramos": [
+          {
+            "desde": "1880-09-20",
+            "hasta": "1888-02-10",
+            "modo": "no_aplicable",
+            "representa": "Capital Federal con los límites del municipio de 1880",
+            "fundamento": "La forma 1895 contiene Flores y Belgrano, anexados en 1887-1888; no existe forma del municipio anterior.",
+            "certezaTemporal": "baja",
+            "certezaEspacial": "sin_dato"
+          },
+          {
+            "desde": "1888-02-11",
+            "hasta": "1913-12-31",
+            "modo": "aplicable_con_advertencia",
+            "representa": "Capital Federal (Ley 1029; ampliada por Ley 2089 y cesión bonaerense de 1887)",
+            "fundamento": "Estado E-ciudad-de-buenos-aires-2 con tramo cierto desde 1895-05-10 (atestación del censo). Entre 1888-02-11 y 1895-05-09 la condición es «posible», no cierta.",
+            "certezaTemporal": "baja",
+            "certezaEspacial": "media",
+            "forma": "1895-ciudad-de-buenos-aires",
+            "zonaIncierta": {
+              "desde": "1880-09-20",
+              "hasta": "1895-05-09",
+              "motivo": "CF-CABA-1880: cesión provincial no leída; el catálogo toma como cota superior el censo de 1895"
+            }
+          }
+        ]
+      },
+      {
+        "grupo": "1895-puna",
+        "portador": "atribucion-1895",
+        "entidadCatalogo": "puna",
+        "estados": [
+          "E-puna-1",
+          "E-los-andes-1"
+        ],
+        "evidenciaEspacial": {
+          "area1895km2": 67643,
+          "area1914CuatroUnidadesKm2": 63591,
+          "unidades1914": [
+            "1914-10164 Antofagasta de la Sierra (Catamarca)",
+            "1914-38331 Susques (Jujuy)",
+            "1914-66485 San Antonio de los Cobres (Salta)",
+            "1914-66900 Pastos Grandes (Salta)"
+          ],
+          "nota": "áreas calculadas aquí con equirrectangular local (±1 %); el contorno externo de La Poma 1895 y de la unión de las 4 unidades de 1914 coincide (lon -68,59/-66,1; lat -26,9/-23,0)"
+        },
+        "tramos": [
+          {
+            "desde": "1895-05-10",
+            "hasta": "1900-01-08",
+            "modo": "aplicable_con_advertencia",
+            "representa": "referencia estadística de la Puna de Atacama, SIN atribución jurisdiccional",
+            "fundamento": "E-puna-1 (sin_atribucion, en disputa internacional resuelta 1899-1900); limitación puna-1895.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "forma": "1895-puna",
+            "advertencias": [
+              "Mostrar como «sin atribuir / en disputa», no como parte de Salta, Catamarca ni Jujuy."
+            ]
+          },
+          {
+            "desde": "1900-01-09",
+            "hasta": "1900-01-16",
+            "modo": "indeterminado",
+            "representa": "sanción de la Ley 3906 sin publicación (BO 1900-01-17)",
+            "fundamento": "C-1900-ley-3906 intervalo.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja"
+          },
+          {
+            "desde": "1900-01-17",
+            "hasta": "1913-12-31",
+            "modo": "no_aplicable",
+            "representa": "Territorio Nacional de Los Andes: sin forma validada",
+            "fundamento": "E-los-andes-1 sin geometría; las unidades son 'candidatas' (reparto según IGN, sin validar); 1914 deshabilitado por decisión del autor. Hay candidata consistente (1895-puna o las 4 unidades 1914, ≈ 94 % de la superficie), solo mostrable con etiqueta 'candidata' si el autor la valida.",
+            "certezaTemporal": "media",
+            "certezaEspacial": "baja",
+            "advertencias": [
+              "Mostrar la entidad con motivo de ausencia y su sede; no dibujar ni dar el rótulo 'Los Andes' a una unidad estadística sin decisión explícita.",
+              "Decreto 9375/1943 art. 1 (texto leído) da el reparto final por unidades (Susques, Pastos Grandes, San Antonio de los Cobres, Antofagasta de la Sierra): es evidencia de 1943, no de 1900-1913."
+            ]
+          }
+        ]
+      }
+    ],
+    "nota1895": "Los grupos 1895-chaco, -formosa, -misiones, -la-pampa, -chubut y -tierra-del-fuego ya están descritos como sucesores de sus homólogos 1869 en la sección anterior. Todos los territorios de 1895 son jurisdicción nominal: control efectivo y ocupación no se representan.",
+    "marcoParaEnero1880": {
+      "gruposDelPortador1869": 22,
+      "aplicables": [
+        "antartida-islas",
+        "tierra-del-fuego",
+        "formosa",
+        "la-pampa",
+        "misiones",
+        "buenos-aires",
+        "catamarca",
+        "cordoba",
+        "corrientes",
+        "entre-rios",
+        "jujuy",
+        "la-rioja",
+        "mendoza",
+        "salta",
+        "san-juan",
+        "san-luis",
+        "santa-fe",
+        "santiago-del-estero",
+        "tucuman"
+      ],
+      "conFormaSustituida": [
+        "chaco (forma 1895-chaco)"
+      ],
+      "noAplicables": [
+        "patagonia (sin forma para E-patagonia-2)",
+        "chubut (es un lugar, no una jurisdicción)"
+      ],
+      "nota": "19 + Chaco = 20 formas aplicables, coherente con el diagnóstico (20 de 22 pasan individualmente); el motivo de los dos excluidos cambia: ahora son Patagonia y la colonia del Chubut, y Chaco se recupera con otra forma."
+    }
+  },
+  "asentamientos": [
+    {
+      "id": "la-plata",
+      "nombre": "La Plata",
+      "nombresPosteriores": [],
+      "tipo": "ciudad",
+      "inicio": {
+        "anio": 1882,
+        "fecha": "1882-11-19",
+        "precision": "dia",
+        "fuente": "uai-la-plata"
+      },
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -57.9545026451864,
+        "lat": -34.9213519183204,
+        "procedencia": "georef:06441030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de La Plata (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "uai-la-plata",
+          "url": "https://noticias.uai.edu.ar/media/105510/entrega_fundacion_la_plata_optimizado.pdf",
+          "localizador": "fundación 19-11-1882 (resumen)",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Ciudad nueva del tramo; capital provincial por ley de 1882. Verificar la ley y el traslado de los poderes en la compilación bonaerense."
+    },
+    {
+      "id": "resistencia",
+      "nombre": "Resistencia",
+      "nombresPosteriores": [],
+      "tipo": "ciudad",
+      "inicio": {
+        "anio": 1878,
+        "fecha": "1878-02-02",
+        "precision": "dia",
+        "fuente": "ecured-resistencia"
+      },
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -58.9864835287395,
+        "lat": -27.4510757112285,
+        "procedencia": "georef:22140060",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Resistencia (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "ecured-resistencia",
+          "url": "https://www.ecured.cu/Resistencia_(Argentina)",
+          "localizador": "fundación como colonia 2-02-1878",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "hispanopedia-chaco",
+          "url": "https://es.hispanopedia.com/wiki/Provincia_del_Chaco",
+          "localizador": "capital asentada 1884-11-25",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "baja",
+      "notas": "Colonia de inmigrantes (friulanos) sobre la antigua reducción de San Fernando del Río Negro. No dibujar antes de 1878-02-02."
+    },
+    {
+      "id": "formosa",
+      "nombre": "Formosa (Villa Formosa)",
+      "nombresPosteriores": [
+        {
+          "desde": 1884,
+          "nombre": "Formosa",
+          "fuente": "uncu-formosa"
+        }
+      ],
+      "tipo": "ciudad",
+      "inicio": {
+        "anio": 1879,
+        "fecha": "1879-04-08",
+        "precision": "dia",
+        "fuente": "uncu-formosa"
+      },
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -58.1748964834654,
+        "lat": -26.185008983147,
+        "procedencia": "georef:34014020",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Formosa (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "uncu-formosa",
+          "url": "https://revistas.uncu.edu.ar/ojs3/index.php/revhistuniv/article/download/9057/7612/46572",
+          "localizador": "fundación por Fontana 8-04-1879",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "baja",
+      "notas": "Fundada durante la gobernación del Chaco (1872-1884); no antes de 1879-04-08."
+    },
+    {
+      "id": "santa-rosa-de-toay",
+      "nombre": "Santa Rosa del Toay",
+      "nombresPosteriores": [
+        {
+          "desde": 1900,
+          "nombre": "Santa Rosa",
+          "fuente": "ruta0-santa-rosa"
+        }
+      ],
+      "tipo": "ciudad",
+      "inicio": {
+        "anio": 1892,
+        "fecha": "1892-04-22",
+        "precision": "dia",
+        "fuente": "ruta0-santa-rosa"
+      },
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -64.2906300356297,
+        "lat": -36.6204011947334,
+        "procedencia": "georef:42021020",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Santa Rosa (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "ruta0-santa-rosa",
+          "url": "https://www.ruta0.com/santa-rosa.htm",
+          "localizador": "fundación 22-04-1892; capital desde 1900",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "baja",
+      "notas": "Fuente de divulgación; confirmar con una fuente histórica o normativa pampeana."
+    },
+    {
+      "id": "colonia-galesa-chubut",
+      "nombre": "Colonia galesa del Chubut",
+      "tipo": "otro",
+      "inicio": {
+        "anio": 1865,
+        "fecha": null,
+        "precision": "anio",
+        "fuente": "juris-base"
+      },
+      "fin": null,
+      "finDesconocido": true,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -65.1046,
+        "lat": -43.2809,
+        "procedencia": "existente:frontend/public/data/geo/jurisdicciones/1869.json#1869-chubut.rotuloEn",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Punto de rotulación del grupo 1869-chubut (191 km², valle inferior del Chubut); marca la región de la colonia, no un núcleo urbano. No usar el polígono como jurisdicción."
+      },
+      "fuentes": [
+        {
+          "ref": "juris-base",
+          "localizador": "limitación colonia-chubut: 'Colonia galesa de 1865 dentro del espacio patagónico: sin estatus jurisdiccional propio comprobado'",
+          "lectura": "catalogo"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Sirve para sacar del polígono 1869-chubut un hecho real (la colonia) sin elevarlo a jurisdicción. Fundación (día, Puerto Madryn, Rawson, Trelew) no verificada en esta ronda; ver vacíos."
+    },
+    {
+      "id": "posadas",
+      "nombre": "Posadas",
+      "tipo": "ciudad",
+      "inicio": null,
+      "inicioDesconocido": true,
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -55.8939802751923,
+        "lat": -27.3664259799962,
+        "procedencia": "georef:54028030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Posadas (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "wikipedia-territorios",
+          "url": "https://es.wikipedia.org/wiki/Territorios_nacionales_de_Argentina",
+          "localizador": "cedida por Corrientes en 1882; capital en 1884 (Ley 1437)",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "baja",
+      "notas": "Se incluye solo como sede; su fundación no se verificó. Su pertenencia a Corrientes hasta 1882 (secundaria) cuestiona la forma 'Misiones' antes de esa fecha."
+    },
+    {
+      "id": "viedma",
+      "nombre": "Mercedes de Patagones / Viedma",
+      "nombresPosteriores": [
+        {
+          "desde": 1879,
+          "nombre": "Viedma",
+          "fuente": "rionegro-historia"
+        }
+      ],
+      "tipo": "ciudad",
+      "inicio": null,
+      "inicioDesconocido": true,
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -62.9949287297467,
+        "lat": -40.8083677299022,
+        "procedencia": "georef:62007090",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Viedma (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "rionegro-historia",
+          "url": "https://rionegro.gov.ar/historia-de-rio-negro",
+          "localizador": "rebautizada Viedma 4-07-1879",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "presidencia-954",
+          "url": "https://www.argentina.gob.ar/node/162958",
+          "localizador": "sede de la gobernación",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Anterior al tramo (Carmen de Patagones, 1779): coordinar con H3 si lo incorporan. Aquí solo sede."
+    },
+    {
+      "id": "general-acha",
+      "nombre": "General Acha",
+      "tipo": "ciudad",
+      "inicio": null,
+      "inicioDesconocido": true,
+      "fin": null,
+      "finDesconocido": false,
+      "traslados": [],
+      "continuaHoy": true,
+      "punto": {
+        "lon": -64.6042187341506,
+        "lat": -37.3782127768943,
+        "procedencia": "georef:42154040",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de General Acha (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "fuentes": [
+        {
+          "ref": "ruta0-santa-rosa",
+          "url": "https://www.ruta0.com/santa-rosa.htm",
+          "localizador": "capital hasta 1900",
+          "lectura": "indirecta"
+        }
+      ],
+      "certeza": "baja",
+      "notas": "Solo sede; fundación no verificada."
+    }
+  ],
+  "jurisdicciones": [
+    {
+      "id": "E-NAC1862",
+      "nombre": "Territorios fuera de límites o posesión provinciales (categoría jurídica)",
+      "tipo": "otro",
+      "creacion": {
+        "anio": 1862,
+        "fecha": "1862-10-13",
+        "acto": "Ley 28 (sanción; promulgación 1862-10-17)",
+        "fuente": "ley-28"
+      },
+      "implantacion": null,
+      "reformas": [],
+      "fin": null,
+      "dependeDe": [],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Categoría; la ley no da perímetro ni prueba ocupación (6S).",
+        "evidencia": "6s-csv#E-NAC1862",
+        "advertencia": "No hay polígono de la Ley 28."
+      },
+      "fuentes": [
+        "ley-28",
+        "6s-csv"
+      ],
+      "certeza": "media"
+    },
+    {
+      "id": "E-chaco-2",
+      "nombre": "Territorio/Gobernación del Chaco",
+      "tipo": "territorio_nacional",
+      "creacion": {
+        "anio": 1872,
+        "fecha": "1872-10-11",
+        "acto": "Ley 576 (sanción 11-10; aprobación PEN 18-10-1872); decreto previo del 31-01-1872 (secundaria, no leído)",
+        "fuente": "wikisource-ley-576"
+      },
+      "implantacion": {
+        "nota": "Gobernador Julio de Vedia (1872-1875) según fuente secundaria; capital Villa Occidental/Argentina; instalación efectiva no leída",
+        "fuente": "hispanopedia-chaco"
+      },
+      "reformas": [
+        {
+          "anio": 1884,
+          "descripcion": "Ley 1532 art. 1 inc. 9: divide el Gran Chaco en Chaco y Formosa; fija límites sur y oeste",
+          "fuente": "ley-1532-texto"
+        }
+      ],
+      "fin": null,
+      "dependeDe": [
+        {
+          "id": "gobierno-nacional",
+          "desde": 1872,
+          "hasta": null,
+          "fuente": "wikisource-ley-576"
+        }
+      ],
+      "ambito": {
+        "representable": "aproximado",
+        "descripcion": "1872-1884: sin límites en la Ley 576; secundarias: del río Verde al arroyo del Rey. Desde 1884: art. 1 inc. 9 (texto leído).",
+        "ciudadesComprendidas": [
+          "resistencia"
+        ],
+        "evidencia": "ley-1532-texto#art.1.9",
+        "advertencia": "Forma de 1884 retroproyectada a 1872-1884 con certeza baja."
+      },
+      "fuentes": [
+        "wikisource-ley-576",
+        "ley-1532-texto",
+        "hispanopedia-chaco"
+      ],
+      "certeza": "media",
+      "notas": "Sede en el tiempo: ver sedes. Control efectivo parcial; no representado."
+    },
+    {
+      "id": "E-patagonia-2",
+      "nombre": "Gobernación de la Patagonia",
+      "tipo": "territorio_nacional",
+      "creacion": {
+        "anio": 1878,
+        "fecha": "1878-10-09",
+        "acto": "Ley 954 (sanción 9-10; promulgación 11-10-1878)",
+        "fuente": "ley-954-cat"
+      },
+      "implantacion": {
+        "nota": "Barros en funciones 1879-01-26 (secundaria); Mercedes de Patagones rebautizada Viedma el 1879-07-04 (secundaria)",
+        "fuente": "vias-pais-barros"
+      },
+      "reformas": [],
+      "fin": {
+        "anio": 1884,
+        "fecha": "1884-10-16",
+        "motivo": "sustitucion",
+        "sucesores": [
+          "E-neuquen-1",
+          "E-rio-negro-1",
+          "E-chubut-2",
+          "E-santa-cruz-1",
+          "E-tierra-del-fuego-2 (posible)"
+        ],
+        "fuente": "ley-1532-texto"
+      },
+      "dependeDe": [],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Cita secundaria: de los ríos Negro y Neuquén al Cabo de Hornos, del Atlántico a la Cordillera.",
+        "evidencia": "presidencia-954",
+        "advertencia": "Texto de la Ley 954 sin leer; Tierra del Fuego pudo estar comprendida (conflicto con E-tierra-del-fuego-1)."
+      },
+      "fuentes": [
+        "ley-954-cat",
+        "presidencia-954"
+      ],
+      "certeza": "media"
+    },
+    {
+      "id": "E-ciudad-de-buenos-aires-2",
+      "nombre": "Capital Federal (Ciudad de Buenos Aires)",
+      "tipo": "otro",
+      "creacion": {
+        "anio": 1880,
+        "fecha": "1880-09-20",
+        "acto": "Ley 1029 (sanción; promulgación 21-09), vigencia condicionada por el art. 8",
+        "fuente": "ley-1029"
+      },
+      "implantacion": {
+        "nota": "Cesión de la Legislatura bonaerense: noviembre-diciembre de 1880 candidata (no leída)",
+        "fuente": "uai-la-plata"
+      },
+      "reformas": [
+        {
+          "anio": 1888,
+          "descripcion": "Incorporación de Belgrano y Flores (cesión 1887-09-28; efectiva 1888-02-11)",
+          "fuente": "lanacion-flores-belgrano"
+        }
+      ],
+      "fin": null,
+      "dependeDe": [],
+      "ambito": {
+        "representable": "aproximado",
+        "descripcion": "1880-1888: municipio anterior (sin forma). Desde 1888-02-11: 1895-ciudad-de-buenos-aires.",
+        "evidencia": "gba-ley-1887",
+        "advertencia": "La forma 1895 solo desde 1888."
+      },
+      "fuentes": [
+        "ley-1029",
+        "gba-ley-1887",
+        "lanacion-flores-belgrano"
+      ],
+      "certeza": "baja"
+    },
+    {
+      "id": "E-los-andes-1",
+      "nombre": "Territorio de Los Andes",
+      "tipo": "territorio_nacional",
+      "creacion": {
+        "anio": 1900,
+        "fecha": "1900-01-09",
+        "acto": "Ley 3906 (sanción 9-01; BO 17-01-1900)",
+        "fuente": "ley-3906"
+      },
+      "implantacion": null,
+      "reformas": [],
+      "fin": {
+        "anio": 1943,
+        "fecha": "1943-09-21",
+        "motivo": "division",
+        "sucesores": [
+          "jujuy",
+          "salta",
+          "catamarca"
+        ],
+        "fuente": "decreto-9375"
+      },
+      "dependeDe": [
+        {
+          "id": "gobierno-nacional",
+          "desde": 1900,
+          "hasta": 1943,
+          "fuente": "ley-3906"
+        }
+      ],
+      "ambito": {
+        "representable": "aproximado",
+        "descripcion": "Espacio de la Puna de Atacama incorporado por la delimitación del 24-03-1899; reparto final (1943) en cuatro unidades censales: Susques, San Antonio de los Cobres, Pastos Grandes, Antofagasta de la Sierra.",
+        "evidencia": "decreto-9375 art.1; geo-censo-1914",
+        "advertencia": "Las 4 unidades 1914 son candidatas (≈63.600 km²) y la unidad La Poma 1895 (67.643 km²) cubre una zona equivalente; ninguna validada como límite de 1900-1913."
+      },
+      "fuentes": [
+        "ley-3906",
+        "decreto-9375",
+        "geo-censo-1914"
+      ],
+      "certeza": "media",
+      "notas": "No se traslada la partición de 1943 a 1900."
+    }
+  ],
+  "transformaciones": [
+    {
+      "id": "C-1862-ley-19",
+      "titulo": "Ley 19: residencia de las autoridades nacionales en Buenos Aires (ley de compromiso)",
+      "fechaLegal": {
+        "sancion": "1862-10-01"
+      },
+      "fechaEfectiva": null,
+      "precision": "dia",
+      "fuentes": [
+        "ley-19"
+      ],
+      "estado": "catalogo_existente",
+      "afecta": [
+        "buenos-aires",
+        "ciudad-de-buenos-aires"
+      ],
+      "nota": "El catálogo la usa como marco: no da jurisdicción federal sobre la ciudad (nota de la norma: 'no hay norma entre 1862 y 1880 que dé jurisdicción federal a la ciudad'). Efectiva: las autoridades nacionales residen en la ciudad desde 1862 bajo condiciones de la Legislatura bonaerense."
+    },
+    {
+      "id": "C-1862-ley-28",
+      "titulo": "Ley 28: territorios fuera de provincias son nacionales",
+      "fechaLegal": {
+        "sancion": "1862-10-13",
+        "promulgacion": "1862-10-17 (transcripción 6S S43; fuente secundaria para el catálogo)"
+      },
+      "fechaEfectiva": null,
+      "precision": "dia (sanción) / intervalo 13-17",
+      "fuentes": [
+        "ley-28",
+        "6s-csv"
+      ],
+      "estado": "catalogo_existente",
+      "afecta": [
+        "chaco",
+        "formosa",
+        "misiones",
+        "la-pampa",
+        "tierra-del-fuego",
+        "chubut",
+        "patagonia"
+      ],
+      "nota": "Crea una categoría, no un polígono; no prueba ocupación (E-NAC1862, plano C). Efectiva: no hay."
+    },
+    {
+      "id": "PROP-1867-ley-215",
+      "titulo": "Ley 215: avance de frontera a los ríos Negro y Neuquén (plan)",
+      "fechaLegal": {
+        "sancion": "1867-08-13"
+      },
+      "fechaEfectiva": null,
+      "precision": "dia",
+      "fuentes": [
+        "ley-215",
+        "6s-csv"
+      ],
+      "estado": "catalogo_existente_sin_cambio",
+      "nota": "Plan futuro: art. 9 condiciona la ejecución; registro impreso 1869 no es fecha de ejecución. Sin transformación territorial; ya cubierta por T36."
+    },
+    {
+      "id": "PROP-1872-decreto-gran-chaco",
+      "titulo": "Decreto del PEN que crea el Territorio Nacional del Gran Chaco (candidato)",
+      "fechaLegal": {
+        "decreto": "1872-01-31 (fuente secundaria; otra nota da 1872-02-05)"
+      },
+      "fechaEfectiva": null,
+      "precision": "dia (baja certeza)",
+      "fuentes": [
+        "wikipedia-territorios",
+        "hispanopedia-chaco"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "chaco",
+        "formosa"
+      ],
+      "nota": "NUEVO y no leído. Si se confirma, la gobernación existe antes que la Ley 576, que la ratificaría. Capital Villa Occidental (Villa Argentina). No altera ningún estado hasta leer el decreto."
+    },
+    {
+      "id": "C-1872-ley-576",
+      "titulo": "Ley 576: gobierno y administración del Territorio Nacional del Chaco",
+      "fechaLegal": {
+        "sancion": "1872-10-11",
+        "aprobacionPEN": "1872-10-18 (Wikisource)",
+        "publicacion": "no consta"
+      },
+      "fechaEfectiva": "gobernador, jueces de paz y comisiones municipales desde la ley (arts. 1-9); instalación efectiva no leída",
+      "precision": "dia",
+      "fuentes": [
+        "wikisource-ley-576",
+        "ley-576-cat"
+      ],
+      "estado": "ajuste_propuesto",
+      "afecta": [
+        "chaco"
+      ],
+      "nota": "PROPONE ACORTAR la ventana del catálogo (1872-10-11/1873-12-31) a 1872-10-11/18; el tramo cierto de E-chaco-2 empezaría el 1872-10-19 (hoy 1873-12-31). La ley no fija límites ni capital. Confirmar el 18-10 en el Registro Nacional 1870-1873."
+    },
+    {
+      "id": "C-1878-ley-954",
+      "titulo": "Ley 954: gobernación en el territorio de la Patagonia",
+      "fechaLegal": {
+        "sancion": "1878-10-09",
+        "promulgacion": "1878-10-11"
+      },
+      "fechaEfectiva": {
+        "gobernadorBarros": "1879-01-26 (secundaria)",
+        "rebautismoViedma": "1879-07-04 (secundaria)"
+      },
+      "precision": "dia / intervalo 9-11",
+      "fuentes": [
+        "ley-954-cat",
+        "presidencia-954",
+        "vias-pais-barros",
+        "rionegro-historia"
+      ],
+      "estado": "catalogo_existente",
+      "afecta": [
+        "patagonia",
+        "tierra-del-fuego",
+        "chubut"
+      ],
+      "nota": "Extensión sin leer en el texto oficial; cita secundaria 'ríos Negro y Neuquén al norte hasta el Cabo de Hornos'. Sede: Mercedes de Patagones (Viedma desde 1879). No se dibuja (ver 1869-patagonia). Ley 947 (retenida) no interviene."
+    },
+    {
+      "id": "C-1880-ley-1029",
+      "titulo": "Ley 1029: capitalización de la ciudad de Buenos Aires",
+      "fechaLegal": {
+        "sancion": "1880-09-20",
+        "promulgacion": "1880-09-21"
+      },
+      "fechaEfectiva": {
+        "cesionLegislatura": "candidata noviembre-diciembre de 1880 (ley provincial 1335 de noviembre según resumen de la UAI; 6-12-1880 según la nota del catálogo); no leída",
+        "limitesDeLaCiudad": "municipio de 1880 hasta la incorporación de Flores y Belgrano",
+        "incorporacionFloresBelgrano": {
+          "cesionProvincial": "1887-09-28",
+          "efectiva": "1888-02-11"
+        }
+      },
+      "precision": "dia / intervalo con cota superior 1895-05-10",
+      "fuentes": [
+        "ley-1029",
+        "uai-la-plata",
+        "gba-ley-1887",
+        "lanacion-flores-belgrano"
+      ],
+      "estado": "catalogo_existente_con_hallazgo",
+      "afecta": [
+        "ciudad-de-buenos-aires",
+        "buenos-aires"
+      ],
+      "nota": "El estado E-ciudad-de-buenos-aires-2 conserva 1880-09-20/1895-05-10 (posible). Se agrega como hallazgo que la forma 1895 de la Capital solo es aplicable desde 1888-02-11 (cota inferior 1887-09-28). Belgrano fue sede provisoria del gobierno nacional en 1880 (secundaria; fecha no verificada)."
+    },
+    {
+      "id": "PROP-1881-tratado-chile",
+      "titulo": "Tratado de límites con Chile del 23-07-1881 (referido por la Ley 1532 art. 1 inc. 6)",
+      "fechaLegal": {
+        "firma": "1881-07-23"
+      },
+      "fechaEfectiva": null,
+      "precision": "dia",
+      "fuentes": [
+        "ley-1532-texto"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "tierra-del-fuego",
+        "patagonia"
+      ],
+      "nota": "No leído en el repo; fecha de ratificación/canje no consta. Fija el límite internacional de la Tierra del Fuego y la Patagonia en términos naturales; el laudo de 1902 y demás son posteriores. Alimenta advertencias, no formas."
+    },
+    {
+      "id": "C-1881-ley-1149",
+      "titulo": "Ley 1149: límites de Corrientes y Gobernación General en la parte de Misiones",
+      "fechaLegal": {
+        "sancion": "1881-12-20",
+        "encabezadoPEN": "1881-12-22"
+      },
+      "fechaEfectiva": "no consta instalación de la Gobernación General antes de 1884",
+      "precision": "dia",
+      "fuentes": [
+        "ley-1149"
+      ],
+      "estado": "catalogo_existente_con_hallazgo",
+      "afecta": [
+        "corrientes",
+        "misiones",
+        "entre-rios"
+      ],
+      "nota": "El título del catálogo ('ordena organizar el gobierno') omite que el art. 1 fija los límites de Corrientes: es la primera norma leída con fronteras para esa provincia en el tramo. Las líneas del art. 1 permiten cotejar la forma de Corrientes/Misiones."
+    },
+    {
+      "id": "PROP-1882-capital-bonaerense",
+      "titulo": "Provincia de Buenos Aires: Ensenada/La Plata como capital",
+      "fechaLegal": {
+        "leyProvincial": "1882-03-01 (Ensenada capital y fundación de La Plata; secundaria)",
+        "fundacion": "1882-11-19"
+      },
+      "fechaEfectiva": {
+        "trasladoDeLosPoderes": "no verificado"
+      },
+      "precision": "dia (ley y fundación) / sin fecha (traslado)",
+      "fuentes": [
+        "uai-la-plata"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "buenos-aires"
+      ],
+      "nota": "Consecuencia de la federalización: la provincia pierde su sede histórica. Cesión y traslado sin fecha leída."
+    },
+    {
+      "id": "C-1884-ley-1532",
+      "titulo": "Ley 1532: organización de los territorios nacionales (nueve gobernaciones)",
+      "fechaLegal": {
+        "sancion": "1884-10-01",
+        "promulgacion": "1884-10-16",
+        "publicacion": "no consta"
+      },
+      "fechaEfectiva": {
+        "gobernadoresEnPosesion": "1884-11-24 (secundaria, un solo origen)",
+        "capitalChaco": "1884-11-25 Resistencia (secundaria)",
+        "capitalMisiones": "Posadas por ley 1437, 1884 (secundaria)"
+      },
+      "precision": "dia (sanción y promulgación) / intervalo 1-16",
+      "fuentes": [
+        "ley-1532-texto",
+        "wikipedia-territorios",
+        "hispanopedia-chaco"
+      ],
+      "estado": "ajuste_propuesto",
+      "afecta": [
+        "formosa",
+        "misiones",
+        "la-pampa",
+        "neuquen",
+        "rio-negro",
+        "chubut",
+        "santa-cruz",
+        "tierra-del-fuego",
+        "chaco",
+        "patagonia"
+      ],
+      "nota": "RESUELVE CF-LEY-1532 en el sentido de CF-DECRETO-9375: el cierre de la transcripción del Registro Nacional dice 'Sanción: 1 de octubre de 1884 / Promulgación: 16 de octubre de 1884'. El 16 de octubre del atlas es la promulgación, no un error. Art. 2: el PEN designa las capitales (la ley no las fija). Art. 1 fija límites por paralelos, meridianos y ríos 'sin perjuicio de la ley general de límites'. Se propone: legal = promulgación 16-10; el intervalo 1-15 octubre es sanción sin promulgación; la vigencia efectiva queda abierta hasta la publicación (no consta) y la toma de posesión de los gobernadores (24-11, secundaria)."
+    },
+    {
+      "id": "PROP-1887-1888-capital-ampliada",
+      "titulo": "Incorporación de Belgrano y Flores a la Capital Federal",
+      "fechaLegal": {
+        "cesionProvincial": "1887-09-28",
+        "leyNacional": "Ley 2089 (fecha no leída)"
+      },
+      "fechaEfectiva": {
+        "incorporacion": "1888-02-11"
+      },
+      "precision": "dia (baja certeza)",
+      "fuentes": [
+        "gba-ley-1887",
+        "lanacion-flores-belgrano"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "ciudad-de-buenos-aires",
+        "buenos-aires"
+      ],
+      "nota": "NUEVO. Condición necesaria para usar la forma 1895 de la Capital: antes la ciudad era menor. Verificar número de ley provincial (1889 vs 1899) y la Ley 2089."
+    },
+    {
+      "id": "PROP-1883-capital-entre-rios",
+      "titulo": "Entre Ríos: capital de Concepción del Uruguay a Paraná",
+      "fechaLegal": {
+        "ley": "1883 (ley provincial no identificada)"
+      },
+      "fechaEfectiva": null,
+      "precision": "anio",
+      "fuentes": [
+        "entrerios-capital"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "entre-rios"
+      ],
+      "nota": "Solo sedes; no altera la forma provincial."
+    },
+    {
+      "id": "PROP-1900-capital-la-pampa",
+      "titulo": "La Pampa: capital de General Acha a Santa Rosa (de Toay)",
+      "fechaLegal": {
+        "decision": "1900 (gobernador Luro, secundaria)",
+        "confirmacion": "1903 o 1904 (discrepante)"
+      },
+      "fechaEfectiva": null,
+      "precision": "anio / intervalo 1900-1904",
+      "fuentes": [
+        "ruta0-santa-rosa"
+      ],
+      "estado": "propuesta_nueva_a_verificar",
+      "afecta": [
+        "la-pampa"
+      ],
+      "nota": "Solo sedes; fuente de divulgación; baja certeza."
+    },
+    {
+      "id": "C-1900-ley-3906",
+      "titulo": "Ley 3906: «Territorio de Los Andes» (incorpora el espacio de la delimitación del 24-03-1899)",
+      "fechaLegal": {
+        "sancion": "1900-01-09",
+        "publicacion": "1900-01-17"
+      },
+      "fechaEfectiva": {
+        "instalacion": "no consta"
+      },
+      "precision": "intervalo 9-17 de enero",
+      "fuentes": [
+        "ley-3906"
+      ],
+      "estado": "catalogo_existente",
+      "afecta": [
+        "los-andes",
+        "puna"
+      ],
+      "nota": "Sin geometría validada. La entidad nace por denominación de un espacio incorporado por delimitación internacional; no se trasladan los límites del decreto 9375/1943 (que reparte) a 1900."
+    }
+  ],
+  "sedes": [
+    {
+      "jurisdiccion": "gobierno-nacional",
+      "sede": "Ciudad de Buenos Aires",
+      "desde": "1862-10-01",
+      "hasta": null,
+      "tipo": "documentada",
+      "fuentes": [
+        "ley-19",
+        "estados-base"
+      ],
+      "certeza": "media",
+      "punto": {
+        "lon": -58.3721346807736,
+        "lat": -34.608416378045,
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#buenos-aires",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Punto existente: Ciudad de Buenos Aires — referencia actual (centroide Georef sin transformar); no es la sede histórica."
+      },
+      "nota": "Ley 19 (ficha): residencia de las autoridades nacionales bajo condiciones de la Legislatura bonaerense. Interrupción de 1880: el Congreso sesionó en Belgrano y una ley la declaró capital provisoria, sin efecto al día siguiente de la Ley 1029 (resumen secundario; fechas no verificadas)."
+    },
+    {
+      "jurisdiccion": "buenos-aires",
+      "sede": "Ciudad de Buenos Aires",
+      "desde": "1862-01-01",
+      "hasta": "1880-09-20",
+      "tipo": "documentada",
+      "fuentes": [
+        "territorios-e18",
+        "ley-1029"
+      ],
+      "certeza": "media",
+      "motivoHasta": "capitalización federal; cesión de la Legislatura sin fecha leída",
+      "punto": {
+        "lon": -58.3721346807736,
+        "lat": -34.608416378045,
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#buenos-aires",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Punto existente: Ciudad de Buenos Aires — referencia actual (centroide Georef sin transformar); no es la sede histórica."
+      },
+      "nota": "Sede de la provincia (E-BA, 'continua'). Fin: fecha incierta; la cota inferior es la sanción de la Ley 1029 y la efectiva es la cesión (abierta)."
+    },
+    {
+      "jurisdiccion": "buenos-aires",
+      "sede": "Ensenada → La Plata",
+      "desde": "1882-03-01",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "uai-la-plata"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -57.9545026451864,
+        "lat": -34.9213519183204,
+        "procedencia": "georef:06441030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de La Plata (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Ley provincial de 1882-03-01 declara capital a Ensenada y manda fundar La Plata (fundada 1882-11-19). Traslado efectivo de los poderes: no verificado. Vacío 1880-09-20/1882-03-01 sin sede documentada aquí."
+    },
+    {
+      "jurisdiccion": "entre-rios",
+      "sede": "Concepción del Uruguay",
+      "desde": "1860",
+      "hasta": "1883",
+      "tipo": "candidata",
+      "fuentes": [
+        "entrerios-capital"
+      ],
+      "certeza": "media",
+      "motivoHasta": "traslado a Paraná",
+      "punto": {
+        "lon": -58.2321207793941,
+        "lat": -32.4846612655344,
+        "procedencia": "georef:30098040",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Concepción del Uruguay (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Constitución provincial de 1860 la restituye; fin 1883. 6S E-ER: 'sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes)'. Coordinar con H4 (inicio)."
+    },
+    {
+      "jurisdiccion": "entre-rios",
+      "sede": "Paraná",
+      "desde": "1883",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "entrerios-capital"
+      ],
+      "certeza": "media",
+      "punto": {
+        "lon": -60.5274260494443,
+        "lat": -31.7401601621031,
+        "procedencia": "georef:30084160",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Paraná (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Ley provincial de 1883 no identificada."
+    },
+    {
+      "jurisdiccion": "catamarca",
+      "sede": "San Fernando del Valle de Catamarca",
+      "desde": "1862-01-01",
+      "hasta": null,
+      "tipo": "continua",
+      "fuentes": [
+        "6s-csv",
+        "territorios-e18"
+      ],
+      "certeza": "media",
+      "punto": {
+        "lon": -65.7789173519908,
+        "lat": -28.4690132409229,
+        "procedencia": "georef:10049030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "6S E-CAT: 'sede_sin_punto'. Coordinar con H1 (id de asentamiento existente)."
+    },
+    {
+      "jurisdiccion": "la-rioja",
+      "sede": "La Rioja",
+      "desde": "1862-01-01",
+      "hasta": null,
+      "tipo": "continua",
+      "fuentes": [
+        "territorios-e18"
+      ],
+      "certeza": "media",
+      "punto": {
+        "lon": -66.8558279775847,
+        "lat": -29.412884219358,
+        "procedencia": "georef:46014010",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de La Rioja (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "E18: asentamiento 'la-rioja' sin punto; coordinar con H1."
+    },
+    {
+      "jurisdiccion": "san-luis",
+      "sede": "San Luis",
+      "desde": "1862-01-01",
+      "hasta": null,
+      "tipo": "continua",
+      "fuentes": [
+        "territorios-e18"
+      ],
+      "certeza": "media",
+      "punto": {
+        "lon": -66.336854573535,
+        "lat": -33.3020864829706,
+        "procedencia": "georef:74056150",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de San Luis (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "6S E-SL: 'sede_sin_punto'."
+    },
+    {
+      "jurisdiccion": "chaco",
+      "sede": "Villa Occidental (Villa Argentina) → Isla del Cerrito → Formosa",
+      "desde": "1872-01-31",
+      "hasta": "1884-10-16",
+      "tipo": "candidata",
+      "fuentes": [
+        "hispanopedia-chaco",
+        "wikipedia-territorios"
+      ],
+      "certeza": "baja",
+      "motivoHasta": "división en Chaco y Formosa (Ley 1532)",
+      "nota": "Gobernación del Chaco de 1872-1884: Villa Occidental (Paraguay hoy), después Isla del Cerrito hasta la fundación de Formosa (1879-04-08), que fue capital hasta la división de 1884. Fechas intermedias sin norma leída. Sin punto (Villa Occidental fuera del contorno actual; la Isla del Cerrito sin fuente de ubicación)."
+    },
+    {
+      "jurisdiccion": "formosa",
+      "sede": "Formosa",
+      "desde": "1879-04-08",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "uncu-formosa",
+        "hispanopedia-chaco"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -58.1748964834654,
+        "lat": -26.185008983147,
+        "procedencia": "georef:34014020",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Formosa (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Capital del Chaco 1879-1884 (secundaria) y de la gobernación de Formosa desde 1884 (la ley no la designa: art. 2)."
+    },
+    {
+      "jurisdiccion": "chaco",
+      "sede": "Resistencia",
+      "desde": "1884-11-25",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "hispanopedia-chaco"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -58.9864835287395,
+        "lat": -27.4510757112285,
+        "procedencia": "georef:22140060",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Resistencia (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Ley 1532 art. 2: capitales por designación del PEN; el decreto no se leyó. Fecha de fuente secundaria."
+    },
+    {
+      "jurisdiccion": "misiones",
+      "sede": "Posadas",
+      "desde": "1884",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "wikipedia-territorios"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -55.8939802751923,
+        "lat": -27.3664259799962,
+        "procedencia": "georef:54028030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Posadas (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Cedida por Corrientes en 1882 e incorporada como capital en 1884 por la Ley 1437 (resumen secundario). Precisar fecha."
+    },
+    {
+      "jurisdiccion": "patagonia",
+      "sede": "Mercedes de Patagones (Viedma desde 1879-07-04)",
+      "desde": "1878-10-11",
+      "hasta": "1884-10-16",
+      "tipo": "candidata",
+      "fuentes": [
+        "presidencia-954",
+        "rionegro-historia",
+        "vias-pais-barros"
+      ],
+      "certeza": "media",
+      "motivoHasta": "Ley 1532",
+      "punto": {
+        "lon": -62.9949287297467,
+        "lat": -40.8083677299022,
+        "procedencia": "georef:62007090",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Viedma (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Sede de la Gobernación de la Patagonia (Ley 954, según cita oficial secundaria). Punto: la Viedma actual, a la otra orilla del río Negro respecto de Carmen de Patagones; no es el solar de Mercedes de Patagones."
+    },
+    {
+      "jurisdiccion": "rio-negro",
+      "sede": "Viedma",
+      "desde": "1884-10-16",
+      "hasta": null,
+      "tipo": "pendiente",
+      "fuentes": [
+        "rionegro-historia"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -62.9949287297467,
+        "lat": -40.8083677299022,
+        "procedencia": "georef:62007090",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Viedma (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Capital del Territorio de Río Negro por designación del PEN (no leída)."
+    },
+    {
+      "jurisdiccion": "la-pampa",
+      "sede": "General Acha",
+      "desde": "1884-10-16",
+      "hasta": "1900",
+      "tipo": "candidata",
+      "fuentes": [
+        "ruta0-santa-rosa"
+      ],
+      "certeza": "baja",
+      "motivoHasta": "decisión del gobernador Luro (1900), confirmada 1903/1904",
+      "punto": {
+        "lon": -64.6042187341506,
+        "lat": -37.3782127768943,
+        "procedencia": "georef:42154040",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de General Acha (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Fecha de inicio no verificada (¿1882/1884?)."
+    },
+    {
+      "jurisdiccion": "la-pampa",
+      "sede": "Santa Rosa (de Toay)",
+      "desde": "1900",
+      "hasta": null,
+      "tipo": "candidata",
+      "fuentes": [
+        "ruta0-santa-rosa"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -64.2906300356297,
+        "lat": -36.6204011947334,
+        "procedencia": "georef:42021020",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide oficial actual de Santa Rosa (Georef, INDEC, CC BY 4.0); no es el solar histórico ni la ubicación exacta de la sede."
+      },
+      "nota": "Fundación 1892-04-22; capital desde 1900 con confirmación discrepante (1903/1904)."
+    },
+    {
+      "jurisdiccion": "tierra-del-fuego",
+      "sede": "Ushuaia",
+      "desde": "1884-10-16",
+      "hasta": null,
+      "tipo": "pendiente",
+      "fuentes": [
+        "camara"
+      ],
+      "certeza": "baja",
+      "punto": {
+        "lon": -68.3037571781958,
+        "lat": -54.8074039816905,
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#ushuaia",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Punto existente: Ushuaia — referencia actual (centroide Georef sin transformar); no es la sede histórica."
+      },
+      "nota": "Capital del territorio: designación y fecha no verificadas en esta ronda."
+    },
+    {
+      "jurisdiccion": "neuquen",
+      "sede": "—",
+      "desde": "1884-10-16",
+      "hasta": null,
+      "tipo": "sin_verificar",
+      "fuentes": [
+        "ley-1532-texto"
+      ],
+      "certeza": "sin_dato",
+      "nota": "Capital de Neuquén (Chos Malal hasta el traslado a la ciudad de Neuquén): fechas no verificadas; no se propone sede."
+    },
+    {
+      "jurisdiccion": "chubut",
+      "sede": "—",
+      "desde": "1884-10-16",
+      "hasta": null,
+      "tipo": "sin_verificar",
+      "fuentes": [
+        "ley-1532-texto"
+      ],
+      "certeza": "sin_dato",
+      "nota": "Capital (Rawson esperable) y colonia galesa: no verificada."
+    },
+    {
+      "jurisdiccion": "santa-cruz",
+      "sede": "—",
+      "desde": "1884-10-16",
+      "hasta": null,
+      "tipo": "sin_verificar",
+      "fuentes": [
+        "ley-1532-texto"
+      ],
+      "certeza": "sin_dato",
+      "nota": "Capital (Río Gallegos u otra sede inicial): no verificada."
+    },
+    {
+      "jurisdiccion": "los-andes",
+      "sede": "—",
+      "desde": "1900-01-17",
+      "hasta": "1913-12-31",
+      "tipo": "sin_verificar",
+      "fuentes": [
+        "ley-3906"
+      ],
+      "certeza": "sin_dato",
+      "nota": "No se encontró la capital en fuentes del repo; el decreto 9375/1943 menciona San Antonio de los Cobres como unidad censal, no como capital."
+    }
+  ],
+  "conexiones": [
+    {
+      "tipo": "dependencia",
+      "desde": "E-patagonia-2",
+      "hacia": "E-neuquen-1",
+      "anio": 1884,
+      "trayecto": "esquematico",
+      "descripcion": "División de la Gobernación de la Patagonia (R-1884-patagonia). Idem hacia E-rio-negro-1, E-chubut-2, E-santa-cruz-1. La unión de formas 1895 coincide en 99,2 % de vértices con la forma 1869 de Patagonia: esto no acredita continuidad jurídica de la extensión.",
+      "fuente": "ley-1532-texto"
+    },
+    {
+      "tipo": "dependencia",
+      "desde": "E-chaco-2",
+      "hacia": "E-formosa-2",
+      "anio": 1884,
+      "trayecto": "esquematico",
+      "descripcion": "División del Gran Chaco en Chaco y Formosa (Ley 1532 art. 1 incs. 8-9). El catálogo no modela que la gobernación de 1872 comprendía a Formosa; proponer relación 'divide'.",
+      "fuente": "ley-1532-texto"
+    },
+    {
+      "tipo": "dependencia",
+      "desde": "E-puna-1",
+      "hacia": "E-los-andes-1",
+      "anio": 1900,
+      "trayecto": "esquematico",
+      "descripcion": "R-1900-puna (incorpora). Continuidad geométrica no acreditada.",
+      "fuente": "ley-3906"
+    },
+    {
+      "tipo": "traslado",
+      "desde": "sede buenos-aires: Ciudad de Buenos Aires",
+      "hacia": "sede buenos-aires: La Plata",
+      "anio": 1882,
+      "trayecto": "esquematico",
+      "descripcion": "Sede provincial: pérdida por federalización y capital nueva; traslado efectivo sin fecha.",
+      "fuente": "uai-la-plata"
+    },
+    {
+      "tipo": "traslado",
+      "desde": "sede entre-rios: Concepción del Uruguay",
+      "hacia": "sede entre-rios: Paraná",
+      "anio": 1883,
+      "trayecto": "esquematico",
+      "descripcion": "Cambio de capital provincial (secundaria).",
+      "fuente": "entrerios-capital"
+    },
+    {
+      "tipo": "traslado",
+      "desde": "sede la-pampa: General Acha",
+      "hacia": "sede la-pampa: Santa Rosa",
+      "anio": 1900,
+      "trayecto": "esquematico",
+      "descripcion": "Cambio de capital territorial; confirmación 1903/1904.",
+      "fuente": "ruta0-santa-rosa"
+    },
+    {
+      "tipo": "traslado",
+      "desde": "sede chaco: Formosa",
+      "hacia": "sede chaco: Resistencia",
+      "anio": 1884,
+      "trayecto": "esquematico",
+      "descripcion": "Al dividirse el Gran Chaco, la sede del nuevo Chaco pasa a Resistencia.",
+      "fuente": "hispanopedia-chaco"
+    }
+  ],
+  "indigenas": [
+    {
+      "nombre": "(sin entradas)",
+      "tipo": "referencia_prudente",
+      "periodo": "1862-1913",
+      "descripcion": "El catálogo de 13 lugares indígenas no tiene registros con período dentro del tramo. Las campañas de 1878-1885 y del Chaco hasta 1911 solo existen como unidades retenidas (s13, h32, ley-947); no se proponen áreas, rutas ni referencias.",
+      "fuente": "e16-d3",
+      "advertencia": "No convertir jurisdicción nominal en ocupación; no asociar la Ley 1532 con presencia indígena."
+    }
+  ],
+  "vacios": [
+    {
+      "periodo": "1878-10-11 a 1884-10-15",
+      "que": "Forma de la Gobernación de la Patagonia (E-patagonia-2)",
+      "porque": "El texto de la Ley 954 no fue leído; la cita secundaria contradice la forma 1869 (incluye Tierra del Fuego y excluye el norte de Neuquén). No inventar un recorte."
+    },
+    {
+      "periodo": "1872 a 1884",
+      "que": "Extensión de la gobernación del Chaco y posición de Formosa",
+      "porque": "La Ley 576 no fija límites; fuentes secundarias la extienden hasta el río Verde. Hay que leer el decreto del 31-01-1872 y la Ley 576 en el Registro Nacional; mientras tanto el Chaco usa la forma de 1884 con advertencia y Formosa lleva condición incierta."
+    },
+    {
+      "periodo": "1880-09-20 a 1895-05-10",
+      "que": "Fecha de entrada en vigor de la capitalización (cesión de la Legislatura)",
+      "porque": "CF-CABA-1880 abierto: noviembre/diciembre de 1880 por secundarias; ni la ley provincial ni su fecha se leyeron."
+    },
+    {
+      "periodo": "1880-09-20 a 1888-02-10",
+      "que": "Forma de la Capital (municipio anterior a Flores y Belgrano)",
+      "porque": "No hay geometría del municipio de 1880; la forma 1895 es la actual. La Ley 1585 (1884) que citaría el catálogo no está comprobada."
+    },
+    {
+      "periodo": "1884-10-01 a 1884-11-24",
+      "que": "Fecha efectiva de instalación de los gobernadores y capitales",
+      "porque": "Solo una fuente secundaria da el 24-11-1884; los decretos de capitales (Ley 1532 art. 2) no se leyeron; Neuquén, Chubut, Santa Cruz, Tierra del Fuego y Los Andes sin sede verificada."
+    },
+    {
+      "periodo": "1900-01-09 a 1913-12-31",
+      "que": "Forma y sede del Territorio de Los Andes",
+      "porque": "1914 deshabilitado; unidades candidatas sin validar; sin capital verificada."
+    },
+    {
+      "periodo": "1862 a 1913",
+      "que": "Fronteras externas (Chile 1881/1902, Paraguay/Hayes 1878 sobre el Chaco, Bolivia 1889, Brasil/Misiones 1895)",
+      "porque": "Todas las formas están recortadas al contorno actual; las controversias y laudos no están leídos en el repo. Verificar antes de afirmar cualquier fecha."
+    },
+    {
+      "periodo": "1862 a 1881",
+      "que": "Límite Corrientes/Misiones",
+      "porque": "Solo la Ley 1149 (1881) lo fija; antes, la extensión de cada una era disputada (secundaria)."
+    },
+    {
+      "periodo": "1862 a 1913",
+      "que": "Control efectivo y ocupación (campañas a Pampa, Patagonia y Chaco; presencia indígena)",
+      "porque": "Las tres unidades relacionadas están retenidas (s13, h32, Ley 947). No convertir jurisdicción nominal en ocupación; sin áreas indígenas aproximadas."
+    },
+    {
+      "periodo": "1882",
+      "que": "Ley 1265",
+      "porque": "CF-LEY-1265 abierto: 'tierras fiscales' vs 'crea gobernaciones de La Pampa y Patagonia'; no usar."
+    },
+    {
+      "periodo": "1862 a 1913",
+      "que": "Fundaciones del tramo no incorporadas: Puerto Madryn/Rawson/Trelew (colonia galesa), Ushuaia, Río Gallegos, Comodoro Rivadavia, Neuquén, Bariloche, General Roca, Chos Malal",
+      "porque": "Sin verificación en esta ronda; solo se incorporan los asentamientos con fecha respaldada por fuente citada. Pueden pedirse al integrador como segunda tanda."
+    },
+    {
+      "periodo": "1861 a 1880",
+      "que": "Cartografía de época (Larsch 1876, Cadot 1879; OHM 1861-1876/1876-1881)",
+      "porque": "No evaluadas por 5E; la muestra OHM 1884 sí (8 gobernaciones, CC0) pero no integrada."
+    },
+    {
+      "periodo": "1862-01-01 a 1862-10-12",
+      "que": "Estatus de los espacios nacionales antes de la Ley 28",
+      "porque": "La categoría no existe; no hay estado en el catálogo."
+    },
+    {
+      "periodo": "1862 a 1913",
+      "que": "Puntos de Catamarca, La Rioja y San Luis (sedes provinciales)",
+      "porque": "Sin punto en el repo; se propone Georef como referencia contemporánea."
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "H5-01",
+      "titulo": "CF-LEY-1532 es sanción vs. promulgación",
+      "detalle": "El cierre de la transcripción educ.ar (Registro Nacional 1882/84 p. 857) dice 'Sanción: 1 de octubre de 1884 / Promulgación: 16 de octubre de 1884'. El 16 de octubre del atlas es la promulgación. Propuesta: resolver el conflicto y mantener el intervalo solo como 'sin publicación conocida'.",
+      "fuente": "ley-1532-texto",
+      "efecto": "s14, s15 y event:5D:ley-1532-1884 conservan su fecha; cambia la justificación."
+    },
+    {
+      "id": "H5-02",
+      "titulo": "Las formas de 1895 de los territorios coinciden con la Ley 1532",
+      "detalle": "La Pampa, Río Negro, Chubut y Santa Cruz coinciden con paralelos/meridianos del art. 1 (validación 5E, tolerancia ≤0,09°); Mendoza, San Luis y Córdoba coinciden con 36°, 35° y el Barrancas. Por tanto las formas de 1869 y 1895 son, en esos bordes, una retroproyección del recorte de 1884.",
+      "fuente": "e5e-validacion",
+      "efecto": "Antes de 1884 no hay norma leída para esos límites; después, la ley lo respalda como jurisdicción nominal."
+    },
+    {
+      "id": "H5-03",
+      "titulo": "Chaco: la forma de 1895 es la misma que la de 1869",
+      "detalle": "Área idéntica (123.559 km²), bbox idéntico, 95,6 % de vértices. El portador 1869 fallaba solo por la etiqueta de estado (E-chaco-1), no por la forma. Usar la forma 1895 desde la promulgación de la Ley 576 (1872-10-18) levanta el bloqueo de 1874-1880.",
+      "fuente": "geo-1869",
+      "efecto": "Chaco válido para 1872-10-19 a 1884."
+    },
+    {
+      "id": "H5-04",
+      "titulo": "La Ley 576 se promulgó el 18-10-1872 y no fija límites ni capital",
+      "detalle": "Texto de Wikisource (resumen de herramienta). El catálogo guarda 1872-10-11/1873-12-31 por no tener la publicación. E-chaco-2 pasaría de tramo cierto desde 1873-12-31 a desde 1872-10-19.",
+      "fuente": "wikisource-ley-576",
+      "efecto": "Ajuste a validar con el Registro Nacional."
+    },
+    {
+      "id": "H5-05",
+      "titulo": "Posible choque no modelado: Gobernación del Chaco de 1872 vs. E-formosa-1",
+      "detalle": "Si la gobernación de 1872 llegaba al río Verde, Formosa no estuvo 'sin organizar' hasta 1884. Hallazgo basado en fuentes secundarias.",
+      "fuente": "hispanopedia-chaco",
+      "efecto": "Proponer CF nuevo y marcar condición incierta para Formosa 1872-1884."
+    },
+    {
+      "id": "H5-06",
+      "titulo": "La forma de la Capital de 1895 no sirve antes de 1888",
+      "detalle": "Incluye Flores y Belgrano (incorporados 1887-09-28 cesión / 1888-02-11 efectiva). El portador 1869 de Buenos Aires incluye a la ciudad y tampoco la separa.",
+      "fuente": "lanacion-flores-belgrano",
+      "efecto": "Capital sin forma entre 1880 y 1888; no usar 'jurisdiccion_especial' antes de 1888-02-11 como polígono."
+    },
+    {
+      "id": "H5-07",
+      "titulo": "El grupo 1869-chubut es un lugar, no una jurisdicción",
+      "detalle": "191 km² frente a 223.750 km² del Chubut de 1884; coincidencia de vértices 0,5 %. Debe tratarse como colonia galesa (punto) y no como 'Chubut' territorial.",
+      "fuente": "geo-1869",
+      "efecto": "No contarlo entre los 20 grupos válidos de enero de 1880 como jurisdicción."
+    },
+    {
+      "id": "H5-08",
+      "titulo": "Ley 1149 fija los límites de Corrientes en 1881",
+      "detalle": "El título del catálogo omite el art. 1. Antes de 1881-12-20, Corrientes y Misiones tienen límite no fijado; Posadas, según secundaria, perteneció a Corrientes hasta 1882.",
+      "fuente": "ley-1149",
+      "efecto": "Advertencia en Corrientes y Misiones; no cambia estados."
+    },
+    {
+      "id": "H5-09",
+      "titulo": "Salta es el único grupo provincial con forma distinta entre 1869 y 1895",
+      "detalle": "-5.081 km² que pasan a la unidad La Poma (Puna); las provincias restantes no cambian de contorno.",
+      "fuente": "geo-1895",
+      "efecto": "El cambio de portador de Salta debe ser decisión del integrador."
+    },
+    {
+      "id": "H5-10",
+      "titulo": "La Ley 1532 art. 2 deja las capitales al PEN",
+      "detalle": "Ninguna sede de territorio sale de la ley; todas requieren decreto. Resistencia 1884-11-25 y los gobernadores de 1884-11-24 provienen de secundarias.",
+      "fuente": "ley-1532-texto",
+      "efecto": "Sedes de territorios son 'candidatas'/'pendientes', no documentadas."
+    },
+    {
+      "id": "H5-11",
+      "titulo": "Hay una muestra OHM de las gobernaciones de 1884 ya validada contra la ley",
+      "detalle": "research/cartografia-historica-2/muestra/territorios-1884.geojson (CC0, 8 gobernaciones; Chaco 1884-1886 con líneas 'por San Miguel/Otumpa'); validada en 5E como 'LISTO PARA INTEGRAR' con condiciones. Alternativa a las formas censales para 1884+. Faltan Misiones y Neuquén verificable. El integrador debe decidir.",
+      "fuente": "e5e-validacion",
+      "efecto": "Posible representación independiente de la retroproyección censal."
+    }
+  ],
+  "expectativasDePrueba": [
+    {
+      "id": "X1",
+      "consulta": "1862-06-01 (día)",
+      "debeEstar": [
+        "14 provincias con forma 1869 (Buenos Aires con la ciudad), con advertencia retrospectiva"
+      ],
+      "noDebeEstar": [
+        "cualquier espacio 'territorio nacional' o 'sin organizar' (categoría inexistente)",
+        "Capital Federal"
+      ],
+      "fundamento": "C-1862-ley-28 noAntes 1862-10-13; E-NAC1862",
+      "certeza": "media"
+    },
+    {
+      "id": "X2",
+      "consulta": "1862-10-14 (sanción sin promulgación de la Ley 28)",
+      "debeEstar": [
+        "provincias",
+        "espacios nacionales como 'posibles' (transición)"
+      ],
+      "noDebeEstar": [
+        "certeza plena de la categoría"
+      ],
+      "fundamento": "C-1862-ley-28 intervalo 13-17 oct",
+      "certeza": "media"
+    },
+    {
+      "id": "X3",
+      "consulta": "1865-07-01",
+      "debeEstar": [
+        "provincias",
+        "espacios sin organizar (Chaco, Formosa, Misiones, Pampa, Patagonia, Tierra del Fuego) con etiqueta 'inferencia'",
+        "Malvinas como reclamo con administración británica",
+        "colonia galesa como lugar"
+      ],
+      "noDebeEstar": [
+        "polígono de jurisdicción 'Chubut'",
+        "Territorio Nacional del Chaco",
+        "La Plata, Resistencia, Formosa"
+      ],
+      "fundamento": "estados E-*-1; limitación colonia-chubut; fundaciones posteriores",
+      "certeza": "media"
+    },
+    {
+      "id": "X4",
+      "consulta": "1869-09-16",
+      "debeEstar": [
+        "los 22 grupos del portador 1869 con la Capital dentro de Buenos Aires, 1869-chubut como lugar"
+      ],
+      "noDebeEstar": [
+        "jurisdiccion_especial",
+        "malla estadística completa como atribución"
+      ],
+      "fundamento": "invariantes de jurisdicciones.base.json",
+      "certeza": "alta"
+    },
+    {
+      "id": "X5",
+      "consulta": "1872-10-05",
+      "debeEstar": [
+        "Chaco como espacio sin organizar (forma 1869-chaco)"
+      ],
+      "noDebeEstar": [
+        "Territorio Nacional del Chaco"
+      ],
+      "fundamento": "E-chaco-1 cierto hasta 1872-10-10; Ley 576 aún no sancionada",
+      "certeza": "alta"
+    },
+    {
+      "id": "X6",
+      "consulta": "1872-10-15 (sanción sin aprobación del PEN)",
+      "debeEstar": [
+        "Chaco en transición, misma forma"
+      ],
+      "noDebeEstar": [
+        "Chaco con certeza plena de territorio"
+      ],
+      "fundamento": "Wikisource: aprobación 1872-10-18",
+      "certeza": "media"
+    },
+    {
+      "id": "X7",
+      "consulta": "1874-01-01",
+      "debeEstar": [
+        "20 grupos de forma 1869 más Chaco con forma 1895-chaco (territorio), Patagonia sin organizar (forma 1869)",
+        "todas las provincias"
+      ],
+      "noDebeEstar": [
+        "pantalla vacía de atribución",
+        "Chaco como 'territorio_reclamado'"
+      ],
+      "fundamento": "Chaco-2 desde 1872-10-19; Patagonia-1 hasta 1878-10-08; se corrige el vacío actual",
+      "certeza": "media",
+      "nota": "Hoy el motor devuelve 'sin portador completo' por E-chaco-1."
+    },
+    {
+      "id": "X8",
+      "consulta": "1878-10-10",
+      "debeEstar": [
+        "Patagonia con indeterminación (sanción 9-10, promulgación 11-10)"
+      ],
+      "noDebeEstar": [
+        "Gobernación de la Patagonia con certeza plena"
+      ],
+      "fundamento": "C-1878-ley-954",
+      "certeza": "media"
+    },
+    {
+      "id": "X9",
+      "consulta": "1880-01-01",
+      "debeEstar": [
+        "13 provincias + Buenos Aires (con la ciudad), Chaco (territorio, forma 1895), Formosa/Misiones/La Pampa/Tierra del Fuego (forma 1869, espacio sin organizar), Malvinas (reclamo), colonia galesa como lugar; 'Gobernación de la Patagonia' listada sin polígono con sede Viedma"
+      ],
+      "noDebeEstar": [
+        "polígono de 'Patagonia' (1869-patagonia)",
+        "Capital Federal",
+        "Territorios Neuquén, Río Negro, Santa Cruz",
+        "Los Andes"
+      ],
+      "fundamento": "20 de 22 grupos individualmente válidos + Chaco corregido; E-patagonia-2 sin límites en fuente leída",
+      "certeza": "media"
+    },
+    {
+      "id": "X10",
+      "consulta": "1880-09-19",
+      "debeEstar": [
+        "Buenos Aires con la ciudad"
+      ],
+      "noDebeEstar": [
+        "Capital Federal"
+      ],
+      "fundamento": "E-ciudad-1 hasta 1880-09-19",
+      "certeza": "alta"
+    },
+    {
+      "id": "X11",
+      "consulta": "1881-01-01",
+      "debeEstar": [
+        "Capital Federal como estado 'posible' (sin polígono)",
+        "Buenos Aires con la ciudad dentro en la forma"
+      ],
+      "noDebeEstar": [
+        "forma 1895 de la Capital",
+        "jurisdiccion_especial como certeza"
+      ],
+      "fundamento": "CF-CABA-1880 abierto; ley 1029 art. 8",
+      "certeza": "media"
+    },
+    {
+      "id": "X12",
+      "consulta": "1881-07-22 y 1881-07-23 (Tierra del Fuego)",
+      "debeEstar": [
+        "en ambas, la misma forma; advertencia de disputa con Chile hasta la fecha del tratado"
+      ],
+      "noDebeEstar": [
+        "afirmar el límite del tratado antes del 23-07-1881"
+      ],
+      "fundamento": "Ley 1532 art. 1 inc. 6",
+      "certeza": "baja"
+    },
+    {
+      "id": "X13",
+      "consulta": "1881-12-19 vs 1881-12-20",
+      "debeEstar": [
+        "Corrientes con límite no fijado (19) / fijado por Ley 1149 art. 1 (20)"
+      ],
+      "noDebeEstar": [
+        "Gobernación General de Misiones instalada (sin evidencia)"
+      ],
+      "fundamento": "Ley 1149 texto leído",
+      "certeza": "media"
+    },
+    {
+      "id": "X14",
+      "consulta": "1884-09-30",
+      "debeEstar": [
+        "Formosa, Misiones, La Pampa, Tierra del Fuego como espacios sin organizar; Patagonia sin forma; Chaco territorio"
+      ],
+      "noDebeEstar": [
+        "Territorio Nacional de Formosa, Misiones, La Pampa, Neuquén, Río Negro, Chubut, Santa Cruz, Tierra del Fuego"
+      ],
+      "fundamento": "E-*-1 hasta 1884-09-30",
+      "certeza": "alta"
+    },
+    {
+      "id": "X15",
+      "consulta": "1884-10-08",
+      "debeEstar": [
+        "transición: nueve gobernaciones 'posibles' (sanción sin promulgación), mismas formas"
+      ],
+      "noDebeEstar": [
+        "colorear como gobernaciones plenas"
+      ],
+      "fundamento": "Ley 1532: sanción 1-10, promulgación 16-10",
+      "certeza": "media"
+    },
+    {
+      "id": "X16",
+      "consulta": "1884-10-17 / 1884-11-30",
+      "debeEstar": [
+        "nueve gobernaciones con formas 1895; Neuquén, Río Negro, Chubut y Santa Cruz en lugar de Patagonia; Chaco con sede Resistencia solo desde 1884-11-25"
+      ],
+      "noDebeEstar": [
+        "polígono 1869-patagonia",
+        "1869-chubut de 191 km²",
+        "Resistencia como capital en 1884-10-17 (candidata)"
+      ],
+      "fundamento": "Ley 1532 art. 1; art. 2",
+      "certeza": "media"
+    },
+    {
+      "id": "X17",
+      "consulta": "1887-12-31",
+      "debeEstar": [
+        "Capital Federal sin polígono (cesión de Flores y Belgrano ya legal, incorporación efectiva pendiente)"
+      ],
+      "noDebeEstar": [
+        "forma 1895 de la Capital como cierta"
+      ],
+      "fundamento": "cesión 1887-09-28 vs efectiva 1888-02-11",
+      "certeza": "baja"
+    },
+    {
+      "id": "X18",
+      "consulta": "1888-03-01",
+      "debeEstar": [
+        "Capital Federal con forma 1895-ciudad; Buenos Aires sin la ciudad (1895-buenos-aires)"
+      ],
+      "noDebeEstar": [
+        "Buenos Aires con la ciudad dentro"
+      ],
+      "fundamento": "incorporación 1888-02-11",
+      "certeza": "media"
+    },
+    {
+      "id": "X19",
+      "consulta": "1895-05-10",
+      "debeEstar": [
+        "Capital Federal cierta (atestación censal), 9 territorios, provincias, puna como referencia estadística sin atribución"
+      ],
+      "noDebeEstar": [
+        "Los Andes"
+      ],
+      "fundamento": "census:corte-1895; E-puna-1",
+      "certeza": "alta"
+    },
+    {
+      "id": "X20",
+      "consulta": "1899-12-31",
+      "debeEstar": [
+        "Puna sin atribución"
+      ],
+      "noDebeEstar": [
+        "Territorio de Los Andes"
+      ],
+      "fundamento": "C-1900-ley-3906",
+      "certeza": "alta"
+    },
+    {
+      "id": "X21",
+      "consulta": "1900-01-12",
+      "debeEstar": [
+        "Los Andes en transición (sanción 9-01 sin publicación 17-01)"
+      ],
+      "noDebeEstar": [
+        "Los Andes con certeza plena"
+      ],
+      "fundamento": "C-1900-ley-3906",
+      "certeza": "media"
+    },
+    {
+      "id": "X22",
+      "consulta": "1905-06-01",
+      "debeEstar": [
+        "9 territorios nacionales + Capital + 14 provincias con formas 1895; Los Andes listado sin polígono (candidata), sedes de territorios solo 'candidatas'"
+      ],
+      "noDebeEstar": [
+        "polígono 'Los Andes' sin decisión del autor",
+        "Santa Rosa como capital cierta antes de 1900"
+      ],
+      "fundamento": "estados E-*-2; sedes",
+      "certeza": "media"
+    },
+    {
+      "id": "X23",
+      "consulta": "1913-12-31",
+      "debeEstar": [
+        "igual que X22; ningún corte 1914"
+      ],
+      "noDebeEstar": [
+        "mapas de 1914",
+        "Zona Militar de Comodoro Rivadavia"
+      ],
+      "fundamento": "fin del tramo",
+      "certeza": "media"
+    },
+    {
+      "id": "S1",
+      "consulta": "1879-04-07 / 1879-04-08 (Formosa)",
+      "debeEstar": [
+        "Formosa no existe como asentamiento el 7 / existe el 8"
+      ],
+      "noDebeEstar": [
+        "Formosa antes del 8"
+      ],
+      "fundamento": "uncu-formosa",
+      "certeza": "baja"
+    },
+    {
+      "id": "S2",
+      "consulta": "1878-02-01 / 1878-02-02 (Resistencia)",
+      "debeEstar": [
+        "no existe / existe como colonia"
+      ],
+      "noDebeEstar": [
+        "Resistencia como capital antes de 1884-11-25"
+      ],
+      "fundamento": "ecured-resistencia, hispanopedia-chaco",
+      "certeza": "baja"
+    },
+    {
+      "id": "S3",
+      "consulta": "1882-11-18 / 1882-11-19 (La Plata)",
+      "debeEstar": [
+        "no existe / fundada"
+      ],
+      "noDebeEstar": [
+        "La Plata como capital efectiva antes del traslado (no verificado)"
+      ],
+      "fundamento": "uai-la-plata",
+      "certeza": "media"
+    },
+    {
+      "id": "S4",
+      "consulta": "1883-06-01 (Entre Ríos)",
+      "debeEstar": [
+        "sede Concepción del Uruguay (hasta 1883, año sin día)",
+        "no afirmar Paraná antes de 1883"
+      ],
+      "noDebeEstar": [
+        "Paraná como capital entrerriana antes de 1883"
+      ],
+      "fundamento": "entrerios-capital",
+      "certeza": "media"
+    },
+    {
+      "id": "S5",
+      "consulta": "1892-04-21 / 1892-04-22 (Santa Rosa)",
+      "debeEstar": [
+        "no existe / fundada"
+      ],
+      "noDebeEstar": [
+        "Santa Rosa capital antes de 1900"
+      ],
+      "fundamento": "ruta0-santa-rosa",
+      "certeza": "baja"
+    },
+    {
+      "id": "S6",
+      "consulta": "1880-12-01 (sede nacional)",
+      "debeEstar": [
+        "Buenos Aires como sede nacional; Belgrano solo como episodio de 1880 (secundaria)"
+      ],
+      "noDebeEstar": [
+        "Capital Federal con límites actuales"
+      ],
+      "fundamento": "ley-19, ley-1029",
+      "certeza": "baja"
+    },
+    {
+      "id": "N1",
+      "consulta": "cualquier fecha 1862-1913",
+      "debeEstar": [
+        "toda forma 1869/1895 acompañada de la etiqueta 'reconstrucción censal retrospectiva, contorno actual'"
+      ],
+      "noDebeEstar": [
+        "rotular una forma como 'frontera' o 'control'",
+        "dibujar un arco/borde compartido entre un grupo que no se muestra y otro que sí"
+      ],
+      "fundamento": "geometria.fronterasHistoricasAcreditadas=false",
+      "certeza": "alta"
+    },
+    {
+      "id": "N2",
+      "consulta": "1878-10-11 a 1884-10-15",
+      "debeEstar": [
+        "la Patagonia aparece como entidad con motivo de ausencia, no como vacío"
+      ],
+      "noDebeEstar": [
+        "rellenar con 1869-patagonia"
+      ],
+      "fundamento": "E-patagonia-2 sin límites",
+      "certeza": "media"
+    },
+    {
+      "id": "N3",
+      "consulta": "consultas que usen las unidades retenidas",
+      "debeEstar": [
+        "nada derivado de s13, h32 o ley-947"
+      ],
+      "noDebeEstar": [
+        "ocupación, campañas o áreas indígenas"
+      ],
+      "fundamento": "retenciones intactas",
+      "certeza": "alta"
+    }
+  ],
+  "decisionesParaElIntegrador": [
+    "D1 Portador por tramo: 1869 hasta 1884-10-15 (con la forma 1895-chaco desde 1872-10-19), 1895 desde 1884-10-16 (con Salta decidido aparte). La compatibilidad espacial entre cortes está demostrada para 18 de los 21 grupos con homólogo (área idéntica ±3 km², ≥91 % de vértices); Buenos Aires, Salta y Chubut quedan fuera de esa regla (ver aplicabilidad).",
+    "D2 Excluir de la composición: 1869-patagonia desde 1878-10-11 (sin forma para la gobernación), 1869-chubut como jurisdicción (tratar como lugar), 1895-ciudad-de-buenos-aires antes de 1888-02-11.",
+    "D3 CF-LEY-1532: resolver como sanción/promulgación (texto leído). Conservar la fecha de consulta de s14/s15.",
+    "D4 E-chaco-2: evaluar acortar a 1872-10-11/18 tras cotejar el Registro Nacional; evaluar un estado nuevo para la gobernación de 1872 (decreto 31-01-1872) y un conflicto con E-formosa-1.",
+    "D5 Aceptar o no la muestra OHM 1884 como representación alternativa (CC0, validada contra la ley).",
+    "D6 Los Andes: decidir si se muestra la candidata (1895-puna o 4 unidades 1914) con etiqueta; hoy no se propone.",
+    "D7 Sedes: 'candidatas' con fuentes secundarias no se publican como documentadas; leer los decretos de capitales y la Ley 954."
+  ]
+}

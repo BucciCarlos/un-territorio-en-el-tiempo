@@ -571,6 +571,2411 @@
    "tipo": "espacio_historico"
   }
  },
+ "aplicabilidadEspacial": {
+  "id": "cotas-por-cambios-v1",
+  "version": 1,
+  "descripcion": "E19 · Uso de cada grupo de la atribución retrospectiva fuera del operativo censal. Es independiente del tramo del estado administrativo: el generador lo calcula SOLO con el operativo del censo, los cambios fechados del catálogo de estados y la vecindad de los grupos en el propio portador (líneas compartidas).",
+  "criterios": [
+   "Observación: el grupo describe el operativo censal (fechas del corte).",
+   "Referencia condicionada: fuera del operativo, el grupo solo se usa hasta el cambio documentado más cercano (en cada sentido) que afecte a su entidad o a una entidad vecina con la que comparte línea en el mismo portador. Un cambio que declara por norma la continuidad de los límites de la entidad afectada no acota.",
+   "Un cambio cuyo intervalo de fecha toca el operativo impide la extensión en ese sentido.",
+   "El alcance del catálogo de estados acota ambos extremos: fuera de él no hay uso verificado.",
+   "Una restricción documental (limitación de la propia tabla que declara un cambio de límite sin fecha o una delimitación en disputa) deja al grupo sin uso fuera del operativo, en el sentido indicado."
+  ],
+  "noAcredita": "Que la ausencia de un cambio registrado demuestre que los contornos no cambiaron: la referencia condicionada es una regla técnica explícita y comprobable, no una prueba de fronteras históricas ni de control efectivo.",
+  "restricciones": [
+   {
+    "corte": "1895",
+    "reglas": [
+     "1895-caba"
+    ],
+    "lado": "anterior",
+    "limitacion": "limites-capital",
+    "motivo": "Los límites de la Capital se fijaron por una ley no comprobada en fuente oficial: la forma de 1895 no se proyecta hacia fechas anteriores."
+   }
+  ],
+  "declaradas": [
+   {
+    "grupo": "1869-antartida-islas",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1913-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-antartida-islas",
+       "tramo": 0,
+       "texto": "E-antartida-islas-1 (reclamo, certeza baja) vigente desde anterior_al_alcance; control UK documentado en el propio estado; la forma es la única unidad censal de las islas."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1880-09-19",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-buenos-aires",
+       "tramo": 0,
+       "texto": "E-buenos-aires-1 y E-ciudad-de-buenos-aires-1 (parte de otra entidad); invariante: la categoría jurisdiccion_especial es prohibida en 1869."
+      }
+     },
+     {
+      "desde": "1880-09-20",
+      "hasta": "1888-02-10",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-buenos-aires",
+       "tramo": 1,
+       "texto": "Ley 1029 art. 8: vigencia condicionada a la cesión bonaerense (fecha abierta: noviembre/diciembre de 1880 según secundarias); art. 1: Capital «bajo sus límites actuales» de 1880, que NO son los de hoy."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-catamarca",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-catamarca",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-chaco",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1872-10-10",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-chaco",
+       "tramo": 2,
+       "texto": "E-chaco-1 tramo cierto; forma 1869-chaco."
+      }
+     },
+     {
+      "desde": "1872-10-11",
+      "hasta": "1872-10-18",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-chaco",
+       "tramo": 3,
+       "texto": "Wikisource: «Departamento del Interior, Buenos Aires, octubre 18 de 1872». El catálogo guarda 1872-10-11/1873-12-31 solo por no haber hallado la fecha de publicación."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-chubut",
+    "tramos": []
+   },
+   {
+    "grupo": "1869-cordoba",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-cordoba",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-corrientes",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-corrientes",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-entre-rios",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-entre-rios",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-formosa",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-formosa",
+       "tramo": 1,
+       "texto": "E-formosa-1 tramo cierto 1862-10-17/1884-09-30; forma 1869-formosa."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-jujuy",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-jujuy",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-la-pampa",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-la-pampa",
+       "tramo": 1,
+       "texto": "E-la-pampa-1; la forma 1869 coincide con los límites que fijó recién la Ley 1532, es decir, es una retroproyección del recorte de 1884 sobre unidades censales."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-la-rioja",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-la-rioja",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-mendoza",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-mendoza",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-misiones",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1881-12-19",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-misiones",
+       "tramo": 1,
+       "texto": "E-misiones-1; el límite con Corrientes lo fija recién la Ley 1149 (art. 1): la Ley 1149 art. 2 habla de «la parte del territorio de Misiones que queda fuera de los límites de Corrientes», lo que implica que antes la extensión de cada una era disputada."
+      }
+     },
+     {
+      "desde": "1881-12-20",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-misiones",
+       "tramo": 2,
+       "texto": "El catálogo (C-1881-ley-1149) no cambia la condición: no se acredita la instalación antes de 1884."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-patagonia",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1878-10-08",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-patagonia",
+       "tramo": 1,
+       "texto": "E-patagonia-1 tramo cierto 1862-10-17/1878-10-08; la forma es el único espacio patagónico del corte 1869; la Ley 215 (1867, art. 9 condiciona la ejecución) apunta a los ríos Negro y Neuquén pero no es ocupación."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-salta",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1895-05-09",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-salta",
+       "tramo": 0,
+       "texto": "Constitución 1853; forma 1869 (certeza de límites baja en el catálogo). NO intercambiable con 1895-salta."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-san-juan",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-san-juan",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-san-luis",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-san-luis",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-santa-fe",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-santa-fe",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-santiago-del-estero",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-santiago-del-estero",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-tierra-del-fuego",
+    "tramos": [
+     {
+      "desde": "1862-10-17",
+      "hasta": "1881-07-22",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-tierra-del-fuego",
+       "tramo": 1,
+       "texto": "E-tierra-del-fuego-1 vigente; la forma sigue la división de 1881, que no existía antes: la isla estaba en disputa con Chile."
+      }
+     },
+     {
+      "desde": "1881-07-23",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-tierra-del-fuego",
+       "tramo": 2,
+       "texto": "El tratado no se leyó en el repo; su fecha de ratificación no consta."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1869-tucuman",
+    "tramos": [
+     {
+      "desde": "1862-01-01",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-tucuman",
+       "tramo": 0,
+       "texto": "Constitución de 1853 art. 34 (existencia y condición, certeza media); estado abierto desde anterior_al_alcance; forma 1869 = unidades censales agrupadas por provincia actual."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1888-02-11",
+      "hasta": "1913-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-buenos-aires",
+       "tramo": 2,
+       "texto": "Cesión bonaerense de Belgrano y Flores el 1887-09-28 (registro legislativo bonaerense; ley n.º discrepante) e incorporación efectiva el 1888-02-11 (La Nación); Ley nacional 2089. Formas 1895-buenos-aires y 1895-ciudad-de-buenos-aires."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-catamarca",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-catamarca",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-chaco",
+    "tramos": [
+     {
+      "desde": "1872-10-19",
+      "hasta": "1884-10-15",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-chaco",
+       "tramo": 4,
+       "texto": "Mismo contorno que 1895-chaco (área idéntica, 95,6 % de vértices); E-chaco-2 ya enlaza 1895-chaco. La Ley 576 no fija límites ni capital (texto leído en Wikisource) y fuentes secundarias extienden la gobernación de 1872 desde el río Verde (norte) hasta el arroyo del Rey: en ese caso incluiría el espacio de Formosa hasta 1884."
+      }
+     },
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-chaco",
+       "tramo": 5,
+       "texto": "Texto leído: límites este (ríos Paraguay y Paraná), sur y oeste (arroyo del Rey, paralelo 28°15', línea San Miguel-Otumpa), norte (línea Barrancas-Fuerte Belgrano). Forma 1895-chaco."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-ciudad-de-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1888-02-11",
+      "hasta": "1913-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-buenos-aires",
+       "tramo": 2,
+       "texto": "Cesión bonaerense de Belgrano y Flores el 1887-09-28 (registro legislativo bonaerense; ley n.º discrepante) e incorporación efectiva el 1888-02-11 (La Nación); Ley nacional 2089. Formas 1895-buenos-aires y 1895-ciudad-de-buenos-aires."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-cordoba",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-cordoba",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-corrientes",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-corrientes",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-entre-rios",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-entre-rios",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-formosa",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-formosa",
+       "tramo": 2,
+       "texto": "Texto leído: río Paraguay, Pilcomayo y línea con Bolivia, línea sur por el Fuerte Belgrano hasta el Bermejo, Bermejo/Teuco. Forma 1895-formosa."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-jujuy",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-jujuy",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-la-pampa",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-la-pampa",
+       "tramo": 2,
+       "texto": "Texto leído; coincidencia numérica con paralelos y meridianos. Forma 1895-la-pampa."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-la-rioja",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-la-rioja",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-mendoza",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-mendoza",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-misiones",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-misiones",
+       "tramo": 3,
+       "texto": "«Actuales» = los de la Ley 1149 (lectura inferida). Forma 1895-misiones."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-neuquen",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1895-neuquen",
+       "tramo": 0,
+       "texto": "Texto leído; E-neuquen-1 comienza en C-1884-ley-1532. Antes de esa fecha el espacio pertenece al grupo 1869-patagonia (sin aplicabilidad propia de Neuquén)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-puna",
+    "tramos": [
+     {
+      "desde": "1895-05-10",
+      "hasta": "1900-01-08",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "baja",
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1895-puna",
+       "tramo": 0,
+       "texto": "E-puna-1 (sin_atribucion, en disputa internacional resuelta 1899-1900); limitación puna-1895."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-rio-negro",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1895-rio-negro",
+       "tramo": 1,
+       "texto": "Texto leído."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-salta",
+    "tramos": [
+     {
+      "desde": "1895-05-10",
+      "hasta": "1913-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-salta",
+       "tramo": 1,
+       "texto": "Forma 1895-salta (certeza de límites media). Desde 1900-01-17 la Puna pasa al Territorio de Los Andes (Ley 3906); la parte salteña de 1914 incluye San Antonio de los Cobres y Pastos Grandes como Los Andes."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-san-juan",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-san-juan",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-san-luis",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-san-luis",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-santa-cruz",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1895-santa-cruz",
+       "tramo": 0,
+       "texto": "Texto leído."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-santa-fe",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-santa-fe",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-santiago-del-estero",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-santiago-del-estero",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-tierra-del-fuego",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-tierra-del-fuego",
+       "tramo": 3,
+       "texto": "Ley 1532 art. 1 inc. 6: «sus límites naturales, según tratado del 23 de julio de 1881, y además la Isla de los Estados». Usar 1895-tierra-del-fuego (mismo contorno)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1895-tucuman",
+    "tramos": [
+     {
+      "desde": "1884-10-16",
+      "hasta": "1913-12-31",
+      "modo": "aplicable",
+      "certezaEspacial": "media",
+      "hastaFinDeTramo": true,
+      "fundamento": {
+       "propuesta": "1862-1913",
+       "agente": "H5",
+       "grupo": "1869-tucuman",
+       "tramo": 1,
+       "texto": "Misma entidad; forma 1895 de contorno equivalente (ver evidenciaEspacial). Cambio de portador sin salto visible."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-antartida-islas",
+    "tramos": [
+     {
+      "desde": "1947-04-19",
+      "hasta": "1957-02-27",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-antartida-islas",
+       "tramo": 0,
+       "texto": "El grupo 1947 es UNA unidad 'Sector Antártico e Islas del Atlántico Sur' (lon -74/-25; lat -90/-51,02) que mezcla islas, Sector Antártico y la reivindicación. Solo se declara 'espacio reclamado'. El comienzo es la observación censal; no hay norma anterior leída que fije el Sector Antártico, por lo que no se retrotrae. Hasta 1957-02-27: el Decreto-ley 2191/1957 (fechado 02-28) lo atribuye por norma"
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-buenos-aires",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-catamarca",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-catamarca",
+       "tramo": 0,
+       "texto": "Decreto 9375/1943 (texto leído) incorpora a cada provincia las unidades de Los Andes que el grupo 1947 ya contiene (Susques→Jujuy; Pastos Grandes y San Antonio de los Cobres→Salta; Antofagasta de la Sierra→Catamarca). Antes del decreto el grupo 1947 sería anacrónico."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-chaco",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1951-07-19",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-chaco",
+       "tramo": 0,
+       "texto": "Territorio nacional (Ley 576/1872 ficha, Ley 1532/1884 ficha). El grupo 1947 es observación exacta en abril-mayo de 1947."
+      }
+     },
+     {
+      "desde": "1951-08-10",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-chaco",
+       "tramo": 1,
+       "texto": "Ley 14.037 art. 2 (texto leído): la provincia conserva 'los límites del territorio provincializado' (catálogo: continuidad geométrica 'declarada_por_norma'). Se propone añadir la referencia 1947 a E-chaco-3 para esa ventana: es la única geometría con la condición de territorio anterior y la misma extensión declarada. Restringido: ver retención."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-chubut",
+    "tramos": [
+     {
+      "desde": "1944-10-17",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-chubut",
+       "tramo": 1,
+       "texto": "Grupo 1947-chubut (sin las unidades de la zona) solo aplicable junto con el grupo 1947-zona-militar mientras la zona exista: el territorio del Chubut y la zona se solapan en el censo de 1947 como entidades separadas. Después de la extinción de la zona no es aplicable solo."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-ciudad-de-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-08-21",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-ciudad-de-buenos-aires",
+       "tramo": 0,
+       "texto": "Capital Federal (Ley 1029) hasta el art. 129 de la reforma de 1994, cuya vigencia es ambigua entre 1994-08-22 y 1995-01-10 (CF-CN-1994). La unidad es la misma ciudad; cambia la condición, no la geometría."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-cordoba",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-cordoba",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-corrientes",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-corrientes",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-entre-rios",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-entre-rios",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-formosa",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-formosa",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     },
+     {
+      "desde": "1955-06-30",
+      "hasta": "1955-07-28",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-formosa",
+       "tramo": 1,
+       "texto": "Ley 14.408 art. 1.a (texto leído): provincias 'con los límites de los territorios' (continuidad 'declarada_por_norma'). Provincia creada por ley, instalación no documentada; la ventana se cierra con la cota de extinción de la zona porque desde entonces el portador 1960 es el marco completo."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-jujuy",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-jujuy",
+       "tramo": 0,
+       "texto": "Decreto 9375/1943 (texto leído) incorpora a cada provincia las unidades de Los Andes que el grupo 1947 ya contiene (Susques→Jujuy; Pastos Grandes y San Antonio de los Cobres→Salta; Antofagasta de la Sierra→Catamarca). Antes del decreto el grupo 1947 sería anacrónico."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-la-pampa",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1951-07-19",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-la-pampa",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     },
+     {
+      "desde": "1951-08-10",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-la-pampa",
+       "tramo": 1,
+       "texto": "Ley 14.037 art. 2: límites del territorio. Restringido."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-la-rioja",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-la-rioja",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-mendoza",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-mendoza",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-misiones",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1953-12-09",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-misiones",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     },
+     {
+      "desde": "1954-01-04",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-misiones",
+       "tramo": 1,
+       "texto": "Provincia desde la Ley 14.294. El art. 1 (único leído) declara provincia; el catálogo marca la continuidad de límites como 'no_acreditada'. Se propone extender la referencia 1947 como 'referencia_condicionada' con certeza baja SOLO si se lee el resto de la Ley 14.294 y no cambia los límites; sin esa lectura queda 'no aplicable'."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-neuquen",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-neuquen",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     },
+     {
+      "desde": "1955-06-30",
+      "hasta": "1955-07-28",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-neuquen",
+       "tramo": 1,
+       "texto": "Ley 14.408 art. 1.a (texto leído): provincias 'con los límites de los territorios' (continuidad 'declarada_por_norma'). Provincia creada por ley, instalación no documentada; la ventana se cierra con la cota de extinción de la zona porque desde entonces el portador 1960 es el marco completo."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-rio-negro",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-rio-negro",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     },
+     {
+      "desde": "1955-06-30",
+      "hasta": "1955-07-28",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-rio-negro",
+       "tramo": 1,
+       "texto": "Ley 14.408 art. 1.a (texto leído): provincias 'con los límites de los territorios' (continuidad 'declarada_por_norma'). Provincia creada por ley, instalación no documentada; la ventana se cierra con la cota de extinción de la zona porque desde entonces el portador 1960 es el marco completo."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-salta",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-salta",
+       "tramo": 0,
+       "texto": "Decreto 9375/1943 (texto leído) incorpora a cada provincia las unidades de Los Andes que el grupo 1947 ya contiene (Susques→Jujuy; Pastos Grandes y San Antonio de los Cobres→Salta; Antofagasta de la Sierra→Catamarca). Antes del decreto el grupo 1947 sería anacrónico."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-san-juan",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-san-juan",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-san-luis",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-san-luis",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-santa-cruz",
+    "tramos": [
+     {
+      "desde": "1944-10-17",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-santa-cruz",
+       "tramo": 1,
+       "texto": "Solo junto con la zona (ver Chubut)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-santa-fe",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-santa-fe",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-santiago-del-estero",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-santiago-del-estero",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-tierra-del-fuego",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1955-06-14",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-tierra-del-fuego",
+       "tramo": 0,
+       "texto": "Territorio nacional."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-tucuman",
+    "tramos": [
+     {
+      "desde": "1943-09-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-tucuman",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1943-09-30 porque es el primer día en que el marco puede ser el de 1947 (fin de Los Andes publicado); el fin 1994-12-31 es el fin del alcance del catálogo, no la prueba de que los límites no cambiaron después."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1947-zona-militar-comodoro-rivadavia",
+    "tramos": [
+     {
+      "desde": "1944-10-17",
+      "hasta": "1947-05-12",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1947-zona-militar-comodoro-rivadavia",
+       "tramo": 0,
+       "texto": "Decreto-ley 27.773/1944 (texto leído, BO 17-10-1944) amplía la zona y fija nuevos límites; Decreto 15.035/1945 (texto leído; fecha 26-06 o 12-07-1945, CF-DL-15035) afirma que sus límites fueron modificados por el 27.773; el censo de 1947 la tabula como unidad propia. Esa cadena documental permite usar las 12 unidades como referencia desde la ampliación, con certeza 'media' (las unidades pueden no "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-antartida-islas",
+    "tramos": [
+     {
+      "desde": "1957-03-19",
+      "hasta": "1990-04-25",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-antartida-islas",
+       "tramo": 0,
+       "texto": "Decreto-ley 2191/1957 art. 2 atribuye por norma las islas y el Sector Antártico. Unidad única (islas + sector). Es atribución normativa y reclamo, nunca control."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-buenos-aires",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-catamarca",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-catamarca",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Incluye las fracciones de Los Andes desde 1943-09-30 (Decreto 9375/1943)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-chaco",
+    "tramos": [
+     {
+      "desde": "1951-08-10",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-chaco",
+       "tramo": 0,
+       "texto": "Ley 14.037 art. 2: límites del territorio provincializado. Provincia creada por ley, instalación no documentada. Restringido. Fin: fin del alcance."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-chubut",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-chubut",
+       "tramo": 0,
+       "texto": "Ley 14.408 art. 1.b: entre los paralelos 42° y 46°. El límite actual con Río Negro (42°) y con Santa Cruz (46°) coincide con esos paralelos: comprobación independiente de la extensión del grupo. No es aplicable mientras la zona pueda existir (antes de 1955-07-28)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-ciudad-de-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-08-21",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-ciudad-de-buenos-aires",
+       "tramo": 0,
+       "texto": "Capital Federal hasta el art. 129 (1994)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-cordoba",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-cordoba",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-corrientes",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-corrientes",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-entre-rios",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-entre-rios",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-formosa",
+    "tramos": [
+     {
+      "desde": "1955-06-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-formosa",
+       "tramo": 0,
+       "texto": "Ley 14.408 art. 1.a: provincias 'con los límites de los territorios'. Provincia creada por ley, aplicación interrumpida hasta 1957-1958."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-jujuy",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-jujuy",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Incluye las fracciones de Los Andes desde 1943-09-30 (Decreto 9375/1943)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-la-pampa",
+    "tramos": [
+     {
+      "desde": "1951-08-10",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-la-pampa",
+       "tramo": 0,
+       "texto": "Ley 14.037 art. 2. Restringido."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-la-rioja",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-la-rioja",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-mendoza",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-mendoza",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-misiones",
+    "tramos": [
+     {
+      "desde": "1954-01-04",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-misiones",
+       "tramo": 0,
+       "texto": "Ley 14.294 art. 1 (único artículo leído); límites 'no_acreditada'. Ver condición en 1947-misiones."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-neuquen",
+    "tramos": [
+     {
+      "desde": "1955-06-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-neuquen",
+       "tramo": 0,
+       "texto": "Ley 14.408 art. 1.a: provincias 'con los límites de los territorios'. Provincia creada por ley, aplicación interrumpida hasta 1957-1958."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-rio-negro",
+    "tramos": [
+     {
+      "desde": "1955-06-30",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-rio-negro",
+       "tramo": 0,
+       "texto": "Ley 14.408 art. 1.a: provincias 'con los límites de los territorios'. Provincia creada por ley, aplicación interrumpida hasta 1957-1958."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-salta",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-salta",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Incluye las fracciones de Los Andes desde 1943-09-30 (Decreto 9375/1943)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-san-juan",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-san-juan",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-san-luis",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-san-luis",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-santa-cruz",
+    "tramos": [
+     {
+      "desde": "1957-03-01",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-santa-cruz",
+       "tramo": 0,
+       "texto": "Decreto-ley 21.178/1956 art. 1: entre los paralelos 46° y 52° hasta Punta Dúngenes. Vigencia 1957-01-01 (Boletín Oficial, art. 3) o 1957-03-01 (InfoLEG): CF-DL-21178 abierto; se usa la fecha más tardía como inicio 'cierto' y la más temprana como 'posible'."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-santa-fe",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-santa-fe",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-santiago-del-estero",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-santiago-del-estero",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-tierra-del-fuego",
+    "tramos": [
+     {
+      "desde": "1957-03-19",
+      "hasta": "1990-04-25",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-tierra-del-fuego",
+       "tramo": 0,
+       "texto": "Decreto-ley 2191/1957 restablece el territorio (fechado 02-28; vigencia art. 80: 1957-03-01 según E16-D3; BO 03-19). Se usa 1957-03-19, como el catálogo. Fin: Ley 23.775 (sanción 1990-04-26)."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1960-tucuman",
+    "tramos": [
+     {
+      "desde": "1955-07-28",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1960-tucuman",
+       "tramo": 0,
+       "texto": "Sin cambio de condición ni de límites interprovinciales relevado en lo integrado para este grupo; las normas citadas fijan la condición, no la geometría. Desde 1955-07-28 (última cota de extinción de la zona) porque antes el marco completo no es resoluble; el grupo 1960 puede aplicarse a estas provincias en cualquier fecha anterior en que ya sean las del marco, pero el marco lo decide el portador "
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-antartida-islas",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-antartida-islas",
+       "tramo": 0,
+       "texto": "Estado E-antartida-islas-3 (espacio reclamado). Dos unidades: Islas del Atlántico Sur (lon -61,35/-26,26; lat -59,46/-51,02: Malvinas, Georgias del Sur, Sandwich del Sur y otras) y Sector Antártico. Es un solo grupo para reclamo; la separación de planos se hace en control (UK) y en la leyenda."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-buenos-aires",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-catamarca",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-catamarca",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-chaco",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-chaco",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-chubut",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-chubut",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-ciudad-de-buenos-aires",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-08-21",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-ciudad-de-buenos-aires",
+       "tramo": 0,
+       "texto": "Capital Federal hasta el art. 129 de la reforma de 1994."
+      }
+     },
+     {
+      "desde": "1994-08-22",
+      "hasta": "1995-01-10",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-ciudad-de-buenos-aires",
+       "tramo": 1,
+       "texto": "Transición: condición de ciudad autónoma ambigua (CF-CN-1994). La unidad se puede seguir dibujando como la ciudad, con la categoría en 'transición'."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-cordoba",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-cordoba",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-corrientes",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-corrientes",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-entre-rios",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-entre-rios",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-formosa",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-formosa",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-jujuy",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-jujuy",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-la-pampa",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-la-pampa",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-la-rioja",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-la-rioja",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-mendoza",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-mendoza",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-misiones",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-misiones",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-neuquen",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-neuquen",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-rio-negro",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-rio-negro",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-salta",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-salta",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-san-juan",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-san-juan",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-san-luis",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-san-luis",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-santa-cruz",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-santa-cruz",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-santa-fe",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-santa-fe",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-santiago-del-estero",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-santiago-del-estero",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-tierra-del-fuego",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-tierra-del-fuego",
+       "tramo": 0,
+       "texto": "Ley 23.775 (sanción 1990-04-26; promulgación parcial 05-10, Decreto 905/90; BO 05-15). El art. 1 (límites e islas) no se promulgó: la provincia está creada sin delimitación legal promulgada; el grupo son las dos unidades continentales/fueguinas (Río Grande, Ushuaia). Instalación de autoridades no verificada. Restringido."
+      }
+     }
+    ]
+   },
+   {
+    "grupo": "1991-tucuman",
+    "tramos": [
+     {
+      "desde": "1990-05-15",
+      "hasta": "1994-12-31",
+      "modo": "aplicable_con_advertencia",
+      "certezaEspacial": "media",
+      "fundamento": {
+       "propuesta": "1914-2026",
+       "agente": "H6",
+       "grupo": "1991-tucuman",
+       "tramo": 0,
+       "texto": "Marco completo con Tierra del Fuego ya provincia. Fin: fin del alcance del catálogo; después de 1995 no hay catálogo, y los grupos 1991 (por nombre provincial actual) son indistinguibles del contorno de hoy: no prueban la situación de ningún año posterior."
+      }
+     }
+    ]
+   }
+  ],
+  "reutilizaciones": [
+   {
+    "grupo": "1869-chaco",
+    "estado": "E-chaco-2",
+    "homologo": "1895-chaco",
+    "desde": "1872-10-19",
+    "hasta": "1884-10-15",
+    "modo": "aplicable_con_advertencia",
+    "certezaEspacial": "baja",
+    "fundamento": {
+     "propuesta": "1862-1913",
+     "agente": "H5",
+     "texto": "H5 aplicabilidadEspacial › 1869-chaco tramo 1872-10-19…1884-10-15: «forma 1895-chaco (sustituye a 1869-chaco)»; mismo contorno en ambos cortes (123.559 km², 95,6 % de vértices). La Ley 576 no fija límites ni capital: certeza baja. Se reutiliza el homólogo de 1869 para no mezclar portadores."
+    }
+   }
+  ],
+  "exclusionesDocumentadas": 21
+ },
  "cortes": {
   "1869": {
    "defectosFuente": {

@@ -31,8 +31,12 @@ export interface HistoricalLayoutInput {
 const CITY_CHAR = 6.1;
 const ORG_CHAR = 6.4;
 const LINE_H = 12;
-export const HALO_R = 15;
-export const HALO_R_COMPACT = 9;
+/** E19 · SE: la sede es un aro pequeño de tamaño FIJO en pantalla (6–9 px, E19-VR); un halo grande se leería como área de influencia. */
+export const HALO_R = 7.5;
+/** Presupuesto de rótulos de contexto (E19-VR §3): además del foco. */
+export const RÓTULOS_ESCRITORIO = 12;
+export const RÓTULOS_COMPACTO = 6;
+export const HALO_R_COMPACT = 6;
 
 /** Curva cuadrática suave entre dos puntos (siempre hacia el mismo lado) y punta de flecha en el destino. No es un itinerario. */
 export function schematicArc(a: Pt, b: Pt, arrow: boolean): { d: string; head: string | null; mid: Pt } | null {
@@ -96,7 +100,7 @@ export function layoutHistorical(input: HistoricalLayoutInput): HistoricalLayout
   // Sedes cercanas en pantalla: el halo se achica para no superponerse (es una marca de sede, no un área).
   for (const s of seats) {
     const near = Math.min(Infinity, ...seats.filter((o) => o !== s).map((o) => Math.hypot(o.x - s.x, o.y - s.y)));
-    if (near < s.r * 2 + 2) s.r = Math.max(5, near / 2 - 1);
+    if (near < s.r * 2 + 2) s.r = Math.max(4, near / 2 - 1);
   }
 
   /* 3 · Vínculos esquemáticos (debajo de todo lo demás; su rótulo de año, al final y solo si cabe). */
@@ -112,12 +116,14 @@ export function layoutHistorical(input: HistoricalLayoutInput): HistoricalLayout
 
   if (quiet) return { links, seats, cities, boxes };
 
-  /* 4 · Rótulos, por prioridad: organizaciones de rango virreinal/gobernación/intendencia, ciudades principales, provincias, el resto. */
-  const maxOrg = compact ? 2 : 8;
-  const maxCity = compact ? 5 : 14;
-  let nOrg = 0, nCity = 0;
+  /* 4 · Rótulos con presupuesto y prioridades E19-VR (P0 imprescindible · P1 contexto sustentado · P2 secundario): hasta 12 rótulos de contexto en
+     escritorio y 6 en pantallas angostas, además del foco. Una marca sin rótulo NO se borra (densidad ≠ ausencia). */
+  const presupuesto = compact ? RÓTULOS_COMPACTO : RÓTULOS_ESCRITORIO;
+  const maxOrg = compact ? 3 : 8;
+  let nOrg = 0, nTotal = 0;
+  const lleno = () => nTotal >= presupuesto;
   const placeOrg = (s: OrgSeat) => {
-    if (nOrg >= maxOrg) return;
+    if (nOrg >= maxOrg || lleno()) return;
     const shown = compact ? s.orgs.slice(0, 1) : s.orgs.slice(0, 3);
     const lines = shown.map((o) => o.rotulo + (o.plan && !/proyectad/i.test(o.rotulo) ? ' (proyectada)' : ''));
     const w = Math.max(...lines.map((l) => l.length)) * ORG_CHAR + 4;
@@ -133,13 +139,12 @@ export function layoutHistorical(input: HistoricalLayoutInput): HistoricalLayout
       if (!fitsX(b) || b[1] < view.top - 4 || b[3] > view.bottom + 4 || hit(b, boxes)) continue;
       boxes.push(b);
       s.label = { ...t, lines, estados: shown.map((o) => o.estado) };
-      nOrg++;
+      nOrg++; nTotal++;
       return;
     }
   };
   const placeCity = (m: CityMark) => {
-    if (nCity >= maxCity || m.city.bajoAcontecimiento) return;
-    if (compact && m.city.prioridad > 1 && m.city.estado === 'vigente') return;
+    if (lleno() || m.city.bajoAcontecimiento) return;
     const c = m.city;
     const text = c.estado === 'vigente' ? c.rotulo
       : c.estado === 'antecedente' ? `${c.rotulo} · ${c.desde}${c.hasta ? `–${c.hasta}` : ''}`
@@ -157,16 +162,22 @@ export function layoutHistorical(input: HistoricalLayoutInput): HistoricalLayout
       if (!fitsX(b) || hit(b, boxes)) continue;
       boxes.push(b);
       m.label = { ...t, lines: [text] };
-      nCity++;
+      nTotal++;
       return;
     }
   };
   // Los halos ocupan su lugar antes que los rótulos de ciudades (para que ningún nombre caiga dentro del halo).
   for (const s of seats) boxes.push([s.x - s.r + 2, s.y - s.r + 2, s.x + s.r - 2, s.y + s.r - 2]);
-  for (const s of seats.filter((x) => prio(x) <= 2)) placeOrg(s);
-  for (const m of cities.filter((x) => x.city.prioridad <= 1)) placeCity(m);
-  for (const s of seats.filter((x) => prio(x) > 2)) placeOrg(s);
-  for (const m of cities.filter((x) => x.city.prioridad > 1)) placeCity(m);
+  // P0: extremos de un traslado o abandono en curso (transición) y regiones de una secuencia; P1: sedes documentadas de rango alto y ciudades
+  // principales; luego provincias y el resto de ciudades; P2: sedes posibles y antecedentes.
+  const p0 = cities.filter((x) => x.city.estado === 'transicion' || x.city.clase === 'region_documentada');
+  for (const m of p0) placeCity(m);
+  for (const s of seats.filter((x) => prio(x) <= 2 && !x.orgs.every((o) => o.sedeEstado === 'posible'))) placeOrg(s);
+  for (const m of cities.filter((x) => x.city.prioridad <= 1 && x.city.estado === 'vigente' && !p0.includes(x))) placeCity(m);
+  for (const s of seats.filter((x) => prio(x) > 2 && !x.orgs.every((o) => o.sedeEstado === 'posible'))) placeOrg(s);
+  for (const m of cities.filter((x) => x.city.prioridad > 1 && x.city.estado === 'vigente' && !p0.includes(x))) placeCity(m);
+  for (const s of seats.filter((x) => x.orgs.every((o) => o.sedeEstado === 'posible'))) placeOrg(s);
+  for (const m of cities.filter((x) => x.city.estado === 'antecedente')) placeCity(m);
 
   /* 5 · Año de los vínculos de la escena, en el punto medio del arco, si no pisa nada. */
   if (!compact) {

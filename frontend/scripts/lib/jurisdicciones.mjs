@@ -248,6 +248,41 @@ export function validateTable(table, featuresOf = () => null) {
       else if (!(r.limitaciones ?? []).includes(inv.limitacion)) err(`${w}: ${r.id} debe declarar la limitación «${inv.limitacion}»`);
     } else err(`${w}: tipo de invariante desconocido`);
   }
+
+  /* E19 · política de aplicabilidad espacial (la usa el catálogo de estados; no cambia ninguna geometría de esta tabla) */
+  const ap = table.aplicabilidadEspacial;
+  if (ap !== undefined) {
+    if (!ap || typeof ap.id !== 'string' || ap.version !== 1 || !Array.isArray(ap.criterios) || !ap.criterios.length || typeof ap.noAcredita !== 'string') err('aplicabilidadEspacial: falta id, version 1, criterios o noAcredita');
+    for (const [i, r] of (ap?.restricciones ?? []).entries()) {
+      const w = `aplicabilidadEspacial.restricciones[${i}]`;
+      const spec = table.cortes[r.corte];
+      if (!spec) { err(`${w}: corte desconocido (${r.corte})`); continue; }
+      if (!['ambos', 'anterior', 'posterior'].includes(r.lado)) err(`${w}: lado inválido (${r.lado})`);
+      if (!has(table.limitaciones, r.limitacion)) err(`${w}: limitación desconocida (${r.limitacion})`);
+      if (typeof r.motivo !== 'string' || !r.motivo.trim()) err(`${w}: sin motivo`);
+      // La restricción debe apoyarse en una limitación que la propia tabla declara para al menos una de las reglas restringidas.
+      const reglas = (r.reglas ?? []).map((id) => spec.reglas.find((x) => x.id === id));
+      if (!reglas.length || reglas.some((x) => !x)) err(`${w}: regla desconocida en ${r.corte}`);
+      else if (!reglas.some((x) => (x.limitaciones ?? []).includes(r.limitacion))) err(`${w}: ninguna regla restringida declara la limitación «${r.limitacion}»`);
+    }
+    /* E19 tanda 2 · tramos declarados por grupo (H5/H6) y reutilizaciones homólogas: fechas válidas, grupo de un corte habilitado y fundamento */
+    const ISOX = /^\d{4}-\d{2}-\d{2}$/;
+    const grupos = new Set(Object.entries(table.cortes).filter(([, s]) => s.habilitado).flatMap(([c, s]) => s.reglas.map((r) => `${c}-${r.fila}`)));
+    for (const d of ap?.declaradas ?? []) {
+      const w = `aplicabilidadEspacial.declaradas[${d.grupo}]`;
+      if (!grupos.has(d.grupo)) err(`${w}: grupo inexistente o de un corte no habilitado`);
+      for (const t of d.tramos ?? []) {
+        if (!ISOX.test(t.desde) || !ISOX.test(t.hasta) || t.desde > t.hasta) err(`${w}: tramo inválido ${t.desde}…${t.hasta}`);
+        if (!['aplicable', 'aplicable_con_advertencia'].includes(t.modo)) err(`${w}: modo no adoptable (${t.modo})`);
+        if (!t.fundamento?.propuesta || !t.fundamento?.texto) err(`${w}: tramo sin fundamento`);
+      }
+    }
+    for (const r of ap?.reutilizaciones ?? []) {
+      const w = `aplicabilidadEspacial.reutilizaciones[${r.grupo}→${r.estado}]`;
+      if (!grupos.has(r.grupo) || !grupos.has(r.homologo)) err(`${w}: grupo u homólogo inexistente`);
+      if (!ISOX.test(r.desde) || !ISOX.test(r.hasta) || r.desde > r.hasta || !r.fundamento?.texto) err(`${w}: tramo o fundamento inválido`);
+    }
+  }
   return { errors, warnings, assignments };
 }
 

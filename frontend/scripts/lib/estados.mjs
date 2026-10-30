@@ -339,6 +339,87 @@ export function validateEstados(cat, ctx) {
   return { errors, warnings, info };
 }
 
+/* ───────────────────────── E19 · aplicabilidad espacial por grupo ───────────────────────── */
+/** Vecindad de los grupos de cada portador habilitado: pares que comparten línea (`arcos`) en el archivo de atribución ya generado.
+ *  `leerGeo(corte)` devuelve ese documento o null (sin archivo, los grupos del corte quedan limitados a su observación). */
+export function adyacenciasDe(jur, leerGeo) {
+  const out = {};
+  for (const [corte, spec] of Object.entries(jur.cortes)) {
+    if (!spec.habilitado) continue;
+    const geo = leerGeo(corte);
+    if (geo?.arcos) out[corte] = geo.arcos.map((a) => [a.a, a.b]);
+  }
+  return out;
+}
+/**
+ * Uso de un grupo de la atribución retrospectiva fuera de su operativo censal, INDEPENDIENTE del tramo del estado administrativo
+ * (política declarada en `jurisdicciones.base.json › aplicabilidadEspacial`). Entradas: el operativo del censo, los cambios fechados del
+ * catálogo y la vecindad del grupo en el propio portador (`adyacencias[corte]`: pares de grupos que comparten línea). Nunca usa
+ * `tramoCierto` ni la ventana del estado. Sin política o sin topología, el grupo queda limitado a su observación, con motivo.
+ * Cotas: un cambio ANTERIOR al operativo acota desde su última fecha posible (hi: el estado siguiente es cierto desde ese día); un cambio
+ * POSTERIOR acota hasta el día anterior a su primera fecha posible (lo). Un cambio que toca el operativo impide extender en ese sentido.
+ */
+export function aplicabilidadDeGrupo({ corte, regla, entidad, censo, cambios, alcance, politica, vecinas, otrosOperativos = [] }) {
+  const observacion = { desde: censo.desde, hasta: censo.hasta };
+  const base = { version: 1, politica: politica?.id ?? null, observacion, noAcredita: 'frontera_historica' };
+  if (!politica) return { ...base, referencia: null, motivoSinReferencia: { tipo: 'sin_politica_declarada' } };
+  if (!vecinas) return { ...base, referencia: null, motivoSinReferencia: { tipo: 'sin_topologia_del_portador' } };
+  const restr = (politica.restricciones ?? []).filter((r) => String(r.corte) === String(corte) && (r.reglas ?? []).includes(regla));
+  let inf = { fecha: alcance.desde > censo.desde ? censo.desde : alcance.desde, cota: { tipo: 'alcance_del_catalogo' } };
+  let sup = { fecha: alcance.hasta < censo.hasta ? censo.hasta : alcance.hasta, cota: { tipo: 'alcance_del_catalogo' } };
+  const acotarInf = (fecha, cota) => { if (fecha > inf.fecha || (fecha === inf.fecha && inf.cota.tipo === 'alcance_del_catalogo')) inf = { fecha, cota }; };
+  const acotarSup = (fecha, cota) => { if (fecha < sup.fecha || (fecha === sup.fecha && sup.cota.tipo === 'alcance_del_catalogo')) sup = { fecha, cota }; };
+  for (const c of [...cambios].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    const afecta = c.afecta ?? [];
+    const declarada = new Set((c.geometria?.continuidad ?? []).filter((x) => x.valor === 'declarada_por_norma').map((x) => x.entidad));
+    const propia = afecta.includes(entidad) && !declarada.has(entidad);
+    const vecinasAfectadas = [...vecinas].filter((v) => v !== entidad && afecta.includes(v) && !declarada.has(v)).sort();
+    if (!propia && !vecinasAfectadas.length) continue;
+    const cota = { tipo: 'cambio', cambio: c.id, relacion: propia ? 'propia' : 'vecina', entidades: propia ? [entidad] : vecinasAfectadas };
+    const b = fechaBounds(c.fecha);
+    if (b.error) continue;
+    if (b.hi !== null && b.hi < censo.desde) acotarInf(b.hi, cota);
+    else if (b.lo !== null && b.lo > censo.hasta) acotarSup(dayBefore(b.lo), cota);
+    else { // el cambio toca el operativo (o no tiene cota en un sentido): no se extiende en el sentido afectado
+      // Un cambio que puede ocurrir ANTES o DURANTE el operativo impide extender hacia atrás; uno que puede ocurrir DESPUÉS, hacia adelante.
+      if (b.lo === null || b.lo < censo.desde || (b.lo <= censo.hasta && b.hi !== censo.hasta)) acotarInf(censo.desde, cota);
+      if (b.hi === null || b.hi > censo.hasta) acotarSup(censo.hasta, cota);
+    }
+  }
+  // Otra observación habilitada acota la referencia: un grupo no se proyecta por encima de un operativo más cercano a la consulta.
+  for (const o of otrosOperativos) {
+    const cota = { tipo: 'observacion_de_otro_portador', corte: Number(o.corte) };
+    if (o.hasta < censo.desde) acotarInf(dayAfter(o.hasta), cota);
+    else if (o.desde > censo.hasta) acotarSup(dayBefore(o.desde), cota);
+  }
+  for (const r of restr) {
+    const cota = { tipo: 'restriccion_documental', limitacion: r.limitacion, motivo: r.motivo };
+    if (r.lado === 'ambos' || r.lado === 'anterior') acotarInf(censo.desde, cota);
+    if (r.lado === 'ambos' || r.lado === 'posterior') acotarSup(censo.hasta, cota);
+  }
+  if (inf.fecha > censo.desde) inf = { fecha: censo.desde, cota: inf.cota };
+  if (sup.fecha < censo.hasta) sup = { fecha: censo.hasta, cota: sup.cota };
+  const extiende = inf.fecha < censo.desde || sup.fecha > censo.hasta;
+  const calculada = {
+    ...base,
+    referencia: extiende ? { desde: inf.fecha, hasta: sup.fecha, cotaInferior: inf.cota, cotaSuperior: sup.cota } : null,
+    ...(extiende ? {} : { motivoSinReferencia: { tipo: 'acotada_al_operativo', cotaInferior: inf.cota, cotaSuperior: sup.cota } }),
+  };
+  /* E19 tanda 2 · tramos DECLARADOS por una propuesta con fundamento (H5/H6): sustituyen a la regla calculada para ese grupo. Un `hasta` que solo es el
+     fin del tramo de trabajo del agente (`hastaFinDeTramo`) continúa como mucho hasta la cota superior calculada por cambios documentados. */
+  const decl = (politica.declaradas ?? []).find((d) => d.grupo === `${corte}-${entidad}`);
+  if (!decl) return calculada;
+  const tope = (f) => (f > alcance.hasta ? alcance.hasta : f < alcance.desde ? alcance.desde : f);
+  const tramos = decl.tramos.map((t) => {
+    const hasta = t.hastaFinDeTramo && calculada.referencia && calculada.referencia.hasta > t.hasta ? calculada.referencia.hasta : t.hasta;
+    // El documento publicable lleva la REFERENCIA estructurada del fundamento (propuesta, agente, grupo, tramo); el texto libre queda en la base.
+    const f = t.fundamento;
+    return { desde: tope(t.desde), hasta: tope(hasta), modo: t.modo, certezaEspacial: t.certezaEspacial ?? 'baja', fundamento: { propuesta: f.propuesta, agente: f.agente, grupo: f.grupo, tramo: f.tramo },
+      ...(hasta !== t.hasta ? { continuaPorRegla: calculada.referencia.cotaSuperior } : {}) };
+  }).filter((t) => t.desde <= t.hasta);
+  return { ...base, politica: `${politica.id}+declarada`, referencia: null, motivoSinReferencia: { tipo: 'declarada_por_propuesta' }, declarada: true, tramos };
+}
+
 /* ───────────────────────── documento publicable ───────────────────────── */
 const labelOf = (voc, k) => voc.condiciones[k]?.etiqueta ?? k;
 
@@ -364,6 +445,16 @@ export function buildEstadosDoc(cat, ctx) {
   }
   const reglasPorEstado = new Map();
   for (const o of info.observaciones) { if (!reglasPorEstado.has(o.estado)) reglasPorEstado.set(o.estado, []); reglasPorEstado.get(o.estado).push(o); }
+  /* E19 · vecindad de grupos por portador: pares que comparten línea en el archivo de atribución (la fila de cada grupo es su entidad). */
+  const vecinasDe = (corte, fila) => {
+    const pares = ctx.adyacencias?.[corte];
+    if (!pares) return null;
+    const filaDe = new Map(jur.cortes[corte].reglas.map((r) => [`${corte}-${r.fila}`, r.fila]));
+    const g = `${corte}-${fila}`;
+    const out = new Set();
+    for (const [a, b] of pares) { if (a === g && filaDe.has(b)) out.add(filaDe.get(b)); if (b === g && filaDe.has(a)) out.add(filaDe.get(a)); }
+    return out;
+  };
   const tramoOut = (t) => ({ desde: t.ciertoDesde, hasta: t.ciertoHasta, abiertoDesde: t.ciertoDesde === null, abiertoHasta: t.ciertoHasta === null });
   const estados = cat.estados.map((s) => {
     const t = info.tramos[s.id];
@@ -377,8 +468,26 @@ export function buildEstadosDoc(cat, ctx) {
         observadaEn: { desde: jur.cortes[o.corte].censo.desde, hasta: jur.cortes[o.corte].censo.hasta },
         usoComoReferencia: { condicionada: true, ventana: tramoOut(t), requiere: 'que ninguna otra entidad en pantalla cambie de estatus dentro de la ventana (lo comprueba el resolutor)' },
         naturaleza: 'retrospectiva_censal', fronteraAcreditada: false, certezaLimites: regla.certezaExtension, limitaciones: [...(regla.limitaciones ?? [])],
+        aplicabilidad: aplicabilidadDeGrupo({ corte: o.corte, regla: regla.id, entidad: regla.fila, censo: jur.cortes[o.corte].censo, cambios: cat.cambios, alcance: cat.alcance, politica: jur.aplicabilidadEspacial, vecinas: vecinasDe(o.corte, regla.fila), otrosOperativos: Object.entries(jur.cortes).filter(([k, x]) => x.habilitado && k !== String(o.corte)).map(([k, x]) => ({ corte: k, desde: x.censo.desde, hasta: x.censo.hasta })) }),
       };
     });
+    /* E19 tanda 2 · reutilización homóloga declarada (mismo contorno medido por la propuesta): la forma de otro estado de la misma entidad. Sin ventana
+       legada (el modo marco_completo no la usa) y con su tramo declarado como única aplicabilidad. */
+    for (const r of (jur.aplicabilidadEspacial?.reutilizaciones ?? []).filter((x) => x.estado === s.id)) {
+      const corte = r.grupo.slice(0, 4);
+      const regla = jur.cortes[corte].reglas.find((x) => `${corte}-${x.fila}` === r.grupo);
+      for (const l of regla.limitaciones ?? []) usedLim.add(l);
+      geometria.push({
+        portador: `atribucion-${corte}`, grupo: r.grupo, regla: regla.id, uso: 'observacion',
+        observadaEn: { desde: jur.cortes[corte].censo.desde, hasta: jur.cortes[corte].censo.hasta },
+        usoComoReferencia: { condicionada: true, ventana: { desde: null, hasta: null, abiertoDesde: true, abiertoHasta: true }, requiere: 'solo el resolutor con contrato parcial: reutilización homóloga declarada' },
+        naturaleza: 'retrospectiva_censal', fronteraAcreditada: false, certezaLimites: r.certezaEspacial, limitaciones: [...(regla.limitaciones ?? [])],
+        reutilizacion: { homologo: r.homologo, fundamento: { propuesta: r.fundamento.propuesta, agente: r.fundamento.agente } },
+        aplicabilidad: { version: 1, politica: `${jur.aplicabilidadEspacial.id}+reutilizacion`, observacion: { desde: jur.cortes[corte].censo.desde, hasta: jur.cortes[corte].censo.hasta }, noAcredita: 'frontera_historica',
+          referencia: null, motivoSinReferencia: { tipo: 'reutilizacion_homologa' }, declarada: true,
+          tramos: [{ desde: r.desde, hasta: r.hasta, modo: r.modo, certezaEspacial: r.certezaEspacial, fundamento: { propuesta: r.fundamento.propuesta, agente: r.fundamento.agente, grupo: r.homologo } }] },
+      });
+    }
     const bloqueos = ['aprobacion-humana-pendiente'];
     if (geometria.length) bloqueos.push('licencia-insumo-censal-pendiente');
     for (const c of [s.vigencia.desde?.cambio, s.vigencia.hasta?.cambio].filter(Boolean)) if ((info.cambios.get(c).restricciones ?? []).length) bloqueos.push('retencion-editorial');

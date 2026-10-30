@@ -1,0 +1,1957 @@
+{
+ "tramo": "1601-1775",
+ "agente": "H2",
+ "version": "1.0",
+ "generado": "2026-10-29",
+ "estadoContrato": "CONTRATO-E19.md no existía al cierre de esta propuesta; se trabajó con FORMATO.md y las extensiones declaradas por H1 (§10 de 1516-1600.md). Propuesta: no implementa ni aprueba nada.",
+ "alcance": "Hechos fechados entre 1601 y 1775 inclusive. Los hechos de 1776 en adelante (Virreinato, intendencias, fin de las gobernaciones de 1617 y del Tucumán, fin de Cuyo bajo Chile) pertenecen a H3 y aquí solo figuran como contexto con `hastaPropietario`. Los inicios anteriores a 1601 son de H1 (`tramoPropietario`).",
+ "extensionesAlFormato": {
+  "usadasDeH1": "inicioEstado/finEstado, inicioAlternativo, refinamiento, advertenciaCampo, ubicaciones[], representacion[], tramoPropietario/hastaPropietario, puntoPropuesto, expectativasPrueba[], cambiosVigenciaMotor[], fuentesCatalogo, trayecto:'ninguno'.",
+  "nuevasH2": {
+   "transicion": "Objeto en un asentamiento o jurisdicción con {desde, hasta, tipo, estadoDentro}: describe el tramo en que dos asientos/estados coexisten por proceso documentado. Evita inferir doble identidad.",
+   "continuaDe": "id de H1 del que esta ficha es continuación (no duplica la identidad).",
+   "fasesSede[]": "Sedes sucesivas de una organización con estadoVigenciaSede (cierta|posible|hipotesis_secundaria|fecha_por_precisar), separadas de la vigencia de la entidad.",
+   "origenContinua": "Para divisiones: true|false|decision_integrador, con motivo; no se deduce de la ausencia de fin.",
+   "pertinencia": "'relato' | 'contexto_opcional' en elementos sin tabla en E18 (Montevideo, Colonia).",
+   "dependenciaEnFase[]": "Dependencia con desde/hasta y certeza, por ciudad."
+  }
+ },
+ "fuentesCatalogo": {
+  "base-e18": {
+   "cita": "frontend/content/territorios-historicos.base.json (E18), asentamientos, organizaciones, organizacionesSinUbicar, conexiones",
+   "url": null,
+   "lectura": "directa"
+  },
+  "eventos": {
+   "cita": "frontend/public/data/narrative/eventos.json (claves 6C:santa-fe-1573, 6R:santa-fe-old-to-current, 6R:ibatín-to-la-toma-1685, 6S:T07, 6C:tucuman-ibatín-1565)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "camara": {
+   "cita": "frontend/public/data/narrative/camara.json (puntos santa-fe, santa-fe-vieja, tucuman, santiago, buenos-aires, corrientes, salta, mendoza, san-juan, cordoba, jujuy)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "catalogo": {
+   "cita": "frontend/public/data/localizaciones/catalogo.json (lugar-ind-san-ignacio-mini, lugar-ind-santa-ana, lugar-ind-quilmes-ciudad-antigua, lugar-barco-i#ref-ibatin)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "6R-csv": {
+   "cita": "research/ampliacion-concurso/6R-fundaciones-traslados/{cronologia-fundaciones,emplazamientos-historicos,relaciones-y-traslados}.csv",
+   "url": null,
+   "lectura": "directa"
+  },
+  "6S-csv": {
+   "cita": "research/ampliacion-concurso/6S-jurisdicciones-historicas/{entidades-historicas,cronologia-jurisdicciones,transformaciones-territoriales}.csv",
+   "url": null,
+   "lectura": "directa"
+  },
+  "6C-cand": {
+   "cita": "research/ampliacion-concurso/6C-origenes-colonias/eventos.candidatos.json (catamarca-1683, esteco-1567, san-luis-1594)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "E16-D2": {
+   "cita": "research/e16/E16-D2-fundaciones-actores-autonomias.md (T07, Santa Fe, Tucumán 1563)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "H1": {
+   "cita": "research/e19/propuestas/1516-1600.json (ids, entidades 6S:E-TUC-COL, 6S:E-RP-PY, 6S:E-CUYO-COL, AUD-CHARCAS, asentamientos)",
+   "url": null,
+   "lectura": "directa"
+  },
+  "6R:R5": {
+   "cita": "Ente Tucumán Turismo, Parque Provincial y Museo Arqueológico a Cielo Abierto Ibatín",
+   "url": "https://www.tucumanturismo.gob.ar/articulos/articulo/990/parque-provincial-y-museo-arqueologico-a-cielo-abierto-ibatin",
+   "lectura": "parcial"
+  },
+  "6R:R6": {
+   "cita": "Borsella et al. (2023), Estudio arqueológico de San Miguel de Tucumán en Ibatín (CONICET)",
+   "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/224254/CONICET_Digital_Nro.edfb61b8-f035-4adf-9804-97aa88777e73_B.pdf?isAllowed=y&sequence=2",
+   "lectura": "parcial"
+  },
+  "6R:R7": {
+   "cita": "Gobierno de Santa Fe (2014), Santa Fe la Vieja: sitio de Cayastá, p. 1",
+   "url": "https://www.santafe.gov.ar/noticias/recursos/documentos/2014/07/2014-07-01NID_208085O_1.pdf",
+   "lectura": "parcial"
+  },
+  "6R:R19": {
+   "cita": "Gianello, L. y Gianello de Suárez, C., Estampas de Santa Fe, p. 113",
+   "url": "https://repositorio.anh.org.ar/bitstream/anh/773/1/Estampas%20de%20Santa%20Fe%20de%20Leoncio%20Gianello%20-%20C.%20Gianello%20de%20Suarez.pdf",
+   "lectura": "parcial"
+  },
+  "6S:S11": {
+   "cita": "AGN, autoridad Gobernación del Tucumán (authid 6532)",
+   "url": "https://koha-agn.mininterior.gob.ar/cgi-bin/koha/opac-authoritiesdetail.pl?authid=6532&marc=1",
+   "lectura": "catalogo"
+  },
+  "6S:S12": {
+   "cita": "Museo del Norte, fundación de Salta y antiguo Tucumán",
+   "url": "https://museodelnorte.cultura.gob.ar/noticia/fundacion-de-salta-historia-del-antiguo-tucuman-y-la-conquista-en-el-noroeste-argentino/",
+   "lectura": "indirecta"
+  },
+  "6S:S18": {
+   "cita": "Cancillería de Paraguay, límites durante la colonia (división de 1617)",
+   "url": "https://www2.mre.gov.py/cndl/index.php/noticias/paraguay-y-sus-limites-durante-la-epoca-de-la-colonia",
+   "lectura": "indirecta"
+  },
+  "6S:S67": {
+   "cita": "Audibert, A., Los límites de la antigua provincia del Paraguay, caps. IX-XV (transcripción secundaria de la cédula de Madrid, 16-12-1617)",
+   "url": "https://www.portalguarani.com/1661_alejandro_audibert__/15000_los_limites_de_la_antigua_provincia_del_paraguay__capitulos_ix_al_xv_doctor_alejandro_audibert.html",
+   "lectura": "indirecta"
+  },
+  "6S:S16": {
+   "cita": "Memoria Chilena (Valdivia) / Góngora, Estado colonial chileno; dependencia de Cuyo",
+   "url": "https://www.memoriachilena.gob.cl/602/w3-article-767.html",
+   "lectura": "indirecta"
+  },
+  "6S:S20": {
+   "cita": "Ordenanza de Intendentes 1782 y modificaciones de 1783 (Wikisource); fin de la etapa de Cuyo bajo Chile",
+   "url": "https://es.wikisource.org/wiki/Ordenanza_de_Intendentes_del_R%C3%ADo_de_la_Plata",
+   "lectura": "parcial"
+  },
+  "6C:S04": {
+   "cita": "Maeder, E., Manual de Historia Argentina Colonial (IIGHI-CONICET/UNNE), pp. 72-73",
+   "url": "https://repositorio.unne.edu.ar/server/api/core/bitstreams/3c6f5426-7f15-4d17-966f-858a7105c71c/content",
+   "lectura": "parcial"
+  },
+  "catalogo:galarza-2025": {
+   "cita": "Galarza, Dip, Peña Monné y Sampietro Vattuone (2025), Antigua Ciudad de Quilmes, Comechingonia 29(1)",
+   "url": "https://zaguan.unizar.es/record/153671/files/texto_completo.pdf",
+   "lectura": "catalogo"
+  },
+  "catalogo:unesco-275": {
+   "cita": "UNESCO WHC, Jesuit Missions of the Guaranis, expediente 275 (ficha y tabla Geographical data), según catalogo.json",
+   "url": "https://whc.unesco.org/en/list/275/",
+   "lectura": "catalogo"
+  },
+  "W:wiki-tucuman": {
+   "cita": "Wikipedia ES, «Gobernación del Tucumán» (consultada 2026-10-29; fuente terciaria, resumida por el lector web); incluye aviso de falta de cronología de capitales",
+   "url": "https://es.wikipedia.org/wiki/Gobernaci%C3%B3n_del_Tucum%C3%A1n",
+   "lectura": "indirecta"
+  },
+  "W:audiencia-ba": {
+   "cita": "Real Audiencia de Buenos Aires (1661-1672): Wikipedia EN y Hispanopedia; referencia académica nombrada por los resultados: Rojas, A. (2017), La primera Audiencia de Buenos Aires (1661-1672): historia de un fracaso (no leída)",
+   "url": "https://en.wikipedia.org/wiki/Real_Audiencia_of_Buenos_Aires",
+   "lectura": "indirecta"
+  },
+  "W:catamarca": {
+   "cita": "Resultados de búsqueda 2026-10-29: Vía País (catamarca, 339 años), argentina.gob.ar y Wikipedia EN, San Fernando del Valle de Catamarca (5-VII-1683; cédula 1679; llegada de Mate de Luna 30-V-1683). Acta y cédula no consultadas",
+   "url": "https://viapais.com.ar/catamarca/san-fernando-del-valle-de-catamarca-celebra-sus-339-anos/",
+   "lectura": "indirecta"
+  },
+  "W:esteco": {
+   "cita": "Resultados de búsqueda 2026-10-29: Hispanopedia (Talavera de Esteco; Terremoto de Salta de 1692), Billiken, estudio sobre el mito de Esteco (Redalyc/UNNE). Fundación 1566 o 1567; traslado 1609; sismo 13-IX-1692",
+   "url": "https://es.hispanopedia.com/wiki/Terremoto_de_Salta_de_1692",
+   "lectura": "indirecta"
+  },
+  "W:quilmes-1666": {
+   "cita": "Britannica (Quilmes) y Ente Tucumán Turismo (Ciudad Sagrada de Quilmes), vía búsqueda 2026-10-29: reducción de Santa Cruz de los Quilmes 1666 (gobernador J. Martínez de Salazar); capilla 1667; cifras de traslado muy variables. Boixadós y Paleomo (Anuario IEHS, 1991) nombrado como fuente académica, no leído",
+   "url": "https://www.britannica.com/print/article/487329",
+   "lectura": "indirecta"
+  },
+  "W:montevideo": {
+   "cita": "Anuario del Instituto de Historia Argentina (UNLP) y fuentes uruguayas, vía búsqueda 2026-10-29: fuerte/inicio 1724; ciudad desde 24-XII-1726 (Diario de Zabala); cabildo c. 1729-1730",
+   "url": "https://www.anuarioiha.fahce.unlp.edu.ar/article/download/IHAe051/9101",
+   "lectura": "indirecta"
+  },
+  "georef": {
+   "cita": "Servicio Georef, INDEC, CC BY 4.0, consulta 2026-10-29",
+   "url": "https://apis.datos.gob.ar/georef/api/localidades",
+   "lectura": "directa"
+  },
+  "wikidata": {
+   "cita": "Wikidata Q1335 (Montevideo) P625, CC0, consulta 2026-10-29",
+   "url": "https://www.wikidata.org/wiki/Q1335",
+   "lectura": "directa"
+  }
+ },
+ "inventario": {
+  "asentamientosE18": {
+   "conTrasladoEnTramo": [
+    "santa-fe",
+    "san-miguel-de-tucuman"
+   ],
+   "persistenSinCambio": [
+    "santiago-del-estero",
+    "mendoza",
+    "san-juan",
+    "cordoba",
+    "buenos-aires",
+    "salta",
+    "corrientes",
+    "jujuy",
+    "la-rioja(sin punto)"
+   ],
+   "noPersistenEnTramo": [
+    "sancti-spiritu (1529)",
+    "buenos-aires-1536 (c.1541)",
+    "barco-i/ii/iii (1551-1553)"
+   ],
+   "nota": "La base E18 no contiene ninguna ciudad fundada en 1601-1775 (Catamarca 1683 solo existe como candidato 6C)."
+  },
+  "organizacionesE18": {
+   "conSede": [
+    "6S:E-TUC-COL (solo_con_referencia)",
+    "6S:E-CUYO-COL (solo_con_referencia)",
+    "6S:E-RP1617 (documentada, sede Buenos Aires; vigente desde 1617 hasta 1782: fin de H3)"
+   ],
+   "sinUbicar": [
+    "6S:E-PERU",
+    "6S:E-CHILE",
+    "6S:E-RP-PY (fin 1617)",
+    "6S:E-PY1617 (sede Asunción sin punto)"
+   ],
+   "noEnE18": [
+    "Real Audiencia de Buenos Aires 1661-1672",
+    "Gobierno de Montevideo",
+    "Gobierno de Misiones (6S lo reconoce sin fecha inicial)"
+   ]
+  },
+  "conexionesE18": {
+   "trasladosH2": [
+    "traslado-santa-fe",
+    "traslado-san-miguel"
+   ],
+   "redTucuman": "cinco vínculos de H1 persisten sin cambio",
+   "dependenciaCuyo": "dependencia-cuyo-1776 pertenece a H3"
+  },
+  "eventos144": [
+   "6S:T07 (1617)",
+   "6R:santa-fe-old-to-current (1651-1660)",
+   "6R:ibatín-to-la-toma-1685 (1685)"
+  ],
+  "eventosAfectadosSinFechaEnTramo": [
+   "6C:santa-fe-1573 (history.end=1660)",
+   "6C:tucuman-ibatín-1565 (cobertura sin_respaldo/localizacion_pendiente)"
+  ],
+  "catalogoIndigena": [
+   "lugar-ind-san-ignacio-mini (1601-1800)",
+   "lugar-ind-santa-ana (1601-1800)",
+   "lugar-ind-quilmes-ciudad-antigua (1535-1667, sin punto)"
+  ],
+  "unidadesVR": [
+   "scene:qc-gobernaciones",
+   "scene:qc-santa-fe-traslado",
+   "scene:qc-ibatin-traslado",
+   "event:6S:T07",
+   "event:6R:santa-fe-old-to-current",
+   "event:6R:ibatín-to-la-toma-1685",
+   "point:santa-fe-vieja",
+   "place:lugar-ind-san-ignacio-mini",
+   "place:lugar-ind-santa-ana",
+   "place:lugar-ind-quilmes-ciudad-antigua"
+  ],
+  "hallazgoDeConsistencia": [
+   "6R:santa-fe-old-to-current y 6R:ibatín-to-la-toma-1685 llevan relations[].originContinues=false: significa que el asiento de origen no continúa como tal; NO debe leerse como fin de la ciudad (base E18 ya modela ubicaciones[]).",
+   "6S R02 declara origen_continua=false para E-RP-PY → E-RP1617|E-PY1617; el encargo de E19 exige que una escisión no extinga automáticamente la entidad de origen: ver jurisdicciones/6S:E-RP-PY.origenContinua.",
+   "E-RP1617 nace en 1617 en la base E18 pero 6S distingue acto (16-XII-1617) de instalación efectiva (sin cotejar).",
+   "El rótulo de sede de E-TUC-COL en Santiago sigue 'solo_con_referencia' en E18; esta propuesta lo separa en fases."
+  ]
+ },
+ "persistenciasDesde1600": {
+  "ciudades": [
+   {
+    "id": "santiago-del-estero",
+    "hasta": null,
+    "estado": "continuidad_documentada",
+    "nota": "Sede inicial y 'posible' del Tucumán; ver fasesSede."
+   },
+   {
+    "id": "mendoza",
+    "hasta": null,
+    "dependeDe": "6S:E-CHILE (Cuyo) hasta 1776 (H3)"
+   },
+   {
+    "id": "san-juan",
+    "hasta": null,
+    "dependeDe": "6S:E-CHILE (Cuyo) hasta 1776 (H3)",
+    "nota": "6C refiere un traslado del núcleo por crecida (material escolar, sin fecha verificada): no se incorpora."
+   },
+   {
+    "id": "san-miguel-de-tucuman",
+    "ubicacion": "Ibatín hasta 1685, luego La Toma",
+    "hasta": null
+   },
+   {
+    "id": "cordoba",
+    "hasta": null
+   },
+   {
+    "id": "santa-fe",
+    "ubicacion": "Cayastá hasta 1651-1660, luego sitio actual",
+    "hasta": null
+   },
+   {
+    "id": "buenos-aires",
+    "hasta": null,
+    "nota": "Sede de E-RP1617 desde 1617; sin capitalidad previa."
+   },
+   {
+    "id": "salta",
+    "hasta": null
+   },
+   {
+    "id": "corrientes",
+    "hasta": null
+   },
+   {
+    "id": "jujuy",
+    "hasta": null
+   },
+   {
+    "id": "la-rioja",
+    "hasta": null,
+    "nota": "Sin punto en E18; ver H1 (puntoPropuesto Georef 46014010)."
+   }
+  ],
+  "organizaciones": [
+   {
+    "id": "6S:E-TUC-COL",
+    "desde": 1563,
+    "hasta": 1783,
+    "hastaPropietario": "H3",
+    "nota": "Entidad documentada; sede por fases."
+   },
+   {
+    "id": "6S:E-CUYO-COL",
+    "hasta": 1776,
+    "hastaPropietario": "H3"
+   },
+   {
+    "id": "6S:E-PERU",
+    "hasta": null,
+    "nota": "Continúa; 1776 separa dependencias, no extingue (6S R03)."
+   },
+   {
+    "id": "6S:E-CHILE",
+    "hasta": null
+   },
+   {
+    "id": "AUD-CHARCAS",
+    "nota": "Propuesta de H1; en 1663-1672 deja de abarcar Río de la Plata, Paraguay y Tucumán (Audiencia de Buenos Aires)."
+   },
+   {
+    "id": "6S:E-RP-PY",
+    "hasta": 1617,
+    "nota": "Termina como unidad conjunta el 16-XII-1617."
+   }
+  ],
+  "noPersisten": [
+   "sancti-spiritu",
+   "buenos-aires-1536",
+   "barco-i",
+   "barco-ii",
+   "barco-iii"
+  ],
+  "indigenas": "Tilcara, Quilmes antigua y demás referencias de H1 continúan con su período propio; ningún fin de período implica desaparición de presencia."
+ },
+ "asentamientos": [
+  {
+   "id": "santa-fe",
+   "nombre": "Santa Fe de la Vera Cruz",
+   "continuaDe": "1516-1600#santa-fe",
+   "tipo": "ciudad",
+   "tramoPropietario": "1601-1775 (H2) para el traslado; inicio 1573 es de H1",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1573,
+    "fecha": "1573-11-15",
+    "precision": "dia",
+    "fuente": "6R:R7",
+    "tramoPropietario": "1516-1600 (H1)"
+   },
+   "finEstado": "continuidad_documentada",
+   "fin": null,
+   "finDesconocido": false,
+   "advertenciaCampo": "history.end=1660 de 6C:santa-fe-1573 y relations[].originContinues=false de 6R:santa-fe-old-to-current NO son el fin de la ciudad: son el término de la mudanza del asiento.",
+   "traslados": [
+    {
+     "anio": "1651-1660",
+     "precision": "intervalo",
+     "desde": "Santa Fe la Vieja (Cayastá)",
+     "hacia": "sitio actual",
+     "fuente": "6R:R19",
+     "nota": "Mudanza gradual. En 1660 el Cabildo se estableció en el nuevo sitio mientras permanecían habitantes en el antiguo (R7, R19). Un año final alternativo 1653 aparece en materiales institucionales según 6C (no hay fuente directa en el repo): inicioAlternativo/finTrasladoAlternativo = 1653, sin elevar a hecho."
+    }
+   ],
+   "transicion": {
+    "desde": "1651",
+    "hasta": "1660",
+    "tipo": "coexistencia_de_asientos_documentada",
+    "estadoDentro": "una sola ciudad con dos asientos; no hay fecha de cambio por día; 1660 es el establecimiento del Cabildo, no el abandono total",
+    "despues": "el asiento de Cayastá pasa a antecedente/sitio patrimonial (PA); no se afirma despoblación completa"
+   },
+   "ubicaciones": [
+    {
+     "rotulo": "Santa Fe la Vieja",
+     "desde": 1573,
+     "hasta": 1660,
+     "hastaEstado": "fin_del_traslado_no_de_la_ciudad",
+     "punto": {
+      "lon": -60.1583161,
+      "lat": -31.2131147,
+      "procedencia": "existente:frontend/public/data/narrative/camara.json#santa-fe-vieja",
+      "clase": "emplazamiento_verificado",
+      "advertencia": "Punto representativo del parque arqueológico (OSM, ODbL); escala de sitio, no el punto del acto ni un edificio."
+     },
+     "representacion": [
+      "CI",
+      "PA"
+     ],
+     "roles": {
+      "1573-1650": "asiento único",
+      "1651-1660": "asiento anterior en transición",
+      "desde 1661": "antecedente patrimonial, no ciudad activa"
+     }
+    },
+    {
+     "rotulo": "Santa Fe",
+     "desde": 1651,
+     "hasta": null,
+     "punto": {
+      "lon": -60.7104784410123,
+      "lat": -31.6574749533861,
+      "procedencia": "existente:frontend/public/data/narrative/camara.json#santa-fe",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Centroide Georef de la ciudad actual; no el solar de 1651-1660."
+     },
+     "representacion": [
+      "CI"
+     ],
+     "roles": {
+      "1651-1660": "asiento nuevo en transición",
+      "desde 1661": "ciudad activa"
+     }
+    }
+   ],
+   "representacion": [
+    "CI",
+    "PA",
+    "TR"
+   ],
+   "continuaHoy": true,
+   "dependencia": [
+    {
+     "id": "6S:E-RP-PY",
+     "desde": 1573,
+     "hasta": 1617,
+     "certeza": "baja",
+     "fuente": "H1"
+    },
+    {
+     "id": "6S:E-RP1617",
+     "desde": 1617,
+     "hasta": 1782,
+     "hastaPropietario": "H3",
+     "certeza": "baja",
+     "nota": "6C: «Tenencia de gobierno de Santa Fe, Gobernación del Río de la Plata»; no hay norma citada; hay que confirmar que la cédula de 1617 asigna Santa Fe al gobierno rioplatense (ver casos de fuentes nuevas).",
+     "fuente": "eventos 6C:santa-fe-1573"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6R:R7",
+     "localizador": "p. 1",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6R:R19",
+     "localizador": "p. 113",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "eventos",
+     "localizador": "claves 6C:santa-fe-1573 y 6R:santa-fe-old-to-current",
+     "lectura": "directa"
+    },
+    {
+     "ref": "base-e18",
+     "localizador": "asentamientos[santa-fe]",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Una identidad, dos asientos. No usar la mudanza como 'segunda fundación'. 1651 y 1660 son los extremos del intervalo documentado por la base; el hito de 1660 es institucional (Cabildo). No se inventa itinerario ni día de cambio."
+  },
+  {
+   "id": "san-miguel-de-tucuman",
+   "nombre": "San Miguel de Tucumán",
+   "continuaDe": "1516-1600#san-miguel-de-tucuman",
+   "tipo": "ciudad",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1565,
+    "fecha": "1565-05-31",
+    "precision": "dia",
+    "tipoFecha": "reportada_verificar_registro_primario",
+    "fuente": "6R:R5",
+    "tramoPropietario": "1516-1600 (H1)"
+   },
+   "finEstado": "continuidad_documentada",
+   "fin": null,
+   "finDesconocido": false,
+   "advertenciaCampo": "originContinues=false en 6R:ibatín-to-la-toma-1685 refiere al asiento; la ciudad continúa.",
+   "traslados": [
+    {
+     "anio": 1685,
+     "precision": "anio",
+     "desde": "Ibatín",
+     "hacia": "La Toma",
+     "fuente": "6R:R5",
+     "nota": "No se conoce el día. Un documento del Ente Cultural de Tucumán («La población de La Toma a través de solares fundacionales») apareció en búsqueda con cartas de cabildo de 1685-1695: sugiere que el poblamiento de La Toma fue progresivo; no se pudo leer (404). Se deja como pista, no como dato."
+    }
+   ],
+   "transicion": {
+    "desde": "1685",
+    "hasta": "1685",
+    "tipo": "cambio_de_asiento_con_fecha_anual",
+    "estadoDentro": "año 1685: devolver ambos asientos como transición con mes desconocido; sin coexistencia permanente ni salto de día",
+    "ventanaMasAmplia": "si el integrador adopta la pista 1685-1695, la ventana pasa a intervalo; hoy no está respaldada por lectura directa"
+   },
+   "ubicaciones": [
+    {
+     "rotulo": "San Miguel (Ibatín)",
+     "desde": 1565,
+     "hasta": 1685,
+     "hastaPropietario": "H2",
+     "punto": {
+      "lon": -65.586944444444,
+      "lat": -27.220555555556,
+      "procedencia": "existente:frontend/public/data/localizaciones/catalogo.json#lugar-barco-i.references.ref-ibatin",
+      "clase": "emplazamiento_historico_aproximado",
+      "advertencia": "Punto del Parque Provincial Ibatín (Wikidata Q23843980, contraste OSM a 362 m); no es punto de plaza. En el catálogo figura como referencia_contemporanea. Nunca es el Barco I."
+     },
+     "representacion": [
+      "CI",
+      "PA"
+     ],
+     "roles": {
+      "desde 1686": "antecedente patrimonial, no ciudad activa"
+     }
+    },
+    {
+     "rotulo": "San Miguel de Tucumán (La Toma)",
+     "desde": 1685,
+     "hasta": null,
+     "punto": {
+      "lon": -65.2037797033494,
+      "lat": -26.8303887617109,
+      "procedencia": "existente:frontend/public/data/narrative/camara.json#tucuman",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Centroide Georef actual; no el solar de La Toma."
+     },
+     "representacion": [
+      "CI"
+     ]
+    }
+   ],
+   "representacion": [
+    "CI",
+    "PA",
+    "TR",
+    "RE"
+   ],
+   "continuaHoy": true,
+   "dependencia": [
+    {
+     "id": "6S:E-TUC-COL",
+     "desde": 1565,
+     "hasta": 1783,
+     "hastaPropietario": "H3",
+     "certeza": "media",
+     "fuente": "eventos 6C:tucuman-ibatín-1565 (extra 'Jurisdicción')"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6R:R5",
+     "localizador": "sitio, fecha y traslado",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6R:R6",
+     "localizador": "descripción inicial",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "catalogo",
+     "localizador": "lugar-barco-i#ref-ibatin",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "La cobertura del evento 6C figura sin_respaldo/localizacion_pendiente aunque el catálogo ya trae Ibatín (observación de H1 que se confirma)."
+  },
+  {
+   "id": "catamarca",
+   "nombre": "San Fernando del Valle de Catamarca",
+   "tipo": "ciudad",
+   "estadoRegistro": "propuesto_no_integrado",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1683,
+    "fecha": null,
+    "precision": "anio",
+    "tipoFecha": "acto_fundacional_con_fecha_conmemorativa",
+    "fuente": "6C-cand",
+    "refinamiento": "5 de julio de 1683 (acto del Palo de Justicia según prensa/difusión provincial; acta no consultada). Llegada de Mate de Luna al Valle el 30-V-1683 (misma fuente). No elevar el día a precisión del inicio."
+   },
+   "finEstado": "continuidad_documentada",
+   "fin": null,
+   "finDesconocido": false,
+   "antecedente": {
+    "nombre": "San Juan Bautista de la Ribera de Londres (Londres de Pomán, última ubicación)",
+    "id": null,
+    "relacion": "traslado/refundación desde Londres al Valle por cédula de 1679 (fecha 16-VIII-1679 en una fuente, sin cotejo)",
+    "advertencia": "La cadena Londres (1558; varias ubicaciones) pertenece en parte a H1 y no tiene registro en el repo; su secuencia queda para fuentes nuevas. No se afirma que Catamarca 1683 sea 'la misma ciudad' sino que reubica el cabildo de Londres: decisión del integrador.",
+    "fuente": "W:catamarca"
+   },
+   "poblamientoEfectivo": {
+    "nota": "Una fuente indica que la ciudad no fue poblada efectivamente hasta 1695: distinguir acto de 1683 de ocupación; certeza baja.",
+    "fuente": "W:catamarca"
+   },
+   "traslados": [],
+   "continuaHoy": true,
+   "ubicaciones": [
+    {
+     "rotulo": "Catamarca",
+     "desde": 1683,
+     "hasta": null,
+     "punto": {
+      "lon": -65.7789173519908,
+      "lat": -28.4690132409229,
+      "procedencia": "georef:10049030",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Centroide Georef (categoría 'Componente de localidad compuesta'); no es el solar de 1683 ni el del Palo de Justicia."
+     },
+     "representacion": [
+      "CI"
+     ],
+     "puntoEstado": "puntoPropuesto: a decisión del integrador"
+    }
+   ],
+   "representacion": [
+    "CI",
+    "IN"
+   ],
+   "dependencia": [
+    {
+     "id": "6S:E-TUC-COL",
+     "desde": 1683,
+     "hasta": 1783,
+     "hastaPropietario": "H3",
+     "certeza": "media",
+     "fuente": "6C-cand (jurisdicción: Gobernación del Tucumán)"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6C-cand",
+     "localizador": "catamarca-1683",
+     "lectura": "directa"
+    },
+    {
+     "ref": "W:catamarca",
+     "localizador": "varios resultados",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "georef",
+     "localizador": "localidad 10049030",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "El fundador del candidato 6C («Fernando de Mendoza y Mate de Luna», atribución provisional) es coherente con las fuentes web leídas. 6C advierte que no se consultó monografía ni acta. Aparición documentada en el tramo; no hay entidad previa 'Catamarca' vigente antes de 1683: la provincia actual no se proyecta."
+  },
+  {
+   "id": "esteco",
+   "nombre": "Talavera de Esteco (Nuestra Señora de Talavera de Madrid, Esteco)",
+   "tipo": "ciudad",
+   "estadoRegistro": "propuesto_no_integrado",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1567,
+    "precision": "anio",
+    "tipoFecha": "6C_registra_1567",
+    "fuente": "6C-cand",
+    "tramoPropietario": "1516-1600 (H1)",
+    "inicioAlternativo": {
+     "anio": 1566,
+     "fuente": "W:esteco",
+     "nota": "La mayoría de las fuentes web consultadas da 1566; 6C da 1567. No se resuelve."
+    }
+   },
+   "fasesSucesivas": [
+    {
+     "anio": 1609,
+     "descripcion": "Traslado/refundación con vecinos de la Nueva Madrid bajo el nombre Nuestra Señora de Talavera de Madrid (Billiken, vía búsqueda)",
+     "fuente": "W:esteco",
+     "certeza": "baja"
+    }
+   ],
+   "finEstado": "terminacion_documentada",
+   "fin": {
+    "anio": 1692,
+    "fecha": "1692-09-13",
+    "precision": "dia",
+    "motivo": "destruccion",
+    "fuente": "W:esteco",
+    "nota": "Terremoto del 13-IX-1692 que destruyó la población; el abandono definitivo se vincula a ese sismo (artículo académico citado en resultados). Cifras de víctimas divergen (11-13). El relato del 'castigo divino' es posterior y no debe incorporarse."
+   },
+   "finDesconocido": false,
+   "traslados": [],
+   "continuaHoy": false,
+   "ubicaciones": [],
+   "punto": null,
+   "puntoAdvertencia": "Sin punto: 6C registra 'sitios sucesivos; localización de cada fase pendiente'. No se infiere del ruinas actuales ni de El Quebrachal.",
+   "representacion": [
+    "EF",
+    "TX"
+   ],
+   "dependencia": [
+    {
+     "id": "6S:E-TUC-COL",
+     "desde": 1567,
+     "hasta": 1692,
+     "certeza": "media",
+     "fuente": "6C-cand"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6C-cand",
+     "localizador": "esteco-1567",
+     "lectura": "directa"
+    },
+    {
+     "ref": "W:esteco",
+     "localizador": "Hispanopedia, Billiken, estudio del mito",
+     "lectura": "indirecta"
+    }
+   ],
+   "certeza": "baja",
+   "notas": "Única desaparición de ciudad documentada del tramo. Los sobrevivientes se dispersan (Metán, Rosario de la Frontera según Billiken): no son 'traslado de la ciudad'. Requiere fuente académica (Lorandi, Boixadós, etc.) antes de integrarse."
+  },
+  {
+   "id": "montevideo",
+   "nombre": "San Felipe y Santiago de Montevideo",
+   "tipo": "ciudad",
+   "estadoRegistro": "propuesto_no_integrado",
+   "pertinencia": "contexto_opcional",
+   "pertinenciaMotivo": "Fuera del territorio argentino actual; pertinente al relato rioplatense (sede de gobierno de régimen especial reconocido en 1782 por 6S como E-G-MON, base de operaciones del Río de la Plata y del Atlántico Sur). Decide el integrador.",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1726,
+    "fecha": "1726-12-24",
+    "precision": "dia",
+    "tipoFecha": "diario_de_Zabala_segun_fuentes_secundarias",
+    "fuente": "W:montevideo",
+    "inicioAlternativo": {
+     "anio": 1724,
+     "nota": "1724: fortificación/primer establecimiento (fuerte de San José, enero de 1724) y no la ciudad."
+    }
+   },
+   "finEstado": "continuidad_documentada",
+   "fin": null,
+   "finDesconocido": false,
+   "traslados": [],
+   "continuaHoy": true,
+   "ubicaciones": [
+    {
+     "rotulo": "Montevideo",
+     "desde": 1726,
+     "hasta": null,
+     "punto": {
+      "lon": -56.19131111111111,
+      "lat": -34.90591666666667,
+      "procedencia": "otra:Wikidata Q1335 P625 (CC0), consulta 2026-10-29",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Centroide de la ciudad actual; no el sitio del fuerte ni la traza de 1726."
+     },
+     "puntoEstado": "puntoPropuesto: a decisión del integrador",
+     "representacion": [
+      "CI"
+     ]
+    }
+   ],
+   "representacion": [
+    "CI",
+    "TX"
+   ],
+   "dependencia": [
+    {
+     "id": "6S:E-RP1617",
+     "desde": 1724,
+     "hasta": 1782,
+     "hastaPropietario": "H3",
+     "certeza": "baja",
+     "nota": "Pertenencia nominal a la gobernación rioplatense inferida; no hay norma citada. Cabildo instalado c. 1729-1730. El 'Gobierno de Montevideo' es un régimen especial posterior (6S E-G-MON), sin fecha investigada."
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "W:montevideo",
+     "localizador": "resumen de búsqueda",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "wikidata",
+     "localizador": "P625",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Si se integra, la ficha debe aclarar 'fuera del territorio actual de la Argentina' y no puede usarse para dibujar contornos. No hay evidencia en el repo; es el único elemento que no puede sustentarse con lo integrado."
+  },
+  {
+   "id": "reduccion-quilmes",
+   "nombre": "Reducción de la Santa Cruz de los Quilmes (Buenos Aires)",
+   "tipo": "reduccion",
+   "estadoRegistro": "propuesto_no_integrado",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1666,
+    "precision": "anio",
+    "tipoFecha": "fuente_enciclopedica",
+    "fuente": "W:quilmes-1666",
+    "refinamiento": "Primera capilla en 1667 (turismo de Tucumán). Cifras del traslado (de casi 200 familias a 2.000 personas) son incompatibles entre fuentes: no se incorporan."
+   },
+   "finEstado": "fuera_de_alcance",
+   "fin": null,
+   "finDesconocido": false,
+   "traslados": [],
+   "continuaHoy": false,
+   "ubicaciones": [],
+   "punto": null,
+   "puntoOpcional": {
+    "lon": -58.254346982141,
+    "lat": -34.7200676236621,
+    "procedencia": "georef:0665801006",
+    "clase": "referencia_contemporanea",
+    "advertencia": "Centroide de la localidad actual de Quilmes: no es el sitio de la reducción ni implica continuidad territorial con la comunidad de hoy. Probablemente innecesario: se aconseja TX."
+   },
+   "representacion": [
+    "TX"
+   ],
+   "relacionIndigena": "Deportación de quilmes tras la resistencia del Valle: ver indigenas[0].",
+   "fuentes": [
+    {
+     "ref": "W:quilmes-1666",
+     "localizador": "Britannica; Tucumán Turismo",
+     "lectura": "indirecta"
+    }
+   ],
+   "certeza": "baja",
+   "notas": "Incluir solo si el integrador acepta contar una 'reducción' como nodo; requiere lectura de Boixadós/Paleomo antes de cualquier punto o cifra. No es misión jesuítica."
+  }
+ ],
+ "secuencias": [
+  {
+   "id": "sede-gobernacion-tucuman",
+   "descripcion": "La vigencia de la Gobernación del Tucumán (1563-1783) no coincide con la de sus sedes; las fases de sede constan en jurisdicciones/6S:E-TUC-COL.fasesSede. Continuidad de H1: Santiago 1563 → ?",
+   "referenciaH1": "cambiosVigenciaMotor #3"
+  }
+ ],
+ "jurisdicciones": [
+  {
+   "id": "6S:E-RP-PY",
+   "continuaDe": "1516-1600#6S:E-RP-PY",
+   "nombre": "Gobernación del Río de la Plata y Paraguay (antecedente contextual)",
+   "tipo": "gobernacion",
+   "fin": {
+    "anio": 1617,
+    "fecha": "1617-12-16",
+    "precision": "dia",
+    "acto": "Cédula de Madrid que dispuso dividir el gobierno en dos (transcripción secundaria de Audibert; original no consultado)",
+    "motivo": "division",
+    "sucesores": [
+     "6S:E-RP1617",
+     "6S:E-PY1617"
+    ],
+    "fuente": "6S:S67"
+   },
+   "finEstado": "terminacion_documentada",
+   "origenContinua": {
+    "valor": "decision_integrador",
+    "motivo": "6S R02 fija origen_continua=false, pero el modelo E19 no debe interpretar una escisión como extinción de la entidad de origen. Lectura propuesta: la unidad conjunta Asunción-Buenos Aires termina como tal el 16-XII-1617; la Gobernación del Río de la Plata (E-RP1617) conserva el nombre y las tenencias de Buenos Aires, Santa Fe y Corrientes (con certeza baja). Las ciudades no se extinguen. No se iguala con la concesión de 1534 ni se afirma identidad de territorio."
+   },
+   "transicion": {
+    "desde": "1617-12-16",
+    "hasta": "instalacion_efectiva_desconocida",
+    "estadoDentro": "1617 anual: E-RP-PY vigente hasta 1617-12-15; desde el 16-XII, disposición de dos gobiernos con implantación local por precisar. El año 1618 ya no devuelve a E-RP-PY como entidad vigente (certeza media)."
+   },
+   "sede": [
+    {
+     "nombre": "Asunción",
+     "desde": null,
+     "hasta": 1617,
+     "asentamiento": null
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Entidad contextual sin límites; Guayrá y Misiones con disputas no resueltas.",
+    "advertencia": "Nominal ≠ efectivo. No colorear."
+   },
+   "representacion": [
+    "TX",
+    "SE",
+    "VI"
+   ],
+   "fuentes": [
+    {
+     "ref": "6S:S67",
+     "localizador": "capítulos IX-XV, cédula de 16-XII-1617",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "6S:S18",
+     "localizador": "División de 1617",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "E16-D2",
+     "localizador": "event:6S:T07",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "T07 y R02",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Implantación efectiva: 6S la distingue del acto; sin cotejo."
+  },
+  {
+   "id": "6S:E-RP1617",
+   "nombre": "Gobernación del Río de la Plata",
+   "tipo": "gobernacion",
+   "creacion": {
+    "anio": 1617,
+    "fecha": "1617-12-16",
+    "acto": "Cédula de Madrid de división (transcripción secundaria)",
+    "fuente": "6S:S67"
+   },
+   "implantacion": null,
+   "implantacionNota": "Instalación efectiva de las autoridades por cotejar (6S). No inventar 1618.",
+   "fin": {
+    "anio": 1782,
+    "motivo": "sustitucion",
+    "sucesores": [
+     "6S:E-I-BA"
+    ],
+    "tramoPropietario": "1776-1809 (H3)",
+    "fuente": "6S-csv R05"
+   },
+   "dependeDe": [
+    {
+     "id": "6S:E-RP-PY",
+     "desde": null,
+     "hasta": 1617,
+     "nota": "antecedente"
+    },
+    {
+     "id": "AUD-CHARCAS",
+     "desde": 1617,
+     "hasta": 1661,
+     "hastaEstado": "inicio_audiencia_ba",
+     "fuente": "H1/W:audiencia-ba",
+     "certeza": "media"
+    },
+    {
+     "id": "AUD-BA-1661",
+     "desde": 1663,
+     "hasta": 1672,
+     "certeza": "media",
+     "fuente": "W:audiencia-ba"
+    },
+    {
+     "id": "AUD-CHARCAS",
+     "desde": 1672,
+     "hasta": 1783,
+     "hastaPropietario": "H3",
+     "certeza": "media",
+     "nota": "Hasta la nueva Audiencia de Buenos Aires (1783, H3)"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Buenos Aires",
+     "desde": 1617,
+     "desdeEstado": "sede_indicada_por_6S_sin_fecha_propia",
+     "hasta": 1782,
+     "hastaPropietario": "H3",
+     "asentamiento": "buenos-aires",
+     "estadoVigenciaSede": "cierta_segun_6S",
+     "fuente": "6S-csv entidades-historicas.csv#E-RP1617"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Ciudades comprendidas de pertenencia institucional (no territorio): Buenos Aires (sede), Santa Fe, Corrientes. Montevideo desde 1724 (opcional).",
+    "ciudadesComprendidas": [
+     "buenos-aires",
+     "santa-fe",
+     "corrientes"
+    ],
+    "evidencia": "eventos 6C extra 'Gobernación del Río de la Plata'; 6S",
+    "advertencia": "6C usa el nombre retrospectivo ya en 1573 y 1588; el Cabildo/pertenencia 1617-1775 debe confirmarse con la cédula. Sin polígono."
+   },
+   "vigenciaPropuestaMotor": {
+    "entidad": "disposición 1617-12-16; implantación desconocida; fin 1782 (H3)",
+    "sede": "Buenos Aires (punto camara#buenos-aires, referencia contemporánea)",
+    "cambioRespectoE18": "E18 la muestra desde 1617 (año) con sede en Buenos Aires: se conserva, pero el 1617 anual queda como transición y no se muestra como administración instalada."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "fuentes": [
+    {
+     "ref": "6S:S67",
+     "localizador": "",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "6S:S18",
+     "localizador": "",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "base-e18",
+     "localizador": "organizaciones[6S:E-RP1617]",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-RP1617",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Duración de la organización ≠ duración de la sede. Una sola sede localizada (Buenos Aires); no hay 'gobernadores itinerantes' registrados."
+  },
+  {
+   "id": "6S:E-PY1617",
+   "nombre": "Gobernación del Paraguay",
+   "tipo": "gobernacion",
+   "creacion": {
+    "anio": 1617,
+    "fecha": "1617-12-16",
+    "acto": "Cédula de Madrid de división",
+    "fuente": "6S:S67"
+   },
+   "implantacion": null,
+   "fin": {
+    "anio": 1782,
+    "motivo": "sustitucion",
+    "sucesores": [
+     "6S:E-I-ASU"
+    ],
+    "tramoPropietario": "1776-1809 (H3)",
+    "fuente": "6S-csv R06"
+   },
+   "sede": [
+    {
+     "nombre": "Asunción",
+     "desde": 1617,
+     "hasta": 1782,
+     "hastaPropietario": "H3",
+     "asentamiento": null,
+     "estadoVigenciaSede": "cierta_segun_6S",
+     "punto": "sin punto en E18; centroide Wikidata de Asunción opcional (propuesta H1: Q2933)"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Guayrá y Misiones incluyen disputas y cambios de control no resueltos.",
+    "ciudadesComprendidas": [],
+    "advertencia": "Entidad paraguaya: aparece solo como contraparte de la división, no como territorio argentino."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "fuentes": [
+    {
+     "ref": "6S:S67",
+     "localizador": "",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-PY1617",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": ""
+  },
+  {
+   "id": "6S:E-TUC-COL",
+   "continuaDe": "1516-1600#6S:E-TUC-COL",
+   "nombre": "Gobernación del Tucumán, Juríes y Diaguitas",
+   "tipo": "gobernacion",
+   "reformas": [
+    {
+     "anio": "1661-1672",
+     "descripcion": "Pasa nominalmente a la jurisdicción de la Audiencia de Buenos Aires (orden de 1661, instalación 1663, supresión decretada el 31-XII-1671 y efectiva el 26-X-1672 según fuentes secundarias); luego vuelve a Charcas.",
+     "fuente": "W:audiencia-ba",
+     "certeza": "media"
+    }
+   ],
+   "fin": {
+    "anio": 1783,
+    "tramoPropietario": "1776-1809 (H3)",
+    "nota": "6S: 1783 (Ordenanza de intendencias); una fuente web da 1782-1784."
+   },
+   "fasesSede": [
+    {
+     "nombre": "Santiago del Estero",
+     "desde": 1563,
+     "desdeEstado": "sede_inicial_registrada_sin_fecha_propia",
+     "hasta": "c.1700",
+     "hastaEstado": "hipotesis_secundaria_sin_cotejar",
+     "asentamiento": "santiago-del-estero",
+     "estadoVigenciaSede": "posible",
+     "fuente": "W:wiki-tucuman",
+     "nota": "Wikipedia ES afirma capital de Santiago hasta 1700, cuando el gobernador Juan de Zamudio habría trasladado el gobierno civil a Salta, y añade un aviso de que falta la cronología de traslados. Otro resultado indexado lista a Zamudio como gobernador 1696-1701. Es fuente terciaria: no es un dato verificado."
+    },
+    {
+     "nombre": "Salta",
+     "desde": "c.1700",
+     "desdeEstado": "hipotesis_secundaria_sin_cotejar",
+     "hasta": null,
+     "hastaEstado": "fecha_por_precisar",
+     "asentamiento": "salta",
+     "estadoVigenciaSede": "fecha_por_precisar",
+     "fuente": "W:wiki-tucuman; 6S:S11 ('traslado a Salta por precisar')"
+    },
+    {
+     "nombre": "Córdoba",
+     "estadoVigenciaSede": "no_documentada_como_sede",
+     "nota": "La sede episcopal pasó a Córdoba (1699, una fuente); no es sede de la gobernación según lo leído. No inventar fase."
+    }
+   ],
+   "politicaMotor": "Mostrar la gobernación como entidad documentada 1563-1783 sin aro de sede entre 1563 y 1775 salvo que el integrador adopte las fases como 'posibles' (aro punteado). No extender Santiago ni Salta como sede cierta.",
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "fuentes": [
+    {
+     "ref": "H1",
+     "localizador": "6S:E-TUC-COL",
+     "lectura": "directa"
+    },
+    {
+     "ref": "W:wiki-tucuman",
+     "localizador": "sede y audiencias",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "W:audiencia-ba",
+     "localizador": "jurisdicción 1661-1672",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "6S:S11",
+     "localizador": "",
+     "lectura": "catalogo"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Sin polígono. La dependencia de Charcas no equivale a ocupación efectiva (E16-D2)."
+  },
+  {
+   "id": "6S:E-CUYO-COL",
+   "continuaDe": "1516-1600#6S:E-CUYO-COL",
+   "nombre": "Cuyo bajo jurisdicción de Chile",
+   "tipo": "otro",
+   "fin": {
+    "anio": 1776,
+    "motivo": "transferencia_dependencia",
+    "tramoPropietario": "1776-1809 (H3)",
+    "fuente": "6S-csv R04"
+   },
+   "politicaMotor": "Persiste sin cambios 1601-1775; dependenciaPorCiudad (Mendoza, San Juan, San Luis) continúa. No hay hechos propios de este tramo en el repo.",
+   "sede": [
+    {
+     "nombre": "Mendoza",
+     "estadoVigenciaSede": "posible",
+     "asentamiento": "mendoza"
+    }
+   ],
+   "representacion": [
+    "VI",
+    "TX"
+   ],
+   "fuentes": [
+    {
+     "ref": "H1",
+     "localizador": "6S:E-CUYO-COL",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S:S16",
+     "localizador": "",
+     "lectura": "indirecta"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Sin información de Cuyo 1601-1775 en lo integrado."
+  },
+  {
+   "id": "AUD-BA-1661",
+   "nombre": "Real Audiencia de Buenos Aires (primera, 1661-1672)",
+   "tipo": "otro",
+   "subtipo": "audiencia",
+   "estadoRegistro": "propuesto_no_integrado",
+   "creacion": {
+    "anio": 1661,
+    "fecha": "1661-04-06",
+    "acto": "Real cédula de Felipe IV que ordena crearla",
+    "fuente": "W:audiencia-ba"
+   },
+   "implantacion": {
+    "anio": 1663,
+    "fecha": "1663-08-03",
+    "acto": "Juramento de presidente y oidores (instalación)",
+    "fuente": "W:audiencia-ba"
+   },
+   "fin": {
+    "anio": 1671,
+    "fecha": "1671-12-31",
+    "precision": "dia",
+    "motivo": "supresion",
+    "acto": "Decreto de supresión",
+    "efectiva": {
+     "anio": 1672,
+     "fecha": "1672-10-26",
+     "fuente": "W:audiencia-ba"
+    },
+    "fuente": "W:audiencia-ba",
+    "nota": "El decreto es de 1671; la ejecución, de 1672. Distinguir."
+   },
+   "sede": [
+    {
+     "nombre": "Buenos Aires",
+     "desde": 1663,
+     "hasta": 1672,
+     "asentamiento": "buenos-aires",
+     "estadoVigenciaSede": "cierta_segun_fuente_secundaria"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Jurisdicción nominal sobre Río de la Plata, Paraguay y Tucumán, tomadas de Charcas.",
+    "advertencia": "Sin polígono; ni la Argentina actual ni límites."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "fuentes": [
+    {
+     "ref": "W:audiencia-ba",
+     "localizador": "",
+     "lectura": "indirecta"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Aparición y desaparición documentadas dentro del tramo. Fuente terciaria/indirecta: requiere Rojas (2017) y la cédula de 1661 antes de integrarse. No equivale al Virreinato ni a la Audiencia de 1783 (H3)."
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "traslado-santa-fe",
+   "tipo": "traslado",
+   "desde": "santa-fe#ubicacion0",
+   "hacia": "santa-fe#ubicacion1",
+   "anio": "1651-1660",
+   "trayecto": "ninguno",
+   "descripcion": "TR: dos ubicaciones, una ciudad. Conexión esquemática solo durante la transición; sin ruta ni itinerario.",
+   "visibilidadSugerida": "1651-1660",
+   "fuente": "6R:R19"
+  },
+  {
+   "id": "traslado-san-miguel",
+   "tipo": "traslado",
+   "desde": "san-miguel-de-tucuman#ubicacion0",
+   "hacia": "san-miguel-de-tucuman#ubicacion1",
+   "anio": 1685,
+   "trayecto": "ninguno",
+   "descripcion": "TR: Ibatín → La Toma; sin día ni itinerario. Visible durante 1685 (anual).",
+   "visibilidadSugerida": "1685",
+   "fuente": "6R:R5"
+  },
+  {
+   "id": "division-1617",
+   "tipo": "dependencia",
+   "subtipo": "division",
+   "desde": "6S:E-RP-PY",
+   "hacia": "6S:E-RP1617|6S:E-PY1617",
+   "anio": 1617,
+   "fecha": "1617-12-16",
+   "trayecto": "ninguno",
+   "descripcion": "VI/diagrama no geográfico: una gobernación se divide en dos. Sin polígono. Ver origenContinua.",
+   "fuente": "6S:S67"
+  },
+  {
+   "id": "dep-santa-fe-rp",
+   "tipo": "dependencia",
+   "desde": "santa-fe",
+   "hacia": "6S:E-RP1617",
+   "anio": 1617,
+   "certeza": "baja",
+   "trayecto": "ninguno",
+   "descripcion": "Pertenencia nominal; no se dibuja.",
+   "fuente": "eventos 6C:santa-fe-1573"
+  },
+  {
+   "id": "dep-tucuman-audiencia-ba",
+   "tipo": "dependencia",
+   "desde": "6S:E-TUC-COL",
+   "hacia": "AUD-BA-1661",
+   "anio": "1663-1672",
+   "trayecto": "ninguno",
+   "descripcion": "Cambio temporal de audiencia de la que depende; no altera sede ni vigencia.",
+   "certeza": "media",
+   "fuente": "W:audiencia-ba"
+  },
+  {
+   "id": "dep-londres-catamarca",
+   "tipo": "traslado",
+   "desde": "londres-de-poman (sin registro)",
+   "hacia": "catamarca",
+   "anio": 1683,
+   "trayecto": "ninguno",
+   "descripcion": "Reubicación del cabildo/estandarte desde Londres de Pomán; solo ficha. Requiere fuentes.",
+   "certeza": "baja",
+   "fuente": "W:catamarca"
+  },
+  {
+   "id": "dep-cuyo-chile",
+   "tipo": "dependencia",
+   "desde": "mendoza|san-juan|san-luis",
+   "hacia": "6S:E-CHILE",
+   "anio": "1561-1776",
+   "hastaPropietario": "H3",
+   "trayecto": "ninguno",
+   "descripcion": "Continúa sin modificaciones en 1601-1775.",
+   "fuente": "H1"
+  }
+ ],
+ "indigenas": [
+  {
+   "nombre": "Quilmes y el Valle Calchaquí: deportación y reducción de 1666-1667",
+   "tipo": "referencia_prudente",
+   "periodo": "1666-1667 (según fuentes divulgativas y enciclopédicas)",
+   "descripcion": "Tras la resistencia del Valle, los quilmes fueron trasladados a la reducción de Santa Cruz de los Quilmes cerca de Buenos Aires. El catálogo ya trae el período analítico 1535-1667 de la Antigua Ciudad de Quilmes (sin punto, sensible).",
+   "fuente": "W:quilmes-1666",
+   "advertencia": "El fin de un período analítico no es el fin de la presencia indígena; la comunidad registrada por el INAI en 2024 no acredita continuidad territorial. Sin frontera, sin punto, sin cifras. Lectura académica pendiente (Boixadós y Paleomo 1991).",
+   "ficha": "lugar-ind-quilmes-ciudad-antigua"
+  },
+  {
+   "nombre": "San Ignacio Miní y Nuestra Señora de Santa Ana (misiones guaraníes de Misiones)",
+   "tipo": "referencia_prudente",
+   "periodo": "marco 1601-1800 (siglos de construcción; no fundación ni abandono)",
+   "descripcion": "Sitios patrimoniales ya integrados con punto de referencia UNESCO y activación por período verificado. En el tramo solo es admisible la presencia del sitio con su advertencia.",
+   "fuente": "catalogo:unesco-275",
+   "advertencia": "No hay fundación, traslado ni expulsión fechados en lo integrado. No representan el territorio guaraní ni la jurisdicción misional. Datum no declarado.",
+   "puntos": {
+    "san-ignacio-mini": {
+     "lon": -55.53143333333333,
+     "lat": -27.255705555555554,
+     "procedencia": "existente:catalogo.json#lugar-ind-san-ignacio-mini.references.ref-lugar-ind-san-ignacio-mini"
+    },
+    "santa-ana": {
+     "lon": -55.58063333333334,
+     "lat": -27.39058888888889,
+     "procedencia": "existente:catalogo.json#lugar-ind-santa-ana.references.ref-lugar-ind-santa-ana"
+    }
+   },
+   "representacion": [
+    "PA",
+    "TX"
+   ]
+  },
+  {
+   "nombre": "Presencia indígena durante la colonia y ocupación efectiva del espacio (contexto)",
+   "tipo": "referencia_prudente",
+   "periodo": "1601-1775",
+   "descripcion": "Gran parte del actual territorio (Pampa, Patagonia, Chaco) no está bajo control colonial efectivo. Este tramo no tiene evidencia integrada para representarla; no se propone ni mancha ni borde.",
+   "fuente": "H1/6C:S01",
+   "advertencia": "El prototipo areas-originarias.json no debe participar de ninguna consulta."
+  }
+ ],
+ "cambiosVigenciaMotor": [
+  {
+   "n": 1,
+   "tema": "Coexistencia de asientos",
+   "regla": "Santa Fe 1651-1660: devolver una identidad con dos ubicaciones vigentes (transición). Antes de 1651 solo Cayastá; desde 1661 solo el sitio actual, con Cayastá como antecedente patrimonial. 1660 es un hito de Cabildo, no el fin de la ciudad."
+  },
+  {
+   "n": 2,
+   "tema": "Lectura de history.end / originContinues",
+   "regla": "No tratar history.end=1660 ni originContinues=false (traslados) como fin de la ciudad; en 6C la ciudad continúa. Aplicar el mismo criterio a Ibatín."
+  },
+  {
+   "n": 3,
+   "tema": "Transición anual Ibatín/La Toma",
+   "regla": "Año 1685: ambos asientos como transición con día desconocido; antes Ibatín, después La Toma; la ciudad no se duplica."
+  },
+  {
+   "n": 4,
+   "tema": "Escisión de 1617",
+   "regla": "E-RP-PY vigente hasta 1617-12-15; desde 1617-12-16 disposición de E-RP1617 y E-PY1617, con implantación por precisar. Las ciudades dependientes no se extinguen; no hay polígonos. origenContinua queda a decisión (ver jurisdicciones)."
+  },
+  {
+   "n": 5,
+   "tema": "Sede ≠ entidad (Tucumán)",
+   "regla": "E-TUC-COL existe de forma documentada 1563-1783; su sede es por fases posibles (Santiago hasta c.1700, Salta después), ambas con certeza no cierta. No dibujar un aro permanente."
+  },
+  {
+   "n": 6,
+   "tema": "Cambio de audiencia",
+   "regla": "1663-1672 el Tucumán depende nominalmente de la Audiencia de Buenos Aires; después vuelve a Charcas. Es un cambio de dependencia, no de sede ni extinción."
+  },
+  {
+   "n": 7,
+   "tema": "Aparición en el tramo",
+   "regla": "Catamarca (1683) y la Audiencia de Buenos Aires (1661/1663) aparecen documentadamente; ninguna se muestra antes. La provincia actual no se proyecta antes de 1683."
+  },
+  {
+   "n": 8,
+   "tema": "Desaparición documentada",
+   "regla": "Esteco: activa hasta el 13-IX-1692; no debe permanecer como ciudad activa desde 1693. Sin punto."
+  },
+  {
+   "n": 9,
+   "tema": "Persistencias sin cambio",
+   "regla": "Las ciudades de H1 que cruzan 1600 y Cuyo bajo Chile persisten hasta 1775 sin extinción; ningún cambio de entidad exige reiniciarlas."
+  },
+  {
+   "n": 10,
+   "tema": "Referencias heredadas en 1776",
+   "regla": "Ningún Gaboto (Sancti Spiritu, extinto 1529) ni Santa Fe la Vieja como ciudad activa debe aparecer a partir de 1776 (caso ya señalado por el manual E19-VR); Santa Fe la Vieja puede aparecer solo como PA."
+  },
+  {
+   "n": 11,
+   "tema": "Misiones por período verificado",
+   "regla": "San Ignacio Miní y Santa Ana se activan por su marco 1601-1800 como PA con advertencia; sin fundación/abandono ni área."
+  },
+  {
+   "n": 12,
+   "tema": "Persistencia de la ficha Quilmes",
+   "regla": "El fin del período analítico 1667 no retira el registro indígena; su ficha seguirá consultable como evidencia fechada."
+  }
+ ],
+ "expectativasPrueba": [
+  {
+   "consulta": "1600-12-31 → 1601-01-01 (cruce)",
+   "debe": [
+    "Persisten Santiago, Mendoza, San Juan, Tucumán (Ibatín), Córdoba, Santa Fe (Cayastá), Buenos Aires, Salta, Corrientes, La Rioja y Jujuy",
+    "E-TUC-COL, E-CUYO-COL, E-PERU, E-CHILE y E-RP-PY vigentes"
+   ],
+   "noDebe": [
+    "Sancti Spiritu",
+    "Buenos Aires 1536",
+    "Barco I/II/III",
+    "Catamarca",
+    "E-RP1617 como entidad vigente",
+    "Intendencias"
+   ],
+   "fuente": "H1 + base-e18"
+  },
+  {
+   "consulta": "1617 (año completo)",
+   "debe": [
+    "E-RP-PY hasta 1617-12-15",
+    "desde 16-XII transición hacia E-RP1617 y E-PY1617 (implantación por precisar)",
+    "Buenos Aires, Santa Fe y Corrientes siguen vigentes"
+   ],
+   "noDebe": [
+    "Cualquier ciudad extinguida",
+    "polígonos de las dos gobernaciones",
+    "fecha de instalación inventada"
+   ],
+   "fuente": "6S:S67; 6S R02"
+  },
+  {
+   "consulta": "1618-1650",
+   "debe": [
+    "Santa Fe solo en Cayastá",
+    "E-RP1617 con sede Buenos Aires (sin polígono)",
+    "Tucumán en Ibatín"
+   ],
+   "noDebe": [
+    "E-RP-PY vigente",
+    "Santa Fe en el sitio actual",
+    "Cualquier aro permanente de sede del Tucumán"
+   ],
+   "fuente": "6R:R7; 6S"
+  },
+  {
+   "consulta": "1650-12-31",
+   "debe": [
+    "Santa Fe: solo Santa Fe la Vieja"
+   ],
+   "noDebe": [
+    "Ubicación actual como ciudad activa",
+    "TR visible"
+   ],
+   "fuente": "6R:R7"
+  },
+  {
+   "consulta": "1651",
+   "debe": [
+    "Santa Fe: transición con dos ubicaciones; una sola ciudad"
+   ],
+   "noDebe": [
+    "Dos ciudades",
+    "Cayastá marcado como abandonada"
+   ],
+   "fuente": "base-e18 + 6R:R19"
+  },
+  {
+   "consulta": "1655",
+   "debe": [
+    "Dos asientos coexistentes (transición)"
+   ],
+   "noDebe": [
+    "Fecha de mudanza del día",
+    "itinerario"
+   ],
+   "fuente": "6R:R19"
+  },
+  {
+   "consulta": "1660",
+   "debe": [
+    "Cabildo en el sitio actual; Cayastá aún con habitantes (transición)"
+   ],
+   "noDebe": [
+    "Santa Fe terminada en 1660",
+    "Cayastá vacío"
+   ],
+   "fuente": "6R:R19"
+  },
+  {
+   "consulta": "1661",
+   "debe": [
+    "Santa Fe activa en el sitio actual; Cayastá solo antecedente (PA)"
+   ],
+   "noDebe": [
+    "Cayastá como ciudad activa"
+   ],
+   "fuente": "base-e18 + manual E19-VR"
+  },
+  {
+   "consulta": "1661-04-06 y 1662",
+   "debe": [
+    "Orden de crear la Audiencia de Buenos Aires (ficha); sin instalación"
+   ],
+   "noDebe": [
+    "Audiencia operando en 1662"
+   ],
+   "fuente": "W:audiencia-ba"
+  },
+  {
+   "consulta": "1663-08-03 → 1671",
+   "debe": [
+    "Audiencia de Buenos Aires instalada con sede en Buenos Aires; Tucumán dependiente nominal"
+   ],
+   "noDebe": [
+    "Polígono jurisdiccional",
+    "Audiencia de Charcas rigiendo Tucumán en ese lapso"
+   ],
+   "fuente": "W:audiencia-ba"
+  },
+  {
+   "consulta": "1672-10-26 y después",
+   "debe": [
+    "Audiencia de Buenos Aires terminada; vuelta a Charcas"
+   ],
+   "noDebe": [
+    "Audiencia de Buenos Aires vigente en 1673"
+   ],
+   "fuente": "W:audiencia-ba"
+  },
+  {
+   "consulta": "1666-1667",
+   "debe": [
+    "Reducción de Quilmes (ficha); registro indígena Quilmes antiguo con su período 1535-1667"
+   ],
+   "noDebe": [
+    "Desaparición de la presencia indígena",
+    "punto o frontera"
+   ],
+   "fuente": "W:quilmes-1666 + catalogo"
+  },
+  {
+   "consulta": "1682",
+   "debe": [
+    "Sin Catamarca"
+   ],
+   "noDebe": [
+    "Catamarca como ciudad"
+   ],
+   "fuente": "6C-cand"
+  },
+  {
+   "consulta": "1683",
+   "debe": [
+    "Catamarca (acto de fundación; día 5-VII solo como refinamiento) con punto Georef marcado referencia contemporánea"
+   ],
+   "noDebe": [
+    "Catamarca antes de 1683",
+    "Catamarca como solar histórico"
+   ],
+   "fuente": "6C-cand + W:catamarca"
+  },
+  {
+   "consulta": "1684",
+   "debe": [
+    "Tucumán en Ibatín como único asiento"
+   ],
+   "noDebe": [
+    "La Toma",
+    "Dos ciudades Tucumán"
+   ],
+   "fuente": "6R:R5"
+  },
+  {
+   "consulta": "1685",
+   "debe": [
+    "Tucumán: transición Ibatín/La Toma, día desconocido"
+   ],
+   "noDebe": [
+    "Dos ciudades",
+    "día inventado",
+    "itinerario"
+   ],
+   "fuente": "6R:R5"
+  },
+  {
+   "consulta": "1686",
+   "debe": [
+    "Tucumán activa en La Toma; Ibatín como antecedente patrimonial"
+   ],
+   "noDebe": [
+    "Ibatín como ciudad activa"
+   ],
+   "fuente": "6R:R5 (certeza media: posible proceso gradual)"
+  },
+  {
+   "consulta": "1691 y 1693 (Esteco, si se integra)",
+   "debe": [
+    "1691: Esteco activa",
+    "1693: ausente como ciudad"
+   ],
+   "noDebe": [
+    "Esteco activa en 1693",
+    "Esteco con punto"
+   ],
+   "fuente": "W:esteco"
+  },
+  {
+   "consulta": "1700 (aprox.)",
+   "debe": [
+    "Gobernación del Tucumán vigente; sede en fase 'posible'"
+   ],
+   "noDebe": [
+    "Cambio de sede a Salta con fecha cierta",
+    "Santiago sede cierta 1563-1783"
+   ],
+   "fuente": "W:wiki-tucuman; 6S:S11"
+  },
+  {
+   "consulta": "1724-1726",
+   "debe": [
+    "Montevideo (opcional): 1724 inicio del establecimiento; ciudad desde 1726-12-24"
+   ],
+   "noDebe": [
+    "Montevideo antes de 1724",
+    "Montevideo como territorio argentino"
+   ],
+   "fuente": "W:montevideo"
+  },
+  {
+   "consulta": "1750 (muestra)",
+   "debe": [
+    "E-RP1617, E-PY1617, E-TUC-COL, E-CUYO-COL, E-PERU y E-CHILE vigentes",
+    "Ciudades de H1 persistentes y Catamarca"
+   ],
+   "noDebe": [
+    "Virreinato del Río de la Plata",
+    "intendencias",
+    "provincias actuales como jurisdicciones coloniales"
+   ],
+   "fuente": "6S"
+  },
+  {
+   "consulta": "1767 (muestra)",
+   "debe": [
+    "San Ignacio Miní y Santa Ana como PA (marco 1601-1800), con advertencia"
+   ],
+   "noDebe": [
+    "Expulsión de jesuitas como hecho integrado",
+    "territorio guaraní",
+    "áreas misionales"
+   ],
+   "fuente": "catalogo"
+  },
+  {
+   "consulta": "1775-12-31",
+   "debe": [
+    "E-RP1617 y E-PY1617 aún vigentes",
+    "E-TUC-COL aún vigente",
+    "E-CUYO-COL aún bajo Chile"
+   ],
+   "noDebe": [
+    "E-VRP",
+    "Gobernación de Cuyo autónoma"
+   ],
+   "fuente": "6S T08"
+  },
+  {
+   "consulta": "1776-01-01",
+   "debe": [
+    "Santa Fe en el sitio actual; sin Gaboto ni Santa Fe la Vieja activos"
+   ],
+   "noDebe": [
+    "Sancti Spiritu activo",
+    "Santa Fe la Vieja como ciudad"
+   ],
+   "fuente": "manual E19-VR §1 (captura pública 1776)"
+  }
+ ],
+ "casosQueRequierenFuentesNuevas": [
+  {
+   "tema": "Cédula de 16-XII-1617: texto original, asignación de Santa Fe, Corrientes y Buenos Aires, e instalación de los gobiernos",
+   "falta": "Cotejar el original (AGI) y la instalación efectiva (primer gobernador de cada gobierno); 6S trabaja con transcripción secundaria de Audibert.",
+   "prioridad": "alta"
+  },
+  {
+   "tema": "Cronología de la sede del gobernador del Tucumán",
+   "falta": "Fecha de traslado Santiago del Estero → Salta (c.1700 según una fuente terciaria); si hubo residencia en Córdoba u otras. Fuentes: historiografía del Tucumán colonial (Lorandi, Garavaglia, Zamora) o actas capitulares.",
+   "prioridad": "alta"
+  },
+  {
+   "tema": "Traslado Ibatín → La Toma",
+   "falta": "Fecha de decisión y duración del traslado (1685 vs proceso hasta c.1695 sugerido por un documento del Ente Cultural de Tucumán, no leído).",
+   "prioridad": "media"
+  },
+  {
+   "tema": "Santa Fe: año final del traslado (1653 vs 1660)",
+   "falta": "Fuente primaria o monografía (Gianello; Calvo; Gobierno de Santa Fe) sobre cada etapa; coordenada del cabildo viejo y nuevo.",
+   "prioridad": "media"
+  },
+  {
+   "tema": "Londres → Catamarca",
+   "falta": "Secuencia de ubicaciones de Londres (1558-1683), cédula de 1679 y acta de 1683; relación de continuidad con la ciudad actual y fecha de poblamiento efectivo (1683 vs 1695).",
+   "prioridad": "media"
+  },
+  {
+   "tema": "Esteco: fecha de fundación (1566/1567), traslado 1609, ubicación de cada fase y sismo",
+   "falta": "Lectura académica; no se propone punto.",
+   "prioridad": "media"
+  },
+  {
+   "tema": "Audiencia de Buenos Aires 1661-1672",
+   "falta": "Rojas (2017) y la cédula de 1661; fecha de supresión efectiva.",
+   "prioridad": "media"
+  },
+  {
+   "tema": "Misiones jesuíticas (30 pueblos)",
+   "falta": "Fechas de fundación, traslados (incluido el Guayrá) y expulsión de 1767-1768 de cada reducción en Argentina; régimen del 'Gobierno de Misiones' (6S sin fecha).",
+   "prioridad": "media",
+   "aviso": "Hay conocimiento general sobre el desplazamiento de reducciones en el siglo XVII que no está en el repo y que no se incorpora sin fuente."
+  },
+  {
+   "tema": "Montevideo y Colonia del Sacramento (1680)",
+   "falta": "Si el relato incluye el Plata oriental: lectura de fuentes sobre Colonia (portuguesa, 1680), Montevideo y régimen de gobierno (E-G-MON).",
+   "prioridad": "baja"
+  },
+  {
+   "tema": "Reducción de Quilmes",
+   "falta": "Boixadós y Paleomo; fecha y sitio exacto; no es misión jesuítica.",
+   "prioridad": "baja"
+  },
+  {
+   "tema": "Malvinas 1764-1774",
+   "falta": "Puerto Soledad/Port Louis y Egmont aparecen en el gazetteer pero no hay hechos integrados anteriores a 1775; pertenecen a otro hilo (E16-D4).",
+   "prioridad": "baja"
+  }
+ ],
+ "representacionesSinGeometria": [
+  {
+   "entidad": "Gobernación del Río de la Plata 1617",
+   "codigo": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "detalle": "Aro pequeño en Buenos Aires + diagrama de división en recuadro (no geográfico). Sin mancha para ninguna de las dos gobernaciones."
+  },
+  {
+   "entidad": "Gobernación del Tucumán 1601-1775",
+   "codigo": [
+    "TX",
+    "VI"
+   ],
+   "detalle": "Ficha y vínculos de red de H1; sin aro permanente; aro punteado opcional con leyenda 'sede posible'."
+  },
+  {
+   "entidad": "Santa Fe 1651-1660",
+   "codigo": [
+    "CI",
+    "PA",
+    "TR"
+   ],
+   "detalle": "Dos puntos vinculados por arco fino con leyenda 'conexión esquemática de traslado'."
+  },
+  {
+   "entidad": "Ibatín/La Toma 1685",
+   "codigo": [
+    "CI",
+    "PA",
+    "TR"
+   ],
+   "detalle": "Ídem; precisión anual."
+  },
+  {
+   "entidad": "Audiencia de Buenos Aires",
+   "codigo": [
+    "SE",
+    "TX"
+   ],
+   "detalle": "Sede en Buenos Aires con nombre; sin área."
+  },
+  {
+   "entidad": "Esteco",
+   "codigo": [
+    "EF",
+    "TX"
+   ],
+   "detalle": "Ficha con período; sin punto. El mapa no sustituye a un sitio perdido."
+  },
+  {
+   "entidad": "Catamarca 1683",
+   "codigo": [
+    "CI",
+    "IN"
+   ],
+   "detalle": "Punto Georef como referencia contemporánea y ficha con advertencia."
+  },
+  {
+   "entidad": "Misiones",
+   "codigo": [
+    "PA",
+    "TX"
+   ],
+   "detalle": "Rombo hueco de patrimonio con período 1601-1800; no territorio."
+  },
+  {
+   "entidad": "Quilmes",
+   "codigo": [
+    "TX"
+   ],
+   "detalle": "Ficha; sin punto ni área."
+  },
+  {
+   "entidad": "Montevideo",
+   "codigo": [
+    "CI",
+    "TX"
+   ],
+   "detalle": "Opcional; marco fuera del encuadre argentino."
+  }
+ ],
+ "metadatosCompletables": [
+  {
+   "campo": "santa-fe.fin del traslado",
+   "valor": "1660 (Cabildo en el sitio nuevo, R19); 1653 como alternativa anotada"
+  },
+  {
+   "campo": "san-miguel.traslado",
+   "valor": "1685, precisión anual"
+  },
+  {
+   "campo": "E-RP1617.creacion",
+   "valor": "1617-12-16 (cédula; transcripción secundaria)"
+  },
+  {
+   "campo": "E-TUC-COL.sede",
+   "valor": "fases posibles; fecha de traslado a Salta por precisar"
+  },
+  {
+   "campo": "E-CUYO-COL.fin",
+   "valor": "1776 (H3)"
+  },
+  {
+   "campo": "catamarca.inicio",
+   "valor": "1683 (anio); día 5-VII como refinamiento"
+  },
+  {
+   "campo": "esteco.fin",
+   "valor": "1692-09-13 (dia), destrucción"
+  },
+  {
+   "campo": "Audiencia BA",
+   "valor": "1661-04-06 orden; 1663-08-03 instalación; 1671-12-31 decreto; 1672-10-26 ejecución"
+  }
+ ],
+ "vacios": [
+  {
+   "periodo": "1601-1616",
+   "que": "Hechos propios",
+   "porque": "No hay fundaciones, traslados ni normas integradas; solo persistencias y E-RP-PY."
+  },
+  {
+   "periodo": "1618-1650",
+   "que": "Instalación de gobernaciones y sedes",
+   "porque": "Sin hitos documentados en lo integrado; el motor debe explicar ausencias con 'persistencia de entidades vigentes'."
+  },
+  {
+   "periodo": "1672-1682",
+   "que": "Hechos propios",
+   "porque": "Ninguno integrado salvo fin de la Audiencia de Buenos Aires (propuesta)."
+  },
+  {
+   "periodo": "1686-1775",
+   "que": "Hechos urbanos o jurisdiccionales",
+   "porque": "Solo persistencias; lo no integrado (Esteco 1692, Montevideo 1724-1726, Misiones) depende de fuentes nuevas."
+  },
+  {
+   "periodo": "1601-1775",
+   "que": "Pueblos indígenas fuera del control colonial",
+   "porque": "Sin evidencia integrada; no se dibujan fronteras."
+  }
+ ],
+ "resumenCifras": {
+  "asentamientos": {
+   "total": 6,
+   "conTrasladoEnE18": 2,
+   "propuestosNoIntegrados": 4
+  },
+  "jurisdicciones": {
+   "total": 6,
+   "ya6S": 5,
+   "propuestasNuevas": 1
+  },
+  "conexiones": 7,
+  "indigenas": 3,
+  "expectativasPrueba": 24,
+  "cambiosVigenciaMotor": 12,
+  "casosFuentesNuevas": 11
+ }
+}

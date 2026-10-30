@@ -182,6 +182,13 @@ if (files.includes('data/localizaciones/catalogo.json')) {
     if (pk.publicable === false && /(?:^|[^a-z])R2-[A-Z0-9]+-[A-Z0-9-]+/.test(JSON.stringify({ ...pl, indigenous: { ...pl.indigenous, r2Findings: undefined, reviewNotes: undefined, provenance: undefined, blockers: undefined } }))) bad(`localizaciones: ${pl.id} cita un hallazgo interno fuera de los campos de revisión`);
   }
 }
+// E19-F5 · la capa territorial histórica de la vista de revisión se declara como tal (nunca una proyección pública) y no trae polígonos ni itinerarios.
+if (files.includes('data/territorios/historicos.json')) {
+  const t = JSON.parse(readFileSync(join(DIST, 'data/territorios/historicos.json'), 'utf8'));
+  if (t.role !== 'historical_territories_layers') bad('territorios: rol inesperado');
+  if (t.publicable !== false || t.publicationApproved !== false || t.proyeccionPublica) bad('territorios: la vista de revisión declara la capa como publicable/aprobada o como proyección pública');
+  if (/"(Polygon|MultiPolygon|LineString|coordinates|ruta|route|rutas|trayecto)"\s*:/.test(JSON.stringify(t))) bad('territorios: trae polígonos o itinerarios');
+}
 // Los datos publicados no declaran nada «validado».
 for (const f of ['data/layers.json', 'data/periods.json']) {
   const arr = JSON.parse(readFileSync(join(DIST, f), 'utf8'));

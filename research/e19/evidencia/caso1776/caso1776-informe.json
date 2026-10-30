@@ -1,0 +1,125 @@
+[
+  {
+    "caso": "A-sin-componente",
+    "built": true,
+    "territorios": false,
+    "manifestTerritorios": null,
+    "s05": {
+      "escena": "s05",
+      "hcities": [],
+      "settlements": [],
+      "rotulos": [],
+      "orgs": []
+    },
+    "s02": {
+      "escena": "s02",
+      "hcities": [],
+      "settlements": [
+        "gaboto"
+      ],
+      "rotulos": [],
+      "orgs": []
+    },
+    "s05trasS02": {
+      "escena": "s05",
+      "hcities": [],
+      "settlements": [],
+      "rotulos": [],
+      "orgs": []
+    },
+    "activosIndebidos1776": [],
+    "erroresDePagina": [],
+    "solicitudesTerritoriales": [],
+    "solicitudes404": []
+  },
+  {
+    "caso": "B-con-componente-datos-reales",
+    "built": true,
+    "territorios": true,
+    "manifestTerritorios": "territorios/historicos.json",
+    "s05": {
+      "escena": "s05",
+      "hcities": [],
+      "settlements": [],
+      "rotulos": [],
+      "orgs": [
+        "6S:E-CUYO-COL"
+      ]
+    },
+    "s02": {
+      "escena": "s02",
+      "hcities": [
+        "sancti-spiritu:0:vigente"
+      ],
+      "settlements": [
+        "gaboto"
+      ],
+      "rotulos": [],
+      "orgs": []
+    },
+    "s05trasS02": {
+      "escena": "s05",
+      "hcities": [],
+      "settlements": [],
+      "rotulos": [],
+      "orgs": [
+        "6S:E-CUYO-COL"
+      ]
+    },
+    "activosIndebidos1776": [],
+    "erroresDePagina": [],
+    "solicitudesTerritoriales": [
+      "/data/territorios/historicos.json"
+    ],
+    "solicitudes404": []
+  },
+  {
+    "caso": "C-con-componente-santa-fe-forma-E18",
+    "built": true,
+    "territorios": true,
+    "manifestTerritorios": "territorios/historicos.json",
+    "s05": {
+      "escena": "s05",
+      "hcities": [
+        "santa-fe:1:vigente"
+      ],
+      "settlements": [],
+      "rotulos": [
+        "Santa Fe"
+      ],
+      "orgs": [
+        "6S:E-CUYO-COL"
+      ]
+    },
+    "s02": {
+      "escena": "s02",
+      "hcities": [
+        "sancti-spiritu:0:vigente"
+      ],
+      "settlements": [
+        "gaboto"
+      ],
+      "rotulos": [],
+      "orgs": []
+    },
+    "s05trasS02": {
+      "escena": "s05",
+      "hcities": [
+        "santa-fe:1:vigente"
+      ],
+      "settlements": [],
+      "rotulos": [
+        "Santa Fe"
+      ],
+      "orgs": [
+        "6S:E-CUYO-COL"
+      ]
+    },
+    "activosIndebidos1776": [],
+    "erroresDePagina": [],
+    "solicitudesTerritoriales": [
+      "/data/territorios/historicos.json"
+    ],
+    "solicitudes404": []
+  }
+]

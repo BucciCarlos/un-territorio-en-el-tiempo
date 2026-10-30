@@ -1,0 +1,3650 @@
+{
+ "tramo": "1776-1809",
+ "agente": "H3",
+ "version": "1.0",
+ "generado": "2026-10-29",
+ "estadoContrato": "CONTRATO-E19.md no existía al cerrar esta propuesta; se usó FORMATO.md provisional con las extensiones de 1516-1600.json §10 (mismos enums inicioEstado/finEstado). 1601-1775.json no existía: la continuidad con H2 se declara con tramoPropietario/hastaPropietario.",
+ "alcance": "Propuesta de datos de vigencia temporal y espacial para 1776-01-01 a 1809-12-31. No implementa, no aprueba, no edita otros archivos. Parte de lo integrado (base E18, eventos.json, camara.json, 6S, 6C, 6D, 6E, 5D editorial, 7T-B2, E16). Investigación puntual (2026-10-29): (a) pasajes de la Ordenanza de Intendentes y de las Modificaciones de 1783 (Wikisource, arts. I, II, III, IV, VII, VIII, XVII, XXV; lectura parcial, cotejo con facsímil pendiente); (b) Georef para Orán, Carmen de Patagones y Viedma; (c) Wikidata (CC0) para sedes fuera del país actual; (d) búsqueda web para la fundación del Fuerte del Carmen y para pistas sobre la sede del gobernador del Tucumán. Ninguna jurisdicción de este tramo tiene polígono ni área: todas son entidades sin perímetro, representables como sede, relación de dependencia, región descrita en texto o ficha.",
+ "extensionesAlFormato": {
+  "usaLasDe1516-1600": "inicioEstado/finEstado, inicioAlternativo, refinamiento, ubicaciones[], representacion[], puntoPropuesto, expectativasPrueba[], cambiosVigenciaMotor[], fuentesCatalogo, tramoPropietario/hastaPropietario, trayecto:'ninguno'.",
+  "persistencias[]": "Estado de las identidades ya integradas (o propuestas por H1/H2) durante 1776-1809: qué ubicación es la aplicable, qué ubicaciones NO lo son, y qué rol de sede/dependencia tienen. Evita redefinir registros ajenos.",
+  "jurisdicciones[].fases[]": "Fases jurídicas/efectivas separadas: acto, plano o proyecto, implantación, reforma, supresión; cada una con estado (documentada|plan|no_verificada) y fecha con precisión.",
+  "jurisdicciones[].estadoIntermedio": "Intervalo con estatus jurídico ambiguo (p. ej. Gobernación del Tucumán entre la Ordenanza de 1782 y las Modificaciones de 1783).",
+  "jurisdicciones[].ciudadesComprendidas[]": "Con id, desde/hasta, fuente y certeza por ciudad; la relación es de dependencia administrativa, no de perímetro.",
+  "jurisdicciones[].sede[].estadoVigenciaSede": "documentada | proyectada | posible | desconocida (extiende el 'posible' de H1).",
+  "puntoReferencia{}": "Punto no aplicado por defecto con clase referencia_contemporanea y procedencia Georef/Wikidata (decisión del integrador).",
+  "matrizAnual[]": "34 años 1776-1809: marco, transiciones y representación dominante.",
+  "capturaSintetica1776": "Diagnóstico de datos para el caso Gaboto/Santa Fe la Vieja de la captura E18-S.",
+  "finEstado nuevo valor de uso": "'terminacion_juridica_documentada' (acto normativo) con 'finEfectivoEstado' separado cuando la implantación efectiva no está verificada."
+ },
+ "fuentesCatalogo": {
+  "base-e18": {
+   "cita": "frontend/content/territorios-historicos.base.json (E18); copia generada en frontend/public/data/territorios/historicos.json",
+   "lectura": "directa"
+  },
+  "eventos": {
+   "cita": "frontend/public/data/narrative/eventos.json (6C:virreinato-1776, 6C:intendencias-1782-1784, 5D:ordenanza-intendentes-1782, 6S:T10, 6D invasiones 1806/1807, 6E:h1767/h1774/h1811)",
+   "lectura": "directa"
+  },
+  "camara": {
+   "cita": "frontend/public/data/narrative/camara.json (points y scenes s05/s06)",
+   "lectura": "directa"
+  },
+  "story": {
+   "cita": "frontend/public/data/narrative/story.json (s05, qc-intendencias, qc-reforma-intendencias, s06)",
+   "lectura": "directa"
+  },
+  "6S-csv": {
+   "cita": "research/ampliacion-concurso/6S-jurisdicciones-historicas/*.csv (entidades-historicas, cronologia-jurisdicciones T08-T11, transformaciones-territoriales R03-R10, matriz-temporal-capas M05-M07, candidatos-geometria G04/G05/G09-G11)",
+   "lectura": "directa"
+  },
+  "6C-eventos": {
+   "cita": "research/ampliacion-concurso/6C-origenes-colonias/eventos.candidatos.json e INFORME-6C.md",
+   "lectura": "directa"
+  },
+  "6D-eventos": {
+   "cita": "research/ampliacion-concurso/6D-conflictos-territorio/eventos.candidatos.json (6d-invasiones-britanicas-1806, 6d-defensa-buenos-aires-1807)",
+   "lectura": "directa"
+  },
+  "5D-review": {
+   "cita": "research/contenido-editorial/events.review.json, id ordenanza-intendentes-1782 (acto 1782-01-28 verificada; modificación 1783-08-05 verificada; vigencia e implementación no verificadas)",
+   "lectura": "directa"
+  },
+  "7T-B2": {
+   "cita": "research/fase-7t-b2/INFORME-7T-B2.md (capa IGN/ANIDA 18 'Virreinato 1782', 13 polígonos, 5 usados; privada, validity null, licencia pendiente)",
+   "lectura": "directa"
+  },
+  "E16-D2": {
+   "cita": "research/e16/E16-D2-fundaciones-actores-autonomias.md",
+   "lectura": "directa"
+  },
+  "H1": {
+   "cita": "research/e19/propuestas/1516-1600.json (ids y hallazgos de consistencia)",
+   "lectura": "directa"
+  },
+  "6S:S19": {
+   "cita": "PARES, autoridad Pedro de Ceballos: nombramiento de virrey 01-08-1776",
+   "lectura": "parcial",
+   "url": "https://pares.cultura.gob.es/ParesBusquedas20/catalogo/autoridad/151629",
+   "nota": "6S: 'pagina_leida'"
+  },
+  "6S:S20": {
+   "cita": "Ordenanza de Intendentes del Río de la Plata (1782) y Modificaciones del 5-VIII-1783, transcripción Wikisource",
+   "lectura": "parcial",
+   "url": "https://es.wikisource.org/wiki/Ordenanza_de_Intendentes_del_R%C3%ADo_de_la_Plata",
+   "nota": "Pasajes consultados por H3 el 2026-10-29 a través de WebFetch (arts. I, II, III, IV, VII, VIII, XVII, XXV); no cotejados con el facsímil. El texto presenta una inconsistencia interna de fechas (Real Orden de 20 vs 29 de julio de 1782)."
+  },
+  "6S:S21": {
+   "cita": "Real ordenanza, impresión Madrid 1783 (Internet Archive, metadatos/OCR)",
+   "lectura": "catalogo",
+   "url": "https://archive.org/metadata/realordenanzapar00rode"
+  },
+  "6S:S06": {
+   "cita": "AGN, 'Esquema del virreinato después de la separación de Puno, 1796' (autor y fecha de producción desconocidos)",
+   "lectura": "catalogo",
+   "url": "https://www.argentina.gob.ar/sites/default/files/3._el_virreinato_del_rio_de_la_plata.pdf",
+   "nota": "Fecha representada, no fecha de producción; sin habilitar derivados"
+  },
+  "6C:rc-virreinato-1776": {
+   "cita": "Real Cédula 1-VIII-1776, transcripción (cita en 6C)",
+   "lectura": "indirecta"
+  },
+  "6C:comadran-ruiz": {
+   "cita": "Comadrán Ruiz, apartado IV, pp. 159-163 (cita en 6C; mención aislada del 1-IX-1776)",
+   "lectura": "indirecta"
+  },
+  "6E:AR-HIST": {
+   "cita": "Fuente de 6E para h1767/h1774/h1811 (Malvinas)",
+   "lectura": "catalogo"
+  },
+  "georef": {
+   "cita": "Georef (INDEC/argentina.gob.ar), CC BY 4.0, consultado 2026-10-29",
+   "lectura": "directa",
+   "url": "https://apis.datos.gob.ar/georef/api/localidades"
+  },
+  "wikidata": {
+   "cita": "Wikidata, coordenadas P625, CC0, consultado 2026-10-29 (consulta SPARQL)",
+   "lectura": "directa",
+   "url": "https://query.wikidata.org/"
+  },
+  "web-carmen-1779": {
+   "cita": "Fuerte Nuestra Señora del Carmen, 22-IV-1779 (Francisco de Viedma): resultados de búsqueda web 2026-10-29; no se abrieron los textos completos",
+   "lectura": "indirecta",
+   "url": "https://digibug.ugr.es/bitstream/handle/10481/84028/El%20giennense%20Antonio%20de%20Viedma%2c%20colonizador%20y%20cronista%20de%20la%20costa%20patag%c3%b3nica.pdf?sequence=1",
+   "nota": "También https://portal.amelica.org/ameli/journal/422/4225185004/ y https://www.rionegro.com.ar/?p=31076"
+  },
+  "web-tucuman-gobernador": {
+   "cita": "Pista, no hecho: estudio sobre el Teniente de Rey de Tucumán 1741-1775 que describe al gobernador residiendo en Salta (resultado de búsqueda, no abierto)",
+   "lectura": "indirecta",
+   "url": "https://biblioteca.ararteko.eus/Record/dialnet-ar-18-ART0000930921/Details"
+  }
+ },
+ "inventario": {
+  "asentamientosE18": {
+   "total": 16,
+   "iniciadosEnTramo": 0,
+   "persistentes": [
+    "santiago-del-estero",
+    "mendoza",
+    "san-juan",
+    "san-miguel-de-tucuman",
+    "cordoba",
+    "santa-fe",
+    "buenos-aires",
+    "salta",
+    "corrientes",
+    "jujuy",
+    "la-rioja (sin punto)"
+   ],
+   "inactivosEnTramo": [
+    "sancti-spiritu (hasta 1529)",
+    "buenos-aires-1536 (abandono c. 1541)",
+    "barco-i/ii/iii (1551/1552/1553)"
+   ],
+   "ubicacionesInactivasEnTramo": [
+    "santa-fe: Santa Fe la Vieja (hasta 1660)",
+    "san-miguel-de-tucuman: Ibatín (hasta 1685)"
+   ]
+  },
+  "organizacionesE18": {
+   "vigentesOReferencia": [
+    "6S:E-VRP (solo_con_referencia)",
+    "6S:E-RP1617 (documentada, 1617-1782)",
+    "6S:E-TUC-COL (solo_con_referencia, 1563-1783)",
+    "6S:E-CUYO-COL (solo_con_referencia, fin 1776)",
+    "6S:E-I-BA, E-I-CBA, E-I-SALTA (documentadas)",
+    "6S:E-PLAN-MZA, E-PLAN-TUC (planes, documentadas)"
+   ],
+   "sinUbicar": [
+    "6S:E-PERU",
+    "6S:E-I-ASU",
+    "6S:E-I-POT",
+    "6S:E-I-PAZ",
+    "6S:E-I-CHA",
+    "6S:E-I-COCHA",
+    "6S:E-PLAN-SCZ",
+    "6S:E-PY1617",
+    "6S:E-G-MON",
+    "6S:E-G-MIS",
+    "6S:E-G-MOX",
+    "6S:E-G-CHI"
+   ],
+   "ausenteDeBaseE18": [
+    "6S:E-PUNO (intendencia_contextual, 1796)"
+   ]
+  },
+  "conexionesE18": {
+   "dependencia-cuyo-1776": "E-CUYO-COL -> E-VRP (dibujable como relación institucional, no itinerario)",
+   "otras": "ninguna conexión E18 propia del tramo (las de separación empiezan en 1813)"
+  },
+  "eventosEnTramo": [
+   "6C:virreinato-1776 (history 1776-08-01..1777-10-27)",
+   "6C:intendencias-1782-1784 (1782-01-28..1784)",
+   "5D:ordenanza-intendentes-1782",
+   "6S:T10 (1783-08-05)",
+   "6D:6d-invasiones-britanicas-1806",
+   "6D:6d-defensa-buenos-aires-1807",
+   "6E:h1767 (administración española en Puerto Soledad; hasta h1811)",
+   "6C:orán-1794 (candidato; no está en eventos.json)"
+  ],
+  "escenas": [
+   "s05 (1776-1784)",
+   "qc-intendencias (1782)",
+   "qc-reforma-intendencias (1783-1784)",
+   "s06 (1806-1810, el tramo termina en 1809)"
+  ],
+  "geometria": "Ninguna geometría integrada. Documento privado: capa IGN/ANIDA 18 'Virreinato 1782' (cinco intendencias: Buenos Aires, Potosí, Charcas, Paraguay, La Paz), validity null, licencia pendiente, solo consulta explícita. Cruz Cano 1775 y Arrowsmith 1806 (G09-G11) no georreferenciados; esquema AGN 1796 (G04) no es mapa de época."
+ },
+ "asentamientos": [
+  {
+   "id": "san-ramon-de-la-nueva-oran",
+   "estadoIntegracion": "propuesto_no_integrado",
+   "nombre": "San Ramón de la Nueva Orán",
+   "nombresPosteriores": [],
+   "tipo": "ciudad",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1794,
+    "fecha": null,
+    "precision": "anio",
+    "refinamiento": {
+     "fecha": "1794-08-31",
+     "precision": "dia",
+     "estado": "reportada_sin_cotejo",
+     "nota": "6C: «día reportado; verificación de fuente pendiente»; la fuente consultada por 6C solo menciona Orán en catálogo/resumen. No elevar a precisión de día."
+    },
+    "fuente": "6C:orán-1794"
+   },
+   "fin": null,
+   "finEstado": "desconocido",
+   "finNota": "La existencia de una localidad homónima hoy está comprobada (Georef), pero la continuidad intermedia y la identidad de sitio no fueron relevadas. Un null aquí no equivale a 'hasta hoy'.",
+   "finDesconocido": false,
+   "traslados": [],
+   "continuaHoy": true,
+   "continuaHoyNota": "Existencia actual de la localidad (Georef); identidad de sitio no verificada.",
+   "ubicaciones": [
+    {
+     "rotulo": "Orán",
+     "desde": 1794,
+     "hasta": null,
+     "punto": {
+      "lon": -64.3229270120273,
+      "lat": -23.1360887190851,
+      "procedencia": "georef:66126070",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Centroide Georef de la localidad actual (categoría 'Localidad simple', Orán, Salta; CC BY 4.0; consultado 2026-10-29). No es el sitio fundacional de 1794 (6C: punto pendiente)."
+     },
+     "representacion": [
+      "CI"
+     ]
+    }
+   ],
+   "representacion": [
+    "CI"
+   ],
+   "dependencia": [
+    {
+     "id": "6S:E-I-SALTA",
+     "desde": 1794,
+     "hasta": null,
+     "hastaPropietario": "H4 (la intendencia termina en 1814-10-08)",
+     "fuente": "6C:orán-1794 (campo jurisdiction: Intendencia de Salta del Tucumán)",
+     "certeza": "media"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6C-eventos",
+     "localizador": "orán-1794",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S:S20",
+     "localizador": "Modificaciones 1783, art. IV (Salta, capital de Jujuy, San Miguel, Santiago del Estero y Catamarca)",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "georef",
+     "localizador": "id 66126070",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "baja",
+   "notas": "Fundación del período de intendencias. Falta acta o fuente específica; fundador (Ramón García de León y Pizarro) es atribución de 6C sin cotejo. No hay unidad editorial propia: sumarla exige decidir si entra sin ella (E19-P: enumerar cada unidad nueva)."
+  },
+  {
+   "id": "fuerte-del-carmen",
+   "estadoIntegracion": "propuesto_no_integrado",
+   "nombre": "Fuerte y población de Nuestra Señora del Carmen (Río Negro)",
+   "nombresPosteriores": [
+    {
+     "desde": null,
+     "nombre": "Carmen de Patagones",
+     "fuente": "pendiente",
+     "nota": "Fecha del cambio de nombre y relación exacta con la margen sur (Viedma) y la norte (Patagones) no relevadas."
+    }
+   ],
+   "tipo": "fuerte",
+   "inicioEstado": "inicio_documentado",
+   "inicio": {
+    "anio": 1779,
+    "fecha": "1779-04-22",
+    "precision": "dia",
+    "tipoFecha": "reportada_por_fuentes_secundarias",
+    "nota": "Varias fuentes secundarias (resultados de búsqueda, textos completos no abiertos por H3) coinciden en 22-IV-1779, con entrada al río Negro el 18-IV; Francisco de Viedma informa al virrey el nombre el 4-VI-1779. Una fuente indica que se asentó en la margen SUR del Negro, hoy lado de Viedma.",
+    "fuente": "web-carmen-1779"
+   },
+   "fin": null,
+   "finEstado": "continuidad_documentada",
+   "finNota": "Continúa como Carmen de Patagones/Viedma; el paso de fuerte a poblaciones gemelas y la orilla son relevamiento pendiente.",
+   "finDesconocido": false,
+   "traslados": [],
+   "continuaHoy": true,
+   "ubicaciones": [
+    {
+     "rotulo": "Fuerte del Carmen (Río Negro inferior)",
+     "desde": 1779,
+     "hasta": null,
+     "punto": null,
+     "puntoAlternativos": [
+      {
+       "lon": -62.983602185804,
+       "lat": -40.8025151532734,
+       "procedencia": "georef:06602030",
+       "clase": "referencia_contemporanea",
+       "advertencia": "Centroide Georef de Carmen de Patagones (margen norte, Buenos Aires). Si el fuerte de 1779 estuvo en la margen sur no es el sitio."
+      },
+      {
+       "lon": -62.9949287297467,
+       "lat": -40.8083677299022,
+       "procedencia": "georef:62007090",
+       "clase": "referencia_contemporanea",
+       "advertencia": "Centroide Georef de Viedma (margen sur, Río Negro). Orienta; no es el solar del fuerte."
+      }
+     ],
+     "representacion": [
+      "TX",
+      "RG"
+     ]
+    }
+   ],
+   "representacion": [
+    "TX",
+    "RG"
+   ],
+   "regionDescrita": "Desembocadura/curso inferior del río Negro (Patagonia norte). Sin perímetro.",
+   "dependencia": [
+    {
+     "id": "6S:E-VRP",
+     "desde": 1779,
+     "hasta": null,
+     "fuente": "inferida: iniciativa del virrey (informe de Viedma al virrey); intendencia o gobierno intermedio no relevado",
+     "certeza": "baja"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "web-carmen-1779",
+     "localizador": "22-IV-1779; 4-VI-1779",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "georef",
+     "localizador": "ids 06602030 y 62007090",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "baja",
+   "notas": "No está en el repositorio. Se propone como 'caso a decidir': sin fuente primaria ni punto verificado debe entrar, como máximo, como RG/TX con rótulo regional (no con pin). Las ciudades del lado norte (Patagones) y sur (Viedma) no deben duplicarse como dos fundaciones sin fuente."
+  }
+ ],
+ "persistencias": [
+  {
+   "id": "buenos-aires",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1580)",
+   "ubicacionAplicable": "única (centroide Georef, referencia_contemporanea)",
+   "ubicacionesNoAplicables": [
+    "buenos-aires-1536 (sin continuidad con la ciudad de 1580)"
+   ],
+   "roles": [
+    {
+     "rol": "sede",
+     "entidad": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "hastaEstado": "desconocido (1810, H4, no la quita automáticamente)",
+     "estadoVigenciaSede": "documentada",
+     "fuente": "6C-eventos virreinato-1776 ('cabecera porteña'; 6S sede Buenos Aires)"
+    },
+    {
+     "rol": "sede",
+     "entidad": "6S:E-RP1617",
+     "desde": 1617,
+     "hasta": 1782,
+     "hastaEstado": "terminacion_juridica_documentada",
+     "fuente": "6S entidades-historicas"
+    },
+    {
+     "rol": "sede",
+     "entidad": "6S:E-I-BA",
+     "desde": "1782-01-28",
+     "desdeNota": "Art. I de la Ordenanza: la Intendencia General de Ejército y Provincia 'ya se halla establecida en la Capital de Buenos Ayres'; creación anterior, no verificada",
+     "hasta": null,
+     "fuente": "6S:S20; 5D-review"
+    }
+   ],
+   "cambiosEnTramo": [
+    "1776-08-01 pasa a capital virreinal",
+    "1782: el gobierno de Buenos Aires se reorganiza como intendencia"
+   ],
+   "nota": "Tres organizaciones comparten el mismo ancla (Virreinato, Gobernación RP, Intendencia): componer símbolos alrededor de un único anclaje (manual E19-VR §3, regla 5). El Virreinato no 'mueve' la ciudad: la ciudad sigue siendo la misma identidad. En 1806-1807 Buenos Aires es el lugar del acontecimiento (AC contextual) sin cambiar su vigencia."
+  },
+  {
+   "id": "cordoba",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1573)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-TUC-COL",
+     "desde": 1573,
+     "hasta": "1783-08-05",
+     "hastaEstado": "terminacion_juridica_documentada",
+     "fuente": "H1; 6C"
+    },
+    {
+     "rol": "sede",
+     "entidad": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "implantacion": "desde 1784 (6C, a nivel general; por intendencia no verificada)",
+     "hasta": null,
+     "hastaPropietario": "H4 (1820)",
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "6S:S20 Modificaciones art. IV: 'quedar por residencia y Capital del nuebo Gobierno la ciudad de Cordova del Tucuman'"
+    }
+   ],
+   "cambiosEnTramo": [
+    "1783-08-05: pasa a ser capital de la Intendencia de Córdoba del Tucumán"
+   ],
+   "nota": "Córdoba NO fue sede de intendencia en el plan de 1782: aparece solo con las Modificaciones de 1783. En 1806 el virrey Sobremonte 'se retiró hacia Córdoba' (6D); no hay norma de traslado de la sede virreinal: no mover el rótulo del Virreinato."
+  },
+  {
+   "id": "salta",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1582; posible 1580)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "sede",
+     "entidad": "6S:E-TUC-COL",
+     "desde": null,
+     "desdeEstado": "desconocido (H2)",
+     "hasta": "1783-08-05",
+     "hastaEstado": "desconocido",
+     "estadoVigenciaSede": "desconocida_en_1776_1783",
+     "fuente": "6S 'Santiago del Estero; traslado a Salta por precisar'; pista web-tucuman-gobernador (indirecta, 1741-1775)"
+    },
+    {
+     "rol": "sede",
+     "entidad": "6S:E-I-SALTA",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "hastaPropietario": "H4",
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "6S:S20 art. IV: 'situarse la residencia del otro Gobierno ... en la Ciudad de Salta'"
+    }
+   ],
+   "cambiosEnTramo": [
+    "1783-08-05: capital de la Intendencia de Salta del Tucumán"
+   ],
+   "nota": "La sede del gobernador del Tucumán antes de 1783 no está documentada en lo integrado (no asumir Santiago ni Salta; ver casoFuentesNuevas)."
+  },
+  {
+   "id": "santiago-del-estero",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1553)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "sede_inicial_posible",
+     "entidad": "6S:E-TUC-COL",
+     "desde": 1563,
+     "hasta": null,
+     "hastaEstado": "desconocido",
+     "estadoVigenciaSede": "desconocida_en_1776_1783",
+     "fuente": "H1; base-e18 (vigencia solo_con_referencia)"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-SALTA",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV"
+    }
+   ],
+   "nota": "No extender el rótulo 'sede del Tucumán' en Santiago por todo 1776-1783 (E18 ya lo restringe a escenas que nombran la gobernación)."
+  },
+  {
+   "id": "san-miguel-de-tucuman",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1565) / H2 (traslado 1685)",
+   "ubicacionAplicable": "ubicación índice 1 (ciudad actual, desde 1685); punto camara#tucuman",
+   "ubicacionesNoAplicables": [
+    "ubicación índice 0: San Miguel (Ibatín), hasta 1685"
+   ],
+   "roles": [
+    {
+     "rol": "sede_proyectada",
+     "entidad": "6S:E-PLAN-TUC",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "hastaEstado": "terminacion_juridica_documentada",
+     "estadoVigenciaSede": "proyectada",
+     "fuente": "6S:S20 Ordenanza art. I ('otra en la Ciudad de San Miguel de Tucumán, debiendo ser su distrito todo el Obispado de este nombre')"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-SALTA",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 Modificaciones art. IV (la intendencia 'mandada erigir en la Ciudad de San Miguel se establesca en la de Salta')"
+    }
+   ],
+   "nota": "En 1776 NO debe mostrarse Ibatín como asiento activo (el traslado a La Toma es de 1685, H2). La Intendencia de San Miguel solo existió como plan entre 1782-01-28 y 1783-08-05."
+  },
+  {
+   "id": "jujuy",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1593)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-TUC-COL",
+     "desde": 1593,
+     "hasta": "1783-08-05"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-SALTA",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV"
+    }
+   ]
+  },
+  {
+   "id": "mendoza",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1561)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "sede_posible",
+     "entidad": "6S:E-CUYO-COL",
+     "desde": null,
+     "hasta": "1776-08-01",
+     "hastaEstado": "terminacion_documentada",
+     "estadoVigenciaSede": "posible",
+     "fuente": "base-e18; 6S (sede Mendoza, sin norma de creación del corregimiento)"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "nivelIntermedio": "desconocido hasta 1782-01-28",
+     "fuente": "6C-eventos virreinato-1776 ('territorios de Mendoza y San Juan segregados de la jurisdicción de Chile')"
+    },
+    {
+     "rol": "sede_proyectada",
+     "entidad": "6S:E-PLAN-MZA",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "estadoVigenciaSede": "proyectada",
+     "fuente": "6S:S20 art. I ('otra en la Ciudad de Mendoza que hade comprender todo el territorio de su Correjimiento, en que se incluye la Provincia de Cuyo')"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "hastaPropietario": "H4 (Cuyo separado de Córdoba)",
+     "fuente": "6S:S20 art. IV"
+    }
+   ],
+   "nota": "Mendoza fue sede de un plan, no de una intendencia instalada: en 1783 'la Intendencia a que se señalo por Capital la Ciudad de Mendoza se situe en la de Cordova'."
+  },
+  {
+   "id": "san-juan",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1562)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-CUYO-COL",
+     "desde": 1562,
+     "hasta": "1776-08-01",
+     "fuente": "H1"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "nivelIntermedio": "desconocido hasta 1782",
+     "fuente": "6C-eventos virreinato-1776"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-PLAN-MZA",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "certeza": "media",
+     "fuente": "6S:S20 art. I (Cuyo dentro del plan de Mendoza)"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "fuente": "6S:S20 art. IV ('San Juan del Pico')"
+    }
+   ]
+  },
+  {
+   "id": "san-luis",
+   "estadoIntegracion": "propuesto_no_integrado (H1)",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (c. 1594, aprox)",
+   "ubicacionAplicable": "única; punto Georef 74056150 propuesto por H1",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-CUYO-COL",
+     "desde": 1594,
+     "hasta": "1776-08-01",
+     "fuente": "6C-eventos san-luis-1594 (jurisdicción: Corregimiento de Cuyo, dependiente de Chile; después Intendencia de Córdoba del Tucumán)"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "certeza": "baja",
+     "nota": "6C nombra solo Mendoza y San Juan como segregadas de Chile en 1776; San Luis es parte de Cuyo según 6C-eventos pero su pase en 1776 no está citado."
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "fuente": "6S:S20 art. IV ('San Luis de Loyola')"
+    }
+   ],
+   "nota": "Sin San Luis (ni Catamarca) el reparto de ciudades entre Córdoba y Salta en 1783 queda incompleto en el mapa; decisión del integrador."
+  },
+  {
+   "id": "la-rioja",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1591)",
+   "ubicacionAplicable": "sin punto en E18; puntoPropuesto Georef 46014010 en H1",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-TUC-COL",
+     "desde": 1591,
+     "hasta": "1783-08-05"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "hasta": 1820,
+     "hastaPropietario": "H4",
+     "fuente": "6S:S20 art. IV ('Rioja')"
+    }
+   ],
+   "nota": "La Rioja pasó a la Intendencia de CÓRDOBA (no a Salta) en 1783."
+  },
+  {
+   "id": "santa-fe",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1573) / H2 (traslado 1651-1660)",
+   "ubicacionAplicable": "ubicación índice 1 'Santa Fe' (desde 1651; punto camara#santa-fe, referencia contemporánea)",
+   "ubicacionesNoAplicables": [
+    "ubicación índice 0 'Santa Fe la Vieja' (hasta 1660; Cayastá)"
+   ],
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-RP1617",
+     "desde": 1617,
+     "hasta": 1782,
+     "certeza": "baja",
+     "fuente": "6C usa la denominación retrospectiva; H1"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-BA",
+     "desde": 1782,
+     "hasta": 1815,
+     "hastaPropietario": "H4 (autonomía de Santa Fe)",
+     "certeza": "media",
+     "fuente": "6S entidades-historicas E-SF anterior=E-I-BA; transformaciones R14"
+    }
+   ],
+   "nota": "Santa Fe la Vieja NO es activa en 1776: el traslado terminó en 1660 y el asiento de Cayastá quedó como sitio histórico (parque arqueológico). Es el caso de la captura sintética."
+  },
+  {
+   "id": "corrientes",
+   "estado1776": "activo",
+   "propietarioRegistro": "H1 (1588)",
+   "ubicacionAplicable": "única (Georef)",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-RP1617",
+     "desde": 1617,
+     "hasta": 1782,
+     "certeza": "baja"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-BA",
+     "desde": 1782,
+     "hasta": "1814-09-10",
+     "hastaPropietario": "H4",
+     "certeza": "media",
+     "fuente": "6S E-CORR anterior=E-I-BA; transformaciones R12"
+    }
+   ]
+  },
+  {
+   "id": "catamarca",
+   "estadoIntegracion": "no_integrado (6C:catamarca-1683; propietario H2)",
+   "estado1776": "activo",
+   "propietarioRegistro": "H2 (1683)",
+   "ubicacionAplicable": "sin punto en el repo",
+   "roles": [
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-TUC-COL",
+     "desde": 1683,
+     "hasta": "1783-08-05",
+     "fuente": "6C-eventos catamarca-1683"
+    },
+    {
+     "rol": "dependencia",
+     "entidad": "6S:E-I-SALTA",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV; 6C-eventos"
+    }
+   ],
+   "nota": "Citada por la norma de 1783 y por 6C; no está en la base E18. Si el integrador la acepta se necesitaría un punto Georef (no consultado por H3: fuera del tramo)."
+  },
+  {
+   "id": "puerto-soledad",
+   "estadoIntegracion": "no_en_base_e18 (6E, referencia contextual; punto camara#puerto-soledad de gazetteer GN-FK)",
+   "estado1776": "activo",
+   "propietarioRegistro": "H2 (1767) / H4 (1811)",
+   "ubicacionAplicable": "camara#puerto-soledad (topónimo actual, referencia contemporánea)",
+   "roles": [
+    {
+     "rol": "administracion_espanola",
+     "desde": 1767,
+     "hasta": 1811,
+     "hastaEstado": "terminacion_documentada (retirada de la guarnición, 6E:h1811)",
+     "fuente": "6E:h1767, 6E:h1811 (reserva: no acredita control material uniforme de todas las islas ni aceptación británica; no inferir territorio sin dueño ni desaparición de habitantes)"
+    }
+   ],
+   "nota": "Egmont (británico) se retiró en 1774 (6E:h1774, H2): en 1776 no es activo. Malvinas completo pertenece a H6; aquí solo persistencia del asentamiento español."
+  }
+ ],
+ "jurisdicciones": [
+  {
+   "id": "6S:E-VRP",
+   "nombre": "Virreinato del Río de la Plata",
+   "tipo": "virreinato",
+   "creacion": {
+    "anio": 1776,
+    "fecha": "1776-08-01",
+    "precision": "dia",
+    "acto": "Real Cédula de creación provisional (Carlos III); Pedro de Cevallos primer virrey, gobernador y capitán general al mando de la expedición al Atlántico sur",
+    "fuente": "6C:rc-virreinato-1776; 6S:S19 (nombramiento 01-08-1776)"
+   },
+   "creacionAlternativa": {
+    "fecha": "1776-09-01",
+    "estado": "mención_aislada_descartada",
+    "fuente": "6C:comadran-ruiz p. 160",
+    "nota": "6C: la documentación real y archivística acredita el 1-VIII-1776."
+   },
+   "fases": [
+    {
+     "fase": "creacion_provisional",
+     "fecha": "1776-08-01",
+     "precision": "dia",
+     "estado": "documentada",
+     "fuente": "6C:rc-virreinato-1776; 6S:S19"
+    },
+    {
+     "fase": "confirmacion_permanente",
+     "fecha": "1777-10-27",
+     "precision": "dia",
+     "estado": "documentada",
+     "acto": "Real Cédula que lo confirma con carácter permanente al nombrar virrey a Juan José de Vértiz",
+     "fuente": "6C-eventos virreinato-1776 (history.end = 1777-10-27)"
+    },
+    {
+     "fase": "implantacion_efectiva",
+     "fecha": null,
+     "estado": "no_verificada",
+     "nota": "No consta en lo integrado cuándo asumió Cevallos en Buenos Aires ni cuándo funcionó la cabecera. No inventar fecha."
+    },
+    {
+     "fase": "organizacion_en_intendencias",
+     "fecha": "1782-01-28",
+     "estado": "documentada",
+     "fuente": "5D-review; 6S:S20"
+    }
+   ],
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "reformas": [
+    {
+     "anio": 1782,
+     "fecha": "1782-01-28",
+     "descripcion": "Ordenanza de Intendentes: plan de ocho intendencias 'por ahora' en el distrito del virreinato; las antiguas provincias pasan a llamarse partidos.",
+     "fuente": "5D-review; 6S:S20 art. I"
+    },
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Real Cédula de modificaciones (17 declaraciones): Cochabamba en lugar de Santa Cruz; división del Gobierno de Tucumán en Córdoba y Salta; subsisten los gobiernos de Montevideo, de los treinta pueblos guaraníes, de Mojos y de Chiquitos.",
+     "fuente": "6S:S20 arts. II-IV; 5D-review"
+    },
+    {
+     "anio": 1796,
+     "fecha": null,
+     "descripcion": "Separación de Puno del virreinato representada en un esquema AGN: relación exacta y norma pendientes.",
+     "fuente": "6S:S06; 6S-csv T11/R10",
+     "certeza": "baja"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "6S no registra fecha de extinción: la Revolución de mayo de 1810 (H4) no extingue a la vez todas las dependencias. Dentro de 1776-1809 el virreinato vigente está documentado sin fin; 1810 es de H4.",
+   "advertenciaCampo": "eventos.json 6C:virreinato-1776 history.end = 1777-10-27 es la CONFIRMACIÓN permanente, no el fin del virreinato. Un motor que lea history.end lo extinguiría en 1777.",
+   "dependeDe": [
+    {
+     "id": "Corona (Carlos III)",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "fuente": "6S-csv entidades-historicas"
+    }
+   ],
+   "sucedeA": [
+    {
+     "id": "6S:E-PERU",
+     "relacion": "transferencia_parcial_dependencias",
+     "fecha": "1776-08-01",
+     "origenContinua": true,
+     "fuente": "6S-csv R03"
+    },
+    {
+     "id": "6S:E-CUYO-COL",
+     "relacion": "transferencia_dependencia",
+     "fecha": "1776-08-01",
+     "origenContinua": false,
+     "fuente": "6S-csv R04"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Buenos Aires",
+     "desde": "1776-08-01",
+     "hasta": null,
+     "hastaEstado": "desconocido",
+     "asentamiento": "buenos-aires",
+     "estadoVigenciaSede": "documentada",
+     "fuente": "6C-eventos virreinato-1776 ('cabecera porteña'); 6S-csv sede Buenos Aires"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Texto documental (6C): articuló bajo cabecera porteña las provincias del Río de la Plata, Paraguay, Tucumán, Potosí y Santa Cruz de la Sierra y el distrito de la Audiencia de Charcas, junto con los territorios de Mendoza y San Juan segregados de Chile. Las fronteras con posesiones portuguesas y los espacios indígenas del Chaco, la Pampa y la Patagonia permanecieron disputados o fuera del control efectivo (6C).",
+    "ciudadesComprendidas": [
+     "buenos-aires",
+     "mendoza",
+     "san-juan"
+    ],
+    "evidencia": "6C-eventos virreinato-1776 (summary, reservas)",
+    "advertencia": "No dibujar polígono virreinal. No llamarlo Argentina. Jurisdicción nominal, no control efectivo. El documento privado IGN de 1782 no es un perímetro del virreinato."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Vigente (jurídicamente) desde 1776-08-01 sin fin en el tramo; fases separadas: provisional (1776), permanente (1777-10-27), organización en intendencias (1782-1784). Dibujar solo la sede (Buenos Aires) con rótulo 'sede virreinal (jurisdicción nominal)' y dependencias por demanda. Cambiar E18 vigencia 'solo_con_referencia' -> 'documentada' desde 1776-08-01 con fin 'desconocido' hasta 1810 (no 'hasta hoy').",
+   "fuentes": [
+    {
+     "ref": "6C:rc-virreinato-1776",
+     "localizador": "disposición de 1 de agosto de 1776",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "6S:S19",
+     "localizador": "nombramiento virrey 01-08-1776",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6C:comadran-ruiz",
+     "localizador": "apartado IV, pp. 159-163",
+     "lectura": "indirecta"
+    },
+    {
+     "ref": "eventos",
+     "localizador": "6C:virreinato-1776",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "alta_en_la_creacion_media_en_la_implantacion",
+   "notas": "Distinguir 1776 (provisional) y 1777 (permanente). Una consulta de 1776 posterior al 1-VIII ve el virreinato provisional; una de 1777 contiene la transición a permanente (octubre)."
+  },
+  {
+   "id": "6S:E-PERU",
+   "nombre": "Virreinato del Perú",
+   "tipo": "virreinato",
+   "tramoPropietario": "H1 (creación 1542-11-20)",
+   "creacion": {
+    "anio": 1542,
+    "fecha": "1542-11-20",
+    "fuente": "6S T04"
+   },
+   "reformas": [
+    {
+     "anio": 1776,
+     "fecha": "1776-08-01",
+     "descripcion": "Pierde dependencias en favor del VRP; continúa existiendo.",
+     "fuente": "6S R03 (origen_continua = true)"
+    },
+    {
+     "anio": 1796,
+     "fecha": null,
+     "descripcion": "Recibe/recupera Puno (relación exacta pendiente).",
+     "fuente": "6S R10",
+     "certeza": "baja"
+    }
+   ],
+   "finEstado": "fuera_de_alcance",
+   "fin": null,
+   "finMotivo": "No se extingue en el tramo.",
+   "sede": [
+    {
+     "nombre": "Lima",
+     "desde": 1542,
+     "hasta": null,
+     "estadoVigenciaSede": "documentada",
+     "asentamiento": null,
+     "fuente": "6S-csv",
+     "puntoReferencia": "ver H1 (Wikidata, referencia_contemporanea)"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Sin extensión integrada.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S-csv E-PERU",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "certeza": "media",
+   "notas": "No usar 'transferencia' como extinción. El origen continúa."
+  },
+  {
+   "id": "6S:E-CUYO-COL",
+   "nombre": "Cuyo bajo jurisdicción de Chile (corregimiento contextual)",
+   "tipo": "otro",
+   "subtipo": "corregimiento_contextual",
+   "tramoPropietario": "H1 (inicio no documentado)",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "creacionNota": "6S: no se cerró norma de creación ni fecha de instalación del corregimiento; no usar 1561/1562 como creación automática.",
+   "fases": [
+    {
+     "fase": "cese_de_la_etapa_bajo_Chile",
+     "fecha": "1776-08-01",
+     "precision": "dia",
+     "estado": "documentada",
+     "nota": "6S R04: 'Cesa aquí la etapa bajo Chile, no la región ni una entidad física.'",
+     "fuente": "6S-csv T08/R04"
+    }
+   ],
+   "finEstado": "terminacion_documentada",
+   "fin": {
+    "anio": 1776,
+    "fecha": "1776-08-01",
+    "precision": "dia",
+    "motivo": "transferencia_dependencia",
+    "sucesores": [
+     "6S:E-VRP"
+    ],
+    "fuente": "6S-csv T08/R04; eventos 6C:virreinato-1776"
+   },
+   "finEfectivoEstado": "no_verificado",
+   "dependeDe": [
+    {
+     "id": "6S:E-CHILE",
+     "desde": null,
+     "hasta": "1776-08-01",
+     "fuente": "6S-csv"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Mendoza",
+     "desde": null,
+     "hasta": "1776-08-01",
+     "asentamiento": "mendoza",
+     "estadoVigenciaSede": "posible",
+     "fuente": "6S-csv"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Ciudades de Cuyo: Mendoza y San Juan (6C las nombra como segregadas en 1776); San Luis forma parte de Cuyo según 6C-eventos san-luis-1594 pero su pase en 1776 no está citado.",
+    "ciudadesComprendidas": [
+     "mendoza",
+     "san-juan",
+     "san-luis"
+    ],
+    "evidencia": "6C-eventos; 6S-csv",
+    "advertencia": "No usar como polígono de la provincia actual de Cuyo/Mendoza."
+   },
+   "representacion": [
+    "SE",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Vigente (referencia) hasta 1776-07-31; transición el 1776-08-01. Consulta anual 1776 = transición intra-anual (devolver ambos estados). Después de esa fecha la entidad no está vigente, pero las ciudades de Cuyo SÍ: su dependencia pasa al VRP con nivel intermedio desconocido hasta 1782. El fin NO extingue Cuyo, Mendoza ni San Juan.",
+   "dependenciaPosterior": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": "1782-01-28",
+     "nivelIntermedio": "desconocido",
+     "certeza": "media",
+     "fuente": "6C-eventos virreinato-1776; 6S R04"
+    },
+    {
+     "id": "6S:E-PLAN-MZA",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "certeza": "media",
+     "fuente": "6S:S20 art. I (Cuyo comprendida en el plan de Mendoza)"
+    },
+    {
+     "id": "6S:E-I-CBA",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "hastaPropietario": "H4",
+     "certeza": "alta_por_norma",
+     "fuente": "6S:S20 art. IV"
+    }
+   ],
+   "fuentes": [
+    {
+     "ref": "6S-csv",
+     "localizador": "T08, R04, entidades-historicas E-CUYO-COL",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6C-eventos",
+     "localizador": "virreinato-1776; san-luis-1594",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S:S20",
+     "localizador": "Modificaciones, art. IV",
+     "lectura": "parcial"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Falta la norma de creación del corregimiento. La ficha 6C de intendencias comprime el paso de Cuyo (Chile -> VRP en 1776 -> plan de Mendoza en 1782 -> Córdoba en 1783); la revisión REV-s05 de camara.json lo marca: no presentar el paso desde Chile como efecto exclusivo de 1782."
+  },
+  {
+   "id": "6S:E-TUC-COL",
+   "nombre": "Gobernación del Tucumán, Juríes y Diaguitas",
+   "tipo": "gobernacion",
+   "tramoPropietario": "H1 (1563-08-29); su sede, H2",
+   "creacion": {
+    "anio": 1563,
+    "fecha": "1563-08-29",
+    "fuente": "H1; 6S T06"
+   },
+   "fases": [
+    {
+     "fase": "persistencia_1776_1782",
+     "desde": "1776-01-01",
+     "hasta": "1782-01-28",
+     "estado": "documentada",
+     "nota": "Dependiente del VRP desde 1776-08-01 (6C: el virreinato articuló las provincias del Tucumán); antes, de Charcas/Perú.",
+     "fuente": "6C-eventos; 6S-csv"
+    },
+    {
+     "fase": "plan_de_sustitucion",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "estado": "plan",
+     "nota": "La Ordenanza suprime en general los gobiernos políticos y corregimientos al instalarse las intendencias (excepto Montevideo y los treinta pueblos, art. VII) y prevé la intendencia de San Miguel de Tucumán (distrito: el obispado de Tucumán). Instalación efectiva no verificada.",
+     "fuente": "6S:S20 arts. I, VII"
+    },
+    {
+     "fase": "division",
+     "fecha": "1783-08-05",
+     "precision": "dia",
+     "estado": "documentada",
+     "acto": "Modificaciones, art. IV: el Gobierno de Tucumán se divide en Córdoba del Tucumán (con Mendoza, San Juan, San Luis y La Rioja) y Salta (capital de Jujuy, San Miguel, Santiago del Estero y Catamarca)",
+     "fuente": "6S:S20 art. IV"
+    }
+   ],
+   "estadoIntermedio": {
+    "desde": "1782-01-28",
+    "hasta": "1783-08-05",
+    "estado": "posible",
+    "motivo": "plan_normativo_sin_instalacion_verificada; la Real Cédula de 1783 recuerda órdenes de 1782 para que los jefes ejercieran sus intendencias (5D: implementación 'parcial, no verificada')"
+   },
+   "finEstado": "terminacion_juridica_documentada",
+   "fin": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "motivo": "sustitucion_por_division",
+    "sucesores": [
+     "6S:E-I-CBA",
+     "6S:E-I-SALTA"
+    ],
+    "fuente": "6S-csv T10/R07 (fecha_transformacion_o_fin = 1783); 6S:S20 art. IV"
+   },
+   "finEfectivoEstado": "no_verificado",
+   "finEfectivoNota": "6C: implantación desde 1784. Para 1784 el motor debe tratar la gobernación como ya extinguida de iure y a las intendencias como 'implantación en curso'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": "1783-08-05",
+     "certeza": "media",
+     "fuente": "6C-eventos virreinato-1776 (articuló las provincias del Tucumán)"
+    },
+    {
+     "id": "AUD-CHARCAS",
+     "desde": 1563,
+     "hasta": null,
+     "hastaEstado": "desconocido",
+     "fuente": "6S-csv ('Dependencia de Audiencia de Charcas'); H1"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Santiago del Estero",
+     "desde": 1563,
+     "desdeEstado": "sede_inicial_sin_fecha_propia",
+     "hasta": null,
+     "hastaEstado": "desconocido",
+     "asentamiento": "santiago-del-estero",
+     "estadoVigenciaSede": "posible",
+     "fuente": "H1; 6S 'Santiago del Estero; traslado a Salta por precisar'"
+    },
+    {
+     "nombre": "Salta",
+     "desde": null,
+     "desdeEstado": "fecha_por_precisar_H2",
+     "hasta": "1783-08-05",
+     "hastaEstado": "desconocido",
+     "asentamiento": "salta",
+     "estadoVigenciaSede": "desconocida_en_1776_1783",
+     "fuente": "6S-csv; pista web-tucuman-gobernador (1741-1775, indirecta)"
+    }
+   ],
+   "sedeNota": "No documentada en lo integrado la sede del gobernador en 1776-1783: no dibujar sede en Santiago ni Salta para ese intervalo; mantener 'solo con referencia'. Hasta 1783-08-05 la gobernación se ancla a texto.",
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Jurisdicciones urbanas sin deslinde continuo verificado (6S). Ciudades que dependían: Santiago del Estero, San Miguel de Tucumán, Córdoba, Salta, Jujuy, La Rioja, Catamarca, y Cuyo no (Cuyo era de Chile hasta 1776).",
+    "ciudadesComprendidas": [
+     "santiago-del-estero",
+     "san-miguel-de-tucuman",
+     "cordoba",
+     "salta",
+     "jujuy",
+     "la-rioja",
+     "catamarca"
+    ],
+    "evidencia": "6S-csv E-TUC-COL; 6S:S20",
+    "advertencia": "Dependencia de Charcas no equivale a ocupación efectiva de todos los valles. Mostrar como lista de ciudades, nunca como mancha."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Entidad vigente con certeza hasta 1782-01-27; 'posible' 1782-01-28..1783-08-04; terminada de iure desde 1783-08-05. Consulta anual 1782 y 1783 = tramos con transición; 1784+ = ausente con motivo 'sustituida por E-I-CBA/E-I-SALTA'. La sede no se hereda de la vigencia de la entidad.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "arts. I, VII, IV de las Modificaciones",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "T06, T10, R07",
+     "lectura": "directa"
+    },
+    {
+     "ref": "5D-review",
+     "localizador": "fechas.modificacion",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "alta_en_el_fin_juridico_baja_en_la_sede",
+   "notas": "La fecha 1783 de 6S es la de la norma; la instalación efectiva (6C: 'desde 1784') no se cierra. Felipe II corresponde a la gobernación antecedente de 1563, no al acto de 1783 (E16-D2)."
+  },
+  {
+   "id": "6S:E-RP1617",
+   "nombre": "Gobernación del Río de la Plata",
+   "tipo": "gobernacion",
+   "tramoPropietario": "H2 (1617)",
+   "creacion": {
+    "anio": 1617,
+    "fuente": "6S T07"
+   },
+   "finEstado": "terminacion_juridica_documentada",
+   "fin": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia_del_acto_con_instalacion_incierta",
+    "motivo": "transformacion_en_intendencia",
+    "sucesores": [
+     "6S:E-I-BA"
+    ],
+    "fuente": "6S-csv R05 (reorganizacion_plan, origen_continua = false)"
+   },
+   "finEfectivoEstado": "no_verificado",
+   "finNota": "6S: 'transformación en intendencia no instantánea'. El art. I de la Ordenanza dice que la Intendencia General de Ejército y Provincia 'ya se halla establecida' en Buenos Aires: el gobierno rioplatense ya estaba en transformación antes de enero de 1782.",
+   "coexistenciaConVRP": "Entre 1776-08-01 y 1782 el virrey de Cevallos es también gobernador (6C: 'virrey, gobernador y capitán general'): la gobernación coexiste con el virreinato en la misma sede. No tratarla como extinguida en 1776.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": 1782,
+     "certeza": "media",
+     "fuente": "6C-eventos"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Buenos Aires",
+     "desde": 1617,
+     "hasta": 1782,
+     "asentamiento": "buenos-aires",
+     "estadoVigenciaSede": "documentada",
+     "fuente": "6S"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Sin extensión integrada.",
+    "ciudadesComprendidas": [
+     "buenos-aires",
+     "santa-fe",
+     "corrientes"
+    ],
+    "evidencia": "6S-csv R05, R12, R14",
+    "advertencia": "Santa Fe y Corrientes con certeza media/baja."
+   },
+   "representacion": [
+    "SE",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Vigente (documentada) 1776 -> 1782 (transición en 1782). No tomar el año 1782 como fecha de supresión efectiva.",
+   "fuentes": [
+    {
+     "ref": "6S-csv",
+     "localizador": "E-RP1617, R05",
+     "lectura": "directa"
+    },
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    }
+   ],
+   "certeza": "media",
+   "notas": "En E18 ya figura 'documentada'."
+  },
+  {
+   "id": "6S:E-PY1617",
+   "nombre": "Gobernación del Paraguay",
+   "tipo": "gobernacion",
+   "tramoPropietario": "H2 (1617)",
+   "creacion": {
+    "anio": 1617,
+    "fuente": "6S T07"
+   },
+   "finEstado": "terminacion_juridica_documentada",
+   "fin": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia_del_acto_con_instalacion_incierta",
+    "motivo": "transformacion_en_intendencia",
+    "sucesores": [
+     "6S:E-I-ASU"
+    ],
+    "fuente": "6S-csv R06"
+   },
+   "finEfectivoEstado": "no_verificado",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1776-08-01",
+     "hasta": 1782,
+     "certeza": "media",
+     "fuente": "6C-eventos (articuló Paraguay)"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Asunción",
+     "desde": 1617,
+     "hasta": 1782,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada",
+     "fuente": "6S",
+     "puntoReferencia": {
+      "lon": -57.634444444,
+      "lat": -25.28,
+      "procedencia": "wikidata:Q2933",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Coordenada de la ciudad actual (Wikidata CC0); fuera del contorno argentino; solo para encuadre sudamericano."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Guayrá y Misiones incluyen disputas y cambios de control no resueltos (6S).",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S-csv",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI"
+   ],
+   "certeza": "media",
+   "notas": "Paraguay como dependencia dentro del virreinato (6C summary)."
+  },
+  {
+   "id": "6S:E-I-BA",
+   "nombre": "Intendencia de Buenos Aires (General de Ejército y Provincia)",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Art. I de la Ordenanza: la Intendencia General de Ejército y Provincia 'ya se halla establecida en la Capital de Buenos Ayres'",
+    "fuente": "6S:S20; 5D-review",
+    "nota": "Es la fecha de la norma que la declara ya establecida; el establecimiento es ANTERIOR y no consta en lo integrado."
+   },
+   "creacionEstado": "norma_confirma_existencia_previa",
+   "inicioAnteriorA": "1782-01-28",
+   "implantacion": null,
+   "implantacionEstado": "previa_a_1782_no_verificada",
+   "reformas": [
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Sin cambio de sede ni distrito en las Modificaciones consultadas; Montevideo y los treinta pueblos subsisten como gobiernos.",
+     "fuente": "6S:S20 arts. II, IV"
+    }
+   ],
+   "finEstado": "fuera_de_alcance",
+   "fin": null,
+   "finMotivo": "6S: fin 1820 (H4); no se extingue en el tramo.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Buenos Aires",
+     "desde": "1782-01-28",
+     "desdeEstado": "atestiguada_no_inicio",
+     "hasta": null,
+     "asentamiento": "buenos-aires",
+     "estadoVigenciaSede": "documentada",
+     "fuente": "6S:S20 art. I"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'el distrito de su obispado' (no se integró la delimitación del obispado de Buenos Aires). 6S indica que Entre Ríos, Corrientes y Santa Fe tuvieron como entidad anterior a la Intendencia de Buenos Aires.",
+    "ciudadesComprendidas": [
+     "buenos-aires",
+     "santa-fe",
+     "corrientes"
+    ],
+    "evidencia": "6S:S20 art. I; 6S-csv E-ER, E-CORR, E-SF (anterior_ids)",
+    "advertencia": "Montevideo y Misiones son gobiernos aparte (arts. II y VII)."
+   },
+   "representacion": [
+    "SE",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Vigente desde antes de 1782-01-28; E18 la marca 1782-1820: cambiar el inicio a 'atestiguada desde 1782-01-28; inicio anterior desconocido'.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-BA",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Pista no verificada: la Superintendencia/Intendencia de Buenos Aires data de fines de la década de 1770; no consta en lo integrado."
+  },
+  {
+   "id": "6S:E-I-ASU",
+   "nombre": "Intendencia del Paraguay",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes, art. I (plan de ocho intendencias 'por ahora')",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "implantacionNota": "5D: no se verificó cuándo comenzó a regir cada intendencia; la Real Cédula de 1783 recuerda órdenes de julio de 1782 para ejercerlas.",
+   "reformas": [
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Persiste en la lista revisada de intendencias (la de Santa Cruz se establece en Cochabamba).",
+     "fuente": "6S:S20 art. III; 6S-csv T10"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "6S: sin fin registrado; no se investigó. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Asunción",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "Art. I: 'se habrá de establecer una en la Asunción del Paraguay'",
+     "puntoReferencia": {
+      "lon": -57.634444444,
+      "lat": -25.28,
+      "procedencia": "wikidata:Q2933",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Coordenada de la ciudad actual (Wikidata CC0, consultado 2026-10-29), fuera del contorno argentino; solo para el encuadre sudamericano (qc-intendencias usa cameraContext 'bolivia')."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'se habrá de establecer una en la Asunción del Paraguay'",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Entidad vigente por norma desde 1782-01-28, sin fin conocido en el tramo; mostrar como dependencia/sede en el encuadre sudamericano, no en el mapa nacional.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-ASU",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Alto Perú como dependencia del VRP: no es territorio argentino actual; no incluir en la silueta."
+  },
+  {
+   "id": "6S:E-I-POT",
+   "nombre": "Intendencia de Potosí",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes, art. I (plan de ocho intendencias 'por ahora')",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "implantacionNota": "5D: no se verificó cuándo comenzó a regir cada intendencia; la Real Cédula de 1783 recuerda órdenes de julio de 1782 para ejercerlas.",
+   "reformas": [
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Persiste en la lista revisada de intendencias (la de Santa Cruz se establece en Cochabamba).",
+     "fuente": "6S:S20 art. III; 6S-csv T10"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "6S: sin fin registrado; no se investigó. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Potosí",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "Art. I: 'la restante Intendencia que hade situarse en la espresada Villa [Potosí]'",
+     "puntoReferencia": {
+      "lon": -65.753333333,
+      "lat": -19.589166666,
+      "procedencia": "wikidata:Q35045",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Coordenada de la ciudad actual (Wikidata CC0, consultado 2026-10-29), fuera del contorno argentino; solo para el encuadre sudamericano (qc-intendencias usa cameraContext 'bolivia')."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'la restante Intendencia que hade situarse en la espresada Villa [Potosí]'",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Entidad vigente por norma desde 1782-01-28, sin fin conocido en el tramo; mostrar como dependencia/sede en el encuadre sudamericano, no en el mapa nacional.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-POT",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Alto Perú como dependencia del VRP: no es territorio argentino actual; no incluir en la silueta."
+  },
+  {
+   "id": "6S:E-I-PAZ",
+   "nombre": "Intendencia de La Paz",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes, art. I (plan de ocho intendencias 'por ahora')",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "implantacionNota": "5D: no se verificó cuándo comenzó a regir cada intendencia; la Real Cédula de 1783 recuerda órdenes de julio de 1782 para ejercerlas.",
+   "reformas": [
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Persiste en la lista revisada de intendencias (la de Santa Cruz se establece en Cochabamba).",
+     "fuente": "6S:S20 art. III; 6S-csv T10"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "6S: sin fin registrado; no se investigó. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "La Paz",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "5D-review (La Paz con Lampa, Carabaya y Azángaro)",
+     "puntoReferencia": {
+      "lon": -68.133333333,
+      "lat": -16.495833333,
+      "procedencia": "wikidata:Q1491",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Coordenada de la ciudad actual (Wikidata CC0, consultado 2026-10-29), fuera del contorno argentino; solo para el encuadre sudamericano (qc-intendencias usa cameraContext 'bolivia')."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "5D-review (La Paz con Lampa, Carabaya y Azángaro)",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Entidad vigente por norma desde 1782-01-28, sin fin conocido en el tramo; mostrar como dependencia/sede en el encuadre sudamericano, no en el mapa nacional.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-PAZ",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Alto Perú como dependencia del VRP: no es territorio argentino actual; no incluir en la silueta."
+  },
+  {
+   "id": "6S:E-I-CHA",
+   "nombre": "Intendencia de La Plata / Charcas",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes, art. I (plan de ocho intendencias 'por ahora')",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "implantacionNota": "5D: no se verificó cuándo comenzó a regir cada intendencia; la Real Cédula de 1783 recuerda órdenes de julio de 1782 para ejercerlas.",
+   "reformas": [
+    {
+     "anio": 1783,
+     "fecha": "1783-08-05",
+     "descripcion": "Persiste en la lista revisada de intendencias (la de Santa Cruz se establece en Cochabamba).",
+     "fuente": "6S:S20 art. III; 6S-csv T10"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "6S: sin fin registrado; no se investigó. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "La Plata (Charcas, hoy Sucre)",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "Art. I: 'otra en la Ciudad de la Plata cuyo distrito será el del Arzobispado de Charcas'",
+     "puntoReferencia": {
+      "lon": -65.26,
+      "lat": -19.0475,
+      "procedencia": "wikidata:Q2907",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Coordenada de la ciudad actual (Wikidata CC0, consultado 2026-10-29), fuera del contorno argentino; solo para el encuadre sudamericano (qc-intendencias usa cameraContext 'bolivia')."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'otra en la Ciudad de la Plata cuyo distrito será el del Arzobispado de Charcas'",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Entidad vigente por norma desde 1782-01-28, sin fin conocido en el tramo; mostrar como dependencia/sede en el encuadre sudamericano, no en el mapa nacional.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-CHA",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "Alto Perú como dependencia del VRP: no es territorio argentino actual; no incluir en la silueta."
+  },
+  {
+   "id": "6S:E-PLAN-MZA",
+   "nombre": "Intendencia proyectada de Mendoza (con Cuyo)",
+   "tipo": "otro",
+   "subtipo": "intendencia_plan_1782",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes (plan)",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "fin": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "motivo": "sustitucion_del_plan",
+    "sucesores": [
+     "6S:E-I-CBA"
+    ],
+    "acto": "Modificaciones, art. IV: 'la Intendencia a que se señalo por Capital la Ciudad de Mendoza se situe en la de Cordova del Tucuman'",
+    "fuente": "6S-csv T10 (R08/R09); 6S:S20"
+   },
+   "finEstado": "terminacion_documentada",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Mendoza",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "asentamiento": "mendoza",
+     "estadoVigenciaSede": "proyectada",
+     "fuente": "Art. I: 'otra en la Ciudad de Mendoza que hade comprender todo el territorio de su Correjimiento, en que se incluye la Provincia de Cuyo'"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'otra en la Ciudad de Mendoza que hade comprender todo el territorio de su Correjimiento, en que se incluye la Provincia de Cuyo'",
+    "ciudadesComprendidas": [
+     "mendoza",
+     "san-juan",
+     "san-luis"
+    ],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "Plan modificado; no representar como administración plenamente instalada. Sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Solo como PLAN (aro punteado + leyenda 'proyectada') en el intervalo 1782-01-28..1783-08-04; desaparece en 1783-08-05 por sustitución, NO por extinción de la sede: la ciudad (Mendoza o San Miguel) continúa. Nunca mostrar a la vez el plan de 1782 y la intendencia de 1783 como equivalentes.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I y art. III/IV de las Modificaciones",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-PLAN-MZA",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "La Ordenanza advierte 'por ahora'. 6S: 'plan_legal_no_asumir_ejecucion'."
+  },
+  {
+   "id": "6S:E-PLAN-TUC",
+   "nombre": "Intendencia proyectada de San Miguel de Tucumán (obispado de Tucumán)",
+   "tipo": "otro",
+   "subtipo": "intendencia_plan_1782",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes (plan)",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "fin": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "motivo": "sustitucion_del_plan",
+    "sucesores": [
+     "6S:E-I-SALTA"
+    ],
+    "acto": "Modificaciones, art. IV: la intendencia 'mandada erigir en la Ciudad de San Miguel se establesca en la de Salta'",
+    "fuente": "6S-csv T10 (R08/R09); 6S:S20"
+   },
+   "finEstado": "terminacion_documentada",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "San Miguel de Tucumán",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "asentamiento": "san-miguel-de-tucuman",
+     "estadoVigenciaSede": "proyectada",
+     "fuente": "Art. I: 'otra en la Ciudad de San Miguel de Tucumán, debiendo ser su distrito todo el Obispado de este nombre'"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. I: 'otra en la Ciudad de San Miguel de Tucumán, debiendo ser su distrito todo el Obispado de este nombre'",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "Plan modificado; no representar como administración plenamente instalada. Sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Solo como PLAN (aro punteado + leyenda 'proyectada') en el intervalo 1782-01-28..1783-08-04; desaparece en 1783-08-05 por sustitución, NO por extinción de la sede: la ciudad (Mendoza o San Miguel) continúa. Nunca mostrar a la vez el plan de 1782 y la intendencia de 1783 como equivalentes.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I y art. III/IV de las Modificaciones",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-PLAN-TUC",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "baja",
+   "notas": "La Ordenanza advierte 'por ahora'. 6S: 'plan_legal_no_asumir_ejecucion'. El distrito 'todo el Obispado de Tucumán' no está delimitado en lo integrado: ciudadesComprendidas queda vacío hasta delimitar el obispado (caso de fuentes nuevas)."
+  },
+  {
+   "id": "6S:E-PLAN-SCZ",
+   "nombre": "Intendencia proyectada de Santa Cruz de la Sierra",
+   "tipo": "otro",
+   "subtipo": "intendencia_plan_1782",
+   "creacion": {
+    "anio": 1782,
+    "fecha": "1782-01-28",
+    "precision": "dia",
+    "acto": "Ordenanza de Intendentes (plan)",
+    "fuente": "6S:S20; 5D-review"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "fin": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "motivo": "sustitucion_del_plan",
+    "sucesores": [
+     "6S:E-I-COCHA"
+    ],
+    "acto": "Modificaciones, art. III: se establece en Cochabamba",
+    "fuente": "6S-csv T10 (R08/R09); 6S:S20"
+   },
+   "finEstado": "terminacion_documentada",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "fuente": "6S:S20"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Santa Cruz de la Sierra",
+     "desde": "1782-01-28",
+     "hasta": "1783-08-05",
+     "asentamiento": null,
+     "estadoVigenciaSede": "proyectada",
+     "fuente": "5D-review y 6S-csv: intendencia prevista en Santa Cruz de la Sierra; en 1783 se establece en Cochabamba (art. III)"
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "5D-review y 6S-csv: intendencia prevista en Santa Cruz de la Sierra; en 1783 se establece en Cochabamba (art. III)",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. I",
+    "advertencia": "Plan modificado; no representar como administración plenamente instalada. Sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "TX"
+   ],
+   "vigenciaPropuestaMotor": "Solo como PLAN (aro punteado + leyenda 'proyectada') en el intervalo 1782-01-28..1783-08-04; desaparece en 1783-08-05 por sustitución, NO por extinción de la sede: la ciudad (Mendoza o San Miguel) continúa. Nunca mostrar a la vez el plan de 1782 y la intendencia de 1783 como equivalentes.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "art. I y art. III/IV de las Modificaciones",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-PLAN-SCZ",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": "La Ordenanza advierte 'por ahora'. 6S: 'plan_legal_no_asumir_ejecucion'."
+  },
+  {
+   "id": "6S:E-I-CBA",
+   "nombre": "Intendencia de Córdoba del Tucumán",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "acto": "Real Cédula de modificaciones a la Ordenanza (art. IV)",
+    "fuente": "6S-csv T10; 6S:S20"
+   },
+   "fases": [
+    {
+     "fase": "disposicion_normativa",
+     "fecha": "1783-08-05",
+     "estado": "documentada"
+    },
+    {
+     "fase": "implantacion",
+     "desde": 1784,
+     "precision": "anio_general_6C",
+     "estado": "no_verificada_por_intendencia",
+     "fuente": "6C-eventos intendencias-1782-1784 (history.end = 1784: fin del período de implantación, NO fin de la entidad)"
+    }
+   ],
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "reformas": [],
+   "finEstado": "fuera_de_alcance",
+   "fin": null,
+   "finMotivo": "6S: fin 1820 (H4). No se extingue en el tramo.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sucedeA": [
+    {
+     "id": "6S:E-TUC-COL",
+     "fecha": "1783-08-05"
+    },
+    {
+     "id": "6S:E-PLAN-MZA",
+     "fecha": "1783-08-05"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Córdoba",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "asentamiento": "cordoba",
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "Art. IV: 'quedar por residencia y Capital del nuebo Gobierno la ciudad de Cordova del Tucuman', 'coomprehender ademas las de Mendoza, San Juan del Pico, San Luis de Loyola y Rioja con sus respectibos distritos'"
+    }
+   ],
+   "ambito": {
+    "representable": "documentado",
+    "descripcion": "Lista de ciudades con sus distritos, sin perímetro: Art. IV: 'quedar por residencia y Capital del nuebo Gobierno la ciudad de Cordova del Tucuman', 'coomprehender ademas las de Mendoza, San Juan del Pico, San Luis de Loyola y Rioja con sus respectibos distritos'",
+    "ciudadesComprendidas": [
+     "cordoba",
+     "mendoza",
+     "san-juan",
+     "san-luis",
+     "la-rioja"
+    ],
+    "evidencia": "6S:S20 art. IV",
+    "advertencia": "Ciudades capitales de partido, no un mosaico; los distritos no están delimitados. No dibujar polígonos."
+   },
+   "ciudadesComprendidasDetalle": [
+    {
+     "id": "cordoba",
+     "desde": "1783-08-05",
+     "hasta": 1820,
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta",
+     "nota": "capital"
+    },
+    {
+     "id": "mendoza",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta"
+    },
+    {
+     "id": "san-juan",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "fuente": "6S:S20 art. IV ('San Juan del Pico')",
+     "certeza": "alta"
+    },
+    {
+     "id": "san-luis",
+     "desde": "1783-08-05",
+     "hasta": "1813-11-29",
+     "fuente": "6S:S20 art. IV ('San Luis de Loyola')",
+     "certeza": "alta"
+    },
+    {
+     "id": "la-rioja",
+     "desde": "1783-08-05",
+     "hasta": 1820,
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta"
+    }
+   ],
+   "representacion": [
+    "SE",
+    "VI",
+    "RE"
+   ],
+   "vigenciaPropuestaMotor": "Vigente de iure desde 1783-08-05 con sede documentada por norma; marcar 'implantación desde 1784 (sin fecha por intendencia)'. La relación ciudad->intendencia puede aparecer como lista contextual o arco de a una por demanda (VI), no como relleno.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "Modificaciones, art. IV",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-CBA",
+     "lectura": "directa"
+    },
+    {
+     "ref": "5D-review",
+     "localizador": "explicacionAmpliada",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "alta_en_la_norma_media_en_la_implantacion",
+   "notas": "El texto original de 6S coloca Catamarca/San Luis solo en la norma, no en la base E18."
+  },
+  {
+   "id": "6S:E-I-SALTA",
+   "nombre": "Intendencia de Salta del Tucumán",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "acto": "Real Cédula de modificaciones a la Ordenanza (art. IV)",
+    "fuente": "6S-csv T10; 6S:S20"
+   },
+   "fases": [
+    {
+     "fase": "disposicion_normativa",
+     "fecha": "1783-08-05",
+     "estado": "documentada"
+    },
+    {
+     "fase": "implantacion",
+     "desde": 1784,
+     "precision": "anio_general_6C",
+     "estado": "no_verificada_por_intendencia",
+     "fuente": "6C-eventos intendencias-1782-1784 (history.end = 1784: fin del período de implantación, NO fin de la entidad)"
+    }
+   ],
+   "implantacion": null,
+   "implantacionEstado": "no_verificada",
+   "reformas": [],
+   "finEstado": "fuera_de_alcance",
+   "fin": null,
+   "finMotivo": "6S: fin 1814-10-08 (H4). No se extingue en el tramo.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "fuente": "6S:S20"
+    }
+   ],
+   "sucedeA": [
+    {
+     "id": "6S:E-TUC-COL",
+     "fecha": "1783-08-05"
+    },
+    {
+     "id": "6S:E-PLAN-TUC",
+     "fecha": "1783-08-05"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Salta",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "asentamiento": "salta",
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "Art. IV: 'situarse la residencia del otro Gobierno del resto de la dicha Provincia en la Ciudad de Salta', 'capital de las de Jujui, Sn. Miguel, Santiago del Estero, y Catamarca'"
+    }
+   ],
+   "ambito": {
+    "representable": "documentado",
+    "descripcion": "Lista de ciudades con sus distritos, sin perímetro: Art. IV: 'situarse la residencia del otro Gobierno del resto de la dicha Provincia en la Ciudad de Salta', 'capital de las de Jujui, Sn. Miguel, Santiago del Estero, y Catamarca'",
+    "ciudadesComprendidas": [
+     "salta",
+     "jujuy",
+     "san-miguel-de-tucuman",
+     "santiago-del-estero",
+     "catamarca"
+    ],
+    "evidencia": "6S:S20 art. IV",
+    "advertencia": "Ciudades capitales de partido, no un mosaico; los distritos no están delimitados. No dibujar polígonos."
+   },
+   "ciudadesComprendidasDetalle": [
+    {
+     "id": "salta",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta",
+     "nota": "capital"
+    },
+    {
+     "id": "jujuy",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta"
+    },
+    {
+     "id": "san-miguel-de-tucuman",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV ('Sn. Miguel')",
+     "certeza": "alta"
+    },
+    {
+     "id": "santiago-del-estero",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta"
+    },
+    {
+     "id": "catamarca",
+     "desde": "1783-08-05",
+     "hasta": "1814-10-08",
+     "fuente": "6S:S20 art. IV",
+     "certeza": "alta"
+    }
+   ],
+   "representacion": [
+    "SE",
+    "VI",
+    "RE"
+   ],
+   "vigenciaPropuestaMotor": "Vigente de iure desde 1783-08-05 con sede documentada por norma; marcar 'implantación desde 1784 (sin fecha por intendencia)'. La relación ciudad->intendencia puede aparecer como lista contextual o arco de a una por demanda (VI), no como relleno.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "Modificaciones, art. IV",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-I-SALTA",
+     "lectura": "directa"
+    },
+    {
+     "ref": "5D-review",
+     "localizador": "explicacionAmpliada",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "alta_en_la_norma_media_en_la_implantacion",
+   "notas": "El texto original de 6S coloca Catamarca/San Luis solo en la norma, no en la base E18."
+  },
+  {
+   "id": "6S:E-I-COCHA",
+   "nombre": "Intendencia de Cochabamba",
+   "tipo": "intendencia",
+   "creacion": {
+    "anio": 1783,
+    "fecha": "1783-08-05",
+    "precision": "dia",
+    "acto": "Modificaciones, art. III: la intendencia prevista en Santa Cruz de la Sierra se establece en Cochabamba, 'la Capital de aquel Gobierno e Intendencia'; su distrito se desmiembra del de La Plata",
+    "fuente": "6S:S20; 6S-csv R09"
+   },
+   "implantacion": null,
+   "implantacionEstado": "no_verificada (5D: el cambio hacia Cochabamba no se verificó)",
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "No investigado.",
+   "sucedeA": [
+    {
+     "id": "6S:E-PLAN-SCZ",
+     "fecha": "1783-08-05"
+    }
+   ],
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1783-08-05",
+     "hasta": null
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Cochabamba",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "documentada_por_norma",
+     "fuente": "6S:S20 art. III",
+     "puntoReferencia": {
+      "lon": -66.1570139,
+      "lat": -17.3935419,
+      "procedencia": "wikidata:Q183124",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Ciudad actual (Wikidata CC0); fuera del contorno argentino."
+     }
+    }
+   ],
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Distrito desmembrado del de La Plata (art. III).",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20 art. III",
+    "advertencia": "No es un polígono ni una extensión dibujable: entidad con sede y relaciones, sin perímetro."
+   },
+   "representacion": [
+    "SE",
+    "VI"
+   ],
+   "certeza": "media",
+   "notas": "Cochabamba sustituye a Santa Cruz por cambio de capital, no por supresión."
+  },
+  {
+   "id": "6S:E-G-MON",
+   "nombre": "Gobierno de Montevideo",
+   "tipo": "otro",
+   "subtipo": "gobierno_regimen_especial",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "creacionNota": "6S: 'atestiguada_1783_no_inicio_conocido'. La Ordenanza de 1782 los atestigua antes (Montevideo, Misiones); el inicio es anterior y no se investigó.",
+   "atestiguadoDesde": {
+    "fecha": "1782-01-28",
+    "fuente": "Art. VII de la Ordenanza (1782-01-28): 'el de Montevideo y del de los treinta Pueblos de Misiones de Indios Guaranis que le tienen unido al militar' exceptuados de la supresión general; art. VIII: 'el Gobierno de Montevideo que se dexa existente'. Modificaciones 1783 art. II: 'subsistan el Gobierno de Montevideo y el de los treinta pueblos de Indios Guaraníes'."
+   },
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "No investigado; subsiste tras 1783 según la norma. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "certeza": "media",
+     "fuente": "pertenecen al distrito del virreinato (Ordenanza art. I y VII)"
+    }
+   ],
+   "sede": [
+    {
+     "nombre": "Montevideo",
+     "desde": null,
+     "hasta": null,
+     "asentamiento": null,
+     "estadoVigenciaSede": "desconocida_fecha",
+     "fuente": "nombre del gobierno",
+     "puntoReferencia": {
+      "lon": -56.191311111,
+      "lat": -34.905916666,
+      "procedencia": "wikidata:Q1335",
+      "clase": "referencia_contemporanea",
+      "advertencia": "Ciudad actual (Wikidata CC0), fuera del contorno argentino."
+     }
+    }
+   ],
+   "sedeNota": "Nombre homónimo del gobierno; 6S no registra sede. Referencia contemporánea opcional.",
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Art. VII de la Ordenanza (1782-01-28): 'el de Montevideo y del de los treinta Pueblos de Misiones de Indios Guaranis que le tienen unido al militar' exceptuados de la supresión general; art. VIII: 'el Gobierno de Montevideo que se dexa existente'. Modificaciones 1783 art. II: 'subsistan el Gobierno de Montevideo y el de los treinta pueblos de Indios Guaraníes'.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20",
+    "advertencia": "Sin extensión integrada. Los treinta pueblos requieren el atlas de misiones (IAPH/UNLP, leído en 6C) y fuente primaria; no hay perímetro."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Entidad existente (atestiguada) desde 1782-01-28, inicio anterior desconocido; mostrar como ficha/relación de dependencia con el VRP, nunca como área.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "arts. VII y VIII (1782); art. II (1783)",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-G-MON",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": ""
+  },
+  {
+   "id": "6S:E-G-MIS",
+   "nombre": "Gobierno de los treinta pueblos de Misiones (Guaraníes)",
+   "tipo": "otro",
+   "subtipo": "gobierno_regimen_especial",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "creacionNota": "6S: 'atestiguada_1783_no_inicio_conocido'. La Ordenanza de 1782 los atestigua antes (Montevideo, Misiones); el inicio es anterior y no se investigó.",
+   "atestiguadoDesde": {
+    "fecha": "1782-01-28",
+    "fuente": "Mismos arts. VII (1782) y II (1783): unido a Montevideo 'al militar'."
+   },
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "No investigado; subsiste tras 1783 según la norma. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "certeza": "media",
+     "fuente": "pertenecen al distrito del virreinato (Ordenanza art. I y VII)"
+    },
+    {
+     "id": "6S:E-G-MON",
+     "desde": "1782-01-28",
+     "hasta": null,
+     "tipo": "union_en_lo_militar",
+     "fuente": "6S:S20 art. VII"
+    }
+   ],
+   "sede": [],
+   "sedeNota": "Sin sede registrada en 6S.",
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Mismos arts. VII (1782) y II (1783): unido a Montevideo 'al militar'.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20",
+    "advertencia": "Sin extensión integrada. Los treinta pueblos requieren el atlas de misiones (IAPH/UNLP, leído en 6C) y fuente primaria; no hay perímetro."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Entidad existente (atestiguada) desde 1782-01-28, inicio anterior desconocido; mostrar como ficha/relación de dependencia con el VRP, nunca como área.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "arts. VII y VIII (1782); art. II (1783)",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-G-MIS",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": ""
+  },
+  {
+   "id": "6S:E-G-MOX",
+   "nombre": "Gobierno de Mojos (Moxos)",
+   "tipo": "otro",
+   "subtipo": "gobierno_regimen_especial",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "creacionNota": "6S: 'atestiguada_1783_no_inicio_conocido'. La Ordenanza de 1782 los atestigua antes (Montevideo, Misiones); el inicio es anterior y no se investigó.",
+   "atestiguadoDesde": {
+    "fecha": "1783-08-05",
+    "fuente": "Modificaciones 1783 art. II: subsisten 'los otros dos gobiernos de Mojos y Chiquitos'."
+   },
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "No investigado; subsiste tras 1783 según la norma. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "certeza": "media",
+     "fuente": "pertenecen al distrito del virreinato (Ordenanza art. I y VII)"
+    }
+   ],
+   "sede": [],
+   "sedeNota": "Sin sede registrada en 6S.",
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Modificaciones 1783 art. II: subsisten 'los otros dos gobiernos de Mojos y Chiquitos'.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20",
+    "advertencia": "Sin extensión integrada. Los treinta pueblos requieren el atlas de misiones (IAPH/UNLP, leído en 6C) y fuente primaria; no hay perímetro."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Entidad existente (atestiguada) desde 1783-08-05, inicio anterior desconocido; mostrar como ficha/relación de dependencia con el VRP, nunca como área.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "arts. VII y VIII (1782); art. II (1783)",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-G-MOX",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": ""
+  },
+  {
+   "id": "6S:E-G-CHI",
+   "nombre": "Gobierno de Chiquitos",
+   "tipo": "otro",
+   "subtipo": "gobierno_regimen_especial",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "creacionNota": "6S: 'atestiguada_1783_no_inicio_conocido'. La Ordenanza de 1782 los atestigua antes (Montevideo, Misiones); el inicio es anterior y no se investigó.",
+   "atestiguadoDesde": {
+    "fecha": "1783-08-05",
+    "fuente": "Modificaciones 1783 art. II."
+   },
+   "finEstado": "desconocido",
+   "fin": null,
+   "finMotivo": "No investigado; subsiste tras 1783 según la norma. No igualar con 'hasta hoy'.",
+   "dependeDe": [
+    {
+     "id": "6S:E-VRP",
+     "desde": "1783-08-05",
+     "hasta": null,
+     "certeza": "media",
+     "fuente": "pertenecen al distrito del virreinato (Ordenanza art. I y VII)"
+    }
+   ],
+   "sede": [],
+   "sedeNota": "Sin sede registrada en 6S.",
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Modificaciones 1783 art. II.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S20",
+    "advertencia": "Sin extensión integrada. Los treinta pueblos requieren el atlas de misiones (IAPH/UNLP, leído en 6C) y fuente primaria; no hay perímetro."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "vigenciaPropuestaMotor": "Entidad existente (atestiguada) desde 1783-08-05, inicio anterior desconocido; mostrar como ficha/relación de dependencia con el VRP, nunca como área.",
+   "fuentes": [
+    {
+     "ref": "6S:S20",
+     "localizador": "arts. VII y VIII (1782); art. II (1783)",
+     "lectura": "parcial"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "E-G-CHI",
+     "lectura": "directa"
+    }
+   ],
+   "certeza": "media",
+   "notas": ""
+  },
+  {
+   "id": "6S:E-PUNO",
+   "nombre": "Intendencia de Puno (contextual)",
+   "tipo": "intendencia",
+   "subtipo": "intendencia_contextual",
+   "creacion": null,
+   "creacionEstado": "desconocido",
+   "fases": [
+    {
+     "fase": "transferencia_representada",
+     "anio": 1796,
+     "fecha": null,
+     "precision": "anio",
+     "estado": "por_corroborar",
+     "fuente": "6S-csv T11/R10; 6S:S06 (esquema AGN sin fecha de producción)"
+    }
+   ],
+   "finEstado": "desconocido",
+   "fin": null,
+   "ambito": {
+    "representable": "no_representable",
+    "descripcion": "Separación de Puno del virreinato representada en un esquema AGN; la norma original para día y alcance no se recuperó.",
+    "ciudadesComprendidas": [],
+    "evidencia": "6S:S06",
+    "advertencia": "Fecha representada, no fecha de producción; el esquema no es mapa de época."
+   },
+   "representacion": [
+    "TX",
+    "VI"
+   ],
+   "certeza": "baja",
+   "vigenciaPropuestaMotor": "1796 solo como relación contextual 'transferencia_por_corroborar' sin día; no cambiar E-VRP ni E-PERU por esta fecha.",
+   "fuentes": [
+    {
+     "ref": "6S:S06",
+     "localizador": "PDF p.2",
+     "lectura": "catalogo"
+    },
+    {
+     "ref": "6S-csv",
+     "localizador": "T11, R10",
+     "lectura": "directa"
+    }
+   ],
+   "notas": "Ausente en la base E18."
+  }
+ ],
+ "conexiones": [
+  {
+   "id": "dep-peru-vrp-1776",
+   "tipo": "dependencia",
+   "desde": "6S:E-PERU",
+   "hacia": "6S:E-VRP",
+   "anio": "1776-08-01",
+   "trayecto": "ninguno",
+   "descripcion": "El VRP recibe dependencias del Virreinato del Perú; el Perú continúa.",
+   "fuente": "6S-csv R03",
+   "dibujar": false,
+   "certeza": "alta",
+   "nota": "Entre sedes en Lima y Buenos Aires: no dibujar arco, solo texto/ficha."
+  },
+  {
+   "id": "dep-cuyo-vrp-1776",
+   "tipo": "dependencia",
+   "desde": "6S:E-CUYO-COL",
+   "hacia": "6S:E-VRP",
+   "anio": "1776-08-01",
+   "trayecto": "ninguno",
+   "descripcion": "Cuyo (Mendoza, San Juan) cesa bajo Chile y pasa al VRP; nivel intermedio hasta 1782 desconocido. Ya existe en E18 como 'dependencia-cuyo-1776'.",
+   "fuente": "6S-csv R04; base-e18",
+   "dibujar": true,
+   "certeza": "media",
+   "nota": "Relación institucional; sin itinerario ni flecha de ruta."
+  },
+  {
+   "id": "reorg-rp-iba-1782",
+   "tipo": "dependencia",
+   "desde": "6S:E-RP1617",
+   "hacia": "6S:E-I-BA",
+   "anio": "1782-01-28",
+   "trayecto": "ninguno",
+   "descripcion": "Reorganización de la Gobernación del Río de la Plata en Intendencia de Buenos Aires (origen no continúa).",
+   "fuente": "6S-csv R05; 6S:S20 art. I",
+   "dibujar": false,
+   "certeza": "media"
+  },
+  {
+   "id": "reorg-py-iasu-1782",
+   "tipo": "dependencia",
+   "desde": "6S:E-PY1617",
+   "hacia": "6S:E-I-ASU",
+   "anio": "1782-01-28",
+   "trayecto": "ninguno",
+   "descripcion": "Gobernación del Paraguay -> Intendencia del Paraguay (plan 1782).",
+   "fuente": "6S-csv R06",
+   "dibujar": false,
+   "certeza": "media"
+  },
+  {
+   "id": "sust-plan-cba-1783",
+   "tipo": "dependencia",
+   "desde": "6S:E-PLAN-MZA",
+   "hacia": "6S:E-I-CBA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "La intendencia señalada para Mendoza se sitúa en Córdoba del Tucumán.",
+   "fuente": "6S-csv R08; 6S:S20 art. IV",
+   "dibujar": false,
+   "certeza": "alta"
+  },
+  {
+   "id": "sust-plan-salta-1783",
+   "tipo": "dependencia",
+   "desde": "6S:E-PLAN-TUC",
+   "hacia": "6S:E-I-SALTA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "La intendencia mandada erigir en San Miguel se establece en Salta.",
+   "fuente": "6S-csv R08; 6S:S20 art. IV",
+   "dibujar": false,
+   "certeza": "alta"
+  },
+  {
+   "id": "sust-plan-cocha-1783",
+   "tipo": "dependencia",
+   "desde": "6S:E-PLAN-SCZ",
+   "hacia": "6S:E-I-COCHA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "La intendencia de Santa Cruz se establece en Cochabamba.",
+   "fuente": "6S-csv R09; 6S:S20 art. III",
+   "dibujar": false,
+   "certeza": "alta"
+  },
+  {
+   "id": "div-tuc-1783",
+   "tipo": "dependencia",
+   "desde": "6S:E-TUC-COL",
+   "hacia": "6S:E-I-CBA|6S:E-I-SALTA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "División del Gobierno de Tucumán en dos intendencias.",
+   "fuente": "6S-csv R07; 6S:S20 art. IV",
+   "dibujar": true,
+   "certeza": "alta",
+   "nota": "Es el arco 'de separación' más claro del tramo; permitido con la red de ciudades de cada intendencia sólo al seleccionar el episodio 1783."
+  },
+  {
+   "id": "dep-ciudades-cba-1783",
+   "tipo": "dependencia",
+   "desde": "cordoba|mendoza|san-juan|san-luis|la-rioja",
+   "hacia": "6S:E-I-CBA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "Ciudades comprendidas en la Intendencia de Córdoba (con sus distritos).",
+   "fuente": "6S:S20 art. IV",
+   "dibujar": false,
+   "certeza": "alta",
+   "nota": "Lista contextual; arcos solo de a uno por demanda."
+  },
+  {
+   "id": "dep-ciudades-salta-1783",
+   "tipo": "dependencia",
+   "desde": "jujuy|san-miguel-de-tucuman|santiago-del-estero|catamarca",
+   "hacia": "6S:E-I-SALTA",
+   "anio": "1783-08-05",
+   "trayecto": "ninguno",
+   "descripcion": "Ciudades comprendidas en la Intendencia de Salta.",
+   "fuente": "6S:S20 art. IV",
+   "dibujar": false,
+   "certeza": "alta"
+  },
+  {
+   "id": "dep-misiones-montevideo-1782",
+   "tipo": "dependencia",
+   "desde": "6S:E-G-MIS",
+   "hacia": "6S:E-G-MON",
+   "anio": "1782-01-28",
+   "trayecto": "ninguno",
+   "descripcion": "Los treinta pueblos de Misiones 'le tienen unido al militar' (Gobierno de Montevideo).",
+   "fuente": "6S:S20 art. VII",
+   "dibujar": false,
+   "certeza": "alta"
+  },
+  {
+   "id": "transf-puno-1796",
+   "tipo": "dependencia",
+   "desde": "6S:E-VRP",
+   "hacia": "6S:E-PERU|6S:E-PUNO",
+   "anio": "1796",
+   "trayecto": "ninguno",
+   "descripcion": "Separación de Puno: relación exacta pendiente de norma original.",
+   "fuente": "6S-csv R10; 6S:S06",
+   "dibujar": false,
+   "certeza": "baja"
+  }
+ ],
+ "indigenas": [
+  {
+   "nombre": "Espacios indígenas del Chaco, la Pampa y la Patagonia",
+   "tipo": "referencia_prudente",
+   "periodo": "1776-1809 (contexto del virreinato)",
+   "descripcion": "6C: estos espacios permanecieron disputados o fuera del control efectivo borbónico. Es una advertencia sobre el alcance de la jurisdicción nominal; no delimita pueblos ni fronteras.",
+   "fuente": "6C-eventos virreinato-1776 (summary y reservas); 5D-review (Ceriani y Lavazza 2013, p. 145: autonomía del Gran Chaco entre los siglos XVII y XIX, lectura parcial)",
+   "advertencia": "Sin mancha ni polígono étnico; texto en la ficha del VRP y de la Ordenanza. areas-originarias.json es ilustración sin evidencia: no debe participar de ninguna consulta histórica."
+  },
+  {
+   "nombre": "Pueblos guaraníes de Misiones (gobierno de los treinta pueblos)",
+   "tipo": "referencia_prudente",
+   "periodo": "1782-1783 (atestiguado por norma)",
+   "descripcion": "La norma menciona un gobierno de los 'treinta Pueblos de Misiones de Indios Guaraníes' unido al militar a Montevideo. Es una entidad administrativa de la monarquía, no el territorio de un pueblo.",
+   "fuente": "6S:S20 arts. VII (1782) y II (1783)",
+   "advertencia": "No convertir en área; sin sedes ni ubicaciones integradas."
+  },
+  {
+   "nombre": "Colonias y fuertes proyectados en el Chaco (c. 1780)",
+   "tipo": "referencia_prudente",
+   "periodo": "c. 1780 (según catálogo AGN)",
+   "descripcion": "Documento de planes y 'presencia señalada', no control colonial (G05). No habilita geometrías de ocupación.",
+   "fuente": "6S-csv candidatos-geometria G05",
+   "advertencia": "Solo catálogo; autoría y permiso pendientes; distinguir construido de proyectado."
+  }
+ ],
+ "capturaSintetica1776": {
+  "captura": "research/e18-estable/evidencia/capturas/public-1366-h-s05.png (escena s05 '1776-1784', versión pública sintética)",
+  "observado": "Rótulos 'Gaboto · 1527' y 'Santa Fe la Vieja · 1573' (diamante) junto a Salta, Jujuy, Corrientes, Córdoba, San Juan y Mendoza; no se ve 'Santa Fe' en su ubicación vigente.",
+  "datosCorrectos": "La base E18 (y su copia generada) ya declara: Sancti Spíritu hasta 1529 (abandono) y Santa Fe la Vieja hasta 1660 (traslado), con Santa Fe en el sitio actual desde 1651. Es decir, el problema NO está en las fechas de la base; está en la capa que se dibuja (cabe diagnosticar en el integrador por qué la proyección pública dibuja la primera ubicación y el punto Gaboto de camara.json: p. ej. rótulo por 'primera referencia' o ausencia de resolución por ubicación en la versión pública).",
+  "debeEstarActivoEn1776": [
+   {
+    "id": "santiago-del-estero",
+    "punto": "camara#santiago"
+   },
+   {
+    "id": "mendoza",
+    "punto": "camara#mendoza"
+   },
+   {
+    "id": "san-juan",
+    "punto": "camara#san-juan"
+   },
+   {
+    "id": "san-miguel-de-tucuman",
+    "punto": "camara#tucuman (ubicación 1, desde 1685)"
+   },
+   {
+    "id": "cordoba",
+    "punto": "camara#cordoba"
+   },
+   {
+    "id": "santa-fe",
+    "punto": "camara#santa-fe (ubicación 1, desde 1651)"
+   },
+   {
+    "id": "buenos-aires",
+    "punto": "camara#buenos-aires"
+   },
+   {
+    "id": "salta",
+    "punto": "camara#salta"
+   },
+   {
+    "id": "corrientes",
+    "punto": "camara#corrientes"
+   },
+   {
+    "id": "jujuy",
+    "punto": "camara#jujuy"
+   },
+   {
+    "id": "la-rioja",
+    "punto": "sin punto en E18 (puntoPropuesto Georef en H1)"
+   }
+  ],
+  "propuestoNoIntegrado": [
+   "san-luis (H1)",
+   "catamarca (H2/6C)"
+  ],
+  "noDebeEstarActivoEn1776": [
+   {
+    "id": "sancti-spiritu / Gaboto",
+    "motivo": "terminado en 1529 (abandono o destrucción); Gaboto es solo centroide actual"
+   },
+   {
+    "id": "santa-fe: ubicación 'Santa Fe la Vieja'",
+    "motivo": "hasta 1660; es sitio histórico (parque arqueológico), no ciudad activa"
+   },
+   {
+    "id": "san-miguel-de-tucuman: ubicación 'San Miguel (Ibatín)'",
+    "motivo": "hasta 1685 (H2)"
+   },
+   {
+    "id": "barco-i / barco-ii / barco-iii",
+    "motivo": "1551/1552/1553"
+   },
+   {
+    "id": "buenos-aires-1536",
+    "motivo": "abandonado c. 1541; sin continuidad con 1580"
+   },
+   {
+    "id": "Egmont (Malvinas)",
+    "motivo": "retirada británica de 1774 (6E:h1774)"
+   },
+   {
+    "id": "san-ramon-de-la-nueva-oran",
+    "motivo": "aparece en 1794"
+   },
+   {
+    "id": "fuerte-del-carmen",
+    "motivo": "aparece en 1779"
+   },
+   {
+    "id": "intendencias (E-I-*, E-PLAN-*)",
+    "motivo": "1782/1783; ninguna existe en 1776"
+   }
+  ],
+  "regla": "Los sitios históricos (Gaboto/Sancti Spíritu, Santa Fe la Vieja, Ibatín) pueden ofrecerse como 'lugar histórico' opcional, con símbolo distinto y rótulo 'sitio de un asentamiento anterior', nunca como ciudad activa ni con el año de fundación como etiqueta de una ciudad vigente."
+ },
+ "expectativasPrueba": [
+  {
+   "consulta": "1775 (año completo; contexto previo, tramo H2)",
+   "debe": [
+    "Cuyo (Mendoza, San Juan) bajo Chile (referencia)",
+    "Gobernación del Río de la Plata y Gobernación del Tucumán vigentes",
+    "Cruz Cano 1775 solo como documento fechado (privado/bloqueado)"
+   ],
+   "noDebe": [
+    "Virreinato del Río de la Plata",
+    "Santa Fe la Vieja",
+    "Gaboto"
+   ],
+   "fuente": "6S T07/T08; 6S-csv M04"
+  },
+  {
+   "consulta": "1776-01-01..1776-07-31",
+   "debe": [
+    "Cuyo bajo jurisdicción de Chile (E-CUYO-COL, referencia)",
+    "Gobernación del Río de la Plata y del Tucumán",
+    "las 11 ciudades persistentes en su ubicación vigente"
+   ],
+   "noDebe": [
+    "Virreinato del Río de la Plata (creado 1776-08-01)",
+    "Mendoza/San Juan dependientes del VRP"
+   ],
+   "fuente": "6C:rc-virreinato-1776; 6S:S19; 6S T08"
+  },
+  {
+   "consulta": "1776 (año completo) — consulta anual",
+   "debe": [
+    "tramos: antes y después del 1776-08-01, no elegir 1-I ni 31-XII",
+    "E-CUYO-COL termina el 1776-08-01 y el VRP (provisional) comienza el mismo día: transición intra-anual",
+    "motivo de ausencia explícito para el polígono virreinal (sin geometría)"
+   ],
+   "noDebe": [
+    "polígono virreinal",
+    "intendencias",
+    "fecha única de creación sin mencionar la confirmación de 1777"
+   ],
+   "fuente": "6S T08; 6C-eventos virreinato-1776"
+  },
+  {
+   "consulta": "1776-08-01 en adelante (p. ej. 1776-12-31)",
+   "debe": [
+    "Virreinato del Río de la Plata (provisional), sede Buenos Aires (SE)",
+    "dependencia de Cuyo (Mendoza, San Juan) del VRP, nivel intermedio desconocido (VI, sin itinerario)",
+    "Virreinato del Perú continúa (sin sede ubicada)",
+    "Santiago del Estero, Mendoza, San Juan, Tucumán (ubicación La Toma), Córdoba, Santa Fe (ubicación actual), Buenos Aires, Salta, Corrientes, Jujuy, La Rioja",
+    "Puerto Soledad (administración española desde 1767), como referencia contextual"
+   ],
+   "noDebe": [
+    "Sancti Spíritu/Gaboto",
+    "Santa Fe la Vieja como ciudad",
+    "Ibatín",
+    "Barco I-III",
+    "Buenos Aires 1536",
+    "Egmont",
+    "Intendencias de 1782/1783",
+    "Orán",
+    "Fuerte del Carmen",
+    "Cuyo bajo Chile"
+   ],
+   "fuente": "base-e18 (ubicaciones con hasta); 6C-eventos virreinato-1776; 6E:h1767"
+  },
+  {
+   "consulta": "1776 con la escena s05 (rango 1776-1784) activa",
+   "debe": [
+    "la consulta sigue la fecha de la selección (1776), no el rango narrativo",
+    "el contenido de 1782-1784 se ve solo al avanzar a esas fechas"
+   ],
+   "noDebe": [
+    "intendencias o planes de 1782-1784 mientras la selección es 1776",
+    "hechos de 1783 ya 'ocurridos' al consultar 1776"
+   ],
+   "fuente": "manual E19-VR §3 ('el rango narrativo no activa acontecimientos futuros')"
+  },
+  {
+   "consulta": "1777-01-01..1777-10-26",
+   "debe": [
+    "VRP provisional vigente"
+   ],
+   "noDebe": [
+    "confirmación permanente aún no ocurrida"
+   ],
+   "fuente": "6C-eventos history.start/end"
+  },
+  {
+   "consulta": "1777 (año completo)",
+   "debe": [
+    "transición provisional -> permanente el 1777-10-27 (Real Cédula; Vértiz virrey)",
+    "la entidad es la misma: no hay dos virreinatos"
+   ],
+   "noDebe": [
+    "extinción del virreinato en 1777 (history.end no es fin)",
+    "Cevallos presentado como virrey permanente"
+   ],
+   "fuente": "6C-eventos virreinato-1776; advertenciaCampo"
+  },
+  {
+   "consulta": "1778",
+   "debe": [
+    "VRP, Gobernación RP, Gobernación Tucumán, Cuyo en el VRP",
+    "ciudades persistentes"
+   ],
+   "noDebe": [
+    "intendencias",
+    "planes"
+   ],
+   "fuente": "continuidad sin cambios documentados en lo integrado"
+  },
+  {
+   "consulta": "1779 (año completo)",
+   "debe": [
+    "Fuerte del Carmen (Río Negro) como aparición, si el integrador lo acepta: inicio 1779-04-22 reportado (fuentes secundarias), TX/RG sin pin",
+    "resto igual a 1778"
+   ],
+   "noDebe": [
+    "Carmen de Patagones antes de 1779",
+    "pin con precisión de sitio",
+    "dos fundaciones (Viedma y Patagones) duplicadas"
+   ],
+   "fuente": "web-carmen-1779 (indirecta)"
+  },
+  {
+   "consulta": "1780-1781",
+   "debe": [
+    "VRP y estructura 1776 sin intendencias",
+    "(si se integra) Fuerte del Carmen"
+   ],
+   "noDebe": [
+    "intendencias o planes",
+    "Floridablanca/San Julián como ciudad (sin fuente integrada)"
+   ],
+   "fuente": "inventario H3; casosQueRequierenFuentesNuevas"
+  },
+  {
+   "consulta": "1782-01-01..1782-01-27",
+   "debe": [
+    "VRP con Gobernación RP y Gobernación Tucumán vigentes (sin planes)"
+   ],
+   "noDebe": [
+    "plan de intendencias ya vigente",
+    "Intendencia de San Miguel o de Mendoza"
+   ],
+   "fuente": "6S:S20; 5D-review (acto 1782-01-28)"
+  },
+  {
+   "consulta": "1782-01-28..1782-12-31 (año 1782: transición)",
+   "debe": [
+    "Ordenanza de Intendentes (acto fechado 1782-01-28, firma en El Pardo; sin punto en el mapa)",
+    "planes de intendencia de Mendoza (con Cuyo), San Miguel de Tucumán y Santa Cruz de la Sierra: sedes proyectadas con aro punteado y leyenda 'plan'",
+    "Intendencia de Buenos Aires ya establecida (art. I)",
+    "Gobernación del Tucumán 'posible' (plan de sustitución, sin instalación verificada)",
+    "Gobiernos de Montevideo y de los treinta pueblos (art. VII) atestiguados",
+    "documento privado IGN 1782: 'referencia documental del año; vigencia no acreditada', solo consulta explícita"
+   ],
+   "noDebe": [
+    "Córdoba o Salta como sedes de intendencia",
+    "Cochabamba",
+    "intendencias plenamente instaladas",
+    "polígonos de 1782 como frontera"
+   ],
+   "fuente": "5D-review; 6S:S20 art. I y VII; 7T-B2"
+  },
+  {
+   "consulta": "1783-01-01..1783-08-04",
+   "debe": [
+    "planes de 1782 todavía vigentes (norma)",
+    "Gobernación del Tucumán 'posible'"
+   ],
+   "noDebe": [
+    "Intendencia de Córdoba o de Salta o de Cochabamba como ya vigentes"
+   ],
+   "fuente": "6S T10"
+  },
+  {
+   "consulta": "1783 (año completo)",
+   "debe": [
+    "transición el 1783-08-05: planes de Mendoza, San Miguel y Santa Cruz terminan; nacen (de iure) Córdoba del Tucumán, Salta del Tucumán y Cochabamba; la Gobernación del Tucumán termina de iure",
+    "distinguir norma de instalación local (implantación 'desde 1784', 6C)",
+    "Mendoza, San Juan, San Luis, La Rioja -> Córdoba; Jujuy, San Miguel, Santiago del Estero, Catamarca -> Salta",
+    "Montevideo, Misiones, Mojos y Chiquitos subsisten como gobiernos"
+   ],
+   "noDebe": [
+    "Mendoza o San Miguel de Tucumán como sedes de intendencia",
+    "extinción de las ciudades del Tucumán",
+    "Cuyo 'cambia de lugar' (cambia de dependencia)"
+   ],
+   "fuente": "6S:S20 Modificaciones arts. II, III, IV; 6S T10; story qc-reforma-intendencias"
+  },
+  {
+   "consulta": "1784 (año completo)",
+   "debe": [
+    "Intendencias de Córdoba del Tucumán y de Salta del Tucumán vigentes de iure con la leyenda 'implantación desde 1784, fecha por intendencia no verificada'",
+    "Cochabamba",
+    "Intendencias de Buenos Aires, Paraguay, La Plata, Potosí y La Paz"
+   ],
+   "noDebe": [
+    "Gobernación del Tucumán como vigente",
+    "planes de 1782",
+    "la implantación completa como hecho consumado"
+   ],
+   "fuente": "6C-eventos intendencias-1782-1784; 6S T10"
+  },
+  {
+   "consulta": "1785-1795",
+   "debe": [
+    "estructura de 1783-1784 persiste (sin hechos nuevos en lo integrado)",
+    "ciudades persistentes",
+    "motivo de ausencia explícito para hechos no integrados"
+   ],
+   "noDebe": [
+    "intendencias nuevas",
+    "polígonos",
+    "Orán antes de 1794"
+   ],
+   "fuente": "inventario H3 (sin eventos en eventos.json)"
+  },
+  {
+   "consulta": "1794 (año completo)",
+   "debe": [
+    "San Ramón de la Nueva Orán como aparición (año; día 31-VIII solo refinamiento no cotejado), dentro de la Intendencia de Salta del Tucumán (certeza media)"
+   ],
+   "noDebe": [
+    "Orán antes de 1794",
+    "fecha exacta como hecho",
+    "pin como sitio fundacional (Georef es ciudad actual)"
+   ],
+   "fuente": "6C-eventos orán-1794; georef:66126070"
+  },
+  {
+   "consulta": "1796",
+   "debe": [
+    "relación contextual 'separación de Puno' (certeza baja, sin día, sin geometría)"
+   ],
+   "noDebe": [
+    "cambio del VRP por la fecha 1796",
+    "uso del esquema AGN como mapa de época"
+   ],
+   "fuente": "6S T11/R10; 6S:S06; G04"
+  },
+  {
+   "consulta": "1797-1805",
+   "debe": [
+    "VRP e intendencias vigentes (sin extinciones en lo integrado)",
+    "ciudades persistentes"
+   ],
+   "noDebe": [
+    "provincias autónomas (1813-1821)",
+    "Cuyo gobierno-intendencia (1813)",
+    "Entre Ríos/Corrientes como provincias (1814)"
+   ],
+   "fuente": "6S T13-T16 (H4)"
+  },
+  {
+   "consulta": "1806-06-25..1806-08-12",
+   "debe": [
+    "Buenos Aires con AC contextual de la invasión (rendición británica el 12-VIII)",
+    "VRP vigente; sede Buenos Aires",
+    "contexto urbano e intendencias intactos"
+   ],
+   "noDebe": [
+    "sede virreinal movida a Córdoba (Sobremonte se retiró; no hay norma de traslado)",
+    "puntos de combate (6D: no geolocalizados)",
+    "fin del virreinato"
+   ],
+   "fuente": "6D-eventos 6d-invasiones-britanicas-1806"
+  },
+  {
+   "consulta": "1807-07-05..1807-07-07",
+   "debe": [
+    "Buenos Aires con AC contextual (defensa)",
+    "VRP vigente"
+   ],
+   "noDebe": [
+    "causalidad lineal hacia Mayo",
+    "trayectorias británicas"
+   ],
+   "fuente": "6D-eventos 6d-defensa-buenos-aires-1807"
+  },
+  {
+   "consulta": "1809-12-31",
+   "debe": [
+    "VRP vigente (sin fin en el tramo)",
+    "Intendencias de Buenos Aires, Córdoba, Salta, Cochabamba, Paraguay, La Plata, Potosí, La Paz con sus sedes",
+    "gobiernos de Montevideo, Misiones, Mojos, Chiquitos (atestiguados)",
+    "Puerto Soledad (administración española)"
+   ],
+   "noDebe": [
+    "Cuyo-Intendencia (1813)",
+    "provincias autónomas",
+    "Junta de mayo de 1810 (H4)"
+   ],
+   "fuente": "6S T12 (1810-05-25, H4); 6E:h1811"
+  },
+  {
+   "consulta": "cualquier año 1776-1809, regla de fin",
+   "debe": [
+    "un 'null' o fin ausente se muestra como desconocido o 'fuera del alcance verificado', nunca como 'hasta 2026'"
+   ],
+   "noDebe": [
+    "Virreinato, intendencias o gobiernos con fin = 2026"
+   ],
+   "fuente": "E19-P §extremos temporales"
+  },
+  {
+   "consulta": "cualquier año 1776-1809, ciudades",
+   "debe": [
+    "las ciudades persisten aunque cambie su dependencia (Tucumán: Santiago, Salta, Córdoba, Jujuy, La Rioja; Cuyo)",
+    "si una sede de plan desaparece, la ciudad sigue"
+   ],
+   "noDebe": [
+    "extinción de Mendoza/San Miguel al cesar sus planes",
+    "Gobernación del Tucumán = fin de las ciudades"
+   ],
+   "fuente": "manual E19-VR §3 'Organización/Sede'"
+  }
+ ],
+ "cambiosVigenciaMotor": [
+  {
+   "n": 1,
+   "tema": "Creación jurídica vs. confirmación",
+   "regla": "VRP: fase provisional 1776-08-01 y permanente 1777-10-27. history.end = 1777-10-27 en 6C:virreinato-1776 es la confirmación, no un fin: leerlo así extinguiría el virreinato."
+  },
+  {
+   "n": 2,
+   "tema": "Fin de E-VRP",
+   "regla": "Sin fecha de extinción: tratarlo como 'documentado sin fin' en 1776-1809 y 'desconocido' desde 1810 (H4). E18 lo marca solo_con_referencia por esa razón; basta con extremo fin 'desconocido' para pasarlo a 'documentada' desde 1776-08-01."
+  },
+  {
+   "n": 3,
+   "tema": "Planes vs. intendencias",
+   "regla": "E-PLAN-* son tipo 'plan' desde 1782-01-28 hasta 1783-08-05 (sustitución), con sede proyectada (aro punteado). E-I-CBA/SALTA/COCHA son de iure desde 1783-08-05; la implantación 'desde 1784' (6C) no tiene fecha por intendencia."
+  },
+  {
+   "n": 4,
+   "tema": "history.end de 6C:intendencias-1782-1784",
+   "regla": "1784 es el fin del período de implantación, no la extinción de ninguna entidad."
+  },
+  {
+   "n": 5,
+   "tema": "Sede ≠ vigencia de la entidad",
+   "regla": "Gobernación del Tucumán: entidad hasta 1783-08-05 (terminación jurídica) pero sede desconocida en 1776-1783: no dibujar Santiago ni Salta. Mendoza y San Miguel pierden la sede de plan sin dejar de ser ciudades."
+  },
+  {
+   "n": 6,
+   "tema": "Cuyo",
+   "regla": "E-CUYO-COL termina 1776-08-01 (cese de la etapa bajo Chile); no extingue Mendoza/San Juan. Dependencia: VRP (nivel intermedio desconocido) -> plan Mendoza 1782 -> Córdoba 1783. No comprimir el paso en 1782."
+  },
+  {
+   "n": 7,
+   "tema": "E-I-BA",
+   "regla": "Su 'inicio 1782' es la fecha de la norma que la declara 'ya establecida': inicio anterior desconocido, atestiguada desde 1782-01-28."
+  },
+  {
+   "n": 8,
+   "tema": "Gobernaciones RP y Paraguay",
+   "regla": "Coexisten con el VRP (el virrey era también gobernador); fin jurídico 1782 por transformación, instalación efectiva no verificada."
+  },
+  {
+   "n": 9,
+   "tema": "Transiciones intra-anuales",
+   "regla": "Años con tramos: 1776 (08-01), 1777 (10-27), 1782 (01-28), 1783 (08-05). No elegir 1 de enero o 31 de diciembre."
+  },
+  {
+   "n": 10,
+   "tema": "Fecha del acto de 1782",
+   "regla": "Usar 1782-01-28 con precisión de día (5D, colofón leído) en lugar de 'anio'; el history.start de 5D:ordenanza-intendentes-1782 en eventos.json es '1782' con precisión 'anio'."
+  },
+  {
+   "n": 11,
+   "tema": "Rango narrativo de s05 (1776-1784)",
+   "regla": "No activar planes o intendencias en una consulta de 1776; la selección fija la fecha, el rango solo da contexto."
+  },
+  {
+   "n": 12,
+   "tema": "Ubicaciones sucesivas en la proyección pública",
+   "regla": "La captura sintética de 1776 dibuja Gaboto y Santa Fe la Vieja pese a que la base declara sus fines (1529, 1660): exigir en la proyección pública el mismo filtrado por ubicación (hasta) que el visor interno, con prueba específica de 1776."
+  },
+  {
+   "n": 13,
+   "tema": "Inconsistencia de clave",
+   "regla": "camara.json (scene s05) lista el evento '5H:ordenanza-intendentes-1782' mientras eventos.json lo tiene como '5D:ordenanza-intendentes-1782': verificar que el mapeo no deje el evento sin ancla."
+  },
+  {
+   "n": 14,
+   "tema": "Documento privado de 1782",
+   "regla": "La capa IGN/ANIDA 'Virreinato 1782' (cinco intendencias) es referencia documental del año 1782, sin vigencia acreditada y con licencia pendiente: no usarla para 1783-1809 ni como perímetro; las otras tres intendencias de 1783 no están en ella."
+  },
+  {
+   "n": 15,
+   "tema": "Sedes fuera del contorno actual",
+   "regla": "Asunción, Montevideo, Potosí, La Plata, La Paz, Cochabamba, Santa Cruz y Lima solo con encuadre sudamericano (cameraContext existente) y referencia contemporánea; no ampliar la silueta argentina."
+  }
+ ],
+ "casosQueRequierenFuentesNuevas": [
+  {
+   "caso": "Instalación efectiva de cada intendencia",
+   "detalle": "Fechas por intendencia (la Real Cédula de 1783 cita una Real Orden de julio de 1782, con inconsistencia 20/29 de julio en el texto); toma de posesión de intendentes; implantación 'desde 1784' (6C).",
+   "fuenteSugerida": "Facsímil de la Ordenanza (S21) y estudios de Gavira Márquez (Diálogo Andino 42) y otros"
+  },
+  {
+   "caso": "Establecimiento de la Intendencia General de Ejército y Provincia de Buenos Aires",
+   "detalle": "Existía 'ya' en 1782-01-28; falta fecha y norma.",
+   "fuenteSugerida": "Real orden de creación de la Superintendencia (no integrada)"
+  },
+  {
+   "caso": "Dependencia de Cuyo entre 1776 y 1782",
+   "detalle": "Autoridad intermedia; San Luis (no nombrada en 6C para 1776).",
+   "fuenteSugerida": "Instrumentos de 1776-1782 sobre Cuyo; Michieli (TEFROS) leído solo como ficha"
+  },
+  {
+   "caso": "Sede del gobernador del Tucumán 1776-1783",
+   "detalle": "No documentada en lo integrado; pista indirecta (estudio 1741-1775 que lo ubica en Salta).",
+   "fuenteSugerida": "Historiografía del Tucumán colonial; actas de gobernadores (lectura directa)"
+  },
+  {
+   "caso": "Cotejo de la cédula de 1776 y de la de 1777",
+   "detalle": "Texto, localizador y fecha de confirmación; mención aislada del 1-IX-1776 (Comadrán Ruiz).",
+   "fuenteSugerida": "Transcripción/facsímil de AGI o similar"
+  },
+  {
+   "caso": "Asunción de funciones del primer virrey en Buenos Aires",
+   "detalle": "No consta en lo integrado; no inventar.",
+   "fuenteSugerida": "Biografía de Cevallos / documentos de la expedición"
+  },
+  {
+   "caso": "Distrito del Obispado de Buenos Aires y del de Tucumán",
+   "detalle": "Art. I define dos intendencias por obispado; sin delimitar, no hay lista fiable de ciudades de la Intendencia de Buenos Aires ni del plan de Tucumán.",
+   "fuenteSugerida": "Estudios sobre divisiones eclesiásticas coloniales"
+  },
+  {
+   "caso": "Entre Ríos, Montevideo y Misiones dentro de la Intendencia de Buenos Aires",
+   "detalle": "6S da E-I-BA como anterior de Entre Ríos, Corrientes y Santa Fe, pero Montevideo y Misiones son gobiernos aparte (arts. II, VII).",
+   "fuenteSugerida": "Ordenanza 1782 completa y estudios de Rocamora/Entre Ríos"
+  },
+  {
+   "caso": "Audiencia de Buenos Aires (1783) y otros cambios posteriores a la Ordenanza",
+   "detalle": "No integrados; no se afirman fechas.",
+   "fuenteSugerida": "Cédulas posteriores; Maeder, Manual de Historia Argentina Colonial"
+  },
+  {
+   "caso": "Segregaciones del Alto Perú (Puno 1796 y otras)",
+   "detalle": "T11 sin norma; fecha representada en esquema AGN sin producción conocida.",
+   "fuenteSugerida": "Norma original"
+  },
+  {
+   "caso": "Asentamientos nuevos de 1776-1809 no integrados",
+   "detalle": "Fuerte del Carmen (1779; fuentes secundarias), Orán (1794; 6C sin cotejo), Floridablanca/San Julián (1780 a c. 1783-84; fecha de abandono sin fuente única), Puerto Deseado, fortines de frontera bonaerense, villas de Entre Ríos y otras fundaciones. Solo Orán y el Fuerte del Carmen se proponen, con certeza baja.",
+   "fuenteSugerida": "Monografías específicas y actas; investigación de la costa patagónica (Viedma, Nacuzzi)"
+  },
+  {
+   "caso": "Gobierno de los treinta pueblos de Misiones y Moxos/Chiquitos",
+   "detalle": "Alcance espacial y fecha inicial.",
+   "fuenteSugerida": "Atlas de misiones IAPH/UNLP (leído en 6C) y fuentes primarias"
+  },
+  {
+   "caso": "Cartografía de época",
+   "detalle": "Cruz Cano 1775 (G09/G10) y Arrowsmith 1806 (G11) sin georreferenciación y con derechos pendientes; esquema 1796 (G04) sin fecha de producción; Chaco ~1780 (G05).",
+   "fuenteSugerida": "Originales con prueba de derechos"
+  },
+  {
+   "caso": "Invasiones inglesas: sede virreinal y autoridad",
+   "detalle": "6D indica que Sobremonte se retiró hacia Córdoba y que la destitución/elección de Liniers pertenece al proceso de 1807; no hay norma de traslado de la sede.",
+   "fuenteSugerida": "Fuentes primarias del proceso de 1807"
+  }
+ ],
+ "vacios": [
+  {
+   "periodo": "1776-1809",
+   "que": "Geometría histórica de cualquier jurisdicción",
+   "porque": "Ninguna integrada; el documento IGN 1782 es privado y contextual; 6S sin polígonos; 5G no validó capas anteriores a 1884."
+  },
+  {
+   "periodo": "1785-1805",
+   "que": "Hechos fechados propios",
+   "porque": "El repositorio no tiene eventos entre 1784 y 1806 (salvo Orán 1794 candidato y Puno 1796 contextual). Cobertura anual: persistencia con motivo explícito, no ausencia de historia."
+  },
+  {
+   "periodo": "1776-1783",
+   "que": "Sede del gobernador del Tucumán",
+   "porque": "No documentada en lo integrado."
+  },
+  {
+   "periodo": "1776-1809",
+   "que": "Puntos de sedes del Alto Perú, Asunción y Montevideo",
+   "porque": "Sin punto en el repo; solo referencias contemporáneas opcionales (Wikidata)."
+  },
+  {
+   "periodo": "1776-1809",
+   "que": "Pueblos indígenas",
+   "porque": "Sin evidencia localizada de período en el repo; solo advertencias de control efectivo."
+  }
+ ],
+ "matrizAnual": [
+  {
+   "anio": 1776,
+   "estado": "transicion",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [
+    "1776-08-01: creación provisional del VRP; cesa Cuyo bajo Chile"
+   ],
+   "representacionDominante": "SE Buenos Aires + VI; ciudades",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1777,
+   "estado": "transicion",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [
+    "1777-10-27: confirmación permanente"
+   ],
+   "representacionDominante": "SE + ficha de confirmación",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1778,
+   "estado": "persistencia",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1779,
+   "estado": "persistencia",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [
+    "1779-04-22: Fuerte del Carmen (propuesto, certeza baja)"
+   ],
+   "representacionDominante": "TX/RG; ciudades",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1780,
+   "estado": "persistencia",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1781,
+   "estado": "persistencia",
+   "marco": "VRP + Gobernación RP + Gobernación Tucumán (+ Cuyo en el VRP desde 1776-08-01)",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1782,
+   "estado": "transicion",
+   "marco": "VRP + planes de intendencia (desde 01-28) + Gobernación del Tucumán 'posible'",
+   "transiciones": [
+    "1782-01-28: Ordenanza (plan de ocho intendencias); fin jurídico de las gobernaciones RP y Paraguay (instalación incierta)"
+   ],
+   "representacionDominante": "SE de planes con aro punteado + ficha de la norma",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1783,
+   "estado": "transicion",
+   "marco": "VRP + planes hasta 08-04; intendencias de iure desde 08-05; Tucumán termina de iure",
+   "transiciones": [
+    "1783-08-05: modificaciones: planes -> Córdoba, Salta, Cochabamba; división del Tucumán"
+   ],
+   "representacionDominante": "SE de intendencias + VI de ciudades por demanda",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1784,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [
+    "implantación (6C, año general)"
+   ],
+   "representacionDominante": "SE + leyenda 'implantación desde 1784'",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1785,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1786,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1787,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1788,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1789,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1790,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1791,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1792,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1793,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1794,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [
+    "Orán (propuesto, certeza baja)"
+   ],
+   "representacionDominante": "CI de Orán (referencia contemporánea)",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1795,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1796,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [
+    "Puno (contextual, certeza baja)"
+   ],
+   "representacionDominante": "ficha/relación",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1797,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1798,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1799,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1800,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1801,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1802,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1803,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1804,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1805,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1806,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [
+    "1806-06-25..08-12 invasión británica (AC contextual)"
+   ],
+   "representacionDominante": "ciudades + AC",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1807,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [
+    "1807-07-05..07 defensa de Buenos Aires (AC contextual)"
+   ],
+   "representacionDominante": "ciudades + AC",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1808,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  },
+  {
+   "anio": 1809,
+   "estado": "persistencia",
+   "marco": "VRP + intendencias (BA, Paraguay, Córdoba, Salta, Cochabamba, La Plata, Potosí, La Paz) + gobiernos subordinados",
+   "transiciones": [],
+   "representacionDominante": "ciudades + SE de VRP/intendencias (según el año) con motivo de ausencia para geometría",
+   "geometria": "ninguna"
+  }
+ ],
+ "resumenCifras": {
+  "anios": 34,
+  "jurisdiccionesPropuestas": 22,
+  "asentamientosNuevos": 2,
+  "persistencias": 14,
+  "conexiones": 12,
+  "expectativasPrueba": 24,
+  "cambiosVigenciaMotor": 15,
+  "casosFuentesNuevas": 14,
+  "indigenas": 3,
+  "poligonosPropuestos": 0,
+  "areasPropuestas": 0,
+  "anosConTransicionIntraAnual": [
+   1776,
+   1777,
+   1782,
+   1783
+  ]
+ }
+}

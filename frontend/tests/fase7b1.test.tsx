@@ -627,7 +627,7 @@ describe('7B-1 · todo comienza sin aprobar y solo lo aprobado viaja a una compi
     // 7B-2 añadió 13 unidades de lugares indígenas (place:lugar-ind-*), también sin aprobar: el Barco conserva sus cuatro, en el mismo orden
     expect(places.filter((u) => !u.id.startsWith('place:lugar-ind-')).map((u) => u.id)).toEqual(STAGES.map((s) => `place:${s.place}`));
     expect(places.filter((u) => u.id.startsWith('place:lugar-ind-'))).toHaveLength(13);
-    expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298);
+    expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard' && u.id !== 'component:territorios-historicos' /* E19: unidad nueva enumerada aparte */)).toHaveLength(298);
     expect(REQUIRED_SCOPES.place).toEqual(['geografico', 'historico', 'derechos', 'publicacion']);
     const ev = evaluate(inv, { declaracionPublica: '', aprobaciones: [] });
     expect(ev.ok).toBe(false);

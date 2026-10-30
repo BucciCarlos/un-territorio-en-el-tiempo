@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildEstadosDoc, fechaBounds, stable as stableEstados, validateEstados } from '../scripts/lib/estados.mjs';
+import { adyacenciasDe, buildEstadosDoc, fechaBounds, stable as stableEstados, validateEstados } from '../scripts/lib/estados.mjs';
 import { buildTiemposDoc, cotas, fechaEstructuradaDeEvento, listaDeRevision, stable, validateTiempos, ventanaDeGuerra } from '../scripts/lib/estadosTiempos.mjs';
 import { buildInventory, evaluate, loadReview, defaultPaths, REQUIRED_SCOPES } from '../scripts/lib/publication.mjs';
 
@@ -284,13 +284,13 @@ describe('cortes censales', () => {
 });
 
 describe('narrativa protegida', () => {
-  // E10: huellas revisadas tras las correcciones bibliográficas E9-D/E10. E15-I: story.json y eventos.json cambian a propósito (textos finales de E12-RC y E14-R); E17-B: eventos.json cambia porque los acontecimientos 6S ya no heredan actores de las autoridades de sus entidades; camara.json y scenes.ts no. E17: scenes.ts (separación revisión/pública y numeración, agente A), story.json (p1983↔s20, títulos y fuentes 6G alineados) y eventos.json (actores 6S, p1983) cambian a propósito. E18: story.json y eventos.json (integración E16-D1–D4) cambian a propósito.
+  // E10: huellas revisadas tras las correcciones bibliográficas E9-D/E10. E15-I: story.json y eventos.json cambian a propósito (textos finales de E12-RC y E14-R); E17-B: eventos.json cambia porque los acontecimientos 6S ya no heredan actores de las autoridades de sus entidades; camara.json y scenes.ts no. E17: scenes.ts (separación revisión/pública y numeración, agente A), story.json (p1983↔s20, títulos y fuentes 6G alineados) y eventos.json (actores 6S, p1983) cambian a propósito. E19: scenes.ts (withSettlementFrames sin asentamientos ya terminados) cambia a propósito. E18: story.json y eventos.json (integración E16-D1–D4) cambian a propósito.
   // Las fechas y reglas territoriales se cotejan semánticamente; regenerar tiempos si cambia un insumo.
   const PROTEGIDOS: Record<string, string> = {
     'public/data/narrative/story.json': '97a7821899130bded9bba00e63e917ed4aaaa5ca4c5f58cf800bcbf8b55462ac',
     'public/data/narrative/eventos.json': '6b110eababa08d56d86ef753435a5f409272d341d9f77674687f11fc7bbbdde1',
     'public/data/narrative/camara.json': '886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b',
-    'src/story/scenes.ts': '04bee5fff6d2292f51ee3feb5b66da283c2b49bad8b999ede3b9dc5f55a2be38',
+    'src/story/scenes.ts': 'e9a478bd1c5d80cf55d22a3f6731c90ff4c5ead827837a2e27852e29551f7f26',
   };
   it('story.json, eventos.json, camara.json y scenes.ts no se modificaron', () => {
     for (const [p, h] of Object.entries(PROTEGIDOS)) expect(sha(p), p).toBe(h);
@@ -324,7 +324,8 @@ describe('texto público y compatibilidad con el catálogo E1', () => {
     expect(mut((s) => { s.entradas['scene:s05'].justificacion = 'Ver la carpeta research/ del equipo para la fuente.'; })).toMatch(/s05/);
   });
   it('el catálogo E1 sigue siendo válido y su documento publicado coincide (incluido «plano»)', () => {
-    const ctx = { jur: JUR, eventos: EVENTOS.events };
+    // E19: el generador recibe además la vecindad de grupos de cada portador (como build-estados.mjs).
+    const ctx = { jur: JUR, eventos: EVENTOS.events, adyacencias: adyacenciasDe(JUR, (c: string) => JSON.parse(read(`public/data/geo/jurisdicciones/${c}.json`))) };
     expect(validateEstados(CAT, ctx).errors).toEqual([]);
     expect(read('public/data/estados/estados.json')).toBe(stableEstados(buildEstadosDoc(CAT, ctx)));
   });

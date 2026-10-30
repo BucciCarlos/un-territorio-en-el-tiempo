@@ -139,7 +139,7 @@ describe('inventario de unidades aprobables (con el hash de su contenido efectiv
     expect(n('point')).toBe(36);
     expect(n('resource')).toBe(2);
     expect(inv.units.filter((u) => u.kind === 'component').map((u) => u.id).sort()).toEqual([
-      'component:base-geografica', 'component:censos', 'component:estados', 'component:jurisdicciones', 'component:limites-actuales', 'component:matriz-estatus',
+      'component:base-geografica', 'component:censos', 'component:estados', 'component:jurisdicciones', 'component:limites-actuales', 'component:matriz-estatus', 'component:territorios-historicos' /* E19 */,
     ]);
     expect(new Set(inv.units.map((u) => u.id)).size).toBe(inv.units.length);
   });

@@ -18,7 +18,7 @@
  *  · cualquier geometría poligonal o itinerario.
  * El archivo resultante es de la vista de revisión: no pertenece a ningún componente aprobable y no viaja a la compilación pública.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -30,9 +30,35 @@ const OUT = join(DATA, 'territorios/historicos.json');
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 /** Construye el documento a partir de la base y los insumos (función pura; devuelve también los errores de contrato). */
-export function build({ base, eventos, camara, catalogo, estados }) {
+export function build({ base, eventos, camara, catalogo, estados, propuestas = null }) {
   const errors = [];
   const fail = (msg) => errors.push(msg);
+  const e19 = base.e19 ?? null;
+  /* E19 · cita de una propuesta histórica: el registro debe existir en la propuesta y mencionar el valor citado (si las propuestas están disponibles). */
+  const textoPropuesta = new Map(Object.entries(propuestas ?? {}).map(([k, v]) => [k, JSON.stringify(v)]));
+  function citar(segun, valor, ctx) {
+    if (!segun?.propuesta) { fail(`${ctx}: valor E19 sin propuesta citada`); return; }
+    if (segun.propuesta === 'E19-VR' || !propuestas) return;
+    const t = textoPropuesta.get(segun.propuesta);
+    if (!t) { fail(`${ctx}: propuesta inexistente ${segun.propuesta}`); return; }
+    if (segun.registro && !t.includes(`"${segun.registro}"`) && !t.includes(segun.registro)) fail(`${ctx}: la propuesta ${segun.propuesta} no contiene el registro ${segun.registro}`);
+    if (valor !== undefined && valor !== null && !t.includes(String(valor))) fail(`${ctx}: la propuesta ${segun.propuesta} no menciona «${valor}»`);
+  }
+  const textoSegun = (g) => `${g.propuesta} › ${g.registro ?? ''}${g.campo ? ` › ${g.campo}` : ''}`;
+  const fechaE19 = (f, ctx) => {
+    if (!f) return null;
+    citar(f.segun, f.fecha ?? f.anio, ctx);
+    return { anio: f.anio, ...(f.motivo ? { motivo: f.motivo === 'traslado' ? 'traslado' : 'abandono' } : {}), precision: f.precision, segun: textoSegun(f.segun),
+      valorCitado: f.fecha ?? (f.hastaFecha ? `${f.anio}-${f.hastaFecha.slice(0, 4)}` : String(f.anio)) };
+  };
+  /* Extremo tipado de E19 → forma publicada (el dominio lo traduce a `Extremo`). */
+  const extremoE19 = (x, ctx) => {
+    if (!x) return null;
+    if (x.tipo === 'continuidad_documentada') { citar(x.segun, null, ctx); return { tipo: x.tipo, constatacion: x.constatacion, segun: textoSegun(x.segun), ...(x.nota ? { nota: x.nota } : {}) }; }
+    if (x.tipo === 'fuera_del_alcance_verificado') return { tipo: x.tipo, limite: x.limite, segun: typeof x.segun === 'string' ? x.segun : textoSegun(x.segun) };
+    if (x.tipo === 'desconocido') return { tipo: x.tipo, motivo: x.motivo ?? 'sin dato' };
+    return { tipo: 'documentado', anio: x.anio, ...(x.fecha ? { fecha: x.fecha } : {}), ...(x.hastaFecha ? { hastaFecha: x.hastaFecha } : {}), precision: x.precision ?? 'anio', ...(x.motivo ? { motivo: x.motivo } : {}), ...(x.nota ? { nota: x.nota } : {}) };
+  };
   const events = eventos.events;
   const ev = (key) => {
     const e = events[key];
@@ -118,6 +144,18 @@ export function build({ base, eventos, camara, catalogo, estados }) {
         descripcionDocumental: doc.regionDescription, fuentesRegion: (doc.sources ?? []).map((s) => s.ref ?? s.id ?? String(s)),
       };
     }
+    if (p.fuente === 'e19') {
+      const q = e19?.puntos?.[p.id];
+      if (!q) { fail(`${ctx}: punto E19 inexistente: ${p.id}`); return null; }
+      if (q.registro.startsWith('georef:')) citar({ propuesta: q.segun.propuesta, registro: q.registro }, String(q.lon), ctx);
+      if (q.clase !== 'referencia_contemporanea' && q.clase !== 'region_documentada') fail(`${ctx}: un punto E19 solo puede ser referencia contemporánea o región`);
+      return {
+        lon: q.lon, lat: q.lat, clase: q.clase,
+        procedencia: { archivo: q.registro.startsWith('georef:') ? 'georef:INDEC' : 'geo/jurisdicciones/1869.json', id: q.registro },
+        nombreRegistro: q.nombre, evidencia: `Consulta ${q.consulta}; ${textoSegun(q.segun)}`, licencia: q.licencia, advertenciaRegistro: q.advertencia,
+        ...(q.descripcionDocumental ? { descripcionDocumental: q.descripcionDocumental } : {}),
+      };
+    }
     fail(`${ctx}: fuente de punto no reconocida: ${p.fuente}`);
     return null;
   }
@@ -156,6 +194,47 @@ export function build({ base, eventos, camara, catalogo, estados }) {
       advertencia: a.advertencia,
     };
   });
+  /* ── E19 · ajustes de asentamientos existentes y ciudades nuevas de las propuestas ── */
+  for (const [id, aj] of Object.entries(e19?.ajustesAsentamientos ?? {})) {
+    const a = asentamientos.find((x) => x.id === id);
+    if (!a) { fail(`ajuste E19 de un asentamiento inexistente: ${id}`); continue; }
+    if (aj.agregarUbicacion) {
+      const p = punto({ fuente: 'e19', id: aj.agregarUbicacion.punto }, `asentamiento ${id} (E19)`);
+      const e = events[a.origen.evento];
+      a.ubicaciones.push({ rotulo: aj.agregarUbicacion.rotulo, desde: { anio: a.vigencia.desde, segun: `${a.origen.evento} › start`, valorCitado: String(e?.history?.start ?? a.vigencia.desde) }, hasta: null, punto: p });
+      a.representacion = 'punto_de_referencia';
+      delete a.sinPunto;
+    }
+    if (aj.finUltima) a.ubicaciones[a.ubicaciones.length - 1].fin = extremoE19(aj.finUltima, `asentamiento ${id}.fin`);
+    if (aj.identidad) { a.identidad = aj.identidad; a.continuidadIdentidad = aj.continuidadIdentidad ?? 'documentada'; }
+    if (aj.finSinPunto) {
+      const f = fechaE19(aj.finSinPunto, `asentamiento ${id}.finSinPunto`);
+      a.vigencia.hasta = f.anio; a.vigencia.fin = f.motivo ?? 'abandono'; a.vigencia.finPrecision = aj.finSinPunto.precision; a.vigencia.segunFin = f.segun;
+    }
+  }
+  for (const n of e19?.asentamientos ?? []) {
+    const ctx = `asentamiento E19 ${n.id}`;
+    if (asentamientos.some((x) => x.id === n.id)) { fail(`${ctx}: id duplicado`); continue; }
+    const ubic = n.ubicaciones.map((u, i) => {
+      const desde = fechaE19(u.desde, `${ctx}[${i}].desde`);
+      const finD = u.fin?.tipo === 'documentado' ? fechaE19(u.fin, `${ctx}[${i}].fin`) : null;
+      return { rotulo: u.rotulo, desde, hasta: finD ? { anio: finD.anio, motivo: finD.motivo ?? 'abandono', segun: finD.segun, valorCitado: finD.valorCitado } : null, fin: extremoE19(u.fin, `${ctx}[${i}].fin`), punto: punto({ fuente: 'e19', id: u.punto }, ctx) };
+    });
+    const vsp = n.vigenciaSinPunto ? { desde: fechaE19(n.vigenciaSinPunto.desde, `${ctx}.desde`), fin: extremoE19(n.vigenciaSinPunto.fin, `${ctx}.fin`) } : null;
+    if (vsp?.fin?.tipo === 'documentado') citar(n.vigenciaSinPunto.fin.segun, n.vigenciaSinPunto.fin.fecha ?? n.vigenciaSinPunto.fin.anio, `${ctx}.fin`);
+    const region = ubic.some((u) => u.punto?.clase === 'region_documentada');
+    const first = ubic[0]?.desde ?? vsp?.desde;
+    const finDoc = ubic.length ? ubic[ubic.length - 1].hasta : vsp?.fin?.tipo === 'documentado' ? vsp.fin : null;
+    asentamientos.push({
+      id: n.id, nombre: n.nombre, nombreFundacional: null, naturaleza: n.naturaleza, prioridad: n.prioridad,
+      origen: { propuesta: n.origen.propuesta, registro: n.origen.registro, tipo: 'propuesta_e19', fecha: first?.valorCitado ?? null },
+      grado: region ? 'B' : 'C', representacion: !ubic.length ? 'sin_representacion' : region ? 'etiqueta_regional' : 'punto_de_referencia', exacta: false,
+      vigencia: { desde: first?.anio ?? null, hasta: finDoc?.anio ?? null, fin: finDoc ? (finDoc.motivo === 'traslado' ? 'traslado' : 'abandono') : null },
+      certeza: n.certeza, ubicaciones: ubic, fuentes: n.fuentes,
+      ...(n.sinPunto ? { sinPunto: n.sinPunto } : {}), ...(vsp ? { vigenciaSinPunto: vsp } : {}),
+      advertencia: n.advertencia,
+    });
+  }
   const asentById = new Map(asentamientos.map((a) => [a.id, a]));
 
   /* ── Organizaciones de época: solo sedes documentadas, nunca polígonos ── */
@@ -169,12 +248,29 @@ export function build({ base, eventos, camara, catalogo, estados }) {
       refsByEntity.set(en.id, [...(refsByEntity.get(en.id) ?? []), k]);
     }
   }
-  const represented = new Set(base.organizaciones.map((o) => o.entidad));
-  const unplaced = new Set(base.organizacionesSinUbicar.map((o) => o.entidad));
+  const e19Orgs = e19?.organizaciones ?? [];
+  const e19Agregadas6S = new Set(e19Orgs.filter((o) => o.accion === 'agregar' && o.entidad.startsWith('6S:')).map((o) => o.entidad));
+  const represented = new Set([...base.organizaciones.map((o) => o.entidad), ...e19Agregadas6S]);
+  const unplaced = new Set(base.organizacionesSinUbicar.map((o) => o.entidad).filter((id) => !e19Agregadas6S.has(id)));
   for (const id of entities.keys()) if (!represented.has(id) && !unplaced.has(id)) fail(`entidad ${id} (${entities.get(id).title}) sin decisión de representación`);
   for (const id of represented) if (unplaced.has(id)) fail(`entidad ${id} representada y sin ubicar a la vez`);
   for (const id of [...represented, ...unplaced]) if (!entities.has(id)) fail(`entidad inexistente en eventos.json: ${id}`);
 
+  /* E19 · enlace explícito con la entidad del catálogo de estados (misma provincia) y cambios documentados que la afectan: la sede registrada
+     (sin fechas propias) solo se sostiene hasta el primer cambio documentado posterior a su inicio; la continuidad de la entidad la documenta el
+     catálogo dentro de su alcance, no un «hasta hoy». La sustitución de la sede por una atribución se decide POR ENTIDAD en el visor. */
+  const enlaceEstados = (o, ctx) => {
+    if (o.entidadEstados === undefined) return {};
+    if (!Object.hasOwn(estados.entidades ?? {}, o.entidadEstados)) { fail(`${ctx}: entidadEstados desconocida (${o.entidadEstados})`); return {}; }
+    const cambios = (estados.cambios ?? []).filter((c) => (c.afecta ?? []).includes(o.entidadEstados)).map((c) => {
+      const f = c.fecha;
+      const lo = f.tipo === 'intervalo' ? f.desde : f.tipo === 'dia' ? f.valor : f.tipo === 'anio' ? `${f.valor}-01-01` : f.tipo === 'mes' ? `${f.valor}-01` : null;
+      const hi = f.tipo === 'intervalo' ? f.hasta : f.tipo === 'dia' ? f.valor : f.tipo === 'anio' ? `${f.valor}-12-31` : null;
+      return { cambio: c.id, lo, hi };
+    }).sort((a, b) => String(a.lo).localeCompare(String(b.lo)) || a.cambio.localeCompare(b.cambio));
+    const vigenteAlCierre = (estados.estados ?? []).some((s) => s.entidad === o.entidadEstados && s.vigencia?.hasta?.abierto === 'vigente_al_cierre_del_alcance');
+    return { entidadEstados: o.entidadEstados, catalogo: { cambios, vigenteAlCierre, alcance: { desde: estados.alcance.desde, hasta: estados.alcance.hasta } } };
+  };
   const organizaciones = base.organizaciones.map((o) => {
     const en = entities.get(o.entidad) ?? {};
     const ctx = `organización ${o.entidad}`;
@@ -186,22 +282,62 @@ export function build({ base, eventos, camara, catalogo, estados }) {
     if (!['documentada', 'continua', 'solo_con_referencia'].includes(o.vigencia)) fail(`${ctx}: regla de vigencia desconocida`);
     if (o.vigencia !== 'documentada' && !o.motivoVigencia) fail(`${ctx}: falta motivoVigencia`);
     if (o.sustituye && !represented.has(o.sustituye)) fail(`${ctx}: sustituye a una organización no representada`);
+    const enlace = enlaceEstados(o, ctx);
     return {
       entidad: o.entidad, nombre: en.title, rotulo: o.rotulo, tipo: en.type, nivel: o.nivel, prioridad: o.prioridad,
       grado: 'C', representacion: 'etiqueta_en_sede', exacta: false,
       sede: { texto: en.seat, punto: punto(o.sede.punto, ctx), ...(o.sede.nota ? { nota: o.sede.nota } : {}) },
       vigencia: { desde, hasta, regla: o.vigencia, inicioRegistrado: en.start ?? '', finRegistrado: en.end ?? '', ...(o.motivoVigencia ? { motivo: o.motivoVigencia } : {}) },
       ...(o.sustituye ? { sustituye: o.sustituye } : {}),
+      ...enlace,
       reclamo: en.claim ?? null, certeza: 'sede_documentada_sin_limites',
       fuentes: en.sourceIds ?? [], limitaciones: en.limitations ?? '', eventos: refsByEntity.get(o.entidad) ?? [],
       advertencia: 'Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.',
     };
   });
+  /* ── E19 · sedes por fases (y organizaciones nuevas) ── */
+  const fasesDe = (o, ctx) => (o.fasesSede ?? []).map((f, i) => {
+    const p = punto(f.punto, `${ctx}.fasesSede[${i}]`);
+    citar(f.segun, null, `${ctx}.fasesSede[${i}]`);
+    if (!['documentada', 'posible', 'proyectada'].includes(f.estado)) fail(`${ctx}: estado de sede inválido ${f.estado}`);
+    return { punto: p, inicio: { anio: f.desde.anio, ...(f.desde.fecha ? { fecha: f.desde.fecha } : {}), precision: f.desde.precision }, fin: extremoE19(f.fin, `${ctx}.fasesSede[${i}].fin`), estado: f.estado, segun: textoSegun(f.segun), ...(f.nota ? { nota: f.nota } : {}) };
+  });
+  const vigE19 = (v) => v && ({ ...(v.inicio ? { inicio: { anio: v.inicio.anio, ...(v.inicio.fecha ? { fecha: v.inicio.fecha } : {}), precision: v.inicio.precision } } : {}), ...(v.fin ? { fin: extremoE19(v.fin, 'vigencia') } : {}) });
+  for (const x of e19Orgs) {
+    const ctx = `organización E19 ${x.entidad}`;
+    if (x.entidadEstados !== undefined && !Object.hasOwn(estados.entidades ?? {}, x.entidadEstados)) fail(`${ctx}: entidadEstados desconocida (${x.entidadEstados})`);
+    const fases = fasesDe(x, ctx);
+    if (!fases.length || !fases[0].punto) { fail(`${ctx}: sin sede con punto`); continue; }
+    if (x.accion === 'ajustar') {
+      const o = organizaciones.find((y) => y.entidad === x.entidad);
+      if (!o) { fail(`${ctx}: organización a ajustar inexistente`); continue; }
+      o.fasesSede = fases;
+      if (x.vigencia) {
+        const v = vigE19(x.vigencia);
+        o.vigencia = { ...o.vigencia, regla: x.vigencia.regla ?? o.vigencia.regla, ...(v.inicio ? { desde: v.inicio.anio, inicio: v.inicio } : {}), ...(v.fin ? { fin: v.fin, ...(v.fin.tipo === 'documentado' ? { hasta: v.fin.anio } : {}) } : {}) };
+      }
+      continue;
+    }
+    const en = entities.get(x.entidad);
+    if (x.entidad.startsWith('6S:') && !en) { fail(`${ctx}: entidad 6S inexistente en eventos.json`); continue; }
+    const enlace = x.entidadEstados ? enlaceEstados({ entidadEstados: x.entidadEstados }, ctx) : {};
+    const v = vigE19(x.vigencia) ?? {};
+    organizaciones.push({
+      entidad: x.entidad, nombre: en?.title ?? x.rotulo, rotulo: x.rotulo, tipo: en?.type ?? x.nivel, nivel: x.nivel, prioridad: x.prioridad,
+      grado: 'C', representacion: 'etiqueta_en_sede', exacta: false,
+      sede: { texto: fases[0].punto.nombreRegistro ?? '', punto: fases[0].punto },
+      vigencia: { desde: v.inicio?.anio ?? null, hasta: v.fin?.tipo === 'documentado' ? v.fin.anio : null, regla: x.vigencia.regla, ...(v.inicio ? { inicio: v.inicio } : {}), ...(v.fin ? { fin: v.fin } : {}) },
+      ...enlace, fasesSede: fases,
+      reclamo: en?.claim ?? null, certeza: 'sede_documentada_sin_limites',
+      fuentes: en?.sourceIds?.length ? en.sourceIds : [...new Set(fases.map((f) => f.segun))], limitaciones: en?.limitations ?? '', eventos: refsByEntity.get(x.entidad) ?? [],
+      advertencia: 'Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo.',
+    });
+  }
   for (const o of organizaciones) if (!o.fuentes.length) fail(`organización ${o.entidad}: sin fuentes`);
   const orgById = new Map(organizaciones.map((o) => [o.entidad, o]));
-  const sinUbicar = base.organizacionesSinUbicar.map((o) => {
+  const sinUbicar = base.organizacionesSinUbicar.filter((o) => !e19Agregadas6S.has(o.entidad)).map((o) => {
     const en = entities.get(o.entidad) ?? {};
-    return { entidad: o.entidad, nombre: en.title, tipo: en.type, sede: en.seat ?? '', desde: years(en.start)[0] ?? null, hasta: years(en.end)[0] ?? null, motivo: o.motivo, detalle: o.detalle, fuentes: en.sourceIds ?? [], eventos: refsByEntity.get(o.entidad) ?? [] };
+    return { entidad: o.entidad, nombre: en.title, tipo: en.type, sede: en.seat ?? '', desde: years(en.start)[0] ?? null, hasta: years(en.end)[0] ?? null, motivo: o.motivo, detalle: o.detalle, fuentes: en.sourceIds ?? [], eventos: refsByEntity.get(o.entidad) ?? [], ...enlaceEstados(o, `organización sin ubicar ${o.entidad}`) };
   });
 
   /* ── Vínculos esquemáticos: relación documentada, sin itinerario ── */
@@ -270,6 +406,23 @@ export function build({ base, eventos, camara, catalogo, estados }) {
   const txt = JSON.stringify({ asentamientos, organizaciones, conexiones });
   if (/"(Polygon|MultiPolygon|LineString|coordinates|ruta|route)"/.test(txt)) fail('un recurso nuevo contiene geometría poligonal o un itinerario');
 
+  /* ── E19 · acontecimientos clasificados por dato y esquemas de dirección ── */
+  const acontecimientosVisuales = (e19?.acontecimientosVisuales ?? []).map((a) => {
+    const ctx = `acontecimiento visual ${a.evento}`;
+    if (!events[a.evento]) fail(`${ctx}: acontecimiento inexistente`);
+    if (!camara.points[a.ancla]) fail(`${ctx}: ancla inexistente en camara.json (${a.ancla})`);
+    if (a.esCampoDeBatalla !== false) fail(`${ctx}: el punto de referencia no puede declararse campo de batalla`);
+    citar(a.segun, null, ctx);
+    return { evento: a.evento, codigo: a.codigo, tipo: a.tipo, ancla: a.ancla, esCampoDeBatalla: false, advertencia: a.advertencia, segun: textoSegun(a.segun) };
+  });
+  const expediciones = (e19?.expediciones ?? []).map((x) => {
+    const evs = Object.entries(events).filter(([, e]) => (e.history?.expeditions ?? []).some((y) => y.id === x.id)).map(([k]) => k);
+    if (!evs.length) fail(`esquema ${x.id}: ninguna expedición registrada con ese id`);
+    if (evs.some((k) => (events[k].history.expeditions.find((y) => y.id === x.id)?.route ?? 'none') !== 'none')) fail(`esquema ${x.id}: la expedición declara ruta; un esquema de dirección exige route: none`);
+    citar(x.segun, null, `esquema ${x.id}`);
+    return { id: x.id, eventos: evs, texto: x.texto, advertencia: x.advertencia, tipo: x.tipo, segun: textoSegun(x.segun) };
+  });
+
   const doc = {
     schemaVersion: 1,
     role: 'historical_territories_layers',
@@ -282,7 +435,7 @@ export function build({ base, eventos, camara, catalogo, estados }) {
     principios: base.principios,
     traspasoAEstados: base.traspasoAEstados,
     recursosExistentes: base.recursosExistentes,
-    asentamientos, organizaciones, organizacionesSinUbicar: sinUbicar, redes, conexiones, secuencias,
+    asentamientos, organizaciones, organizacionesSinUbicar: sinUbicar, redes, conexiones, secuencias, acontecimientosVisuales, expediciones,
     counts: {
       asentamientos: asentamientos.length, asentamientosDibujables: asentamientos.filter((a) => a.ubicaciones.length).length,
       organizaciones: organizaciones.length, organizacionesSinUbicar: sinUbicar.length,
@@ -300,7 +453,14 @@ export function readInputs() {
     camara: read(join(DATA, 'narrative/camara.json')),
     catalogo: read(join(DATA, 'localizaciones/catalogo.json')),
     estados: read(join(DATA, 'estados/estados.json')),
+    propuestas: leerPropuestas(),
   };
+}
+/** Propuestas históricas E19 (solo lectura) para comprobar las citas de la base; si la carpeta no está, la comprobación se omite. */
+function leerPropuestas() {
+  const dir = resolve(ROOT, '../research/e19/propuestas');
+  if (!existsSync(dir)) return null;
+  return Object.fromEntries(['1516-1600', '1601-1775', '1776-1809', '1810-1861', '1862-1913', '1914-2026'].filter((t) => existsSync(join(dir, `${t}.json`))).map((t) => [t, read(join(dir, `${t}.json`))]));
 }
 
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);

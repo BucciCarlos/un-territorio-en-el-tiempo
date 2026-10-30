@@ -68,7 +68,9 @@ describe('E18 · capas 2, 3 y 5 por vigencia, consistentes al navegar', () => {
     direct.unmount();
     const { container } = renderApp('#h=s04');
     await waitReady(container);
-    await waitFor(() => expect(hcities(container)).toEqual(expect.arrayContaining(['santiago-del-estero:vigente'])));
+    // E19 tanda 2: el encuadre de conjunto de s04 ya no se estira hasta Gaboto (Sancti Spíritu, abandonado en 1529): se centra en las ciudades vigentes
+    // de Cuyo, y Santiago del Estero (vigente) queda fuera del recuadro, no fuera del mapa histórico.
+    await waitFor(() => expect(hcities(container)).toEqual(expect.arrayContaining(['mendoza:vigente'])));
     expect(hcities(container).join(' ')).not.toMatch(/sancti-spiritu|cordoba/);
     go('#h=s05');
     await waitFor(() => expect(hcities(container).join(' ')).toMatch(/cordoba/));
@@ -122,13 +124,17 @@ describe('E18 · capas 2, 3 y 5 por vigencia, consistentes al navegar', () => {
     expect(container.querySelector('[data-asentamiento^="barco"]')).toBeNull();
   });
 
-  it('sin el archivo de capas históricas el mapa conserva el comportamiento anterior (ciudades acumuladas de la escena) y la silueta', async () => {
+  /* E19 (cambio intencional): sin el archivo de capas históricas ya NO se acumulan ciudades de escenas anteriores (sin vigencia verificable un
+     marcador de fundación no es una ciudad activa: caso 1776, Gaboto/Santa Fe la Vieja) y la escena muestra solo sus acontecimientos YA ocurridos en la
+     fecha consultada (s04: 2-III-1561, fundación de Mendoza; San Juan 1562 y las posteriores no se muestran como ocurridas). */
+  it('sin el archivo de capas históricas: sin ciudades heredadas, solo los acontecimientos ya ocurridos de la escena, y la silueta', async () => {
     const f = controlledFetch();
     f.fail('territorios/historicos.json');
     const { container } = renderApp('#h=s04', f.fn);
     await waitReady(container);
     expect(screen.getByTestId('ref-silhouette')).toBeInTheDocument();
-    expect(container.querySelectorAll('.sx-city').length).toBe(3);
+    expect(container.querySelectorAll('.sx-city[data-kind="earlier"]').length).toBe(0);
+    await waitFor(() => expect([...container.querySelectorAll('.sx-city')].map((e) => e.getAttribute('data-testid'))).toEqual(['settlement-mendoza']));
     expect(container.querySelector('[data-testid="historical-layers"]')).toBeNull();
   });
 });

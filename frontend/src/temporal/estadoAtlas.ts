@@ -11,9 +11,37 @@
 import {
   consultaDeEntrada, indexarCatalogo, resolverEstado,
   type Aviso, type CatalogoIndexado, type ConsultaEstado, type ControlEnFecha, type EntidadEnFecha, type EstadoEnFecha, type EstadosDoc,
-  type FuenteEnFecha, type PortadorElegido, type ResultadoEstado, type TiemposDoc,
+  type FuenteEnFecha, type MotivoParcial, type PortadorElegido, type ResultadoEstado, type TiemposDoc, type TramoAplicable,
 } from './estados';
 import type { TimelineEntry } from './model';
+import type { ConsultaTemporal } from './consulta';
+
+/** E19 · política de resolución: `marco_completo` (legado H0, reproducido sin cambios) o el contrato parcial versionado. */
+export type PoliticaEstado = 'marco_completo' | 'parcial-v1';
+/** Representación de cada entidad bajo el contrato parcial: atribución sustentada o, si no, motivo explícito (la capa de sedes decide su sustituto). */
+export interface EntidadParcialVista { entidad: string; nombre: string; representacion: 'atribucion' | 'sin_atribucion_dibujada'; grupo?: string; uso?: 'observacion' | 'referencia_condicionada'; motivo?: MotivoParcial; texto: string | null; tramos: TramoAplicable[] }
+export interface VistaParcial {
+  contrato: 'parcial-v1';
+  /** Grupos del portador que se pueden dibujar (rellenos) y regla para sus líneas compartidas. */
+  grupos: string[];
+  /** Grupos del portador enlazados a algún estado del catálogo (los demás solo se dibujan en la observación exacta). */
+  gruposConocidos: string[];
+  arcos: 'solo_entre_grupos_dibujados';
+  entidades: EntidadParcialVista[];
+  /** Resumen para la leyenda: «se dibujan N de M jurisdicciones…» (null si se dibujan todas o ninguna). */
+  resumen: string | null;
+}
+const MOTIVO_TEXTO: Record<MotivoParcial, string> = {
+  estado_posible_no_cierto: 'situación jurídica en transición o discutida en la fecha',
+  estado_sin_geometria: 'sin reconstrucción cartográfica para su condición en la fecha',
+  aplicabilidad_no_cubre_la_consulta: 'ninguna reconstrucción es aplicable a esta fecha (un cambio documentado propio o vecino la acota)',
+  aplicable_en_otro_portador: 'solo sería aplicable con otro corte: no se mezclan reconstrucciones de fechas distintas',
+  suprimida_por_la_entrada: 'esta entrada no dibuja geometría administrativa',
+  consulta_fuera_del_alcance: 'fuera del período documentado (1862–1994)',
+  consulta_sin_fecha: 'sin fecha consultable',
+  entrada_editorial: 'entrada editorial',
+  compilacion_publica_sin_aprobacion: 'no forma parte de esta edición',
+};
 
 export type Compilacion = 'revision' | 'publica';
 export type Situacion = 'con_estado' | 'sin_estado' | 'fuera_del_alcance' | 'sin_fecha';
@@ -46,6 +74,8 @@ export interface VistaEstado {
   control: ControlVista[];
   fuentes: FuenteVista[];
   resultado: ResultadoEstado;
+  /** E19 · solo con la política `parcial-v1`: en ese caso `portador`, `naturaleza` y `sinDibujo` derivan de ella. */
+  parcial: VistaParcial | null;
 }
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -118,9 +148,10 @@ export function vistaDeResultado(r: ResultadoEstado, extra: { motivoSuprimida?: 
   const situacion: Situacion = r.catalogo === 'sin_estado_por_entrada' ? 'sin_estado'
     : r.catalogo === 'sin_fecha' ? 'sin_fecha'
       : r.catalogo === 'dentro_del_alcance' ? 'con_estado' : 'fuera_del_alcance';
-  const portador = r.marco.aplicable ? r.marco.portador : null;
+  const p = r.parcial;
+  const portador = p ? (p.grupos.length ? p.portador : null) : r.marco.aplicable ? r.marco.portador : null;
   const naturaleza: NaturalezaDibujo = !portador ? 'sin_geometria' : portador.uso === 'observacion_exacta' ? 'observacion_censal' : 'referencia_censal_condicionada';
-  const entidades = r.entidades.map(vistaEntidad);
+  const entidades = r.entidades.map(vistaEntidad).map((e) => (p ? { ...e, dibuja: p.grupos.some((g) => g.entidad === e.entidad) } : e));
   const nominal = (e: EntidadVista) => e.estados.some((s) => s.plano === 'jurisdiccion_nominal');
   const porPlano = {
     jurisdiccion_nominal: entidades.filter(nominal),
@@ -130,13 +161,22 @@ export function vistaDeResultado(r: ResultadoEstado, extra: { motivoSuprimida?: 
   const control: ControlVista[] = r.entidades.flatMap((e) => (Array.isArray(e.planos.controlEfectivo) ? e.planos.controlEfectivo.map((c) => ({ entidad: e.entidad, nombre: e.nombre, control: c })) : []));
   // Las fuentes retenidas o restringidas no se muestran nunca; el resto, sin repetir.
   const fuentes = [...new Map(r.entidades.flatMap((e) => e.estados.flatMap((s) => s.fuentes)).filter((x) => !x.restringida).map((x) => [x.ref, { ref: x.ref, titulo: x.titulo, url: x.url, lecturaOficial: x.lecturaOficial }])).values()];
+  const motivoMarco: string | null = p ? (p.grupos.length ? null : p.motivoSinDibujo === 'aplicabilidad_no_cubre_la_consulta' ? 'sin_portador_para_el_estado' : p.motivoSinDibujo) : r.marco.motivoSinDibujo;
   const sinDibujo = situacion === 'con_estado' && r.consulta.geometria === 'suprimida' && motivoSuprimida
     ? motivoSuprimida
-    : situacion === 'sin_estado' || portador || !r.marco.motivoSinDibujo ? null : SIN_DIBUJO[r.marco.motivoSinDibujo] ?? null;
+    : situacion === 'sin_estado' || portador || !motivoMarco ? null : SIN_DIBUJO[motivoMarco] ?? null;
+  const parcial: VistaParcial | null = p ? {
+    contrato: p.contrato, grupos: p.grupos.map((g) => g.grupo), gruposConocidos: p.gruposConocidos, arcos: p.arcos,
+    entidades: p.entidades.map((e) => ({ ...e, texto: e.motivo ? MOTIVO_TEXTO[e.motivo] : null })),
+    resumen: p.grupos.length && p.grupos.length < p.entidades.length
+      ? `Se dibujan ${p.grupos.length} de ${p.entidades.length} jurisdicciones con una reconstrucción aplicable a esta fecha; las demás se indican por su sede o en la leyenda, con el motivo.`
+      : null,
+  } : null;
   return {
     entradaId: r.consulta.entradaId, situacion, fecha: f, naturaleza, portador, sinDibujo,
-    leyenda: r.leyenda, avisos: avisosVisibles(r, entidades, f, operativo),
-    entidades, porPlano, control, fuentes, resultado: r,
+    leyenda: p ? { ...r.leyenda, geometria: portador ? `Geometría: reconstrucción censal retrospectiva de ${portador.corte} (${portador.uso === 'observacion_exacta' ? 'observación en la fecha del censo' : 'referencia condicionada'}), aplicada por jurisdicción; no es una frontera acreditada de la época` : null } : r.leyenda,
+    avisos: avisosVisibles(r, entidades, f, operativo),
+    entidades, porPlano, control, fuentes, resultado: r, parcial,
   };
 }
 
@@ -156,7 +196,7 @@ function rehidratar(doc: EstadosDoc): EstadosDoc {
 /** El portador solo se dibuja si su archivo viaja: sin él (componente de atribución no aprobado) el estado se informa sin dibujarlo, y el texto lo dice. */
 export function sinGeometriaDisponible(v: VistaEstado | null): VistaEstado | null {
   if (!v || !v.portador) return v;
-  return { ...v, naturaleza: 'sin_geometria', portador: null, sinDibujo: 'La reconstrucción cartográfica de esta fecha no forma parte de esta edición: se informa el estado político-administrativo sin dibujarlo.' };
+  return { ...v, naturaleza: 'sin_geometria', portador: null, parcial: v.parcial ? { ...v.parcial, grupos: [], resumen: null } : null, sinDibujo: 'La reconstrucción cartográfica de esta fecha no forma parte de esta edición: se informa el estado político-administrativo sin dibujarlo.' };
 }
 /** Valida e indexa los dos documentos una sola vez. Lanza con un mensaje claro si no son los esperados. */
 export function prepararDocumentos(estados: unknown, tiempos: unknown): Documentos {
@@ -179,16 +219,35 @@ export function entradaDeSeleccion(sel: TimelineEntry | null): { id: string; pad
 }
 
 /** Resuelve una entrada por su id. Devuelve null si el documento de fechas no la contiene (nunca inventa una fecha). */
-export function consultarEntrada(entradaId: string, padre: string | undefined, docs: Documentos, compilacion: Compilacion): VistaEstado | null {
+export function consultarEntrada(entradaId: string, padre: string | undefined, docs: Documentos, compilacion: Compilacion, politica: PoliticaEstado = 'marco_completo'): VistaEstado | null {
   const t = docs.tiempos.entradas;
   if (!Object.hasOwn(t, entradaId) && !(padre && Object.hasOwn(t, padre))) return null;
   // Una proyección pública ya no contiene nada que el resolutor deba ocultar; un documento SIN proyectar en una compilación pública conserva la respuesta vacía.
-  const consulta: ConsultaEstado = consultaDeEntrada(entradaId, docs.tiempos, { compilacion: docs.proyectada ? 'revision' : compilacion, ...(padre ? { entradaPadre: padre } : {}) });
+  const base: ConsultaEstado = consultaDeEntrada(entradaId, docs.tiempos, { compilacion: docs.proyectada ? 'revision' : compilacion, ...(padre ? { entradaPadre: padre } : {}) });
+  const consulta: ConsultaEstado = politica === 'parcial-v1' ? { ...base, opciones: { contrato: 'parcial-v1' } } : base;
   const entrada = (Object.hasOwn(t, entradaId) ? t[entradaId] : t[padre!]) as { motivoSuprimida?: string; incertidumbre?: { causa?: string } } | undefined;
   return vistaDeResultado(resolverEstado(docs.catalogo, consulta), { motivoSuprimida: entrada?.motivoSuprimida, causaIncertidumbre: entrada?.incertidumbre?.causa });
 }
 
-export function consultarSeleccion(sel: TimelineEntry | null, docs: Documentos | null, compilacion: Compilacion): VistaEstado | null {
+export function consultarSeleccion(sel: TimelineEntry | null, docs: Documentos | null, compilacion: Compilacion, politica: PoliticaEstado = 'marco_completo'): VistaEstado | null {
   const e = entradaDeSeleccion(sel);
-  return e && docs ? consultarEntrada(e.id, e.padre, docs, compilacion) : null;
+  return e && docs ? consultarEntrada(e.id, e.padre, docs, compilacion, politica) : null;
+}
+
+/**
+ * E19 · Resuelve una CONSULTA TEMPORAL común (la misma que reciben ciudades, sedes y conexiones). Si la consulta proviene de una entrada del
+ * documento de fechas, equivale a `consultarEntrada`; si es una consulta directa (año, mes, día o período), consulta esa fecha. Sin fecha ⇒ null.
+ */
+export function consultarTemporal(c: ConsultaTemporal, sel: TimelineEntry | null, docs: Documentos | null, compilacion: Compilacion, politica: PoliticaEstado = 'parcial-v1'): VistaEstado | null {
+  if (!docs) return null;
+  if (c.origen.tipo === 'fecha_de_estado' || (c.origen.tipo === 'sin_fecha' && c.origen.entradaId)) return consultarSeleccion(sel, docs, compilacion, politica);
+  if (c.origen.tipo !== 'consulta_directa' || !c.fecha) return null;
+  const consulta: ConsultaEstado = {
+    entradaId: `consulta:${c.fecha.desde}..${c.fecha.hasta}`, tipo: 'escena', hilo: 'principal',
+    fecha: { desde: c.fecha.desde, hasta: c.fecha.hasta, etiqueta: c.fecha.etiqueta }, modo: 'estado', geometria: c.geometria,
+    compilacion: docs.proyectada ? 'revision' : compilacion, ...(politica === 'parcial-v1' ? { opciones: { contrato: 'parcial-v1' as const } } : {}),
+  };
+  const v = vistaDeResultado(resolverEstado(docs.catalogo, consulta));
+  // Un período (año, mes) no es incertidumbre: se pregunta por todo el intervalo y el resultado informa sus tramos.
+  return v.fecha && c.fecha.semantica === 'periodo' ? { ...v, fecha: { ...v.fecha, incierta: false } } : v;
 }

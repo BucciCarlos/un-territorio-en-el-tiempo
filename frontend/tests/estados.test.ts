@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildEstadosDoc, dayBefore, fechaBounds, PLANOS, stable, tramoDeEstado, validateEstados } from '../scripts/lib/estados.mjs';
+import { adyacenciasDe, buildEstadosDoc, dayBefore, fechaBounds, PLANOS, stable, tramoDeEstado, validateEstados } from '../scripts/lib/estados.mjs';
 import { buildInventory, defaultPaths, evaluate, loadReview, parseLedger, REQUIRED_SCOPES } from '../scripts/lib/publication.mjs';
 
 const ROOT = resolve(__dirname, '..');
@@ -13,7 +13,8 @@ const read = (p: string) => readFileSync(resolve(ROOT, p), 'utf8');
 const CAT = JSON.parse(read('content/estados.base.json'));
 const JUR = JSON.parse(read('content/jurisdicciones.base.json'));
 const EVENTOS = JSON.parse(read('public/data/narrative/eventos.json')).events;
-const CTX = { jur: JUR, eventos: EVENTOS };
+// E19: el generador recibe además la vecindad de grupos de cada portador (líneas compartidas del archivo de atribución), como build-estados.mjs.
+const CTX = { jur: JUR, eventos: EVENTOS, adyacencias: adyacenciasDe(JUR, (c: string) => JSON.parse(read(`public/data/geo/jurisdicciones/${c}.json`))) };
 const clone = <T,>(x: T): T => structuredClone(x);
 const run = (cat: any = CAT, ctx: any = CTX) => validateEstados(cat, ctx);
 const errs = (cat: any, ctx: any = CTX) => run(cat, ctx).errors.join('\n');
@@ -90,8 +91,10 @@ describe('fechas: exactas, aproximadas e intervalos documentados', () => {
   });
   it('ningún cambio con conflicto de fecha abierto usa un día artificial: todos son intervalos con candidatas', () => {
     const abiertos = CAT.conflictos.filter((c: any) => c.tema === 'fecha' && c.resolucion === 'abierta');
-    expect(abiertos.length).toBeGreaterThanOrEqual(5);
-    expect(abiertos.map((c: any) => c.id)).toEqual(expect.arrayContaining(['CF-LEY-1532', 'CF-ZONA-FIN', 'CF-DL-21178', 'CF-CN-1994']));
+    // E19 tanda 2: CF-LEY-1532 se resolvió con el texto del Registro Nacional (sanción/promulgación); quedan cuatro abiertos.
+    expect(abiertos.length).toBeGreaterThanOrEqual(4);
+    expect(abiertos.map((c: any) => c.id)).toEqual(expect.arrayContaining(['CF-ZONA-FIN', 'CF-DL-21178', 'CF-CN-1994']));
+    expect(CAT.conflictos.find((c: any) => c.id === 'CF-LEY-1532').resolucion).toBe('resuelta');
     for (const cf of abiertos) for (const id of cf.afecta.cambios) {
       const c = change(CAT, id);
       expect(c.fecha.tipo, id).toBe('intervalo');
@@ -225,13 +228,14 @@ describe('ventanas de uso de las geometrías retrospectivas (por estado)', () =>
   const tramo = (id: string) => DOC.estados.find((s: any) => s.id === id).vigencia.tramoCierto;
   it('cada ventana sale de las cotas de los cambios: el estado anterior termina el día previo a la primera fecha posible y el siguiente empieza en la última', () => {
     expect(tramo('E-chaco-1')).toMatchObject({ desde: '1862-10-17', hasta: '1872-10-10' });
-    expect(tramo('E-chaco-2')).toMatchObject({ desde: '1873-12-31', hasta: '1951-07-19' });
+    expect(tramo('E-chaco-2')).toMatchObject({ desde: '1872-10-18', hasta: '1951-07-19' }); // E19 tanda 2: Ley 576 aprobada el 18-X-1872 (H5)
     expect(tramo('E-formosa-2')).toMatchObject({ desde: '1884-10-16', hasta: '1955-06-14' });
     expect(tramo('E-tierra-del-fuego-4')).toMatchObject({ desde: '1957-03-19', hasta: '1990-04-25' });
     expect(tramo('E-puna-1').hasta).toBe('1900-01-08');
   });
   it('la observación debe caer con certeza dentro del estado: ninguna regla de la tabla queda en un tramo dudoso', () => {
-    for (const s of DOC.estados) for (const g of s.geometria) {
+    // E19 tanda 2: una reutilización homóloga declarada (forma 1869-chaco para E-chaco-2) NO es una observación de ese estado: se excluye.
+    for (const s of DOC.estados) for (const g of s.geometria.filter((x: any) => !x.reutilizacion)) {
       expect(g.observadaEn.desde >= (s.vigencia.tramoCierto.desde ?? '0000'), s.id).toBe(true);
       expect(g.observadaEn.hasta <= (s.vigencia.tramoCierto.hasta ?? '9999'), s.id).toBe(true);
     }
@@ -264,7 +268,7 @@ describe('validadores: cada falla histórica, de fuentes o de derechos se detect
     has(mut((c) => { change(c, 'C-1955-ley-14408').legal.sancion = '1955-06-17'; }), /contradice la fecha de la norma/);
   });
   it('conflicto de fecha abierto: no se admite un día artificial ni la ausencia de candidatas', () => {
-    has(mut((c) => { change(c, 'C-1884-ley-1532').fecha = { tipo: 'dia', valor: '1884-10-16', certeza: 'media' }; }), /conflicto de fecha abierto/);
+    has(mut((c) => { change(c, 'C-1956-dl-21178').fecha = { tipo: 'dia', valor: '1957-01-01', certeza: 'media' }; }), /conflicto de fecha abierto/); // E19: CF-LEY-1532 ya no está abierto
     has(mut((c) => { delete change(c, 'C-1956-dl-21178').fecha.candidatas; }), /sin candidatas/);
     has(mut((c) => { change(c, 'C-1956-dl-21178').fecha.candidatas = ['1950-01-01', '1957-03-01']; }), /cae fuera de los límites/);
     has(mut((c) => { change(c, 'C-1994-art-129').fecha = { tipo: 'dia', valor: '1994-08-22', certeza: 'media' }; }), /conflicto de fecha abierto/);

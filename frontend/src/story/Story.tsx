@@ -46,9 +46,12 @@ import { DocRefControl } from './DocRefControl';
 import { EstadoLegendRows, estadoHudTexto } from './EstadoTerritorial';
 import { currentLinesNotDrawn } from '../map/attributionPaths';
 import { TERRITORIOS_FILE, useTerritorios } from './mapa/useTerritorios';
-import { contextoDeEscena, rangoDeSeleccion } from './mapa/contexto';
+import { acontecimientosFuturos, contextoDeEscena, fechaDeConsulta } from './mapa/contexto';
 import { LeyendaHistorica } from './mapa/LeyendaHistorica';
-import { capasEnFecha } from '../domain/territorios';
+import { EsquemaDireccion, esquemaDeDireccion } from './mapa/EsquemaDireccion';
+import { capasEnConsulta, type RepresentacionEntidad } from '../domain/territorios';
+import { parseConsultaDirecta } from '../temporal/consulta';
+import { arcosDibujables } from '../map/attributionPaths';
 
 export const WIDE_QUERY = '(min-width: 900px) and (min-height: 520px)';
 /** E17: móvil apaisado o ventana muy baja: el texto pasa a una columna a la izquierda y el mapa queda a su derecha (en vez de apilarse y dejar un mapa de pocos píxeles). */
@@ -131,13 +134,30 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const selection = temporal.selection;
   useEffect(() => {
     // Canonicaliza también enlaces antiguos o un corte inexistente al cargar/recargar.
-    const source = new URLSearchParams(window.location.hash.slice(1)).get('fuente');
-    const canonical = entryHash(temporal.selection) + (source ? `${entryHash(temporal.selection) ? '&' : '#'}fuente=${encodeURIComponent(source)}` : '');
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const source = params.get('fuente');
+    const fecha = __BUILD_MODE__ !== 'public' ? params.get('fecha') : null;
+    const canonical = entryHash(temporal.selection) + (source ? `${entryHash(temporal.selection) ? '&' : '#'}fuente=${encodeURIComponent(source)}` : '') + (fecha ? `${entryHash(temporal.selection) || source ? '&' : '#'}fecha=${encodeURIComponent(fecha)}` : '');
     if (window.location.hash !== canonical) window.history.replaceState(null, '', canonical || window.location.pathname + window.location.search);
     // Sólo inicial: los cambios posteriores pertenecen a navigate/popstate.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /* E19 · consulta directa de REVISIÓN (`#…&fecha=AAAA[-MM[-DD]]`): reemplaza la fecha de todas las capas a la vez y conserva la selección como
+     énfasis narrativo. No existe en la compilación pública. Un valor no estructurado se ignora (nunca se extrae un año de un texto). */
+  const leerFechaDirecta = () => {
+    if (__BUILD_MODE__ === 'public') return null;
+    const v = new URLSearchParams(window.location.hash.slice(1)).get('fecha');
+    if (!v) return null;
+    try { parseConsultaDirecta(v); return v; } catch { return null; }
+  };
+  const [fechaDirecta, setFechaDirecta] = useState<string | null>(leerFechaDirecta);
+  useEffect(() => {
+    const on = () => setFechaDirecta(leerFechaDirecta());
+    window.addEventListener('hashchange', on); window.addEventListener('popstate', on);
+    return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const censusEntry = selection?.kind === 'census' ? selection : null;
   // Epílogo editorial: cierre del recorrido. No es una escena (sin cámara, lugares ni geometría propios) y su estado territorial es siempre «sin estado» (E3).
   const epilogue = selection?.kind === 'epilogue' ? selection : null;
@@ -151,6 +171,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       if (__BUILD_MODE__ === 'public') return;
       dispatch({ type: 'inspect-excluded-scene', entry });
     } else dispatch(entry ? { type: 'select', entry } : { type: 'cover' });
+    // E19 · navegar a mano abandona la consulta directa de revisión (la URL nueva no la lleva).
+    if (push) setFechaDirecta(null);
     const source = preserveSource ? new URLSearchParams(window.location.hash.slice(1)).get('fuente') : null;
     const want = entryHash(entry) + (source ? `${entryHash(entry) ? '&' : '#'}fuente=${encodeURIComponent(source)}` : '');
     if (window.location.hash !== want) window.history[push ? 'pushState' : 'replaceState'](null, '', want || window.location.pathname + window.location.search);
@@ -290,7 +312,10 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
      (sigue el camino del manifiesto aprobado, solo para los cortes censales). Si los documentos de estados no se pueden leer, se conserva el comportamiento previo. */
   // E7-P3: en la vista de revisión se leen los documentos de revisión; en la compilación pública, SOLO la proyección que el manifiesto declara (componente aprobado).
   const publicEstados = !review ? data.manifest.files.estados ?? null : null;
-  const estadoQ = useEstadoAtlas({ dataBase, fetchImpl, enabled: (__BUILD_MODE__ !== 'public' && review) || !!publicEstados, selection: champMode ? null : selection, compilacion: review ? 'revision' : 'publica', files: publicEstados ?? undefined });
+  /* E19 · UNA consulta temporal común (fecha de estado de la selección o consulta directa de revisión) para la capa administrativa, ciudades, sedes
+     y conexiones; resuelta con el contrato parcial versionado `parcial-v1` (cada entidad con su mejor representación sustentable). */
+  const estadoQ = useEstadoAtlas({ dataBase, fetchImpl, enabled: (__BUILD_MODE__ !== 'public' && review) || !!publicEstados, selection: champMode ? null : selection, compilacion: review ? 'revision' : 'publica', files: publicEstados ?? undefined, entries, fechaDirecta: champMode ? null : fechaDirecta, politica: 'parcial-v1' });
+  const consulta = estadoQ.consulta;
   const estadoActivo = estadoQ.status === 'loading' || estadoQ.status === 'ready';
   // El portador solo existe para el visor si su archivo viaja (revisión: siempre; público: solo los cortes que el manifiesto declara).
   const portadorDeclarado = (corte: number) => review || !!data.manifest.files.jurisdicciones?.[String(corte)];
@@ -305,6 +330,14 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   /* E5-A: mientras se consulta a pedido un documento de referencia, la reconstrucción censal no se superpone (una capa histórica a la vez); el estado resuelto sigue informado en el HUD y el panel. */
   const attribution = docRefId ? null : attributionDoc;
   const attributionUse = attribution && portador && estado?.fecha ? { uso: portador.uso, fecha: estado.fecha.texto } : null;
+  // E19 · grupos dibujables del portador elegido (contrato parcial): rellenos y líneas compatibles; null = archivo completo (legado / público sin estados).
+  const attributionGroups = useMemo(() => {
+    if (!attribution || !estado?.parcial || !portador || attribution.corte !== portador.corte) return null;
+    const conocidos = new Set(estado.parcial.gruposConocidos);
+    // Un grupo del archivo sin estado en el catálogo (p. ej. Martín García en 1895, «no se atribuye») solo se dibuja en la observación exacta de su censo.
+    const sinEstado = portador.uso === 'observacion_exacta' ? attribution.features.map((f) => f.properties.id).filter((id) => !conocidos.has(id)) : [];
+    return new Set([...estado.parcial.grupos, ...sinEstado]);
+  }, [attribution, estado?.parcial, portador]);
   const estadoHud = estadoHudTexto(estado);
   /* E4-D: el piloto territorial local solo dibuja lo que se puede aplicar a la fecha consultada (vigencia documentada o año del propio documento). Una referencia anterior que
      simplemente «sigue en pie» (p. ej. 1852 durante 1869 o 1970) no se muestra: no hay respaldo para esa fecha. El resultado depende solo de la selección, no del orden de navegación. */
@@ -313,23 +346,45 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const mapTone: 'faint' | 'normal' = refTone === 'faint' || attribution || (drawnTerritory.length > 0 && !champMode) ? 'faint' : 'normal';
 
   /* El interruptor AGREGA los límites actuales que no caen sobre una línea histórica ya dibujada; nunca sustituye la atribución ni dibuja dos veces el mismo trazo. */
-  const currentExtra = useMemo(() => (attribution && provinces && showProvinces ? currentLinesNotDrawn(provinces.lines, attribution.arcos) : null), [attribution, provinces, showProvinces]);
+  const currentExtra = useMemo(() => (attribution && provinces && showProvinces ? currentLinesNotDrawn(provinces.lines, arcosDibujables(attribution.arcos, attributionGroups)) : null), [attribution, provinces, showProvinces, attributionGroups]);
 
   /* E18 · capas históricas del mapa (organizaciones con sede, asentamientos persistentes, vínculos esquemáticos). Dependen SOLO de la selección
      (fecha y escena): avanzar, retroceder, saltar o volver de un corte censal da el mismo mapa. En la vista de revisión se pide siempre; en la
      compilación pública solo si el manifiesto lo declara (hoy no pertenece a ningún componente aprobable, de modo que no viaja). */
   const territoriosFile = ((data.manifest.files as Record<string, unknown>).territorios as string | undefined) ?? (__BUILD_MODE__ !== 'public' && review ? TERRITORIOS_FILE : null);
   const territorios = useTerritorios(dataBase, fetchImpl, territoriosFile);
-  const rangoMapa = useMemo(() => rangoDeSeleccion(selection, entries), [selection, entries]);
-  const sceneCityPoints = useMemo(() => settlements.filter((c) => c.kind === 'scene').map((c) => c.pointId), [settlements]);
+  const fechaMapa = useMemo(() => fechaDeConsulta(consulta), [consulta]);
+  // E19 · acontecimientos de la escena posteriores a la fecha consultada: no se muestran como ocurridos (su escena los sigue contando en el texto).
+  const futuros = useMemo(() => acontecimientosFuturos(censusEntry || epilogue ? null : scene, fechaMapa, estadoQ.tiempos, focusKey), [censusEntry, epilogue, scene, fechaMapa, estadoQ.tiempos, focusKey]);
+  const futurePoints = useMemo(() => {
+    if (!scene || !futuros.size) return new Set<string>();
+    const vivos = new Set(scene.events.filter((e) => !futuros.has(e.key) && e.frame?.kind === 'point').map((e) => (e.frame as { pointId: string }).pointId));
+    return new Set(scene.events.filter((e) => futuros.has(e.key) && e.frame?.kind === 'point').map((e) => (e.frame as { pointId: string }).pointId).filter((id) => !vivos.has(id)));
+  }, [scene, futuros]);
+  const sceneCityPoints = useMemo(() => settlements.filter((c) => c.kind === 'scene' && !futurePoints.has(c.pointId)).map((c) => c.pointId), [settlements, futurePoints]);
+  // E19 · representación administrativa POR ENTIDAD (contrato parcial): una sede cede su lugar solo a la atribución dibujada de su propia entidad.
+  const representacion = useMemo(() => {
+    if (!estado?.parcial) return undefined;
+    const drawn = new Set(attributionGroups ?? []);
+    return new Map<string, RepresentacionEntidad>(estado.parcial.entidades.map((e) => [e.entidad, e.representacion === 'atribucion' && e.grupo && drawn.has(e.grupo) ? 'atribucion' : 'sin_atribucion_dibujada']));
+  }, [estado?.parcial, attributionGroups]);
   const historical = useMemo(() => {
     if (!territorios || champMode) return null;
     const lugares = !censusEntry && scene && data.places ? data.places.places.filter((p) => p.sceneIds.includes(scene.id)).map((p) => p.id) : [];
-    return capasEnFecha(territorios, rangoMapa, contextoDeEscena(censusEntry || epilogue ? null : scene, focusKey, { lugaresEnEscena: lugares, puntosDeAcontecimiento: sceneCityPoints, atribucion: !!attribution }));
-  }, [territorios, champMode, censusEntry, epilogue, scene, focusKey, data.places, rangoMapa, sceneCityPoints, attribution]);
-  // Con las capas históricas, la persistencia de las ciudades la decide su vigencia (fundación, traslado, abandono); la escena solo agrega sus
-  // acontecimientos (capa 4, encima). Sin ellas (p. ej. compilación pública sin ese componente) se conserva el comportamiento anterior.
-  const mapSettlements = territorios ? settlements.filter((c) => c.kind === 'scene') : settlements;
+    return capasEnConsulta(territorios, fechaMapa, contextoDeEscena(censusEntry || epilogue ? null : scene, focusKey, { lugaresEnEscena: lugares, puntosDeAcontecimiento: sceneCityPoints, atribucion: !!attribution, futuros, representacion: representacion ?? new Map() }));
+  }, [territorios, champMode, censusEntry, epilogue, scene, focusKey, data.places, fechaMapa, sceneCityPoints, attribution, futuros, representacion]);
+  // Con las capas históricas, la persistencia de las ciudades la decide su vigencia (fundación, traslado, abandono) para la fecha consultada; la escena
+  // solo agrega sus acontecimientos YA ocurridos en esa fecha (capa 4, encima). E19 · sin ellas (p. ej. compilación pública sin ese componente) las
+  // ciudades «heredadas» de escenas anteriores NO se muestran: sin vigencia verificable, un marcador de fundación no es una ciudad activa (caso 1776:
+  // Gaboto/Sancti Spíritu y Santa Fe la Vieja); se conservan solo los lugares que nombra la escena.
+  // E19 · BT POR DATO (capa histórica › acontecimientosVisuales): el ancla es la localidad de referencia, nunca el campo de batalla.
+  const btPoints = useMemo(() => {
+    const bt = new Map((territorios?.acontecimientosVisuales ?? []).filter((a) => a.codigo === 'BT').map((a) => [a.evento, a.ancla]));
+    return new Set((scene?.events ?? []).filter((e) => bt.has(e.key) && !futuros.has(e.key) && (!focusKey || e.key === focusKey)).map((e) => bt.get(e.key)!));
+  }, [territorios, scene, futuros, focusKey]);
+  const mapSettlements = useMemo(() => settlements.filter((c) => c.kind === 'scene' && !futurePoints.has(c.pointId)).map((c) => (btPoints.has(c.pointId) ? { ...c, icon: 'batalla' as const } : c)), [settlements, futurePoints, btPoints]);
+  // E19 · FC: esquema de dirección general (sin ruta) de una expedición documentada con origen y región nombrados.
+  const esquema = useMemo(() => (champMode || censusEntry || epilogue ? null : esquemaDeDireccion(scene, focusKey, futuros, territorios?.expediciones)), [champMode, censusEntry, epilogue, scene, focusKey, futuros, territorios]);
 
   /* ── Navegación ── */
   const goTo = useCallback((i: number) => navigate(i < 0 ? null : entries[Math.min(total - 1, i)] ?? null), [entries, total, navigate]);
@@ -560,7 +615,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} data-consulta={consulta.fecha ? `${consulta.fecha.desde}..${consulta.fecha.hasta}` : 'sin-fecha'} data-consulta-origen={consulta.origen.tipo} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
@@ -568,6 +623,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           census={champMode ? undefined : censusView}
           attribution={champMode ? null : attribution}
           attributionUse={champMode ? null : attributionUse}
+          attributionGroups={champMode ? null : attributionGroups}
+          attributionContrato={estado?.parcial ? estado.parcial.contrato : null}
           currentExtra={champMode ? null : currentExtra}
           freeExploration={!guided}
           onToggleGuided={() => setGuided((value) => !value)}
@@ -600,6 +657,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           placeLayer={champMode ? undefined : placeLayer}
           sites={hasIndigenous && inAntes && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
         />
+        {esquema && !cover && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10 }} />}
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
 
@@ -703,6 +761,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             {(champMode || !drawnTerritory.length) && !epilogue && !selectedCut && !attribution && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) || historical?.organizaciones.length ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">{historical?.organizaciones.length ? 'límites no dibujados' : 'no dibujadas'}</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan{historical?.organizaciones.length ? ' sus límites: solo se indica la sede documentada' : ''}</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
             {historical && !champMode && <LeyendaHistorica capas={historical} open={legendOpen} />}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
+            {fechaDirecta && consulta.origen.tipo === 'consulta_directa' && <p className="sx-legend__row" data-mobile="true" data-prioridad="P0" data-testid="legend-consulta-directa"><i className="sx-sw sx-sw--hnone" aria-hidden="true" /> <span><strong>Consulta directa (revisión): {consulta.fecha?.etiqueta}</strong> <span className="sx-legend__desc">todas las capas se resuelven para esta fecha; la escena queda como énfasis</span></span></p>}
+            {estado?.parcial?.resumen && attribution && <p className="sx-legend__row" data-mobile="true" data-prioridad="P0" data-testid="legend-attribution-parcial"><i className="sx-sw sx-sw--attr" aria-hidden="true" /> <span><strong>Atribución por jurisdicción</strong> <span className="sx-legend__desc"><span className="sx-long">: {estado.parcial.resumen}</span><span className="sx-short">: {estado.parcial.grupos.length} de {estado.parcial.entidades.length} jurisdicciones; resto por sede o texto</span></span></span></p>}
+            {legendOpen && estado?.parcial && estado.parcial.entidades.some((e) => e.representacion !== 'atribucion' && e.texto) && <p className="sx-legend__row sx-legend__row--hnote" data-prioridad="P2" data-testid="legend-attribution-faltantes"><i className="sx-sw sx-sw--hnone" aria-hidden="true" /> <span><strong>Sin reconstrucción aplicable</strong> <span className="sx-legend__desc">{estado.parcial.entidades.filter((e) => e.representacion !== 'atribucion' && e.texto).map((e) => `${e.nombre} (${e.texto})`).join(' · ')}</span></span></p>}
             {estado && <EstadoLegendRows vista={estado} attribution={!!attribution} />}
             {attribution && (
               <>

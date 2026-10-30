@@ -86,18 +86,23 @@ describe('H0 — ventanas y transiciones del catálogo real', () => {
   it.each([
     ['1872-10-10', 'cierta', ['espacio_nacional_sin_organizar']],
     ['1872-10-11', 'posible', ['espacio_nacional_sin_organizar', 'territorio_nacional']],
-    ['1873-12-30', 'posible', ['espacio_nacional_sin_organizar', 'territorio_nacional']],
-    ['1873-12-31', 'cierta', ['territorio_nacional']],
+    // E19 tanda 2 (cambio de datos documentado): la Ley 576 se acota a 1872-10-11…18 (aprobación del PEN, Wikisource; propuesta H5).
+    ['1872-10-17', 'posible', ['espacio_nacional_sin_organizar', 'territorio_nacional']],
+    ['1872-10-18', 'cierta', ['territorio_nacional']],
+    ['1873-12-30', 'cierta', ['territorio_nacional']],
   ])('Ley 576 el %s', (dia, vigencia, condiciones) => {
     const e = entidad(dia as string, 'chaco'); expect(e.vigencia).toBe(vigencia); expect(e.estados.map(s => s.condicion)).toEqual(condiciones);
   });
 
-  it('Ley 1532: conserva dos estados posibles, candidatas y conflicto abierto', () => {
+  // E19 tanda 2 (cambio de datos documentado): CF-LEY-1532 queda RESUELTO (sanción 1-10, promulgación 16-10-1884, texto del Registro Nacional);
+  // la ventana 1–16 de octubre sigue siendo una transición entre sanción y promulgación.
+  it('Ley 1532: conserva dos estados posibles entre sanción y promulgación; el conflicto de fecha queda resuelto', () => {
     const r = run('1884-10-05'), e = r.entidades.find(x => x.entidad === 'formosa')!;
     expect(e.estados.map(s => s.vigencia)).toEqual(['posible', 'posible']);
-    expect(e.estados[1]!.cambios.desde!.fecha).toMatchObject({ tipo: 'intervalo', candidatas: ['1884-10-01', '1884-10-16'] });
-    expect(r.avisos).toContainEqual(expect.objectContaining({ codigo: 'conflicto_de_fecha_abierto', nivel: 'impide_dibujo', afecta: expect.arrayContaining(['CF-LEY-1532']) }));
-    expect(entidad('1884-10-16', 'formosa').vigencia).toBe('posible');
+    expect(e.estados[1]!.cambios.desde!.fecha).toMatchObject({ tipo: 'intervalo', desde: '1884-10-01', hasta: '1884-10-16' });
+    expect(r.avisos.some((a) => a.codigo === 'conflicto_de_fecha_abierto' && a.nivel === 'impide_dibujo')).toBe(false);
+    expect(r.avisos).toContainEqual(expect.objectContaining({ codigo: 'transicion_incierta' }));
+    expect(entidad('1884-10-16', 'formosa').vigencia).toBe('cierta');
     expect(entidad('1884-10-17', 'formosa').vigencia).toBe('cierta');
     expect(r.marco.aplicable).toBe(false);
     expect(r.marco.motivoSinDibujo).toBe('estado_posible_no_cierto');
@@ -476,7 +481,8 @@ describe('H1-FIX — planos y compatibilidad permanente E2 + E3 reales', () => {
     const r = real('scene:s14');
     expect(r.marco.aplicable).toBe(false);
     expect(r.entidades.find(e => e.entidad === 'formosa')!.estados.map(s => s.vigencia)).toEqual(['posible', 'posible']);
-    expect(r.avisos.some(a => a.nivel === 'impide_dibujo' && a.afecta?.includes('CF-LEY-1532'))).toBe(true);
+    // E19 tanda 2: CF-LEY-1532 resuelto; la incertidumbre de s14 es la transición sanción → promulgación.
+    expect(r.avisos.some(a => a.codigo === 'transicion_incierta' && a.nivel === 'impide_dibujo')).toBe(true);
   });
 
   it('los 25 cierres derivados incluyen el 31/12/1994 y las consultas no extrapolan al año siguiente', () => {

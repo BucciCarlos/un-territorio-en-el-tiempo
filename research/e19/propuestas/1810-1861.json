@@ -1,0 +1,4567 @@
+{
+  "tramo": "1810-1861",
+  "agente": "H4",
+  "version": "1.0",
+  "generado": "2026-10-29",
+  "estadoContrato": "CONTRATO-E19.md no existía al cierre; se trabajó con FORMATO.md y las extensiones declaradas por H1 (§10 de 1516-1600.md), H2 (§12 de 1601-1775.md) y H6 (extensionesAlFormato de 1914-2026.json). 1776-1809.json no existía. Propuesta: no implementa ni aprueba nada.",
+  "alcance": "Hechos fechados entre 1810-01-01 y 1861-12-31. Una transición pertenece al tramo que contiene su fecha. Se citan como contexto con `tramoPropietario` los hechos de H1/H2/H3 (origen de ciudades, intendencias de 1782-1783) y de H5 (Ley 28 de 1862, catálogo 1862-1994). La consulta 1809-12-31 → 1810-01-01 y la consulta 1861-12-31 → 1862-01-01 son cruces entre tramos.",
+  "extensionesAlFormato": {
+    "usadasDeH1H2H6": "inicioEstado/finEstado (terminacion_documentada | continuidad_documentada | desconocido | fuera_de_alcance), inicioAlternativo, refinamiento, advertenciaCampo, ubicaciones[], representacion[] (códigos E19-VR), puntoPropuesto, continuaDe, transicion{desde,hasta,tipo,estadoDentro}, fasesSede[], origenContinua, estadoRegistro:'propuesto_no_integrado', tramoPropietario/hastaPropietario, expectativasPrueba[], cambiosVigenciaMotor[], casosQueRequierenFuentesNuevas[], representacionesSinGeometria[], metadatosCompletables[], fuentesCatalogo, trayecto:'ninguno'.",
+    "nuevasH4": {
+      "acontecimientos[]": "Hechos superpuestos (batallas, pactos, actos institucionales) como objetos propios, no como asentamientos. Campos: ancla{idCamara,clase,esLocalidadDeReferencia,esCampoDeBatalla,advertencia}, campoConocido{descripcion,fuente,lectura,coordenadas:null}, ventanaDeEnfasis, persisteEnContexto.",
+      "localidadesDeReferencia[]": "Puntos de camara.json que sirven de ancla a un acontecimiento (Rosario, San Lorenzo, Rueda, Pilar, San Nicolás, Flores, Maipú de Chile) sin afirmar fundación, vigencia urbana ni solar. No son 'asentamientos' del catálogo.",
+      "fases[] (en jurisdicción)": "Una entidad con fases sucesivas {id,nombre,desde,hasta,tipo,estado} para cuando el cambio es de régimen y no de entidad (E-CONF: vínculo pactado 1831 / organización constitucional 1853; E-BA: provincia / fase Estado 1852-1860).",
+      "reclamoVsControl": "Objeto {declarado, efectivo, fuenteDeclarado, fuenteEfectivo, advertencia} para Confederación, Estado de Buenos Aires, Corrientes 1814 y Malvinas. Impide pintar jurisdicción declarada como control.",
+      "actoVsEjercicio": "Objeto {acto{fecha,precision,tipoFecha,fuente}, ejercicioEfectivo{estado,desde,nota}} para cada autonomía provincial: el acta no prueba el ejercicio pleno ni el reconocimiento de la entidad de origen.",
+      "tipoFecha": "conmemorativa | convencional_inferida | del_acta | de_norma | de_catalogo | de_resumen | secundaria.",
+      "sucesion[]": "Lista {origen,destino,relacion,origenContinua,nota}. Reemplaza la lectura de 6S 'origen_continua=false' por una propuesta explícita (continuidad de nombre/sede) a decisión del integrador.",
+      "puntoPropuesto.condicion": "Georef consultado 2026-10-29 (apis.datos.gob.ar, CC BY 4.0; INDEC). Clase referencia_contemporanea siempre; nunca solar histórico.",
+      "estadoActo": "atestado | condicionado | pendiente_cotejo: estado de verificación de la fecha del acto."
+    }
+  },
+  "fuentesCatalogo": {
+    "base-e18": {
+      "cita": "frontend/content/territorios-historicos.base.json (asentamientos, organizaciones, organizacionesSinUbicar, conexiones)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "eventos": {
+      "cita": "frontend/public/data/narrative/eventos.json (claves 6D:h04..h30, 6F, 5D, 6S:T13..T34, 6E:h1811..h1841; sceneEvents)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "camara": {
+      "cita": "frontend/public/data/narrative/camara.json (puntos tucuman, salta, jujuy, san-lorenzo, rosario, pilar, san-nicolas, flores, rueda, casa-tucuman, maipu-chile, puerto-soledad)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "6S-entidades": {
+      "cita": "research/ampliacion-concurso/6S-jurisdicciones-historicas/entidades-historicas.csv, transformaciones-territoriales.csv, cronologia-jurisdicciones.csv, matriz-temporal-capas.csv, candidatos-geometria.csv, fuentes-y-documentos.csv (S19..S74)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "6D": {
+      "cita": "research/ampliacion-concurso/6D-conflictos-territorio/eventos.candidatos.json (h06-gobiernos, h13-montevideo, h14, h15 no están en eventos.json)",
+      "url": null,
+      "lectura": "parcial"
+    },
+    "E16-D2": {
+      "cita": "research/e16/E16-D2-fundaciones-actores-autonomias.md §3 (T19, T23, T24, T25, T27, h12)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "E16-D3": {
+      "cita": "research/e16/E16-D3-expansion-leyes-retenciones.md (T31, T34)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "AGENTE-M": {
+      "cita": "research/e18/AGENTE-M.md §5 líneas 72, 99, 140 (huecos de puntos)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "E19-VR": {
+      "cita": "research/e19/E19-VR-MANUAL-VISUAL.md §4 y matriz de unidades 1810-1861 (líneas 367-375, 407-451, 525-539, 554-585)",
+      "url": null,
+      "lectura": "directa"
+    },
+    "H1-H2-H6": {
+      "cita": "research/e19/propuestas/{1516-1600,1601-1775,1914-2026}.json",
+      "url": null,
+      "lectura": "directa"
+    },
+    "W:georef": {
+      "cita": "Georef Argentina, API localidades (INDEC), consulta 2026-10-29: Paraná 30084160; Concepción del Uruguay 30098040; San Fernando del Valle de Catamarca 10049030; La Rioja 46014010; San Luis 74056150",
+      "url": "https://apis.datos.gob.ar/georef/api/localidades",
+      "lectura": "directa"
+    },
+    "W:tucuman-carreras": {
+      "cita": "La Gaceta (Tucumán), notas sobre el Campo de las Carreras, 'al sudoeste de la plaza principal' (estudio de Correa, 1912, citado); Infobae 2015-09-26",
+      "url": "https://www.lagaceta.com.ar/nota/400101/informacion-general/mbitos-victoria.html",
+      "lectura": "indirecta"
+    },
+    "W:salta-castanares": {
+      "cita": "Presidencia de la Nación, ficha de la Finca Castañares (NE de la ciudad, c. 5 km del centro); La Gaceta 533671",
+      "url": "https://www.argentina.gob.ar/node/401885",
+      "lectura": "indirecta"
+    },
+    "W:pavon": {
+      "cita": "Bolsa de Comercio de Rosario, historia_1.pdf; CONICET RI 11336/151016: margen sur del arroyo Pavón, cerca de Rueda (dpto. Constitución, Santa Fe)",
+      "url": "https://www.bcr.com.ar/sites/default/files/historia_1.pdf",
+      "lectura": "indirecta"
+    },
+    "W:parana-1854": {
+      "cita": "Colegio de Escribanos, artículo sobre capital provisoria: ley de 1853-12-13 (capital provisoria Paraná) y decreto de Carril de 1854-03-24; Paraná capital hasta 1861",
+      "url": "https://www.colegio-escribanos.org.ar/biblioteca/cgi-bin/ESCRI/ARTICULOS/44997.pdf",
+      "lectura": "indirecta"
+    },
+    "W:cepeda-caseros": {
+      "cita": "Hispanopedia, Batalla de Cepeda (1859-10-23); Entre Ríos cultura (Caseros, 1852-02-03)",
+      "url": "https://es.hispanopedia.com/wiki/Batalla_de_Cepeda_(1859)",
+      "lectura": "indirecta"
+    }
+  },
+  "inventario": {
+    "asentamientosE18": {
+      "nacenEnElTramo": [],
+      "persistenDesde1809": [
+        "santiago-del-estero",
+        "mendoza",
+        "san-juan",
+        "san-miguel-de-tucuman (La Toma desde 1685)",
+        "cordoba",
+        "santa-fe (sitio actual desde 1651-1660)",
+        "buenos-aires",
+        "salta",
+        "corrientes",
+        "jujuy",
+        "la-rioja (sin punto)"
+      ],
+      "noPersisten": [
+        "sancti-spiritu",
+        "buenos-aires-1536",
+        "barco-i/ii/iii (todos de H1)"
+      ],
+      "faltanEnLaBase": [
+        "catamarca (H2)",
+        "san-luis (H1)",
+        "parana",
+        "concepcion-del-uruguay"
+      ],
+      "nota": "La base E18 no contiene ninguna ciudad cuya fundación caiga en 1810-1861. Las dos mudanzas urbanas integradas son anteriores (H2)."
+    },
+    "organizacionesE18ConSede": {
+      "heredadasDeH3": [
+        "6S:E-VRP (solo_con_referencia, sin fin)",
+        "6S:E-I-BA (1782-1820)",
+        "6S:E-I-CBA (1783-1820)",
+        "6S:E-I-SALTA (1783-1814-10-08)",
+        "6S:E-PLAN-MZA/E-PLAN-TUC (1782-1783)"
+      ],
+      "propiasDelTramo": [
+        "6S:E-CUYO1813",
+        "6S:E-CORR",
+        "6S:E-SALTA1814",
+        "6S:E-TUC1814",
+        "6S:E-SF",
+        "6S:E-BA",
+        "6S:E-CBA",
+        "6S:E-TUC-REP",
+        "6S:E-MZA",
+        "6S:E-SJ",
+        "6S:E-SDE",
+        "6S:E-TUC",
+        "6S:E-JUJ",
+        "6S:E-BA-EST"
+      ],
+      "total": "14 con sede + 6 heredadas"
+    },
+    "organizacionesSinUbicar": {
+      "propiasDelTramo": [
+        "6S:E-ER (Concepción del Uruguay)",
+        "6S:E-ER-REP (sin sede)",
+        "6S:E-SL",
+        "6S:E-LR",
+        "6S:E-CAT",
+        "6S:E-CONF (sin capital única)",
+        "6S:E-ER-FED (Paraná)"
+      ],
+      "fueraDelTramo": [
+        "6S:E-NAC1862 (H5)"
+      ],
+      "total": 7,
+      "nota": "Coincide con AGENTE-M §5: Entre Ríos, San Luis, La Rioja, Catamarca y la Confederación no tienen sede ubicable. Cuatro puntos se pueden cubrir con Georef (referencia contemporánea); la Confederación no es una sede única."
+    },
+    "conexionesE18": {
+      "separaciones": [
+        "separacion-cuyo-1813 (E-I-CBA→E-CUYO1813)",
+        "separacion-corrientes-1814 (E-I-BA→E-CORR)",
+        "division-tucuman-1814 (E-I-SALTA→E-TUC1814)",
+        "autonomia-santa-fe-1815 (E-I-BA→E-SF)",
+        "autonomia-san-juan-1820 (E-CUYO1813→E-SJ)",
+        "autonomia-santiago-1820 (E-TUC1814→E-SDE)",
+        "separacion-jujuy-1834 (E-SALTA1814→E-JUJ)"
+      ],
+      "faltan": [
+        "Entre Ríos 1814 (E-I-BA→E-ER, falta sede)",
+        "San Luis 1820, Mendoza 1820, La Rioja 1820, Córdoba 1820, Buenos Aires 1820",
+        "Catamarca 1821 (E-TUC1814→E-CAT)",
+        "Estado de Buenos Aires (E-BA→E-BA-EST)",
+        "Confederación"
+      ],
+      "nota": "Hay 7 separaciones dibujables en la base y 7+ sin conexión. La conexión de 1814 de Corrientes parte de E-I-BA y omite a Entre Ríos aunque 6S R12 las reúne."
+    },
+    "eventos": {
+      "enEventosJson": "6S:T13, T14, T15, T16, T17, T18, T19, T20, T21, T22, T23, T24, T25, T27, T30, T31, T32, T34; 6D h04, h07, h08, h10, h11, h12, h14, h16, h17, h19, h20, h22, h25, h28, h30; 5D pacto-pilar-1820, tratado-cuadrilatero-1822, ley-fundamental-1825, acuerdo-san-nicolas-1852, constitucion-1853, pacto-flores-1859; 6F bandera-belgrano-rosario-1812, sello/himno-asamblea-1813, bandera-1816; 6E h1811, h1820, h1829, h1831, h1833-*",
+      "ausentesDeEventosJson": "6S:T12 (cambio de autoridad), T26, T28, T29, T33 como eventos propios; Caseros 1852 y Cepeda 1859 como eventos; Chacabuco como evento propio; Montevideo 1814 (h13) y Sipe Sipe 1815 (h15) solo en candidatos 6D",
+      "todosConRepresentationNone": true
+    }
+  },
+  "persistenciasDesde1809": {
+    "ciudades": [
+      {
+        "id": "buenos-aires",
+        "estado": "continuidad_documentada",
+        "nota": "Sede del Virreinato hasta 1810-05-25 (T12); luego sede de los gobiernos centrales, de la Provincia (1820) y del Estado de Buenos Aires (1852-1860)."
+      },
+      {
+        "id": "cordoba",
+        "estado": "continuidad_documentada",
+        "nota": "Sede de E-I-CBA (a 1820) y de la provincia (1820). Resistió a la Junta en 1810 (h04)."
+      },
+      {
+        "id": "salta",
+        "estado": "continuidad_documentada",
+        "nota": "Sede de E-I-SALTA y de la Provincia de Salta (1814-10-08); continúa tras separar Jujuy en 1834."
+      },
+      {
+        "id": "san-miguel-de-tucuman",
+        "estado": "continuidad_documentada",
+        "nota": "Ubicación La Toma desde 1685 (H2). Sede de E-TUC1814 y E-TUC."
+      },
+      {
+        "id": "santiago-del-estero",
+        "estado": "continuidad_documentada"
+      },
+      {
+        "id": "mendoza",
+        "estado": "continuidad_documentada",
+        "nota": "Sede de E-CUYO1813 y E-MZA."
+      },
+      {
+        "id": "san-juan",
+        "estado": "continuidad_documentada"
+      },
+      {
+        "id": "santa-fe",
+        "estado": "continuidad_documentada",
+        "nota": "Sitio actual desde 1651-1660 (H2). Capital de la provincia autónoma 1815."
+      },
+      {
+        "id": "corrientes",
+        "estado": "continuidad_documentada"
+      },
+      {
+        "id": "jujuy",
+        "estado": "continuidad_documentada",
+        "nota": "Ciudad subordinada a Salta hasta 1834-11-18; capital provincial después."
+      },
+      {
+        "id": "la-rioja",
+        "estado": "continuidad_documentada",
+        "nota": "Sin punto en la base; ver punto propuesto."
+      },
+      {
+        "id": "san-luis",
+        "estado": "continuidad_documentada",
+        "estadoRegistro": "propuesto_no_integrado (H1)"
+      },
+      {
+        "id": "catamarca",
+        "estado": "continuidad_documentada",
+        "estadoRegistro": "propuesto_no_integrado (H2)"
+      }
+    ],
+    "organizaciones": [
+      {
+        "id": "6S:E-VRP",
+        "estado": "no_extinguido_por_1810",
+        "nota": "T12: la Revolución no extingue ni transfiere automáticamente el virreinato. 6S no registra fin."
+      },
+      {
+        "id": "6S:E-I-BA / E-I-CBA / E-I-SALTA",
+        "estado": "vigentes_al_1810-01-01",
+        "nota": "Fines en 1820, 1820 y 1814-10-08 respectivamente (6S); se tratan como transformaciones, no extinciones."
+      }
+    ],
+    "noPersisten": [
+      "6S:E-PLAN-MZA y E-PLAN-TUC (terminaron en 1783-08-05, H3)",
+      "Gaboto/Sancti Spiritu y Santa Fe la Vieja como lugares activos (manual E19-VR §1)"
+    ]
+  },
+  "asentamientos": [
+    {
+      "id": "parana",
+      "nombre": "Paraná (la Bajada del Paraná)",
+      "estadoRegistro": "propuesto_no_integrado",
+      "tipo": "ciudad",
+      "inicioEstado": "desconocido",
+      "inicio": null,
+      "advertenciaCampo": "La fundación no se consultó. La existencia en 1854 consta porque 6S la registra como sede de E-ER-FED y de la Confederación (T30; E-CONF).",
+      "vigenciaMinimaDocumentada": {
+        "desde": "1854",
+        "hasta": "1858-09-29",
+        "motivo": "sede de E-ER-FED"
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "continuaHoy": true,
+      "ubicaciones": [
+        {
+          "rotulo": "Paraná",
+          "desde": null,
+          "hasta": null,
+          "punto": {
+            "lon": -60.5274260494443,
+            "lat": -31.7401601621031,
+            "procedencia": "georef:30084160",
+            "clase": "referencia_contemporanea",
+            "advertencia": "Centroide Georef (INDEC, CC BY 4.0, consultado 2026-10-29) de «Paraná». Orienta; no es el solar histórico. Categoría Georef «Componente de localidad compuesta»."
+          },
+          "representacion": [
+            "CI",
+            "SE"
+          ]
+        }
+      ],
+      "rolesDeSede": [
+        {
+          "rol": "capital provisoria de la Confederación Argentina",
+          "desde": "1854",
+          "hasta": "1861",
+          "estadoDesde": "documentado",
+          "estadoHasta": "incierto",
+          "refinamientoDesde": "1853-12-13 (ley de capital provisoria) y 1854-03-24 (federalización)",
+          "fuente": "6S:E-CONF; eventos 6D:h28; W:parana-1854",
+          "lectura": "indirecta"
+        },
+        {
+          "rol": "sede de Entre Ríos federalizada (E-ER-FED)",
+          "desde": "1854-03-24",
+          "hasta": "1858-09-29",
+          "fuente": "6S:S42",
+          "lectura": "parcial"
+        }
+      ],
+      "representacion": [
+        "CI",
+        "SE",
+        "TX"
+      ],
+      "fuentes": [
+        {
+          "ref": "6S:S42",
+          "localizador": "ficha de la norma (metadatos); no texto completo",
+          "lectura": "parcial"
+        },
+        {
+          "ref": "W:parana-1854",
+          "localizador": "capital provisoria 1853-1854",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "W:georef",
+          "localizador": "30084160",
+          "lectura": "directa"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Desde 1858-09-29 la provincia deja de estar federalizada, pero el Paraná siguió como asiento de la Confederación (6S S42: el distrito de Paraná requiere tratamiento propio). Cambio de situación, no extinción de la ciudad ni de la capital."
+    },
+    {
+      "id": "concepcion-del-uruguay",
+      "nombre": "Concepción del Uruguay",
+      "estadoRegistro": "propuesto_no_integrado",
+      "tipo": "ciudad",
+      "inicioEstado": "desconocido",
+      "inicio": null,
+      "advertenciaCampo": "La fundación no se consultó. Consta como sede de Entre Ríos en el decreto de 1814-09-10 (6S E-ER, S24).",
+      "vigenciaMinimaDocumentada": {
+        "desde": "1814-09-10",
+        "hasta": null,
+        "motivo": "sede de E-ER según el decreto"
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "continuaHoy": true,
+      "ubicaciones": [
+        {
+          "rotulo": "Concepción del Uruguay",
+          "desde": null,
+          "hasta": null,
+          "punto": {
+            "lon": -58.2321207793941,
+            "lat": -32.4846612655344,
+            "procedencia": "georef:30098040",
+            "clase": "referencia_contemporanea",
+            "advertencia": "Centroide Georef (INDEC, CC BY 4.0, consultado 2026-10-29) de «Concepción del Uruguay». Orienta; no es el solar histórico."
+          },
+          "representacion": [
+            "CI",
+            "SE"
+          ]
+        }
+      ],
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de Entre Ríos «según el decreto»",
+          "desde": "1814-09-10",
+          "hasta": null,
+          "hastaEstado": "desconocido",
+          "fuente": "6S:E-ER (sede: «cambios posteriores pendientes»)",
+          "lectura": "directa",
+          "nota": "No se sabe hasta cuándo ni si fue continua. Una búsqueda secundaria sugiere que la capital provincial se llamó Concepción del Uruguay en 1860 (no verificado)."
+        }
+      ],
+      "representacion": [
+        "CI",
+        "SE"
+      ],
+      "fuentes": [
+        {
+          "ref": "6S:S24",
+          "localizador": "art. 1-2 del decreto 1814",
+          "lectura": "directa"
+        },
+        {
+          "ref": "W:georef",
+          "localizador": "30098040",
+          "lectura": "directa"
+        }
+      ],
+      "certeza": "media",
+      "notas": "No se afirma que haya sido la sede de Entre Ríos en toda la etapa. Cambio de sede ≠ nueva organización: E-ER es una sola entidad."
+    },
+    {
+      "id": "la-rioja",
+      "continuaDe": "1516-1600#la-rioja",
+      "tramoPropietario": "origen 1591 (H1)",
+      "nombre": "La Rioja",
+      "adopcionDelPuntoDeH1": {
+        "estado": "recomendado_al_integrador",
+        "punto": {
+          "lon": -66.8558279775847,
+          "lat": -29.412884219358,
+          "procedencia": "georef:46014010",
+          "clase": "referencia_contemporanea",
+          "advertencia": "Centroide Georef (INDEC, CC BY 4.0, consultado 2026-10-29) de «La Rioja». Orienta; no es el solar histórico."
+        },
+        "razon": "La capital de E-LR (autonomía 1820-03-01) sigue siendo la única provincia de la lista sin punto. El mismo punto habilita el cuarto arco de la red del Tucumán (H1)."
+      },
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de La Rioja",
+          "desde": "1820-03-01",
+          "tipoFecha": "del_acta_segun_extracto",
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-LR; S34, S35",
+          "lectura": "indirecta"
+        }
+      ],
+      "dependencia": [
+        {
+          "id": "6S:E-I-CBA",
+          "desde": 1783,
+          "hasta": "1820-03-01",
+          "fuente": "6S:E-LR anterior_ids",
+          "certeza": "media"
+        }
+      ],
+      "representacion": [
+        "CI",
+        "SE"
+      ],
+      "certeza": "media",
+      "notas": "Intentos de autonomía 1815-1816 no equivalen a autonomía continuada (6S)."
+    },
+    {
+      "id": "san-luis",
+      "continuaDe": "1516-1600#san-luis",
+      "tramoPropietario": "origen c.1594 (H1)",
+      "nombre": "San Luis",
+      "adopcionDelPuntoDeH1": {
+        "estado": "recomendado_al_integrador",
+        "punto": {
+          "lon": -66.336854573535,
+          "lat": -33.3020864829706,
+          "procedencia": "georef:74056150",
+          "clase": "referencia_contemporanea",
+          "advertencia": "Centroide Georef (INDEC, CC BY 4.0, consultado 2026-10-29) de «San Luis». Orienta; no es el solar histórico. Categoría «Componente de localidad compuesta»."
+        },
+        "razon": "Sede de E-SL (acta 1820-02-26)."
+      },
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de San Luis",
+          "desde": "1820-02-26",
+          "tipoFecha": "del_acta",
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-SL; S29",
+          "lectura": "indirecta"
+        },
+        {
+          "rol": "ciudad de la Gobierno Intendencia de Cuyo (con Mendoza y San Juan)",
+          "desde": "1813-11-29",
+          "hasta": "1820-02-26",
+          "fuente": "6S:E-CUYO1813 limites",
+          "lectura": "directa"
+        }
+      ],
+      "dependencia": [
+        {
+          "id": "6S:E-CUYO1813",
+          "desde": "1813-11-29",
+          "hasta": "1820-02-26",
+          "fuente": "6S:S22",
+          "certeza": "alta"
+        }
+      ],
+      "representacion": [
+        "CI",
+        "SE"
+      ],
+      "certeza": "media"
+    },
+    {
+      "id": "catamarca",
+      "continuaDe": "1601-1775#catamarca",
+      "tramoPropietario": "origen 1683 (H2)",
+      "nombre": "San Fernando del Valle de Catamarca",
+      "adopcionDelPuntoDeH1": null,
+      "puntoPropuesto": {
+        "lon": -65.7789173519908,
+        "lat": -28.4690132409229,
+        "procedencia": "georef:10049030",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Centroide Georef (INDEC, CC BY 4.0, consultado 2026-10-29) de «San Fernando del Valle de Catamarca». Orienta; no es el solar histórico. Categoría «Componente de localidad compuesta»."
+      },
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de Catamarca",
+          "desde": "1821-08-25",
+          "tipoFecha": "de_resena_secundaria",
+          "estadoActo": "pendiente_cotejo",
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-CAT; S39, S72",
+          "lectura": "indirecta"
+        }
+      ],
+      "dependencia": [
+        {
+          "id": "6S:E-TUC1814",
+          "desde": "1814-10-08",
+          "hasta": "1821-08-25",
+          "fuente": "6S:S23 (decreto: Tucumán, Santiago y Catamarca)",
+          "certeza": "alta"
+        }
+      ],
+      "representacion": [
+        "CI",
+        "SE"
+      ],
+      "certeza": "media",
+      "notas": "Catamarca figura dentro de la jurisdicción de E-TUC1814 según el decreto; antes de 1821 es una ciudad con jurisdicción, no una provincia."
+    },
+    {
+      "id": "buenos-aires",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Buenos Aires",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede del Virreinato",
+          "desde": "1776-08-01",
+          "hasta": "1810-05-25",
+          "hastaEstado": "documentado",
+          "fuente": "6S T08, T12",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Junta y de los gobiernos centrales revolucionarios",
+          "desde": "1810-05-25",
+          "hasta": null,
+          "hastaEstado": "desconocido",
+          "fuente": "6D:h04; E19:PU",
+          "lectura": "parcial",
+          "nota": "Los gobiernos centrales no siempre residieron en Buenos Aires; el Congreso de 1816 sesionó en Tucumán."
+        },
+        {
+          "rol": "sede de E-I-BA",
+          "desde": "1782",
+          "hasta": "1820",
+          "fuente": "6S:E-I-BA",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de Buenos Aires",
+          "desde": "1820",
+          "hasta": null,
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-BA",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede del Estado de Buenos Aires (fase de E-BA)",
+          "desde": "1852",
+          "hasta": "1860",
+          "estadoHasta": "incierto",
+          "fuente": "6S:E-BA-EST",
+          "lectura": "directa"
+        }
+      ],
+      "notas": "Un único anclaje con varios roles (E19-VR §3.5): no duplicar la ciudad para cada rol."
+    },
+    {
+      "id": "santa-fe",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Santa Fe",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia autónoma de Santa Fe",
+          "desde": "1815",
+          "tipoFecha": "proceso_marzo_abril",
+          "fuente": "6S:E-SF; S27, S28",
+          "lectura": "indirecta"
+        },
+        {
+          "rol": "lugar de sesiones del Congreso Constituyente de 1853 y de la Convención ad hoc de 1860",
+          "desde": "1853-05-01",
+          "fuente": "eventos 5D:constitucion-1853 (cobertura santa-fe); E16-D3 T34",
+          "lectura": "parcial",
+          "nota": "Es el lugar del acto, no una sede permanente."
+        },
+        {
+          "rol": "lugar de firma del Pacto Federal (ancla)",
+          "fecha": "1831-01-04",
+          "fuente": "eventos 6D:h25 (cobertura santa-fe)",
+          "lectura": "parcial",
+          "nota": "El ancla del evento es la ciudad de referencia; el lugar exacto de firma no se consultó."
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "corrientes",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Corrientes",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de Corrientes",
+          "desde": "1814-09-10",
+          "tipoFecha": "de_norma",
+          "estadoActo": "condicionado",
+          "nota": "Índice correntino S26 fecha el decreto el 18; texto S24 y catálogo S25, el 10. «Residencia en Candelaria en guerra» según el decreto.",
+          "fuente": "6S:E-CORR; S24, S25, S26",
+          "lectura": "directa"
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "salta",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Salta",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de E-I-SALTA",
+          "desde": "1783-08-05",
+          "hasta": "1814-10-08",
+          "fuente": "6S:E-I-SALTA",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de Salta",
+          "desde": "1814-10-08",
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-SALTA1814",
+          "lectura": "directa",
+          "nota": "No cambia al separarse Jujuy en 1834."
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "jujuy",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "San Salvador de Jujuy",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "ciudad dentro de E-I-SALTA y E-SALTA1814",
+          "desde": "1783-08-05",
+          "hasta": "1834-11-18",
+          "fuente": "6S:E-SALTA1814 limites",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de Jujuy",
+          "desde": "1834-11-18",
+          "estadoActo": "condicionado",
+          "fuente": "6S:E-JUJ; S40, S74",
+          "lectura": "indirecta"
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "san-miguel-de-tucuman",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "San Miguel de Tucumán",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de E-TUC1814",
+          "desde": "1814-10-08",
+          "hasta": "1821",
+          "hastaEstado": "transformacion",
+          "fuente": "6S:E-TUC1814",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de E-TUC-REP",
+          "desde": "1820-09-06",
+          "hasta": "1821-08",
+          "tipoFecha": "de_sancion_constitucional",
+          "estadoActo": "condicionado",
+          "fuente": "6S:S60; E16-D2 (Legislatura de Tucumán: constitución 1820-09-06)",
+          "lectura": "indirecta"
+        },
+        {
+          "rol": "sede de la Provincia de Tucumán (residual)",
+          "desde": "1821",
+          "hastaEstado": "continuidad_documentada",
+          "fuente": "6S:E-TUC",
+          "lectura": "directa"
+        },
+        {
+          "rol": "lugar del Congreso de 1816 (Casa Histórica, escala de sitio)",
+          "desde": "1816-03-24",
+          "hasta": "1816-07-09",
+          "fuente": "eventos 6D:h16, h17; camara casa-tucuman",
+          "lectura": "directa"
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "santiago-del-estero",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Santiago del Estero",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Provincia de Santiago del Estero",
+          "desde": "1820-04-27",
+          "tipoFecha": "convencional_inferida",
+          "estadoActo": "condicionado",
+          "nota": "El acta no inscribe el día (Gargaro, S38).",
+          "fuente": "6S:E-SDE",
+          "lectura": "indirecta"
+        }
+      ],
+      "notas": "Ya no es «sede inicial del Tucumán» en este tramo: la sede de la Gobernación del Tucumán es de H2/H3."
+    },
+    {
+      "id": "cordoba",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Córdoba",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de E-I-CBA",
+          "desde": "1783-08-05",
+          "hasta": "1820",
+          "fuente": "6S:E-I-CBA",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de Córdoba",
+          "desde": "1820",
+          "tipoFecha": "no_conmemorativa",
+          "estadoActo": "condicionado",
+          "nota": "El 18 de marzo es conmemoración, no creación acreditada (S36).",
+          "fuente": "6S:E-CBA",
+          "lectura": "indirecta"
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "mendoza",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "Mendoza",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "sede de la Gobierno Intendencia de Cuyo",
+          "desde": "1813-11-29",
+          "hasta": "1820-03",
+          "hastaEstado": "intervalo",
+          "fuente": "6S:E-CUYO1813",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de Mendoza",
+          "desde": "1820-03",
+          "precision": "mes",
+          "fuente": "6S:E-MZA; S33",
+          "lectura": "indirecta"
+        },
+        {
+          "rol": "base de la campaña andina (ancla)",
+          "fecha": "1817",
+          "fuente": "eventos 6D:h19-andes (cobertura mendoza)",
+          "lectura": "directa"
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "id": "san-juan",
+      "continuaDe": "H1/H2/base-e18",
+      "nombre": "San Juan",
+      "soloAgregaRolesDeSede": true,
+      "vigenteEnTramo": true,
+      "rolesDeSede": [
+        {
+          "rol": "ciudad de la Gobierno Intendencia de Cuyo",
+          "desde": "1813-11-29",
+          "hasta": "1820-03-01",
+          "fuente": "6S:E-CUYO1813",
+          "lectura": "directa"
+        },
+        {
+          "rol": "sede de la Provincia de San Juan",
+          "desde": "1820-03-01",
+          "tipoFecha": "de_transcripcion",
+          "estadoActo": "condicionado",
+          "nota": "Discrepancia con S32 (otra fecha en la cronología interna) y S69.",
+          "fuente": "6S:E-SJ; S68",
+          "lectura": "indirecta"
+        }
+      ],
+      "notas": ""
+    }
+  ],
+  "localidadesDeReferencia": [
+    {
+      "id": "rosario",
+      "nombre": "Rosario",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#rosario",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Localidad actual; el manual E19-VR marca «sin continuidad urbana deducida»."
+      },
+      "acontecimientos": [
+        "6F:bandera-belgrano-rosario-1812"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN"
+      ]
+    },
+    {
+      "id": "san-lorenzo",
+      "nombre": "San Lorenzo (Santa Fe)",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#san-lorenzo",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Localidad actual de San Lorenzo, no el sitio del combate."
+      },
+      "acontecimientos": [
+        "6D:h10-san-lorenzo"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "BT"
+      ]
+    },
+    {
+      "id": "pilar",
+      "nombre": "Pilar",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#pilar",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Localidad actual; el lugar de firma no se consultó."
+      },
+      "acontecimientos": [
+        "5D:pacto-pilar-1820"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN"
+      ]
+    },
+    {
+      "id": "san-nicolas",
+      "nombre": "San Nicolás de los Arroyos",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#san-nicolas",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Localidad actual; el punto no es la sala de firma."
+      },
+      "acontecimientos": [
+        "5D:acuerdo-san-nicolas-1852"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN"
+      ]
+    },
+    {
+      "id": "flores",
+      "nombre": "San José de Flores",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#flores",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Barrio actual de Flores (Ciudad de Buenos Aires); en 1859 era otro pueblo. No es la casa de la firma."
+      },
+      "acontecimientos": [
+        "5D:pacto-flores-1859"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN"
+      ]
+    },
+    {
+      "id": "rueda",
+      "nombre": "Rueda (Santa Fe)",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#rueda",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Localidad actual; el campo de Pavón se describe «entre Rueda y Godoy», en la margen sur del arroyo Pavón."
+      },
+      "acontecimientos": [
+        "6D:h30-pavon-mitre"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "BT"
+      ]
+    },
+    {
+      "id": "maipu-chile",
+      "nombre": "Maipú (Chile)",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#maipu-chile",
+        "clase": "referencia_contemporanea",
+        "advertencia": "camara.json la rotula «ciudad actual, no campo de batalla». Fuera del territorio argentino actual."
+      },
+      "acontecimientos": [
+        "6D:h20-maipu"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "BT"
+      ]
+    },
+    {
+      "id": "casa-tucuman",
+      "nombre": "Casa Histórica de Tucumán",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#casa-tucuman",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Sitio documentado del Congreso (precisión: escala de sitio, no punto del acto)."
+      },
+      "acontecimientos": [
+        "6D:h16-congreso",
+        "6D:h17-independencia",
+        "6F:bandera-1816-consagracion"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN",
+        "PA"
+      ]
+    },
+    {
+      "id": "puerto-soledad",
+      "nombre": "Puerto Soledad / Port Louis",
+      "tipo": "localidad_de_referencia_de_acontecimiento",
+      "esAsentamientoDelCatalogo": false,
+      "punto": {
+        "procedencia": "existente:frontend/public/data/narrative/camara.json#puerto-soledad",
+        "clase": "referencia_contemporanea",
+        "advertencia": "Topónimo actual; la precisión histórica del asentamiento no está verificada."
+      },
+      "acontecimientos": [
+        "6E:h1811",
+        "6E:h1820",
+        "6E:h1829",
+        "6E:h1831",
+        "6E:h1833-02",
+        "6E:h1833-03"
+      ],
+      "vigenciaUrbana": "no se afirma (fundación y estado en la fecha no consultados)",
+      "representacion": [
+        "IN",
+        "AC"
+      ]
+    }
+  ],
+  "jurisdicciones": [
+    {
+      "id": "6S:E-VRP",
+      "continuaDe": "H3 (1776-08-01)",
+      "tramoPropietario": "creación 1776 (H2/H3); transformación 1810 (H4)",
+      "nombre": "Virreinato del Río de la Plata",
+      "tipo": "virreinato",
+      "finEstado": "desconocido",
+      "fin": null,
+      "finMotivo": "6S no registra fin. T12: la Revolución del 25 de mayo no extingue ni transfiere automáticamente todo el virreinato; Córdoba, Montevideo, Paraguay y el Alto Perú desconocieron o resistieron a Buenos Aires (eventos 6D:h04-mayo). La continuidad de la autoridad virreinal después de 1810 en otras sedes no se consultó.",
+      "fasesSede": [
+        {
+          "id": "VRP-BA",
+          "sede": "Buenos Aires",
+          "asentamiento": "buenos-aires",
+          "desde": "1776-08-01",
+          "hasta": "1810-05-25",
+          "estadoHasta": "documentado",
+          "nota": "El virrey Cisneros fue desplazado el 25-V-1810 en la sede (h04). Es el fin de la sede en Buenos Aires, no del virreinato.",
+          "fuente": "6D:h04; 6S T12, S62"
+        },
+        {
+          "id": "VRP-DESPUES",
+          "sede": "desconocida",
+          "asentamiento": null,
+          "desde": "1810-05-25",
+          "hasta": null,
+          "estadoHasta": "desconocido",
+          "nota": "No hay sede del virreinato integrada tras 1810."
+        }
+      ],
+      "transicion": {
+        "desde": "1810-05-25",
+        "hasta": "desconocido",
+        "tipo": "ruptura_de_autoridad_en_la_sede_con_autoridades_concurrentes",
+        "estadoDentro": "No extinguido, no colorear todo el antiguo virreinato con el nuevo gobierno. El rótulo de la sede en Buenos Aires debe cesar el 25-V-1810; la entidad no."
+      },
+      "vigenciaPropuestaMotor": "Vigente con certeza hasta 1810-05-24; posible/disputado desde 1810-05-25, sin fin conocido ni sede; hasta que haya fuente de cese, `solo_con_referencia` (como hoy).",
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Entidad sin polígono. Dependencias por ciudad.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Dependencia nominal, reclamo y control efectivo son afirmaciones distintas (6S)."
+      },
+      "reclamoVsControl": {
+        "declarado": "Dependencia nominal de las intendencias y gobiernos heredados (H3)",
+        "efectivo": "Disminuyente y desigual desde 1810-05-25; Córdoba, Montevideo, Paraguay y Alto Perú no obedecieron (h04)",
+        "fuenteDeclarado": "6S:E-VRP",
+        "fuenteEfectivo": "eventos 6D:h04-mayo",
+        "advertencia": "No inferir polígono de control en ningún año."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "fuentes": [
+        {
+          "ref": "6S:S62",
+          "localizador": "AGN: El 25 de Mayo de 1810 (extracto indexado; facsímil sin cotejar)",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "eventos",
+          "localizador": "6D:h04-mayo",
+          "lectura": "directa"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Decisión del integrador: ver `decisionesIntegrador` #1."
+    },
+    {
+      "id": "E19:PU",
+      "estadoRegistro": "propuesto_no_integrado",
+      "nombre": "Gobiernos centrales revolucionarios / Provincias Unidas (en Sud América)",
+      "tipo": "otro",
+      "subtipo": "gobierno_central_revolucionario",
+      "creacion": {
+        "anio": 1810,
+        "fecha": "1810-05-25",
+        "precision": "dia",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "atestado",
+        "fuente": "6S:T12; eventos 6D:h04-mayo",
+        "nota": "Instalación de la Junta Provisional Gubernativa a nombre de Fernando VII. No es todavía «Provincias Unidas»: ese nombre aparece en el acta de 1816 (h17)."
+      },
+      "fases": [
+        {
+          "id": "PU-JUNTA",
+          "nombre": "Junta Provisional Gubernativa",
+          "desde": "1810-05-25",
+          "hasta": null,
+          "hastaEstado": "desconocido",
+          "tipoFecha": "de_catalogo",
+          "fuente": "6D:h04"
+        },
+        {
+          "id": "PU-TRI1",
+          "nombre": "Primer Triunvirato",
+          "desde": "1811-09-23",
+          "tipoFecha": "de_etiqueta_de_candidato",
+          "estadoActo": "pendiente_cotejo",
+          "fuente": "6D:h06-gobiernos (solo candidatos; etiqueta de fecha)",
+          "lectura": "catalogo"
+        },
+        {
+          "id": "PU-TRI2",
+          "nombre": "Segundo Triunvirato",
+          "desde": null,
+          "desdeEstado": "desconocido",
+          "nota": "Solo figura como `actors` de eventos de 1813 (h10, h11, h12). Fecha de inicio no incorporada.",
+          "fuente": "eventos 6D:h10/h11/h12"
+        },
+        {
+          "id": "PU-DIRECTORIO",
+          "nombre": "Directorio",
+          "desde": null,
+          "desdeEstado": "desconocido",
+          "nota": "Los decretos del 10-IX y 8-X-1814 son de Gervasio A. de Posadas (6S E-ER, E-TUC1814). El nombre del cargo y la fecha de inicio no están en lo integrado.",
+          "fuente": "6S:E-TUC1814 autoridad"
+        },
+        {
+          "id": "PU-CONGRESO",
+          "nombre": "Congreso de Tucumán y declaración de la independencia",
+          "desde": "1816-03-24",
+          "hasta": "1816-07-09",
+          "tipoFecha": "de_catalogo",
+          "fuente": "6D:h16, h17",
+          "nota": "El acto del 9-VII-1816 no delimita fronteras (h17)."
+        },
+        {
+          "id": "PU-1820",
+          "nombre": "Disolución del orden central y autonomías provinciales",
+          "desde": "1820",
+          "precision": "anio",
+          "estadoActo": "pendiente_cotejo",
+          "fuente": "6D:h22-autonomias; 6S T17",
+          "nota": "El mes de la disolución no está en lo integrado."
+        },
+        {
+          "id": "PU-CONGRESO-1825",
+          "nombre": "Congreso General Constituyente de las Provincias Unidas",
+          "desde": "1825-01-23",
+          "tipoFecha": "de_titulo_de_ficha",
+          "fuente": "5D:ley-fundamental-1825 (sin_respaldo)",
+          "lectura": "catalogo"
+        },
+        {
+          "id": "PU-1826",
+          "nombre": "Presidencia breve",
+          "desde": "1826",
+          "precision": "anio",
+          "fuente": "6D:h24-presidencia-brasil (solo candidatos)",
+          "lectura": "catalogo"
+        }
+      ],
+      "finEstado": "desconocido",
+      "fin": null,
+      "finMotivo": "No hay fecha de fin integrada de la presidencia/congreso de 1826-1827; esa sucesión pasa a la Confederación solo por el Pacto de 1831 (E-CONF). Se deja `desconocido` y se pide fuente.",
+      "dependeDe": [],
+      "sucesion": [
+        {
+          "origen": "E19:PU",
+          "destino": "6S:E-CONF",
+          "relacion": "sucesion_institucional_por_corroborar",
+          "origenContinua": "desconocido",
+          "nota": "No equivalen: E-CONF es un vínculo interprovincial (1831) sin órgano central hasta 1853."
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Buenos Aires",
+          "desde": "1810-05-25",
+          "hasta": null,
+          "asentamiento": "buenos-aires",
+          "estadoHasta": "desconocido",
+          "nota": "No fue sede en todo el período: Congreso de 1816 en Tucumán; sede del Directorio no verificada."
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono. Las provincias que obedecen en cada fecha no están integradas.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "La participación de diputados no deduce un perímetro (E19-VR §4, 1816). Córdoba, Montevideo, Paraguay y Alto Perú no obedecieron en 1810 (h04). La Liga de los Pueblos Libres disputó en 1815 (h14)."
+      },
+      "representacion": [
+        "TX",
+        "SE",
+        "IN"
+      ],
+      "fuentes": [
+        {
+          "ref": "eventos",
+          "localizador": "6D:h04, h14, h16, h17; 5D:ley-fundamental-1825",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6D",
+          "localizador": "h06-gobiernos, h24",
+          "lectura": "catalogo"
+        }
+      ],
+      "certeza": "media",
+      "notas": "Entidad analítica propuesta para anclar «Provincias Unidas» sin tomarla por estado territorial ni por antecedente de la actual Argentina. A decisión del integrador (#2). Si no se acepta, las fases quedan como acontecimientos."
+    },
+    {
+      "id": "6S:E-I-BA",
+      "continuaDe": "H3 (1782)",
+      "tramoPropietario": "creación 1782 (H3); transformación 1820 (H4)",
+      "nombre": "Intendencia de Buenos Aires",
+      "tipo": "intendencia",
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1820,
+        "precision": "anio",
+        "motivo": "transformacion",
+        "sucesores": [
+          "6S:E-BA"
+        ],
+        "fuente": "6S:E-I-BA; T17",
+        "estadoActo": "pendiente_cotejo",
+        "nota": "6S: «actos de febrero y fecha de instalación por cotejar»."
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-I-BA",
+          "destino": "6S:E-CORR",
+          "relacion": "separacion",
+          "origenContinua": true,
+          "fecha": "1814-09-10",
+          "fuente": "6S R12"
+        },
+        {
+          "origen": "6S:E-I-BA",
+          "destino": "6S:E-ER",
+          "relacion": "separacion",
+          "origenContinua": true,
+          "fecha": "1814-09-10",
+          "fuente": "6S R12"
+        },
+        {
+          "origen": "6S:E-I-BA",
+          "destino": "6S:E-SF",
+          "relacion": "autonomia_proceso",
+          "origenContinua": true,
+          "fecha": "1815",
+          "fuente": "6S R14"
+        },
+        {
+          "origen": "6S:E-I-BA",
+          "destino": "6S:E-BA",
+          "relacion": "autonomia_residual",
+          "origenContinua": "propuesta_true",
+          "fecha": "1820",
+          "fuente": "6S R15 (origen_continua=false)",
+          "nota": "La intendencia se vuelve provincia con la misma sede y un ámbito reducido. 6S marca origen_continua=false; se propone leerlo como cambio de categoría con continuidad de sede, a decisión (#3)."
+        }
+      ],
+      "transicion": {
+        "desde": "1814-09-10",
+        "hasta": "1820",
+        "tipo": "reduccion_por_separaciones_sin_extincion",
+        "estadoDentro": "Entre 1814 y 1820 la intendencia sigue vigente con un ámbito menor; sus separaciones no la extinguen."
+      },
+      "sede": [
+        {
+          "nombre": "Buenos Aires",
+          "desde": 1782,
+          "hasta": 1820,
+          "asentamiento": "buenos-aires",
+          "fuente": "6S:E-I-BA"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Fecha de disposición 1782; instalación y cambios posteriores no cerrados (6S). No heredar el límite actual de la provincia."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S-entidades",
+          "localizador": "E-I-BA; R12-R15",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-BA",
+      "nombre": "Provincia de Buenos Aires (identidad continuada)",
+      "tipo": "provincia",
+      "creacion": {
+        "anio": 1820,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "pendiente_cotejo",
+        "fuente": "6S:E-BA; S61, S63",
+        "nota": "Proceso institucional; sin fecha diaria (S61). El Pilar (1820-02-23) atestigua gobiernos provinciales pero no es acta de creación (S63)."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "fases": [
+        {
+          "id": "BA-PROV-1820",
+          "nombre": "Provincia de Buenos Aires",
+          "desde": "1820",
+          "hasta": "1852",
+          "hastaEstado": "documentado",
+          "nota": "Rosas gobierna BA y ejerce relaciones exteriores delegadas (h25)."
+        },
+        {
+          "id": "BA-ESTADO",
+          "nombre": "Estado de Buenos Aires (ver 6S:E-BA-EST)",
+          "desde": "1852",
+          "hasta": "1860",
+          "nota": "Fase, no entidad distinta: «la identidad continúa»."
+        },
+        {
+          "id": "BA-PROV-1860",
+          "nombre": "Provincia de Buenos Aires reincorporada",
+          "desde": "1860",
+          "hastaEstado": "continuidad_documentada",
+          "nota": "Implementación conflictiva hasta 1862 (6S)."
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Buenos Aires",
+          "desde": 1820,
+          "hasta": null,
+          "asentamiento": "buenos-aires"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Entre 1852 y 1860 la reemplaza en el mapa su fase de Estado; no hay desplazamiento demostrado de límite (T34)."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S61",
+          "localizador": "",
+          "lectura": "catalogo"
+        },
+        {
+          "ref": "6S:S63",
+          "localizador": "",
+          "lectura": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-I-SALTA",
+      "continuaDe": "H3 (1783-08-05)",
+      "tramoPropietario": "creación 1783 (H3); transformación 1814 (H4)",
+      "nombre": "Intendencia de Salta del Tucumán",
+      "tipo": "intendencia",
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1814,
+        "fecha": "1814-10-08",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "atestado",
+        "fuente": "6S:T15; S23"
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-I-SALTA",
+          "destino": "6S:E-SALTA1814",
+          "relacion": "division",
+          "origenContinua": "propuesta_true",
+          "fecha": "1814-10-08",
+          "nota": "Mismo nombre y misma sede (Salta). 6S R13 marca origen_continua=false por la división; se propone continuidad de Salta (#3)."
+        },
+        {
+          "origen": "6S:E-I-SALTA",
+          "destino": "6S:E-TUC1814",
+          "relacion": "division",
+          "origenContinua": "propuesta_true",
+          "fecha": "1814-10-08"
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Salta",
+          "desde": "1783-08-05",
+          "hasta": "1814-10-08",
+          "asentamiento": "salta"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "La norma de 1814 incluye jurisdicciones hoy externas o transferidas posteriormente (Tarija, Santa María)."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S23",
+          "localizador": "texto leído",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-SALTA1814",
+      "nombre": "Provincia de Salta",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-SALTA",
+      "creacion": {
+        "anio": 1814,
+        "fecha": "1814-10-08",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "atestado",
+        "fuente": "6S:T15; S23, S40",
+        "nota": "Autoridad: Gervasio A. de Posadas."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sucesion": [
+        {
+          "origen": "6S:E-SALTA1814",
+          "destino": "6S:E-JUJ",
+          "relacion": "separacion",
+          "origenContinua": true,
+          "fecha": "1834-11-18",
+          "estadoActo": "condicionado",
+          "fuente": "6S R26; S74; E16-D2",
+          "nota": "Reunión en Jujuy que declara la separación y designa autoridad provisoria. Reconocimiento salteño (2-XII-1834 según relato oficial) condicionado: contradicción interna sobre la fecha de Castañares."
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Salta",
+          "desde": "1814-10-08",
+          "hasta": null,
+          "asentamiento": "salta"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": "decreto 1814-10-08 (inclusión legal de Salta, Jujuy, Orán, Tarija y Santa María)",
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado",
+          "nota": "6S: «inclusión legal no acredita control»."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Salta, Jujuy, Orán, Tarija y Santa María en la disposición.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Tarija y Santa María requieren historia jurisdiccional propia."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S23",
+          "localizador": "",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6S:S40",
+          "localizador": "",
+          "lectura": "catalogo"
+        },
+        {
+          "ref": "6S:S74",
+          "localizador": "",
+          "lectura": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-TUC1814",
+      "nombre": "Provincia del Tucumán (1814-1821, ámbito amplio)",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-SALTA",
+      "creacion": {
+        "anio": 1814,
+        "fecha": "1814-10-08",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "atestado",
+        "fuente": "6S:T15; S23",
+        "nota": "Comprendía Tucumán, Santiago y Catamarca con sus jurisdicciones."
+      },
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1821,
+        "precision": "anio",
+        "motivo": "transformacion_por_separaciones",
+        "sucesores": [
+          "6S:E-TUC",
+          "6S:E-SDE",
+          "6S:E-CAT"
+        ],
+        "fuente": "6S:E-TUC1814; T23, T25",
+        "estadoActo": "condicionado"
+      },
+      "transicion": {
+        "desde": "1820-04-27",
+        "hasta": "1821-08-25",
+        "tipo": "separaciones_sucesivas",
+        "estadoDentro": "Santiago (1820-04-27, convencional) y Catamarca (1821-08-25) se separan; Tucumán conserva su nombre y su sede. El ámbito amplio de 1814 deja de ser aplicable, no la provincia."
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-TUC1814",
+          "destino": "6S:E-SDE",
+          "relacion": "autonomia",
+          "origenContinua": true,
+          "fecha": "1820-04-27"
+        },
+        {
+          "origen": "6S:E-TUC1814",
+          "destino": "6S:E-CAT",
+          "relacion": "separacion_y_residuo",
+          "origenContinua": "propuesta_true",
+          "fecha": "1821-08-25"
+        },
+        {
+          "origen": "6S:E-TUC1814",
+          "destino": "6S:E-TUC",
+          "relacion": "residuo_con_continuidad_de_sede",
+          "origenContinua": "propuesta_true",
+          "fecha": "1821"
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "San Miguel de Tucumán",
+          "desde": "1814-10-08",
+          "hasta": null,
+          "asentamiento": "san-miguel-de-tucuman"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No confundir con la Tucumán actual ni omitir secesiones de 1820-1821 (6S)."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S23",
+          "localizador": "",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6S:S38",
+          "localizador": "",
+          "lectura": "catalogo"
+        },
+        {
+          "ref": "6S:S39",
+          "localizador": "",
+          "lectura": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-TUC-REP",
+      "nombre": "República del Tucumán",
+      "tipo": "otro",
+      "subtipo": "organizacion_provincial_contextual",
+      "creacion": {
+        "anio": 1820,
+        "fecha": "1820-09-06",
+        "precision": "dia",
+        "tipoFecha": "de_sancion_constitucional",
+        "estadoActo": "condicionado",
+        "fuente": "6S:S60; E16-D2 §3 T24 (Legislatura de Tucumán)",
+        "nota": "Sanción de la constitución; actos previos y control de Santiago y Catamarca pendientes."
+      },
+      "finEstado": "desconocido",
+      "fin": {
+        "anio": 1821,
+        "precision": "mes",
+        "fecha": "1821-08",
+        "tipoFecha": "de_etapa_constitucional",
+        "estadoActo": "condicionado",
+        "nota": "S60: etapa constitucional septiembre 1820 - agosto 1821."
+      },
+      "dependeDe": [],
+      "continuaDe": "6S:E-TUC1814",
+      "sede": [
+        {
+          "nombre": "San Miguel de Tucumán",
+          "desde": "1820",
+          "hasta": "1821",
+          "asentamiento": "san-miguel-de-tucuman"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No es una fusión de provincias actuales."
+      },
+      "representacion": [
+        "TX",
+        "SE"
+      ],
+      "certeza": "baja",
+      "fuentes": [
+        {
+          "ref": "6S:S60",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "E16-D2",
+          "localizador": "§3 T24",
+          "lectura": "directa"
+        }
+      ],
+      "notas": "Es una experiencia política que se superpone a E-TUC1814 y E-TUC: no sustituye a la provincia."
+    },
+    {
+      "id": "6S:E-I-CBA",
+      "continuaDe": "H3 (1783-08-05)",
+      "tramoPropietario": "creación 1783 (H3); transformación 1820 (H4)",
+      "nombre": "Intendencia de Córdoba del Tucumán",
+      "tipo": "intendencia",
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1820,
+        "precision": "anio",
+        "motivo": "transformacion",
+        "sucesores": [
+          "6S:E-CBA",
+          "6S:E-LR"
+        ],
+        "fuente": "6S:E-I-CBA; T21, T22"
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-I-CBA",
+          "destino": "6S:E-CUYO1813",
+          "relacion": "separacion",
+          "origenContinua": true,
+          "fecha": "1813-11-29",
+          "fuente": "6S R11; S22"
+        },
+        {
+          "origen": "6S:E-I-CBA",
+          "destino": "6S:E-LR",
+          "relacion": "autonomia",
+          "origenContinua": true,
+          "fecha": "1820-03-01",
+          "fuente": "6S R19"
+        },
+        {
+          "origen": "6S:E-I-CBA",
+          "destino": "6S:E-CBA",
+          "relacion": "autonomia_residual",
+          "origenContinua": "propuesta_true",
+          "fecha": "1820",
+          "fuente": "6S R20 (origen_continua=false)"
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Córdoba",
+          "desde": "1783-08-05",
+          "hasta": 1820,
+          "asentamiento": "cordoba"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "La separación de Cuyo (1813) reduce su ámbito; no la extingue."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S-entidades",
+          "localizador": "E-I-CBA; R11, R19, R20",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-CBA",
+      "nombre": "Provincia de Córdoba",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-CBA",
+      "creacion": {
+        "anio": 1820,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T22; S36",
+        "nota": "El 18 de marzo conmemora la muerte del gobernador; no fecha una creación acreditada (S36)."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Córdoba",
+          "desde": 1820,
+          "hasta": null,
+          "asentamiento": "cordoba"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": "1820 (anio)",
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado"
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "G06 (Córdoba de Echenique, 1866) espera acceso; no sirve para 1820."
+      },
+      "representacion": [
+        "SE"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S36",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-CUYO1813",
+      "nombre": "Gobierno Intendencia de Cuyo",
+      "tipo": "intendencia",
+      "subtipo": "intendencia_revolucionaria",
+      "continuaDe": "6S:E-I-CBA",
+      "creacion": {
+        "anio": 1813,
+        "fecha": "1813-11-29",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "atestado",
+        "fuente": "6S:T13; S22 (texto leído)",
+        "nota": "Segundo Triunvirato. Mendoza, San Juan y San Luis con sus jurisdicciones."
+      },
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1820,
+        "precision": "intervalo",
+        "desde": "1820-02-26",
+        "hasta": "1820-03",
+        "motivo": "disolucion_por_autonomias",
+        "sucesores": [
+          "6S:E-SL",
+          "6S:E-SJ",
+          "6S:E-MZA"
+        ],
+        "fuente": "6S T18, T19, T20",
+        "nota": "Vigente con certeza hasta 1820-02-25; desde el 26-II (San Luis) en disolución; la última autonomía (Mendoza) es de marzo, día desconocido. No fijar un día de fin."
+      },
+      "transicion": {
+        "desde": "1820-02-26",
+        "hasta": "1820-03",
+        "tipo": "disolucion_escalonada",
+        "estadoDentro": "Cuyo se desintegra: San Luis (26-II), San Juan (1-III), Mendoza (marzo, mes). No encender las tres autonomías el 1-I-1820 ni el mismo día."
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-CUYO1813",
+          "destino": "6S:E-SL",
+          "relacion": "autonomia",
+          "origenContinua": true,
+          "fecha": "1820-02-26"
+        },
+        {
+          "origen": "6S:E-CUYO1813",
+          "destino": "6S:E-SJ",
+          "relacion": "autonomia",
+          "origenContinua": true,
+          "fecha": "1820-03-01"
+        },
+        {
+          "origen": "6S:E-CUYO1813",
+          "destino": "6S:E-MZA",
+          "relacion": "disolucion_residual",
+          "origenContinua": "propuesta_true",
+          "fecha": "1820-03",
+          "nota": "Misma sede (Mendoza) que Cuyo: continuidad de sede; 6S R18 marca origen_continua=false."
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Mendoza",
+          "desde": "1813-11-29",
+          "hasta": "1820-03",
+          "asentamiento": "mendoza"
+        }
+      ],
+      "ambito": {
+        "representable": "documentado",
+        "descripcion": "«Mendoza, San Juan y San Luis con sus jurisdicciones» (art. del decreto).",
+        "ciudadesComprendidas": [
+          "mendoza",
+          "san-juan",
+          "san-luis"
+        ],
+        "evidencia": "6S:S22",
+        "advertencia": "Descripción por ciudades y jurisdicciones; sin polígono. Capital a escala ciudad."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "certeza": "alta",
+      "fuentes": [
+        {
+          "ref": "6S:S22",
+          "localizador": "texto leído",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-SL",
+      "nombre": "Provincia de San Luis",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-CUYO1813",
+      "creacion": {
+        "anio": 1820,
+        "fecha": "1820-02-26",
+        "precision": "dia",
+        "tipoFecha": "del_acta",
+        "estadoActo": "atestado",
+        "fuente": "6S E-SL",
+        "nota": "Acta posterior al movimiento del día 15. Discrepancia sobre la elección del gobernador (S30/S31), no sobre el acta del 26."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "San Luis",
+          "desde": "1820-02-26",
+          "hasta": null,
+          "asentamiento": "san-luis"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1820-02-26",
+          "precision": "dia",
+          "tipoFecha": "del_acta"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado",
+          "nota": "Sin actas de autoridades ni deslinde; 6S no cierra el control."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No heredar el límite provincial actual."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "alta",
+      "fuentes": [
+        {
+          "ref": "6S:S29",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S30",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S31",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-SJ",
+      "nombre": "Provincia de San Juan",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-CUYO1813",
+      "creacion": {
+        "anio": 1820,
+        "fecha": "1820-03-01",
+        "precision": "dia",
+        "tipoFecha": "de_transcripcion",
+        "estadoActo": "condicionado",
+        "fuente": "6S E-SJ",
+        "nota": "La transcripción menciona una «independencia de hecho» anterior; S32 contiene una fecha incoherente (09-01-1821) y S69 otra de marzo. No ocultar la discrepancia."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "San Juan",
+          "desde": "1820-03-01",
+          "hasta": null,
+          "asentamiento": "san-juan"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1820-03-01",
+          "precision": "dia",
+          "tipoFecha": "de_transcripcion"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado",
+          "nota": "Sin actas de autoridades ni deslinde; 6S no cierra el control."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No heredar el límite provincial actual."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S68",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S69",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S32",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-MZA",
+      "nombre": "Provincia de Mendoza",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-CUYO1813",
+      "creacion": {
+        "anio": 1820,
+        "fecha": null,
+        "precision": "mes",
+        "tipoFecha": "de_resolucion_mensual",
+        "estadoActo": "atestado",
+        "fuente": "6S E-MZA",
+        "nota": "Resolución mensual; no adjudicar el mismo día a las tres autonomías. Fecha del mes: 1820-03"
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Mendoza",
+          "desde": "1820-03",
+          "hasta": null,
+          "asentamiento": "mendoza"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1820-03",
+          "precision": "mes",
+          "tipoFecha": "de_resolucion_mensual"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado",
+          "nota": "Sin actas de autoridades ni deslinde; 6S no cierra el control."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No heredar el límite provincial actual."
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "alta",
+      "fuentes": [
+        {
+          "ref": "6S:S33",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-LR",
+      "nombre": "Provincia de La Rioja",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-CBA",
+      "creacion": {
+        "anio": 1820,
+        "fecha": "1820-03-01",
+        "precision": "dia",
+        "tipoFecha": "de_catalogo_extracto",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T21; S34, S35",
+        "nota": "Intentos previos 1815-1816 no equivalen a autonomía continuada."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "La Rioja",
+          "desde": "1820-03-01",
+          "hasta": null,
+          "asentamiento": "la-rioja"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1820-03-01",
+          "precision": "dia"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado"
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "—"
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S34",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S35",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-SDE",
+      "nombre": "Provincia de Santiago del Estero",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-TUC1814",
+      "creacion": {
+        "anio": 1820,
+        "fecha": "1820-04-27",
+        "precision": "dia",
+        "tipoFecha": "convencional_inferida",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T23; S37, S38; E16-D2",
+        "nota": "Día inferido historiográficamente; el acta no lo inscribe (Gargaro). Protagonista: Juan Felipe Ibarra (h22)."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Santiago del Estero",
+          "desde": "1820-04-27",
+          "hasta": null,
+          "asentamiento": "santiago-del-estero"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1820-04-27",
+          "precision": "dia",
+          "tipoFecha": "convencional_inferida"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado"
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "—"
+      },
+      "representacion": [
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S38",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-CAT",
+      "nombre": "Provincia de Catamarca",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-TUC1814",
+      "creacion": {
+        "anio": 1821,
+        "fecha": "1821-08-25",
+        "precision": "dia",
+        "tipoFecha": "de_resena_secundaria",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T25; S39, S72; E16-D2",
+        "nota": "Cabildo abierto; acta en el libro capitular 9, ff. 259v-261 según reseña. Original no consultado."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Catamarca",
+          "desde": "1821-08-25",
+          "hasta": null,
+          "asentamiento": "catamarca"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1821-08-25",
+          "precision": "dia"
+        },
+        "ejercicioEfectivo": {
+          "estado": "no_acreditado_en_lo_integrado",
+          "nota": "Norma original y límites pendientes (6S)."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "La frase «fase de consolidación, no acta de creación» es del Tucumán residual, no de Catamarca (E16-D2)."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S72",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S39",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-TUC",
+      "nombre": "Provincia de Tucumán (tras las separaciones)",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-TUC1814",
+      "creacion": {
+        "anio": 1821,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "condicionado",
+        "fuente": "6S:E-TUC; S23, S38, S39",
+        "nota": "1821 es fase de consolidación, no un acta nueva (6S)."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "San Miguel de Tucumán",
+          "desde": 1821,
+          "hasta": null,
+          "asentamiento": "san-miguel-de-tucuman"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Entidad residual analítica."
+      },
+      "representacion": [
+        "SE"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S-entidades",
+          "localizador": "E-TUC",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-ER",
+      "nombre": "Provincia de Entre Ríos",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-BA",
+      "creacion": {
+        "anio": 1814,
+        "fecha": "1814-09-10",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T14; S24, S25, S26",
+        "nota": "Fecha 10 en texto S24 y catálogo S25; 18 en el índice correntino S26."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "fasesSede": [
+        {
+          "id": "ER-CDU-1814",
+          "sede": "Concepción del Uruguay",
+          "asentamiento": "concepcion-del-uruguay",
+          "desde": "1814-09-10",
+          "hasta": null,
+          "estadoHasta": "desconocido",
+          "estadoFase": "documentada_solo_en_el_decreto",
+          "fuente": "6S:E-ER sede"
+        },
+        {
+          "id": "ER-PARANA-FEDERAL",
+          "sede": "Paraná (como asiento federal; la provincia estaba federalizada)",
+          "asentamiento": "parana",
+          "desde": "1854-03-24",
+          "hasta": "1858-09-29",
+          "fuente": "6S:E-ER-FED; T30, T32",
+          "nota": "No prueba que Paraná fuera la sede provincial en otras fechas."
+        }
+      ],
+      "transicion": {
+        "desde": "1854-03-24",
+        "hasta": "1858-09-29",
+        "tipo": "federalizacion_sin_extincion",
+        "estadoDentro": "La provincia no desaparece (6S: «provincia no desaparece»). Vigente como E-ER con situación federalizada."
+      },
+      "reclamoVsControl": {
+        "declarado": "Decreto de 1814: ríos y arroyos del art. 1",
+        "efectivo": "no integrado",
+        "fuenteDeclarado": "6S:S24",
+        "fuenteEfectivo": null,
+        "advertencia": "El norte no se iguala al actual; G13 es un piloto de reconstrucción jurídica segmentada, no un dato disponible."
+      },
+      "ambito": {
+        "representable": "aproximado",
+        "descripcion": "Descripción fluvial del art. 1 del decreto de 1814.",
+        "ciudadesComprendidas": [],
+        "evidencia": "6S:S24; G13",
+        "advertencia": "Descripción fluvial explícita; no es polígono. Hidrografía de 1814 ≠ moderna."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S24",
+          "localizador": "texto leído",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6S:S25",
+          "localizador": "",
+          "lectura": "catalogo"
+        },
+        {
+          "ref": "6S:S26",
+          "localizador": "",
+          "lectura": "catalogo"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-ER-REP",
+      "nombre": "República de Entre Ríos",
+      "tipo": "otro",
+      "subtipo": "union_provincial_contextual",
+      "continuaDe": "6S:E-ER",
+      "creacion": {
+        "anio": 1820,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "pendiente_cotejo",
+        "fuente": "6S:T24; S59, S71",
+        "nota": "Francisco Ramírez; actas y distritos pendientes."
+      },
+      "finEstado": "desconocido",
+      "fin": {
+        "anio": 1821,
+        "precision": "anio",
+        "estadoActo": "pendiente_cotejo",
+        "nota": "S59: Ramírez hasta julio de 1821 y López Jordán después; su muerte no es fecha única de extinción."
+      },
+      "sede": [],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No reconstruir por unión de provincias actuales; Misiones pendiente."
+      },
+      "representacion": [
+        "TX"
+      ],
+      "certeza": "baja",
+      "fuentes": [
+        {
+          "ref": "6S:S59",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S71",
+          "localizador": "",
+          "lectura": "parcial"
+        }
+      ],
+      "notas": "Superposición contextual; no sustituye a E-ER ni oculta a Corrientes."
+    },
+    {
+      "id": "6S:E-ER-FED",
+      "nombre": "Entre Ríos federalizada",
+      "tipo": "estado",
+      "subtipo": "estado_institucional_federal",
+      "continuaDe": "6S:E-ER",
+      "creacion": {
+        "anio": 1854,
+        "fecha": "1854-03-24",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T30; S42; W:parana-1854",
+        "nota": "Metadatos de norma; ejecución por cotejar. Secundariamente, decreto del vicepresidente Carril."
+      },
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1858,
+        "fecha": "1858-09-29",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T32; S42 (ley 201 en numeración histórica; ficha leída, no texto completo)",
+        "nota": "El cese provincial no resuelve el distrito de Paraná."
+      },
+      "sede": [
+        {
+          "nombre": "Paraná",
+          "desde": "1854-03-24",
+          "hasta": "1858-09-29",
+          "asentamiento": "parana"
+        }
+      ],
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Distrito capital posterior requiere expediente."
+      },
+      "representacion": [
+        "SE",
+        "TX"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S42",
+          "localizador": "",
+          "lectura": "parcial"
+        }
+      ],
+      "notas": "Fase de E-ER, no una entidad que extinga a Entre Ríos."
+    },
+    {
+      "id": "6S:E-CORR",
+      "nombre": "Provincia de Corrientes",
+      "tipo": "provincia",
+      "continuaDe": "6S:E-I-BA",
+      "creacion": {
+        "anio": 1814,
+        "fecha": "1814-09-10",
+        "precision": "dia",
+        "tipoFecha": "de_norma",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T14; S24, S25, S26",
+        "nota": "Fecha 10 vs 18 (S26)."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Corrientes",
+          "desde": "1814-09-10",
+          "hasta": null,
+          "asentamiento": "corrientes",
+          "nota": "«Residencia en Candelaria en guerra» según el decreto."
+        }
+      ],
+      "reclamoVsControl": {
+        "declarado": "Art. 2: ríos y línea portuguesa, «incluyendo pueblos de Misiones»",
+        "efectivo": "Control artiguista y directorial distintos del ámbito normativo (6S)",
+        "fuenteDeclarado": "6S:S24",
+        "fuenteEfectivo": "6S:E-CORR limitaciones; eventos 6D:h14-proyectos-federales",
+        "advertencia": "No polígono actual; el decreto no certifica administración de Misiones."
+      },
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1814-09-10",
+          "precision": "dia",
+          "tipoFecha": "de_norma"
+        },
+        "ejercicioEfectivo": {
+          "estado": "disputado",
+          "nota": "Liga de los Pueblos Libres (1815)."
+        }
+      },
+      "ambito": {
+        "representable": "aproximado",
+        "descripcion": "Art. 2 del decreto de 1814 (ríos y línea portuguesa).",
+        "ciudadesComprendidas": [],
+        "evidencia": "6S:S24",
+        "advertencia": "No polígono."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S24",
+          "localizador": "",
+          "lectura": "directa"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-SF",
+      "nombre": "Provincia de Santa Fe",
+      "tipo": "provincia",
+      "subtipo": "provincia_autonoma",
+      "continuaDe": "6S:E-I-BA",
+      "creacion": {
+        "anio": 1815,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "proceso_marzo_abril",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T16; S27, S28",
+        "nota": "Proceso marzo-abril; el 26 de abril es fecha conmemorativa. No escoger un instante único sin actas."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "Santa Fe",
+          "desde": 1815,
+          "hasta": null,
+          "asentamiento": "santa-fe"
+        }
+      ],
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": null,
+          "precision": "anio",
+          "tipoFecha": "proceso"
+        },
+        "ejercicioEfectivo": {
+          "estado": "disputado",
+          "nota": "6S: control disputado; distinguir declaración, autoridades y reconocimiento (M09)."
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No heredar el límite actual de Santa Fe (6S M09)."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "TX"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S27",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S28",
+          "localizador": "",
+          "lectura": "indirecta"
+        }
+      ]
+    },
+    {
+      "id": "6S:E-JUJ",
+      "nombre": "Provincia de Jujuy",
+      "tipo": "provincia",
+      "subtipo": "provincia_autonoma",
+      "continuaDe": "6S:E-SALTA1814",
+      "creacion": {
+        "anio": 1834,
+        "fecha": "1834-11-18",
+        "precision": "dia",
+        "tipoFecha": "del_acto_segun_relato_institucional",
+        "estadoActo": "condicionado",
+        "fuente": "6S:T27; S40, S73, S74; E16-D2",
+        "nota": "Reunión en Jujuy que declara la separación y nombra autoridad provisoria (Fascio, según estudio académico). Reconocimiento salteño condicionado; límites y litigios sin cotejo."
+      },
+      "finEstado": "continuidad_documentada",
+      "fin": null,
+      "sede": [
+        {
+          "nombre": "San Salvador de Jujuy",
+          "desde": "1834-11-18",
+          "hasta": null,
+          "asentamiento": "jujuy"
+        }
+      ],
+      "dependeDe": [
+        {
+          "id": "6S:E-SALTA1814",
+          "desde": "1814-10-08",
+          "hasta": "1834-11-18",
+          "fuente": "6S:E-SALTA1814 limites"
+        }
+      ],
+      "transicion": {
+        "desde": "1834-11-18",
+        "hasta": "reconocimiento_salteno_pendiente",
+        "tipo": "separacion_declarada",
+        "estadoDentro": "El 18-XI-1834 Jujuy declara su separación; Salta sigue vigente. El reconocimiento de Salta (2-XII-1834 según el relato oficial) y la fecha del decreto de Castañares están condicionados."
+      },
+      "actoVsEjercicio": {
+        "acto": {
+          "fecha": "1834-11-18",
+          "precision": "dia"
+        },
+        "ejercicioEfectivo": {
+          "estado": "reconocimiento_condicionado",
+          "desde": "1834-12-02 (relato oficial, no cotejado)"
+        }
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Límites y litigios no resueltos."
+      },
+      "representacion": [
+        "CI",
+        "SE",
+        "VI"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S40",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S74",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S73",
+          "localizador": "",
+          "lectura": "parcial"
+        }
+      ]
+    },
+    {
+      "id": "E19:LPL",
+      "estadoRegistro": "propuesto_no_integrado",
+      "nombre": "Liga de los Pueblos Libres (Artigas)",
+      "tipo": "otro",
+      "subtipo": "organizacion_coexistente",
+      "creacion": {
+        "anio": 1815,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "pendiente_cotejo",
+        "fuente": "eventos 6D:h14-proyectos-federales (sin_respaldo)"
+      },
+      "finEstado": "desconocido",
+      "fin": null,
+      "finMotivo": "El resumen solo indica que la invasión portuguesa iniciada en 1816 alteró la relación de fuerzas. No hay fin integrado.",
+      "sede": [],
+      "reclamoVsControl": {
+        "declarado": "Proyecto de autogobierno de pueblos (h14)",
+        "efectivo": "no integrado",
+        "fuenteDeclarado": "eventos 6D:h14",
+        "fuenteEfectivo": null,
+        "advertencia": "Incluye proyecto guaraní de Misiones (Andrés Guacurarí): no es una frontera."
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Sin descripción espacial integrada.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Corrientes, Entre Ríos y Santa Fe tuvieron relaciones cambiantes con ella (6S); sin atribución por ciudad."
+      },
+      "representacion": [
+        "TX"
+      ],
+      "certeza": "baja",
+      "fuentes": [
+        {
+          "ref": "eventos",
+          "localizador": "6D:h14",
+          "lectura": "directa"
+        }
+      ],
+      "notas": "Solo para no pintar la centralización porteña como único orden coexistente en 1815-1820 (E19-VR §4)."
+    },
+    {
+      "id": "6S:E-CONF",
+      "nombre": "Confederación Argentina",
+      "tipo": "confederacion",
+      "creacion": {
+        "anio": 1831,
+        "fecha": "1831-01-04",
+        "precision": "dia",
+        "tipoFecha": "del_pacto",
+        "estadoActo": "atestado",
+        "fuente": "6S:T26; S58; eventos 6D:h25-pacto-federal",
+        "nota": "Firman Buenos Aires, Entre Ríos y Santa Fe; Corrientes adhiere después. Adhesiones sucesivas, no simultáneas."
+      },
+      "fases": [
+        {
+          "id": "CONF-1831",
+          "nombre": "Vínculo interprovincial por el Pacto Federal",
+          "desde": "1831-01-04",
+          "hasta": null,
+          "hastaEstado": "desconocido",
+          "miembrosDocumentados": [
+            "6S:E-BA",
+            "6S:E-ER",
+            "6S:E-SF"
+          ],
+          "adheridaDespues": [
+            "6S:E-CORR (fecha no integrada)"
+          ],
+          "nota": "Los gobiernos provinciales se conservan; Rosas gobierna Buenos Aires y ejerce relaciones exteriores delegadas; no hay presidente nacional (h25). Sin capital ni territorio propio.",
+          "fuente": "6D:h25; 6S:S58"
+        },
+        {
+          "id": "CONF-1853",
+          "nombre": "Organización constitucional (Constitución de 1853, autoridades federales desde 1854)",
+          "desde": "1853-05-01",
+          "hasta": "1861",
+          "hastaEstado": "incierto",
+          "desdeRefinamiento": "Autoridades federales instaladas en 1854 con capital provisoria en Paraná (h28).",
+          "miembros": "Las trece provincias restantes sin Buenos Aires (h28); su nómina no está integrada.",
+          "fuente": "6D:h28; 6S:T29, S56; 5D:constitucion-1853",
+          "nota": "Fin: crisis del gobierno confederal tras Pavón (1861-09-17) y presidencia de Mitre (1862). No se fija el día."
+        }
+      ],
+      "finEstado": "desconocido",
+      "fin": null,
+      "finMotivo": "6S no registra fin de E-CONF; la fase de 1853 queda abierta hasta H5 (Ley 28, 1862). No es extinción de la Confederación como vínculo.",
+      "sede": [
+        {
+          "nombre": "Paraná",
+          "desde": "1854",
+          "hasta": "1861",
+          "asentamiento": "parana",
+          "estadoDesde": "documentado",
+          "estadoHasta": "incierto",
+          "fuente": "6S:E-CONF sede; h28; W:parana-1854",
+          "nota": "6S: «no capital única para toda la etapa»: no hay sede 1831-1853."
+        }
+      ],
+      "reclamoVsControl": {
+        "declarado": "Constitución de 1853 y pactos: provincias miembros",
+        "efectivo": "Ninguna de las dos administraciones ejercía dominio efectivo sobre todo lo que reclamaba; fronteras pampeana, patagónica y chaqueña bajo control de pueblos indígenas autónomos (h28)",
+        "fuenteDeclarado": "6S:S56",
+        "fuenteEfectivo": "eventos 6D:h28-dos-organizaciones; 6S:S04",
+        "advertencia": "No mapa binario de control; no polígono nacional instantáneo."
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Pertenencia por provincia y fecha, sin polígono.",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "No fusión territorial; no polígono fijo desde 1831 (6S)."
+      },
+      "representacion": [
+        "TX",
+        "SE",
+        "VI",
+        "IN"
+      ],
+      "certeza": "media",
+      "fuentes": [
+        {
+          "ref": "6S:S58",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "6S:S56",
+          "localizador": "",
+          "lectura": "indirecta"
+        },
+        {
+          "ref": "eventos",
+          "localizador": "6D:h25, h28",
+          "lectura": "directa"
+        }
+      ],
+      "notas": "Decisión #4: separar fases dentro de E-CONF o crear dos entidades."
+    },
+    {
+      "id": "6S:E-BA-EST",
+      "nombre": "Estado de Buenos Aires",
+      "tipo": "estado",
+      "subtipo": "estado_separado_fase_de_E_BA",
+      "continuaDe": "6S:E-BA",
+      "creacion": {
+        "anio": 1852,
+        "fecha": null,
+        "precision": "anio",
+        "tipoFecha": "de_catalogo",
+        "estadoActo": "condicionado",
+        "refinamiento": {
+          "fecha": "1852-09-11",
+          "tipo": "pronunciamiento",
+          "fuente": "eventos 6D:h28 (texto): «pronunciamiento porteño del 11 de septiembre de 1852»"
+        },
+        "nota": "San Nicolás (1852-05-31) y septiembre no son un solo acto (T28). Constitución 1854-04-11 (h28, T31).",
+        "fuente": "6S:T28, T31; S41"
+      },
+      "finEstado": "terminacion_documentada",
+      "fin": {
+        "anio": 1860,
+        "precision": "anio",
+        "tipoFecha": "cambio_constitucional",
+        "estadoActo": "condicionado",
+        "motivo": "reincorporacion_pactada_con_continuidad_de_identidad",
+        "sucesores": [
+          "6S:E-BA",
+          "6S:E-CONF"
+        ],
+        "fuente": "6S:T33, T34; S57, S65, S66; E16-D3",
+        "nota": "Fin = cambio constitucional, no control instantáneo. Pacto de Flores (1859-11, fechado 10/11); Convención provincial enero-mayo de 1860; Convenio de Unión 6-VI-1860, ley 8-9 de junio; Convención ad hoc en Santa Fe (acta del 23-IX-1860, otra fuente 24). La jura del 21-X no está acreditada."
+      },
+      "transicion": {
+        "desde": "1859-11",
+        "hasta": "1862",
+        "tipo": "reincorporacion_gradual",
+        "estadoDentro": "Certeza de fase de Estado hasta 1859-10-31; transición entre el Pacto (1859-11) y las reformas de 1860; implementación conflictiva hasta 1862 (6S). Dos fines distintos: constitucional (1860) y efectivo (1861-1862)."
+      },
+      "sucesion": [
+        {
+          "origen": "6S:E-BA-EST",
+          "destino": "6S:E-BA",
+          "relacion": "cambio_constitucional",
+          "origenContinua": false,
+          "nota": "Es una fase de E-BA: la identidad provincial continúa; el Estado es la fase que termina."
+        }
+      ],
+      "sede": [
+        {
+          "nombre": "Buenos Aires",
+          "desde": 1852,
+          "hasta": 1860,
+          "asentamiento": "buenos-aires"
+        }
+      ],
+      "reclamoVsControl": {
+        "declarado": "Constitución de 1854, art. 1-2: «Buenos Aires es un Estado con el libre ejercicio de su soberanía interior y exterior» y ámbito territorial declarado (S41, arts. 1-2 leídos)",
+        "efectivo": "Territorio administrado según Grondona 1858 (S04): frontera defensiva y tolderías; no todo el marco como dominio efectivo",
+        "fuenteDeclarado": "6S:S41",
+        "fuenteEfectivo": "6S:S04 (mapa inspeccionado); E16-D3 T31",
+        "advertencia": "La comparación con Grondona corresponde a 1858 y no a 1854. No proyectar el reclamo constitucional como ocupación."
+      },
+      "ambito": {
+        "representable": "no_representable",
+        "descripcion": "Declarado por la Constitución de 1854 (arts. 1-2); administrado según Grondona 1858 (G02, sin georreferenciación validada).",
+        "ciudadesComprendidas": [],
+        "evidencia": "",
+        "advertencia": "Sin polígono. G02 no habilitado (derechos AGN)."
+      },
+      "representacion": [
+        "SE",
+        "VI",
+        "IN",
+        "TX"
+      ],
+      "certeza": "alta",
+      "fuentes": [
+        {
+          "ref": "6S:S41",
+          "localizador": "arts. 1-2 leídos",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6S:S04",
+          "localizador": "mapa inspeccionado",
+          "lectura": "directa"
+        },
+        {
+          "ref": "E16-D3",
+          "localizador": "T31, T34",
+          "lectura": "directa"
+        },
+        {
+          "ref": "6S:S57",
+          "localizador": "",
+          "lectura": "catalogo"
+        },
+        {
+          "ref": "6S:S66",
+          "localizador": "extracto local leído",
+          "lectura": "parcial"
+        }
+      ]
+    }
+  ],
+  "conexiones": [
+    {
+      "id": "separacion-entre-rios-1814",
+      "tipo": "dependencia",
+      "desde": "6S:E-I-BA",
+      "hacia": "6S:E-ER",
+      "anio": "1814-09-10",
+      "trayecto": "ninguno",
+      "descripcion": "VI: falta la sede de Entre Ríos en la base; con el punto propuesto de Concepción del Uruguay habilita la conexión que 6S R12 ya reúne con Corrientes.",
+      "fuente": "6S R12",
+      "visibilidadSugerida": "1814-09-10",
+      "dibujable": true,
+      "nota": "Sin punto no se dibuja."
+    },
+    {
+      "id": "autonomia-san-luis-1820",
+      "tipo": "dependencia",
+      "desde": "6S:E-CUYO1813",
+      "hacia": "6S:E-SL",
+      "anio": "1820-02-26",
+      "trayecto": "ninguno",
+      "descripcion": "VI, con punto Georef propuesto.",
+      "fuente": "6S R16",
+      "visibilidadSugerida": "1820-02-26",
+      "dibujable": true
+    },
+    {
+      "id": "disolucion-cuyo-mendoza-1820",
+      "tipo": "dependencia",
+      "desde": "6S:E-CUYO1813",
+      "hacia": "6S:E-MZA",
+      "anio": "1820-03",
+      "trayecto": "ninguno",
+      "descripcion": "VI entre misma sede: no dibujar arco (mismo anclaje); mostrar el cambio de rótulo.",
+      "fuente": "6S R18",
+      "visibilidadSugerida": "1820-03",
+      "dibujable": false,
+      "nota": "Cambio de categoría con misma sede."
+    },
+    {
+      "id": "autonomia-la-rioja-1820",
+      "tipo": "dependencia",
+      "desde": "6S:E-I-CBA",
+      "hacia": "6S:E-LR",
+      "anio": "1820-03-01",
+      "trayecto": "ninguno",
+      "descripcion": "VI con punto Georef propuesto de La Rioja.",
+      "fuente": "6S R19",
+      "visibilidadSugerida": "1820-03-01",
+      "dibujable": true
+    },
+    {
+      "id": "autonomia-cordoba-1820",
+      "tipo": "dependencia",
+      "desde": "6S:E-I-CBA",
+      "hacia": "6S:E-CBA",
+      "anio": "1820",
+      "trayecto": "ninguno",
+      "descripcion": "VI de misma sede: cambio de rótulo, sin arco.",
+      "fuente": "6S R20",
+      "visibilidadSugerida": "1820",
+      "dibujable": false
+    },
+    {
+      "id": "autonomia-buenos-aires-1820",
+      "tipo": "dependencia",
+      "desde": "6S:E-I-BA",
+      "hacia": "6S:E-BA",
+      "anio": "1820",
+      "trayecto": "ninguno",
+      "descripcion": "Misma sede: sin arco.",
+      "fuente": "6S R15",
+      "visibilidadSugerida": "1820",
+      "dibujable": false
+    },
+    {
+      "id": "separacion-catamarca-1821",
+      "tipo": "dependencia",
+      "desde": "6S:E-TUC1814",
+      "hacia": "6S:E-CAT",
+      "anio": "1821-08-25",
+      "trayecto": "ninguno",
+      "descripcion": "VI con punto Georef propuesto de Catamarca.",
+      "fuente": "6S R24",
+      "visibilidadSugerida": "1821-08-25",
+      "dibujable": true
+    },
+    {
+      "id": "division-salta-1814-salta",
+      "tipo": "dependencia",
+      "desde": "6S:E-I-SALTA",
+      "hacia": "6S:E-SALTA1814",
+      "anio": "1814-10-08",
+      "trayecto": "ninguno",
+      "descripcion": "Continuidad Salta: sin arco, solo rótulo.",
+      "fuente": "6S R13",
+      "visibilidadSugerida": "1814-10-08",
+      "dibujable": false
+    },
+    {
+      "id": "federalizacion-entre-rios-1854",
+      "tipo": "dependencia",
+      "desde": "6S:E-ER",
+      "hacia": "6S:E-ER-FED",
+      "anio": "1854-03-24",
+      "trayecto": "ninguno",
+      "descripcion": "Fase de la misma entidad; sin arco.",
+      "fuente": "6S R28",
+      "visibilidadSugerida": "1854-03-24",
+      "dibujable": false
+    },
+    {
+      "id": "pacto-federal-1831",
+      "tipo": "dependencia",
+      "desde": "6S:E-BA",
+      "hacia": "6S:E-CONF",
+      "anio": "1831-01-04",
+      "trayecto": "ninguno",
+      "descripcion": "Pertenencia pactada (BA, ER y SF), no flechas hacia un centro. Mostrar como lista o bajo selección.",
+      "fuente": "6S R25; S58",
+      "visibilidadSugerida": "1831-01-04",
+      "dibujable": true,
+      "nota": "Corrientes adhiere después."
+    },
+    {
+      "id": "estado-de-buenos-aires-1852",
+      "tipo": "dependencia",
+      "desde": "6S:E-BA",
+      "hacia": "6S:E-BA-EST",
+      "anio": "1852",
+      "trayecto": "ninguno",
+      "descripcion": "Cambio de fase: rótulo «Estado de Buenos Aires» sobre el mismo anclaje.",
+      "fuente": "6S R27",
+      "visibilidadSugerida": "1852",
+      "dibujable": false
+    },
+    {
+      "id": "reincorporacion-buenos-aires-1860",
+      "tipo": "dependencia",
+      "desde": "6S:E-BA-EST",
+      "hacia": "6S:E-CONF",
+      "anio": "1859-11/1860",
+      "trayecto": "ninguno",
+      "descripcion": "Reincorporación pactada con continuidad de identidad (R30, R31). Sin arco.",
+      "fuente": "6S R30, R31",
+      "visibilidadSugerida": "1859-11/1860",
+      "dibujable": false
+    },
+    {
+      "id": "campana-andes-1817",
+      "tipo": "campana",
+      "desde": "mendoza",
+      "hacia": "maipu-chile",
+      "anio": "1817-1818",
+      "trayecto": "ninguno",
+      "descripcion": "FC de ficha (esquema continental); sin paso andino ni ruta.",
+      "fuente": "eventos 6D:h19, h20",
+      "visibilidadSugerida": "1817-1818",
+      "dibujable": false,
+      "nota": "E19-VR §4: sin dibujar pasos andinos."
+    },
+    {
+      "id": "exodo-jujuy-1812",
+      "tipo": "expedicion",
+      "desde": "jujuy",
+      "hacia": "san-miguel-de-tucuman",
+      "anio": "1812-08-23",
+      "trayecto": "ninguno",
+      "descripcion": "Retirada con desplazamiento de población; relación con Tucumán en ficha. Sin arco ni ruta.",
+      "fuente": "eventos 6D:h07-exodo",
+      "visibilidadSugerida": "1812-08-23",
+      "dibujable": false,
+      "nota": "«Una retirada no equivale a cesión formal de jurisdicción» (h07)."
+    }
+  ],
+  "acontecimientos": [
+    {
+      "id": "6D:h04-mayo",
+      "titulo": "Revolución de Mayo y Junta Provisional Gubernativa",
+      "tipo": "institucional",
+      "fecha": "1810-05-25",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "buenos-aires",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1810-05-25",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h04; 6S T12",
+      "notas": "El cambio institucional no colorea el antiguo virreinato. Resistencias: Córdoba, Montevideo, Paraguay, Alto Perú."
+    },
+    {
+      "id": "6F:bandera-belgrano-rosario-1812",
+      "titulo": "Belgrano enarbola una bandera en Rosario",
+      "tipo": "simbolico",
+      "fecha": "1812-02-27",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "rosario",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1812-02-27",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6F",
+      "notas": "Ficha simbólica sin diseño inventado. La localidad actual no prueba continuidad urbana en 1812."
+    },
+    {
+      "id": "6D:h07-exodo",
+      "titulo": "Éxodo Jujeño",
+      "tipo": "retirada",
+      "fecha": "1812-08-23",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "jujuy",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "AC"
+      ],
+      "ventanaDeEnfasis": "1812-08-23",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h07",
+      "notas": "Retirada; no cesión de jurisdicción. Jujuy sigue siendo ciudad de E-I-SALTA."
+    },
+    {
+      "id": "6D:h08-tucuman",
+      "titulo": "Batalla de Tucumán",
+      "tipo": "batalla",
+      "fecha": "1812-09-24",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "tucuman",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El centro de Tucumán no es el campo de batalla (E19-VR §4, 1812). Campo de las Carreras = sudoeste de la plaza, fuera de la traza de 1812."
+      },
+      "campoConocido": {
+        "nombre": "Campo de las Carreras",
+        "descripcion": "Al sudoeste de la plaza principal, en las afueras de la ciudad de 1812 y hoy dentro del área urbana; Belgrano formó mirando al oeste (La Gaceta, citando un estudio de A. M. Correa, 1912).",
+        "fuente": "W:tucuman-carreras",
+        "lectura": "indirecta",
+        "coordenadas": null,
+        "certeza": "media",
+        "advertencia": "Los límites exactos del campo no se precisan en las fuentes consultadas; no se propone coordenada ni polígono."
+      },
+      "representacion": [
+        "BT",
+        "CI"
+      ],
+      "ventanaDeEnfasis": "1812-09-24",
+      "persisteEnContexto": "Antes del 1812-09-24: sin batalla. Después: sale del primer plano y la ciudad continúa.",
+      "fuente": "eventos 6D:h08; W:tucuman-carreras",
+      "notas": "Batalla superpuesta a una ciudad existente (San Miguel de Tucumán en La Toma desde 1685). El punto es el centroide de la ciudad actual, no el campo. Parte de Belgrano del 26-IX."
+    },
+    {
+      "id": "6D:h10-san-lorenzo",
+      "titulo": "Combate de San Lorenzo",
+      "tipo": "batalla",
+      "fecha": "1813-02-03",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "san-lorenzo",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": {
+        "nombre": "sitio del combate no consultado",
+        "descripcion": "El resumen integrado solo dice «en San Lorenzo». El emplazamiento del combate no se consultó.",
+        "fuente": null,
+        "lectura": "ninguna",
+        "coordenadas": null,
+        "certeza": "sin_dato"
+      },
+      "representacion": [
+        "BT"
+      ],
+      "ventanaDeEnfasis": "1813-02-03",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h10",
+      "notas": "Combate sobre el Paraná, en la actual provincia de Santa Fe. No documenta cambio de jurisdicción ni frontera (consecuencia en h10)."
+    },
+    {
+      "id": "6D:h11-salta",
+      "titulo": "Batalla de Salta",
+      "tipo": "batalla",
+      "fecha": "1813-02-20",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "salta",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Salta ≠ campo de batalla: el campo está a ~5 km de la ciudad actual."
+      },
+      "campoConocido": {
+        "nombre": "Campo de Castañares / Finca Castañares",
+        "descripcion": "Planicie al norte-noreste de la ciudad actual, a unos 5 km del centro; el Ejército del Norte llegó al llano el 19-II y pernoctó en la finca (Presidencia de la Nación; La Gaceta). Hoy rodeada de barrios.",
+        "fuente": "W:salta-castanares",
+        "lectura": "indirecta",
+        "coordenadas": null,
+        "certeza": "media",
+        "advertencia": "Sin delimitación oficial del campo en lo consultado. Wikipedia EN da una coordenada dentro de la ciudad; no se adopta."
+      },
+      "representacion": [
+        "BT",
+        "CI"
+      ],
+      "ventanaDeEnfasis": "1813-02-20",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h11; W:salta-castanares",
+      "notas": "Victoria y rendición realista. Batalla superpuesta a una ciudad existente; el punto es la ciudad actual."
+    },
+    {
+      "id": "6D:h12-reveses",
+      "titulo": "Vilcapugio y Ayohuma",
+      "tipo": "batalla",
+      "fecha": "1813",
+      "precision": "anio",
+      "ancla": {
+        "idCamara": "bolivia",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "region_aproximada",
+        "advertencia": "Referencia regional (Bolivia actual), no límites históricos ni campo."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "RG"
+      ],
+      "ventanaDeEnfasis": "1813",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h12; E16-D2",
+      "notas": "Campañas en el Alto Perú (actual Bolivia). Sin campos de batalla deducidos. Las fechas diarias no están en lo integrado."
+    },
+    {
+      "id": "6D:h14-proyectos-federales",
+      "titulo": "Liga de los Pueblos Libres y proyectos de autogobierno",
+      "tipo": "institucional",
+      "fecha": "1815",
+      "precision": "anio",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_respaldo",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1815",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h14",
+      "notas": "Organizaciones coexistentes; sin ancla."
+    },
+    {
+      "id": "6D:h16-congreso",
+      "titulo": "Congreso en Tucumán",
+      "tipo": "institucional",
+      "fecha": "1816-03-24",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "casa-tucuman",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "emplazamiento_comprobado",
+        "advertencia": "Punto con precisión «escala de sitio»."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "PA"
+      ],
+      "ventanaDeEnfasis": "1816-03-24",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h16",
+      "notas": "Escala de sitio, no punto del acto."
+    },
+    {
+      "id": "6D:h17-independencia",
+      "titulo": "Declaración de la independencia",
+      "tipo": "institucional",
+      "fecha": "1816-07-09",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "casa-tucuman",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "emplazamiento_comprobado",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "PA"
+      ],
+      "ventanaDeEnfasis": "1816-07-09",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h17",
+      "notas": "El acta no delimita fronteras; la participación de diputados no deduce un perímetro nacional."
+    },
+    {
+      "id": "6D:h19-andes",
+      "titulo": "Cruce de los Andes / Chacabuco",
+      "tipo": "campana",
+      "fecha": "1817",
+      "precision": "anio",
+      "ancla": {
+        "idCamara": "mendoza",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "AC"
+      ],
+      "ventanaDeEnfasis": "1817",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h19",
+      "notas": "Chacabuco (1817-02-12) fue en Chile; sin paso andino ni ruta."
+    },
+    {
+      "id": "6D:h20-maipu",
+      "titulo": "Maipú",
+      "tipo": "batalla",
+      "fecha": "1818-04-05",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "maipu-chile",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "BT"
+      ],
+      "ventanaDeEnfasis": "1818-04-05",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h20",
+      "notas": "Fuera del territorio argentino actual; el punto de camara se rotula «ciudad actual, no campo de batalla»."
+    },
+    {
+      "id": "5D:pacto-pilar-1820",
+      "titulo": "Tratado del Pilar",
+      "tipo": "institucional",
+      "fecha": "1820-02-23",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "pilar",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1820-02-23",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D; 6S:S63",
+      "notas": "Atestigua gobiernos provinciales; no es acta de creación ni deslinde (S63)."
+    },
+    {
+      "id": "6D:h22-autonomias",
+      "titulo": "Las autonomías tienen historias propias",
+      "tipo": "institucional",
+      "fecha": "1820",
+      "precision": "anio",
+      "ancla": {
+        "idCamara": "santiago",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "SE",
+        "VI"
+      ],
+      "ventanaDeEnfasis": "1820",
+      "persisteEnContexto": "Cada autonomía se enciende en su fecha (ver jurisdicciones).",
+      "fuente": "eventos 6D:h22; 6S T17-T25",
+      "notas": "Mostrar cada autonomía en su fecha; no encenderlas todas el 1-I-1820."
+    },
+    {
+      "id": "5D:tratado-cuadrilatero-1822",
+      "titulo": "Tratado del Cuadrilátero",
+      "tipo": "institucional",
+      "fecha": "1822-01-25",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_respaldo",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1822-01-25",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D",
+      "notas": "BA, Santa Fe, Entre Ríos y Corrientes. Sin ancla; el contenido no está integrado."
+    },
+    {
+      "id": "5D:ley-fundamental-1825",
+      "titulo": "Ley fundamental del Congreso General Constituyente",
+      "tipo": "institucional",
+      "fecha": "1825-01-23",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_respaldo",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1825-01-23",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D",
+      "notas": "Sin ancla; sin contenido integrado."
+    },
+    {
+      "id": "6D:h25-pacto-federal",
+      "titulo": "Pacto Federal",
+      "tipo": "institucional",
+      "fecha": "1831-01-04",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "santa-fe",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1831-01-04",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h25; 6S:S58",
+      "notas": "Firman BA, ER y SF; Corrientes adhiere después. El ancla Santa Fe es referencia contextual, no prueba un único lugar de firma."
+    },
+    {
+      "id": "6E:malvinas-1829-1833",
+      "titulo": "Comandancia (1829-06-10) y desplazamiento de las autoridades argentinas (1833-01-02/03)",
+      "tipo": "institucional",
+      "fecha": "1829-06-10 / 1833-01-03",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "puerto-soledad",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Soberanía disputada; administración efectiva cambia el 1833-01-03."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "AC"
+      ],
+      "ventanaDeEnfasis": "1829-06-10 / 1833-01-03",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6E",
+      "notas": "Tres planos separados (H6): condición nominal, reclamación y administración efectiva. Hilo con 6E:h1811 (retirada de la guarnición), h1820 (Jewett), h1831 (Lexington), h1833-protesta (1833-01-22), h1841. No se interpreta aquí; la territorialidad pertenece al hilo Malvinas."
+    },
+    {
+      "id": "5D:acuerdo-san-nicolas-1852",
+      "titulo": "Acuerdo de San Nicolás",
+      "tipo": "institucional",
+      "fecha": "1852-05-31",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "san-nicolas",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1852-05-31",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D; W:cepeda-caseros",
+      "notas": "No coincide con el pronunciamiento porteño del 11-IX-1852 (T28)."
+    },
+    {
+      "id": "6D:h28-dos-organizaciones",
+      "titulo": "Confederación y Estado de Buenos Aires",
+      "tipo": "institucional",
+      "fecha": "1852-09",
+      "precision": "mes",
+      "ancla": {
+        "idCamara": "buenos-aires",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "SE",
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1852-09",
+      "persisteEnContexto": "Ninguna ciudad desaparece al separarse.",
+      "fuente": "eventos 6D:h28",
+      "notas": "Dos organizaciones coexistentes; distinguir dualidad institucional de control efectivo."
+    },
+    {
+      "id": "5D:constitucion-1853",
+      "titulo": "Constitución de la Confederación Argentina",
+      "tipo": "institucional",
+      "fecha": "1853-05-01",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "santa-fe",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1853-05-01",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D; 6D:h28",
+      "notas": "Sancionada en Santa Fe por el Congreso Constituyente (h28)."
+    },
+    {
+      "id": "6S:T30",
+      "titulo": "Federalización de Entre Ríos",
+      "tipo": "institucional",
+      "fecha": "1854-03-24",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_ancla_integrada",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1854-03-24",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "6S:T30; S42; W:parana-1854",
+      "notas": "Falta el punto de Paraná; con el punto propuesto sería el ancla. Metadatos de norma."
+    },
+    {
+      "id": "6S:T31",
+      "titulo": "Constitución del Estado de Buenos Aires",
+      "tipo": "institucional",
+      "fecha": "1854-04-11",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "buenos-aires",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "SE"
+      ],
+      "ventanaDeEnfasis": "1854-04-11",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "6S:T31; S41; E16-D3",
+      "notas": "Sección I, arts. 1-2. Reclamo vs control; Grondona 1858 no es 1854."
+    },
+    {
+      "id": "6S:T32",
+      "titulo": "Cese de la federalización provincial de Entre Ríos",
+      "tipo": "institucional",
+      "fecha": "1858-09-29",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_ancla_integrada",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1858-09-29",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "6S:T32; S42",
+      "notas": "Paraná sigue como asiento de la Confederación (indirecta)."
+    },
+    {
+      "id": "5D:pacto-flores-1859",
+      "titulo": "Pacto de San José de Flores",
+      "tipo": "institucional",
+      "fecha": "1859-11",
+      "precision": "mes",
+      "ancla": {
+        "idCamara": "flores",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN"
+      ],
+      "ventanaDeEnfasis": "1859-11",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 5D; 6S:T33; S57, S66",
+      "notas": "Fechado 10/11 de noviembre. El ancla actual es un barrio de la Ciudad de Buenos Aires."
+    },
+    {
+      "id": "6S:T34",
+      "titulo": "Reforma constitucional y reincorporación pactada",
+      "tipo": "institucional",
+      "fecha": "1860",
+      "precision": "anio",
+      "ancla": {
+        "idCamara": null,
+        "esLocalidadDeReferencia": false,
+        "esCampoDeBatalla": false,
+        "clase": "sin_ancla",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho."
+      },
+      "campoConocido": null,
+      "representacion": [
+        "IN",
+        "TX"
+      ],
+      "ventanaDeEnfasis": "1860",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "6S:T34; E16-D3",
+      "notas": "Convenio de Unión 6-VI-1860; ley 8-9 de junio; Convención en Santa Fe, acta del 23-IX; otra fuente, 24. La jura del 21-X no está acreditada."
+    },
+    {
+      "id": "6D:h30-pavon-mitre",
+      "titulo": "Batalla de Pavón y presidencia de Mitre",
+      "tipo": "batalla",
+      "fecha": "1861-09-17",
+      "precision": "dia",
+      "ancla": {
+        "idCamara": "rueda",
+        "esLocalidadDeReferencia": true,
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Rueda es la localidad actual de referencia; el campo está entre Rueda y Godoy."
+      },
+      "campoConocido": {
+        "nombre": "campos entre Rueda y Godoy, margen sur del arroyo Pavón",
+        "descripcion": "Sur de Santa Fe, departamento Constitución, a unos 40 km al sur de Rosario; líneas sobre la margen sur del arroyo Pavón (Bolsa de Comercio de Rosario; CONICET). Una fuente menciona la estancia de Palacios, a 1.500 m del arroyo.",
+        "fuente": "W:pavon",
+        "lectura": "indirecta",
+        "coordenadas": null,
+        "certeza": "media",
+        "advertencia": "Fuentes divergentes en la distancia al arroyo; Rueda es referencia de localidad, no el campo."
+      },
+      "representacion": [
+        "BT"
+      ],
+      "ventanaDeEnfasis": "1861-09-17",
+      "persisteEnContexto": "Ciudades y sedes aplicables continúan bajo el glifo; el acontecimiento no borra el contexto.",
+      "fuente": "eventos 6D:h30; W:pavon",
+      "notas": "Crisis del gobierno de la Confederación; consecuencias aparte (1862)."
+    }
+  ],
+  "acontecimientosNoIntegrados": [
+    {
+      "id": "caseros-1852",
+      "titulo": "Batalla de Caseros",
+      "fecha": "1852-02-03",
+      "precision": "dia",
+      "estadoRegistro": "propuesto_no_integrado",
+      "ancla": null,
+      "fuente": "W:cepeda-caseros",
+      "lectura": "indirecta",
+      "recomendacion": "Solo TX/ficha, sin punto. Se menciona de contexto en el hilo de 1852; no se integra sin fuente primaria. Fecha de la búsqueda, no del repo."
+    },
+    {
+      "id": "cepeda-1859",
+      "titulo": "Batalla de Cepeda",
+      "fecha": "1859-10-23",
+      "precision": "dia",
+      "estadoRegistro": "propuesto_no_integrado",
+      "ancla": null,
+      "fuente": "W:cepeda-caseros",
+      "lectura": "indirecta",
+      "recomendacion": "Citada en el localizador de h30 (AGN, p. 374) pero no es evento. Cañada de Cepeda: las fuentes difieren entre Santa Fe y el límite con Buenos Aires: no anclar en ninguna localidad."
+    },
+    {
+      "id": "montevideo-1814",
+      "titulo": "Caída de Montevideo (h13)",
+      "fecha": "1814",
+      "precision": "anio",
+      "estadoRegistro": "solo_candidato_6D",
+      "ancla": null,
+      "fuente": "6D:h13-montevideo",
+      "lectura": "catalogo",
+      "recomendacion": "Sin punto en camara.json; Montevideo es opcional de H2 (Wikidata Q1335). No se agrega aquí."
+    },
+    {
+      "id": "sipe-sipe-1815",
+      "titulo": "Sipe Sipe (h15)",
+      "fecha": "1815-11",
+      "precision": "mes_circa",
+      "estadoRegistro": "solo_candidato_6D",
+      "ancla": "bolivia",
+      "fuente": "6D:h15",
+      "lectura": "catalogo",
+      "recomendacion": "RG del Alto Perú como en h12."
+    }
+  ],
+  "indigenas": [
+    {
+      "nombre": "Pueblos indígenas autónomos en las fronteras de 1852-1861",
+      "tipo": "referencia_prudente",
+      "periodo": "1852-1861",
+      "descripcion": "El mapa distingue la dualidad Paraná-Buenos Aires del control efectivo, acotado por fortines y fronteras indígenas (h28). Es una advertencia de control, no la delimitación de un pueblo.",
+      "fuente": "eventos 6D:h28; 6S:S04",
+      "advertencia": "Sin mancha, sin frontera étnica, sin área de control. El límite de fortines de Grondona 1858 (G02) no está habilitado."
+    },
+    {
+      "nombre": "Misiones guaraníes y proyecto de Guacurarí",
+      "tipo": "referencia_prudente",
+      "periodo": "1815",
+      "descripcion": "h14 menciona un proyecto de autogobierno de pueblos guaraníes en Misiones, ligado a la Liga de los Pueblos Libres.",
+      "fuente": "eventos 6D:h14",
+      "advertencia": "Sin ancla ni territorio; el art. 2 de 1814 incluye «pueblos de Misiones» en Corrientes y no certifica administración."
+    },
+    {
+      "nombre": "Negociaciones con autoridades pehuenches (1816)",
+      "tipo": "referencia_prudente",
+      "periodo": "1816",
+      "descripcion": "Solo existe como candidato 6D (h18).",
+      "fuente": "6D:h18-pehuenches",
+      "advertencia": "Sin integrar; no ubicar."
+    }
+  ],
+  "cambiosVigenciaMotor": [
+    {
+      "n": 1,
+      "tema": "Ciudad + batalla superpuesta",
+      "regla": "El 24-IX-1812 la consulta debe devolver la ciudad de San Miguel de Tucumán (La Toma) y el glifo BT en su ancla, más la nota «Campo de las Carreras, al sudoeste de la plaza». Seleccionar la batalla cambia foco/énfasis, no quita la ciudad ni las demás ciudades."
+    },
+    {
+      "n": 2,
+      "tema": "Eventos de una escena vs. consulta anual",
+      "regla": "Una escena 1810-1815 no activa los acontecimientos futuros: consulta 1812 muestra Éxodo (08-23), Rosario (02-27) y Tucumán (09-24); no San Lorenzo ni Salta (1813)."
+    },
+    {
+      "n": 3,
+      "tema": "Intendencia → provincia no es extinción",
+      "regla": "E-I-SALTA, E-I-CBA, E-I-BA y E-CUYO1813 terminan en su categoría pero la sede sigue en Salta/Córdoba/Buenos Aires/Mendoza. Leer `origen_continua=false` de R13, R15, R18 y R20 como cambio de categoría con continuidad de sede (decisión #3). La misma sede, un solo anclaje."
+    },
+    {
+      "n": 4,
+      "tema": "Disolución escalonada de Cuyo",
+      "regla": "Entre 1820-02-26 y 1820-03 (mes) devolver estado de transición; no hay día de fin de E-CUYO1813 ni misma fecha para las tres provincias."
+    },
+    {
+      "n": 5,
+      "tema": "Precisión de las fechas de autonomía",
+      "regla": "Conservar tipoFecha: del_acta (San Luis), de_transcripcion (San Juan), mes (Mendoza), convencional_inferida (Santiago), anio (Córdoba, Santa Fe proceso), de_resena_secundaria (Catamarca). Ninguna es conmemoración promovida a hecho."
+    },
+    {
+      "n": 6,
+      "tema": "Separación de Jujuy",
+      "regla": "1834-11-18: Jujuy aparece, Salta continúa. Reconocimiento salteño condicionado; el estado dentro del año es transición, no una fecha de reconocimiento."
+    },
+    {
+      "n": 7,
+      "tema": "Confederación 1831 vs 1853",
+      "regla": "Dos fases de E-CONF. La fase 1831 no tiene capital ni polígono; Paraná es sede solo desde 1854 (documentado) hasta 1861 (incierto). No retroproyectar Paraná a 1831-1853 ni conservarlo después de 1861 sin fuente."
+    },
+    {
+      "n": 8,
+      "tema": "Estado de Buenos Aires como fase",
+      "regla": "E-BA es una entidad continua; entre 1852 y 1860 su rótulo se sustituye por la fase de Estado. La consulta 1852-1860 devuelve la provincia/estado y la Confederación coexistentes; nunca «Buenos Aires desaparece»."
+    },
+    {
+      "n": 9,
+      "tema": "Reclamo vs control",
+      "regla": "Para BA-EST, Confederación, Corrientes 1814 y Malvinas, el motor devuelve `declarado` y `efectivo` por separado; la leyenda no transforma el reclamo en color."
+    },
+    {
+      "n": 10,
+      "tema": "Cuatro puntos nuevos de sede",
+      "regla": "Si el integrador adopta Georef: Paraná, Concepción del Uruguay, La Rioja, San Luis, Catamarca como `referencia_contemporanea`. Sin ellos: SE sin ancla y VI no dibujable (7 conexiones faltantes)."
+    },
+    {
+      "n": 11,
+      "tema": "Batallas fuera del territorio actual",
+      "regla": "Maipú y el Alto Perú tienen referencia regional o ciudad actual de otro país; la advertencia del punto debe ser visible."
+    },
+    {
+      "n": 12,
+      "tema": "Cruces entre tramos",
+      "regla": "1809→1810: no cambia ninguna entidad salvo VRP-BA el 25-V. 1861→1862: no cerrar E-CONF ni E-BA-EST en 12-31-1861; la transición de 1862 la conserva H5."
+    },
+    {
+      "n": 13,
+      "tema": "Sedes de Entre Ríos",
+      "regla": "Cambio de sede ≠ nueva organización. Concepción del Uruguay (1814, decreto) y Paraná (federal 1854-58) no deben crear entidades; solo fases de sede con extremos desconocidos."
+    },
+    {
+      "n": 14,
+      "tema": "Provincias Unidas no es el polígono de la Argentina actual",
+      "regla": "E19:PU es un gobierno central con fases; no emite área. No usar la silueta actual como ámbito histórico."
+    }
+  ],
+  "expectativasPrueba": [
+    {
+      "consulta": "1809-12-31 → 1810-01-01",
+      "debe": [
+        "Virreinato (sede Buenos Aires) vigente",
+        "E-I-BA, E-I-CBA, E-I-SALTA vigentes",
+        "Ciudades: BA, Córdoba, Salta, Tucumán (La Toma), Santiago, Mendoza, San Juan, Santa Fe, Corrientes, Jujuy, La Rioja"
+      ],
+      "noDebe": [
+        "Provincias autónomas",
+        "Plan de intendencias de 1782 como vigente (terminó 1783-08-05)",
+        "Sancti Spiritu, Santa Fe la Vieja activos"
+      ],
+      "fuente": "base-e18; 6S"
+    },
+    {
+      "consulta": "1810 (año completo)",
+      "debe": [
+        "Transición el 1810-05-25: Junta aparece en Buenos Aires",
+        "Virreinato sin fin conocido y sede en BA cesada el 25-V",
+        "Resistencias en Córdoba, Montevideo, Paraguay y Alto Perú como advertencia"
+      ],
+      "noDebe": [
+        "Virreinato extinguido",
+        "Nuevo gobierno pintado sobre todo el virreinato",
+        "Provincias Unidas con nombre antes de 1816"
+      ],
+      "fuente": "eventos 6D:h04; 6S T12"
+    },
+    {
+      "consulta": "1810-05-24 (día)",
+      "debe": [
+        "Sede virreinal en Buenos Aires"
+      ],
+      "noDebe": [
+        "Junta"
+      ],
+      "fuente": "6S T12"
+    },
+    {
+      "consulta": "1811 (año completo)",
+      "debe": [
+        "Retirada de la guarnición de Puerto Soledad (6E:h1811, año)",
+        "Persisten las tres intendencias y las ciudades"
+      ],
+      "noDebe": [
+        "Provincias de 1813-1815",
+        "Pretensión de Primer Triunvirato con día exacto (1811-09-23 solo etiqueta)"
+      ],
+      "fuente": "eventos 6E; 6D:h06"
+    },
+    {
+      "consulta": "1812 (año completo)",
+      "debe": [
+        "Ciudades anteriores, incluidas Jujuy, Salta y San Miguel de Tucumán (La Toma)",
+        "Bandera de Rosario 02-27",
+        "Éxodo jujeño 08-23",
+        "Batalla de Tucumán 09-24 superpuesta a la ciudad, con ancla = ciudad actual y nota «Campo de las Carreras al sudoeste de la plaza»",
+        "E-I-SALTA, E-I-CBA, E-I-BA vigentes"
+      ],
+      "noDebe": [
+        "Tucumán 1812 como punto del campo de batalla",
+        "Salta 1813 y San Lorenzo 1813 como ocurridos",
+        "Provincias de 1814",
+        "Cuyo separado de Córdoba (1813-11-29)"
+      ],
+      "fuente": "eventos 6D:h07,h08; 6F; W:tucuman-carreras"
+    },
+    {
+      "consulta": "1812-09-23 / 1812-09-24 / 1812-09-25",
+      "debe": [
+        "09-23: sin BT; 09-24: BT sobre la ciudad; 09-25: BT fuera del primer plano, ciudad continúa"
+      ],
+      "noDebe": [
+        "Ciudad desaparecida o reemplazada por el glifo de batalla"
+      ],
+      "fuente": "eventos 6D:h08; E19-VR"
+    },
+    {
+      "consulta": "1813 (año completo)",
+      "debe": [
+        "San Lorenzo 02-03 (ancla localidad actual)",
+        "Salta 02-20 (ancla ciudad; campo Castañares a ~5 km, solo nota)",
+        "Cuyo separado de Córdoba el 11-29 (E-CUYO1813 desde esa fecha)",
+        "E-I-CBA continúa con ámbito menor",
+        "Vilcapugio/Ayohuma como RG de Bolivia, sin campo"
+      ],
+      "noDebe": [
+        "E-CUYO1813 antes del 11-29",
+        "San Lorenzo o Salta como campos exactos",
+        "Intendencia de Córdoba extinguida"
+      ],
+      "fuente": "6S T13; eventos 6D:h10,h11,h12; W:salta-castanares"
+    },
+    {
+      "consulta": "1814 (año completo)",
+      "debe": [
+        "09-10: Entre Ríos y Corrientes separadas de E-I-BA",
+        "10-08: E-SALTA1814 y E-TUC1814; E-I-SALTA termina en esa fecha pero Salta continúa",
+        "Transición dentro del año, sin elegir 1-I ni 31-XII"
+      ],
+      "noDebe": [
+        "Salta extinguida el 10-08",
+        "Entre Ríos con sede en un punto no integrado dibujado sin punto Georef",
+        "Alternativa 18-IX de S26 como hecho"
+      ],
+      "fuente": "6S T14, T15; S24-S26"
+    },
+    {
+      "consulta": "1814-12-31",
+      "debe": [
+        "E-ER, E-CORR, E-SALTA1814, E-TUC1814 vigentes",
+        "E-I-BA reducida vigente"
+      ],
+      "noDebe": [
+        "Santa Fe provincia con fecha diaria",
+        "Provincias autónomas de 1820"
+      ],
+      "fuente": "6S"
+    },
+    {
+      "consulta": "1815 (año completo)",
+      "debe": [
+        "Santa Fe autónoma en proceso (marzo-abril), sin día",
+        "Liga de los Pueblos Libres como TX",
+        "Corrientes/Entre Ríos con control disputado"
+      ],
+      "noDebe": [
+        "26 de abril como fecha del acto",
+        "Santa Fe con límite actual"
+      ],
+      "fuente": "6S T16; S27, S28; eventos 6D:h14"
+    },
+    {
+      "consulta": "1816-03-24 / 1816-07-09",
+      "debe": [
+        "Congreso en Casa Histórica (escala de sitio)",
+        "Independencia de las Provincias Unidas en Sud América el 09-VII"
+      ],
+      "noDebe": [
+        "Independencia con perímetro",
+        "Todas las provincias participantes",
+        "Flag del 20-VII adelantada"
+      ],
+      "fuente": "eventos 6D:h16,h17"
+    },
+    {
+      "consulta": "1817 / 1818-04-05",
+      "debe": [
+        "Cruce de los Andes desde Mendoza (AC, sin ruta)",
+        "Maipú 1818 con ancla en la ciudad chilena actual rotulada «no campo de batalla»"
+      ],
+      "noDebe": [
+        "Pasos andinos dibujados",
+        "Maipú como campo"
+      ],
+      "fuente": "eventos 6D:h19,h20; camara maipu-chile"
+    },
+    {
+      "consulta": "1819-12-31",
+      "debe": [
+        "E-CUYO1813, E-I-CBA, E-TUC1814, E-I-BA reducida vigentes"
+      ],
+      "noDebe": [
+        "E-SL, E-SJ, E-MZA, E-LR, E-SDE, E-CAT, E-CBA, E-BA como provincias"
+      ],
+      "fuente": "6S"
+    },
+    {
+      "consulta": "1820-01-01",
+      "debe": [
+        "Las mismas entidades que 1819-12-31"
+      ],
+      "noDebe": [
+        "Todas las autonomías encendidas"
+      ],
+      "fuente": "E19-VR §4; 6S"
+    },
+    {
+      "consulta": "1820 (año completo, 02-26 / 03-01 / 03 / 04-27)",
+      "debe": [
+        "02-23 Pilar; 02-26 San Luis; 03-01 San Juan y La Rioja; marzo (mes) Mendoza; 04-27 Santiago (convencional); Córdoba y Buenos Aires con año",
+        "E-CUYO1813: fin entre 02-26 y marzo, sin día",
+        "Cada autonomía en su fecha; todas con certeza declarada"
+      ],
+      "noDebe": [
+        "Una sola fecha para Cuyo",
+        "Santiago con 04-27 como fecha del acta",
+        "Córdoba el 18-III"
+      ],
+      "fuente": "6S T17-T23; S36, S38"
+    },
+    {
+      "consulta": "1820-12-31",
+      "debe": [
+        "E-SL, E-SJ, E-MZA, E-LR, E-SDE, E-CBA, E-BA",
+        "E-TUC1814 vigente (posible E-TUC-REP desde 09-06)",
+        "Entre Ríos con E-ER-REP contextual"
+      ],
+      "noDebe": [
+        "E-CAT",
+        "E-JUJ",
+        "E-CUYO1813",
+        "E-I-CBA",
+        "E-I-BA"
+      ],
+      "fuente": "6S; S60; E16-D2"
+    },
+    {
+      "consulta": "1821 (año completo, 08-25)",
+      "debe": [
+        "Catamarca autónoma desde 08-25 (acta pendiente de cotejo)",
+        "Tucumán residual con la misma sede",
+        "E-TUC-REP hasta agosto sin día"
+      ],
+      "noDebe": [
+        "Catamarca antes del 08-25",
+        "E-TUC extinguida",
+        "Muerte de Ramírez como fin único de E-ER-REP"
+      ],
+      "fuente": "6S T25; S39, S72, S59"
+    },
+    {
+      "consulta": "1822-01-25 / 1825-01-23",
+      "debe": [
+        "Cuadrilátero y Ley fundamental como fichas sin ancla (sin_respaldo)"
+      ],
+      "noDebe": [
+        "Pin en un lugar no integrado"
+      ],
+      "fuente": "eventos 5D"
+    },
+    {
+      "consulta": "1826-1830",
+      "debe": [
+        "Persisten provincias de 1820-1821 y ciudades",
+        "Presidencia breve de 1826 (anio)"
+      ],
+      "noDebe": [
+        "Nuevas provincias",
+        "Confederación con capital"
+      ],
+      "fuente": "6S; 6D:h24"
+    },
+    {
+      "consulta": "1831 (año completo)",
+      "debe": [
+        "01-04 Pacto Federal: BA, ER y SF firmantes; Corrientes adhiere después",
+        "E-CONF fase de vínculo, sin capital ni polígono"
+      ],
+      "noDebe": [
+        "Capital de la Confederación en Paraná",
+        "Mapa nacional uniforme",
+        "Rosas como presidente"
+      ],
+      "fuente": "6S T26; S58; eventos 6D:h25"
+    },
+    {
+      "consulta": "1833-01-02 / 1833-01-03",
+      "debe": [
+        "Intimación y desplazamiento de la autoridad argentina en Puerto Soledad",
+        "Tres planos separados de Malvinas"
+      ],
+      "noDebe": [
+        "Soberanía marcada con color",
+        "Administración efectiva argentina después del 01-03"
+      ],
+      "fuente": "eventos 6E; H6"
+    },
+    {
+      "consulta": "1834-11-17 / 1834-11-18 / 1834-12-31",
+      "debe": [
+        "11-17: Jujuy como ciudad de Salta; 11-18: transición, separación declarada; 12-31: E-JUJ y Salta vigentes, reconocimiento salteño condicionado"
+      ],
+      "noDebe": [
+        "Salta extinguida",
+        "Jujuy como provincia antes del 11-18",
+        "Reconocimiento de Salta el 12-02 como hecho"
+      ],
+      "fuente": "6S T27; S74; E16-D2"
+    },
+    {
+      "consulta": "1835-1851",
+      "debe": [
+        "Ciudades y provincias persistentes; E-CONF vínculo sin capital",
+        "Sin polígonos"
+      ],
+      "noDebe": [
+        "Fronteras indígenas dibujadas",
+        "Detener ficticiamente las fronteras (M12)"
+      ],
+      "fuente": "6S M11, M12"
+    },
+    {
+      "consulta": "1852 (año completo)",
+      "debe": [
+        "05-31 San Nicolás; 09-11 pronunciamiento porteño (refinamiento); BA como Estado desde 1852 y Confederación coexistentes",
+        "Caseros (02-03) solo como contexto sin punto"
+      ],
+      "noDebe": [
+        "Estado de Buenos Aires con polígono",
+        "Confederación con constitución antes de 1853-05-01"
+      ],
+      "fuente": "6S T28; eventos 6D:h28, 5D"
+    },
+    {
+      "consulta": "1853 (año completo)",
+      "debe": [
+        "05-01 Constitución en Santa Fe",
+        "Paraná como capital: posible desde 1853-12 (indirecta); no antes"
+      ],
+      "noDebe": [
+        "Paraná capital en 1853-06",
+        "Buenos Aires en la Confederación"
+      ],
+      "fuente": "5D; W:parana-1854"
+    },
+    {
+      "consulta": "1854 (año completo, 03-24 / 04-11)",
+      "debe": [
+        "Paraná sede de la Confederación y de E-ER-FED desde 03-24",
+        "04-11 Constitución del Estado de Buenos Aires con reclamo (arts. 1-2) vs control",
+        "E-ER vigente federalizada"
+      ],
+      "noDebe": [
+        "Extinción de Entre Ríos",
+        "Reclamo bonaerense como ocupación",
+        "Grondona 1858 aplicado a 1854"
+      ],
+      "fuente": "6S T30, T31; S41; E16-D3"
+    },
+    {
+      "consulta": "1855-1857",
+      "debe": [
+        "Persisten E-CONF (Paraná), E-BA-EST, E-ER federalizada",
+        "Ciudades"
+      ],
+      "noDebe": [
+        "Reincorporación",
+        "Mapa binario de control"
+      ],
+      "fuente": "6S"
+    },
+    {
+      "consulta": "1858 (año completo, 09-29)",
+      "debe": [
+        "Cese de federalización de Entre Ríos el 09-29; E-ER continúa",
+        "Paraná sigue como asiento (certeza media)",
+        "Grondona 1858 como representación de BA administrada, comparativa"
+      ],
+      "noDebe": [
+        "Paraná sin capital desde 09-29",
+        "Entre Ríos extinguida"
+      ],
+      "fuente": "6S T32; S42, S04"
+    },
+    {
+      "consulta": "1859 (año completo, 10-23 / 11)",
+      "debe": [
+        "Cepeda 10-23 (no integrado, solo ficha)",
+        "Pacto de Flores en 1859-11 (10/11)",
+        "BA-EST en transición desde el pacto"
+      ],
+      "noDebe": [
+        "Pacto de Flores el 11 como día único",
+        "BA reincorporada en 1859"
+      ],
+      "fuente": "5D; 6S T33; W:cepeda-caseros"
+    },
+    {
+      "consulta": "1860 (año completo)",
+      "debe": [
+        "Reformas y Convenio de Unión (06-06; ley 08-09); Convención ad hoc en Santa Fe (acta 09-23, otra fuente 09-24)",
+        "BA-EST: fin de fase constitucional, identidad provincial continúa"
+      ],
+      "noDebe": [
+        "Jura del 21-X como hecho",
+        "Control efectivo unificado en 1860"
+      ],
+      "fuente": "6S T34; E16-D3"
+    },
+    {
+      "consulta": "1861-09-17",
+      "debe": [
+        "Pavón en el sur de Santa Fe; ancla = Rueda; campo entre Rueda y Godoy, margen sur del arroyo Pavón",
+        "Crisis del gobierno confederal"
+      ],
+      "noDebe": [
+        "Rueda como el campo",
+        "Confederación extinguida con día",
+        "Mitre presidente en 1861"
+      ],
+      "fuente": "eventos 6D:h30; W:pavon"
+    },
+    {
+      "consulta": "1861-12-31 → 1862-01-01",
+      "debe": [
+        "E-CONF y E-BA-EST: fase abierta, sin cierre; implementación conflictiva hasta 1862",
+        "H5 asume Ley 28 (1862-10-13)"
+      ],
+      "noDebe": [
+        "Estado de Buenos Aires vigente con certeza",
+        "Provincias reincorporadas con control efectivo"
+      ],
+      "fuente": "6S T34, T35"
+    }
+  ],
+  "casosQueRequierenFuentesNuevas": [
+    {
+      "tema": "Cese o continuidad del Virreinato después de 1810-05-25",
+      "falta": "Fuente primaria específica; 6S T12 la marca pendiente. Autoridades concurrentes en Montevideo, Alto Perú, Perú.",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Fechas e instalación de los gobiernos centrales (Primer y Segundo Triunvirato, Directorio) y cese en 1820",
+      "falta": "Solo hay etiquetas de candidato; Posadas aparece como autoridad. Necesita decretos.",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Sede de Entre Ríos 1814-1860 (Concepción del Uruguay, Paraná)",
+      "falta": "6S: «cambios posteriores pendientes». Norma y fecha de traslado de la capital provincial.",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Cotejo de las actas: San Juan (1 III 1820), Santiago (acta sin fecha), Catamarca (libro 9 ff. 259v-261), Jujuy (decreto de Castañares), Santa Fe (actas marzo-abril 1815)",
+      "falta": "Originales; se trabaja con transcripciones o reseñas.",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Pacto Federal: adhesión de Corrientes y de otras provincias",
+      "falta": "Fechas de adhesión y nómina por fecha; S58 solo documenta a BA, ER y SF.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Capital provisoria Paraná: ley de 1853-12-13, decreto de 1854-03-24 y fin en 1861",
+      "falta": "Texto de las normas; la fuente web es secundaria y un resumen de búsqueda.",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Fin de la fase constitucional del Estado de Buenos Aires y fecha de fin efectiva (1860, 1861, 1862)",
+      "falta": "Facsímil de la Biblioteca del Congreso y actas; la acta del 23 o 24-IX-1860 sigue dudosa (E16-D3).",
+      "prioridad": "alta"
+    },
+    {
+      "tema": "Sitios de los combates (San Lorenzo, Tucumán, Salta, Pavón)",
+      "falta": "Estudios locales con mapa; la coordenada de un campo es arqueología/ cartografía histórica distinta del ancla. Hoy solo notas descriptivas, sin coordenadas.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Caseros (1852) y Cepeda (1859) como eventos",
+      "falta": "Fuente primaria y decisión editorial; hoy solo web secundaria.",
+      "prioridad": "baja"
+    },
+    {
+      "tema": "Liga de los Pueblos Libres: fechas, miembros por ciudad y fin",
+      "falta": "h14 es sin_respaldo; ningún dato espacial.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Repúblicas de Entre Ríos y Tucumán 1820-1821: actas, distritos y fin",
+      "falta": "S59, S60, S71 son extractos.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Fundación y vigencia de Paraná y Concepción del Uruguay",
+      "falta": "No consultadas; los puntos Georef son referencia contemporánea.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Tarija, Orán y Santa María dentro de E-SALTA1814",
+      "falta": "Historia jurisdiccional propia (6S).",
+      "prioridad": "baja"
+    },
+    {
+      "tema": "Corrientes: Candelaria y pueblos de Misiones en 1814",
+      "falta": "Identificar topónimos y control artiguista vs directorial.",
+      "prioridad": "media"
+    },
+    {
+      "tema": "Malvinas 1811-1833: territorialización",
+      "falta": "Pertenece al hilo Malvinas (H6, E16-D4); acá solo anclas.",
+      "prioridad": "baja"
+    }
+  ],
+  "decisionesIntegrador": [
+    {
+      "n": 1,
+      "decision": "Virreinato después de 1810",
+      "propuesta": "Mantener `solo_con_referencia` sin fin; ceder la sede de Buenos Aires el 25-V-1810 con `fasesSede`. Alternativa rechazada: darle fin 1810 (T12 lo desaconseja)."
+    },
+    {
+      "n": 2,
+      "decision": "Entidad E19:PU (gobiernos centrales / Provincias Unidas)",
+      "propuesta": "Aceptar como entidad contextual sin área; si se rechaza, dejar las fases como acontecimientos."
+    },
+    {
+      "n": 3,
+      "decision": "`origen_continua=false` de 6S R13, R15, R18, R20, R24",
+      "propuesta": "Cambiar a continuidad de nombre/sede (campo `origenContinua: propuesta_true`) o mantener y resolverlo en el motor. Sin esta decisión el motor extingue Salta, Córdoba, Mendoza, Buenos Aires y Tucumán en 1814-1821."
+    },
+    {
+      "n": 4,
+      "decision": "E-CONF: una entidad con fases o dos entidades",
+      "propuesta": "Una entidad con las fases CONF-1831 y CONF-1853, sede Paraná 1854-1861 solo en la segunda."
+    },
+    {
+      "n": 5,
+      "decision": "Puntos Georef",
+      "propuesta": "Adoptar Paraná, Concepción del Uruguay, La Rioja, San Luis y Catamarca como `referencia_contemporanea` con leyenda. Si no, conservar SE/VI sin dibujo."
+    },
+    {
+      "n": 6,
+      "decision": "Localidades de referencia (Rosario, San Lorenzo, Pilar, San Nicolás, Flores, Rueda, Maipú)",
+      "propuesta": "No convertirlas en asentamientos del catálogo: son anclas de acontecimiento sin vigencia urbana afirmada."
+    },
+    {
+      "n": 7,
+      "decision": "Campos de batalla",
+      "propuesta": "Solo nota descriptiva (`campoConocido`), sin coordenadas. Una coordenada de campo exige fuente primaria y revisión humana."
+    },
+    {
+      "n": 8,
+      "decision": "Caseros y Cepeda",
+      "propuesta": "No integrar como eventos; ficha opcional sin punto."
+    },
+    {
+      "n": 9,
+      "decision": "Estado de Buenos Aires: fin",
+      "propuesta": "Fase con fin constitucional 1860 (anio) y transición hasta 1862; sin día."
+    },
+    {
+      "n": 10,
+      "decision": "E-ER-FED",
+      "propuesta": "Fase de E-ER con sede Paraná 1854-03-24 a 1858-09-29; la capital de la Confederación (E-CONF) no depende de esa federalización."
+    }
+  ],
+  "representacionesSinGeometria": [
+    {
+      "entidad": "Provincias autónomas 1813-1834",
+      "codigo": [
+        "SE",
+        "VI",
+        "CI"
+      ],
+      "detalle": "Aro de sede en cada ciudad desde su fecha (con puntos Georef donde falten) y relación punteada de separación solo al seleccionar el episodio. Sin manchas."
+    },
+    {
+      "entidad": "Batallas 1812-1813, 1861",
+      "codigo": [
+        "BT",
+        "CI",
+        "RG"
+      ],
+      "detalle": "Glifo militar sobre el ancla con advertencia «localidad de referencia, no campo»; el campo, en ficha."
+    },
+    {
+      "entidad": "Confederación 1831 y 1853",
+      "codigo": [
+        "TX",
+        "SE",
+        "IN"
+      ],
+      "detalle": "Ficha y sede en Paraná 1854-1861; en 1831-1853 sin sede."
+    },
+    {
+      "entidad": "Estado de Buenos Aires 1852-1860",
+      "codigo": [
+        "SE",
+        "IN",
+        "TX"
+      ],
+      "detalle": "Sede en Buenos Aires con rótulo de fase y advertencia reclamo/control. Sin frontera ni polígono; G02 no habilitado."
+    },
+    {
+      "entidad": "Provincias Unidas y Liga de los Pueblos Libres",
+      "codigo": [
+        "TX",
+        "SE"
+      ],
+      "detalle": "Fichas; Provincias Unidas en sede solo cuando la fase la tiene."
+    },
+    {
+      "entidad": "Alto Perú (1810-1815)",
+      "codigo": [
+        "RG"
+      ],
+      "detalle": "Rótulo regional, campañas sin ruta."
+    }
+  ],
+  "metadatosCompletables": [
+    {
+      "campo": "6S:E-I-SALTA.fin",
+      "valor": "1814-10-08 (día, de norma); transformación con Salta continua"
+    },
+    {
+      "campo": "6S:E-CUYO1813.fin",
+      "valor": "intervalo 1820-02-26 → 1820-03 (mes)"
+    },
+    {
+      "campo": "6S:E-SL.creacion",
+      "valor": "1820-02-26 (acta), estado atestado"
+    },
+    {
+      "campo": "6S:E-SJ.creacion",
+      "valor": "1820-03-01 (transcripción; discrepancias S32, S69)"
+    },
+    {
+      "campo": "6S:E-SDE.creacion",
+      "valor": "1820-04-27 convencional inferido"
+    },
+    {
+      "campo": "6S:E-CAT.creacion",
+      "valor": "1821-08-25 (reseña); acta ff. 259v-261 sin cotejar"
+    },
+    {
+      "campo": "6S:E-JUJ.creacion",
+      "valor": "1834-11-18; reconocimiento 1834-12-02 condicionado"
+    },
+    {
+      "campo": "6S:E-BA-EST.inicio/fin",
+      "valor": "1852 (refinamiento 1852-09-11) / 1860; transición hasta 1862"
+    },
+    {
+      "campo": "6S:E-ER-FED.inicio/fin",
+      "valor": "1854-03-24 / 1858-09-29, condicionadas"
+    },
+    {
+      "campo": "6S:E-CONF.fases",
+      "valor": "1831-01-04 vínculo; 1853-05-01 constitución; sede Paraná 1854-1861"
+    },
+    {
+      "campo": "6S:E-VRP.sede",
+      "valor": "Buenos Aires 1776-08-01 → 1810-05-25; después desconocida"
+    },
+    {
+      "campo": "6D:h08/h11/h30.campoConocido",
+      "valor": "descripción textual (Campo de las Carreras; Castañares; entre Rueda y Godoy), sin coordenadas"
+    }
+  ],
+  "vacios": [
+    {
+      "periodo": "1822-1830",
+      "que": "Hechos propios con ancla",
+      "porque": "Solo hay Cuadrilátero y Ley fundamental sin_respaldo y la presidencia de 1826 sin ancla."
+    },
+    {
+      "periodo": "1835-1851",
+      "que": "Entidades nuevas y eventos",
+      "porque": "6S M12: sin secuencia verificable de control; la persistencia se sostiene con provincias existentes."
+    },
+    {
+      "periodo": "1810-1861",
+      "que": "Banda Oriental, Paraguay, Alto Perú, Tarija",
+      "porque": "Sin entidades ni puntos integrados; H4 no las propone para no trasladar jurisdicciones actuales."
+    },
+    {
+      "periodo": "1810-1861",
+      "que": "Polígonos y límites",
+      "porque": "G13 (decreto 1814) y G02 (BA 1858) son pilotos sin habilitar; ninguna provincia tiene geometría de época."
+    },
+    {
+      "periodo": "1816-1820",
+      "que": "Sede del gobierno central",
+      "porque": "No integrada."
+    }
+  ],
+  "resumenCifras": {
+    "asentamientos": {
+      "propuestosNoIntegrados": 4,
+      "conRolesDeSedeAgregados": 10,
+      "puntosGeorefNuevos": 5
+    },
+    "localidadesDeReferencia": 9,
+    "jurisdicciones": 27,
+    "jurisdiccionesNuevasPropuestas": 2,
+    "conexiones": 14,
+    "acontecimientos": 27,
+    "acontecimientosNoIntegrados": 4,
+    "expectativasPrueba": 32,
+    "cambiosVigenciaMotor": 14,
+    "casosFuentesNuevas": 15,
+    "decisionesIntegrador": 10
+  }
+}

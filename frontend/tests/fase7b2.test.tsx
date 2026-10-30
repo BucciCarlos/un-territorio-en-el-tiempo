@@ -492,7 +492,7 @@ describe('7B-2 · 6P: todo comienza sin aprobar y no viaja a ninguna compilació
     expect(JSON.parse(raw.toString('utf8')).aprobaciones).toEqual([]);
     const units = inv.units.filter((u) => u.id.startsWith('place:lugar-ind-'));
     expect(units).toHaveLength(13);
-    expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard')).toHaveLength(298);
+    expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard' && u.id !== 'component:territorios-historicos' /* E19: unidad nueva enumerada aparte */)).toHaveLength(298);
     const ev = evaluate(inv, { declaracionPublica: '', aprobaciones: [] });
     expect(ev.ok).toBe(false);
     for (const u of units) {

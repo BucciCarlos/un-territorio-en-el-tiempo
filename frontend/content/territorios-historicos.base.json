@@ -277,18 +277,18 @@
     { "entidad": "6S:E-I-CBA", "rotulo": "Intendencia de Córdoba del Tucumán", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "cordoba" }, "coincide": "Córdoba" }, "vigencia": "documentada" },
     { "entidad": "6S:E-I-SALTA", "rotulo": "Intendencia de Salta del Tucumán", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "salta" }, "coincide": "Salta" }, "vigencia": "documentada" },
     { "entidad": "6S:E-CUYO1813", "rotulo": "Gobierno Intendencia de Cuyo", "nivel": "intendencia", "prioridad": 2, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "documentada" },
-    { "entidad": "6S:E-CORR", "rotulo": "Provincia de Corrientes", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "corrientes" }, "coincide": "Corrientes" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa: sin fecha de extinción porque no se extinguió." },
-    { "entidad": "6S:E-SALTA1814", "rotulo": "Provincia de Salta", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "salta" }, "coincide": "Salta" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa (en 1834 se separa Jujuy, sin extinción de Salta)." },
+    { "entidad": "6S:E-CORR", "entidadEstados": "corrientes", "rotulo": "Provincia de Corrientes", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "corrientes" }, "coincide": "Corrientes" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa: sin fecha de extinción porque no se extinguió." },
+    { "entidad": "6S:E-SALTA1814", "entidadEstados": "salta", "rotulo": "Provincia de Salta", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "salta" }, "coincide": "Salta" }, "vigencia": "continua", "motivoVigencia": "Provincia que continúa (en 1834 se separa Jujuy, sin extinción de Salta)." },
     { "entidad": "6S:E-TUC1814", "rotulo": "Provincia del Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "documentada" },
-    { "entidad": "6S:E-SF", "rotulo": "Provincia de Santa Fe", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santa-fe" }, "coincide": "Santa Fe" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
-    { "entidad": "6S:E-BA", "rotulo": "Provincia de Buenos Aires", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "continua", "motivoVigencia": "Identidad provincial continuada; entre 1852 y 1860 la reemplaza en el mapa su fase como Estado de Buenos Aires." },
-    { "entidad": "6S:E-CBA", "rotulo": "Provincia de Córdoba", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "cordoba" }, "coincide": "Córdoba" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-SF", "entidadEstados": "santa-fe", "rotulo": "Provincia de Santa Fe", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santa-fe" }, "coincide": "Santa Fe" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-BA", "entidadEstados": "buenos-aires", "rotulo": "Provincia de Buenos Aires", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "continua", "motivoVigencia": "Identidad provincial continuada; entre 1852 y 1860 la reemplaza en el mapa su fase como Estado de Buenos Aires." },
+    { "entidad": "6S:E-CBA", "entidadEstados": "cordoba", "rotulo": "Provincia de Córdoba", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "cordoba" }, "coincide": "Córdoba" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
     { "entidad": "6S:E-TUC-REP", "rotulo": "República del Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "documentada" },
-    { "entidad": "6S:E-MZA", "rotulo": "Provincia de Mendoza", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
-    { "entidad": "6S:E-SJ", "rotulo": "Provincia de San Juan", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "san-juan" }, "coincide": "San Juan" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
-    { "entidad": "6S:E-SDE", "rotulo": "Provincia de Santiago del Estero", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santiago" }, "coincide": "Santiago del Estero" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
-    { "entidad": "6S:E-TUC", "rotulo": "Provincia de Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa tras las separaciones de 1820–1821." },
-    { "entidad": "6S:E-JUJ", "rotulo": "Provincia de Jujuy", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "jujuy" }, "coincide": "San Salvador de Jujuy" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-MZA", "entidadEstados": "mendoza", "rotulo": "Provincia de Mendoza", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "mendoza" }, "coincide": "Mendoza" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-SJ", "entidadEstados": "san-juan", "rotulo": "Provincia de San Juan", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "san-juan" }, "coincide": "San Juan" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-SDE", "entidadEstados": "santiago-del-estero", "rotulo": "Provincia de Santiago del Estero", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "santiago" }, "coincide": "Santiago del Estero" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
+    { "entidad": "6S:E-TUC", "entidadEstados": "tucuman", "rotulo": "Provincia de Tucumán", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "tucuman" }, "coincide": "San Miguel de Tucumán" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa tras las separaciones de 1820–1821." },
+    { "entidad": "6S:E-JUJ", "entidadEstados": "jujuy", "rotulo": "Provincia de Jujuy", "nivel": "provincia", "prioridad": 3, "sede": { "punto": { "fuente": "camara", "id": "jujuy" }, "coincide": "San Salvador de Jujuy" }, "vigencia": "continua", "motivoVigencia": "Provincia autónoma que continúa." },
     { "entidad": "6S:E-BA-EST", "rotulo": "Estado de Buenos Aires", "nivel": "estado", "prioridad": 1, "sede": { "punto": { "fuente": "camara", "id": "buenos-aires" }, "coincide": "Buenos Aires" }, "vigencia": "documentada", "sustituye": "6S:E-BA" }
   ],
   "organizacionesSinUbicar": [
@@ -308,11 +308,11 @@
     { "entidad": "6S:E-G-MIS", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
     { "entidad": "6S:E-G-MOX", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
     { "entidad": "6S:E-G-CHI", "motivo": "sin_sede", "detalle": "Gobierno de régimen especial sin sede registrada." },
-    { "entidad": "6S:E-ER", "motivo": "sede_sin_punto", "detalle": "Sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes): no hay punto registrado." },
+    { "entidad": "6S:E-ER", "entidadEstados": "entre-rios", "motivo": "sede_sin_punto", "detalle": "Sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes): no hay punto registrado." },
     { "entidad": "6S:E-ER-REP", "motivo": "sin_sede", "detalle": "Unión provincial contextual, por corroborar; sin sede registrada." },
-    { "entidad": "6S:E-SL", "motivo": "sede_sin_punto", "detalle": "Sede en San Luis: no hay punto registrado." },
-    { "entidad": "6S:E-LR", "motivo": "sede_sin_punto", "detalle": "Sede en La Rioja: no hay punto registrado." },
-    { "entidad": "6S:E-CAT", "motivo": "sede_sin_punto", "detalle": "Sede en Catamarca: no hay punto registrado." },
+    { "entidad": "6S:E-SL", "entidadEstados": "san-luis", "motivo": "sede_sin_punto", "detalle": "Sede en San Luis: no hay punto registrado." },
+    { "entidad": "6S:E-LR", "entidadEstados": "la-rioja", "motivo": "sede_sin_punto", "detalle": "Sede en La Rioja: no hay punto registrado." },
+    { "entidad": "6S:E-CAT", "entidadEstados": "catamarca", "motivo": "sede_sin_punto", "detalle": "Sede en Catamarca: no hay punto registrado." },
     { "entidad": "6S:E-CONF", "motivo": "sin_sede", "detalle": "Vínculo interprovincial sin capital única para toda la etapa (Paraná solo en 1854–1861, sin punto registrado)." },
     { "entidad": "6S:E-NAC1862", "motivo": "categoria_juridica", "detalle": "Categoría jurídica, no una entidad con sede ni polígono." },
     { "entidad": "6S:E-ER-FED", "motivo": "sede_sin_punto", "detalle": "Sede en Paraná: no hay punto registrado." }
@@ -344,5 +344,2264 @@
     { "id": "autonomia-san-juan-1820", "tipo": "separacion", "evento": "6S:T19", "dato": "relacion:6S:R17", "origen": { "organizacion": "6S:E-CUYO1813" }, "destino": { "organizacion": "6S:E-SJ" } },
     { "id": "autonomia-santiago-1820", "tipo": "separacion", "evento": "6S:T23", "dato": "relacion:6S:R21", "origen": { "organizacion": "6S:E-TUC1814" }, "destino": { "organizacion": "6S:E-SDE" } },
     { "id": "separacion-jujuy-1834", "tipo": "separacion", "evento": "6S:T27", "dato": "relacion:6S:R26", "origen": { "organizacion": "6S:E-SALTA1814" }, "destino": { "organizacion": "6S:E-JUJ" } }
-  ]
+  ],
+  "e19": {
+    "nota": "Integración E19 (tanda 2) de las propuestas H1–H6: generada por research/e19/evidencia/integrar-territorios.mjs. Cada valor cita su propuesta; el generador lo vuelve a comprobar.",
+    "puntos": {
+      "la-rioja": {
+        "nombre": "La Rioja",
+        "lon": -66.8558279775847,
+        "lat": -29.412884219358,
+        "registro": "georef:46014010",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "georef:46014010"
+        }
+      },
+      "san-luis": {
+        "nombre": "San Luis",
+        "lon": -66.336854573535,
+        "lat": -33.3020864829706,
+        "registro": "georef:74056150",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "georef:74056150"
+        }
+      },
+      "catamarca": {
+        "nombre": "San Fernando del Valle de Catamarca",
+        "lon": -65.7789173519908,
+        "lat": -28.4690132409229,
+        "registro": "georef:10049030",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1601-1775",
+          "registro": "georef:10049030"
+        }
+      },
+      "oran": {
+        "nombre": "San Ramón de la Nueva Orán",
+        "lon": -64.3229270120273,
+        "lat": -23.1360887190851,
+        "registro": "georef:66126070",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de San Ramón de la Nueva Orán (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1776-1809",
+          "registro": "georef:66126070"
+        }
+      },
+      "parana": {
+        "nombre": "Paraná",
+        "lon": -60.5274260494443,
+        "lat": -31.7401601621031,
+        "registro": "georef:30084160",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "georef:30084160"
+        }
+      },
+      "concepcion-del-uruguay": {
+        "nombre": "Concepción del Uruguay",
+        "lon": -58.2321207793941,
+        "lat": -32.4846612655344,
+        "registro": "georef:30098040",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Concepción del Uruguay (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "georef:30098040"
+        }
+      },
+      "la-plata": {
+        "nombre": "La Plata",
+        "lon": -57.9545026451864,
+        "lat": -34.9213519183204,
+        "registro": "georef:06441030",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de La Plata (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:06441030"
+        }
+      },
+      "resistencia": {
+        "nombre": "Resistencia",
+        "lon": -58.9864835287395,
+        "lat": -27.4510757112285,
+        "registro": "georef:22140060",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Resistencia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:22140060"
+        }
+      },
+      "formosa": {
+        "nombre": "Formosa",
+        "lon": -58.1748964834654,
+        "lat": -26.185008983147,
+        "registro": "georef:34014020",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:34014020"
+        }
+      },
+      "santa-rosa": {
+        "nombre": "Santa Rosa",
+        "lon": -64.2906300356297,
+        "lat": -36.6204011947334,
+        "registro": "georef:42021020",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Santa Rosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:42021020"
+        }
+      },
+      "posadas": {
+        "nombre": "Posadas",
+        "lon": -55.8939802751923,
+        "lat": -27.3664259799962,
+        "registro": "georef:54028030",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Posadas (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:54028030"
+        }
+      },
+      "viedma": {
+        "nombre": "Viedma",
+        "lon": -62.9949287297467,
+        "lat": -40.8083677299022,
+        "registro": "georef:62007090",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Viedma (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1776-1809",
+          "registro": "georef:62007090"
+        }
+      },
+      "general-acha": {
+        "nombre": "General Acha",
+        "lon": -64.6042187341506,
+        "lat": -37.3782127768943,
+        "registro": "georef:42154040",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de General Acha (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "georef:42154040"
+        }
+      },
+      "neuquen": {
+        "nombre": "Neuquén",
+        "lon": -68.0591813073308,
+        "lat": -38.9518288206176,
+        "registro": "georef:58035070",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Neuquén (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1914-2026",
+          "registro": "georef:58035070"
+        }
+      },
+      "rawson": {
+        "nombre": "Rawson",
+        "lon": -65.1036957322757,
+        "lat": -43.3052236685054,
+        "registro": "georef:26077030",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Rawson (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1914-2026",
+          "registro": "georef:26077030"
+        }
+      },
+      "rio-gallegos": {
+        "nombre": "Río Gallegos",
+        "lon": -69.2158645331237,
+        "lat": -51.6234632663739,
+        "registro": "georef:78021040",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Río Gallegos (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1914-2026",
+          "registro": "georef:78021040"
+        }
+      },
+      "comodoro-rivadavia": {
+        "nombre": "Comodoro Rivadavia",
+        "lon": -67.4821597739457,
+        "lat": -45.8654181470148,
+        "registro": "georef:26021030",
+        "clase": "referencia_contemporanea",
+        "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+        "consulta": "2026-10-29",
+        "advertencia": "Centroide oficial actual de Comodoro Rivadavia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+        "segun": {
+          "propuesta": "1914-2026",
+          "registro": "georef:26021030"
+        }
+      },
+      "colonia-galesa": {
+        "nombre": "Colonia galesa del Chubut",
+        "lon": -65.1046,
+        "lat": -43.2809,
+        "registro": "geo/jurisdicciones/1869.json#1869-chubut.rotuloEn",
+        "clase": "region_documentada",
+        "descripcionDocumental": "Colonia galesa de 1865 en el valle inferior del Chubut, dentro del espacio patagónico, sin estatus jurisdiccional propio comprobado (limitación «colonia-chubut» de la tabla de atribuciones).",
+        "licencia": "Elaboración del proyecto sobre la base censal (CC BY 2.5 AR declarada)",
+        "consulta": "2026-10-29",
+        "advertencia": "Punto de rotulación de un grupo censal: marca la región de la colonia, no un núcleo urbano.",
+        "segun": {
+          "propuesta": "1862-1913",
+          "registro": "colonia-galesa-chubut"
+        }
+      }
+    },
+    "ajustesAsentamientos": {
+      "santiago-del-estero": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "santiago-del-estero",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        },
+        "identidad": "santiago-del-estero",
+        "continuidadIdentidad": "debatida"
+      },
+      "mendoza": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "mendoza",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "san-juan": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "san-juan",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "san-miguel-de-tucuman": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "san-miguel-de-tucuman",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "cordoba": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "cordoba",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "santa-fe": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "santa-fe",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "buenos-aires": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "buenos-aires",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "salta": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "salta",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "corrientes": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "corrientes",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "jujuy": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "jujuy",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        }
+      },
+      "la-rioja": {
+        "finUltima": {
+          "tipo": "continuidad_documentada",
+          "constatacion": "2026-10-29",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "la-rioja",
+            "campo": "finEstado"
+          },
+          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+        },
+        "agregarUbicacion": {
+          "rotulo": "La Rioja",
+          "punto": "la-rioja",
+          "desdeDeVigencia": true
+        }
+      },
+      "barco-i": {
+        "identidad": "santiago-del-estero",
+        "continuidadIdentidad": "debatida",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "secuencias",
+          "campo": "Barco I/II/III → Santiago"
+        }
+      },
+      "barco-ii": {
+        "identidad": "santiago-del-estero",
+        "continuidadIdentidad": "debatida",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "secuencias",
+          "campo": "Barco I/II/III → Santiago"
+        }
+      },
+      "barco-iii": {
+        "identidad": "santiago-del-estero",
+        "continuidadIdentidad": "debatida",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "secuencias",
+          "campo": "Barco I/II/III → Santiago"
+        }
+      },
+      "buenos-aires-1536": {
+        "finSinPunto": {
+          "anio": 1541,
+          "precision": "aprox",
+          "motivo": "abandono",
+          "segun": {
+            "propuesta": "1516-1600",
+            "registro": "buenos-aires-1536",
+            "campo": "fin"
+          }
+        }
+      }
+    },
+    "asentamientos": [
+      {
+        "id": "san-luis",
+        "nombre": "San Luis",
+        "naturaleza": "ciudad",
+        "prioridad": 3,
+        "certeza": "baja",
+        "fuentes": [
+          "6C:S06 (catalogo)"
+        ],
+        "origen": {
+          "propuesta": "1516-1600",
+          "registro": "san-luis"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "San Luis",
+            "desde": {
+              "anio": 1594,
+              "precision": "aprox",
+              "segun": {
+                "propuesta": "1516-1600",
+                "registro": "san-luis",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1516-1600",
+                "registro": "san-luis",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "san-luis"
+          }
+        ],
+        "advertencia": "Año probable (1594, «aprox.» en la propuesta): no se convierte en día. Punto de la localidad actual."
+      },
+      {
+        "id": "catamarca",
+        "nombre": "Catamarca",
+        "naturaleza": "ciudad",
+        "prioridad": 3,
+        "certeza": "media",
+        "fuentes": [
+          "6C-cand (directa)",
+          "W:catamarca (indirecta)",
+          "georef (directa)"
+        ],
+        "origen": {
+          "propuesta": "1601-1775",
+          "registro": "catamarca"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Catamarca",
+            "desde": {
+              "anio": 1683,
+              "precision": "anio",
+              "segun": {
+                "propuesta": "1601-1775",
+                "registro": "catamarca",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1601-1775",
+                "registro": "catamarca",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "catamarca"
+          }
+        ],
+        "advertencia": "Año 1683; el 5-VII es un refinamiento conmemorativo sin acta consultada. Punto de la localidad actual."
+      },
+      {
+        "id": "esteco",
+        "nombre": "Esteco",
+        "naturaleza": "ciudad",
+        "prioridad": 3,
+        "certeza": "baja",
+        "fuentes": [
+          "6C-cand (directa)",
+          "W:esteco (indirecta)"
+        ],
+        "origen": {
+          "propuesta": "1601-1775",
+          "registro": "esteco"
+        },
+        "ubicaciones": [],
+        "sinPunto": "Sin punto registrado ni sitio verificado: se nombra, no se ubica (H2).",
+        "vigenciaSinPunto": {
+          "desde": {
+            "anio": 1567,
+            "precision": "anio",
+            "segun": {
+              "propuesta": "1601-1775",
+              "registro": "esteco",
+              "campo": "inicio"
+            }
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1692,
+            "fecha": "1692-09-13",
+            "precision": "dia",
+            "motivo": "destruccion",
+            "segun": {
+              "propuesta": "1601-1775",
+              "registro": "esteco",
+              "campo": "fin"
+            }
+          }
+        },
+        "advertencia": "Ciudad efímera: 1567 según 6C (1566 en otras fuentes, no resuelto); destruida por el terremoto del 13-IX-1692."
+      },
+      {
+        "id": "oran",
+        "nombre": "San Ramón de la Nueva Orán",
+        "naturaleza": "ciudad",
+        "prioridad": 4,
+        "certeza": "baja",
+        "fuentes": [
+          "6C-eventos (directa)",
+          "6S:S20 (parcial)",
+          "georef (directa)"
+        ],
+        "origen": {
+          "propuesta": "1776-1809",
+          "registro": "san-ramon-de-la-nueva-oran"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Orán",
+            "desde": {
+              "anio": 1794,
+              "precision": "anio",
+              "segun": {
+                "propuesta": "1776-1809",
+                "registro": "san-ramon-de-la-nueva-oran",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1776-1809",
+                "registro": "san-ramon-de-la-nueva-oran",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "oran"
+          }
+        ],
+        "advertencia": "Año 1794 (día reportado sin cotejo). Punto de la localidad actual."
+      },
+      {
+        "id": "la-plata",
+        "nombre": "La Plata",
+        "naturaleza": "ciudad",
+        "prioridad": 3,
+        "certeza": "media",
+        "fuentes": [
+          "uai-la-plata (indirecta)"
+        ],
+        "origen": {
+          "propuesta": "1862-1913",
+          "registro": "la-plata"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "La Plata",
+            "desde": {
+              "anio": 1882,
+              "fecha": "1882-11-19",
+              "precision": "dia",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "la-plata",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "la-plata",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "la-plata"
+          }
+        ],
+        "advertencia": "Fundada el 19-XI-1882 (fuente secundaria). Punto de la localidad actual."
+      },
+      {
+        "id": "resistencia",
+        "nombre": "Resistencia",
+        "naturaleza": "ciudad",
+        "prioridad": 4,
+        "certeza": "baja",
+        "fuentes": [
+          "ecured-resistencia (indirecta)",
+          "hispanopedia-chaco (indirecta)"
+        ],
+        "origen": {
+          "propuesta": "1862-1913",
+          "registro": "resistencia"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Resistencia",
+            "desde": {
+              "anio": 1878,
+              "fecha": "1878-02-02",
+              "precision": "dia",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "resistencia",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "resistencia",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "resistencia"
+          }
+        ],
+        "advertencia": "Inicio 2-II-1878 según fuente secundaria (certeza baja). Punto de la localidad actual."
+      },
+      {
+        "id": "formosa",
+        "nombre": "Formosa",
+        "naturaleza": "ciudad",
+        "prioridad": 4,
+        "certeza": "baja",
+        "fuentes": [
+          "uncu-formosa (indirecta)"
+        ],
+        "origen": {
+          "propuesta": "1862-1913",
+          "registro": "formosa"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Formosa",
+            "desde": {
+              "anio": 1879,
+              "fecha": "1879-04-08",
+              "precision": "dia",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "formosa",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "formosa",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "formosa"
+          }
+        ],
+        "advertencia": "Inicio 8-IV-1879 según fuente secundaria (certeza baja). Punto de la localidad actual."
+      },
+      {
+        "id": "santa-rosa-de-toay",
+        "nombre": "Santa Rosa",
+        "naturaleza": "ciudad",
+        "prioridad": 4,
+        "certeza": "baja",
+        "fuentes": [
+          "ruta0-santa-rosa (indirecta)"
+        ],
+        "origen": {
+          "propuesta": "1862-1913",
+          "registro": "santa-rosa-de-toay"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Santa Rosa",
+            "desde": {
+              "anio": 1892,
+              "fecha": "1892-04-22",
+              "precision": "dia",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "santa-rosa-de-toay",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "santa-rosa-de-toay",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "santa-rosa"
+          }
+        ],
+        "advertencia": "Inicio 22-IV-1892 según fuente secundaria (certeza baja). Punto de la localidad actual."
+      },
+      {
+        "id": "colonia-galesa-chubut",
+        "nombre": "Colonia galesa del Chubut",
+        "naturaleza": "colonia",
+        "prioridad": 4,
+        "certeza": "media",
+        "fuentes": [
+          "juris-base (catalogo)"
+        ],
+        "origen": {
+          "propuesta": "1862-1913",
+          "registro": "colonia-galesa-chubut"
+        },
+        "ubicaciones": [
+          {
+            "rotulo": "Colonia galesa",
+            "desde": {
+              "anio": 1865,
+              "precision": "anio",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "colonia-galesa-chubut",
+                "campo": "inicio"
+              }
+            },
+            "fin": {
+              "tipo": "continuidad_documentada",
+              "constatacion": "2026-10-29",
+              "segun": {
+                "propuesta": "1862-1913",
+                "registro": "colonia-galesa-chubut",
+                "campo": "finEstado"
+              },
+              "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+            },
+            "punto": "colonia-galesa"
+          }
+        ],
+        "advertencia": "Región de la colonia (1865), no un núcleo urbano ni una jurisdicción."
+      }
+    ],
+    "organizaciones": [
+      {
+        "entidad": "6S:E-VRP",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada_fin_desconocido",
+          "inicio": {
+            "fecha": "1776-08-01",
+            "anio": 1776,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "desconocido",
+            "motivo": "La Revolución no extingue a la vez todas las dependencias (H4 #1)"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "buenos-aires"
+            },
+            "desde": {
+              "fecha": "1776-08-01",
+              "anio": 1776,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1810-05-25",
+              "anio": 1810,
+              "precision": "dia"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-VRP",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-TUC-COL",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1563-08-29",
+            "anio": 1563,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1783-08-05",
+            "anio": 1783,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "santiago"
+            },
+            "desde": {
+              "fecha": "1563-08-29",
+              "anio": 1563,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "anio": 1700,
+              "precision": "aprox",
+              "nota": "«c. 1700» (fuente terciaria): extremo aproximado, no fecha"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1601-1775",
+              "registro": "6S:E-TUC-COL",
+              "campo": "sede"
+            }
+          },
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "salta"
+            },
+            "desde": {
+              "anio": 1700,
+              "precision": "aprox"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1775-12-31",
+              "segun": "H3: sede desconocida en 1776–1783; no extender Santiago ni Salta"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1601-1775",
+              "registro": "6S:E-TUC-COL",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-RP1617",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1617-12-16",
+            "anio": 1617,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1782-01-28",
+            "anio": 1782,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "buenos-aires"
+            },
+            "desde": {
+              "fecha": "1617-12-16",
+              "anio": 1617,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1782-01-28",
+              "anio": 1782,
+              "precision": "dia"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1776-1809",
+              "registro": "6S:E-RP1617",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-PLAN-MZA",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1782-01-28",
+            "anio": 1782,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1783-08-05",
+            "anio": 1783,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "mendoza"
+            },
+            "desde": {
+              "fecha": "1782-01-28",
+              "anio": 1782,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1783-08-05",
+              "anio": 1783,
+              "precision": "dia"
+            },
+            "estado": "proyectada",
+            "segun": {
+              "propuesta": "1776-1809",
+              "registro": "6S:E-PLAN-MZA",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-PLAN-TUC",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1782-01-28",
+            "anio": 1782,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1783-08-05",
+            "anio": 1783,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "tucuman"
+            },
+            "desde": {
+              "fecha": "1782-01-28",
+              "anio": 1782,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1783-08-05",
+              "anio": 1783,
+              "precision": "dia"
+            },
+            "estado": "proyectada",
+            "segun": {
+              "propuesta": "1776-1809",
+              "registro": "6S:E-PLAN-TUC",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-I-CBA",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1783-08-05",
+            "anio": 1783,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1820,
+            "precision": "anio"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "cordoba"
+            },
+            "desde": {
+              "fecha": "1783-08-05",
+              "anio": 1783,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "anio": 1820,
+              "precision": "anio"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1776-1809",
+              "registro": "6S:E-I-CBA",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-I-SALTA",
+        "accion": "ajustar",
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1783-08-05",
+            "anio": 1783,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1814-10-08",
+            "anio": 1814,
+            "precision": "dia",
+            "motivo": "traslado",
+            "nota": "Transformación en Provincia de Salta con la misma sede (H4 decisión #3)"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "salta"
+            },
+            "desde": {
+              "fecha": "1783-08-05",
+              "anio": 1783,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1814-10-08",
+              "anio": 1814,
+              "precision": "dia"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1776-1809",
+              "registro": "6S:E-I-SALTA",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-BA",
+        "accion": "ajustar",
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "camara",
+              "id": "buenos-aires"
+            },
+            "desde": {
+              "anio": 1820,
+              "precision": "anio"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1880-09-20",
+              "anio": 1880,
+              "hastaFecha": "1895-05-10",
+              "precision": "intervalo",
+              "nota": "Ley 1029: la cesión de la Legislatura no tiene fecha leída; cota superior del catálogo 1895-05-10"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "buenos-aires",
+              "campo": "sede"
+            }
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "la-plata"
+            },
+            "desde": {
+              "fecha": "1882-11-19",
+              "anio": 1882,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "buenos-aires",
+              "campo": "sede"
+            },
+            "nota": "Candidata (fuente secundaria): traslado de los poderes sin verificar"
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-SL",
+        "accion": "agregar",
+        "entidadEstados": "san-luis",
+        "rotulo": "Provincia de San Luis",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "continua",
+          "inicio": {
+            "fecha": "1820-02-26",
+            "anio": 1820,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "san-luis"
+            },
+            "desde": {
+              "fecha": "1820-02-26",
+              "anio": 1820,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-SL",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-LR",
+        "accion": "agregar",
+        "entidadEstados": "la-rioja",
+        "rotulo": "Provincia de La Rioja",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "continua",
+          "inicio": {
+            "fecha": "1820-03-01",
+            "anio": 1820,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "la-rioja"
+            },
+            "desde": {
+              "fecha": "1820-03-01",
+              "anio": 1820,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-LR",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-CAT",
+        "accion": "agregar",
+        "entidadEstados": "catamarca",
+        "rotulo": "Provincia de Catamarca",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "continua",
+          "inicio": {
+            "fecha": "1821-08-25",
+            "anio": 1821,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "catamarca"
+            },
+            "desde": {
+              "fecha": "1821-08-25",
+              "anio": 1821,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-CAT",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-ER",
+        "accion": "agregar",
+        "entidadEstados": "entre-rios",
+        "rotulo": "Provincia de Entre Ríos",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "continua",
+          "inicio": {
+            "fecha": "1814-09-10",
+            "anio": 1814,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "concepcion-del-uruguay"
+            },
+            "desde": {
+              "fecha": "1814-09-10",
+              "anio": 1814,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1854-03-24",
+              "anio": 1854,
+              "precision": "dia"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-ER",
+              "campo": "sede"
+            },
+            "nota": "Sede «según el decreto» de 1814; su continuidad 1814–1854 no está verificada (H4)"
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "concepcion-del-uruguay"
+            },
+            "desde": {
+              "anio": 1860,
+              "precision": "anio"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "anio": 1883,
+              "precision": "anio"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "entre-rios",
+              "campo": "sede"
+            },
+            "nota": "Candidata (fuente secundaria)"
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "parana"
+            },
+            "desde": {
+              "anio": 1883,
+              "precision": "anio"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "entre-rios",
+              "campo": "sede"
+            },
+            "nota": "Candidata (fuente secundaria)"
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-ER-FED",
+        "accion": "agregar",
+        "rotulo": "Entre Ríos federalizada",
+        "nivel": "estado",
+        "prioridad": 2,
+        "vigencia": {
+          "regla": "documentada",
+          "inicio": {
+            "fecha": "1854-03-24",
+            "anio": 1854,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "fecha": "1858-09-29",
+            "anio": 1858,
+            "precision": "dia"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "parana"
+            },
+            "desde": {
+              "fecha": "1854-03-24",
+              "anio": 1854,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1858-09-29",
+              "anio": 1858,
+              "precision": "dia"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-ER-FED",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "6S:E-CONF",
+        "accion": "agregar",
+        "rotulo": "Confederación Argentina",
+        "nivel": "estado",
+        "prioridad": 1,
+        "vigencia": {
+          "regla": "documentada_fin_desconocido",
+          "inicio": {
+            "fecha": "1831-01-04",
+            "anio": 1831,
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "desconocido",
+            "motivo": "cierre abierto hasta 1862 (H4)"
+          }
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "parana"
+            },
+            "desde": {
+              "fecha": "1854-03-24",
+              "anio": 1854,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "anio": 1861,
+              "precision": "anio",
+              "nota": "fin incierto (H4)"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1810-1861",
+              "registro": "6S:E-CONF",
+              "campo": "sede"
+            },
+            "nota": "Sin capital en la fase pactada 1831–1853"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-patagonia",
+        "accion": "agregar",
+        "entidadEstados": "patagonia",
+        "rotulo": "Gobernación de la Patagonia",
+        "nivel": "territorio",
+        "prioridad": 2,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "viedma"
+            },
+            "desde": {
+              "fecha": "1878-10-11",
+              "anio": 1878,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1884-10-16",
+              "anio": 1884,
+              "precision": "dia"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "patagonia",
+              "campo": "sede"
+            },
+            "nota": "Mercedes de Patagones (Viedma desde 1879-07-04), candidata con fuentes secundarias"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-chaco",
+        "accion": "agregar",
+        "entidadEstados": "chaco",
+        "rotulo": "Territorio del Chaco",
+        "nivel": "territorio",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "formosa"
+            },
+            "desde": {
+              "fecha": "1879-04-08",
+              "anio": 1879,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1884-10-16",
+              "anio": 1884,
+              "precision": "dia"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "chaco",
+              "campo": "sede"
+            }
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "resistencia"
+            },
+            "desde": {
+              "fecha": "1884-11-25",
+              "anio": 1884,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "chaco",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-formosa",
+        "accion": "agregar",
+        "entidadEstados": "formosa",
+        "rotulo": "Formosa",
+        "nivel": "territorio",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "formosa"
+            },
+            "desde": {
+              "fecha": "1884-10-16",
+              "anio": 1884,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "formosa",
+              "campo": "sede"
+            }
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "formosa"
+            },
+            "desde": {
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-formosa",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-misiones",
+        "accion": "agregar",
+        "entidadEstados": "misiones",
+        "rotulo": "Misiones",
+        "nivel": "territorio",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "posadas"
+            },
+            "desde": {
+              "anio": 1884,
+              "precision": "anio"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "misiones",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-la-pampa",
+        "accion": "agregar",
+        "entidadEstados": "la-pampa",
+        "rotulo": "La Pampa",
+        "nivel": "territorio",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "general-acha"
+            },
+            "desde": {
+              "fecha": "1884-10-16",
+              "anio": 1884,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "anio": 1900,
+              "precision": "anio"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "la-pampa",
+              "campo": "sede"
+            }
+          },
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "santa-rosa"
+            },
+            "desde": {
+              "anio": 1900,
+              "precision": "anio"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1862-1913",
+              "registro": "la-pampa",
+              "campo": "sede"
+            }
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-neuquen",
+        "accion": "agregar",
+        "entidadEstados": "neuquen",
+        "rotulo": "Neuquén",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "neuquen"
+            },
+            "desde": {
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-neuquen",
+              "campo": "sede"
+            },
+            "nota": "Capital provisional por la Ley 14.408 art. 2"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-rio-negro",
+        "accion": "agregar",
+        "entidadEstados": "rio-negro",
+        "rotulo": "Río Negro",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "viedma"
+            },
+            "desde": {
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-rio-negro",
+              "campo": "sede"
+            },
+            "nota": "Capital provisional por la Ley 14.408 art. 2"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-chubut",
+        "accion": "agregar",
+        "entidadEstados": "chubut",
+        "rotulo": "Chubut",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "rawson"
+            },
+            "desde": {
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-chubut",
+              "campo": "sede"
+            },
+            "nota": "Capital provisional por la Ley 14.408 art. 2"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-santa-cruz",
+        "accion": "agregar",
+        "entidadEstados": "santa-cruz",
+        "rotulo": "Santa Cruz",
+        "nivel": "provincia",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "rio-gallegos"
+            },
+            "desde": {
+              "fecha": "1955-06-30",
+              "anio": 1955,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "fuera_del_alcance_verificado",
+              "limite": "1994-12-31",
+              "segun": "alcance del catálogo de estados"
+            },
+            "estado": "documentada",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-santa-cruz",
+              "campo": "sede"
+            },
+            "nota": "Capital provisional por la Ley 14.408 art. 2"
+          }
+        ]
+      },
+      {
+        "entidad": "E19:sede-zona-militar",
+        "accion": "agregar",
+        "entidadEstados": "zona-militar-comodoro-rivadavia",
+        "rotulo": "Zona Militar de Comodoro Rivadavia",
+        "nivel": "territorio",
+        "prioridad": 3,
+        "vigencia": {
+          "regla": "por_fases_de_sede"
+        },
+        "fasesSede": [
+          {
+            "punto": {
+              "fuente": "e19",
+              "id": "comodoro-rivadavia"
+            },
+            "desde": {
+              "fecha": "1944-06-05",
+              "anio": 1944,
+              "precision": "dia"
+            },
+            "fin": {
+              "tipo": "documentado",
+              "fecha": "1947-05-12",
+              "anio": 1947,
+              "precision": "dia"
+            },
+            "estado": "posible",
+            "segun": {
+              "propuesta": "1914-2026",
+              "registro": "E-zona-militar-comodoro-rivadavia",
+              "campo": "sede"
+            },
+            "nota": "Sede inferida del nombre (certeza media)"
+          }
+        ]
+      }
+    ],
+    "acontecimientosVisuales": [
+      {
+        "evento": "6D:h04-mayo",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "buenos-aires",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h04-mayo",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6F:bandera-belgrano-rosario-1812",
+        "codigo": "IN",
+        "tipo": "simbolico",
+        "ancla": "rosario",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6F:bandera-belgrano-rosario-1812",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h07-exodo",
+        "codigo": "AC",
+        "tipo": "retirada",
+        "ancla": "jujuy",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h07-exodo",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h08-tucuman",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "tucuman",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El centro de Tucumán no es el campo de batalla (E19-VR §4, 1812). Campo de las Carreras = sudoeste de la plaza, fuera de la traza de 1812.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h08-tucuman",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h10-san-lorenzo",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "san-lorenzo",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h10-san-lorenzo",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h11-salta",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "salta",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Salta ≠ campo de batalla: el campo está a ~5 km de la ciudad actual.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h11-salta",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h12-reveses",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "bolivia",
+        "esCampoDeBatalla": false,
+        "clase": "region_aproximada",
+        "advertencia": "Referencia regional (Bolivia actual), no límites históricos ni campo.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h12-reveses",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h16-congreso",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "casa-tucuman",
+        "esCampoDeBatalla": false,
+        "clase": "emplazamiento_comprobado",
+        "advertencia": "Punto con precisión «escala de sitio».",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h16-congreso",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h17-independencia",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "casa-tucuman",
+        "esCampoDeBatalla": false,
+        "clase": "emplazamiento_comprobado",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h17-independencia",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h19-andes",
+        "codigo": "AC",
+        "tipo": "campana",
+        "ancla": "mendoza",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h19-andes",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h20-maipu",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "maipu-chile",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h20-maipu",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "5D:pacto-pilar-1820",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "pilar",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "5D:pacto-pilar-1820",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h22-autonomias",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "santiago",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h22-autonomias",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h25-pacto-federal",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "santa-fe",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h25-pacto-federal",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "5D:acuerdo-san-nicolas-1852",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "san-nicolas",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "5D:acuerdo-san-nicolas-1852",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h28-dos-organizaciones",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "buenos-aires",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h28-dos-organizaciones",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "5D:constitucion-1853",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "santa-fe",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "5D:constitucion-1853",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6S:T31",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "buenos-aires",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6S:T31",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "5D:pacto-flores-1859",
+        "codigo": "IN",
+        "tipo": "institucional",
+        "ancla": "flores",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "5D:pacto-flores-1859",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6D:h30-pavon-mitre",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "rueda",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Rueda es la localidad actual de referencia; el campo está entre Rueda y Godoy.",
+        "segun": {
+          "propuesta": "1810-1861",
+          "registro": "6D:h30-pavon-mitre",
+          "campo": "acontecimientos"
+        }
+      },
+      {
+        "evento": "6E:g0528",
+        "codigo": "BT",
+        "tipo": "batalla",
+        "ancla": "goose-green",
+        "esCampoDeBatalla": false,
+        "clase": "referencia_contextual",
+        "advertencia": "Referencia de la localidad; un episodio; el campo de combate no está localizado.",
+        "segun": {
+          "propuesta": "E19-VR",
+          "registro": "event:6E:g0528",
+          "campo": "§6.2"
+        }
+      }
+    ],
+    "expediciones": [
+      {
+        "id": "solis-1516",
+        "texto": "Atlántico → estuario del Plata · dirección general, no itinerario",
+        "advertencia": "No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
+        "tipo": "recuadro_o_llamada_fuera_de_la_metrica_del_mapa",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "solis-1516",
+          "campo": "esquemaDireccion"
+        }
+      },
+      {
+        "id": "magallanes-1520",
+        "texto": "procedencia marítima: Atlántico sur → bahía de San Julián",
+        "advertencia": "Escala de fondeo no verificada; sin track.",
+        "tipo": "llamada",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "magallanes-1520",
+          "campo": "esquemaDireccion"
+        }
+      },
+      {
+        "id": "caboto-garcia-1526-1530",
+        "texto": "espacios nombrados: Atlántico → Río de Solís → Paraná → Paraguay (general)",
+        "advertencia": "Mandatos distintos; conocer un río no es controlarlo; sin derrotero fluvial.",
+        "tipo": "recuadro",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "caboto-garcia-1526-1530",
+          "campo": "esquemaDireccion"
+        }
+      },
+      {
+        "id": "almagro-1535-1536",
+        "texto": "Perú → sectores del Noroeste → Chile (general)",
+        "advertencia": "Sin pasos ni itinerario; no extrapolar al Tucumán entero.",
+        "tipo": "recuadro",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "almagro-1535-1536",
+          "campo": "esquemaDireccion"
+        }
+      },
+      {
+        "id": "rojas-1543-1546",
+        "texto": "Cuzco → región del Tucumán (general; retorno narrado)",
+        "advertencia": "Sin métrica ni track; cronología adoptada de Levillier, relatos mediados.",
+        "tipo": "recuadro",
+        "segun": {
+          "propuesta": "1516-1600",
+          "registro": "rojas-1543-1546",
+          "campo": "esquemaDireccion"
+        }
+      }
+    ]
+  }
 }

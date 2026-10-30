@@ -1,0 +1,1188 @@
+[
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "A-1527-s02",
+  "hash": "#h=s02",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "sancti-spiritu:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "gaboto"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-ciudad_vigente",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "B-1651-santa-fe",
+  "hash": "#h=qc-santa-fe-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:transicion",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [
+   "traslado-santa-fe"
+  ],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-organizacion",
+   "legend-h-ciudad_vigente",
+   "legend-h-ciudad_atenuada",
+   "legend-h-traslado",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "B-1685-ibatin",
+  "hash": "#h=qc-ibatin-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:transicion",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [
+   "traslado-san-miguel"
+  ],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-organizacion",
+   "legend-h-ciudad_vigente",
+   "legend-h-ciudad_atenuada",
+   "legend-h-traslado",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "C-1812-s07",
+  "hash": "#h=s07",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "salta:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-SALTA1814 6S:E-I-SALTA:15"
+  ],
+  "vinculos": [],
+  "marcadores": [
+   "salta",
+   "jujuy"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-organizacion",
+   "legend-h-ciudad_vigente",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "C-1812-tucuman",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "salta:vigente"
+  ],
+  "sedes": [
+   "6S:E-I-SALTA:15"
+  ],
+  "vinculos": [],
+  "marcadores": [
+   "salta",
+   "tucuman"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-organizacion",
+   "legend-h-ciudad_vigente",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "D-1869-corte",
+  "hash": "#p=corte-1869",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1869",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1869-antartida-islas",
+    "1869-patagonia",
+    "1869-chubut",
+    "1869-tierra-del-fuego",
+    "1869-chaco",
+    "1869-formosa",
+    "1869-la-pampa",
+    "1869-misiones",
+    "1869-buenos-aires",
+    "1869-catamarca",
+    "1869-cordoba",
+    "1869-corrientes",
+    "1869-entre-rios",
+    "1869-jujuy",
+    "1869-la-rioja",
+    "1869-mendoza",
+    "1869-salta",
+    "1869-san-juan",
+    "1869-san-luis",
+    "1869-santa-fe",
+    "1869-santiago-del-estero",
+    "1869-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-h-ciudad_vigente",
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_reclamado",
+   "legend-attr-contour"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "D-1880-09-20-capital",
+  "hash": "#h=s14&e=6D%3Ah33-capital",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "buenos-aires:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-ciudad_vigente",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "D-1884-s14",
+  "hash": "#h=s14",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-ciudad_vigente",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "D-1895-corte",
+  "hash": "#p=corte-1895",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1895",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1895-antartida-islas",
+    "1895-martin-garcia",
+    "1895-ciudad-de-buenos-aires",
+    "1895-chaco",
+    "1895-formosa",
+    "1895-misiones",
+    "1895-la-pampa",
+    "1895-neuquen",
+    "1895-rio-negro",
+    "1895-chubut",
+    "1895-santa-cruz",
+    "1895-tierra-del-fuego",
+    "1895-puna",
+    "1895-buenos-aires",
+    "1895-catamarca",
+    "1895-cordoba",
+    "1895-corrientes",
+    "1895-entre-rios",
+    "1895-jujuy",
+    "1895-la-rioja",
+    "1895-mendoza",
+    "1895-salta",
+    "1895-san-juan",
+    "1895-san-luis",
+    "1895-santa-fe",
+    "1895-santiago-del-estero",
+    "1895-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-h-ciudad_vigente",
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_nacional",
+   "legend-attr-jurisdiccion_especial",
+   "legend-attr-territorio_reclamado",
+   "legend-attr-referencia_estadistica",
+   "legend-attr-contour"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "E-1516-solis",
+  "hash": "#h=qc-solis",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-historical",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "desk",
+  "name": "caso-1776-s05",
+  "hash": "#h=s05",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-VRP 6S:E-I-BA 6S:E-RP1617:15",
+   "6S:E-CUYO-COL 6S:E-PLAN-MZA:15",
+   "6S:E-I-CBA:15",
+   "6S:E-I-SALTA:15",
+   "6S:E-PLAN-TUC:15"
+  ],
+  "vinculos": [
+   "dependencia-cuyo-1776"
+  ],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-geobase",
+   "legend-indigenous",
+   "legend-cities",
+   "legend-historical",
+   "legend-h-organizacion",
+   "legend-h-organizacion_plan",
+   "legend-h-ciudad_vigente",
+   "legend-h-separacion",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "A-1527-s02",
+  "hash": "#h=s02",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "sancti-spiritu:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "gaboto"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "B-1651-santa-fe",
+  "hash": "#h=qc-santa-fe-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:transicion",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-RP1617:9"
+  ],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "B-1685-ibatin",
+  "hash": "#h=qc-ibatin-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:transicion",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-RP1617:9"
+  ],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "C-1812-s07",
+  "hash": "#h=s07",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "salta:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-SALTA1814 6S:E-I-SALTA:9",
+   "6S:E-CORR:9",
+   "6S:E-TUC1814:9"
+  ],
+  "vinculos": [],
+  "marcadores": [
+   "salta",
+   "jujuy",
+   "tucuman"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "C-1812-tucuman",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "tucuman"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "D-1869-corte",
+  "hash": "#p=corte-1869",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1869",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1869-antartida-islas",
+    "1869-patagonia",
+    "1869-chubut",
+    "1869-tierra-del-fuego",
+    "1869-chaco",
+    "1869-formosa",
+    "1869-la-pampa",
+    "1869-misiones",
+    "1869-buenos-aires",
+    "1869-catamarca",
+    "1869-cordoba",
+    "1869-corrientes",
+    "1869-entre-rios",
+    "1869-jujuy",
+    "1869-la-rioja",
+    "1869-mendoza",
+    "1869-salta",
+    "1869-san-juan",
+    "1869-san-luis",
+    "1869-santa-fe",
+    "1869-santiago-del-estero",
+    "1869-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_reclamado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "D-1880-09-20-capital",
+  "hash": "#h=s14&e=6D%3Ah33-capital",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "mendoza:vigente",
+   "buenos-aires:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "D-1884-s14",
+  "hash": "#h=s14",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "D-1895-corte",
+  "hash": "#p=corte-1895",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1895",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1895-antartida-islas",
+    "1895-martin-garcia",
+    "1895-ciudad-de-buenos-aires",
+    "1895-chaco",
+    "1895-formosa",
+    "1895-misiones",
+    "1895-la-pampa",
+    "1895-neuquen",
+    "1895-rio-negro",
+    "1895-chubut",
+    "1895-santa-cruz",
+    "1895-tierra-del-fuego",
+    "1895-puna",
+    "1895-buenos-aires",
+    "1895-catamarca",
+    "1895-cordoba",
+    "1895-corrientes",
+    "1895-entre-rios",
+    "1895-jujuy",
+    "1895-la-rioja",
+    "1895-mendoza",
+    "1895-salta",
+    "1895-san-juan",
+    "1895-san-luis",
+    "1895-santa-fe",
+    "1895-santiago-del-estero",
+    "1895-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_nacional",
+   "legend-attr-jurisdiccion_especial",
+   "legend-attr-territorio_reclamado",
+   "legend-attr-referencia_estadistica"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "E-1516-solis",
+  "hash": "#h=qc-solis",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob390",
+  "name": "caso-1776-s05",
+  "hash": "#h=s05",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-VRP 6S:E-I-BA 6S:E-RP1617:9",
+   "6S:E-CUYO-COL 6S:E-PLAN-MZA:9",
+   "6S:E-I-CBA:9",
+   "6S:E-I-SALTA:5",
+   "6S:E-PLAN-TUC:5"
+  ],
+  "vinculos": [
+   "dependencia-cuyo-1776"
+  ],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "A-1527-s02",
+  "hash": "#h=s02",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "sancti-spiritu:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "gaboto"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "B-1651-santa-fe",
+  "hash": "#h=qc-santa-fe-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:transicion",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-RP1617:9"
+  ],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "B-1685-ibatin",
+  "hash": "#h=qc-ibatin-traslado",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:transicion",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-RP1617:9"
+  ],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "C-1812-s07",
+  "hash": "#h=s07",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "salta:vigente",
+   "corrientes:vigente",
+   "jujuy:vigente"
+  ],
+  "sedes": [
+   "6S:E-SALTA1814 6S:E-I-SALTA:9",
+   "6S:E-CORR:9",
+   "6S:E-TUC1814:9"
+  ],
+  "vinculos": [],
+  "marcadores": [
+   "salta",
+   "jujuy",
+   "tucuman"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "C-1812-tucuman",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [
+   "6S:E-I-CBA:9"
+  ],
+  "vinculos": [],
+  "marcadores": [
+   "tucuman"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "D-1869-corte",
+  "hash": "#p=corte-1869",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1869",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1869-antartida-islas",
+    "1869-patagonia",
+    "1869-chubut",
+    "1869-tierra-del-fuego",
+    "1869-chaco",
+    "1869-formosa",
+    "1869-la-pampa",
+    "1869-misiones",
+    "1869-buenos-aires",
+    "1869-catamarca",
+    "1869-cordoba",
+    "1869-corrientes",
+    "1869-entre-rios",
+    "1869-jujuy",
+    "1869-la-rioja",
+    "1869-mendoza",
+    "1869-salta",
+    "1869-san-juan",
+    "1869-san-luis",
+    "1869-santa-fe",
+    "1869-santiago-del-estero",
+    "1869-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_reclamado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "D-1880-09-20-capital",
+  "hash": "#h=s14&e=6D%3Ah33-capital",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "mendoza:vigente",
+   "buenos-aires:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "D-1884-s14",
+  "hash": "#h=s14",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "mendoza:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [
+   "buenos-aires"
+  ],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical",
+   "legend-estado"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "D-1895-corte",
+  "hash": "#p=corte-1895",
+  "consulta": null,
+  "atribucion": {
+   "corte": "1895",
+   "uso": "observacion_exacta",
+   "contrato": null,
+   "grupos": [
+    "1895-antartida-islas",
+    "1895-martin-garcia",
+    "1895-ciudad-de-buenos-aires",
+    "1895-chaco",
+    "1895-formosa",
+    "1895-misiones",
+    "1895-la-pampa",
+    "1895-neuquen",
+    "1895-rio-negro",
+    "1895-chubut",
+    "1895-santa-cruz",
+    "1895-tierra-del-fuego",
+    "1895-puna",
+    "1895-buenos-aires",
+    "1895-catamarca",
+    "1895-cordoba",
+    "1895-corrientes",
+    "1895-entre-rios",
+    "1895-jujuy",
+    "1895-la-rioja",
+    "1895-mendoza",
+    "1895-salta",
+    "1895-san-juan",
+    "1895-san-luis",
+    "1895-santa-fe",
+    "1895-santiago-del-estero",
+    "1895-tucuman"
+   ]
+  },
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "salta:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-census",
+   "legend-estado",
+   "legend-attribution",
+   "legend-attr-provincia",
+   "legend-attr-territorio_nacional",
+   "legend-attr-jurisdiccion_especial",
+   "legend-attr-territorio_reclamado",
+   "legend-attr-referencia_estadistica"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "E-1516-solis",
+  "hash": "#h=qc-solis",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [],
+  "sedes": [],
+  "vinculos": [],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-historical"
+  ],
+  "desborde": false
+ },
+ {
+  "servidor": "e18",
+  "view": "mob360",
+  "name": "caso-1776-s05",
+  "hash": "#h=s05",
+  "consulta": null,
+  "atribucion": null,
+  "ciudades": [
+   "santiago-del-estero:vigente",
+   "mendoza:vigente",
+   "san-miguel-de-tucuman:vigente",
+   "cordoba:vigente",
+   "buenos-aires:vigente",
+   "san-juan:vigente",
+   "santa-fe:vigente",
+   "corrientes:vigente"
+  ],
+  "sedes": [
+   "6S:E-VRP 6S:E-I-BA 6S:E-RP1617:9",
+   "6S:E-CUYO-COL 6S:E-PLAN-MZA:8.663438933461997",
+   "6S:E-I-CBA:8.663438933461997",
+   "6S:E-PLAN-TUC:9"
+  ],
+  "vinculos": [
+   "dependencia-cuyo-1776"
+  ],
+  "marcadores": [],
+  "esquema": null,
+  "leyenda": [
+   "legend-silueta",
+   "legend-h-organizacion"
+  ],
+  "desborde": false
+ }
+]

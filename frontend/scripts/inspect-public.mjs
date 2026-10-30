@@ -80,6 +80,20 @@ for (const f of files.filter((x) => /^assets\/.*\.js$/.test(x))) {
   }
 }
 
+// 5) E19-F5 · capas territoriales históricas: solo su proyección pública (nunca el documento de revisión) y solo si el manifiesto la declara;
+//    sin el componente aprobado no existe ningún archivo bajo data/territorios/ ni declaración que haga pedirlo al visor.
+{
+  const terr = files.filter((f) => f.startsWith('data/territorios/'));
+  for (const f of terr) if (f !== 'data/territorios/historicos.json') bad(`archivo territorial no publicable: ${f}`);
+  const declared = manifest?.files?.territorios;
+  if (terr.includes('data/territorios/historicos.json')) {
+    const doc = JSON.parse(readFileSync(join(DIST, 'data/territorios/historicos.json'), 'utf8'));
+    if (!doc.proyeccionPublica) bad('data/territorios/historicos.json: es el documento de revisión, no su proyección pública');
+    if (doc.publicable === false || doc.publicationApproved === false || doc.generadoDe || doc.principios) bad('data/territorios/historicos.json: conserva marcas o rutas de revisión');
+    if (declared !== 'territorios/historicos.json') bad('manifest: la capa territorial viaja sin declararse');
+  } else if (declared !== undefined) bad(`manifest: declara la capa territorial (${declared}) sin que viaje`);
+}
+
 console.log(`Contenido de ${relative(ROOT, DIST) || DIST}: ${files.length} archivos, ${files.filter((f) => f.startsWith('data/')).length} de datos.`);
 if (problems.length) {
   console.error('\n✗ La compilación pública NO pasa la inspección:\n' + problems.map((p) => '  - ' + p).join('\n'));

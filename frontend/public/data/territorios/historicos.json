@@ -132,8 +132,10 @@
       "exacta": false,
       "vigencia": {
         "desde": 1536,
-        "hasta": null,
-        "fin": null
+        "hasta": 1541,
+        "fin": "abandono",
+        "finPrecision": "aprox",
+        "segunFin": "1516-1600 › buenos-aires-1536 › fin"
       },
       "certeza": "media",
       "ubicaciones": [],
@@ -212,7 +214,9 @@
         "6R:R2",
         "6R:el-barco-1550"
       ],
-      "advertencia": "Región documentada, sitio desconocido: el rótulo nombra la región (piedemonte tucumano), no un emplazamiento. Tras el traslado de 1551 no es una ciudad activa."
+      "advertencia": "Región documentada, sitio desconocido: el rótulo nombra la región (piedemonte tucumano), no un emplazamiento. Tras el traslado de 1551 no es una ciudad activa.",
+      "identidad": "santiago-del-estero",
+      "continuidadIdentidad": "debatida"
     },
     {
       "id": "barco-ii",
@@ -277,7 +281,9 @@
         "6R:R1",
         "6R:barco-ii-1551"
       ],
-      "advertencia": "Región documentada (valle Calchaquí), sitio no localizado. Tras el traslado de 1552 no es una ciudad activa."
+      "advertencia": "Región documentada (valle Calchaquí), sitio no localizado. Tras el traslado de 1552 no es una ciudad activa.",
+      "identidad": "santiago-del-estero",
+      "continuidadIdentidad": "debatida"
     },
     {
       "id": "barco-iii",
@@ -344,7 +350,9 @@
         "6R:R2",
         "6R:barco-iii-1552"
       ],
-      "advertencia": "Región documentada (entorno del río Dulce), punto no identificado. El paso a Santiago del Estero en 1553 (mudanza o refundación) sigue en debate."
+      "advertencia": "Región documentada (entorno del río Dulce), punto no identificado. El paso a Santiago del Estero en 1553 (mudanza o refundación) sigue en debate.",
+      "identidad": "santiago-del-estero",
+      "continuidadIdentidad": "debatida"
     },
     {
       "id": "santiago-del-estero",
@@ -391,6 +399,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › santiago-del-estero › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -402,7 +416,9 @@
         "6R:R9",
         "6R:santiago-del-estero-1553"
       ],
-      "advertencia": "El punto es la ciudad actual; el solar de 1553 no está identificado y el carácter del acto (mudanza o refundación) sigue en debate."
+      "advertencia": "El punto es la ciudad actual; el solar de 1553 no está identificado y el carácter del acto (mudanza o refundación) sigue en debate.",
+      "identidad": "santiago-del-estero",
+      "continuidadIdentidad": "debatida"
     },
     {
       "id": "mendoza",
@@ -447,6 +463,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › mendoza › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -502,6 +524,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › san-juan › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -585,6 +613,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › san-miguel-de-tucuman › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -640,6 +674,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › cordoba › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -724,6 +764,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › santa-fe › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -779,6 +825,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › buenos-aires › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -833,6 +885,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › salta › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -886,6 +944,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › corrientes › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -908,7 +972,7 @@
         "fecha": "1591"
       },
       "grado": "C",
-      "representacion": "sin_representacion",
+      "representacion": "punto_de_referencia",
       "exacta": false,
       "vigencia": {
         "desde": 1591,
@@ -916,13 +980,41 @@
         "fin": null
       },
       "certeza": "media",
-      "ubicaciones": [],
+      "ubicaciones": [
+        {
+          "rotulo": "La Rioja",
+          "desde": {
+            "anio": 1591,
+            "segun": "6R:la-rioja-1591 › start",
+            "valorCitado": "1591"
+          },
+          "hasta": null,
+          "punto": {
+            "lon": -66.8558279775847,
+            "lat": -29.412884219358,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:46014010"
+            },
+            "nombreRegistro": "La Rioja",
+            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › la-rioja › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          }
+        }
+      ],
       "fuentes": [
         "6C:S04",
         "6R:R18",
         "6R:la-rioja-1591"
       ],
-      "sinPunto": "No hay punto registrado para La Rioja en camara.json ni en el catálogo de localizaciones; no se inventa uno.",
       "advertencia": "No se dibuja; consta en la leyenda completa."
     },
     {
@@ -968,6 +1060,12 @@
             "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
             "licencia": "CC BY 4.0",
             "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › jujuy › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
           }
         }
       ],
@@ -978,6 +1076,512 @@
         "6R:jujuy-1593"
       ],
       "advertencia": "Ubicación de la ciudad actual, no el sitio fundacional."
+    },
+    {
+      "id": "san-luis",
+      "nombre": "San Luis",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 3,
+      "origen": {
+        "propuesta": "1516-1600",
+        "registro": "san-luis",
+        "tipo": "propuesta_e19",
+        "fecha": "1594"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1594,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "San Luis",
+          "desde": {
+            "anio": 1594,
+            "precision": "aprox",
+            "segun": "1516-1600 › san-luis › inicio",
+            "valorCitado": "1594"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1516-1600 › san-luis › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -66.336854573535,
+            "lat": -33.3020864829706,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:74056150"
+            },
+            "nombreRegistro": "San Luis",
+            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:74056150",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C:S06 (catalogo)"
+      ],
+      "advertencia": "Año probable (1594, «aprox.» en la propuesta): no se convierte en día. Punto de la localidad actual."
+    },
+    {
+      "id": "catamarca",
+      "nombre": "Catamarca",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 3,
+      "origen": {
+        "propuesta": "1601-1775",
+        "registro": "catamarca",
+        "tipo": "propuesta_e19",
+        "fecha": "1683"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1683,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Catamarca",
+          "desde": {
+            "anio": 1683,
+            "precision": "anio",
+            "segun": "1601-1775 › catamarca › inicio",
+            "valorCitado": "1683"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1601-1775 › catamarca › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -65.7789173519908,
+            "lat": -28.4690132409229,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:10049030"
+            },
+            "nombreRegistro": "San Fernando del Valle de Catamarca",
+            "evidencia": "Consulta 2026-10-29; 1601-1775 › georef:10049030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C-cand (directa)",
+        "W:catamarca (indirecta)",
+        "georef (directa)"
+      ],
+      "advertencia": "Año 1683; el 5-VII es un refinamiento conmemorativo sin acta consultada. Punto de la localidad actual."
+    },
+    {
+      "id": "esteco",
+      "nombre": "Esteco",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 3,
+      "origen": {
+        "propuesta": "1601-1775",
+        "registro": "esteco",
+        "tipo": "propuesta_e19",
+        "fecha": "1567"
+      },
+      "grado": "C",
+      "representacion": "sin_representacion",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1567,
+        "hasta": 1692,
+        "fin": "abandono"
+      },
+      "certeza": "baja",
+      "ubicaciones": [],
+      "fuentes": [
+        "6C-cand (directa)",
+        "W:esteco (indirecta)"
+      ],
+      "sinPunto": "Sin punto registrado ni sitio verificado: se nombra, no se ubica (H2).",
+      "vigenciaSinPunto": {
+        "desde": {
+          "anio": 1567,
+          "precision": "anio",
+          "segun": "1601-1775 › esteco › inicio",
+          "valorCitado": "1567"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1692,
+          "fecha": "1692-09-13",
+          "precision": "dia",
+          "motivo": "destruccion"
+        }
+      },
+      "advertencia": "Ciudad efímera: 1567 según 6C (1566 en otras fuentes, no resuelto); destruida por el terremoto del 13-IX-1692."
+    },
+    {
+      "id": "oran",
+      "nombre": "San Ramón de la Nueva Orán",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 4,
+      "origen": {
+        "propuesta": "1776-1809",
+        "registro": "san-ramon-de-la-nueva-oran",
+        "tipo": "propuesta_e19",
+        "fecha": "1794"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1794,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "Orán",
+          "desde": {
+            "anio": 1794,
+            "precision": "anio",
+            "segun": "1776-1809 › san-ramon-de-la-nueva-oran › inicio",
+            "valorCitado": "1794"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1776-1809 › san-ramon-de-la-nueva-oran › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -64.3229270120273,
+            "lat": -23.1360887190851,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:66126070"
+            },
+            "nombreRegistro": "San Ramón de la Nueva Orán",
+            "evidencia": "Consulta 2026-10-29; 1776-1809 › georef:66126070",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de San Ramón de la Nueva Orán (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "6C-eventos (directa)",
+        "6S:S20 (parcial)",
+        "georef (directa)"
+      ],
+      "advertencia": "Año 1794 (día reportado sin cotejo). Punto de la localidad actual."
+    },
+    {
+      "id": "la-plata",
+      "nombre": "La Plata",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 3,
+      "origen": {
+        "propuesta": "1862-1913",
+        "registro": "la-plata",
+        "tipo": "propuesta_e19",
+        "fecha": "1882-11-19"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1882,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "La Plata",
+          "desde": {
+            "anio": 1882,
+            "precision": "dia",
+            "segun": "1862-1913 › la-plata › inicio",
+            "valorCitado": "1882-11-19"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1862-1913 › la-plata › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -57.9545026451864,
+            "lat": -34.9213519183204,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:06441030"
+            },
+            "nombreRegistro": "La Plata",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:06441030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de La Plata (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "uai-la-plata (indirecta)"
+      ],
+      "advertencia": "Fundada el 19-XI-1882 (fuente secundaria). Punto de la localidad actual."
+    },
+    {
+      "id": "resistencia",
+      "nombre": "Resistencia",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 4,
+      "origen": {
+        "propuesta": "1862-1913",
+        "registro": "resistencia",
+        "tipo": "propuesta_e19",
+        "fecha": "1878-02-02"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1878,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "Resistencia",
+          "desde": {
+            "anio": 1878,
+            "precision": "dia",
+            "segun": "1862-1913 › resistencia › inicio",
+            "valorCitado": "1878-02-02"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1862-1913 › resistencia › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -58.9864835287395,
+            "lat": -27.4510757112285,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:22140060"
+            },
+            "nombreRegistro": "Resistencia",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:22140060",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Resistencia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "ecured-resistencia (indirecta)",
+        "hispanopedia-chaco (indirecta)"
+      ],
+      "advertencia": "Inicio 2-II-1878 según fuente secundaria (certeza baja). Punto de la localidad actual."
+    },
+    {
+      "id": "formosa",
+      "nombre": "Formosa",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 4,
+      "origen": {
+        "propuesta": "1862-1913",
+        "registro": "formosa",
+        "tipo": "propuesta_e19",
+        "fecha": "1879-04-08"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1879,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "Formosa",
+          "desde": {
+            "anio": 1879,
+            "precision": "dia",
+            "segun": "1862-1913 › formosa › inicio",
+            "valorCitado": "1879-04-08"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1862-1913 › formosa › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -58.1748964834654,
+            "lat": -26.185008983147,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:34014020"
+            },
+            "nombreRegistro": "Formosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "uncu-formosa (indirecta)"
+      ],
+      "advertencia": "Inicio 8-IV-1879 según fuente secundaria (certeza baja). Punto de la localidad actual."
+    },
+    {
+      "id": "santa-rosa-de-toay",
+      "nombre": "Santa Rosa",
+      "nombreFundacional": null,
+      "naturaleza": "ciudad",
+      "prioridad": 4,
+      "origen": {
+        "propuesta": "1862-1913",
+        "registro": "santa-rosa-de-toay",
+        "tipo": "propuesta_e19",
+        "fecha": "1892-04-22"
+      },
+      "grado": "C",
+      "representacion": "punto_de_referencia",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1892,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "baja",
+      "ubicaciones": [
+        {
+          "rotulo": "Santa Rosa",
+          "desde": {
+            "anio": 1892,
+            "precision": "dia",
+            "segun": "1862-1913 › santa-rosa-de-toay › inicio",
+            "valorCitado": "1892-04-22"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1862-1913 › santa-rosa-de-toay › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -64.2906300356297,
+            "lat": -36.6204011947334,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:42021020"
+            },
+            "nombreRegistro": "Santa Rosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:42021020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Santa Rosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          }
+        }
+      ],
+      "fuentes": [
+        "ruta0-santa-rosa (indirecta)"
+      ],
+      "advertencia": "Inicio 22-IV-1892 según fuente secundaria (certeza baja). Punto de la localidad actual."
+    },
+    {
+      "id": "colonia-galesa-chubut",
+      "nombre": "Colonia galesa del Chubut",
+      "nombreFundacional": null,
+      "naturaleza": "colonia",
+      "prioridad": 4,
+      "origen": {
+        "propuesta": "1862-1913",
+        "registro": "colonia-galesa-chubut",
+        "tipo": "propuesta_e19",
+        "fecha": "1865"
+      },
+      "grado": "B",
+      "representacion": "etiqueta_regional",
+      "exacta": false,
+      "vigencia": {
+        "desde": 1865,
+        "hasta": null,
+        "fin": null
+      },
+      "certeza": "media",
+      "ubicaciones": [
+        {
+          "rotulo": "Colonia galesa",
+          "desde": {
+            "anio": 1865,
+            "precision": "anio",
+            "segun": "1862-1913 › colonia-galesa-chubut › inicio",
+            "valorCitado": "1865"
+          },
+          "hasta": null,
+          "fin": {
+            "tipo": "continuidad_documentada",
+            "constatacion": "2026-10-29",
+            "segun": "1862-1913 › colonia-galesa-chubut › finEstado",
+            "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          },
+          "punto": {
+            "lon": -65.1046,
+            "lat": -43.2809,
+            "clase": "region_documentada",
+            "procedencia": {
+              "archivo": "geo/jurisdicciones/1869.json",
+              "id": "geo/jurisdicciones/1869.json#1869-chubut.rotuloEn"
+            },
+            "nombreRegistro": "Colonia galesa del Chubut",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › colonia-galesa-chubut",
+            "licencia": "Elaboración del proyecto sobre la base censal (CC BY 2.5 AR declarada)",
+            "advertenciaRegistro": "Punto de rotulación de un grupo censal: marca la región de la colonia, no un núcleo urbano.",
+            "descripcionDocumental": "Colonia galesa de 1865 en el valle inferior del Chubut, dentro del espacio patagónico, sin estatus jurisdiccional propio comprobado (limitación «colonia-chubut» de la tabla de atribuciones)."
+          }
+        }
+      ],
+      "fuentes": [
+        "juris-base (catalogo)"
+      ],
+      "advertencia": "Región de la colonia (1865), no un núcleo urbano ni una jurisdicción."
     }
   ],
   "organizaciones": [
@@ -1013,10 +1617,21 @@
       "vigencia": {
         "desde": 1563,
         "hasta": 1783,
-        "regla": "solo_con_referencia",
+        "regla": "documentada",
         "inicioRegistrado": "1563-08-29",
         "finRegistrado": "1783",
-        "motivo": "La vigencia 1563–1783 está registrada, pero la sede se trasladó a Salta en una fecha por precisar: anclar el rótulo en Santiago en cualquier año de ese intervalo afirmaría una sede no documentada. Solo se muestra en escenas cuyos acontecimientos nombran la gobernación."
+        "motivo": "La vigencia 1563–1783 está registrada, pero la sede se trasladó a Salta en una fecha por precisar: anclar el rótulo en Santiago en cualquier año de ese intervalo afirmaría una sede no documentada. Solo se muestra en escenas cuyos acontecimientos nombran la gobernación.",
+        "inicio": {
+          "anio": 1563,
+          "fecha": "1563-08-29",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1783,
+          "fecha": "1783-08-05",
+          "precision": "dia"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1029,7 +1644,67 @@
         "6R:gobernacion-tucuman-1563",
         "6S:T10"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -64.259668066644,
+            "lat": -27.787684474002,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "santiago"
+            },
+            "nombreRegistro": "Santiago del Estero — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1563,
+            "fecha": "1563-08-29",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1700,
+            "precision": "aprox",
+            "nota": "«c. 1700» (fuente terciaria): extremo aproximado, no fecha"
+          },
+          "estado": "posible",
+          "segun": "1601-1775 › 6S:E-TUC-COL › sede"
+        },
+        {
+          "punto": {
+            "lon": -65.4102860355135,
+            "lat": -24.7892720320797,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "salta"
+            },
+            "nombreRegistro": "Salta — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1700,
+            "precision": "aprox"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1775-12-31",
+            "segun": "H3: sede desconocida en 1776–1783; no extender Santiago ni Salta"
+          },
+          "estado": "posible",
+          "segun": "1601-1775 › 6S:E-TUC-COL › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-RP1617",
@@ -1064,7 +1739,18 @@
         "hasta": 1782,
         "regla": "documentada",
         "inicioRegistrado": "1617",
-        "finRegistrado": "1782"
+        "finRegistrado": "1782",
+        "inicio": {
+          "anio": 1617,
+          "fecha": "1617-12-16",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1782,
+          "fecha": "1782-01-28",
+          "precision": "dia"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1076,7 +1762,39 @@
       "eventos": [
         "6S:T07"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.3721346807736,
+            "lat": -34.608416378045,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "buenos-aires"
+            },
+            "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1617,
+            "fecha": "1617-12-16",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1782,
+            "fecha": "1782-01-28",
+            "precision": "dia"
+          },
+          "estado": "documentada",
+          "segun": "1776-1809 › 6S:E-RP1617 › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-CUYO-COL",
@@ -1158,10 +1876,19 @@
       "vigencia": {
         "desde": 1776,
         "hasta": null,
-        "regla": "solo_con_referencia",
+        "regla": "documentada_fin_desconocido",
         "inicioRegistrado": "1776-08-01",
         "finRegistrado": "",
-        "motivo": "Los datos no registran una fecha de extinción (la Revolución no extingue a la vez todas las dependencias): solo se muestra en escenas cuyos acontecimientos lo nombran."
+        "motivo": "Los datos no registran una fecha de extinción (la Revolución no extingue a la vez todas las dependencias): solo se muestra en escenas cuyos acontecimientos lo nombran.",
+        "inicio": {
+          "anio": 1776,
+          "fecha": "1776-08-01",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "desconocido",
+          "motivo": "La Revolución no extingue a la vez todas las dependencias (H4 #1)"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1175,7 +1902,39 @@
         "6C:virreinato-1776",
         "6D:h04-mayo"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.3721346807736,
+            "lat": -34.608416378045,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "buenos-aires"
+            },
+            "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1776,
+            "fecha": "1776-08-01",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1810,
+            "fecha": "1810-05-25",
+            "precision": "dia"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-VRP › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-I-BA",
@@ -1261,7 +2020,18 @@
         "hasta": 1783,
         "regla": "documentada",
         "inicioRegistrado": "1782",
-        "finRegistrado": "1783-08-05"
+        "finRegistrado": "1783-08-05",
+        "inicio": {
+          "anio": 1782,
+          "fecha": "1782-01-28",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1783,
+          "fecha": "1783-08-05",
+          "precision": "dia"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1274,7 +2044,39 @@
         "5D:ordenanza-intendentes-1782",
         "6S:T10"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -68.8444442314254,
+            "lat": -32.8897325533642,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "mendoza"
+            },
+            "nombreRegistro": "Mendoza — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1782,
+            "fecha": "1782-01-28",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1783,
+            "fecha": "1783-08-05",
+            "precision": "dia"
+          },
+          "estado": "proyectada",
+          "segun": "1776-1809 › 6S:E-PLAN-MZA › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-PLAN-TUC",
@@ -1309,7 +2111,18 @@
         "hasta": 1783,
         "regla": "documentada",
         "inicioRegistrado": "1782",
-        "finRegistrado": "1783-08-05"
+        "finRegistrado": "1783-08-05",
+        "inicio": {
+          "anio": 1782,
+          "fecha": "1782-01-28",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1783,
+          "fecha": "1783-08-05",
+          "precision": "dia"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1322,7 +2135,39 @@
         "5D:ordenanza-intendentes-1782",
         "6S:T10"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -65.2037797033494,
+            "lat": -26.8303887617109,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "tucuman"
+            },
+            "nombreRegistro": "San Miguel de Tucumán — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1782,
+            "fecha": "1782-01-28",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1783,
+            "fecha": "1783-08-05",
+            "precision": "dia"
+          },
+          "estado": "proyectada",
+          "segun": "1776-1809 › 6S:E-PLAN-TUC › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-I-CBA",
@@ -1357,7 +2202,17 @@
         "hasta": 1820,
         "regla": "documentada",
         "inicioRegistrado": "1783-08-05",
-        "finRegistrado": "1820"
+        "finRegistrado": "1820",
+        "inicio": {
+          "anio": 1783,
+          "fecha": "1783-08-05",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1820,
+          "precision": "anio"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1372,7 +2227,38 @@
         "6S:T22",
         "6S:T21"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -64.1836065316143,
+            "lat": -31.416804474519,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "cordoba"
+            },
+            "nombreRegistro": "Córdoba — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1783,
+            "fecha": "1783-08-05",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1820,
+            "precision": "anio"
+          },
+          "estado": "documentada",
+          "segun": "1776-1809 › 6S:E-I-CBA › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-I-SALTA",
@@ -1407,7 +2293,20 @@
         "hasta": 1814,
         "regla": "documentada",
         "inicioRegistrado": "1783-08-05",
-        "finRegistrado": "1814-10-08"
+        "finRegistrado": "1814-10-08",
+        "inicio": {
+          "anio": 1783,
+          "fecha": "1783-08-05",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1814,
+          "fecha": "1814-10-08",
+          "precision": "dia",
+          "motivo": "traslado",
+          "nota": "Transformación en Provincia de Salta con la misma sede (H4 decisión #3)"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1420,7 +2319,39 @@
         "6S:T10",
         "6S:T15"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -65.4102860355135,
+            "lat": -24.7892720320797,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "salta"
+            },
+            "nombreRegistro": "Salta — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1783,
+            "fecha": "1783-08-05",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1814,
+            "fecha": "1814-10-08",
+            "precision": "dia"
+          },
+          "estado": "documentada",
+          "segun": "1776-1809 › 6S:E-I-SALTA › sede"
+        }
+      ]
     },
     {
       "entidad": "6S:E-CUYO1813",
@@ -1507,6 +2438,15 @@
         "finRegistrado": "",
         "motivo": "Provincia que continúa: sin fecha de extinción porque no se extinguió."
       },
+      "entidadEstados": "corrientes",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -1556,6 +2496,21 @@
         "inicioRegistrado": "1814-10-08",
         "finRegistrado": "",
         "motivo": "Provincia que continúa (en 1834 se separa Jujuy, sin extinción de Salta)."
+      },
+      "entidadEstados": "salta",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1943-decreto-9375",
+            "lo": "1943-09-21",
+            "hi": "1943-09-30"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1656,6 +2611,15 @@
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
       },
+      "entidadEstados": "santa-fe",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -1705,6 +2669,21 @@
         "finRegistrado": "",
         "motivo": "Identidad provincial continuada; entre 1852 y 1860 la reemplaza en el mapa su fase como Estado de Buenos Aires."
       },
+      "entidadEstados": "buenos-aires",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1880-ley-1029",
+            "lo": "1880-09-20",
+            "hi": "1895-05-10"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -1721,7 +2700,68 @@
         "6S:T34",
         "6S:T37"
       ],
-      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+      "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo.",
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.3721346807736,
+            "lat": -34.608416378045,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "narrative/camara.json",
+              "id": "buenos-aires"
+            },
+            "nombreRegistro": "Ciudad de Buenos Aires — referencia actual",
+            "precision": "ciudad_o_toponimo_actual",
+            "confianza": "media",
+            "evidencia": "Ciudad actual para orientación; no ubicación exacta de fundación, combate, sesión o firma.",
+            "licencia": "CC BY 4.0",
+            "atribucion": "Servicio Georef – argentina.gob.ar/georef; selección de registros y campos editoriales añadidos."
+          },
+          "inicio": {
+            "anio": 1820,
+            "precision": "anio"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1880,
+            "fecha": "1880-09-20",
+            "hastaFecha": "1895-05-10",
+            "precision": "intervalo",
+            "nota": "Ley 1029: la cesión de la Legislatura no tiene fecha leída; cota superior del catálogo 1895-05-10"
+          },
+          "estado": "documentada",
+          "segun": "1862-1913 › buenos-aires › sede"
+        },
+        {
+          "punto": {
+            "lon": -57.9545026451864,
+            "lat": -34.9213519183204,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:06441030"
+            },
+            "nombreRegistro": "La Plata",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:06441030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de La Plata (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1882,
+            "fecha": "1882-11-19",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › buenos-aires › sede",
+          "nota": "Candidata (fuente secundaria): traslado de los poderes sin verificar"
+        }
+      ]
     },
     {
       "entidad": "6S:E-CBA",
@@ -1758,6 +2798,15 @@
         "inicioRegistrado": "1820",
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
+      },
+      "entidadEstados": "cordoba",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1853,6 +2902,15 @@
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
       },
+      "entidadEstados": "mendoza",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -1900,6 +2958,15 @@
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
       },
+      "entidadEstados": "san-juan",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -1946,6 +3013,15 @@
         "inicioRegistrado": "1820-04-27",
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
+      },
+      "entidadEstados": "santiago-del-estero",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -1995,6 +3071,15 @@
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa tras las separaciones de 1820–1821."
       },
+      "entidadEstados": "tucuman",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
       "fuentes": [
@@ -2043,6 +3128,21 @@
         "inicioRegistrado": "1834-11-18",
         "finRegistrado": "",
         "motivo": "Provincia autónoma que continúa."
+      },
+      "entidadEstados": "jujuy",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1943-decreto-9375",
+            "lo": "1943-09-21",
+            "hi": "1943-09-30"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
       },
       "reclamo": "dependencia administrativa nominal",
       "certeza": "sede_documentada_sin_limites",
@@ -2105,6 +3205,1683 @@
         "6S:T34"
       ],
       "advertencia": "Sin límites trazados: el rótulo y el halo marcan la sede documentada, no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-SL",
+      "nombre": "Provincia de San Luis",
+      "rotulo": "Provincia de San Luis",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Luis",
+        "punto": {
+          "lon": -66.336854573535,
+          "lat": -33.3020864829706,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:74056150"
+          },
+          "nombreRegistro": "San Luis",
+          "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:74056150",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicio": {
+          "anio": 1820,
+          "fecha": "1820-02-26",
+          "precision": "dia"
+        }
+      },
+      "entidadEstados": "san-luis",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -66.336854573535,
+            "lat": -33.3020864829706,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:74056150"
+            },
+            "nombreRegistro": "San Luis",
+            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:74056150",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1820,
+            "fecha": "1820-02-26",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-SL › sede"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S29",
+        "6S:S30",
+        "6S:S31"
+      ],
+      "limitaciones": "Acta posterior al movimiento del 15; discrepancia sobre elección del gobernador.",
+      "eventos": [
+        "6S:T18"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-LR",
+      "nombre": "Provincia de La Rioja",
+      "rotulo": "Provincia de La Rioja",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "La Rioja",
+        "punto": {
+          "lon": -66.8558279775847,
+          "lat": -29.412884219358,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:46014010"
+          },
+          "nombreRegistro": "La Rioja",
+          "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1820,
+        "hasta": null,
+        "regla": "continua",
+        "inicio": {
+          "anio": 1820,
+          "fecha": "1820-03-01",
+          "precision": "dia"
+        }
+      },
+      "entidadEstados": "la-rioja",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -66.8558279775847,
+            "lat": -29.412884219358,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:46014010"
+            },
+            "nombreRegistro": "La Rioja",
+            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1820,
+            "fecha": "1820-03-01",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-LR › sede"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S34",
+        "6S:S35"
+      ],
+      "limitaciones": "Intentos previos 1815–1816 no equivalen a autonomía continuada.",
+      "eventos": [
+        "6S:T21"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CAT",
+      "nombre": "Provincia de Catamarca",
+      "rotulo": "Provincia de Catamarca",
+      "tipo": "provincia_autonoma",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "San Fernando del Valle de Catamarca",
+        "punto": {
+          "lon": -65.7789173519908,
+          "lat": -28.4690132409229,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:10049030"
+          },
+          "nombreRegistro": "San Fernando del Valle de Catamarca",
+          "evidencia": "Consulta 2026-10-29; 1601-1775 › georef:10049030",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1821,
+        "hasta": null,
+        "regla": "continua",
+        "inicio": {
+          "anio": 1821,
+          "fecha": "1821-08-25",
+          "precision": "dia"
+        }
+      },
+      "entidadEstados": "catamarca",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1943-decreto-9375",
+            "lo": "1943-09-21",
+            "hi": "1943-09-30"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -65.7789173519908,
+            "lat": -28.4690132409229,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:10049030"
+            },
+            "nombreRegistro": "San Fernando del Valle de Catamarca",
+            "evidencia": "Consulta 2026-10-29; 1601-1775 › georef:10049030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1821,
+            "fecha": "1821-08-25",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-CAT › sede"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S39"
+      ],
+      "limitaciones": "Norma original y límites pendientes.",
+      "eventos": [
+        "6S:T25"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-ER",
+      "nombre": "Provincia de Entre Ríos",
+      "rotulo": "Provincia de Entre Ríos",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Concepción del Uruguay",
+        "punto": {
+          "lon": -58.2321207793941,
+          "lat": -32.4846612655344,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:30098040"
+          },
+          "nombreRegistro": "Concepción del Uruguay",
+          "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30098040",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Concepción del Uruguay (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1814,
+        "hasta": null,
+        "regla": "continua",
+        "inicio": {
+          "anio": 1814,
+          "fecha": "1814-09-10",
+          "precision": "dia"
+        }
+      },
+      "entidadEstados": "entre-rios",
+      "catalogo": {
+        "cambios": [],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.2321207793941,
+            "lat": -32.4846612655344,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:30098040"
+            },
+            "nombreRegistro": "Concepción del Uruguay",
+            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30098040",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Concepción del Uruguay (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1814,
+            "fecha": "1814-09-10",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1854,
+            "fecha": "1854-03-24",
+            "precision": "dia"
+          },
+          "estado": "posible",
+          "segun": "1810-1861 › 6S:E-ER › sede",
+          "nota": "Sede «según el decreto» de 1814; su continuidad 1814–1854 no está verificada (H4)"
+        },
+        {
+          "punto": {
+            "lon": -58.2321207793941,
+            "lat": -32.4846612655344,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:30098040"
+            },
+            "nombreRegistro": "Concepción del Uruguay",
+            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30098040",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Concepción del Uruguay (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1860,
+            "precision": "anio"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1883,
+            "precision": "anio"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › entre-rios › sede",
+          "nota": "Candidata (fuente secundaria)"
+        },
+        {
+          "punto": {
+            "lon": -60.5274260494443,
+            "lat": -31.7401601621031,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:30084160"
+            },
+            "nombreRegistro": "Paraná",
+            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1883,
+            "precision": "anio"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › entre-rios › sede",
+          "nota": "Candidata (fuente secundaria)"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S24",
+        "6S:S25",
+        "6S:S26",
+        "6S:S03",
+        "6S:S42"
+      ],
+      "limitaciones": "Fecha 18 en índice S26 frente a 10 en S24/S25; norte no igualar al actual.",
+      "eventos": [
+        "6D:h25-pacto-federal",
+        "6S:T14",
+        "6S:T30",
+        "6S:T32",
+        "6S:T37"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-ER-FED",
+      "nombre": "Entre Ríos federalizada",
+      "rotulo": "Entre Ríos federalizada",
+      "tipo": "estado_institucional_federal",
+      "nivel": "estado",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Paraná",
+        "punto": {
+          "lon": -60.5274260494443,
+          "lat": -31.7401601621031,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:30084160"
+          },
+          "nombreRegistro": "Paraná",
+          "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1854,
+        "hasta": 1858,
+        "regla": "documentada",
+        "inicio": {
+          "anio": 1854,
+          "fecha": "1854-03-24",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "documentado",
+          "anio": 1858,
+          "fecha": "1858-09-29",
+          "precision": "dia"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -60.5274260494443,
+            "lat": -31.7401601621031,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:30084160"
+            },
+            "nombreRegistro": "Paraná",
+            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1854,
+            "fecha": "1854-03-24",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1858,
+            "fecha": "1858-09-29",
+            "precision": "dia"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-ER-FED › sede"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S42"
+      ],
+      "limitaciones": "Fechas según metadatos; provincia no desaparece. Distrito capital posterior requiere expediente.",
+      "eventos": [
+        "6S:T30",
+        "6S:T32"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "6S:E-CONF",
+      "nombre": "Confederación Argentina",
+      "rotulo": "Confederación Argentina",
+      "tipo": "vinculo_interprovincial",
+      "nivel": "estado",
+      "prioridad": 1,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Paraná",
+        "punto": {
+          "lon": -60.5274260494443,
+          "lat": -31.7401601621031,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:30084160"
+          },
+          "nombreRegistro": "Paraná",
+          "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": 1831,
+        "hasta": null,
+        "regla": "documentada_fin_desconocido",
+        "inicio": {
+          "anio": 1831,
+          "fecha": "1831-01-04",
+          "precision": "dia"
+        },
+        "fin": {
+          "tipo": "desconocido",
+          "motivo": "cierre abierto hasta 1862 (H4)"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -60.5274260494443,
+            "lat": -31.7401601621031,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:30084160"
+            },
+            "nombreRegistro": "Paraná",
+            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1854,
+            "fecha": "1854-03-24",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1861,
+            "precision": "anio",
+            "nota": "fin incierto (H4)"
+          },
+          "estado": "documentada",
+          "segun": "1810-1861 › 6S:E-CONF › sede",
+          "nota": "Sin capital en la fase pactada 1831–1853"
+        }
+      ],
+      "reclamo": "dependencia administrativa nominal",
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "6S:S58",
+        "6S:S56",
+        "6S:S55"
+      ],
+      "limitaciones": "Adhesiones sucesivas al Pacto Federal, luego Constitución: no un polígono fijo desde 1831.",
+      "eventos": [
+        "5D:constitucion-1853",
+        "5D:pacto-flores-1859",
+        "6D:h25-pacto-federal",
+        "6D:h28-dos-organizaciones",
+        "6S:T30",
+        "6S:T34",
+        "6S:T37"
+      ],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-patagonia",
+      "nombre": "Gobernación de la Patagonia",
+      "rotulo": "Gobernación de la Patagonia",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 2,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Viedma",
+        "punto": {
+          "lon": -62.9949287297467,
+          "lat": -40.8083677299022,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:62007090"
+          },
+          "nombreRegistro": "Viedma",
+          "evidencia": "Consulta 2026-10-29; 1776-1809 › georef:62007090",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Viedma (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "patagonia",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1878-ley-954",
+            "lo": "1878-10-09",
+            "hi": "1878-10-11"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          }
+        ],
+        "vigenteAlCierre": false,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -62.9949287297467,
+            "lat": -40.8083677299022,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:62007090"
+            },
+            "nombreRegistro": "Viedma",
+            "evidencia": "Consulta 2026-10-29; 1776-1809 › georef:62007090",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Viedma (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1878,
+            "fecha": "1878-10-11",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1884,
+            "fecha": "1884-10-16",
+            "precision": "dia"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › patagonia › sede",
+          "nota": "Mercedes de Patagones (Viedma desde 1879-07-04), candidata con fuentes secundarias"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1862-1913 › patagonia › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-chaco",
+      "nombre": "Territorio del Chaco",
+      "rotulo": "Territorio del Chaco",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Formosa",
+        "punto": {
+          "lon": -58.1748964834654,
+          "lat": -26.185008983147,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:34014020"
+          },
+          "nombreRegistro": "Formosa",
+          "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "chaco",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1872-ley-576",
+            "lo": "1872-10-11",
+            "hi": "1872-10-18"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1951-ley-14037",
+            "lo": "1951-07-20",
+            "hi": "1951-08-10"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.1748964834654,
+            "lat": -26.185008983147,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:34014020"
+            },
+            "nombreRegistro": "Formosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1879,
+            "fecha": "1879-04-08",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1884,
+            "fecha": "1884-10-16",
+            "precision": "dia"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › chaco › sede"
+        },
+        {
+          "punto": {
+            "lon": -58.9864835287395,
+            "lat": -27.4510757112285,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:22140060"
+            },
+            "nombreRegistro": "Resistencia",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:22140060",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Resistencia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1884,
+            "fecha": "1884-11-25",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › chaco › sede"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1862-1913 › chaco › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-formosa",
+      "nombre": "Formosa",
+      "rotulo": "Formosa",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Formosa",
+        "punto": {
+          "lon": -58.1748964834654,
+          "lat": -26.185008983147,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:34014020"
+          },
+          "nombreRegistro": "Formosa",
+          "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "formosa",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1955-ley-14408",
+            "lo": "1955-06-15",
+            "hi": "1955-06-30"
+          },
+          {
+            "cambio": "C-1955-decreto-11429",
+            "lo": "1955-07-20",
+            "hi": "1955-07-27"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -58.1748964834654,
+            "lat": -26.185008983147,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:34014020"
+            },
+            "nombreRegistro": "Formosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1884,
+            "fecha": "1884-10-16",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › formosa › sede"
+        },
+        {
+          "punto": {
+            "lon": -58.1748964834654,
+            "lat": -26.185008983147,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:34014020"
+            },
+            "nombreRegistro": "Formosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:34014020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Formosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1914-2026 › E-formosa › sede"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1862-1913 › formosa › sede",
+        "1914-2026 › E-formosa › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-misiones",
+      "nombre": "Misiones",
+      "rotulo": "Misiones",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Posadas",
+        "punto": {
+          "lon": -55.8939802751923,
+          "lat": -27.3664259799962,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:54028030"
+          },
+          "nombreRegistro": "Posadas",
+          "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:54028030",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Posadas (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "misiones",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1881-ley-1149",
+            "lo": "1881-12-20",
+            "hi": "1881-12-22"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1953-ley-14294",
+            "lo": "1953-12-10",
+            "hi": "1954-01-04"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -55.8939802751923,
+            "lat": -27.3664259799962,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:54028030"
+            },
+            "nombreRegistro": "Posadas",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:54028030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Posadas (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1884,
+            "precision": "anio"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › misiones › sede"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1862-1913 › misiones › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-la-pampa",
+      "nombre": "La Pampa",
+      "rotulo": "La Pampa",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "General Acha",
+        "punto": {
+          "lon": -64.6042187341506,
+          "lat": -37.3782127768943,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:42154040"
+          },
+          "nombreRegistro": "General Acha",
+          "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:42154040",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de General Acha (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "la-pampa",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1951-ley-14037",
+            "lo": "1951-07-20",
+            "hi": "1951-08-10"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -64.6042187341506,
+            "lat": -37.3782127768943,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:42154040"
+            },
+            "nombreRegistro": "General Acha",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:42154040",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de General Acha (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1884,
+            "fecha": "1884-10-16",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1900,
+            "precision": "anio"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › la-pampa › sede"
+        },
+        {
+          "punto": {
+            "lon": -64.2906300356297,
+            "lat": -36.6204011947334,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:42021020"
+            },
+            "nombreRegistro": "Santa Rosa",
+            "evidencia": "Consulta 2026-10-29; 1862-1913 › georef:42021020",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Santa Rosa (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1900,
+            "precision": "anio"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "posible",
+          "segun": "1862-1913 › la-pampa › sede"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1862-1913 › la-pampa › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-neuquen",
+      "nombre": "Neuquén",
+      "rotulo": "Neuquén",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Neuquén",
+        "punto": {
+          "lon": -68.0591813073308,
+          "lat": -38.9518288206176,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:58035070"
+          },
+          "nombreRegistro": "Neuquén",
+          "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:58035070",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Neuquén (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "neuquen",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1955-ley-14408",
+            "lo": "1955-06-15",
+            "hi": "1955-06-30"
+          },
+          {
+            "cambio": "C-1955-decreto-11429",
+            "lo": "1955-07-20",
+            "hi": "1955-07-27"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -68.0591813073308,
+            "lat": -38.9518288206176,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:58035070"
+            },
+            "nombreRegistro": "Neuquén",
+            "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:58035070",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Neuquén (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1914-2026 › E-neuquen › sede",
+          "nota": "Capital provisional por la Ley 14.408 art. 2"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1914-2026 › E-neuquen › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-rio-negro",
+      "nombre": "Río Negro",
+      "rotulo": "Río Negro",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Viedma",
+        "punto": {
+          "lon": -62.9949287297467,
+          "lat": -40.8083677299022,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:62007090"
+          },
+          "nombreRegistro": "Viedma",
+          "evidencia": "Consulta 2026-10-29; 1776-1809 › georef:62007090",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Viedma (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "rio-negro",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1955-ley-14408",
+            "lo": "1955-06-15",
+            "hi": "1955-06-30"
+          },
+          {
+            "cambio": "C-1955-decreto-11429",
+            "lo": "1955-07-20",
+            "hi": "1955-07-27"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -62.9949287297467,
+            "lat": -40.8083677299022,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:62007090"
+            },
+            "nombreRegistro": "Viedma",
+            "evidencia": "Consulta 2026-10-29; 1776-1809 › georef:62007090",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Viedma (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1914-2026 › E-rio-negro › sede",
+          "nota": "Capital provisional por la Ley 14.408 art. 2"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1914-2026 › E-rio-negro › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-chubut",
+      "nombre": "Chubut",
+      "rotulo": "Chubut",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Rawson",
+        "punto": {
+          "lon": -65.1036957322757,
+          "lat": -43.3052236685054,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:26077030"
+          },
+          "nombreRegistro": "Rawson",
+          "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:26077030",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Rawson (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "chubut",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1862-ley-28",
+            "lo": "1862-10-13",
+            "hi": "1862-10-17"
+          },
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1944-zona-militar",
+            "lo": "1944-05-31",
+            "hi": "1944-06-05"
+          },
+          {
+            "cambio": "C-1944-dl-27773",
+            "lo": "1944-10-10",
+            "hi": "1944-10-17"
+          },
+          {
+            "cambio": "C-1955-zona-fin",
+            "lo": "1947-05-13",
+            "hi": "1960-01-01"
+          },
+          {
+            "cambio": "C-1955-ley-14408",
+            "lo": "1955-06-15",
+            "hi": "1955-06-30"
+          },
+          {
+            "cambio": "C-1955-decreto-11429",
+            "lo": "1955-07-20",
+            "hi": "1955-07-27"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -65.1036957322757,
+            "lat": -43.3052236685054,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:26077030"
+            },
+            "nombreRegistro": "Rawson",
+            "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:26077030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Rawson (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1914-2026 › E-chubut › sede",
+          "nota": "Capital provisional por la Ley 14.408 art. 2"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1914-2026 › E-chubut › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-santa-cruz",
+      "nombre": "Santa Cruz",
+      "rotulo": "Santa Cruz",
+      "tipo": "provincia",
+      "nivel": "provincia",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Río Gallegos",
+        "punto": {
+          "lon": -69.2158645331237,
+          "lat": -51.6234632663739,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:78021040"
+          },
+          "nombreRegistro": "Río Gallegos",
+          "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:78021040",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Río Gallegos (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "santa-cruz",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1884-ley-1532",
+            "lo": "1884-10-01",
+            "hi": "1884-10-16"
+          },
+          {
+            "cambio": "C-1944-zona-militar",
+            "lo": "1944-05-31",
+            "hi": "1944-06-05"
+          },
+          {
+            "cambio": "C-1944-dl-27773",
+            "lo": "1944-10-10",
+            "hi": "1944-10-17"
+          },
+          {
+            "cambio": "C-1955-zona-fin",
+            "lo": "1947-05-13",
+            "hi": "1960-01-01"
+          },
+          {
+            "cambio": "C-1955-ley-14408",
+            "lo": "1955-06-15",
+            "hi": "1955-06-30"
+          },
+          {
+            "cambio": "C-1955-decreto-11429",
+            "lo": "1955-07-20",
+            "hi": "1955-07-27"
+          },
+          {
+            "cambio": "C-1956-dl-21178",
+            "lo": "1956-11-22",
+            "hi": "1957-03-01"
+          },
+          {
+            "cambio": "C-1957-dl-2191",
+            "lo": "1957-02-28",
+            "hi": "1957-03-19"
+          }
+        ],
+        "vigenteAlCierre": true,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -69.2158645331237,
+            "lat": -51.6234632663739,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:78021040"
+            },
+            "nombreRegistro": "Río Gallegos",
+            "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:78021040",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Río Gallegos (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1955,
+            "fecha": "1955-06-30",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "fuera_del_alcance_verificado",
+            "limite": "1994-12-31",
+            "segun": "alcance del catálogo de estados"
+          },
+          "estado": "documentada",
+          "segun": "1914-2026 › E-santa-cruz › sede",
+          "nota": "Capital provisional por la Ley 14.408 art. 2"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1914-2026 › E-santa-cruz › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
+    },
+    {
+      "entidad": "E19:sede-zona-militar",
+      "nombre": "Zona Militar de Comodoro Rivadavia",
+      "rotulo": "Zona Militar de Comodoro Rivadavia",
+      "tipo": "territorio",
+      "nivel": "territorio",
+      "prioridad": 3,
+      "grado": "C",
+      "representacion": "etiqueta_en_sede",
+      "exacta": false,
+      "sede": {
+        "texto": "Comodoro Rivadavia",
+        "punto": {
+          "lon": -67.4821597739457,
+          "lat": -45.8654181470148,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:26021030"
+          },
+          "nombreRegistro": "Comodoro Rivadavia",
+          "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:26021030",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de Comodoro Rivadavia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
+      },
+      "vigencia": {
+        "desde": null,
+        "hasta": null,
+        "regla": "por_fases_de_sede"
+      },
+      "entidadEstados": "zona-militar-comodoro-rivadavia",
+      "catalogo": {
+        "cambios": [
+          {
+            "cambio": "C-1944-zona-militar",
+            "lo": "1944-05-31",
+            "hi": "1944-06-05"
+          },
+          {
+            "cambio": "C-1944-dl-27773",
+            "lo": "1944-10-10",
+            "hi": "1944-10-17"
+          },
+          {
+            "cambio": "C-1955-zona-fin",
+            "lo": "1947-05-13",
+            "hi": "1960-01-01"
+          }
+        ],
+        "vigenteAlCierre": false,
+        "alcance": {
+          "desde": "1862-01-01",
+          "hasta": "1994-12-31"
+        }
+      },
+      "fasesSede": [
+        {
+          "punto": {
+            "lon": -67.4821597739457,
+            "lat": -45.8654181470148,
+            "clase": "referencia_contemporanea",
+            "procedencia": {
+              "archivo": "georef:INDEC",
+              "id": "georef:26021030"
+            },
+            "nombreRegistro": "Comodoro Rivadavia",
+            "evidencia": "Consulta 2026-10-29; 1914-2026 › georef:26021030",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+            "advertenciaRegistro": "Centroide oficial actual de Comodoro Rivadavia (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          },
+          "inicio": {
+            "anio": 1944,
+            "fecha": "1944-06-05",
+            "precision": "dia"
+          },
+          "fin": {
+            "tipo": "documentado",
+            "anio": 1947,
+            "fecha": "1947-05-12",
+            "precision": "dia"
+          },
+          "estado": "posible",
+          "segun": "1914-2026 › E-zona-militar-comodoro-rivadavia › sede",
+          "nota": "Sede inferida del nombre (certeza media)"
+        }
+      ],
+      "reclamo": null,
+      "certeza": "sede_documentada_sin_limites",
+      "fuentes": [
+        "1914-2026 › E-zona-militar-comodoro-rivadavia › sede"
+      ],
+      "limitaciones": "",
+      "eventos": [],
+      "advertencia": "Sin límites trazados: el aro marca la sede (documentada o posible), no la extensión ni el control efectivo."
     }
   ],
   "organizacionesSinUbicar": [
@@ -2379,30 +5156,6 @@
       ]
     },
     {
-      "entidad": "6S:E-ER",
-      "nombre": "Provincia de Entre Ríos",
-      "tipo": "provincia",
-      "sede": "Concepción del Uruguay según decreto; cambios posteriores pendientes",
-      "desde": 1814,
-      "hasta": null,
-      "motivo": "sede_sin_punto",
-      "detalle": "Sede en Concepción del Uruguay según el decreto (cambios posteriores pendientes): no hay punto registrado.",
-      "fuentes": [
-        "6S:S24",
-        "6S:S25",
-        "6S:S26",
-        "6S:S03",
-        "6S:S42"
-      ],
-      "eventos": [
-        "6D:h25-pacto-federal",
-        "6S:T14",
-        "6S:T30",
-        "6S:T32",
-        "6S:T37"
-      ]
-    },
-    {
       "entidad": "6S:E-ER-REP",
       "nombre": "República de Entre Ríos",
       "tipo": "union_provincial_contextual",
@@ -2416,81 +5169,6 @@
       ],
       "eventos": [
         "6S:T24"
-      ]
-    },
-    {
-      "entidad": "6S:E-SL",
-      "nombre": "Provincia de San Luis",
-      "tipo": "provincia_autonoma",
-      "sede": "San Luis",
-      "desde": 1820,
-      "hasta": null,
-      "motivo": "sede_sin_punto",
-      "detalle": "Sede en San Luis: no hay punto registrado.",
-      "fuentes": [
-        "6S:S29",
-        "6S:S30",
-        "6S:S31"
-      ],
-      "eventos": [
-        "6S:T18"
-      ]
-    },
-    {
-      "entidad": "6S:E-LR",
-      "nombre": "Provincia de La Rioja",
-      "tipo": "provincia_autonoma",
-      "sede": "La Rioja",
-      "desde": 1820,
-      "hasta": null,
-      "motivo": "sede_sin_punto",
-      "detalle": "Sede en La Rioja: no hay punto registrado.",
-      "fuentes": [
-        "6S:S34",
-        "6S:S35"
-      ],
-      "eventos": [
-        "6S:T21"
-      ]
-    },
-    {
-      "entidad": "6S:E-CAT",
-      "nombre": "Provincia de Catamarca",
-      "tipo": "provincia_autonoma",
-      "sede": "Catamarca",
-      "desde": 1821,
-      "hasta": null,
-      "motivo": "sede_sin_punto",
-      "detalle": "Sede en Catamarca: no hay punto registrado.",
-      "fuentes": [
-        "6S:S39"
-      ],
-      "eventos": [
-        "6S:T25"
-      ]
-    },
-    {
-      "entidad": "6S:E-CONF",
-      "nombre": "Confederación Argentina",
-      "tipo": "vinculo_interprovincial",
-      "sede": "Sede nacional Paraná en fase 1854–1861; no capital única para toda la etapa",
-      "desde": 1831,
-      "hasta": null,
-      "motivo": "sin_sede",
-      "detalle": "Vínculo interprovincial sin capital única para toda la etapa (Paraná solo en 1854–1861, sin punto registrado).",
-      "fuentes": [
-        "6S:S58",
-        "6S:S56",
-        "6S:S55"
-      ],
-      "eventos": [
-        "5D:constitucion-1853",
-        "5D:pacto-flores-1859",
-        "6D:h25-pacto-federal",
-        "6D:h28-dos-organizaciones",
-        "6S:T30",
-        "6S:T34",
-        "6S:T37"
       ]
     },
     {
@@ -2508,23 +5186,6 @@
       "eventos": [
         "5D:ley-28-1862",
         "6S:T36"
-      ]
-    },
-    {
-      "entidad": "6S:E-ER-FED",
-      "nombre": "Entre Ríos federalizada",
-      "tipo": "estado_institucional_federal",
-      "sede": "Paraná",
-      "desde": 1854,
-      "hasta": 1858,
-      "motivo": "sede_sin_punto",
-      "detalle": "Sede en Paraná: no hay punto registrado.",
-      "fuentes": [
-        "6S:S42"
-      ],
-      "eventos": [
-        "6S:T30",
-        "6S:T32"
       ]
     }
   ],
@@ -2795,14 +5456,25 @@
       "destino": {
         "asentamiento": "la-rioja",
         "rotulo": "La Rioja",
-        "punto": null
+        "punto": {
+          "lon": -66.8558279775847,
+          "lat": -29.412884219358,
+          "clase": "referencia_contemporanea",
+          "procedencia": {
+            "archivo": "georef:INDEC",
+            "id": "georef:46014010"
+          },
+          "nombreRegistro": "La Rioja",
+          "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+        }
       },
       "grado": "C",
       "representacion": "arco_esquematico",
       "itinerario": "desconocido",
       "exacta": false,
-      "dibujable": false,
-      "motivoNoDibujable": "Un extremo no tiene punto registrado: el vínculo se nombra en la leyenda, no se dibuja.",
+      "dibujable": true,
       "conexion": {
         "tipo": "Vínculo institucional y regional en el sistema de ciudades del Tucumán",
         "directa": false,
@@ -3849,12 +6521,256 @@
       ]
     }
   ],
+  "acontecimientosVisuales": [
+    {
+      "evento": "6D:h04-mayo",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "buenos-aires",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h04-mayo › acontecimientos"
+    },
+    {
+      "evento": "6F:bandera-belgrano-rosario-1812",
+      "codigo": "IN",
+      "tipo": "simbolico",
+      "ancla": "rosario",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6F:bandera-belgrano-rosario-1812 › acontecimientos"
+    },
+    {
+      "evento": "6D:h07-exodo",
+      "codigo": "AC",
+      "tipo": "retirada",
+      "ancla": "jujuy",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h07-exodo › acontecimientos"
+    },
+    {
+      "evento": "6D:h08-tucuman",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "tucuman",
+      "esCampoDeBatalla": false,
+      "advertencia": "El centro de Tucumán no es el campo de batalla (E19-VR §4, 1812). Campo de las Carreras = sudoeste de la plaza, fuera de la traza de 1812.",
+      "segun": "1810-1861 › 6D:h08-tucuman › acontecimientos"
+    },
+    {
+      "evento": "6D:h10-san-lorenzo",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "san-lorenzo",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h10-san-lorenzo › acontecimientos"
+    },
+    {
+      "evento": "6D:h11-salta",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "salta",
+      "esCampoDeBatalla": false,
+      "advertencia": "Salta ≠ campo de batalla: el campo está a ~5 km de la ciudad actual.",
+      "segun": "1810-1861 › 6D:h11-salta › acontecimientos"
+    },
+    {
+      "evento": "6D:h12-reveses",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "bolivia",
+      "esCampoDeBatalla": false,
+      "advertencia": "Referencia regional (Bolivia actual), no límites históricos ni campo.",
+      "segun": "1810-1861 › 6D:h12-reveses › acontecimientos"
+    },
+    {
+      "evento": "6D:h16-congreso",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "casa-tucuman",
+      "esCampoDeBatalla": false,
+      "advertencia": "Punto con precisión «escala de sitio».",
+      "segun": "1810-1861 › 6D:h16-congreso › acontecimientos"
+    },
+    {
+      "evento": "6D:h17-independencia",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "casa-tucuman",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h17-independencia › acontecimientos"
+    },
+    {
+      "evento": "6D:h19-andes",
+      "codigo": "AC",
+      "tipo": "campana",
+      "ancla": "mendoza",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h19-andes › acontecimientos"
+    },
+    {
+      "evento": "6D:h20-maipu",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "maipu-chile",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h20-maipu › acontecimientos"
+    },
+    {
+      "evento": "5D:pacto-pilar-1820",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "pilar",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 5D:pacto-pilar-1820 › acontecimientos"
+    },
+    {
+      "evento": "6D:h22-autonomias",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "santiago",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h22-autonomias › acontecimientos"
+    },
+    {
+      "evento": "6D:h25-pacto-federal",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "santa-fe",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h25-pacto-federal › acontecimientos"
+    },
+    {
+      "evento": "5D:acuerdo-san-nicolas-1852",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "san-nicolas",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 5D:acuerdo-san-nicolas-1852 › acontecimientos"
+    },
+    {
+      "evento": "6D:h28-dos-organizaciones",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "buenos-aires",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6D:h28-dos-organizaciones › acontecimientos"
+    },
+    {
+      "evento": "5D:constitucion-1853",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "santa-fe",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 5D:constitucion-1853 › acontecimientos"
+    },
+    {
+      "evento": "6S:T31",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "buenos-aires",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 6S:T31 › acontecimientos"
+    },
+    {
+      "evento": "5D:pacto-flores-1859",
+      "codigo": "IN",
+      "tipo": "institucional",
+      "ancla": "flores",
+      "esCampoDeBatalla": false,
+      "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
+      "segun": "1810-1861 › 5D:pacto-flores-1859 › acontecimientos"
+    },
+    {
+      "evento": "6D:h30-pavon-mitre",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "rueda",
+      "esCampoDeBatalla": false,
+      "advertencia": "Rueda es la localidad actual de referencia; el campo está entre Rueda y Godoy.",
+      "segun": "1810-1861 › 6D:h30-pavon-mitre › acontecimientos"
+    },
+    {
+      "evento": "6E:g0528",
+      "codigo": "BT",
+      "tipo": "batalla",
+      "ancla": "goose-green",
+      "esCampoDeBatalla": false,
+      "advertencia": "Referencia de la localidad; un episodio; el campo de combate no está localizado.",
+      "segun": "E19-VR › event:6E:g0528 › §6.2"
+    }
+  ],
+  "expediciones": [
+    {
+      "id": "solis-1516",
+      "eventos": [
+        "6R:solis-estuario-1516"
+      ],
+      "texto": "Atlántico → estuario del Plata · dirección general, no itinerario",
+      "advertencia": "No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
+      "tipo": "recuadro_o_llamada_fuera_de_la_metrica_del_mapa",
+      "segun": "1516-1600 › solis-1516 › esquemaDireccion"
+    },
+    {
+      "id": "magallanes-1520",
+      "eventos": [
+        "6R:magallanes-san-julian-1520"
+      ],
+      "texto": "procedencia marítima: Atlántico sur → bahía de San Julián",
+      "advertencia": "Escala de fondeo no verificada; sin track.",
+      "tipo": "llamada",
+      "segun": "1516-1600 › magallanes-1520 › esquemaDireccion"
+    },
+    {
+      "id": "caboto-garcia-1526-1530",
+      "eventos": [
+        "6C:sancti-spiritu-1527",
+        "6R:caboto-garcia-1526-1530"
+      ],
+      "texto": "espacios nombrados: Atlántico → Río de Solís → Paraná → Paraguay (general)",
+      "advertencia": "Mandatos distintos; conocer un río no es controlarlo; sin derrotero fluvial.",
+      "tipo": "recuadro",
+      "segun": "1516-1600 › caboto-garcia-1526-1530 › esquemaDireccion"
+    },
+    {
+      "id": "almagro-1535-1536",
+      "eventos": [
+        "6R:almagro-noa-1535-1536"
+      ],
+      "texto": "Perú → sectores del Noroeste → Chile (general)",
+      "advertencia": "Sin pasos ni itinerario; no extrapolar al Tucumán entero.",
+      "tipo": "recuadro",
+      "segun": "1516-1600 › almagro-1535-1536 › esquemaDireccion"
+    },
+    {
+      "id": "rojas-1543-1546",
+      "eventos": [
+        "6R:rojas-entrada-1543-1546"
+      ],
+      "texto": "Cuzco → región del Tucumán (general; retorno narrado)",
+      "advertencia": "Sin métrica ni track; cronología adoptada de Levillier, relatos mediados.",
+      "tipo": "recuadro",
+      "segun": "1516-1600 › rojas-1543-1546 › esquemaDireccion"
+    }
+  ],
   "counts": {
-    "asentamientos": 16,
-    "asentamientosDibujables": 14,
-    "organizaciones": 23,
-    "organizacionesSinUbicar": 24,
+    "asentamientos": 25,
+    "asentamientosDibujables": 23,
+    "organizaciones": 39,
+    "organizacionesSinUbicar": 18,
     "conexiones": 18,
-    "conexionesDibujables": 14
+    "conexionesDibujables": 15
   }
 }

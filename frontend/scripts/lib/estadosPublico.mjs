@@ -145,3 +145,157 @@ export function verificarProyeccion(estadosBytes, tiemposBytes) {
   if (/ret:(ley|decreto)-|"ley-(14037|23775|947)|decreto-905/i.test(txt)) out.push('la proyección conserva el rastro de una norma o hecho retenido');
   return out;
 }
+
+/* ───────────────────────── E19-F5 · Proyección pública de las capas territoriales históricas (E18/E19) ───────────────────────── */
+/**
+ * `territorios/historicos.json` es un documento de REVISIÓN (`publicable:false`, rutas internas del generador, principios de trabajo). La compilación
+ * pública NO lo copia: emite una PROYECCIÓN calculada en dos pasos, ambos puros y deterministas:
+ *
+ *   1. `universoTerritorios`: el contenido APROBABLE del componente `component:territorios-historicos` (lo que el autor revisa y aprueba por hash):
+ *      sin campos de revisión, con los cambios retenidos renombrados igual que en la proyección del catálogo de estados (`C-ret-N`) y sin ningún
+ *      registro que dependa de una unidad sin versión aprobable (retenciones). Falla (fail-closed) si queda un rastro de lo retenido.
+ *   2. `filtrarTerritorios`: dado el conjunto de unidades APROBADAS, conserva solo los registros cuyas dependencias declaradas (acontecimientos,
+ *      puntos de cámara, lugares, escenas y el catálogo de estados) están aprobadas. Un registro con una dependencia sin aprobar se OMITE ENTERO:
+ *      nunca se trunca (truncar el fin de una ubicación la haría persistir — el error de Gaboto/Santa Fe la Vieja en 1776). De las listas de
+ *      referencias (acontecimientos que nombran una organización, escenas de una secuencia) quedan solo los elementos aprobados.
+ *
+ * No inventa ni reescribe fechas, vigencias, puntos ni textos: copia o quita. Lo omitido se cuenta (sin identificadores) en `proyeccionPublica.omitidos`.
+ */
+export const TERRITORIOS_PUBLICOS_VERSION = 1;
+export const TERRITORIOS_ARCHIVO = 'territorios/historicos.json';
+/** Campos del documento de revisión que nunca viajan (marcas de revisión, rutas internas del generador, principios de trabajo, inventario de otros componentes). */
+export const TERRITORIOS_CAMPOS_DE_REVISION = ['status', 'publicable', 'publicationApproved', 'generadoDe', 'principios', 'recursosExistentes', 'counts'];
+const TERRITORIOS_LISTAS = ['asentamientos', 'organizaciones', 'organizacionesSinUbicar', 'conexiones', 'redes', 'secuencias'];
+/** Únicos campos de primer nivel con proyección declarada. Cualquier otro (p. ej. una lista nueva del generador) NO viaja hasta que se declare aquí
+ *  con sus dependencias: no se publica nada cuya dependencia no se pueda filtrar. */
+export const TERRITORIOS_CAMPOS_PROYECTADOS = ['schemaVersion', 'role', 'label', 'warning', 'traspasoAEstados', ...TERRITORIOS_LISTAS];
+const CLAVE_DE_REGISTRO = { asentamientos: (r) => `asentamiento:${r.id}`, organizaciones: (r) => `organizacion:${r.entidad}`, organizacionesSinUbicar: (r) => `sinUbicar:${r.entidad}`, conexiones: (r) => `conexion:${r.id}` };
+
+/** Claves y textos (no números: las coordenadas no se comparan con el patrón de normas) que nombran lo retenido. */
+export function rastroEnTextos(value, pat, path = '$') {
+  if (Array.isArray(value)) { for (const [i, v] of value.entries()) { const r = rastroEnTextos(v, pat, `${path}[${i}]`); if (r) return r; } return null; }
+  if (value && typeof value === 'object') {
+    for (const [k, v] of Object.entries(value)) { if (pat.test(k)) return `${path}.${k}`; const r = rastroEnTextos(v, pat, `${path}.${k}`); if (r) return r; }
+    return null;
+  }
+  return typeof value === 'string' && pat.test(value) ? path : null;
+}
+
+/** Retenciones del catálogo de estados (mismas que su proyección), a partir de los bytes de REVISIÓN; sin catálogo, solo las formas genéricas. */
+export function retencionesDeBytes(estadosBytes, tiemposBytes) {
+  if (!estadosBytes) return { cambios: [], normas: [], eventos: [] };
+  const e = JSON.parse(estadosBytes.toString('utf8'));
+  const t = tiemposBytes ? JSON.parse(tiemposBytes.toString('utf8')) : { entradas: {} };
+  return retenciones(e, t);
+}
+
+/** Paso 1 · contenido aprobable (sin filtrar por aprobaciones). `aprobable(id)`: la unidad existe y tiene versión aprobable (no está denegada).
+ *  Devuelve también, SIN publicarlo, qué registros quedaron fuera y por qué (`sinVersionAprobable`) y qué campos no tienen proyección (`sinProyeccion`). */
+export function universoTerritorios(doc, ret, dependencias, aprobable) {
+  const base = {};
+  for (const k of TERRITORIOS_CAMPOS_PROYECTADOS) if (k in doc) base[k] = clone(doc[k]);
+  const sinProyeccion = Object.keys(doc).filter((k) => !TERRITORIOS_CAMPOS_PROYECTADOS.includes(k) && !TERRITORIOS_CAMPOS_DE_REVISION.includes(k) && k !== 'proyeccionPublica').sort();
+  const idsCambio = new Map(ret.cambios.map((id, i) => [id, `C-ret-${i + 1}`]));
+  for (const o of [...(base.organizaciones ?? []), ...(base.organizacionesSinUbicar ?? [])]) {
+    for (const c of o.catalogo?.cambios ?? []) if (idsCambio.has(c.cambio)) c.cambio = idsCambio.get(c.cambio);
+  }
+  const pat = patronRestringido(ret);
+  const registros = dependencias(base).registros;
+  // Un registro que, aun con los cambios renombrados, nombra lo retenido no tiene versión aprobable (no se «limpia» su texto).
+  for (const [lista, clave] of Object.entries(CLAVE_DE_REGISTRO)) for (const r of base[lista] ?? []) {
+    const rastro = rastroEnTextos(r, pat);
+    if (rastro && registros[clave(r)]) registros[clave(r)].noAprobable.push(`${clave(r)}: nombra una norma o un hecho retenido (${rastro.replace(/^\$/, '')})`);
+  }
+  const { doc: universo, omitidos } = filtrarTerritorios(base, registros, aprobable);
+  const quedan = new Set(Object.entries(CLAVE_DE_REGISTRO).flatMap(([lista, clave]) => (universo[lista] ?? []).map(clave)));
+  const fuera = Object.entries(CLAVE_DE_REGISTRO).flatMap(([lista, clave]) => (base[lista] ?? []).map(clave)).filter((k) => !quedan.has(k)).map((k) => {
+    const d = registros[k];
+    const motivos = d.noAprobable.length ? d.noAprobable
+      : d.todas.some((id) => !aprobable(id)) ? [`depende de unidades sin versión aprobable: ${d.todas.filter((id) => !aprobable(id)).join(', ')}`]
+        : d.requiereAlguna && !d.alguna.some(aprobable) ? ['ningún acontecimiento aprobable la respalda'] : ['un extremo del vínculo no tiene versión aprobable'];
+    return { registro: k, motivos };
+  });
+  const rastro = rastroEnTextos(universo, pat);
+  if (rastro) throw new Error(`Proyección territorial bloqueada: ${rastro} nombra una norma o un hecho retenido`);
+  return { universo, sinVersionAprobable: { cantidades: omitidos, registros: fuera }, sinProyeccion };
+}
+
+/** Paso 2 · filtrado por aprobación. `registros`: dependencias por registro calculadas sobre `universo` (ver `dependenciasTerritoriales`):
+ *  `todas` (deben estar aprobadas todas), `alguna` + `requiereAlguna` (al menos una; la lista se filtra) y `referencias` (listas que se filtran). */
+export function filtrarTerritorios(universo, registros, ok) {
+  const doc = clone(universo);
+  const omitidos = Object.fromEntries(TERRITORIOS_LISTAS.map((k) => [k, 0]));
+  const pasa = (key) => {
+    const d = registros[key];
+    return !!d && !(d.noAprobable ?? []).length && d.todas.every(ok) && (!d.requiereAlguna || d.alguna.some(ok));
+  };
+  const quedan = (lista, key) => (doc[lista] ?? []).filter((r) => (pasa(key(r)) ? true : (omitidos[lista]++, false)));
+  const evento = (k) => ok(`event:${k}`);
+  doc.asentamientos = quedan('asentamientos', (a) => `asentamiento:${a.id}`);
+  doc.organizaciones = quedan('organizaciones', (o) => `organizacion:${o.entidad}`).map((o) => ({ ...o, eventos: o.eventos.filter(evento) }));
+  const orgs = new Set(doc.organizaciones.map((o) => o.entidad));
+  for (const o of doc.organizaciones) if (o.sustituye && !orgs.has(o.sustituye)) delete o.sustituye;
+  doc.organizacionesSinUbicar = quedan('organizacionesSinUbicar', (o) => `sinUbicar:${o.entidad}`).map((o) => ({ ...o, eventos: o.eventos.filter(evento) }));
+  const asent = new Set(doc.asentamientos.map((a) => a.id));
+  const extremo = (x) => !x || (x.asentamiento ? asent.has(x.asentamiento) : x.organizacion ? orgs.has(x.organizacion) : true);
+  doc.conexiones = (doc.conexiones ?? []).filter((c) => (pasa(`conexion:${c.id}`) && extremo(c.origen) && extremo(c.destino) ? true : (omitidos.conexiones++, false)))
+    .map((c) => ({ ...c, eventos: c.eventos.filter(evento) }));
+  // Una red solo existe por sus vínculos: su ventana se recalcula con los que quedan (la misma regla del generador), no se hereda de vínculos omitidos.
+  doc.redes = (doc.redes ?? []).flatMap((r) => {
+    const cs = doc.conexiones.filter((c) => c.red === r.id);
+    if (!cs.length) { omitidos.redes++; return []; }
+    return [{ ...r, ventana: { ...r.ventana, desde: Math.min(...cs.map((c) => c.fecha.desde)), hasta: Math.max(...cs.map((c) => c.fecha.hasta)) } }];
+  });
+  doc.secuencias = (doc.secuencias ?? []).flatMap((s) => {
+    const miembros = (s.miembros ?? []).filter((m) => pasa(`secuencia:${s.id}:${m.lugar}`)).map((m) => ({ ...m, escenas: (m.escenas ?? []).filter((e) => ok(`scene:${e}`)) }));
+    if (!miembros.length) { omitidos.secuencias++; return []; }
+    return [{ ...s, miembros, escenas: miembros.flatMap((m) => m.escenas) }];
+  });
+  const seqs = new Set(doc.secuencias.map((s) => s.id));
+  for (const a of doc.asentamientos) if (a.secuencia && !seqs.has(a.secuencia)) delete a.secuencia;
+  return { doc, omitidos };
+}
+
+const stableT = (o) => JSON.stringify(o, null, 2) + '\n';
+/** Documento público final (o `null` si no queda ningún registro: entonces no viaja ningún archivo ni declaración). */
+export function documentoPublicoTerritorios(universo, registros, ok) {
+  const { doc, omitidos } = filtrarTerritorios(universo, registros, ok);
+  if (!doc.asentamientos.length && !doc.organizaciones.length && !doc.organizacionesSinUbicar.length && !doc.conexiones.length) return null;
+  doc.counts = {
+    asentamientos: doc.asentamientos.length, asentamientosDibujables: doc.asentamientos.filter((a) => a.ubicaciones.some((u) => u.punto)).length,
+    organizaciones: doc.organizaciones.length, organizacionesSinUbicar: doc.organizacionesSinUbicar.length,
+    conexiones: doc.conexiones.length, conexionesDibujables: doc.conexiones.filter((c) => c.dibujable).length,
+  };
+  doc.proyeccionPublica = {
+    version: TERRITORIOS_PUBLICOS_VERSION,
+    nota: 'Proyección pública de las capas territoriales históricas: solo los registros cuyas dependencias (acontecimientos, puntos, lugares, escenas y catálogo de estados) aprobó el autor. Lo demás no forma parte de esta edición; no se trunca ni se deduce nada.',
+    omitidos,
+  };
+  return Buffer.from(stableT(doc));
+}
+
+/**
+ * Comprobación independiente sobre los bytes que de verdad viajan: proyección declarada, sin campos de revisión ni rastro de lo retenido, y TODA
+ * referencia (de cualquier registro, incluidas las listas de acontecimientos y escenas) a una unidad aprobada. `dependencias(doc)` se recalcula sobre
+ * el documento publicado: no se confía en el filtrado que lo produjo.
+ */
+export function verificarTerritorios(bytes, { aprobada, dependencias, ret }) {
+  const out = [];
+  let d;
+  try { d = JSON.parse(bytes.toString('utf8')); } catch { return ['territorios: JSON inválido']; }
+  if (d.proyeccionPublica?.version !== TERRITORIOS_PUBLICOS_VERSION) out.push(`${TERRITORIOS_ARCHIVO} no es una proyección pública`);
+  for (const k of TERRITORIOS_CAMPOS_DE_REVISION.filter((x) => x !== 'counts')) if (k in d) out.push(`la proyección territorial conserva «${k}»`);
+  for (const k of Object.keys(d)) if (![...TERRITORIOS_CAMPOS_PROYECTADOS, 'counts', 'proyeccionPublica'].includes(k)) out.push(`la proyección territorial lleva un campo sin proyección declarada «${k}»`);
+  const rastro = rastroEnTextos(d, patronRestringido(ret));
+  if (rastro) out.push(`la proyección territorial conserva el rastro de una norma o hecho retenido (${rastro})`);
+  let dep;
+  try { dep = dependencias(d); } catch (error) { return [...out, `territorios: estructura inválida (${error.message ?? error})`]; }
+  for (const p of dep.problems) out.push(`territorios: ${p}`);
+  for (const [key, r] of Object.entries(dep.registros)) {
+    const falta = [...r.todas, ...r.alguna, ...(r.referencias ?? [])].filter((id) => !aprobada(id));
+    if (falta.length) out.push(`territorios: ${key} viaja con dependencias no aprobadas (${[...new Set(falta)].join(', ')})`);
+    if (r.requiereAlguna && !r.alguna.length) out.push(`territorios: ${key} viaja sin ningún acontecimiento aprobado que lo respalde`);
+    if ((r.noAprobable ?? []).length) out.push(`territorios: ${key} viaja con una procedencia que no es una unidad aprobable (${r.noAprobable[0]})`);
+  }
+  return out;
+}

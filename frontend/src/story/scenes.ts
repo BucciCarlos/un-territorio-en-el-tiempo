@@ -287,12 +287,33 @@ function geoFor(id: string, geo: NarrativeGeoPackage | undefined): { info: Scene
  */
 const SET_FRAME_CHAPTER = 'cap-2';
 
+/** E19: ¿el asiento que marca este acontecimiento terminó antes del año `inicio`? Solo con datos estructurados del propio registro: un
+ *  establecimiento efímero (`history.kind` «settlement» o «foundation-and-abandonment») o una fundación cuyo asiento se trasladó (relación con
+ *  `originContinues: false`) antes de ese año. Sin año de escena no se descarta nada. */
+function asientoTerminadoAntesDe(e: Scene['events'][number], inicio: number): boolean {
+  if (!Number.isFinite(inicio)) return false;
+  const h = e.record.history;
+  if (!h) return false;
+  const anioInicio = Number(/\d{4}/.exec(String(h.start ?? ''))?.[0] ?? NaN);
+  if ((h.kind === 'settlement' || h.kind === 'foundation-and-abandonment') && anioInicio < inicio) return true;
+  // Solo una fundación cuyo PROPIO asiento se trasladó después (el acontecimiento marca el sitio de origen, p. ej. Santa Fe la Vieja). Una
+  // refundación que marca el sitio de destino (Santiago del Estero 1553) no se descarta.
+  if (h.kind !== 'foundation-and-relocation') return false;
+  return (h.relations ?? []).some((r) => r.originContinues === false && /traslad/i.test(String(r.type)) && Math.max(...[...String(r.date ?? '').matchAll(/\d{4}/g)].map((m) => Number(m[0])), -Infinity) < inicio);
+}
+
 function withSettlementFrames(scenes: Scene[]): Scene[] {
   return scenes.map((sc) => {
     if (sc.chapterId !== SET_FRAME_CHAPTER || sc.excluded) return sc;
     if (sc.events.some(e => e.record.history?.entities.length || e.record.history?.continuity) || (sc.frame.kind === 'point' && sc.frame.sub === 'contexto regional')) return sc;
-    const cities = settlementsFor(scenes, sc.index);
-    if (cities.length < 3) return sc;
+    // E19: el conjunto no incluye asientos que ya no están vigentes al comienzo de la escena (p. ej. Sancti Spíritu, abandonado en 1529, o un asiento
+    // de origen trasladado). Solo se descartan; no se agrega ni se mueve ningún punto.
+    const inicio = Number(/\d{4}/.exec(sc.dateLine)?.[0] ?? NaN);
+    const terminados = new Set(scenes.filter((x) => x.index < sc.index).flatMap((x) => x.events).filter((e) => asientoTerminadoAntesDe(e, inicio)).flatMap((e) => (e.frame?.kind === 'point' ? [e.frame.pointId] : [])));
+    const todas = settlementsFor(scenes, sc.index);
+    const cities = todas.filter((c) => c.kind === 'scene' || !terminados.has(c.pointId));
+    // Si la escena ya tenía vista de conjunto, se conserva con las ciudades vigentes (al menos dos); no se cae al destino 6I por haber quitado un asiento terminado.
+    if (cities.length < 3 && !(todas.length >= 3 && cities.length >= 2)) return sc;
     const lons = cities.map((c) => c.lon);
     const lats = cities.map((c) => c.lat);
     const half = Math.max(Math.max(...lons) - Math.min(...lons), Math.max(...lats) - Math.min(...lats)) / 2;

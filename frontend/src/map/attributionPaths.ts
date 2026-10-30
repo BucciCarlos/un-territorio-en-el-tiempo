@@ -44,9 +44,17 @@ export function arcStyle(a: AdminCategory, b: AdminCategory): ArcStyle {
   return 'firme';
 }
 
-/** Trazados generalizados de una atribución: rellenos por grupo y líneas compartidas por estilo. El contorno exterior NO se traza: es el contorno actual. */
-export function buildAttributionPaths(doc: AttributionDoc, project: Project): { groups: GroupShape[]; arcs: Record<ArcStyle, string> } {
-  const groups: GroupShape[] = doc.features.map((f) => {
+/** E19 · líneas compartidas compatibles con los rellenos dibujados: una línea se traza solo si sus DOS lados se dibujan (contrato parcial-v1). */
+export function arcosDibujables<T extends { a: string; b: string }>(arcos: readonly T[], grupos: ReadonlySet<string> | null): T[] {
+  return grupos ? arcos.filter((x) => grupos.has(x.a) && grupos.has(x.b)) : [...arcos];
+}
+
+/**
+ * Trazados generalizados de una atribución: rellenos por grupo y líneas compartidas por estilo. El contorno exterior NO se traza: es el contorno actual.
+ * E19: con `grupos` (contrato parcial) solo se dibujan esos rellenos y las líneas entre dos grupos dibujados; sin él (marco completo), todo el archivo.
+ */
+export function buildAttributionPaths(doc: AttributionDoc, project: Project, grupos: ReadonlySet<string> | null = null): { groups: GroupShape[]; arcs: Record<ArcStyle, string> } {
+  const groups: GroupShape[] = doc.features.filter((f) => !grupos || grupos.has(f.properties.id)).map((f) => {
     const parts: Array<{ rings: Pt[][]; area: number; span: number; w: number; h: number }> = [];
     for (const poly of f.geometry.coordinates) {
       const rings = poly.map((r) => projectAll(r, project));
@@ -64,7 +72,7 @@ export function buildAttributionPaths(doc: AttributionDoc, project: Project): { 
   });
   const cat = new Map(doc.features.map((f) => [f.properties.id, f.properties.categoria]));
   const parts: Record<ArcStyle, string[]> = { firme: [], territorial: [], abierta: [] };
-  for (const a of doc.arcos) {
+  for (const a of arcosDibujables(doc.arcos, grupos)) {
     const pts = projectAll(a.p, project);
     if (!pts || pts.length < 2) continue;
     parts[arcStyle(cat.get(a.a)!, cat.get(a.b)!)].push(fmt(simplifyScreen(pts)));
