@@ -30,6 +30,7 @@ import {
 import { focusTransform, resolveFocus, type FrameSpec } from './frames';
 import type { AreasView, Settlement } from './layers';
 import { ProvisionalCard } from './IndigenousInfo';
+import type { AntesRegion } from './Antes';
 import { BLOB_STOPS, renderAreasImage } from './areasRaster';
 import { HistoricalLayers } from '../map/HistoricalLayers';
 import { layoutHistorical } from '../map/historicalLayout';
@@ -47,6 +48,7 @@ export interface ProvinceReference {
 export type CameraState = 'idle' | 'flying' | 'framed' | 'free';
 
 export interface StoryMapProps {
+  antes?: { regiones: AntesRegion[]; selected: string | null; onSelect: (id: string) => void };
   territory?: TerritorialDrawing[];
   census?: CensusMapView;
   freeExploration?: boolean;
@@ -827,6 +829,14 @@ export function StoryMap(props: StoryMapProps) {
           )}
 
           {histLayout && <HistoricalLayers layout={histLayout} part="rotulos" />}
+          {props.antes?.regiones.map((r) => {
+            const p = at(r.coordenadas);
+            if (!p) return null;
+            const select = () => props.antes?.onSelect(r.id);
+            return <g key={r.id} className="sx-antes-mark" transform={`translate(${p[0]} ${p[1]})`} role="button" tabIndex={0} aria-label={`${r.nombre}: referencia regional orientativa`} aria-pressed={props.antes?.selected === r.id} data-testid={`antes-mapa-${r.id}`} onClick={select} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); select(); } }}>
+              <circle r={7} /><text x={12} y={4}>{r.nombre}</text>
+            </g>;
+          })}
 
           {placeShown?.river && riverHL && (
             <text className="sx-place-river__label" x={placeShown.river.x} y={placeShown.river.y} textAnchor={placeShown.river.anchor} aria-hidden="true" data-testid="place-river-label">{riverHL.label}</text>

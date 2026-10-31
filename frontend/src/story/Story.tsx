@@ -24,6 +24,7 @@ import { Drawer, drawerTabs, type DrawerTab } from './Drawer';
 import { areasView, settlementsFor } from './layers';
 import { ChampionStars, ChampionsPanel } from './Champions';
 import { IndigenousDock, evidenceCardsFor } from './IndigenousInfo';
+import { AntesPanel, useAntes } from './Antes';
 import { SitesDock } from './IndigenousSites';
 import { frameForSites, indigenousPlaces, sitePoint, sitesForConsulta } from '../domain/indigenous';
 import type { SiteMarker } from './sitesLayout';
@@ -233,7 +234,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // no se enciende a mano ni se reactiva sobre escenas posteriores.
   const areasPkg = __BUILD_MODE__ === 'public' ? undefined : data.narrativeAreas;
   const areas = useMemo(() => areasView(scene, areasPkg), [scene, areasPkg]);
-  const areasOn = areas.available && areas.defaultOn;
+  // En ANTES se usan las referencias documentadas; las manchas de diseño no representan pueblos.
+  const areasOn = areas.available && areas.defaultOn && scene?.chapterId !== 'cap-1';
   // Fichas de evidencia indígena documentada: solo en la vista de revisión y sin ubicación en el mapa (no se promueven a publicables).
   const evidenceCards = useMemo(() => (__BUILD_MODE__ !== 'public' && review && !censusEntry ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : []), [review, censusEntry, scene, data.narrativeEvents, data.resources]);
   const settlements = useMemo(() => censusEntry ? [] : settlementsFor(scenes, index), [scenes, index, censusEntry]);
@@ -258,6 +260,10 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // E19: el período propio de la evidencia decide la admisibilidad, también en consultas censales/directas.
   // «Antes» conserva su índice de exploración BP; salir de ese contexto retira la exploración, no la evidencia CE vigente.
   const inAntes = !censusEntry && scene?.chapterId === 'cap-1' && !consulta.fecha;
+  const antesFile = data.manifest.files.antes ?? (review ? 'antes/regiones.json' : null);
+  const antesRegiones = useAntes(inAntes, dataBase, antesFile, fetchImpl);
+  const [antesSelected, setAntesSelected] = useState<string | null>(null);
+  useEffect(() => { if (!inAntes) setAntesSelected(null); }, [inAntes]);
   const [indLayerSel, setIndLayer] = useState(false);
   const [indExploreSel, setIndExplore] = useState(false);
   const [indBadgesSel, setIndBadges] = useState(false);
@@ -451,7 +457,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       review={reviewUI}
     />
   ) : undefined;
-  const frame: FrameSpec = champMode ? { kind: 'overview' } : indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
+  const antesRegion = inAntes ? antesRegiones.find(r => r.id === antesSelected) : undefined;
+  const antesFrame: FrameSpec | null = antesRegion ? { kind: 'point', pointId: antesRegion.ancla, center: antesRegion.coordenadas, radiusDeg: 6, ring: false, placeLabel: antesRegion.nombre, sub: 'referencia regional orientativa', basis: antesRegion.referencia, clase: 'referencia_contextual' } : null;
+  const frame: FrameSpec = champMode ? { kind: 'overview' } : antesFrame ?? indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
   const processFraming = !!visualFrame && !indFocus && !champMode;
   const sceneKey = champMode ? 'campeones' : censusEntry ? censusEntry.id : epilogue ? 'epilogo' : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : visualFrame ? `${scene.id}:proceso:${visualFrame.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
@@ -677,7 +685,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           onToggleProvinces={() => dispatch({ type: 'current-reference', enabled: !showProvinces })}
           refTone={mapTone}
           areas={areas}
-          areasOn={areasOn && !champMode}
+          areasOn={areasOn && !champMode && !inAntes}
           controlsExtra={wide ? championsSwitch : undefined}
           overviewRequest={overviewReq}
           reviewControls={__BUILD_MODE__ !== 'public' && reviewUI && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
@@ -689,7 +697,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           geoBase={geoBase}
           placeLayer={champMode ? undefined : placeLayer}
           sites={hasIndigenous && indAvailable && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
+          antes={inAntes && !champMode ? { regiones: antesRegiones, selected: antesSelected, onSelect: setAntesSelected } : undefined}
         />
+        {inAntes && !champMode && <AntesPanel regiones={antesRegiones} selected={antesSelected} onSelect={setAntesSelected} />}
         {esquema && !cover && !diagram && !processes.some((p) => p.maritimeDirection || p.landDirection || p.basis.startsWith('referencia-regional:')) && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10, maxHeight: wide ? undefined : `max(36px, calc(100dvh - ${insets.top + insets.bottom + 20}px))` }} />}
         {diagram && !cover && wide && <EarlyProcessDiagram diagram={diagram} style={{ left: insets.left + 12, top: 86, maxWidth: `calc(100% - ${insets.left + insets.right + 24}px)` }} />}
         <div className="sx-vignette" aria-hidden="true" />
@@ -760,7 +770,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
 
         {/* La capa de lugares indígenas (7B-2) es la misma en revisión y en la compilación pública (solo con lugares aprobados). El prototipo de manchas y la evidencia
             documentada siguen tras la guarda de compilación: el código público no los contiene. */}
-        {__BUILD_MODE__ !== 'public' && !LOCAL_PRESENTATION && <IndigenousDock provisional={areasOn && !champMode} cards={champMode ? [] : evidenceCards} sites={champMode ? undefined : sitesDock} />}
+        {__BUILD_MODE__ !== 'public' && !LOCAL_PRESENTATION && <IndigenousDock provisional={areasOn && !champMode && !inAntes} cards={champMode ? [] : evidenceCards} sites={champMode ? undefined : sitesDock} />}
         {(__BUILD_MODE__ === 'public' || LOCAL_PRESENTATION) && sitesDock && (
           <aside className="sx-dock sx-dock--sites" data-testid="indigenous-dock" aria-label="Lugares indígenas documentados">{sitesDock}</aside>
         )}

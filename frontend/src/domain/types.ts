@@ -366,6 +366,8 @@ export interface AtlasManifest {
     geoBase?: string;
     /** Catálogo de localizaciones históricas (7A; todavía sin datos): hipótesis con fuentes, licencias e incertidumbre. Solo vista local de revisión. */
     places?: string;
+    /** Fichas regionales de ANTES: solo declarado públicamente con aprobación propia. */
+    antes?: string;
     /** Epílogo editorial (E8-E/E8-I). En la edición pública solo se declara si el autor aprobó su texto exacto. */
     epilogue?: string;
     /** Catálogo de fichas de símbolos históricos (E8-S/E8-I). En la edición pública solo trae el subconjunto aprobado, con sus imágenes. */

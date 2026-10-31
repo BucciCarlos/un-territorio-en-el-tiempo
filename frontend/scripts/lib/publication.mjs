@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { componentDependencies, dependenciasTerritoriales } from './publicationDependencies.mjs';
+import { proyectarAntes } from './antes.mjs';
 import {
   TERRITORIOS_ARCHIVO, documentoPublicoTerritorios, proyectarBytes, retencionesDeBytes, universoTerritorios, verificarProyeccion, verificarTerritorios,
 } from './estadosPublico.mjs';
@@ -75,6 +76,13 @@ export const NEVER_PUBLIC_FILES = [
 
 /** Componentes de datos que se aprueban enteros (con los archivos que los forman). */
 const COMPONENTS = {
+  'component:antes-regiones': {
+    title: 'ANTES: fichas regionales y referencias orientativas',
+    required: false,
+    requiredScopes: ['editorial', 'historico', 'geografico', 'derechos', 'publicacion'],
+    match: (rel) => rel === 'antes/regiones.json',
+    rights: 'Síntesis propias con referencias bibliográficas; no incorpora artículos, fotografías ni mapas de terceros. Referencias geográficas de puntos de cámara Georef CC BY 4.0. No hay consulta comunitaria realizada ni se trazan límites de pueblos.',
+  },
   'component:censos': {
     title: 'Paquete de cortes censales 1869–2010 (periodos, capas, fuentes, metadatos y 10 GeoJSON)',
     required: true,
@@ -419,7 +427,17 @@ export function buildInventory(review) {
   /* ── Componentes cartográficos (todo o nada, por hash de sus archivos) ── */
   for (const [id, c] of Object.entries(COMPONENTS)) {
     const files = review.files.filter((r) => c.match(r)).map((r) => ({ path: r, sha256: sha256(review.bytes.get(r)) }));
-    const u = unit(id, 'component', c.title, { files, rights: c.rights }, { required: c.required, componentFiles: files.map((f) => f.path) });
+    const u = unit(id, 'component', c.title, { files, rights: c.rights }, { required: c.required, ...(c.requiredScopes ? { requiredScopes: c.requiredScopes } : {}), componentFiles: files.map((f) => f.path) });
+    if (id === 'component:antes-regiones') {
+      try {
+        const base = JSON.parse(readFileSync(join(review.dataDir, '../../content/antes.base.json'), 'utf8'));
+        const proyectado = proyectarAntes(base, review.camera);
+        if (files.length !== 1 || JSON.stringify(review.json('antes/regiones.json')) !== JSON.stringify(proyectado)) u.problems.push('ANTES: la proyección no coincide con las fichas admisibles y puntos de cámara');
+        if (!proyectado.regiones.length) u.problems.push('ANTES: no hay fichas regionales admisibles');
+        u.deps.push('scene:s01', ...proyectado.regiones.map((r) => `point:${r.ancla}`));
+        u.acks.push('antes:referencias-no-son-territorios', 'antes:sin-consulta-comunitaria');
+      } catch (error) { u.problems.push(`ANTES: proyección no verificable: ${error.message}`); }
+    }
     u.warnings.push(`Derechos: ${c.rights}`);
     add(u);
   }
@@ -878,6 +896,7 @@ export function compose(review, inventory, evaluation, ledger, opts = {}) {
     ...(files.has('estados/estados.json') && files.has('estados/tiempos.json') ? { estados: { catalogo: 'estados/estados.json', tiempos: 'estados/tiempos.json' } } : {}),
     ...(files.has('geo/base/base-fisica-sudamerica.json') ? { geoBase: 'geo/base/base-fisica-sudamerica.json' } : {}),
     ...(files.has('localizaciones/catalogo.json') ? { places: 'localizaciones/catalogo.json' } : {}),
+    ...(files.has('antes/regiones.json') ? { antes: 'antes/regiones.json' } : {}),
     // E8-I: el visor solo recibe el epílogo y las fichas de símbolos si el autor los aprobó; sin archivo no hay declaración.
     ...(files.has('epilogo/epilogo.json') ? { epilogue: 'epilogo/epilogo.json' } : {}),
     ...(files.has('simbolos/catalogo.json') ? { symbols: 'simbolos/catalogo.json' } : {}),
@@ -985,6 +1004,12 @@ export function scanLeaks(files, inventory, evaluation, review) {
       out.push(...componentDependencies(review, u, inventory.units, REVIEW_MARKERS).problems.map((p) => `${u.id}: ${p}`));
       for (const dep of u.deps) if (!evaluation.approved.has(dep)) out.push(`${u.id}: dependencia no aprobada ${dep}`);
     }
+  }
+  if (files.has('manifest.json')) {
+    let declared;
+    try { declared = JSON.parse(files.get('manifest.json').toString('utf8')).files?.antes; } catch { declared = undefined; }
+    if (declared !== undefined && (declared !== 'antes/regiones.json' || !files.has('antes/regiones.json'))) out.push('manifest.json: declara ANTES sin el componente correspondiente');
+    if (declared === undefined && files.has('antes/regiones.json')) out.push('manifest.json: el componente ANTES no está declarado');
   }
   if (files.has('estados/estados.json') || files.has('estados/tiempos.json')) {
     if (!files.has('estados/estados.json') || !files.has('estados/tiempos.json')) out.push('estados: el catálogo y las fechas de estado viajan juntos o no viajan');
