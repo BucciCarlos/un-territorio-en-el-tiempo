@@ -62,9 +62,10 @@ for (const f of files) {
 }
 for (const y of YEARS) if (!files.includes(`data/geo/censos/${y}.geojson`)) bad(`falta el corte ${y}`);
 
+const layerInputs = new Set(files.includes('data/layers.json') ? JSON.parse(readFileSync(join(DIST, 'data/layers.json'), 'utf8')).flatMap((l) => [...(l.sourceIds ?? []), ...(l.candidateSourceIds ?? [])]) : []);
 // Marcadores de material restringido en los DATOS (SYNC.json enumera lo excluido y se omite).
 for (const f of files.filter((x) => /^data\/.*\.(json|geojson)$/.test(x) && x !== 'data/census/SYNC.json' && x !== 'data/editorial/sources.json')) {
-  const txt = reviewMarkerText(f.slice(5), readFileSync(join(DIST, f), 'utf8'));
+  const txt = reviewMarkerText(f.slice(5), readFileSync(join(DIST, f), 'utf8'), layerInputs);
   if (hasRestricted(txt, OTHER_TERMS.distContenido)) bad(`marcador de material restringido en ${f}`);
 }
 // Fuentes bibliográficas editoriales: se citan, no se reproducen. Una licencia NC declarada exige la condición «solo se cita».

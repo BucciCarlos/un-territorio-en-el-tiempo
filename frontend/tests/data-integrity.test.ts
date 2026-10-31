@@ -218,8 +218,9 @@ describe('ausencia de datos ficticios y de material restringido', () => {
 
   it('no incorpora material restringido; distingue los términos NC de las obras solo citadas', () => {
     // SYNC.json enumera lo EXCLUIDO (trazabilidad); no es material incorporado.
+    const layerInputs = new Set(data.layers.flatMap((l) => [...l.sourceIds, ...(l.candidateSourceIds ?? [])]));
     for (const f of walk(DATA_DIR).filter((x) => /\.(json|geojson)$/i.test(x) && !x.endsWith('census/SYNC.json') && !x.endsWith('editorial/sources.json'))) {
-      const txt = reviewMarkerText(relative(DATA_DIR, f), readFileSync(f, 'utf8'));
+      const txt = reviewMarkerText(relative(DATA_DIR, f), readFileSync(f, 'utf8'), layerInputs);
       // E17-B: «ANIDA» como término propio (no «Humanidades», «anidado»…); el resto de términos sin cambios.
       expect(restrictedHits(txt, OTHER_TERMS.datos), f).toEqual([]);
     }
@@ -243,6 +244,31 @@ describe('ausencia de datos ficticios y de material restringido', () => {
       { fuentes: { cita: { ...base.fuentes.cita, licencia: base.fuentes.cita.licencia + '; IPUMS' } } },
     ]) expect(reviewMarkerText('narrative/eventos.json', JSON.stringify(payload))).toMatch(/by-nc|nc-nd|ipums/i);
     expect(reviewMarkerText('otro.json', JSON.stringify(base))).toMatch(/by-nc/i);
+  });
+
+  it('sources.json: solo la obra bibliográfica citada y no incorporada neutraliza su licencia NC; todo lo demás sigue detectado', () => {
+    const cited = { id: 'obra-citada', kind: 'bibliographic', title: 'Obra', url: 'https://example.org/obra', license: { name: 'CC BY-NC-SA 4.0', status: 'verified', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/', conditions: ['Solo se cita; no se incorpora el PDF.'] } };
+    const hits = (sources: unknown[], ...rest: [Set<string>?]) => restrictedHits(reviewMarkerText('sources.json', JSON.stringify(sources), rest.length ? rest[0] : new Set()), OTHER_TERMS.datos);
+    expect(hits([cited])).toEqual([]);
+    // Los registros reales Trujillo y Marschoff se aceptan por sus condiciones, no por nombre.
+    const real = readJSON('sources.json') as Array<{ id: string }>;
+    for (const id of ['trujillo-habsburgo-2017', 'marschoff-sociedad-virreinal-2014']) expect(real.some((s) => s.id === id), id).toBe(true);
+    expect(restrictedHits(reviewMarkerText('sources.json', JSON.stringify(real), new Set(data.layers.flatMap((l) => [...l.sourceIds, ...(l.candidateSourceIds ?? [])]))), OTHER_TERMS.datos)).toEqual([]);
+    // Sin conjunto de insumos no hay excepción.
+    expect(hits([cited], undefined)).not.toEqual([]);
+    // Insumo de una capa (fuente o candidata), tipo distinto, URL no https, condiciones ausentes o texto ajeno: siguen bloqueados.
+    expect(hits([cited], new Set(['obra-citada']))).not.toEqual([]);
+    expect(hits([{ ...cited, kind: 'cartographic' }])).not.toEqual([]);
+    expect(hits([{ ...cited, kind: 'institutional' }])).not.toEqual([]);
+    expect(hits([{ ...cited, url: 'http://example.org/obra' }])).not.toEqual([]);
+    expect(hits([{ ...cited, license: { ...cited.license, conditions: ['Se redistribuye el mapa.'] } }])).not.toEqual([]);
+    expect(hits([{ ...cited, license: { ...cited.license, conditions: ['Solo se cita; no se incorpora el PDF.', 'Incluye CC BY-NC-ND'] } }])).not.toEqual([]);
+    expect(hits([{ ...cited, note: 'CC BY-NC-ND' }])).not.toEqual([]);
+    expect(hits([{ ...cited, title: 'Mapa NC-ND' }])).not.toEqual([]);
+    expect(hits([{ ...cited, license: { ...cited.license, status: 'restricted' } }])).not.toEqual([]);
+    expect(hits([{ ...cited, id: 'anida-capa' }])).toEqual(['anida']);
+    expect(hits([cited, { ...cited, id: 'otra', kind: 'cartographic' }])).not.toEqual([]);
+    expect(reviewMarkerText('layers.json', JSON.stringify([cited]), new Set())).toMatch(/by-nc/i);
   });
 
   it('las fuentes en evaluación no figuran como incorporadas', () => {
