@@ -38,8 +38,11 @@ export function componentDependencies(review, unit, units, markers) {
   const layers = unit.id === 'component:censos' ? index('layers.json') : new Map();
   const periods = unit.id === 'component:censos' ? index('periods.json') : new Map();
   const dataSources = new Set([...layers.values()].flatMap((l) => l.sourceIds ?? []));
-  const license = (v, where, derivedData = true) => {
-    if (!v || v.status !== 'verified' || !String(v.name ?? '').trim()) problem(where, 'licencia pendiente o incompleta');
+  const license = (v, where, derivedData = true, ref = null) => {
+    // «none_declared»: solo una fuente de sources.json que ninguna capa usa como insumo, con https y condiciones de «solo se cita» y «no se incorpora».
+    const reference = v?.status === 'none_declared' && !!ref && ![...layers.values()].some((l) => (l.sourceIds ?? []).includes(ref.id) || (l.candidateSourceIds ?? []).includes(ref.id)) && /^https:\/\//.test(ref.url ?? '')
+      && /solo se cita/i.test((v.conditions ?? []).join(' ')) && /no se incorpora/i.test((v.conditions ?? []).join(' '));
+    if (!v || (v.status !== 'verified' && !reference) || !String(v.name ?? '').trim()) problem(where, 'licencia pendiente o incompleta');
     if (derivedData && /\bNC\b|\bND\b|non.?commercial|non.?derivatives|no.?comercial|sin.?derivadas/i.test(`${v?.name ?? ''} ${v?.url ?? ''}`)) problem(where, 'licencia incompatible con redistribución de datos derivados');
   };
   const visit = (v, where) => {
@@ -52,7 +55,7 @@ export function componentDependencies(review, unit, units, markers) {
     // La licencia de una obra meramente citada no es permiso para redistribuir esa obra.
     // NC/ND bloquea datos derivados, sin declarar ilícita una referencia bibliográfica.
     const citationOnly = where.startsWith('sources.json[') && ['bibliographic', 'official_document'].includes(v.kind) && !dataSources.has(v.id);
-    if ('license' in v) license(v.license, `${where}.license`, !citationOnly);
+    if ('license' in v) license(v.license, `${where}.license`, !citationOnly, where.startsWith('sources.json[') ? v : null);
     for (const [key, catalog] of [['sourceIds', sources], ['layerIds', layers], ['periodIds', periods]]) {
       if (!(key in v)) continue;
       if (!Array.isArray(v[key])) problem(where, `${key} debe ser una lista`);

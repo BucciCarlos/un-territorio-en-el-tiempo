@@ -103,6 +103,15 @@ export function validateAtlasData(data: AtlasData, opts: ValidateOptions = {}): 
     if (hasRestrictedMarker(s.id, s.title, s.url, s.license?.name) || s.license?.status === 'restricted') {
       err('restricted-source', where, 'Fuente de licencia restringida: no puede usarse en el frontend publicable.');
     }
+    if (s.license?.status === 'none_declared') {
+      // Sin licencia declarada: solo referencia externa citada y enlazada, nunca insumo de una capa ni material redistribuido.
+      const conditions = (s.license.conditions ?? []).join(' ');
+      const usedByLayer = data.layers.some((l) => l.sourceIds.includes(s.id) || (l.candidateSourceIds ?? []).includes(s.id));
+      if (usedByLayer) err('none-declared-used-as-input', where, 'Fuente sin licencia declarada usada por una capa: solo puede citarse.');
+      if (!/^https:\/\//.test(s.url ?? '') || !/solo se cita/i.test(conditions) || !/no se incorpora/i.test(conditions)) {
+        err('none-declared-not-reference', where, 'Una fuente sin licencia declarada exige URL https y las condiciones «solo se cita» y «no se incorpora».');
+      }
+    }
     if (s.license?.status === 'verified' && !s.license.url && !s.url) {
       warn('license-no-url', where, 'Licencia verificada sin URL de respaldo.');
     }
@@ -144,6 +153,7 @@ export function validateAtlasData(data: AtlasData, opts: ValidateOptions = {}): 
 
   const checkLicense = (where: string, l: LicenseInfo) => {
     if (!l || !l.name.trim()) err('no-license', where, 'Sin licencia declarada.');
+    if (l?.status === 'none_declared') err('none-declared-on-record', where, '«none_declared» solo describe una fuente externa citada; un registro, capa o recurso publicable exige licencia verificada.');
   };
 
   const checkUncertainty = (where: string, u: Uncertainty) => {

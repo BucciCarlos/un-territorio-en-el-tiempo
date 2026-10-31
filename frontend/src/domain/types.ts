@@ -67,6 +67,7 @@ export type EvidenceLevel =
 export type LicenseStatus =
   | 'verified' // texto de la licencia leído en la fuente oficial
   | 'pending' // sin confirmar: no se publican datos con este estado
+  | 'none_declared' // la fuente externa no declara licencia reutilizable: solo admite referencia citada y enlazada; no es 'verified' ni acredita permiso
   | 'restricted'; // restringida (NC, ND u otra): prohibida en el frontend publicable
 
 export interface LicenseInfo {

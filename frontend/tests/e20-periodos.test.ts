@@ -124,8 +124,8 @@ describe('E20 · virreinato e independencia con fuentes del sistema actual', () 
     expect(data.layers.some((l) => l.sourceIds.some((id) => ['levaggi-alcaldia-hermandad-2009', 'marschoff-sociedad-virreinal-2014'].includes(id)))).toBe(false);
   });
   it('1810 y 1816 se registran como documentos primarios solo citados, sin inventar licencia', () => {
-    expect(src('bcn-actas-capitulares-1810')).toMatchObject({ evidence: 'primary_document', license: { status: 'verified' } });
-    expect(src('bcn-actas-capitulares-1810').license.name).toMatch(/Sin licencia de reutilización declarada/);
+    expect(src('bcn-actas-capitulares-1810')).toMatchObject({ evidence: 'primary_document', license: { status: 'none_declared' } });
+    expect(src('bcn-actas-capitulares-1810').license.name).toMatch(/Sin licencia declarada/);
     expect(src('agn-traducciones-independencia-1816').evidence).toBe('primary_document');
     expect(src('agn-traducciones-independencia-1816').note).toMatch(/no equivale a haber leído/);
   });
@@ -136,5 +136,80 @@ describe('E20 · virreinato e independencia con fuentes del sistema actual', () 
       expect(p.sourceIds.map(src).some(isPublishableEvidence)).toBe(true);
     }
     expect(data.periods.find((x) => x.id === 'independencia')!.end).toEqual({ year: 1860, precision: 'circa', label: 'c. 1860' });
+  });
+});
+
+describe('E20 · none_declared: referencia externa sin licencia reutilizable', () => {
+  const BCN = 'bcn-actas-capitulares-1810';
+  const errors = (d: ReturnType<typeof loadRealData>) => validateAtlasData(d).filter((i) => i.severity === 'error');
+  const codes = (d: ReturnType<typeof loadRealData>) => errors(d).map((i) => i.code);
+  const clone = () => structuredClone(loadRealData());
+  const deps = (sources: any[], layers: any[]) => {
+    const catalogs: Record<string, any> = { 'sources.json': sources, 'layers.json': layers, 'periods.json': [] };
+    const review = { json: (p: string) => catalogs[p], bytes: new Map(Object.entries(catalogs).map(([p, v]) => [p, Buffer.from(JSON.stringify(v))])) };
+    return componentDependencies(review, { id: 'component:censos', componentFiles: Object.keys(catalogs) }, [], []).problems as string[];
+  };
+
+  it('BCN: documento primario externo, none_declared, citado y enlazado, es admitido', () => {
+    const d = loadRealData();
+    const bcn = d.sources.find((s) => s.id === BCN)!;
+    expect(bcn.evidence).toBe('primary_document');
+    expect(bcn.kind).toBe('institutional');
+    expect(bcn.license.status).toBe('none_declared');
+    expect(bcn.license.url).toContain('digitales.bcn.gob.ar');
+    expect(bcn.license.attribution).toContain('Cabildo');
+    expect(errors(d)).toEqual([]);
+    expect(d.layers.some((l) => l.sourceIds.concat(l.candidateSourceIds ?? []).includes(BCN))).toBe(false);
+    expect(d.periods.find((p) => p.id === 'independencia')!.validation.status).toBe('validated');
+    expect(deps(json('public/data/sources.json'), []).filter((p) => p.includes(BCN) || p.includes('licencia pendiente'))).toEqual([]);
+  });
+
+  it('el mismo documento como insumo o recurso redistribuido (fuente, candidata o geometría) queda bloqueado', () => {
+    let d = clone();
+    d.layers[0]!.sourceIds.push(BCN);
+    expect(codes(d)).toContain('none-declared-used-as-input');
+    d = clone();
+    d.layers[0]!.candidateSourceIds = [...(d.layers[0]!.candidateSourceIds ?? []), BCN];
+    expect(codes(d)).toContain('none-declared-used-as-input');
+    d = clone();
+    const geo = d.layers.find((l) => l.geometry)!;
+    geo.sourceIds.push(BCN);
+    expect(codes(d)).toEqual(expect.arrayContaining(['geometry-unverified-license', 'none-declared-used-as-input']));
+    const sources = json('public/data/sources.json');
+    expect(deps(sources, [{ id: 'l', sourceIds: [BCN] }]).some((p) => p.includes('licencia pendiente'))).toBe(true);
+    expect(deps(sources, [{ id: 'l', sourceIds: [], candidateSourceIds: [BCN] }]).some((p) => p.includes('licencia pendiente'))).toBe(true);
+  });
+
+  it('none_declared exige referencia: https y condiciones «solo se cita» / «no se incorpora»; no vale para capas, períodos ni registros', () => {
+    for (const mut of [(s: any) => { s.url = 'http://x.test/a'; }, (s: any) => { s.license.conditions = ['Se reproduce el facsímil.']; }, (s: any) => { s.license.conditions = ['Solo se cita.']; }]) {
+      const d = clone();
+      mut(d.sources.find((s) => s.id === BCN));
+      expect(codes(d)).toContain('none-declared-not-reference');
+      const src = structuredClone(json('public/data/sources.json'));
+      mut(src.find((s: any) => s.id === BCN));
+      expect(deps(src, []).some((p) => p.includes('licencia pendiente'))).toBe(true);
+    }
+    const d = clone();
+    d.layers[0]!.license = { name: 'Sin licencia declarada', status: 'none_declared' };
+    d.periods[0]!.license = { name: 'Sin licencia declarada', status: 'none_declared' };
+    expect(codes(d).filter((c) => c === 'none-declared-on-record').length).toBeGreaterThanOrEqual(2);
+    const layerLic = [{ id: 'l', sourceIds: [], license: { name: 'Sin licencia declarada', status: 'none_declared', conditions: ['Solo se cita; no se incorpora.'] } }];
+    expect(deps([], layerLic).some((p) => p.includes('licencia pendiente'))).toBe(true);
+  });
+
+  it('none_declared no equivale a verified y las licencias restrictivas como insumo siguen bloqueadas', () => {
+    const d = clone();
+    const src = d.sources.find((s) => s.id === BCN)!;
+    expect(src.license.status).not.toBe('verified');
+    d.periods[0]!.license.status = 'pending';
+    const restricted = clone();
+    restricted.sources.find((s) => s.id === 'trujillo-habsburgo-2017')!.license.status = 'restricted';
+    expect(codes(restricted)).toContain('restricted-source');
+    const nd = clone();
+    nd.sources.push({ ...nd.sources[0]!, id: 'x-mapa', title: 'Mapa', license: { name: 'CC BY-NC-ND 4.0', status: 'verified', url: 'https://a.test' } });
+    nd.layers[0]!.sourceIds.push('x-mapa');
+    expect(codes(nd)).toContain('restricted-source');
+    const sa = [{ id: 'm', kind: 'cartographic', title: 'M', url: 'https://a.test', license: { name: 'CC BY-NC-SA 4.0', status: 'verified', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' } }];
+    expect(deps(sa, [{ id: 'l', sourceIds: ['m'] }]).some((p) => p.includes('licencia incompatible'))).toBe(true);
   });
 });
