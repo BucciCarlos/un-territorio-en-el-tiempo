@@ -16,7 +16,7 @@ const read = (p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
 const base = read('content/antes.base.json');
 const camera = read('public/data/narrative/camara.json');
 const generated = read('public/data/antes/regiones.json');
-const editorial = read('public/data/antes/editorial.json');
+const editorial = read('revision-local/antes/editorial.json');
 const FILE = 'antes/regiones.json', COMP = 'component:antes-regiones';
 
 function ledger(inv: Inventory, ids: string[]) {
@@ -157,7 +157,7 @@ describe('E20: ANTES', () => {
     expect(JSON.parse(out.files.get('manifest.json')!.toString()).files.antes).toBe(FILE);
     expect(JSON.parse(out.files.get(FILE)!.toString())).toEqual(generated);
     expect(out.files.has('antes/editorial.json')).toBe(false);
-    const injected = new Map(out.files); injected.set('antes/editorial.json', review.bytes.get('antes/editorial.json')!);
+    const injected = new Map(out.files); injected.set('antes/editorial.json', readFileSync(resolve(root, 'revision-local/antes/editorial.json')));
     expect(scanLeaks(injected, inv, ev, review).join(' ')).toMatch(/nunca viaja/);
     expect(scanLeaks(out.files, inv, ev, review)).toEqual([]);
     const badManifest = new Map(out.files);

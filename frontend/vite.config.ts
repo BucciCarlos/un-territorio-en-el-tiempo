@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { territorialPreviewPlugin } from './territorialPreviewPlugin';
+import { antesEditorialPlugin } from './antesEditorialPlugin';
 
 /**
  * Dos compilaciones con propósitos distintos (Fase 6P):
@@ -23,7 +24,7 @@ export default defineConfig(({ mode, command }) => {
     // base relativa: la publicación estática puede vivir en cualquier subruta.
     base: './',
     ...(mode === 'presentacion' ? { server: { host: '127.0.0.1', port: 4416, strictPort: true } } : {}),
-    plugins: [react(), ...(preview ? [preview] : [])],
+    plugins: [react(), ...(preview ? [preview] : []), ...(isPublic ? [] : [antesEditorialPlugin(__dirname)])],
     publicDir: isPublic ? staging! : 'public',
     define: { __BUILD_MODE__: JSON.stringify(isPublic ? 'public' : 'review'), __TERRITORIAL_PREVIEW__: JSON.stringify(!!preview) },
     build: { sourcemap: false, target: 'es2020', outDir: isPublic ? (process.env.PUBLIC_OUT ?? 'dist-public') : 'dist', emptyOutDir: true },

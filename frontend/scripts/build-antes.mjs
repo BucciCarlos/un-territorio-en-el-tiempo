@@ -8,7 +8,10 @@ const base = read('content/antes.base.json'), camera = read('public/data/narrati
 // Ambos archivos son insumos de revisión. Solo regiones puede integrar el componente cuyo hash aprueba el autor.
 for (const [name, data] of [['regiones', proyectarAntes(base, camera)], ['editorial', proyectarAntesEditorial(base, camera)]]) {
   const salida = JSON.stringify(data, null, 2) + '\n';
-  const path = resolve(root, `public/data/antes/${name}.json`);
+  // El editorial (fichas en revisión, fuentes y notas internas) nunca va a public/: lo sirve solo la vista local (antesEditorialPlugin).
+  const path = name === 'editorial'
+    ? resolve(root, 'revision-local/antes/editorial.json')
+    : resolve(root, `public/data/antes/${name}.json`);
   if (process.argv.includes('--check')) {
     if (readFileSync(path, 'utf8') !== salida) { console.error(`ANTES: ${name} desactualizado`); process.exitCode = 1; }
     else console.log(`ANTES: ${name} verificado`);

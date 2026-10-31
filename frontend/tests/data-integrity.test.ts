@@ -178,6 +178,8 @@ describe('sincronización y trazabilidad', () => {
   it('el contenido publicable es solo el autorizado', () => {
     const files = walk(DATA_DIR).map((f) => f.slice(DATA_DIR.length + 1)).sort();
     expect(files).toEqual([
+      // ANTES: solo la vista de regiones aprobada visualmente; el editorial vive en revision-local/ y no se publica.
+      'antes/regiones.json',
       'census/SYNC.json', 'census/integrity.json', 'census/viewer-metadata.json',
       'events.json', 'geo/README.md', ...CENSUS_YEARS.map((y) => `geo/censos/${y}.geojson`),
       'layers.json', 'manifest.json', 'periods.json', 'regions.json', 'sources.json',
