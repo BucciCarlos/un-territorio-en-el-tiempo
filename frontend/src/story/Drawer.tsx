@@ -14,7 +14,7 @@ import type { NarrativeGeoPackage } from '../domain/narrativeGeo';
 import type { EventSourceRef } from '../domain/narrativeEvents';
 import { CorrectionNote, EventCard, RefSources, STATE_SHORT, SymbolsView } from './EventViews';
 import { ResourcesView } from './Resources';
-import { useBuildKind } from './buildMode';
+import { useReviewUI } from './buildMode';
 import { EvidenceCardView, evidenceCardsFor } from './IndigenousInfo';
 import type { GeoBase } from '../domain/geoBase';
 import { EstadoTerritorial } from './EstadoTerritorial';
@@ -78,7 +78,7 @@ const GATE_LABEL: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : {
 const GATE_VALUE: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : { pending: 'pendiente', not_approved: 'no aprobada', not_applicable: 'no aplica', approved: 'aprobada', rejected: 'rechazada' };
 
 function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; data: AtlasData; onOpenEvent: (key: string) => void; onFocusEvent: (key: string) => void }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const malvinas = scene.chapterId === 'cap-7' ? data.editorial?.threads.find((t) => t.id === 'malvinas') : undefined;
   return (
     <section data-testid="scene-tab">
@@ -191,7 +191,7 @@ function SceneTab({ scene, data, onOpenEvent, onFocusEvent }: { scene: Scene; da
 
 /** Qué dibuja (y qué no dibuja) el mapa, cómo se encuadró la cámara y la atribución de la cartografía. */
 function MapNotes({ data, scene, cover, showProvinces, geo, geoBase, estado }: { data: AtlasData; scene: Scene; cover: boolean; showProvinces: boolean; geo?: NarrativeGeoPackage; geoBase?: GeoBase | null; estado?: VistaEstado | null }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const areasNote = __BUILD_MODE__ === 'public' ? null : (data.narrativeAreas?.regimes[scene.id]?.note ?? null);
   const cards = __BUILD_MODE__ !== 'public' && review ? evidenceCardsFor(scene, data.narrativeEvents, data.resources) : [];
   const cut = censusByLayer(data)[CURRENT_REFERENCE_LAYER_ID];
@@ -347,7 +347,7 @@ const STATUS_LABEL: Record<string, string> = { verificada: 'verificada', documen
 
 /** Localización de la escena (7B-1): región, hipótesis (cada una con su precisión, fuentes y licencia) y referencias de HOY, claramente separadas. */
 function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const pl = scene.placeId ? data.places?.places.find((p) => p.id === scene.placeId) : undefined;
   const pkg = data.places;
   if (!pl || !pkg) return null;
@@ -419,7 +419,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
   ref,
 ) {
   const ed = data.editorial!;
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const evPkg = data.narrativeEvents;
   const hasCards = symbolsForScene(data.symbols, scene.id).length > 0;
   const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: (scene.symbols || hasCards) && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode });

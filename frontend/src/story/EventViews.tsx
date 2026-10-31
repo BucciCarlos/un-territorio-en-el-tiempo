@@ -1,7 +1,7 @@
 import { HistoricalEvidence } from './HistoricalEvidence';
 import { Citation, useBibliography } from '../bibliography/Bibliography';
 import type { ChipCorrection } from '../domain/narrativeCorrections';
-import { useBuildKind } from './buildMode';
+import { useReviewUI, LOCAL_PRESENTATION } from './buildMode';
 import { cleanLectura, cleanLocators, cleanRights, isPublicView } from './publicText';
 import type { EventRecord, EventSourceRef, EventState, NarrativeEventsPackage, SourceEntry, SymbolRecord } from '../domain/narrativeEvents';
 
@@ -30,7 +30,7 @@ const PKG_LABEL: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : { '
  */
 export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; catalog: Record<string, SourceEntry>; testid?: string }) {
   const bibliography = useBibliography();
-  const pub = isPublicView(useBuildKind() === 'review');
+  const pub = isPublicView(useReviewUI());
   if (refs.length === 0) return <p className="muted refs__empty">{pub ? 'Sin fuentes registradas.' : 'Sin fuentes registradas en el paquete.'}</p>;
   if (bibliography) return <ol className="refs" data-testid={testid}>{refs.map(r => {
     const s = catalog[r.ref];
@@ -75,6 +75,8 @@ export function RefSources({ refs, catalog, testid }: { refs: EventSourceRef[]; 
 
 /** Intervención de 6L sobre un chip: es una PROPUESTA de fecha, síntesis o reserva; no está aprobada. */
 export function CorrectionNote({ c }: { c: ChipCorrection }) {
+  // La reserva histórica se conserva; solo se omite su envoltura editorial interna.
+  if (LOCAL_PRESENTATION) return c.reserva ? <p className="notice notice--info" data-testid="record-historical-caveat">{c.reserva}</p> : null;
   return (
     <p className={`notice notice--${c.grupo === 'B' ? 'warn' : 'info'}`} data-testid="record-correction" data-grupo={c.grupo}>
       <strong>Corrección propuesta por 6L (en revisión, no aprobada).</strong>{' '}
@@ -91,7 +93,7 @@ export function CorrectionNote({ c }: { c: ChipCorrection }) {
  * interpretación (se quedan PRÓXIMAS al relato, no se esconden) → episodios relacionados. Las fuentes NO van aquí: están en `EventNotes`.
  */
 export function EventBody({ rec, placeNote, correction }: { rec: EventRecord; placeNote?: string; correction?: ChipCorrection }) {
-  const pub = isPublicView(useBuildKind() === 'review');
+  const pub = isPublicView(useReviewUI());
   return (
     <>
       {__BUILD_MODE__ !== 'public' && correction && <CorrectionNote c={correction} />}
@@ -138,7 +140,7 @@ export function EventBody({ rec, placeNote, correction }: { rec: EventRecord; pl
 
 /** Fuentes y notas documentales: UN bloque al final de la sección, con tipografía secundaria. */
 export function EventNotes({ rec, pkg }: { rec: EventRecord; pkg: NarrativeEventsPackage }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const pub = isPublicView(review);
   return (
     <footer className="notes" data-testid="record-notes">
@@ -153,7 +155,7 @@ export function EventNotes({ rec, pkg }: { rec: EventRecord; pkg: NarrativeEvent
 
 /** Ficha de un acontecimiento de 6C–6F: año y título → relato → contexto y reservas → fuentes al final. */
 export function EventCard({ rec, pkg, placeNote, correction }: { rec: EventRecord; pkg: NarrativeEventsPackage; placeNote?: string; correction?: ChipCorrection }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   if (rec.retained) {
     return (
       <article className="hito-card" data-testid="record-card" data-event-key={rec.key}>

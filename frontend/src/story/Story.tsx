@@ -28,7 +28,7 @@ import { SitesDock } from './IndigenousSites';
 import { frameForSites, indigenousPlaces, sitePoint, sitesForConsulta } from '../domain/indigenous';
 import type { SiteMarker } from './sitesLayout';
 import { championsFrom } from './champions';
-import { BuildKindContext } from './buildMode';
+import { BuildKindContext, LOCAL_PRESENTATION } from './buildMode';
 import { BibliographyProvider, BibliographyAccess } from '../bibliography/Bibliography';
 import { SobreEsteAtlasButton } from './SobreEsteAtlas';
 import type { Insets } from './camera';
@@ -215,6 +215,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // Vista local de revisión (contenido provisional con sus rótulos) o compilación pública (solo lo aprobado, sin la maquinaria de revisión)
   const buildKind = data.manifest.build ?? 'review';
   const review = buildKind === 'review';
+  const reviewUI = review && !LOCAL_PRESENTATION;
   // E5-A: consulta documental explícita de un documento de referencia; se descarta al cambiar de selección (no persiste ni refecha nada).
   const [overviewReq, setOverviewReq] = useState(0);
   const [docRef, setDocRef] = useState<{ id: string; at: string | undefined } | null>(null);
@@ -445,7 +446,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       badgesOn={indBadges}
       onBadges={setIndBadges}
       badgesAvailable={!!provinces}
-      review={review}
+      review={reviewUI}
     />
   ) : undefined;
   const frame: FrameSpec = champMode ? { kind: 'overview' } : indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
@@ -459,8 +460,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     return () => { window.removeEventListener('hashchange', on); window.removeEventListener('popstate', on); };
   }, [entries, scenes, navigate]);
   useEffect(() => {
-    document.title = selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina';
-    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : epilogue ? `Epílogo. ${epilogue.anchor.label}. ${epilogue.title}.` : scene ? `${scene.position}. ${scene.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${scene.chapterOrder} de ${scene.chapterCount}`}. ${scene.dateLine}. ${scene.title}.${__BUILD_MODE__ !== 'public' && review ? ' Propuesta en revisión.' : ''}` : '');
+    document.title = (LOCAL_PRESENTATION ? 'Presentación local — no publicable · ' : '') + (selection ? `${selection.title} — Un territorio en el tiempo` : 'Un territorio en el tiempo — cómo se formó la Argentina');
+    setAnnounce(selectedCut ? `${selectedCut.year}. ${selectedCut.tituloVisible}. ${selectedCut.entities} unidades. ${selectedCut.etiquetaCorta}` : epilogue ? `Epílogo. ${epilogue.anchor.label}. ${epilogue.title}.` : scene ? `${scene.position}. ${scene.chapterId === 'cap-7' ? 'Hilo de Malvinas' : `Capítulo ${scene.chapterOrder} de ${scene.chapterCount}`}. ${scene.dateLine}. ${scene.title}.${__BUILD_MODE__ !== 'public' && reviewUI ? ' Propuesta en revisión.' : ''}` : '');
   }, [selection, scene, selectedCut, epilogue, review]);
   useEffect(() => { setFichaKey(null); setUnitFocus(null); setIndFocus(null); setIndSelected(null); }, [selectedSceneId, censusEntry?.id]);
 
@@ -677,7 +678,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           areasOn={areasOn && !champMode}
           controlsExtra={wide ? championsSwitch : undefined}
           overviewRequest={overviewReq}
-          reviewControls={__BUILD_MODE__ !== 'public' && review && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
+          reviewControls={__BUILD_MODE__ !== 'public' && reviewUI && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
           settlements={champMode ? [] : mapSettlements}
           historical={historical}
           processes={processes}
@@ -696,7 +697,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           <button type="button" className="sx-wordmark" onClick={() => goTo(-1)} data-testid="wordmark" aria-label="Un territorio en el tiempo: volver a la portada">
             Un territorio <em>en el tiempo</em>
           </button>
-          {__BUILD_MODE__ !== 'public' && review && (
+          {__BUILD_MODE__ !== 'public' && reviewUI && (
             <p className="sx-status" data-testid="build-status">
               <span aria-hidden="true">◌</span> <span className="sx-status__long">Vista local de revisión · contenido provisional</span>
               <span className="sx-status__short">En revisión</span>
@@ -715,7 +716,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
 
         {cover ? (
           <Cover
-            review={review}
+            review={reviewUI}
             ref={coverRef}
             chapters={chapterTotal}
             scenes={mainScenes}
@@ -757,8 +758,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
 
         {/* La capa de lugares indígenas (7B-2) es la misma en revisión y en la compilación pública (solo con lugares aprobados). El prototipo de manchas y la evidencia
             documentada siguen tras la guarda de compilación: el código público no los contiene. */}
-        {__BUILD_MODE__ !== 'public' && <IndigenousDock provisional={areasOn && !champMode} cards={champMode ? [] : evidenceCards} sites={champMode ? undefined : sitesDock} />}
-        {__BUILD_MODE__ === 'public' && sitesDock && (
+        {__BUILD_MODE__ !== 'public' && !LOCAL_PRESENTATION && <IndigenousDock provisional={areasOn && !champMode} cards={champMode ? [] : evidenceCards} sites={champMode ? undefined : sitesDock} />}
+        {(__BUILD_MODE__ === 'public' || LOCAL_PRESENTATION) && sitesDock && (
           <aside className="sx-dock sx-dock--sites" data-testid="indigenous-dock" aria-label="Lugares indígenas documentados">{sitesDock}</aside>
         )}
 

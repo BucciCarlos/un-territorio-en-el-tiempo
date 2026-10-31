@@ -138,8 +138,8 @@ describe('V3 · evidencia reproducible, sin convertir planes en inspección visu
     const generated = buildV3Matrix({observaciones: []});
     const output = serializeV3Matrix(generated);
     expect(output).toEqual(serializeV3Matrix(buildV3Matrix({observaciones: []})));
-    expect(output.json).toBe(readFileSync(resolve(ROOT, 'research/e19/evidencia/barco-ajuste/matriz.json'), 'utf8'));
-    expect(output.csv).toBe(readFileSync(resolve(ROOT, 'research/e19/evidencia/barco-ajuste/matriz.csv'), 'utf8'));
+    expect(output.json).toBe(readFileSync(resolve(ROOT, 'research/e19/evidencia/consolidacion/matriz.json'), 'utf8'));
+    expect(output.csv).toBe(readFileSync(resolve(ROOT, 'research/e19/evidencia/consolidacion/matriz.csv'), 'utf8'));
     expect(output.csv.trim().split('\n')).toHaveLength(305);
     expect(generated.insumos.every((i) => /^[a-f0-9]{64}$/.test(i.sha256))).toBe(true);
   });

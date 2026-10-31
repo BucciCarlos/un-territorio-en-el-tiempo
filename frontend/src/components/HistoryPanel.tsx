@@ -4,12 +4,12 @@ import { romanOf, type HistoryStop } from '../history/model';
 import { SourceList } from './SourceList';
 import { Citation, useBibliography } from '../bibliography/Bibliography';
 import { UncertaintyBlock } from './UncertaintyBlock';
-import { useBuildKind } from '../story/buildMode';
+import { useReviewUI } from '../story/buildMode';
 
 /** E17: los rótulos y avisos de revisión existen solo en la vista de revisión (en la compilación pública ni se renderizan ni viajan en el paquete). */
 function useReview(): boolean {
-  const kind = useBuildKind();
-  return __BUILD_MODE__ !== 'public' && kind === 'review';
+  const review = useReviewUI();
+  return __BUILD_MODE__ !== 'public' && review;
 }
 
 interface Props {

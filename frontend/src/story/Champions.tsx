@@ -1,7 +1,7 @@
 import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, type CSSProperties } from 'react';
 import type { NarrativeEventsPackage } from '../domain/narrativeEvents';
 import { EventBody, EventNotes, STATE_LABEL } from './EventViews';
-import { useBuildKind } from './buildMode';
+import { useReviewUI } from './buildMode';
 import { resolveReadingIndex, starsLit, titlesText, type Champion } from './champions';
 
 /** Puntos de una estrella de cinco puntas (vectorial propio; no es el escudo de ninguna asociación ni un logotipo). */
@@ -183,7 +183,7 @@ export function ChampionsView({ champions, pkg, idx, onIdx, request, reducedMoti
   }, [compute]);
 
   const lit = starsLit(idx, champions.length);
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   return (
     <section ref={rootRef} className="champ" data-testid="champions-view" aria-labelledby="champ-title">
       <header className="champ-head">

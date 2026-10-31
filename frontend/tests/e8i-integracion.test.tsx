@@ -108,7 +108,7 @@ describe('epílogo: solo viaja con una aprobación humana vigente sobre su texto
     const { ev, out } = build([...BASE_IDS, 'epilogue:main']);
     const files = out!.files;
     const pub = json(files, 'epilogo/epilogo.json');
-    expect(pub).toMatchObject({ status: 'compilacion_publica', publicationApproved: true, id: 'epilogo:malvinas-2026', year: 2026, title: 'El recorrido continúa' });
+    expect(pub).toMatchObject({ status: 'compilacion_publica', publicationApproved: true, id: 'epilogo:malvinas-2026', year: 2026, title: 'Esto recién empieza' });
     expect(pub.paragraphs).toEqual(EPILOGUE_TEXT);
     expect(pub.approval).toEqual({ sha256: inv.byId.get('epilogue:main')!.sha256, fecha: '2026-10-20' });
     expect(pub.note).toBeUndefined();
@@ -282,7 +282,7 @@ describe('visor: edición pública sintética', () => {
   it('el paquete aprobado carga, valida y trae epílogo y fichas; sin aprobar, el recorrido no tiene epílogo ni fichas', async () => {
     const d = await load(full());
     expect(validatePublicBundle(d)).toEqual([]);
-    expect(d.epilogue!.title).toBe('El recorrido continúa');
+    expect(d.epilogue!.title).toBe('Esto recién empieza');
     expect(d.symbols!.symbols).toHaveLength(4);
     const scenes = buildScenes(d.editorial!, d.narrative!, d.narrativeGeo, d.narrativeEvents, d.narrativeCorrections, d.resources, d.places);
     expect(buildUnifiedTimeline(scenes, d).at(-1)!.kind).toBe('epilogue');
@@ -317,7 +317,7 @@ describe('visor: edición pública sintética', () => {
       const files = full();
       const first = open('#epilogo', files);
       const ep = await screen.findByTestId('epilogue');
-      expect(within(ep).getByRole('heading', { level: 1 })).toHaveTextContent('El recorrido continúa');
+      expect(within(ep).getByRole('heading', { level: 1 })).toHaveTextContent('Esto recién empieza');
       EPILOGUE_TEXT.forEach((p, i) => expect(screen.getByTestId(`epilogue-p${i + 1}`)).toHaveTextContent(p));
       first.unmount();
       open('#h=s08', files);

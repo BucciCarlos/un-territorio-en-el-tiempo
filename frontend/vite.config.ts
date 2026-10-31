@@ -11,6 +11,7 @@ import { territorialPreviewPlugin } from './territorialPreviewPlugin';
  *    carpeta, falla a propósito: de lo contrario copiaría `public/` (el contenido de revisión) a un bundle «público».
  */
 export default defineConfig(({ mode, command }) => {
+  if (mode === 'presentacion' && command !== 'serve') throw new Error('La presentación es exclusivamente local: usar npm run presentacion; no admite compilación ni publicación.');
   const isPublic = mode === 'public';
   const staging = process.env.PUBLIC_STAGING;
   if (isPublic && !staging) {
@@ -21,6 +22,7 @@ export default defineConfig(({ mode, command }) => {
   return {
     // base relativa: la publicación estática puede vivir en cualquier subruta.
     base: './',
+    ...(mode === 'presentacion' ? { server: { host: '127.0.0.1', port: 4416, strictPort: true } } : {}),
     plugins: [react(), ...(preview ? [preview] : [])],
     publicDir: isPublic ? staging! : 'public',
     define: { __BUILD_MODE__: JSON.stringify(isPublic ? 'public' : 'review'), __TERRITORIAL_PREVIEW__: JSON.stringify(!!preview) },

@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "idsOriginales": 303,
+  "totalUnidades": 304,
+  "retenciones": [
+    "scene:s13",
+    "event:ret:ley-947-1878",
+    "event:ret:ley-14037-1951",
+    "event:ret:ley-23775-1990",
+    "event:6D:h32-conquista",
+    "event:6E:p1983"
+  ],
+  "aprobaciones": 0,
+  "hashesEditorialesCambiados": [
+    "epilogue:main"
+  ],
+  "ledgerSHA256": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "comprobaciones": [
+    {
+      "comando": [
+        "node",
+        "scripts/publish.mjs",
+        "check",
+        "--json"
+      ],
+      "exit": 1,
+      "esperado": 1,
+      "stdout": "Compilación pública · contenido de revisión: 304 unidades aprobables · registro: /home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/content/aprobaciones.json\n\nUnidades por tipo (aprobadas / total · excluidas sin remedio · con problemas pendientes):\n  scene        0 / 54  · 1 excluidas · 0 con problemas\n  event        0 / 144 · 5 excluidas · 0 con problemas\n  child        0 / 7   · 0 excluidas · 0 con problemas\n  symbol       0 / 3   · 0 excluidas · 0 con problemas\n  cultural     0 / 3   · 0 excluidas · 0 con problemas\n  paragraph    0 / 26  · 0 excluidas · 0 con problemas\n  point        0 / 36  · 0 excluidas · 0 con problemas\n  resource     0 / 2   · 0 excluidas · 0 con problemas\n  place        0 / 17  · 0 excluidas · 0 con problemas\n  epilogue     0 / 1   · 0 excluidas · 0 con problemas\n  symbolcard   0 / 4   · 0 excluidas · 0 con problemas\n  component    0 / 7   · 0 excluidas · 4 con problemas\n\nLa compilación pública está BLOQUEADA. Qué falta:\n  - El registro de aprobaciones está vacío: el autor no aprobó ninguna unidad.\n  - Falta: Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse).\n  - Falta: aprobar al menos una escena (unidad «scene:<id>»), con sus alcances completos y los reconocimientos que pida.\n  - Falta: la «declaracionPublica» del autor (el texto de alcance que acompaña a la compilación pública).\n  (Este mecanismo nunca aprueba por su cuenta: las aprobaciones las escribe el autor en content/aprobaciones.json, por unidad y sobre su versión exacta.)\n\n{\n  \"ok\": false,\n  \"blockers\": [\n    \"El registro de aprobaciones está vacío: el autor no aprobó ninguna unidad.\",\n    \"Falta: Aprobar el componente cartográfico base «component:censos» (contorno y cortes censales; sin él el mapa no puede dibujarse).\",\n    \"Falta: aprobar al menos una escena (unidad «scene:<id>»), con sus alcances completos y los reconocimientos que pida.\",\n    \"Falta: la «declaracionPublica» del autor (el texto de alcance que acompaña a la compilación pública).\"\n  ],\n  \"approved\": []\n}\n",
+      "stderr": ""
+    },
+    {
+      "comando": [
+        "node",
+        "node_modules/vite/bin/vite.js",
+        "build",
+        "--mode",
+        "presentacion",
+        "--outDir",
+        "/tmp/e19-presentacion-prohibida"
+      ],
+      "exit": 1,
+      "esperado": 1,
+      "stdout": "",
+      "stderr": "failed to load config from /home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/vite.config.ts\nerror during build:\nError: La presentación es exclusivamente local: usar npm run presentacion; no admite compilación ni publicación.\n    at file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/vite.config.ts.timestamp-1793465467206-4771694deaef8.mjs:44:61\n    at loadConfigFromFile (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66822:62)\n    at async resolveConfig (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:66416:24)\n    at async build (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:65503:18)\n    at async CAC.<anonymous> (file:///home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/node_modules/vite/dist/node/cli.js:829:5)\n"
+    }
+  ]
+}

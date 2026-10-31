@@ -1,3 +1,4 @@
+import { LOCAL_PRESENTATION } from '../story/buildMode';
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import type { AtlasData } from '../domain/types';
@@ -106,7 +107,7 @@ export function BibliographyProvider({ data, geoBase, dataBase = `${import.meta.
           <div><h2>{entry.title}</h2>{entry === selectedEntry && origin && <p className="bib-selected-use"><strong>Referencia de esta cita:</strong> {origin.locators.join(' · ') || 'Localizador específico no consignado'}</p>}<p>{entry.author ?? 'Autor o institución no consignados'} · {entry.date ?? 'Fecha documental no consignada'}</p>
             {entry.issues.length > 0 && <ul className="bib-warnings">{entry.issues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
             {entry.variants.map(v => <details key={v.alias} className="bib-resource" open={entry === selectedEntry && (!origin || origin.alias === v.alias)}><summary>{v.title ?? 'Ficha sin identificar'} · {v.role}</summary><dl>
-              {__BUILD_MODE__ !== 'public' && <><dt>Identificador técnico</dt><dd>{v.alias}</dd></>}<dt>Autor / institución</dt><dd>{v.author ?? 'No consignado'}</dd><dt>Fecha / edición</dt><dd>{v.date ?? 'No consignada'}{v.edition && ` · ${v.edition}`}</dd>
+              {__BUILD_MODE__ !== 'public' && !LOCAL_PRESENTATION && <><dt>Identificador técnico</dt><dd>{v.alias}</dd></>}<dt>Autor / institución</dt><dd>{v.author ?? 'No consignado'}</dd><dt>Fecha / edición</dt><dd>{v.date ?? 'No consignada'}{v.edition && ` · ${v.edition}`}</dd>
               <dt>Referencia original</dt><dd>{v.title ?? 'Ausente o desalineada; requiere revisión humana'}</dd>
               <dt>Otros metadatos conservados</dt><dd>{displayMetadata(v.metadata) || 'No consignados'}</dd>
               <dt>Licencia y condiciones</dt><dd>{displayMetadata(v.license) || 'Sin verificación consignada'}</dd><dt>Atribución</dt><dd>{displayMetadata(v.attribution) || 'Consultar condiciones de la obra y del recurso'}</dd>

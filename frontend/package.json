@@ -59,7 +59,8 @@
     "e2e:integracion": "node scripts/e2e-integracion-7-i1.mjs",
     "e2e:fase7fb": "node scripts/e2e-fase7fb.mjs",
     "territorios": "node scripts/build-territorios-historicos.mjs",
-    "territorios:check": "node scripts/build-territorios-historicos.mjs --check"
+    "territorios:check": "node scripts/build-territorios-historicos.mjs --check",
+    "presentacion": "vite --mode presentacion --host 127.0.0.1 --port 4416 --strictPort"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.0",

@@ -3,7 +3,7 @@ import { forwardRef, useEffect, useRef, useState, type CSSProperties } from 'rea
 import type { Scene, SceneEvent } from './scenes';
 import { STATE_SHORT } from './EventViews';
 import type { DrawerTab } from './Drawer';
-import { useBuildKind } from './buildMode';
+import { useReviewUI } from './buildMode';
 
 /** Año grande: al pasar de una escena a otra los años «corren» (solo presentación; nunca inventa una fecha). */
 function BigDisplay({ scene, reducedMotion }: { scene: Scene; reducedMotion: boolean }) {
@@ -77,7 +77,7 @@ export const Hud = forwardRef<HTMLElement, HudProps>(function Hud(
   { scene, total, focusEvent, reducedMotion, drawerOpen, onPrev, onNext, onGo, threadPrev, threadNext, thread, onFocusEvent, onOpenFicha, onOpenTab, onToggleDrawer, estado },
   ref,
 ) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   const textRef = useRef<HTMLDivElement>(null);
   // Si el texto no cabe, se desplaza dentro de la escena: entonces debe poder recorrerse con teclado (y solo entonces).
   const [scrollable, setScrollable] = useState(false);

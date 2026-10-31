@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import type { HistoricalResource, ResourcesPackage } from '../domain/resources';
 import { Citation } from '../bibliography/Bibliography';
-import { useBuildKind } from './buildMode';
+import { useReviewUI } from './buildMode';
 
 const ZOOMS = [1, 1.6, 2.4, 3.6];
 
@@ -64,7 +64,7 @@ function FacsimileViewer({ r, dataBase }: { r: HistoricalResource; dataBase: str
 }
 
 function ResourceCard({ r, dataBase }: { r: HistoricalResource; dataBase: string }) {
-  const review = useBuildKind() === 'review';
+  const review = useReviewUI();
   return (
     <article className="resource" data-testid={`resource-${r.id}`} data-resource-id={r.id}>
       <p className="eyebrow">{r.tipo === 'facsimil' ? 'Documento de época' : 'Evidencia arqueológica'} · {r.fecha}</p>

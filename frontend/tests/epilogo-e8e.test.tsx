@@ -1,5 +1,5 @@
 /**
- * R2-C / E8-E — epílogo «El recorrido continúa».
+ * R2-C / E8-E — epílogo «Esto recién empieza».
  * Datos REALES. El epílogo es un hito editorial propio: no es una escena, no tiene geometría ni estado territorial y no desplaza a Malvinas 2026.
  */
 import { readFileSync } from 'node:fs';
@@ -84,10 +84,11 @@ describe('E8-E · datos temporales (E3, sin_estado)', () => {
     expect(Object.keys(t).filter((k) => k.startsWith('epilogo:'))).toEqual([EPILOGUE_ID]);
     expect(t[EPILOGUE_ID]).toMatchObject({ modo: 'sin_estado', tipo: 'epilogo', motivo: 'epilogo_editorial', marcador: { etiqueta: '2026', anio: 2026 } });
     expect(t[EPILOGUE_ID]!.fechaDeEstado).toBeUndefined();
-    // el concepto editorial vive en la fuente de E3 (la proyección de revisión no lo copia); el título del hito es exactamente ese concepto
+    // el concepto editorial vive en la fuente de E3 (la proyección de revisión no lo copia); su concepto original se conserva, aunque el autor actualice el título del texto
     const base = JSON.parse(readFileSync(resolve(__dirname, '../content/estados-tiempos.base.json'), 'utf8')).entradas as Record<string, { concepto?: string }>;
     expect(Object.keys(base).filter((k) => k.startsWith('epilogo:'))).toEqual([EPILOGUE_ID]);
-    expect(epilogue.title).toBe(base[EPILOGUE_ID]!.concepto);
+    expect(base[EPILOGUE_ID]!.concepto).toBe('El recorrido continúa');
+    expect(epilogue.title).toBe(EPILOGUE_TITLE);
   });
   it('el resolutor responde «sin estado»: ni portador, ni entidades, ni geometría, antes o después de consultar otros cortes', () => {
     const docs = prepararDocumentos(readJSON('estados/estados.json'), readJSON('estados/tiempos.json'));
@@ -104,19 +105,17 @@ describe('E8-E · datos temporales (E3, sin_estado)', () => {
 
 describe('E8-E · texto editorial', () => {
   const text = EPILOGUE_PARAGRAPHS.join(' ');
-  it('cubre los cinco mensajes pedidos, breve y sin afirmaciones históricas nuevas', () => {
-    expect(text).toMatch(/resultado de procesos históricos, sociales y políticos/);
-    expect(text).toMatch(/límites, jurisdicciones y formas de organización cambiaron/);
-    expect(text).toMatch(/no puede entenderse solo como una sucesión de mapas/);
-    expect(text).toMatch(/fuentes documentales permiten investigar, contrastar y revisar/);
-    expect(text).toMatch(/proyecto abierto/);
-    expect(text).toMatch(/ampliarse y corregirse con nuevas fuentes documentadas/);
-    expect(text.split(/\s+/).length).toBeLessThan(110);
-    expect(EPILOGUE_PARAGRAPHS.length).toBeLessThanOrEqual(5);
+  it('incorpora el cierre educativo aprobado en primera persona singular', () => {
+    expect(EPILOGUE_TITLE).toBe('Esto recién empieza');
+    expect(EPILOGUE_PARAGRAPHS).toHaveLength(4);
+    expect(text).toMatch(/Mi objetivo es que siga creciendo/);
+    expect(text).toMatch(/Quiero que docentes y estudiantes/);
+    expect(text).toMatch(/Sé que todavía hay mucho por investigar/);
+    expect(text).not.toMatch(/nuestro objetivo|queremos|sabemos/i);
   });
   it('no introduce fechas, cifras ni nombres de hechos, y evita el lenguaje promocional o de agradecimiento', () => {
     expect(text).not.toMatch(/\d/);
-    expect(text).not.toMatch(/gracias|agradec|invitamos|descubr|increíble|extraordinari|único|mejor|revolucionari|¡|!/i);
+    expect(text).not.toMatch(/gracias|agradec|invitamos|increíble|extraordinari|único|revolucionari|¡|!/i);
     expect(text).not.toMatch(/Malvinas|Buenos Aires|Constitución|virreinato|provincia/i);
   });
 });
@@ -137,7 +136,7 @@ describe('E8-E · navegación y experiencia (escritorio)', () => {
     expect(screen.getByTestId('nav-next')).toBeDisabled();
     expect(screen.getByTestId('nav-prev')).toBeEnabled();
     EPILOGUE_PARAGRAPHS.forEach((p, i) => expect(screen.getByTestId(`epilogue-p${i + 1}`)).toHaveTextContent(p));
-    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Epílogo\. 2026\. El recorrido continúa/));
+    await waitFor(() => expect(screen.getByTestId('announcer')).toHaveTextContent(/Epílogo\. 2026\. Esto recién empieza/));
     await user.click(screen.getByTestId('nav-prev'));
     expect(await screen.findByTestId('hud')).toHaveAttribute('data-scene-id', 'malvinas-10');
     expect(window.location.hash).toBe('#h=malvinas-10');
@@ -155,7 +154,7 @@ describe('E8-E · navegación y experiencia (escritorio)', () => {
     expect(ticks[64]).toBe(tick);
     expect(tick).toHaveAttribute('data-entry-kind', 'epilogue');
     expect(tick).toHaveAttribute('aria-current', 'step');
-    expect(tick).toHaveAttribute('aria-label', 'Epílogo, 2026: El recorrido continúa');
+    expect(tick).toHaveAttribute('aria-label', 'Epílogo, 2026: Esto recién empieza');
     expect(tick).not.toHaveAttribute('data-rail-glyph');
     expect(tick.closest('.sx-seg')).toHaveAttribute('data-chapter', 'cierre');
     expect(rail.querySelectorAll('[data-entry-kind="epilogue"]')).toHaveLength(1);
