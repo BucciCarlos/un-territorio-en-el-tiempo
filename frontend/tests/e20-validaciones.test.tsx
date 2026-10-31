@@ -96,7 +96,8 @@ describe('E20: no aplicable es ausencia de datos, no cartografía validada', () 
     expect(publicProblems({ ...layer, validation: { status: 'pending' } }).join(' ')).toMatch(/marcador.*pending/);
     expect(publicProblems(layer, 'pending').join(' ')).toMatch(/marcador.*pending/);
     const inventory = buildInventory(loadReview(defaultPaths(ROOT).data));
-    expect(inventory.byId.get('component:censos')!.problems.join(' ')).toMatch(/pending/);
+    // Con virreinato e independencia acreditados ya no queda un «pending» de período que bloquee el componente; sigue sin aprobación por hash.
+    expect(inventory.byId.get('component:censos')!.problems.join(' ')).not.toMatch(/pending/);
     expect(evaluate(inventory, { declaracionPublica: '', aprobaciones: [] }).approved.size).toBe(0);
   });
 
@@ -111,7 +112,7 @@ describe('E20: no aplicable es ausencia de datos, no cartografía validada', () 
     }
     for (const id of PERIOD_IDS) {
       const p = data.periods.find((p) => p.id === id)!;
-      const documented = ['precolonial', 'colonizacion-temprana', 'actualidad'].includes(id);
+      const documented = ['precolonial', 'colonizacion-temprana', 'virreinato', 'independencia', 'actualidad'].includes(id);
       expect(p.validation.status).toBe(documented ? 'validated' : 'pending');
       expect(p.summaryStatus).toBe(documented ? 'validated' : 'drafted');
       expect(p.validation.reviewedBy).toBe('Autor del atlas');

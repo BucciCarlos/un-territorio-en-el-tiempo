@@ -12,7 +12,7 @@ const ROOT = resolve(__dirname, '..');
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
 const json = (path: string) => JSON.parse(read(path));
 const IDS = ['precolonial', 'colonizacion-temprana', 'virreinato', 'independencia', 'actualidad'];
-const COMPLETE = ['precolonial', 'colonizacion-temprana', 'actualidad'];
+const COMPLETE = ['precolonial', 'colonizacion-temprana', 'virreinato', 'independencia', 'actualidad'];
 const original = json('content/periods.base.json') as HistoricalPeriod[];
 const proposed = read('../research/e20/E20-CARTOGRAFIA-VALIDACIONES.md');
 
@@ -109,5 +109,32 @@ describe('E20: cinco textos aprobados, cierre documental diferenciado', () => {
       expect(sync.mergedFrom[generated!].baseSha256).toBe(createHash('sha256').update(read(`content/${base}`)).digest('hex'));
     }
     expect(json('content/aprobaciones.json').aprobaciones).toEqual([]);
+  });
+});
+
+describe('E20 · virreinato e independencia con fuentes del sistema actual', () => {
+  const data = loadRealData();
+  const src = (id: string) => data.sources.find((s) => s.id === id)!;
+  it('Levaggi (CC BY 4.0) y Marschoff (NC-SA, solo se cita) respaldan virreinato; Maeder no se registra', () => {
+    expect(src('levaggi-alcaldia-hermandad-2009')).toMatchObject({ kind: 'bibliographic', evidence: 'academic', license: { status: 'verified' } });
+    expect(src('levaggi-alcaldia-hermandad-2009').license.name).toContain('CC BY 4.0');
+    expect(src('marschoff-sociedad-virreinal-2014').license.name).toContain('CC BY-NC-SA 4.0');
+    expect(src('marschoff-sociedad-virreinal-2014').license.conditions!.join(' ')).toMatch(/solo se cita/i);
+    expect(data.sources.some((s) => /maeder/i.test(s.id + s.author))).toBe(false);
+    expect(data.layers.some((l) => l.sourceIds.some((id) => ['levaggi-alcaldia-hermandad-2009', 'marschoff-sociedad-virreinal-2014'].includes(id)))).toBe(false);
+  });
+  it('1810 y 1816 se registran como documentos primarios solo citados, sin inventar licencia', () => {
+    expect(src('bcn-actas-capitulares-1810')).toMatchObject({ evidence: 'primary_document', license: { status: 'verified' } });
+    expect(src('bcn-actas-capitulares-1810').license.name).toMatch(/Sin licencia de reutilización declarada/);
+    expect(src('agn-traducciones-independencia-1816').evidence).toBe('primary_document');
+    expect(src('agn-traducciones-independencia-1816').note).toMatch(/no equivale a haber leído/);
+  });
+  it('ambos períodos quedan validados y conservan fechas y c. 1860', () => {
+    for (const id of ['virreinato', 'independencia']) {
+      const p = data.periods.find((x) => x.id === id)!;
+      expect(p.validation.status).toBe('validated');
+      expect(p.sourceIds.map(src).some(isPublishableEvidence)).toBe(true);
+    }
+    expect(data.periods.find((x) => x.id === 'independencia')!.end).toEqual({ year: 1860, precision: 'circa', label: 'c. 1860' });
   });
 });
