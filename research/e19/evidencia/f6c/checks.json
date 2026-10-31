@@ -1,0 +1,165 @@
+[
+  {
+    "command": [
+      "node",
+      "scripts/build-editorial.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.12,
+    "salida": "\u2713 public/data/editorial coincide con 4C (10 acontecimientos s\u00f3lidos; 5 condicionados retenidos)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-narrative.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.15,
+    "salida": "\u2713 public/data/narrative coincide con 6G y 6I (7 cap\u00edtulos, 44 escenas, 10 pasos de Malvinas; 36 puntos de c\u00e1mara; 36 decisiones humanas pendientes; nada aprobado)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-events.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.2,
+    "salida": "\u2713 eventos.json coincide con 6C\u20136F (144 acontecimientos, 7 ampliaciones de batalla, 3 s\u00edmbolos, 3 hitos culturales; nada aprobado)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-resources.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.13,
+    "salida": "\u2713 recursos coinciden con 6O (Colton 1855: 3.7 MiB, SHA-256 4bd6b7b7651e\u2026; Aguadita: ficha sin ubicaci\u00f3n; nada aprobado)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-provincial-reference.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.64,
+    "salida": "\u2713 l\u00edmites provinciales de referencia coinciden con la base 2010 (23 tramos, 3467 v\u00e9rtices)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-places.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.28,
+    "salida": "\u2713 localizaciones coinciden con su fuente (17 lugares, 26 hip\u00f3tesis, 21 referencias, 32 fuentes; nada aprobado)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-jurisdicciones.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 2.99,
+    "salida": "\u2713 atribuci\u00f3n administrativa: 6 archivos coinciden con la tabla (1869, 1895, 1947, 1960, 1991)\n  1869: 291 unidades \u2192 22 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 9.5e-16\n  1895: 424 unidades \u2192 27 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 7.6e-16\n  1947: 482 unidades \u2192 26 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 3.8e-16\n  1960: 508 unidades \u2192 25 grupos; huecos 0, cruces 1, anidados 1, solapes de lado 0, \u0394superficie m\u00e1x. 2.4e-16\n  1991: 524 unidades \u2192 25 grupos; huecos 0, cruces 1, anidados 1, solapes de lado 0, \u0394superficie m\u00e1x. 3.8e-16\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-estados.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.22,
+    "salida": "\u2713 cat\u00e1logo de estados v\u00e1lido y coincide con lo publicado (53 estados, 19 cambios, 13 conflictos)\n! estado E-tierra-del-fuego-3b: no tiene un tramo cierto (las cotas de inicio y fin se tocan)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-estados-tiempos.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.16,
+    "salida": "\u2713 fechas de estado v\u00e1lidas y coinciden con lo publicado (54 escenas, 10 censos, 147 acontecimientos, 1 ep\u00edlogo; 5 lecturas representativas, 19 con geometr\u00eda suprimida)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/build-territorios-historicos.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.2,
+    "salida": "territorios hist\u00f3ricos: OK (25 asentamientos, 39 organizaciones, 18 v\u00ednculos)\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/sync-data.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.73,
+    "salida": "\u2713 public/data coincide con /home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/data/derived/fase5b/baseline-3b (17 archivos verificados)\n"
+  },
+  {
+    "command": [
+      "node",
+      "../research/e19/evidencia/integrar-aplicabilidad.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.15,
+    "salida": "\u2713 aplicabilidad declarada coincide\n"
+  },
+  {
+    "command": [
+      "node",
+      "../research/e19/evidencia/integrar-territorios.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.23,
+    "salida": "\u2713 integraci\u00f3n territorial coincide\n"
+  },
+  {
+    "command": [
+      "node",
+      "node_modules/vite-node/vite-node.mjs",
+      "../research/e19/evidencia/matriz-anual.ts",
+      "--",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 1.71,
+    "salida": "\u2713 matriz anual coincide (511 a\u00f1os)\n"
+  },
+  {
+    "command": [
+      "node",
+      "../research/e19/evidencia/f6b/publicacion-inventario.mjs",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.91,
+    "salida": "{\"unidades\":304,\"antes\":55,\"excluidos\":81,\"registros\":130,\"componenteSha256\":\"00d5a496a0018af9bdf11134dfde6805f6df1140912ad44555adf8452380a609\",\"camposSinProyeccion\":[]}\n"
+  },
+  {
+    "command": [
+      "node",
+      "scripts/publish.mjs",
+      "check",
+      "--json"
+    ],
+    "exit": 1,
+    "seconds": 0.84,
+    "salida": "Compilaci\u00f3n p\u00fablica \u00b7 contenido de revisi\u00f3n: 304 unidades aprobables \u00b7 registro: /home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend/content/aprobaciones.json\n\nUnidades por tipo (aprobadas / total \u00b7 excluidas sin remedio \u00b7 con problemas pendientes):\n  scene        0 / 54  \u00b7 1 excluidas \u00b7 0 con problemas\n  event        0 / 144 \u00b7 5 excluidas \u00b7 0 con problemas\n  child        0 / 7   \u00b7 0 excluidas \u00b7 0 con problemas\n  symbol       0 / 3   \u00b7 0 excluidas \u00b7 0 con problemas\n  cultural     0 / 3   \u00b7 0 excluidas \u00b7 0 con problemas\n  paragraph    0 / 26  \u00b7 0 excluidas \u00b7 0 con problemas\n  point        0 / 36  \u00b7 0 excluidas \u00b7 0 con problemas\n  resource     0 / 2   \u00b7 0 excluidas \u00b7 0 con problemas\n  place        0 / 17  \u00b7 0 excluidas \u00b7 0 con problemas\n  epilogue     0 / 1   \u00b7 0 excluidas \u00b7 0 con problemas\n  symbolcard   0 / 4   \u00b7 0 excluidas \u00b7 0 con problemas\n  component    0 / 7   \u00b7 0 excluidas \u00b7 4 con problemas\n\nLa compilaci\u00f3n p\u00fablica est\u00e1 BLOQUEADA. Qu\u00e9 falta:\n  - El registro de aprobaciones est\u00e1 vac\u00edo: el autor no aprob\u00f3 ninguna unidad.\n  - Falta: Aprobar el componente cartogr\u00e1fico base \u00abcomponent:censos\u00bb (contorno y cortes censales; sin \u00e9l el mapa no puede dibujarse).\n  - Falta: aprobar al menos una escena (unidad \u00abscene:<id>\u00bb), con sus alcances completos y los reconocimientos que pida.\n  - Falta: la \u00abdeclaracionPublica\u00bb del autor (el texto de alcance que acompa\u00f1a a la compilaci\u00f3n p\u00fablica).\n  (Este mecanismo nunca aprueba por su cuenta: las aprobaciones las escribe el autor en content/aprobaciones.json, por unidad y sobre su versi\u00f3n exacta.)\n\n{\n  \"ok\": false,\n  \"blockers\": [\n    \"El registro de aprobaciones est\u00e1 vac\u00edo: el autor no aprob\u00f3 ninguna unidad.\",\n    \"Falta: Aprobar el componente cartogr\u00e1fico base \u00abcomponent:censos\u00bb (contorno y cortes censales; sin \u00e9l el mapa no puede dibujarse).\",\n    \"Falta: aprobar al menos una escena (unidad \u00abscene:<id>\u00bb), con sus alcances completos y los reconocimientos que pida.\",\n    \"Falta: la \u00abdeclaracionPublica\u00bb del autor (el texto de alcance que acompa\u00f1a a la compilaci\u00f3n p\u00fablica).\"\n  ],\n  \"approved\": []\n}\n"
+  }
+]

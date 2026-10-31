@@ -108,8 +108,8 @@ describe('jerarquía visual', () => {
     expect(screen.getByTestId('census-frame')).toHaveAttribute('data-quiet', 'true');
   });
   it('sin estado histórico (escena sin geometría) el contorno mantiene su tono normal fuera de los capítulos coloniales', async () => {
-    // E19 (cambio intencional): s14 tiene ahora reconstrucción parcial; la escena sin geometría de referencia es la guerra de 1982 (supresión vigente).
-    mount('#h=malvinas-07');
+    // V3B: 1982 mantiene el continente. 2026 está fuera del alcance del catálogo y conserva la prueba de referencia sin geometría histórica.
+    mount('#h=malvinas-10');
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-tone', 'normal');
   });

@@ -27,6 +27,17 @@ const grupos = () => [...(layer()?.querySelectorAll('[data-group]') ?? [])].map(
 const sedes = (c: HTMLElement) => [...c.querySelectorAll('[data-testid^="horg-"]')].map((e) => e.getAttribute('data-entidades')!).join(' ');
 
 describe('consulta directa de revisión dentro de la misma escena', () => {
+  it('una fecha directa anterior veta también el acontecimiento enfocado, sin anticipar Tucumán 1812 en 1516', async () => {
+    const calls: string[] = [];
+    const fetchDisk = diskFetch();
+    renderApp('#h=s07&e=6D%3Ah08-tucuman&fecha=1516', async (url: string) => { calls.push(url); return fetchDisk(url); });
+    await waitFor(() => expect(screen.getByTestId('story').dataset.consulta).toBe('1516-01-01..1516-12-31'));
+    await waitFor(() => expect(calls.some((url) => url.endsWith('/territorios/historicos.json'))).toBe(true));
+    await act(async () => { await new Promise((r) => setTimeout(r, 100)); });
+    expect(screen.getByTestId('story-map').getAttribute('data-process-plan')).not.toContain('6D:h08-tucuman');
+    expect(document.querySelector('[data-evento="6D:h08-tucuman"]')).toBeNull();
+    expect(document.querySelector('[data-testid="settlement-tucuman"]')).toBeNull();
+  });
   // E19 tanda 2: con las aplicabilidades de H5, en 1874 el Chaco (territorio) usa la forma homóloga y Santa Fe conserva la de 1869.
   it('s14 con fecha=1874: atribución 1869 por jurisdicción; Chaco con forma homóloga; sedes cedidas a su propia atribución; la leyenda lo explica', async () => {
     const { container } = renderApp('#h=s14&fecha=1874');
@@ -107,11 +118,17 @@ describe('orden de capas y sedes', () => {
     await waitFor(() => expect(container.querySelector('[data-testid="settlement-buenos-aires"]')?.getAttribute('data-icon')).toBe('politico'), { timeout: 8000 });
     expect(container.querySelector('[data-asentamiento="buenos-aires"]')).not.toBeNull();
   });
-  it('1516 (Solís): esquema de dirección general fuera del mapa, sin ruta y sin ciudades coloniales', async () => {
+  it('1516 (Solís): señal regional sobre el mapa y dirección ilustrativa sin ruta ni ciudades coloniales', async () => {
     const { container } = renderApp('#h=qc-solis');
-    const fc = await screen.findByTestId('esquema-direccion', {}, { timeout: 8000 });
-    expect(fc.textContent).toMatch(/Atlántico → estuario del Plata/); // E19 tanda 2: esquema por dato (H1)
-    expect(fc.textContent).toMatch(/no itinerario/);
+    // V3 sustituye intencionadamente el recuadro por una señal proyectada. No basta con buscar texto.
+    const direction = await screen.findByTestId('illustrative-direction', {}, { timeout: 4000 });
+    expect(direction.closest('[data-testid="story-svg"]')).not.toBeNull();
+    const process = direction.closest('[data-testid="narrative-process"]')!;
+    expect(process).toHaveAttribute('data-regional', 'true');
+    expect(process).toHaveAttribute('data-ruta', 'ninguna');
+    expect(process.textContent).toMatch(/no itinerario documentado/);
+    expect(process.querySelector('polygon,ellipse,circle')).toBeNull();
+    expect(screen.queryByTestId('esquema-direccion')).toBeNull();
     await new Promise((r) => setTimeout(r, 200));
     expect(container.querySelectorAll('[data-testid^="hcity-"]').length).toBe(0);
   });

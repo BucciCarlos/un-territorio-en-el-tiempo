@@ -1,0 +1,219 @@
+{
+  "nota": "Adaptador V3 anterior recuperado por git show HEAD, SHA contrastado con el respaldo inicial; evaluación aislada sobre el mismo catálogo. No se restauró ni modificó producción.",
+  "antes": {
+    "consulta": {
+      "entradaId": "consulta:1982-01-01..1982-12-31",
+      "tipo": "escena",
+      "hilo": "principal",
+      "fecha": {
+        "desde": "1982-01-01",
+        "hasta": "1982-12-31",
+        "etiqueta": "1982"
+      },
+      "modo": "estado",
+      "geometria": "suprimida",
+      "compilacion": "revision",
+      "opciones": {
+        "contrato": "parcial-v1"
+      }
+    },
+    "grupos": [],
+    "controles": [
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Reino Unido",
+          "tipo": "administracion_efectiva",
+          "ambito": "Islas Malvinas",
+          "certeza": "media",
+          "desde": "inicio_estado",
+          "hasta": {
+            "tipo": "dia",
+            "valor": "1982-04-02",
+            "certeza": "alta"
+          },
+          "fuentes": [
+            {
+              "evento": "6E:h1833-03"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      },
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Argentina",
+          "tipo": "administracion_de_facto",
+          "ambito": "Islas Malvinas (en Georgias del Sur, del 3 al 25 de abril)",
+          "certeza": "media",
+          "desde": {
+            "tipo": "dia",
+            "valor": "1982-04-02",
+            "certeza": "alta"
+          },
+          "hasta": {
+            "tipo": "dia",
+            "valor": "1982-06-14",
+            "certeza": "alta"
+          },
+          "fuentes": [
+            {
+              "evento": "6E:g0402"
+            },
+            {
+              "evento": "6E:g0614"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      },
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Reino Unido",
+          "tipo": "administracion_efectiva",
+          "ambito": "Islas Malvinas",
+          "certeza": "media",
+          "desde": {
+            "tipo": "dia",
+            "valor": "1982-06-14",
+            "certeza": "alta"
+          },
+          "hasta": "fin_estado",
+          "fuentes": [
+            {
+              "evento": "6E:h1833-03"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      }
+    ]
+  },
+  "despues": {
+    "consulta": {
+      "entradaId": "consulta:1982-01-01..1982-12-31",
+      "tipo": "escena",
+      "hilo": "principal",
+      "fecha": {
+        "desde": "1982-01-01",
+        "hasta": "1982-12-31",
+        "etiqueta": "1982"
+      },
+      "modo": "estado",
+      "geometria": "suprimida",
+      "compilacion": "revision",
+      "opciones": {
+        "contrato": "parcial-v1",
+        "entidadesSuprimidas": [
+          "antartida-islas"
+        ]
+      }
+    },
+    "grupos": [
+      "1960-buenos-aires",
+      "1960-catamarca",
+      "1960-chaco",
+      "1960-chubut",
+      "1960-ciudad-de-buenos-aires",
+      "1960-cordoba",
+      "1960-corrientes",
+      "1960-entre-rios",
+      "1960-formosa",
+      "1960-jujuy",
+      "1960-la-pampa",
+      "1960-la-rioja",
+      "1960-mendoza",
+      "1960-misiones",
+      "1960-neuquen",
+      "1960-rio-negro",
+      "1960-salta",
+      "1960-san-juan",
+      "1960-san-luis",
+      "1960-santa-cruz",
+      "1960-santa-fe",
+      "1960-santiago-del-estero",
+      "1960-tierra-del-fuego",
+      "1960-tucuman"
+    ],
+    "controles": [
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Reino Unido",
+          "tipo": "administracion_efectiva",
+          "ambito": "Islas Malvinas",
+          "certeza": "media",
+          "desde": "inicio_estado",
+          "hasta": {
+            "tipo": "dia",
+            "valor": "1982-04-02",
+            "certeza": "alta"
+          },
+          "fuentes": [
+            {
+              "evento": "6E:h1833-03"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      },
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Argentina",
+          "tipo": "administracion_de_facto",
+          "ambito": "Islas Malvinas (en Georgias del Sur, del 3 al 25 de abril)",
+          "certeza": "media",
+          "desde": {
+            "tipo": "dia",
+            "valor": "1982-04-02",
+            "certeza": "alta"
+          },
+          "hasta": {
+            "tipo": "dia",
+            "valor": "1982-06-14",
+            "certeza": "alta"
+          },
+          "fuentes": [
+            {
+              "evento": "6E:g0402"
+            },
+            {
+              "evento": "6E:g0614"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      },
+      {
+        "entidad": "antartida-islas",
+        "nombre": "Malvinas, islas del Atlántico Sur y sector antártico",
+        "control": {
+          "agente": "Reino Unido",
+          "tipo": "administracion_efectiva",
+          "ambito": "Islas Malvinas",
+          "certeza": "media",
+          "desde": {
+            "tipo": "dia",
+            "valor": "1982-06-14",
+            "certeza": "alta"
+          },
+          "hasta": "fin_estado",
+          "fuentes": [
+            {
+              "evento": "6E:h1833-03"
+            }
+          ],
+          "vigencia": "posible"
+        }
+      }
+    ]
+  }
+}

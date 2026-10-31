@@ -1,0 +1,444 @@
+{
+  "base": "http://127.0.0.1:4414/",
+  "results": [
+    {
+      "id": "1550",
+      "hash": "#h=s03",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "1550-1366.jpg",
+      "state": {
+        "id": "scene:s03",
+        "consulta": "1550-01-01..1550-12-31",
+        "plan": "6C:el-barco-1550:referencia:barco-i",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-i",
+            "previous": "false",
+            "box": {
+              "x": 583.5,
+              "y": 229.5,
+              "width": 239,
+              "height": 99
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6C:el-barco-1550",
+            "region": "true",
+            "anchor": "referencia:barco-i"
+          }
+        ],
+        "arrows": [],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1551",
+      "hash": "#h=qc-barco-ii",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "1551-1366.jpg",
+      "state": {
+        "id": "scene:qc-barco-ii",
+        "consulta": "1551-01-01..1551-12-31",
+        "plan": "6R:barco-ii-1551:referencia:barco-i 6R:barco-ii-1551:referencia:barco-ii",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-i",
+            "previous": "true",
+            "box": {
+              "x": 598.8272094726562,
+              "y": 313.7029724121094,
+              "width": 263.4000244140625,
+              "height": 99
+            }
+          },
+          {
+            "id": "barco-ii",
+            "previous": "false",
+            "box": {
+              "x": 494,
+              "y": 82.21867370605469,
+              "width": 288.21173095703125,
+              "height": 110
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6R:barco-ii-1551",
+            "region": "true",
+            "anchor": "referencia:barco-i"
+          },
+          {
+            "event": "6R:barco-ii-1551",
+            "region": "true",
+            "anchor": "referencia:barco-ii"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-i-ii",
+            "from": "barco-i",
+            "to": "barco-ii"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1552",
+      "hash": "#h=qc-barco-iii",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "1552-1366.jpg",
+      "state": {
+        "id": "scene:qc-barco-iii",
+        "consulta": "1552-01-01..1552-12-31",
+        "plan": "6R:barco-iii-1552:referencia:barco-ii 6R:barco-iii-1552:referencia:barco-iii",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-ii",
+            "previous": "true",
+            "box": {
+              "x": 494,
+              "y": 82,
+              "width": 249.8372802734375,
+              "height": 105.193115234375
+            }
+          },
+          {
+            "id": "barco-iii",
+            "previous": "false",
+            "box": {
+              "x": 660.4353637695312,
+              "y": 319.2115478515625,
+              "width": 239,
+              "height": 99
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6R:barco-iii-1552",
+            "region": "true",
+            "anchor": "referencia:barco-ii"
+          },
+          {
+            "event": "6R:barco-iii-1552",
+            "region": "true",
+            "anchor": "referencia:barco-iii"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-ii-iii",
+            "from": "barco-ii",
+            "to": "barco-iii"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1553",
+      "hash": "#h=qc-santiago",
+      "viewport": {
+        "width": 1366,
+        "height": 768
+      },
+      "file": "1553-1366.jpg",
+      "state": {
+        "id": "scene:qc-santiago",
+        "consulta": "1553-01-01..1553-12-31",
+        "plan": "6C:santiago-del-estero-1553:referencia:barco-iii 6C:santiago-del-estero-1553:referencia:santiago-del-estero",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-iii",
+            "previous": "true",
+            "box": {
+              "x": 531.5526123046875,
+              "y": 209.73394775390625,
+              "width": 263.39996337890625,
+              "height": 99
+            }
+          },
+          {
+            "id": "santiago-del-estero",
+            "previous": "false",
+            "box": {
+              "x": 814.01513671875,
+              "y": 243.28546142578125,
+              "width": 294.691162109375,
+              "height": 104
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6C:santiago-del-estero-1553",
+            "region": "true",
+            "anchor": "referencia:barco-iii"
+          },
+          {
+            "event": "6C:santiago-del-estero-1553",
+            "region": "false",
+            "anchor": "referencia:santiago-del-estero"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-iii-santiago",
+            "from": "barco-iii",
+            "to": "santiago-del-estero"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1550",
+      "hash": "#h=s03",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "1550-1440.jpg",
+      "state": {
+        "id": "scene:s03",
+        "consulta": "1550-01-01..1550-12-31",
+        "plan": "6C:el-barco-1550:referencia:barco-i",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-i",
+            "previous": "false",
+            "box": {
+              "x": 631.5,
+              "y": 289.5,
+              "width": 239,
+              "height": 99
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6C:el-barco-1550",
+            "region": "true",
+            "anchor": "referencia:barco-i"
+          }
+        ],
+        "arrows": [],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1551",
+      "hash": "#h=qc-barco-ii",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "1551-1440.jpg",
+      "state": {
+        "id": "scene:qc-barco-ii",
+        "consulta": "1551-01-01..1551-12-31",
+        "plan": "6R:barco-ii-1551:referencia:barco-i 6R:barco-ii-1551:referencia:barco-ii",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-i",
+            "previous": "true",
+            "box": {
+              "x": 875.6940307617188,
+              "y": 402.41583251953125,
+              "width": 242.42584228515625,
+              "height": 99
+            }
+          },
+          {
+            "id": "barco-ii",
+            "previous": "false",
+            "box": {
+              "x": 768.5547485351562,
+              "y": 175.479248046875,
+              "width": 226.423828125,
+              "height": 99
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6R:barco-ii-1551",
+            "region": "true",
+            "anchor": "referencia:barco-i"
+          },
+          {
+            "event": "6R:barco-ii-1551",
+            "region": "true",
+            "anchor": "referencia:barco-ii"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-i-ii",
+            "from": "barco-i",
+            "to": "barco-ii"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1552",
+      "hash": "#h=qc-barco-iii",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "1552-1440.jpg",
+      "state": {
+        "id": "scene:qc-barco-iii",
+        "consulta": "1552-01-01..1552-12-31",
+        "plan": "6R:barco-iii-1552:referencia:barco-ii 6R:barco-iii-1552:referencia:barco-iii",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-ii",
+            "previous": "true",
+            "box": {
+              "x": 717.1719360351562,
+              "y": 168.75009155273438,
+              "width": 242.42578125,
+              "height": 99
+            }
+          },
+          {
+            "id": "barco-iii",
+            "previous": "false",
+            "box": {
+              "x": 925.51513671875,
+              "y": 409.7917175292969,
+              "width": 226.423828125,
+              "height": 99
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6R:barco-iii-1552",
+            "region": "true",
+            "anchor": "referencia:barco-ii"
+          },
+          {
+            "event": "6R:barco-iii-1552",
+            "region": "true",
+            "anchor": "referencia:barco-iii"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-ii-iii",
+            "from": "barco-ii",
+            "to": "barco-iii"
+          }
+        ],
+        "overflow": false
+      }
+    },
+    {
+      "id": "1553",
+      "hash": "#h=qc-santiago",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "file": "1553-1440.jpg",
+      "state": {
+        "id": "scene:qc-santiago",
+        "consulta": "1553-01-01..1553-12-31",
+        "plan": "6C:santiago-del-estero-1553:referencia:barco-iii 6C:santiago-del-estero-1553:referencia:santiago-del-estero",
+        "nodes": [],
+        "cities": 0,
+        "seats": [
+          {
+            "id": "barco-iii",
+            "previous": "true",
+            "box": {
+              "x": 570.2144775390625,
+              "y": 263.2030944824219,
+              "width": 263.4000244140625,
+              "height": 99
+            }
+          },
+          {
+            "id": "santiago-del-estero",
+            "previous": "false",
+            "box": {
+              "x": 588.642333984375,
+              "y": 309.8229064941406,
+              "width": 323.699951171875,
+              "height": 104
+            }
+          }
+        ],
+        "contextRefs": [],
+        "groups": [],
+        "marks": [
+          {
+            "event": "6C:santiago-del-estero-1553",
+            "region": "true",
+            "anchor": "referencia:barco-iii"
+          },
+          {
+            "event": "6C:santiago-del-estero-1553",
+            "region": "false",
+            "anchor": "referencia:santiago-del-estero"
+          }
+        ],
+        "arrows": [
+          {
+            "id": "barco-iii-santiago",
+            "from": "barco-iii",
+            "to": "santiago-del-estero"
+          }
+        ],
+        "overflow": false
+      }
+    }
+  ],
+  "errors": []
+}

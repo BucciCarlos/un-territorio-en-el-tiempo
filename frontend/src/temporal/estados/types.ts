@@ -132,7 +132,9 @@ export interface ConsultaEstado {
   compilacion: 'revision' | 'publica';
   /** `proxyParcial: true` NO se admite (interruptor permisivo): el resolutor lanza ProxyParcialNoHabilitado. La resolución por entidad se pide con un
    *  CONTRATO versionado (`contrato: 'parcial-v1'`), cuyas condiciones están declaradas en CONDICIONES_PARCIAL_V1; una versión desconocida lanza. */
-  opciones?: { proxyParcial?: false; contrato?: ContratoParcialId };
+  opciones?: { proxyParcial?: false; contrato?: ContratoParcialId;
+    /** Alcance explícito de una supresión localizada. Sin este campo la supresión sigue siendo global. */
+    entidadesSuprimidas?: readonly string[] };
 }
 export type CatalogoEstado = 'dentro_del_alcance' | 'antes_del_alcance' | 'despues_del_alcance' | 'sin_fecha' | 'sin_estado_por_entrada';
 export type MotivoSinDibujo =

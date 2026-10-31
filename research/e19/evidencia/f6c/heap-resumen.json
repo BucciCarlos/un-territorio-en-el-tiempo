@@ -1,0 +1,80 @@
+[
+  {
+    "archivo": "/tmp/e19-f6c/e18-final.heapsnapshot",
+    "bytes": 42198138,
+    "sha256": "6aa2c1fe05e3f6bb23be7e36ad4577100cb1803e0f587ed30acccd17e7fcb176",
+    "documentos": [
+      {
+        "rol": "historical_territories_layers",
+        "heapNodeId": 173085,
+        "campos": {
+          "asentamientos": {
+            "bytesDeSubgrafoPropio": 27780,
+            "nodos": 710
+          },
+          "organizaciones": {
+            "bytesDeSubgrafoPropio": 37432,
+            "nodos": 905
+          }
+        }
+      },
+      {
+        "rol": "historical_states_catalog",
+        "heapNodeId": 529627,
+        "campos": {
+          "estados": {
+            "bytesDeSubgrafoPropio": 119064,
+            "nodos": 4215
+          }
+        }
+      }
+    ],
+    "limite": "Tama\u00f1o aproximado de subgrafos de propiedades/elementos; puede incluir referencias compartidas. No es tama\u00f1o retenido exclusivo ni RAM nativa SVG. Snapshots temporales excluidos del repositorio."
+  },
+  {
+    "archivo": "/tmp/e19-f6c/optimizado-final.heapsnapshot",
+    "bytes": 46144183,
+    "sha256": "5e9782685ae8ffe8491d19c0738f4cd7a11887314b349391a846f52a877809da",
+    "documentos": [
+      {
+        "rol": "administrative_attribution",
+        "heapNodeId": 68793,
+        "campos": {
+          "features": {
+            "bytesDeSubgrafoPropio": 637304,
+            "nodos": 28943
+          },
+          "arcos": {
+            "bytesDeSubgrafoPropio": 138816,
+            "nodos": 6350
+          }
+        }
+      },
+      {
+        "rol": "historical_territories_layers",
+        "heapNodeId": 79451,
+        "campos": {
+          "asentamientos": {
+            "bytesDeSubgrafoPropio": 47536,
+            "nodos": 1160
+          },
+          "organizaciones": {
+            "bytesDeSubgrafoPropio": 95900,
+            "nodos": 2552
+          }
+        }
+      },
+      {
+        "rol": "historical_states_catalog",
+        "heapNodeId": 362301,
+        "campos": {
+          "estados": {
+            "bytesDeSubgrafoPropio": 184368,
+            "nodos": 6566
+          }
+        }
+      }
+    ],
+    "limite": "Tama\u00f1o aproximado de subgrafos de propiedades/elementos; puede incluir referencias compartidas. No es tama\u00f1o retenido exclusivo ni RAM nativa SVG. Snapshots temporales excluidos del repositorio."
+  }
+]

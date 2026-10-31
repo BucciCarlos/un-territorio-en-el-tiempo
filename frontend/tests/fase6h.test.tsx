@@ -321,7 +321,7 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     expect(screen.getByTestId('story-provinces')).toBeInTheDocument();
   });
 
-  it('lo único que se dibuja como trazado sigue siendo referencia: contorno, retícula y límites actuales (las manchas indígenas son elipses, no trazados)', async () => {
+  it('distingue referencias, atribución retrospectiva y signos de acontecimiento sin nuevas superficies territoriales', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s12');
     await waitReady(container);
@@ -332,7 +332,9 @@ describe('límites provinciales actuales de referencia (derivados, sin geometrí
     // 7T-D: los símbolos del piloto de iconografía (bandera, monumento, espadas) son marcas de 14 px, no trazados territoriales
     // E19 (cambio intencional): s12 (13-X-1862) dibuja la atribución retrospectiva aplicable por jurisdicción (AT, `data-boundaries="retrospective"`);
     // sigue sin haber fronteras de época ni otras capas territoriales.
-    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line, .sx-evicon path, [data-testid="attribution-layer"][data-boundaries="retrospective"] path, path.sx-prov')]; // límites actuales agregados (secundarios) sobre la atribución
+    // V3: corchetes y glifos de tamaño gráfico, anclados al mapa; no son una delimitación ni un itinerario.
+    const processPaths = [...svg.querySelectorAll('[data-testid="narrative-process"][data-ruta="ninguna"] path.sx-process__corners, [data-testid="narrative-process"][data-ruta="ninguna"] path.sx-process__glyph')];
+    const allowed = [...svg.querySelectorAll('.sx-grat path, .sx-ref path, .sx-base path, pattern line, .sx-evicon path, [data-testid="attribution-layer"][data-boundaries="retrospective"] path, path.sx-prov'), ...processPaths]; // límites actuales agregados (secundarios) sobre la atribución
     for (const p of svg.querySelectorAll('path')) expect(allowed.includes(p), p.outerHTML.slice(0, 80)).toBe(true);
     expect(screen.getByTestId('story-reference')).toHaveAttribute('data-layer-role', 'contemporary_reference');
     expect(container.querySelector('[data-layer-category], [data-layer-id], .marker, .shape--census')).toBeNull();

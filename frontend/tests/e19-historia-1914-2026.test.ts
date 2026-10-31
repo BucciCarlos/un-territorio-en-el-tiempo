@@ -40,7 +40,8 @@ const COBERTURA: Cobertura[] = [
     // F6A unificó la supresión directa; esta omisión técnica ya no corresponde.
     const r = consultarTemporal(consultaDirecta('1982'), null, prepararDocumentos(EST, TIE), 'revision', 'parcial-v1')!;
     expect(r.resultado.consulta.geometria).toBe('suprimida');
-    expect(r.parcial!.grupos).toEqual([]);
+    expect(r.resultado.parcial!.grupos.some(g=>g.entidad==='antartida-islas')).toBe(false);
+    expect(r.resultado.parcial!.grupos.some(g=>g.entidad==='cordoba')).toBe(true);
     expect(r.control.map((c) => c.control.agente)).toEqual(['Reino Unido', 'Argentina', 'Reino Unido']);
     expect(r.control[1]!.control).toMatchObject({ desde: { tipo: 'dia', valor: '1982-04-02' }, hasta: { tipo: 'dia', valor: '1982-06-14' } });
     expect(r.entidades.find((e) => e.entidad === 'antartida-islas')!.estados.length).toBeGreaterThan(0);

@@ -1,0 +1,1296 @@
+{
+  "fase": "E19-F6C",
+  "fecha": "2026-10-31T07:47:21.876848+00:00",
+  "checkpointPreopt": "6ee3c13bd58a9b90daaa9d82443d3bb0a7ad0b3b",
+  "e18": "601705a7e7a24a34ec0a49009b99a9c7c41a357b",
+  "nota": "No incluye su propia huella. Solo dos archivos de aplicaci\u00f3n cambian; datos y 304 hashes editoriales intactos. Los snapshots completos de heap permanecen privados en /tmp.",
+  "archivos": [
+    {
+      "ruta": "frontend/src/story/Story.tsx",
+      "bytes": 72098,
+      "sha256": "969781d826dba568e2a1ea8ed493afdd210897796f5f8399faa469d18100c2ee",
+      "sha256Checkpoint": "d9377cc75a5a4aaa880d08a57c8086e587227a53684642c22c9b3a776eea25e4"
+    },
+    {
+      "ruta": "frontend/src/story/Rail.tsx",
+      "bytes": 13414,
+      "sha256": "c0f3a89dcb536c99b19a2cecbe26032934a96d18a61d99bc654e81b2edad3efc",
+      "sha256Checkpoint": "148092339e26c8048b666248fd2b842a53853d4089b8e8bc65589909b34ae697"
+    },
+    {
+      "ruta": "frontend/tests/e19-f6c-rendimiento.test.tsx",
+      "bytes": 3595,
+      "sha256": "7520eadd391c69198cdc8f0c565a46329fb8694f5826036d00d3080b31328c5a",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/AGENTE-F6C.md",
+      "bytes": 23445,
+      "sha256": "235f7586367f73dca7d5088134796604fe5ba1dad57b7324f4a2be6c06ce2e1d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/INFORME-E19-I.md",
+      "bytes": 13106,
+      "sha256": "411209cdc8d25de15eabe330a7b50f59ba34199453339c1767c41a4c1c8888d7",
+      "sha256Checkpoint": "b4835b8a1800045a09840a740210afcbe651ca8a6b10728f4a52b0e979b465b8"
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/README.md",
+      "bytes": 6164,
+      "sha256": "9780a3c9797d98d97021dcfe18f7534cdd960a8d989fc15d3dd21d7e4844648e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/analizar-heap.py",
+      "bytes": 2393,
+      "sha256": "ad1a628bb23c5383b47568603ed27159937efc9665f59f985411d6e27ef81b4f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/build-final-run.json",
+      "bytes": 316,
+      "sha256": "97b6ddf74c565a26110deaa10377cdaf560af281b79f4651bd2f15c67fa6137b",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/build-optimizado-run.json",
+      "bytes": 315,
+      "sha256": "2a3d65769c5c2c601c1e116869e1ea47bf457ef5514e0ac1a245be754b47cf9d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/checks-final.json",
+      "bytes": 7569,
+      "sha256": "2cac3ba58101fb7de02871efb662e7d233e6c23f0082fd54932a73b991c57360",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/checks.json",
+      "bytes": 7568,
+      "sha256": "f8bdb80f8c0d39323c4f5a0c986a3f5d46c4188404f63eecb9fc35dfd308180e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/ciclos-final.json",
+      "bytes": 12216,
+      "sha256": "cf61132c47a228112ced640965d35ae10d74b67bb78a07a93418070f88b35bf2",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/ciclos.mjs",
+      "bytes": 1266,
+      "sha256": "cc1f88d40ebb1e012b5812c51fff37fe785e04255f0007883c54617286bdf695",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparabilidad-run.json",
+      "bytes": 272,
+      "sha256": "f2a4d600d154a7c8760e14b746c0b0f692ceda4ee1895634451c316ab24b203c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparabilidad.json",
+      "bytes": 134016,
+      "sha256": "f906c03752fac2da3757de7ef3f5b486d96c37536b30b3ca80ec26056d1d2bcc",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparabilidad.mjs",
+      "bytes": 2180,
+      "sha256": "e73386df1cb5add65a28bdd74ec994bffee811b3f220b0df2dbfcfc32e99a78f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparacion-desktop.json",
+      "bytes": 147651,
+      "sha256": "c2a7f4ea528a8238e7b35662b3d595f52372174a4b5aa753f68925d9c8dbe0b7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparacion-final-desktop.json",
+      "bytes": 147018,
+      "sha256": "82ed4b268375f69f6d92c0fb3b50931a7d61370595effe019567f6edc70b46e3",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparacion-final-mob360.json",
+      "bytes": 39588,
+      "sha256": "ac1f65a70e878a92961327aa865c823c53fd6a00d225bcfa620fa54140d613cf",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparacion-final-mob390.json",
+      "bytes": 40371,
+      "sha256": "5260adbd6f31ac6b349abf35b96e95510635c1c888646284e753ea05a8579f8d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparacion-visual.json",
+      "bytes": 1282,
+      "sha256": "147790e8c4ba62c65ca4a99ef87b066e5ba3dcf2b368073c5eb4aef1a2a249da",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/comparar.mjs",
+      "bytes": 1234,
+      "sha256": "f53e2fda86ed81f3f2d23c2839bb292be314fca6912c2fe8781cedbe064592d0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/corregida-vitest.json",
+      "bytes": 1046,
+      "sha256": "4e90ec12989b28c123672fba4d7ed75765ecbc31aee5dd83673f24b894f9483f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/diagnosticos-final.json",
+      "bytes": 56982,
+      "sha256": "c3d2508346cd343b997973963a5aaee6ddba77ca3145532e34027235e98896bf",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/diagnosticos.mjs",
+      "bytes": 1829,
+      "sha256": "a06204ad473f6f52c29f1e7afa75677e936498ae6d2f7fd862bdd42ed90c4e18",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/dos-correcciones.json",
+      "bytes": 1380,
+      "sha256": "e62bc10e3b6f83416f74cd1f619b8398c7d27c8db03204520206255c02c23496",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/e18-atribucion.cpuprofile",
+      "bytes": 423552,
+      "sha256": "b452145ee4e06c621d89ce710a01522b5debbd24f3770b7147ef197971d2089d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/e18-traslados.cpuprofile",
+      "bytes": 400173,
+      "sha256": "0db10be21184b6282337f4880fb84dec4ba06360a0d1d005842e75383a9c1d4f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/entorno-final.json",
+      "bytes": 28002,
+      "sha256": "25d5f5c9658a70eb1dfa0b6f3804d2e6ad89896fd4ab21ef13f6894e265c434f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/entorno.json",
+      "bytes": 20753,
+      "sha256": "a3e0977264d7fdc0dff6e0c86df20e66abbeed12d4ddf6569ae52ba0862bbec4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/fuentes-congeladas.json",
+      "bytes": 323,
+      "sha256": "477da0a78bdfb593810d029d1a5a077a1498aa4d8fbb1a020f1aad34bafb1b62",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/heap-documentos-run.json",
+      "bytes": 274,
+      "sha256": "c9323a5537a34fcb8026c0630718bdc455468b5f0ccd90426f3726f353e97b76",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/heap-documentos.json",
+      "bytes": 3509,
+      "sha256": "cb7e0f0dab72c37a8bf5ee8b25560d58bcfde4a3059cf74afb801efeb25d69c3",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/heap-documentos.mjs",
+      "bytes": 1274,
+      "sha256": "a6c8bdf43340b33636068015fde923f0b9c970248b6f82549c8e41e59ae4eb11",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/heap-resumen.json",
+      "bytes": 2323,
+      "sha256": "4e623466e9b88c607042c2ecfea3d927d09bc0defec1f6f6c3c5f69b8f0e39b3",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/instrumento.mjs",
+      "bytes": 12376,
+      "sha256": "0209ce2cb4325e9a7fc657f19e67830dce647167bea8653f63aaa0e6729131b6",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/integridad.json",
+      "bytes": 754,
+      "sha256": "2bf5099fd129c625fb6eda3f608bef8669e96b6d41a2c83ede93d340e746b7a7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/integridad.mjs",
+      "bytes": 2395,
+      "sha256": "085ce0a25fa6eb48fc3a8d008fd2979684975af024178250834f51d5df2b0773",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/censo-desk.jpg",
+      "bytes": 136355,
+      "sha256": "67ae923db4db5f644bc27332e5e63e4824e2c0ef2b02d46644be7b3079ae3356",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/censo-mob360.jpg",
+      "bytes": 47766,
+      "sha256": "dfd0050d01156acf7ef42ee855defab93f91147b2e97adee8336129a8c5ece04",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/censo-mob390.jpg",
+      "bytes": 61670,
+      "sha256": "eb7471d5b1910660af06147ceab828b84098daf2ca2a61e6fd56429ddb3d9863",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/limites-on-desk.jpg",
+      "bytes": 144202,
+      "sha256": "aa0f9794de6a6939384eb9125fd6d8cfe9dc8c34863126d1114e295208e60c2b",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/limites-on-mob360.jpg",
+      "bytes": 42549,
+      "sha256": "204cd2f10b087c52e7caee5f2ec1de2c63343a977fd9dfbbc5476d24c243e0d9",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/limites-on-mob390.jpg",
+      "bytes": 57687,
+      "sha256": "c66004c4a5092e4cf49167770f1c1f54a2c1fea6cb39a914b93cef518448774d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/navegacion-publica.json",
+      "bytes": 12362,
+      "sha256": "891a91840f0f2e924e5e0011453f9aac91723b01286f55f48093fefd9a20fd44",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/pasos-desk.jpg",
+      "bytes": 117942,
+      "sha256": "873c14eea5eac8d2bc9a1098b8c24818b0815deb73992fce93e34a015eedc360",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/pasos-mob360.jpg",
+      "bytes": 42932,
+      "sha256": "c340f436ece070a10c2dbc0cd94c0b8c92de4c007b64367bdb5fc660a6687818",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/pasos-mob390.jpg",
+      "bytes": 54772,
+      "sha256": "fd06c7c48310218415cf2fb435dd2ebd3ce90281d050743414b008eb3fcd3a5e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-batalla-desk.jpg",
+      "bytes": 102276,
+      "sha256": "137e511e50ba0246f422d12abaaa8952409167412a69d37779428290c32a6644",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-batalla-mob360.jpg",
+      "bytes": 36638,
+      "sha256": "fc2f0288f2c0e9461dfcbae56e4e42b67cf904223698d1d1e8b640f9855e600f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-batalla-mob390.jpg",
+      "bytes": 52546,
+      "sha256": "73a3deda09acacdc4232756fc681a93acdea3bbb61487ff8c4209e0853b34f4e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-mayo-desk.jpg",
+      "bytes": 108057,
+      "sha256": "00872985df16faa29af7901e391f258e20e47b32cf2ac775cb734b84d734012b",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-mayo-mob360.jpg",
+      "bytes": 35346,
+      "sha256": "9fd1b6da20b6f4c7c5128583b689df62dfb1629e2e96a30ffdbb8a924331f506",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-mayo-mob390.jpg",
+      "bytes": 47052,
+      "sha256": "96ca1d86d4cd41ce07bb8c933f551fe3a0a77d23289ace3c9323a5e253a2c78d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-solis-desk.jpg",
+      "bytes": 109945,
+      "sha256": "71652c2aaca995e77458172808f859a8d2a3bd3f369b340e2905491ce4666ced",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-solis-mob360.jpg",
+      "bytes": 36330,
+      "sha256": "256a209d549eddb7c7163cfb983fc7dda50117a15f1d5a264621e831863597cd",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion/public-solis-mob390.jpg",
+      "bytes": 52734,
+      "sha256": "34cb2203796eecb3fcb4bf89f8cb691ab08d47be83e4d8667a8e9fbdcd2bd592",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/censo-desk.jpg",
+      "bytes": 136383,
+      "sha256": "c069b6cd66db33d7b219fb51d62d34e464dd5cfdaea5d6b6268cef4d8a052a14",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/censo-mob360.jpg",
+      "bytes": 47759,
+      "sha256": "8743d4a68969cef07ec153b5a1915b1ac022140082170a813a8c588800658772",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/censo-mob390.jpg",
+      "bytes": 61671,
+      "sha256": "2c93c994fc153ea5ffb964be54b3ca96400545d704f8a8506ed73c8786712b27",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/limites-on-desk.jpg",
+      "bytes": 144224,
+      "sha256": "1e5983c792abde75dc9dd10d68153cd3810fb372e60c7edb7f10c448270d586a",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/limites-on-mob360.jpg",
+      "bytes": 42559,
+      "sha256": "04654318425f2d6a0e5b7cb29419b2eed969d4e922c048be32bafdcad17c92b4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/limites-on-mob390.jpg",
+      "bytes": 57687,
+      "sha256": "c66004c4a5092e4cf49167770f1c1f54a2c1fea6cb39a914b93cef518448774d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/navegacion-publica.json",
+      "bytes": 12362,
+      "sha256": "ffd0a2b6c992e0da42d8bd3e0d55525cee675d0fc02c14f2e85c9933186c94b0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/pasos-desk.jpg",
+      "bytes": 117942,
+      "sha256": "873c14eea5eac8d2bc9a1098b8c24818b0815deb73992fce93e34a015eedc360",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/pasos-mob360.jpg",
+      "bytes": 42932,
+      "sha256": "c340f436ece070a10c2dbc0cd94c0b8c92de4c007b64367bdb5fc660a6687818",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/pasos-mob390.jpg",
+      "bytes": 54772,
+      "sha256": "fd06c7c48310218415cf2fb435dd2ebd3ce90281d050743414b008eb3fcd3a5e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-batalla-desk.jpg",
+      "bytes": 102276,
+      "sha256": "137e511e50ba0246f422d12abaaa8952409167412a69d37779428290c32a6644",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-batalla-mob360.jpg",
+      "bytes": 36638,
+      "sha256": "fc2f0288f2c0e9461dfcbae56e4e42b67cf904223698d1d1e8b640f9855e600f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-batalla-mob390.jpg",
+      "bytes": 52546,
+      "sha256": "73a3deda09acacdc4232756fc681a93acdea3bbb61487ff8c4209e0853b34f4e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-mayo-desk.jpg",
+      "bytes": 108057,
+      "sha256": "00872985df16faa29af7901e391f258e20e47b32cf2ac775cb734b84d734012b",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-mayo-mob360.jpg",
+      "bytes": 35346,
+      "sha256": "9fd1b6da20b6f4c7c5128583b689df62dfb1629e2e96a30ffdbb8a924331f506",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-mayo-mob390.jpg",
+      "bytes": 47052,
+      "sha256": "96ca1d86d4cd41ce07bb8c933f551fe3a0a77d23289ace3c9323a5e253a2c78d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-solis-desk.jpg",
+      "bytes": 109945,
+      "sha256": "71652c2aaca995e77458172808f859a8d2a3bd3f369b340e2905491ce4666ced",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-solis-mob360.jpg",
+      "bytes": 36330,
+      "sha256": "256a209d549eddb7c7163cfb983fc7dda50117a15f1d5a264621e831863597cd",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/interaccion-final/public-solis-mob390.jpg",
+      "bytes": 52734,
+      "sha256": "34cb2203796eecb3fcb4bf89f8cb691ab08d47be83e4d8667a8e9fbdcd2bd592",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/intermedia-resumen.json",
+      "bytes": 16457,
+      "sha256": "96062c5617855452dd4682d037cc735cdc05df11361da8ec73a9a098abc28878",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/mediciones-runs.json",
+      "bytes": 2027,
+      "sha256": "8da2394b5702045b7b01bbb806138a7cf319ee90ca423551682e4fc4d8744730",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/medir-todo.py",
+      "bytes": 1516,
+      "sha256": "8d3af7c90ab8e2a8640d01db1be406bc7159e19fffc2dfdbd0ac9a83997e7e96",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/memoria-carga-final.json",
+      "bytes": 29476,
+      "sha256": "4de2d96fa5dbcf0f355fa48d0ac5ee2ffc66e0948db8df0bbd33894b41597283",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/memoria-carga.mjs",
+      "bytes": 1198,
+      "sha256": "e1e1b94437379a1230f62f804a51e34c500f8c36b27f221599b0dbed24a359a5",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/memoria-control-final.json",
+      "bytes": 9349,
+      "sha256": "e99510f3520f0a2b514b77f1fdaaf85d485e0d10f28b71c96ca3befb7841162e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/memoria-control-run.json",
+      "bytes": 321,
+      "sha256": "343490fdc5536c84a569f0301f19bb966b9e99c0f263f63c4bb86fde53118b78",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/memoria-control.mjs",
+      "bytes": 2120,
+      "sha256": "68172cd4252abbb11727f758f83ddb0aaad898d82517bda642efceaec46247d9",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/navegar.mjs",
+      "bytes": 4523,
+      "sha256": "f1d6084130c8f18d37f1f7e6df513ab6ba285eb0b66bace18b63a8b33ebcf76c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/omisiones.json",
+      "bytes": 4082,
+      "sha256": "bc7f6e795ac937f0f13cdb3e4d7d228ad15abbf98a343b81788a2dfccfc9ebae",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/perfil.mjs",
+      "bytes": 1611,
+      "sha256": "cd88f838a9cacb9ef5e8c2b90f466bc2a0439919c9f0184a76169c9a542c542d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/perfiles.json",
+      "bytes": 29541,
+      "sha256": "39b906b2868179cc2fb187cbe445d6ad1eb2b4676e9a372ef9388217dc86655c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/preservation.json",
+      "bytes": 332,
+      "sha256": "8399b8e3c2587585ec15be3289b8b2cbe38fcc78737304573a387150b1f01ec0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/previo-atribucion.cpuprofile",
+      "bytes": 468411,
+      "sha256": "d8add973ae03ade025586cb0f8c5f40f329afb1d8eed3a887fc9637b1a1aaff7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/previo-traslados.cpuprofile",
+      "bytes": 424528,
+      "sha256": "f9452c39cf57114633929c1d12f700a3b90897a468fb0172adb89c4ce3894ee8",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/procesos.json",
+      "bytes": 371,
+      "sha256": "d465a563a7313baf6004b0a4f5a373be99617ac5c58454a00e2a6a1259b1307d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/public-synthetic-final-result.json",
+      "bytes": 9674,
+      "sha256": "cf5f025cb46dc403e22c1a3306239bb84708b84357b2dd86818c088cc28f3338",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/public-synthetic-result.json",
+      "bytes": 9668,
+      "sha256": "f180fa35488d9d831509d854afb8403dd0df782f20b19ceb0ed302d6f59ed7f7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/publicacion-sintetica-final-run.json",
+      "bytes": 348,
+      "sha256": "4498448b4c5d9fdb3fbcf09b4719353512780be36ae66de564479dc296778896",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/publicacion-sintetica-run.json",
+      "bytes": 336,
+      "sha256": "1705c2c0781950f41e6a020a065410642ce2d08ca87f5b8a73527f2ef6005a52",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/rail-reproduce.json",
+      "bytes": 2910,
+      "sha256": "c6cb70d55d0a456584af9be2ede33e4ecf47548459d2df9ae0c6f1b13f9cd63e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/rendimiento-resumen.json",
+      "bytes": 30472,
+      "sha256": "334f2780bd782037f7e27a9d165896d4c289333d7a6b264a1c08ad3c5e15f191",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/reproduccion-resumen.json",
+      "bytes": 10736,
+      "sha256": "d0941ef0e05bbdf23e73a5bdc58e7655042213776d8c09981944fd0ebe1cea61",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/reproduccion.json",
+      "bytes": 66046,
+      "sha256": "40655469da6192761fad4e39d4117b18fccaa70a20734f1e4c5e18eca41b2a43",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/reproduce-vitest.json",
+      "bytes": 2573,
+      "sha256": "0f9c33f4e63e7c59fafda84399c65d143e7083196c9dc65b7b2a7c272cbbbf8e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/resumir.py",
+      "bytes": 2017,
+      "sha256": "033a3128402fa7435d3acdd2f934930c639cbbf978312b9ada02bc6873637a83",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/suite-completa-run.json",
+      "bytes": 396,
+      "sha256": "01e8ecb244862bd7d9374ca32d3077d8f3e7e4bf7815bd8cb3f9caf0c3b4e34d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/suite-final-dos-correcciones-run.json",
+      "bytes": 426,
+      "sha256": "53955bf153d1f294073f6e49180307677e8b0f73ec31a64bd1c8013f814d4b68",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/typecheck-final-run.json",
+      "bytes": 256,
+      "sha256": "dc0883100c6f25bb88b06d85ec5907cbef81835c3d492394f47aa258b636c64d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/typecheck-run.json",
+      "bytes": 249,
+      "sha256": "fc28f62e5fc2735780a688b520cfe7345736303781d1e687453763d1999e4612",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/informe-puntos.json",
+      "bytes": 48784,
+      "sha256": "4d0356e2910b52f6c1d33252d6a6b887fce40e1b1197a1b3e1e3553c70824bf8",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1651-desk.jpg",
+      "bytes": 108155,
+      "sha256": "9fdbcb4676a83d67517bd91f673e29c874c8fd57a2e786279097bf56163c88eb",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1651-mob360.jpg",
+      "bytes": 34891,
+      "sha256": "9c7b014390d79cee96a5ee242744d650cb2982dc6f179663111c72782dddeb43",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1651-mob390.jpg",
+      "bytes": 48530,
+      "sha256": "53ffa7dcf272abfe8798d63f4f6b3bf2b066db83ed58d34bd4ceba420acf7b3c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1661-desk.jpg",
+      "bytes": 107042,
+      "sha256": "10d9375e96db1b5073f5f1fb959ad5296dd05b78a21c80329cdf6b89f0a96f03",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1661-mob360.jpg",
+      "bytes": 34393,
+      "sha256": "af0719efbb455da8b2e7ae5040be1070eef82e416e84cb880cb42bcef5afa693",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1661-mob390.jpg",
+      "bytes": 49022,
+      "sha256": "08a8170d734f3898d022ea2655aef5498049788a19e5e72cae75be78c3a17693",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1684-desk.jpg",
+      "bytes": 103063,
+      "sha256": "d0e494bb5ec8746c53026cdb48eedee9d759adb2863cea2a5daefec6f9885456",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1684-mob360.jpg",
+      "bytes": 34085,
+      "sha256": "0e361e976f86fdae8788525d8600310b46cdb9b9c00a2cfa0b631492c7d49573",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1684-mob390.jpg",
+      "bytes": 47142,
+      "sha256": "0df3d1ee8489d47374da85251db528bd8876391b6e9e14db8fa623d732756bc7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1685-desk.jpg",
+      "bytes": 106238,
+      "sha256": "bb966d7bf2a8edd5015e8034ca7fdf81a727f75acade719cd4450f0e3251fb6e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1685-mob360.jpg",
+      "bytes": 34357,
+      "sha256": "2643bd27df819589a316fdb796878a40c004c02ab476edf3049d3943d4de7d5f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1685-mob390.jpg",
+      "bytes": 48311,
+      "sha256": "5605bbba357425d51063c4e3c2e7197d628032523be9f36cd5f08bb9e5377053",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1686-desk.jpg",
+      "bytes": 103218,
+      "sha256": "d78b613634804242b1d3e660f852bc95bc89a40d85a15751928710b15b78833d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1686-mob360.jpg",
+      "bytes": 34083,
+      "sha256": "6490f4637431117735a79ef8efb5c901c4a2e2a618ac426da9b2b854c412fccb",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1686-mob390.jpg",
+      "bytes": 47122,
+      "sha256": "5e97b645834a038d6e0aeb6f6eca1bd66d293838bba5278868e5c5495c3121a1",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1874-desk.jpg",
+      "bytes": 120078,
+      "sha256": "39085a74149b2e96477df1bcb19b9cbb7e4d5481135e61ffe71d202006c1e9b1",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1874-mob360.jpg",
+      "bytes": 36127,
+      "sha256": "ade7b4793f5bd5fb670d8ecec96e28d72289d62a89c41bbcdf261eaf6a82381c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1874-mob390.jpg",
+      "bytes": 50591,
+      "sha256": "ffd16f6ddd3970292200048ab78bc7f9e04c3ce0b1246d6c6cdc430c2ca85d87",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1880-desk.jpg",
+      "bytes": 121529,
+      "sha256": "12f6f7d12c08dfdd9b5042d4871d19b363cd13d9d98cb4d1d2aeae09eb5cb4a2",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1880-mob360.jpg",
+      "bytes": 38475,
+      "sha256": "6275ac4a504568c44f19aa0d709fd93f7b006897b408a9bf13122ed17fc975f4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1880-mob390.jpg",
+      "bytes": 53976,
+      "sha256": "441c4da68b37863d3915b52c5dc272032352602c98c6d9c36b680b91cdcddfc2",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1884-desk.jpg",
+      "bytes": 121921,
+      "sha256": "4a2a958cfc6810f86586349a9422f748451acaaaadba95017c7c94ce23438354",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1884-mob360.jpg",
+      "bytes": 38296,
+      "sha256": "d816a4b4e2a60d2d930a27194718ae103d7285a4937ea1f99a2ccf0bb9c1c80e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1884-mob390.jpg",
+      "bytes": 53122,
+      "sha256": "8f9ef8bf92908dfaca53283629dab5db668c395011edc42ae61b202677bb67b4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1895-desk.jpg",
+      "bytes": 112512,
+      "sha256": "fd50ecbdc25d814ff4b1d75ed678d55e19a53f242abd6de8805ab71a949fa935",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1895-mob360.jpg",
+      "bytes": 38291,
+      "sha256": "d0451aec98cf4616ec4556cbb6c86a7402847f5e340fd5c62abdec082b2c2a2d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1895-mob390.jpg",
+      "bytes": 48156,
+      "sha256": "844047d1dd9ab4e3f96a91af505f5d90f1102b90d9b2a565f41867922cab1688",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1982-desk.jpg",
+      "bytes": 104710,
+      "sha256": "b8f341c09d3ccf6e914b8ce7a1400ba5f46e90814dbb80a0ca6d95c6e0a65046",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1982-mob360.jpg",
+      "bytes": 37656,
+      "sha256": "6c0d21c955be2c147b42c712f69daa7afb1fe3fc832b716456dc40b0e32f18d0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual/puntos/1982-mob390.jpg",
+      "bytes": 45408,
+      "sha256": "e4dfee5e3371dd7284ada8ab3f86d5bd3aff9c0949d384649f86d62ac499b8e0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/informe-puntos.json",
+      "bytes": 48784,
+      "sha256": "4d0356e2910b52f6c1d33252d6a6b887fce40e1b1197a1b3e1e3553c70824bf8",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1651-desk.jpg",
+      "bytes": 108155,
+      "sha256": "9fdbcb4676a83d67517bd91f673e29c874c8fd57a2e786279097bf56163c88eb",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1651-mob360.jpg",
+      "bytes": 34891,
+      "sha256": "9c7b014390d79cee96a5ee242744d650cb2982dc6f179663111c72782dddeb43",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1651-mob390.jpg",
+      "bytes": 48530,
+      "sha256": "53ffa7dcf272abfe8798d63f4f6b3bf2b066db83ed58d34bd4ceba420acf7b3c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1661-desk.jpg",
+      "bytes": 107042,
+      "sha256": "10d9375e96db1b5073f5f1fb959ad5296dd05b78a21c80329cdf6b89f0a96f03",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1661-mob360.jpg",
+      "bytes": 34393,
+      "sha256": "af0719efbb455da8b2e7ae5040be1070eef82e416e84cb880cb42bcef5afa693",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1661-mob390.jpg",
+      "bytes": 49022,
+      "sha256": "08a8170d734f3898d022ea2655aef5498049788a19e5e72cae75be78c3a17693",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1684-desk.jpg",
+      "bytes": 103063,
+      "sha256": "d0e494bb5ec8746c53026cdb48eedee9d759adb2863cea2a5daefec6f9885456",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1684-mob360.jpg",
+      "bytes": 34085,
+      "sha256": "0e361e976f86fdae8788525d8600310b46cdb9b9c00a2cfa0b631492c7d49573",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1684-mob390.jpg",
+      "bytes": 47142,
+      "sha256": "0df3d1ee8489d47374da85251db528bd8876391b6e9e14db8fa623d732756bc7",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1685-desk.jpg",
+      "bytes": 106238,
+      "sha256": "bb966d7bf2a8edd5015e8034ca7fdf81a727f75acade719cd4450f0e3251fb6e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1685-mob360.jpg",
+      "bytes": 34357,
+      "sha256": "2643bd27df819589a316fdb796878a40c004c02ab476edf3049d3943d4de7d5f",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1685-mob390.jpg",
+      "bytes": 48311,
+      "sha256": "5605bbba357425d51063c4e3c2e7197d628032523be9f36cd5f08bb9e5377053",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1686-desk.jpg",
+      "bytes": 103218,
+      "sha256": "d78b613634804242b1d3e660f852bc95bc89a40d85a15751928710b15b78833d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1686-mob360.jpg",
+      "bytes": 34083,
+      "sha256": "6490f4637431117735a79ef8efb5c901c4a2e2a618ac426da9b2b854c412fccb",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1686-mob390.jpg",
+      "bytes": 47122,
+      "sha256": "5e97b645834a038d6e0aeb6f6eca1bd66d293838bba5278868e5c5495c3121a1",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1874-desk.jpg",
+      "bytes": 120078,
+      "sha256": "39085a74149b2e96477df1bcb19b9cbb7e4d5481135e61ffe71d202006c1e9b1",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1874-mob360.jpg",
+      "bytes": 36127,
+      "sha256": "ade7b4793f5bd5fb670d8ecec96e28d72289d62a89c41bbcdf261eaf6a82381c",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1874-mob390.jpg",
+      "bytes": 50591,
+      "sha256": "ffd16f6ddd3970292200048ab78bc7f9e04c3ce0b1246d6c6cdc430c2ca85d87",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1880-desk.jpg",
+      "bytes": 121567,
+      "sha256": "c33a049a80de9e17ed9041fa177842b4e0aff5535b4c54587b9f9647e93fd354",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1880-mob360.jpg",
+      "bytes": 38475,
+      "sha256": "6275ac4a504568c44f19aa0d709fd93f7b006897b408a9bf13122ed17fc975f4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1880-mob390.jpg",
+      "bytes": 53976,
+      "sha256": "441c4da68b37863d3915b52c5dc272032352602c98c6d9c36b680b91cdcddfc2",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1884-desk.jpg",
+      "bytes": 121932,
+      "sha256": "7d1826b82eea772b5dc88e803cc04d7617f95649cece84bab6c56711e507ac28",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1884-mob360.jpg",
+      "bytes": 38296,
+      "sha256": "d816a4b4e2a60d2d930a27194718ae103d7285a4937ea1f99a2ccf0bb9c1c80e",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1884-mob390.jpg",
+      "bytes": 53122,
+      "sha256": "8f9ef8bf92908dfaca53283629dab5db668c395011edc42ae61b202677bb67b4",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1895-desk.jpg",
+      "bytes": 112512,
+      "sha256": "fd50ecbdc25d814ff4b1d75ed678d55e19a53f242abd6de8805ab71a949fa935",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1895-mob360.jpg",
+      "bytes": 38291,
+      "sha256": "d0451aec98cf4616ec4556cbb6c86a7402847f5e340fd5c62abdec082b2c2a2d",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1895-mob390.jpg",
+      "bytes": 48156,
+      "sha256": "844047d1dd9ab4e3f96a91af505f5d90f1102b90d9b2a565f41867922cab1688",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1982-desk.jpg",
+      "bytes": 104710,
+      "sha256": "b8f341c09d3ccf6e914b8ce7a1400ba5f46e90814dbb80a0ca6d95c6e0a65046",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1982-mob360.jpg",
+      "bytes": 37656,
+      "sha256": "6c0d21c955be2c147b42c712f69daa7afb1fe3fc832b716456dc40b0e32f18d0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/visual-final/puntos/1982-mob390.jpg",
+      "bytes": 45408,
+      "sha256": "e4dfee5e3371dd7284ada8ab3f86d5bd3aff9c0949d384649f86d62ac499b8e0",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/vitest-final-dos-correcciones.json",
+      "bytes": 858885,
+      "sha256": "2be57ebe81339ec7d8f276b075cb2dfede04f616a39d315aee5f5d09a92455b5",
+      "sha256Checkpoint": null
+    },
+    {
+      "ruta": "research/e19/evidencia/f6c/vitest-final.json",
+      "bytes": 858598,
+      "sha256": "b7e1a3f52b67bce54db8acdb56e8569d9dce3becbc64f5911dca36fcb4fbfde4",
+      "sha256Checkpoint": null
+    }
+  ],
+  "archivosProtegidosIdenticos": {
+    "frontend/content/aprobaciones.json": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+    "frontend/content/base-geografica.fuentes.json": "9cc41e8296fca0a03cf0626c85615fb7a3ef4b99649597294605d09c7be1b7c8",
+    "frontend/content/censos-expediente-e7p2b.json": "4ebd8c16a31eaa4d803dfe00f5ee3fc4409c1534f5727c704e8de2bf80ab1942",
+    "frontend/content/censos-resumenes.base.json": "7cf82f28b33b3fb4c391bfc80e2c09f35db0c1af7026d015518720451105b787",
+    "frontend/content/estados-tiempos.base.json": "d23272cbfe6b0c3f9e3bda4249e9fc9f5e148bb4939e98cfc7823af411fe36ac",
+    "frontend/content/estados.base.json": "0182c3cce1ec090bda5a3378902a9ee6e5246a10f3e42c3459bf328718287510",
+    "frontend/content/historia-6qc.json": "d3fbe5b5ab0391d7b9c29c2c1460b2d2fb55800d27131c721359f63bdc7d9970",
+    "frontend/content/jurisdicciones.base.json": "41b89dfa7486f40e10f01687d10813905d80848d016fdf8b6fdc945e3da6ebe8",
+    "frontend/content/layers.base.json": "c16698f63cb0cd88a5d608cb86009185ad78fc36b276e288327166a29dad725e",
+    "frontend/content/localizaciones-indigenas.base.json": "9160b0a7d9e5edb33bec94dfb5d2d26d67e8ae8f9a3fca5699c04cdbeb388085",
+    "frontend/content/localizaciones.base.json": "cd1a9dd8a6b0e8d5b7c6fee7553991e7815bcb3ac93de041171d96e8826a5dbd",
+    "frontend/content/manifest.base.json": "339a22050b3f30d5d5a3e1b710b2818fbba366455525db56ab28d7a8a85615a7",
+    "frontend/content/periods.base.json": "758418b25de0d55dfb67d51fab930d8a56d8f5744e60bc18f2277c36ecd5d48e",
+    "frontend/content/sources.base.json": "129ff79b875b9ae02c7f3260a32f6f1aa7f8ca4b229d8c5d73761e7d173f4955",
+    "frontend/content/territorios-historicos.base.json": "755c624dd0612f0a63ecd27e7c76d6c9513fb805e4858b925cf1c0f70f3d2f7e",
+    "frontend/public/data/census/SYNC.json": "bb85bc7caa072d1f436d83752c2583384b6203227b0536dfb61b9138fd46473a",
+    "frontend/public/data/census/integrity.json": "919665b1d1ac4244c148d88274264a46be324c2805050c8f803461661ce3c221",
+    "frontend/public/data/census/viewer-metadata.json": "97387c539411562481bdc25723c4717a12e5faf2fa396383c7182d4fa2808180",
+    "frontend/public/data/editorial/README.json": "42fea95b001e0ca8be1407d949437c304942651250ce1ae07bbebca74221c491",
+    "frontend/public/data/editorial/events.json": "8292712c7af35ea7fc158167d05893f1a371d4fc7e3bc7bfc8a2bdcac4c8de5c",
+    "frontend/public/data/editorial/excluded.json": "bd1b543257d5bc5e16fede944eb63d04cc913b549971d8708dbaecc5c78da45c",
+    "frontend/public/data/editorial/periods.json": "077275e4a3994ba75146aaf7a253bb9beecc6e9c975796ea5c249da546bebe11",
+    "frontend/public/data/editorial/sources.json": "bb9bf86d33c9631432d9270bad5b0c384d1ddb5a795e241d93d2ed0ce2dd71cd",
+    "frontend/public/data/editorial/threads.json": "79d051b76fdce3138226791b3328616d91ccd22e5b5ef8996dcc4ef12fe54b8f",
+    "frontend/public/data/epilogo/epilogo.json": "2241681d4c56164600a129d1657190e2592096757d9651626652922d7ec6f4a4",
+    "frontend/public/data/estados/estados.json": "4e495ffbff3d57a4a41739b344b8b85b9c6c7953c620614393d746e918157e19",
+    "frontend/public/data/estados/tiempos.json": "2587bbc6ab4e54b6a1c5ed92b189b8c64414a8926f5a585fa7b448402aa03d2e",
+    "frontend/public/data/events.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "frontend/public/data/geo/README.md": "35327f458747f8281f5ab1d6a5575fcd228c8d0194a7bf3a2fd306bb81e71faa",
+    "frontend/public/data/geo/base/base-fisica-sudamerica.json": "68d81595b2d6efb08f1bf63920d701b0da7132470511d1fb2bfca9ea6658b2e5",
+    "frontend/public/data/geo/censos/1869.geojson": "1eb350e6ed6b9f03a7c2dfc375d401c9f6c4f465c617a484f6bafcd91c225031",
+    "frontend/public/data/geo/censos/1895.geojson": "7f3f9446253207b051151e68223a1eba643311308b41298c34516b588747bc3e",
+    "frontend/public/data/geo/censos/1914.geojson": "6ed96d6a9d6075b3f2329340ea5a810c534e031ef7abebba70b5ff208ab9f621",
+    "frontend/public/data/geo/censos/1947.geojson": "f2eef9141c0ccc053974669c068abcd6a73403a507829aa8a1dacde1d4832515",
+    "frontend/public/data/geo/censos/1960.geojson": "766c2abdb7c11d19508859972dff63420304489ab0f3281db8c5038a8164da97",
+    "frontend/public/data/geo/censos/1970.geojson": "282f8c4db06341eec76f8e29cd4bc4dd68248873e9f4d512f0c59e125032a47d",
+    "frontend/public/data/geo/censos/1980.geojson": "633812664bf76eef00d960201d85a7d2a99369741e9cefa05080387741d4cabb",
+    "frontend/public/data/geo/censos/1991.geojson": "00bf79ba2fcdd6d889349445368e478ee1c24d67d6a0284dfddc215373d41e86",
+    "frontend/public/data/geo/censos/2001.geojson": "b07ce76ed9b52acd37bc93cfa015a3bc724c61282fa23934ff08f7c81dc6e691",
+    "frontend/public/data/geo/censos/2010.geojson": "eb26e004b8c3ab9f77f9c3f72c1ce21482657534312704a2c8f4d25ee6c5d7cf",
+    "frontend/public/data/geo/jurisdicciones/1869.json": "d25ac28a56f111302e3a8ab50397833e983fdc2d0eb7d3e6e37b7b7e06cbfde6",
+    "frontend/public/data/geo/jurisdicciones/1895.json": "f11cbee28eec2590d6fea549e5d0bde477c0aa30740514164bad1b53c1a1b3f6",
+    "frontend/public/data/geo/jurisdicciones/1947.json": "8c6796cbceb6883746f1b56f4f09101f38a4db6e0d665bd77977ffabf7378896",
+    "frontend/public/data/geo/jurisdicciones/1960.json": "c28fcafa1599b426860f6a4fced3c57eb691e9cbc0ebcb87e92f9ed01a8d086f",
+    "frontend/public/data/geo/jurisdicciones/1991.json": "971fe7d958727557531bee0ca99e2de8dfdbd17184798b3d5257005c19dd2507",
+    "frontend/public/data/geo/referencia/limites-provinciales-actuales.json": "3521fa018e04b0db0c54329b3ebefe2c53fee42a0bdff21e546484f53dc4eea5",
+    "frontend/public/data/jurisdicciones/matriz-estatus.json": "ffd6f1043cd99824f3d8d56a42ea9e6cb866943ba439fcd66fb9a45d332c5788",
+    "frontend/public/data/layers.json": "bf611194d587907d3add9a1c432acdb4cab7b13a0aed1eb8ad15a668e6e40b9b",
+    "frontend/public/data/localizaciones/catalogo.json": "7b3d13525425504cff4e9a7be2574676ad25d296de2e8fca5c4538f9c9bdfdea",
+    "frontend/public/data/manifest.json": "339a22050b3f30d5d5a3e1b710b2818fbba366455525db56ab28d7a8a85615a7",
+    "frontend/public/data/narrative/areas-originarias.json": "2acedc5940275c8ca1c873471a133017fac720f7f06f9db2ce253cbb5177e678",
+    "frontend/public/data/narrative/camara.json": "886fdb952524c1eeab3b4df75ee8c8126b5725c4e675d64b7d8ea2a9a0b3e44b",
+    "frontend/public/data/narrative/correcciones.json": "c9b7ba38b24f7818d85cace2eb7efb2a60db38da37a461fe076697a7fbaf8a62",
+    "frontend/public/data/narrative/eventos.json": "6b110eababa08d56d86ef753435a5f409272d341d9f77674687f11fc7bbbdde1",
+    "frontend/public/data/narrative/story.json": "97a7821899130bded9bba00e63e917ed4aaaa5ca4c5f58cf800bcbf8b55462ac",
+    "frontend/public/data/periods.json": "11622f21c5a176febcbf1d6e5ddb3aff68df2920b3c4f22a02ee84f528acdf42",
+    "frontend/public/data/recursos/catalogo.json": "44c72c3e680462c257c477865395099aec01d5c971abfdd87d44562fbc98eb41",
+    "frontend/public/data/recursos/colton-1855.jpg": "4bd6b7b7651e54d1c1843115823f4536d156f0e4d0ca17216325a24e5a664c0f",
+    "frontend/public/data/regions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "frontend/public/data/simbolos/assets/andes-replica.webp": "466478e2b844deb7b872069ee2e04c541938b76ff8aff92d90861487e4cffc27",
+    "frontend/public/data/simbolos/assets/buenos-aires-1997.svg": "45b7ccfadea4103f0496d94e01414ed76699c2daafc5af95c64240065ee7ce37",
+    "frontend/public/data/simbolos/assets/macha-sucre.webp": "10253277b1ad6ed5ee763fa180d95edb8fd15f6b45ee94366de0cef944d4b5f4",
+    "frontend/public/data/simbolos/assets/naval-1785.svg": "be501dde6fa7f7a6e22ef6c9c6c0f2d42716d15c2415aa966a6e0f82bdf55afd",
+    "frontend/public/data/simbolos/catalogo.json": "7e49e7fd8332cb4b45df4a9adcf156c582a1d71d87b21bdb00c158ebe465d2ae",
+    "frontend/public/data/sources.json": "ca5d2a881c29df0dbf733e26ccb4527e1d3994f1e1426aaa208fb4411391fbaa",
+    "frontend/public/data/territorios/historicos.json": "57275bd80c90e78bafc00e99343590e050050c99107280014390701eea100e1b",
+    "research/e19/CONTRATO-E19.md": "9044fcab14b4638451a616399e05998e73b9406ed1a8e4df82d6761a388786e0",
+    "research/e19/E19-P-DIAGNOSTICO-PLAN.md": "28c1bd0b85777a099926fc9d179cfb95b085c5c186069f94eed5ca4644df0e60",
+    "research/e19/E19-VR-MANUAL-VISUAL.md": "61c6a7c4dbb7f5eea014a1dcdb35137c9a562e20a2b83869f26b8c313e246485",
+    "research/e19/propuestas/1516-1600.json": "8ab3a38cae215e03cd564d2a87fd5759eecb7cc25d58f289d497252bdd5ac058",
+    "research/e19/propuestas/1516-1600.md": "17ca7ed795ff84512a781125ba8378a6cea093247019748863c7a21e6181b15b",
+    "research/e19/propuestas/1601-1775.json": "3aba090f9584aee12929a797405b8c265798214cbcdb6aaa37f4ecbd2ed080ec",
+    "research/e19/propuestas/1601-1775.md": "69c13f4b324e38dcd4b0e199084985797d0a8f6cd2822a454ed6eae157d80991",
+    "research/e19/propuestas/1776-1809.json": "71971a4a3adbe974ba5df2d0f063719b5e1aadb0f0df27f34818dea7f9d2b585",
+    "research/e19/propuestas/1776-1809.md": "3ada3005e0ca04f981b9ea22afceceef2e4d87d0dfd4f62249b57fcbc2a3fe1d",
+    "research/e19/propuestas/1810-1861.json": "0c8a55b8d66c4479c798988b99f3d8c85d37741e22176652082bfcb28f3422e0",
+    "research/e19/propuestas/1810-1861.md": "46660092d0bfa2b4bf49cfb8b8a9241ff5f0000853fe013cb080056235c1b2b1",
+    "research/e19/propuestas/1862-1913.json": "f457c45c55334e0f96cd91eb2f1d36b16c380a7e5c7e319b1fd42a90c2f8943b",
+    "research/e19/propuestas/1862-1913.md": "f7e43123fba6f98773db4398ed08352e5a943ac3da0c71b134beced2d0b78c9e",
+    "research/e19/propuestas/1914-2026.json": "33d71e2c36173ffaf33012482a5b111c00af860a5479510cd9c8d403d838230f",
+    "research/e19/propuestas/1914-2026.md": "9aaf38508d1ceda5023eb14c4b27af57c995ff427b7a54e9279d2b9ac64d212d",
+    "research/e19/propuestas/FORMATO.md": "e4e311b70ce9e4e08e283a1fabc62e6099e88ef733b45c66ad2aa7c323b4e907",
+    "research/e19/AGENTE-F6A.md": "53e9abfdc6c6b618a62fcf4526ec5b7ccc9dcdbd5426f2bd9200b7e2e569c2db"
+  },
+  "capturasOriginalesIntactas": {
+    "research/e19/evidencia/capturas-tanda1/e18-A-1527-s02-desk.png": "043d5629468964dda4615cb7018f6d4b9f8efa0d76eca6a5ae6a7965a759a169",
+    "research/e19/evidencia/capturas-tanda1/e18-A-1527-s02-mob360.png": "ed4fee6b7a7f1a69608ff4423a21a6e63962117a88ed5f33206b75af3c5b457c",
+    "research/e19/evidencia/capturas-tanda1/e18-A-1527-s02-mob390.png": "d3057d40a58b23efc3ee7633cc0ad0e176382f9197e8364417df04c15abb96d2",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1651-santa-fe-desk.png": "a46d40ec6f1d40083074897e25deb3bd5c5ea7346afcf9afaf4e3024e01c6e3d",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1651-santa-fe-mob360.png": "824d5ebe9f170e05e39e4b34c9ffccd55861415b12a71ee4958a24b9a5e4eb45",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1651-santa-fe-mob390.png": "65f905f90b5543f225b33ba26f939d1ae598d40e0b7224d0a56773511f5041c6",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1685-ibatin-desk.png": "1aaf582af884a19a86c271bc2098ba05bf52d8ac5b14f601a20bc084d36b27c3",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1685-ibatin-mob360.png": "d836a2feeb2c6ee5eff80f691228a55a503a77072f458cdb57cb838d6318868e",
+    "research/e19/evidencia/capturas-tanda1/e18-B-1685-ibatin-mob390.png": "5382c66990a7b02476f415ce431f439b83707851da805abe3368fadefb4747e1",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-s07-desk.png": "eb35eee0e68771d475bdfbe83420b58e0dcb7a98d1b572793b9df4110523597b",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-s07-mob360.png": "8284373374b34bda6878ba94ad83bdfca3722ce0b767bd081dd1990e2ec753e9",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-s07-mob390.png": "54a2dbf1b5d1aecdb1ac3438b8a999440f3b10d14e6a8e333741c4cccd61d1de",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-tucuman-desk.png": "637990e5217ca694ce95802c0fb2ca7ab0430da76cc16dbb418440532fd441ea",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-tucuman-mob360.png": "198f181c8df2eead66565f5febb4f3e0284d0f3f69515f00ba80a5307ccc162a",
+    "research/e19/evidencia/capturas-tanda1/e18-C-1812-tucuman-mob390.png": "5bba0880112d0729f23df838da9e6c4fb1e0463c54165704607c9508f91f0354",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1869-corte-desk.png": "2f44e9a8230456aec4783ff77ee7799167ca14947e26bda43314cb3381865ec0",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1869-corte-mob360.png": "624040ec4b7889104fa108331bb0e6b26ea6a6643fb3b4df0f75b905ae8c2d02",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1869-corte-mob390.png": "b8113179773c970f2db1fa2f75b79b1449f20fc8fdf284353a33d2bdbef9e55e",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1880-09-20-capital-desk.png": "36266df897c3c6c25f4d46ddeeed13f02d13d0b79c9d15217d47e3eed39d6c7a",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1880-09-20-capital-mob360.png": "7f38f90770923e11d85ddcf7e4e1ee6d8b764d61985ecf0e6a18d23a2f7651ad",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1880-09-20-capital-mob390.png": "2114851839454501ccff5e7f211d67a55351db8b988c9075dcc045ae33b7e1d7",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1884-s14-desk.png": "a30d9922548ceddc4db6621a478cc5ce149f517f82d3b9edc2b3cc68331480f1",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1884-s14-mob360.png": "83a0bbf121ba25a8de3ee7a9b93122c2b9ff6d88fc01fe4b87b65ef9c225c1ae",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1884-s14-mob390.png": "8082c577c8f4433fd339e612fe5f8079f1aecd27b08d28461dc9cc96b9c4c4de",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1895-corte-desk.png": "dfab7112b4173892204a60cfa26a1150ae5cca0f01ef4525788d74ed1d8af54b",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1895-corte-mob360.png": "fbe5eed4b908e5ea1009819158e555668fea0fb2110d187c2c520debf631a178",
+    "research/e19/evidencia/capturas-tanda1/e18-D-1895-corte-mob390.png": "e0574bb1a0de9c86df2d0737b63875e735b9e48835b2e01f24e4d1f702208b9a",
+    "research/e19/evidencia/capturas-tanda1/e18-E-1516-solis-desk.png": "7ee6f4db027098f5e4b37b12f3e300264b2947c962bb97176c60acef26c63fdc",
+    "research/e19/evidencia/capturas-tanda1/e18-E-1516-solis-mob360.png": "6eed511913d00b4eddb19cae977b6a4c7a0d840e15b9352b0f5b32efb35fbd01",
+    "research/e19/evidencia/capturas-tanda1/e18-E-1516-solis-mob390.png": "e9ef5734957b7d4687b438347777704decebbb66c325c61a6f7dff02e0425301",
+    "research/e19/evidencia/capturas-tanda1/e18-caso-1776-s05-desk.png": "4f3ba92ca36678306b4f7e6ea4b8b0054a8a89b7a23bbecfbc4d2bfcc9c413b9",
+    "research/e19/evidencia/capturas-tanda1/e18-caso-1776-s05-mob360.png": "8bb7c7bec73abd71f17b78dd66a45efe492a6da128fb458d7190789dbb002c05",
+    "research/e19/evidencia/capturas-tanda1/e18-caso-1776-s05-mob390.png": "0c3479e2d68fd07285ecbb4b0aa9bf9e32af72fb51c262fce07c7cbe87694880",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1527-s02-desk.png": "97293dc6cf59337f21aa8cfa20b8ad4311a41fccfffd94470e658b15edb9bebc",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1527-s02-mob360.png": "f25e504da882f8f3b13033a33e1d049fac4ced4f23090b96307ecad4a6c434dc",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1527-s02-mob390.png": "fbc595c6f5e2d0d3dd9b78bdf188bf1c9633efd1d6ac3158c0a25421c1d2f01f",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1529-desk.png": "d720ca674a2b21072e415c8358e6c1ada601ef1f5669042927ed988ffd91037f",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1529-mob360.png": "0f73286be203c29dc08ffaf1ea9ae2357ae2659ee5a7d6800e318a19283f21a5",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1529-mob390.png": "d28e463ae4377a0d812022631e8c3c93cf358412fd1698ef2571f944d08d3630",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1530-desk.png": "27e17acbecd050995af745fc243f89037f6c7f0c2d779a34739c8c1159a6877d",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1530-mob360.png": "042bba1235a3c9f11356a02f0f28ea70db81cca31305e5450e4c13cc3957c677",
+    "research/e19/evidencia/capturas-tanda1/e19-A-1530-mob390.png": "058fd9d4a9c55a5f18e5c54f0dd95437b72b1bc7214d29498c626021822da9cb",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1651-santa-fe-desk.png": "f5891889d7c73a7b6933d2adda0274196b96a55b070f3afd9a66ab1a8c4035d7",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1651-santa-fe-mob360.png": "72e2f90f426baa504b2e0c997e9e07fe2cbebe381fbef61cb1add44d58268ced",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1651-santa-fe-mob390.png": "3a1ec1e0eefae4a0c9dbf1fbd435a53cc9d60b4fe94f26790eda531be935fb3e",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1655-desk.png": "e5157838b8485fc7fdb0f5c35b972d4f23288caee6c0d080356dc4d011e59f95",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1655-mob360.png": "69b2f06f7cfceeeaebb19e6803e9ce61a51ec417973c62734abb50fd270733f4",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1655-mob390.png": "4ab190f8f6737dce820fdfae8d17e7bf7f2c8d668eba986e68b39f3e09d0b771",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1661-desk.png": "76d6c1cf9d1d3ed41f98028bd170386e3933d0cda12081bfeba9c239147edea5",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1661-mob360.png": "12e08c5a011b61e1de77aa7729083f097d2a39f1e6d0429c4dc683141fc9166b",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1661-mob390.png": "51cd39bcbc7b1fcf5db1759347075094de66970de01f83540401917b7279aee6",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1684-desk.png": "480b1ab26d09d56bbf462d852c2022b22fbb2dfc1a273e86e1ab88535262b7dc",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1684-mob360.png": "20a76e3d3b658f96c38f4be5d1378a65905b7cd6039ea611e68a5c0be50c6756",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1684-mob390.png": "41cd10e42637c2a500eb5b84552f58d31c3a8a420d4a7bcb9a0a71ed21c874bb",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1685-ibatin-mob390.png": "4e692fbc7ebe186fb06d88756a2b32a2dd69958084986cf75b2fd1e3e672eaad",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1686-desk.png": "1826ec373652d1eae868f16027becbced1affb3b37157f09742ad038481fc776",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1686-mob360.png": "ff4d8b53186636d8fc7bfaded134d1defe62a26e74376ef496309cbdd5e33b9b",
+    "research/e19/evidencia/capturas-tanda1/e19-B-1686-mob390.png": "6cc86a2203a8c7443a92c667f0fa0cc9872c9a82c6c0b9521572ea41a0a5af8c",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-s07-desk.png": "635a69f28e2c5ef7ad42f7ef9c2e98c9c4bf1a76a56b6a1bc24907b1ff1def08",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-s07-mob360.png": "8f4a1fc9bfc48f50fa4ae90eb9e03911fb6c7edcea5846ef8b44979fa1c4e277",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-s07-mob390.png": "8d6d446b7f96b7862a7e13e76297246a4cba8b19b20267b6516b9113dbfb65cd",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-tucuman-desk.png": "a82e4b97964a4d4785b0c902e8f3583a9d2b5217cbac2146213bf0d9c9f404d4",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-tucuman-mob360.png": "b0582e5b478aa5dd7489d8dcae2e9bd0abdfd9db956fc7054f6a7eedff422678",
+    "research/e19/evidencia/capturas-tanda1/e19-C-1812-tucuman-mob390.png": "0c7e6dbf225fbc1af3fde84de50e242559833376e8d0ebae1179308c57035ff8",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1869-corte-desk.png": "2a3cf1725153be94fcc9e591bc9bede3a781f615ca9b4406471b6ebefe8b3d48",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1869-corte-mob360.png": "7f4cb280f1ff5cdda8f28c0bdf6e1dc908674c54776c2cec6b24738a254e5e1b",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1869-corte-mob390.png": "54a88044211ebeca8bbe9cf8442d20d00a44be062b992109d30f8d0d4d63a45b",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1874-mob390.png": "a22bed73be5a85f928e3b453915db04a6cd10a5fe583829cbcfa1038d100b258",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1878-desk.png": "ed3d442140e856ab9e2a6c1690950d5c849b810283b243a0847ec8fcd12081d2",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1878-mob360.png": "93e65b9ab67a83948b0d6489137d9030b92ebf7b51e6f715bc6ad5f4ee9f0bde",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1878-mob390.png": "49bae8ed8f972233dac42a5d9bc36c8bd3886791a3995013e2e2ceac8785995f",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-01-desk.png": "e91e1bc27d57649af298ecbebd8ab85b44164d18f9bcc8cb94956a6b713f68f4",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-01-mob360.png": "f35839d36693c8358f2fa88c631d4e9d30ce0533c7ef2d0f7fe4017b3989ca2a",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-01-mob390.png": "d9e4e3174a2e9dad3f364e3a8e2ffdb4e56a2f7b22a1dc6409e2dca80added4d",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-09-20-capital-desk.png": "8f6b5a8e13a91b719f0c359c320fbef27d51a3325536c83f445f60db548c129a",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-09-20-capital-mob360.png": "51846319d386074470498856c818deb52fbbd6ebc667f0df0d9d73bdceeefb59",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1880-09-20-capital-mob390.png": "0e3c0bec4c4e001dfb22fbd37948124a88bee3c2ef46db7a475d305a05aa6800",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1884-s14-desk.png": "e9b3af54e61d4b76795ad8ff57cf242f2a171402035ab9c286380a62e361e683",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1884-s14-mob360.png": "4302386a87c644d14e89c952d32bcf316e884cacbc234625e56f9e950d83e2be",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1884-s14-mob390.png": "94b5d8d2a620e73827a8f0634c4a653d906c1ab110068a474f700a0b941c5fd0",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1895-corte-desk.png": "23a96681d3ed4e6e7cd14e5840112ac004f515fd959833147351713e2892f529",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1895-corte-mob360.png": "10e7675a714b1c24a69942747c6f1b4a6d4420f1ac718939c2793fdba947dc1e",
+    "research/e19/evidencia/capturas-tanda1/e19-D-1895-corte-mob390.png": "46610b3155c81239f6502416b6b5e88fc6bf04ce5353543431b983af808be619",
+    "research/e19/evidencia/capturas-tanda1/e19-E-1516-solis-desk.png": "80da7f31871f3ca8480ac7e3bdf902a180da0a6251f873f1fedfad88b90d0fdf",
+    "research/e19/evidencia/capturas-tanda1/e19-E-1516-solis-mob360.png": "22e200ddae01b13def30f24692954267c8698e51d205a3522be6088667d2353f",
+    "research/e19/evidencia/capturas-tanda1/e19-E-1516-solis-mob390.png": "555441f2998b9bbeecf2d3c33427f27a68fd71d2ed3426a380c9dd3f14e61d13",
+    "research/e19/evidencia/capturas-tanda1/e19-caso-1776-s05-desk.png": "187f9a1361683415fdfdc7300b2792f3c04ff9ffa8ff623bb1b20bf2d211b2d7",
+    "research/e19/evidencia/capturas-tanda1/e19-caso-1776-s05-mob360.png": "286b003443436d0d62242ab228d60f0b147fb3eadc8e6df9d58c404eb84d4f47",
+    "research/e19/evidencia/capturas-tanda1/e19-caso-1776-s05-mob390.png": "6538b1fecf0dd8b9d53988fc513df998fe6fe71d5463021fd9c42656953a214d",
+    "research/e19/evidencia/capturas-tanda2/e19-1516-mob390.png": "2dfd5f843e91e14e68add587a6362037645d0caede0888839ed8e4a18913376c",
+    "research/e19/evidencia/capturas-tanda2/e19-1527-desk.png": "e23fc20934cfa6b57b8298d64683facd3d10c0af8b155be2243312475fb5b75a",
+    "research/e19/evidencia/capturas-tanda2/e19-1527-mob360.png": "14cb0816f99420c54bd35d1061697f90604ec69940f7fdf5c9c37bdba345e37e",
+    "research/e19/evidencia/capturas-tanda2/e19-1527-mob390.png": "f36b4020fdca0c9e317899b59e5a96243cb1059efef35ddf6813ffeb04cb2c69",
+    "research/e19/evidencia/capturas-tanda2/e19-1550-desk.png": "98af81b53463cf95b304fa0187a0952c9e66924c3a8212de59165caeea1af349",
+    "research/e19/evidencia/capturas-tanda2/e19-1550-mob360.png": "171526acb77fa00ffbbb51dd5ba3c364c39f36a1a0fc24a47e8fe9d590a1576e",
+    "research/e19/evidencia/capturas-tanda2/e19-1550-mob390.png": "c561bd432c1398feae4f51afd227bde75c9d9415bead549e38e9f4ba480f4ba1",
+    "research/e19/evidencia/capturas-tanda2/e19-1551-desk.png": "89a0ab325832803a21f14fc39f0038adca87244353cf980dfdb949bf0b58428d",
+    "research/e19/evidencia/capturas-tanda2/e19-1551-mob360.png": "bc7d21ea416bbed38985170d58da54960bd38ea04a4a41d3d17647178916b9f7",
+    "research/e19/evidencia/capturas-tanda2/e19-1551-mob390.png": "0c56e59e61c20ec3ea5a3fe5b1b30e8bc83c224bf323b94c0d21c49b1b823b1f",
+    "research/e19/evidencia/capturas-tanda2/e19-1552-desk.png": "78e5f3e5ae4e67bcdad0cb289fc9b5d5bc2935b77c0b99641401d181eea72b8c",
+    "research/e19/evidencia/capturas-tanda2/e19-1552-mob360.png": "e024c8484d236222499027e1c54a283c05cc62c88f19519551f2ed781aa5bd40",
+    "research/e19/evidencia/capturas-tanda2/e19-1552-mob390.png": "1de914da750beca8f915a81e603359064547a74acb9f3c29f275873ab8fa0767",
+    "research/e19/evidencia/capturas-tanda2/e19-1553-desk.png": "e2f13c26ed520d4bd680c88caec17b94989b0b83759a692cb5c41f544f1655e9",
+    "research/e19/evidencia/capturas-tanda2/e19-1553-mob360.png": "40d8a27db7ab5fb2613627dc59da6308740e5b0eb59a3188bded340a9a4fd569",
+    "research/e19/evidencia/capturas-tanda2/e19-1553-mob390.png": "a42dd02caf725a0816ff9a793fac9d3aeed6f3e4bf8ad65018f57586fc1f25c0",
+    "research/e19/evidencia/capturas-tanda2/e19-1573-desk.png": "a49d4fcce4f6a8a20aedb2bb47ec383f8e3e08c235b089bc47b91f0a24d59f74",
+    "research/e19/evidencia/capturas-tanda2/e19-1573-mob360.png": "3877c68dd5221e743533e21ef4637a2e4ef7a400d9a71f4588f5092c96c88eec",
+    "research/e19/evidencia/capturas-tanda2/e19-1573-mob390.png": "d98f3559c4d7fcfa68a7c72532ac66ba4f23e89e9593076c4b45410403798bd0",
+    "research/e19/evidencia/capturas-tanda2/e19-1617-desk.png": "16b000a60a96226325e5c885ac9f7eb3668a70836de9658930febbee2f7b3a42",
+    "research/e19/evidencia/capturas-tanda2/e19-1617-mob360.png": "1f3aca9fd201902c76bf8b647ff42e417a350aaeb74a168c28597e7082536961",
+    "research/e19/evidencia/capturas-tanda2/e19-1617-mob390.png": "ec40c976532e1615ede94060fc65bba9fb5f9cc98baeb59342b4f5b15a829b38",
+    "research/e19/evidencia/capturas-tanda2/e19-1776-desk.png": "200b2e7bfa60c16c61881214e89578b21ed99878d3c12020faa2345bed27647f",
+    "research/e19/evidencia/capturas-tanda2/e19-1776-mob360.png": "f476e5be6ee1415071c7ac59c5545e75dce1da7b2e0adacb53d09ae219f78eda",
+    "research/e19/evidencia/capturas-tanda2/e19-1776-mob390.png": "c04316f5c16fbc0e7af5b04b29e8c6f8a437f0d5d6ef9b25128c5f3a72c552e8",
+    "research/e19/evidencia/capturas-tanda2/e19-1783-desk.png": "0661aa7e3b49fc7ea08b8907a9bd09c640af230b7ed6494230e4c07aea771007",
+    "research/e19/evidencia/capturas-tanda2/e19-1783-mob360.png": "4575c3d3a5ef10097f9694ebd89f43b8cc568ba8f89cd6aee4bf0fc7c9da227e",
+    "research/e19/evidencia/capturas-tanda2/e19-1783-mob390.png": "a61e939371447c360a0e7540aae6653ffe30191403da0808854c3c9dd443a94d",
+    "research/e19/evidencia/capturas-tanda2/e19-1810-desk.png": "b0944ed22aed54765f812ae72e3b68f7a4fe23505001ea4d713cac122ef07694",
+    "research/e19/evidencia/capturas-tanda2/e19-1810-mob360.png": "eaaedc12aa555f3514e521bf50fc613bde87b6af60c24610cd66e9687845ad60",
+    "research/e19/evidencia/capturas-tanda2/e19-1810-mob390.png": "7b44c75ef866765945549806e9eed7b3bab43ad20bc839328682046c680fdfbd",
+    "research/e19/evidencia/capturas-tanda2/e19-1820-desk.png": "74661f05e6ad2494cc97dbae28834e16ade577d8e11e21cc55db46b12479dbc2",
+    "research/e19/evidencia/capturas-tanda2/e19-1820-mob360.png": "eeff667d7c2bd157186a498275c27ac8b4dd9ad7487391a1468f64e05af35b29",
+    "research/e19/evidencia/capturas-tanda2/e19-1820-mob390.png": "64443659a902870999dc8b75d3e1005ccd709d23375f1e20eccf11188d50b912",
+    "research/e19/evidencia/capturas-tanda2/e19-1834-desk.png": "f61a0e38f807da6cc207b4b1422ecb18e18b31e6d87c7d1dac830b90bf91f396",
+    "research/e19/evidencia/capturas-tanda2/e19-1834-mob360.png": "c23e81ab4c2dc5acf38e2a09e2f694ee1410194f893806e555a1939f91e14ca6",
+    "research/e19/evidencia/capturas-tanda2/e19-1834-mob390.png": "de9105276a901970d713e9842481c3964f3145f5a5c7af8d0a0860853f64b8c0",
+    "research/e19/evidencia/capturas-tanda2/e19-1853-desk.png": "7d6977945b6f17bea221edfdc670211bb1384454dac62d2b3c68fe136f308535",
+    "research/e19/evidencia/capturas-tanda2/e19-1853-mob360.png": "0903c7f79d02792be1347ccd4e6377132524de8584418b732a1a6fa5220c3164",
+    "research/e19/evidencia/capturas-tanda2/e19-1853-mob390.png": "5ecb869b39ff9a1a86184cce3d1bf580533998f20d58aabe6cfb546c9489e427",
+    "research/e19/evidencia/capturas-tanda2/e19-1859-desk.png": "de4c72e4f3ccea6a237d1dae53340d265b89d3fee61980e4eb8b7c8d035df355",
+    "research/e19/evidencia/capturas-tanda2/e19-1859-mob360.png": "3bd861f9077f1caee978de55902ea8f03ae88f0ffebb3d640cc512fdffe14c17",
+    "research/e19/evidencia/capturas-tanda2/e19-1859-mob390.png": "e19428047679466cd3767ab1236e671be4d32a4fdfc5cf5878b48761991511d4",
+    "research/e19/evidencia/capturas-tanda2/e19-1862-desk.png": "bcbcad92884cb345bb9ba9b0621162f702f08ca8422c23611ddbe4a4fa55edc6",
+    "research/e19/evidencia/capturas-tanda2/e19-1862-mob360.png": "b2ab131362317b0a963e6245eb6ae1828ee69b54ed4f87a2d93eb427b88bc878",
+    "research/e19/evidencia/capturas-tanda2/e19-1862-mob390.png": "14e250891529f381d8a3a842ed125a65e1fa7a0a81c6800423055bae91e5f25d",
+    "research/e19/evidencia/capturas-tanda2/e19-1869-desk.png": "c63caeb8410cafa54a77697c6eeefecca67eb39c86669f59a17415e573f143fe",
+    "research/e19/evidencia/capturas-tanda2/e19-1869-mob360.png": "992da24647ebff82995d88b03e62a7c0069e86738ee30892a5435bb62148758b",
+    "research/e19/evidencia/capturas-tanda2/e19-1869-mob390.png": "eccccf1d9f10207c9e36fb6a96f13ab59185cd31d0be0222d0967c54dc29887c",
+    "research/e19/evidencia/capturas-tanda2/e19-1878-desk.png": "b7074ad8d76a6b7766ac6cda64937b8f25af1c90711afea020c7e0edbc0b4482",
+    "research/e19/evidencia/capturas-tanda2/e19-1878-mob360.png": "7df1f4c41ec9a12c700b5d3aa42e8da9ebb3d8cb3cf9b4775351f3f813041171",
+    "research/e19/evidencia/capturas-tanda2/e19-1878-mob390.png": "5c31be019a07e870c6a757c0c1a9ae29b78f19d1a8a2b510fe6f755ab9b73417",
+    "research/e19/evidencia/capturas-tanda2/e19-1880-desk.png": "b18dcb3ca3045f8b434100c02aa2b44c4b3caab1600c2a0019ab2cd423b3c765",
+    "research/e19/evidencia/capturas-tanda2/e19-1880-mob360.png": "7f11d7177f40e5c5cc6c062ea54cfb6d1d93e55176eb3be6af3fb8ffd1a69048",
+    "research/e19/evidencia/capturas-tanda2/e19-1880-mob390.png": "a46983732a0db4db2942afccb97d300cba1328e8a250b60dda6810c8349190af",
+    "research/e19/evidencia/capturas-tanda2/e19-1884-desk.png": "ac659b7406d04e7d50f558b2c613e3100782b6b3ec756d1dbe3758ae362afd57",
+    "research/e19/evidencia/capturas-tanda2/e19-1884-mob360.png": "4d48254347db6ad2887e89cde7079430438c693f2027dc853da0334191d84059",
+    "research/e19/evidencia/capturas-tanda2/e19-1884-mob390.png": "d1759223e44576c9c604ed1d9c90efd924d569833f85a5644ec257340905902a",
+    "research/e19/evidencia/capturas-tanda2/e19-1895-desk.png": "ce21905c8def0b80561bda95160b5aa0cd17395a678015c79aef0a244c16b4f8",
+    "research/e19/evidencia/capturas-tanda2/e19-1895-mob360.png": "5c39280926fdfd711854b3717393296738148df012bae1b439f0653ef67c268a",
+    "research/e19/evidencia/capturas-tanda2/e19-1895-mob390.png": "c64ab78de2b571c8d329eb44490e515b0d5c1d47c9280ed0bd0832c9f48badba",
+    "research/e19/evidencia/capturas-tanda2/e19-1914-desk.png": "6702de095766eb1f6294d83c0f834f93591810ff36186134ea96f552114cf35f",
+    "research/e19/evidencia/capturas-tanda2/e19-1914-mob360.png": "f5b4de5358bab4e13a13db7233903517e46a7dc6176f7e90e15f1004777cc05b",
+    "research/e19/evidencia/capturas-tanda2/e19-1914-mob390.png": "d81e2bc5c93f3031c7e9709db86ef4258dafece0741b0eb25303aeb96e7f9b1d",
+    "research/e19/evidencia/capturas-tanda2/e19-1951-desk.png": "5e1b9bffe836dad93e20c26c3340bca86594d1a6637c77acd41d898a49a61110",
+    "research/e19/evidencia/capturas-tanda2/e19-1951-mob360.png": "45867b0b5174f04685850b3bb6ed3f39f4586d3d2ddc0eaf0e03b91c8d42ba8d",
+    "research/e19/evidencia/capturas-tanda2/e19-1951-mob390.png": "ec7fa3c4d6abbc592d2ebcce4010cfab835f8902781a500c2809a78b433534b9",
+    "research/e19/evidencia/capturas-tanda2/e19-1990-desk.png": "2ca5ac22b881b303a6dabe2e25ae2a58fca8d3ee6d542ed775840d313440d33f",
+    "research/e19/evidencia/capturas-tanda2/e19-1990-mob360.png": "0553758d478939094d8900a62ce16acaa6d2df84524625e484da57372a6685e4",
+    "research/e19/evidencia/capturas-tanda2/e19-1990-mob390.png": "6b736329dc39840f4f3779df8a03a19fc665091cf38d7b7f54a18185899219b9",
+    "research/e19/evidencia/capturas-tanda2/e19-2001-desk.png": "f7b4110991009424af97afb53cc8ecf41a473917d113cea3656d22afdd32efff",
+    "research/e19/evidencia/capturas-tanda2/e19-2001-mob360.png": "4063b773094e943d3b8af0c1bedd5c3bfcd76e83e2fbb58541124d2f675b57d2",
+    "research/e19/evidencia/capturas-tanda2/e19-2001-mob390.png": "deb7f02c8278cf4f5d1130ca2277c0c8512aa177441d16ba12d96b3ec2d768f6",
+    "research/e19/evidencia/capturas-tanda2/e19-2026-mob360.png": "3de4dd9ed5b8a46933236c1f7e3fc2f885560825bafb3b34d9bf2258f36e3c9e",
+    "research/e19/evidencia/capturas-tanda2/e19-2026-mob390.png": "e4a825f39a67c5e907c29ebb130be00b5162e4118f490451851b158d19422d7c",
+    "research/e19/evidencia/capturas-tanda2/e19-batalla-1812-tucuman-mob360.png": "1feacb9ba91d49e2a8f8eff51c882e80858fd0e8ff5c787e20c174ca1f81b06b",
+    "research/e19/evidencia/capturas-tanda2/e19-malvinas-1982-desk.png": "a05dac2704dacbea084c29a20da464de4c73a2a769e371d658a7c49aff88ebb9",
+    "research/e19/evidencia/capturas-tanda2/e19-malvinas-1982-mob360.png": "2892d50024e0b2f81ecca203306ba5258fb51a1464b295afcacc29d7ef87c407",
+    "research/e19/evidencia/capturas-tanda2/e19-malvinas-1982-mob390.png": "fabc418864a43a6cd503b0bd53397b0d1e06626398a648beb2b4567db56c1e2c",
+    "research/e19/evidencia/caso1776/A-sin-componente-s05.png": "d819285704d70b168e9d0a70c319104b29408472e9a4dcc65fbad3c4ae9492ad",
+    "research/e19/evidencia/caso1776/B-con-componente-datos-reales-s05.png": "92500967a4228744058db09b170534cd9f8d72e2b5dc955788b3250163cab914"
+  },
+  "archivosIniciales684Presentes": true,
+  "integridadRespaldo": "cinco archivos SHA256SUMS correctos al cierre; restauraci\u00f3n representativa con permisos/hash correcta",
+  "servidoresPropiosCerrados": [
+    4361,
+    4381,
+    4383,
+    4384,
+    4385,
+    4386
+  ]
+}

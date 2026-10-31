@@ -1,0 +1,699 @@
+{
+  "version": "E19-V3",
+  "fechaInicio": "2026-10-31T13:47:37.682Z",
+  "comando": "node research/e19/evidencia/v3/publico-visual.mjs",
+  "sintetico": true,
+  "noAutorizaPublicacionReal": true,
+  "alcance": "Tres casos públicos reales a 1366×768 y seis intentos de selección retenida. Verifica DOM, red y capturas; no mide rendimiento ni reemplaza la revisión visual del autor.",
+  "permisos": {
+    "procedencia": "/tmp/e19-v3/public-synthetic-cierre-result.json",
+    "aprobacionesExclusivasDelFixture": [
+      {
+        "id": "component:base-geografica",
+        "sha256": "0ac0bf511542630a168a2ad1d21c058113cde022ae05578ab7b6509e2ec76d66"
+      },
+      {
+        "id": "component:censos",
+        "sha256": "4b4f396290931349f47b9c5239beba6d0b76a0c2bedbf225d403ae534a0afe11"
+      },
+      {
+        "id": "component:limites-actuales",
+        "sha256": "a831b70edca0e750a0c4678688f73109fadb277fcdbde3b462d2d1635c8fb461"
+      },
+      {
+        "id": "component:territorios-historicos",
+        "sha256": "4fbc3ed0de75ae462a2644b10d5c01e9d458e2693702fe643795d185dc7e2d17"
+      },
+      {
+        "id": "event:6C:tucuman-ibatín-1565",
+        "sha256": "4d544c5d3f4ceb93c2350cb665c393adb18175926da3fe7b3762f25cc5ec384a"
+      },
+      {
+        "id": "event:6D:h04-mayo",
+        "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415"
+      },
+      {
+        "id": "event:6D:h08-tucuman",
+        "sha256": "fdcfd5cb040b4e6fe06c61284a325f9819eaaae9222a8e39f259eb6e3ba8b4a3"
+      },
+      {
+        "id": "event:6R:ibatín-to-la-toma-1685",
+        "sha256": "fee0a72678031b2361b59aea8ebde6e0d4446faa1976996e152568ef64fdd129"
+      },
+      {
+        "id": "event:6R:solis-estuario-1516",
+        "sha256": "5cbf23160a39c38d21690ab0ffa4761198c604c177c521b18a94188f2f0a8a7d"
+      },
+      {
+        "id": "place:lugar-barco-i",
+        "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b"
+      },
+      {
+        "id": "point:buenos-aires",
+        "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f"
+      },
+      {
+        "id": "point:tucuman",
+        "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f"
+      },
+      {
+        "id": "scene:qc-solis",
+        "sha256": "c48646d58e59aa6cb5735892ea1a4a9ae6750d58657d84f81987b978ebd5c60d"
+      },
+      {
+        "id": "scene:s03",
+        "sha256": "3557bb246decb5843a047fd7bfdce1a81caac098cafaf9802b0a65698a581725"
+      },
+      {
+        "id": "scene:s06",
+        "sha256": "33a3386ba19ecdcaec6516ee8a5650badf72dab002427da06aeb2d5c09813327"
+      },
+      {
+        "id": "scene:s07",
+        "sha256": "85c8edac18717d19a454140d89f25b55da26b01260d0b45b9b5aad319a78bf66"
+      }
+    ],
+    "adaptaciones": [
+      "Procedencia sintética de Solís/Mayo/Tucumán en copia descartable.",
+      "Continuidad de Tucumán acreditada exclusivamente en el fixture; no modifica los datos históricos reales."
+    ],
+    "registroRealAntes": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+    "registroRealDespues": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591"
+  },
+  "build": {
+    "carpeta": "/tmp/e19-v3/public-synthetic-cierre",
+    "manifiestoSha256": "ac214acde1990343867bf0ab826a08eca0d7f2aa53ef1166ac42a480eaa99a8f",
+    "archivos": [
+      "assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "assets/index-B4LdS78J.css",
+      "assets/index-CsBGvSSa.js",
+      "data/census/SYNC.json",
+      "data/census/integrity.json",
+      "data/census/viewer-metadata.json",
+      "data/editorial/events.json",
+      "data/editorial/excluded.json",
+      "data/editorial/periods.json",
+      "data/editorial/sources.json",
+      "data/editorial/threads.json",
+      "data/events.json",
+      "data/geo/README.md",
+      "data/geo/base/base-fisica-sudamerica.json",
+      "data/geo/censos/1869.geojson",
+      "data/geo/censos/1895.geojson",
+      "data/geo/censos/1914.geojson",
+      "data/geo/censos/1947.geojson",
+      "data/geo/censos/1960.geojson",
+      "data/geo/censos/1970.geojson",
+      "data/geo/censos/1980.geojson",
+      "data/geo/censos/1991.geojson",
+      "data/geo/censos/2001.geojson",
+      "data/geo/censos/2010.geojson",
+      "data/geo/referencia/limites-provinciales-actuales.json",
+      "data/layers.json",
+      "data/localizaciones/catalogo.json",
+      "data/manifest.json",
+      "data/narrative/camara.json",
+      "data/narrative/eventos.json",
+      "data/narrative/story.json",
+      "data/periods.json",
+      "data/publicacion.json",
+      "data/regions.json",
+      "data/sources.json",
+      "data/territorios/historicos.json",
+      "index.html"
+    ]
+  },
+  "navegador": "Chrome/156.0.8078.79",
+  "viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1
+  },
+  "movimientoReducido": true,
+  "casos": [
+    {
+      "id": "solis",
+      "hash": "#h=qc-solis",
+      "esperado": {
+        "acontecimiento": "6R:solis-estuario-1516",
+        "familia": "exploracion"
+      },
+      "escena": "qc-solis",
+      "seleccion": "scene:qc-solis",
+      "consulta": "1516-01-01..1516-12-31",
+      "camara": "framed",
+      "zoom": "1.449",
+      "encuadre": "focus",
+      "planSemantico": "6R:solis-estuario-1516:estuario",
+      "procesos": [
+        {
+          "evento": "6R:solis-estuario-1516",
+          "familia": "exploracion",
+          "ancla": "referencia-fisica-estuario",
+          "regional": "true",
+          "ruta": "ninguna",
+          "titulo": "Exploración: Estuario del Plata. Dirección general ilustrativa; no itinerario documentado",
+          "marcoAbierto": "M-15 -24 H-24 V-15 M15 -24 H24 V-15 M-15 24 H-24 V15 M15 24 H24 V15",
+          "rellenoMarco": "none",
+          "vector": "M934.5130448982907,277.96781559573833 L890.656935310495,274.41230553060643 M875.7059888601101,273.20019982658414 L838.8269876158274,270.21033908999595 M849.359934577961,264.04130121583114 L838.8269876158274,270.21033908999595 L848.2286359208736,277.99551790285705",
+          "esquema": "direccion-sin-origen-geografico",
+          "rotulo": "Estuario del PlataDirección general ilustrativa; no itinerario documentado",
+          "signoVisible": true,
+          "limitesSigno": {
+            "x": 774.5,
+            "y": 261,
+            "width": 48,
+            "height": 48,
+            "top": 261,
+            "right": 822.5,
+            "bottom": 309,
+            "left": 774.5
+          }
+        }
+      ],
+      "recuadroDireccion": false,
+      "ciudades": [],
+      "vinculos": [],
+      "organizaciones": [],
+      "controlesInternos": [],
+      "captura": "capturas/publico-solis-1366.jpg",
+      "capturaSha256": "57beb7a43d0fb8c044ffd8b4bed949861ea6332020557eb768c842a49f763614",
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "id": "mayo",
+      "hash": "#h=s06&e=6D%3Ah04-mayo",
+      "esperado": {
+        "acontecimiento": "6D:h04-mayo",
+        "familia": "administracion"
+      },
+      "escena": "s06",
+      "seleccion": "event:6D:h04-mayo",
+      "consulta": "1810-05-25..1810-05-25",
+      "camara": "framed",
+      "zoom": "6.688",
+      "encuadre": "focus",
+      "planSemantico": "6D:h04-mayo:buenos-aires",
+      "procesos": [
+        {
+          "evento": "6D:h04-mayo",
+          "familia": "administracion",
+          "ancla": "buenos-aires",
+          "regional": "false",
+          "ruta": "ninguna",
+          "titulo": "Cambio institucional: Ciudad de Buenos Aires. Localidad actual de referencia; no sitio exacto",
+          "marcoAbierto": "M-3 -12 H-12 V-3 M3 -12 H12 V-3 M-3 12 H-12 V3 M3 12 H12 V3",
+          "rellenoMarco": "none",
+          "vector": null,
+          "esquema": null,
+          "rotulo": null,
+          "signoVisible": true,
+          "limitesSigno": {
+            "x": 786.5,
+            "y": 332,
+            "width": 24,
+            "height": 24,
+            "top": 332,
+            "right": 810.5,
+            "bottom": 356,
+            "left": 786.5
+          }
+        }
+      ],
+      "recuadroDireccion": false,
+      "ciudades": [],
+      "vinculos": [],
+      "organizaciones": [
+        "6S:E-I-BA"
+      ],
+      "controlesInternos": [],
+      "captura": "capturas/publico-mayo-1366.jpg",
+      "capturaSha256": "384e2b72581abaa668168b47f939aec2e105581bef6e5d38f3191aa730d990a1",
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "id": "tucuman",
+      "hash": "#h=s07&e=6D%3Ah08-tucuman",
+      "esperado": {
+        "acontecimiento": "6D:h08-tucuman",
+        "familia": "batalla"
+      },
+      "escena": "s07",
+      "seleccion": "event:6D:h08-tucuman",
+      "consulta": "1812-09-24..1812-09-24",
+      "camara": "framed",
+      "zoom": "6.496",
+      "encuadre": "focus",
+      "planSemantico": "6D:h08-tucuman:tucuman",
+      "procesos": [
+        {
+          "evento": "6D:h08-tucuman",
+          "familia": "batalla",
+          "ancla": "tucuman",
+          "regional": "false",
+          "ruta": "ninguna",
+          "titulo": "Batalla: San Miguel de Tucumán. Localidad actual de referencia; no sitio exacto",
+          "marcoAbierto": "M-3 -12 H-12 V-3 M3 -12 H12 V-3 M-3 12 H-12 V3 M3 12 H12 V3",
+          "rellenoMarco": "none",
+          "vector": null,
+          "esquema": null,
+          "rotulo": null,
+          "signoVisible": true,
+          "limitesSigno": {
+            "x": 786.5,
+            "y": 332,
+            "width": 24,
+            "height": 24,
+            "top": 332,
+            "right": 810.5,
+            "bottom": 356,
+            "left": 786.5
+          }
+        }
+      ],
+      "recuadroDireccion": false,
+      "ciudades": [
+        {
+          "id": "san-miguel-de-tucuman",
+          "estado": "vigente",
+          "identidad": "san-miguel-de-tucuman",
+          "visible": true,
+          "limites": {
+            "x": 795.9000244140625,
+            "y": 341.3999938964844,
+            "width": 5.20001220703125,
+            "height": 5.20001220703125,
+            "top": 341.3999938964844,
+            "right": 801.1000366210938,
+            "bottom": 346.6000061035156,
+            "left": 795.9000244140625
+          }
+        }
+      ],
+      "vinculos": [],
+      "organizaciones": [],
+      "insigniaTucuman": "desplazada",
+      "controlesInternos": [],
+      "captura": "capturas/publico-tucuman-1366.jpg",
+      "capturaSha256": "d9de52975c159efb04b3e852bf2fd8183491327276c505d5ef7c3372e3f00811",
+      "errores": [],
+      "correcto": true
+    }
+  ],
+  "intentosRetenidos": [
+    {
+      "unidadSolicitada": "scene:s13",
+      "hash": "#h=s13",
+      "escenaResuelta": "portada",
+      "seleccionResuelta": "cover",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "unidadSolicitada": "event:6D:h32-conquista",
+      "hash": "#h=s07&e=6D%3Ah32-conquista",
+      "escenaResuelta": "s07",
+      "seleccionResuelta": "scene:s07",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "unidadSolicitada": "event:6E:p1983",
+      "hash": "#h=s07&e=6E%3Ap1983",
+      "escenaResuelta": "s07",
+      "seleccionResuelta": "scene:s07",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "unidadSolicitada": "event:ret:ley-947-1878",
+      "hash": "#h=s07&e=ret%3Aley-947-1878",
+      "escenaResuelta": "s07",
+      "seleccionResuelta": "scene:s07",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "unidadSolicitada": "event:ret:ley-14037-1951",
+      "hash": "#h=s07&e=ret%3Aley-14037-1951",
+      "escenaResuelta": "s07",
+      "seleccionResuelta": "scene:s07",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    },
+    {
+      "unidadSolicitada": "event:ret:ley-23775-1990",
+      "hash": "#h=s07&e=ret%3Aley-23775-1990",
+      "escenaResuelta": "s07",
+      "seleccionResuelta": "scene:s07",
+      "procesos": [],
+      "errores": [],
+      "correcto": true
+    }
+  ],
+  "solicitudes": [
+    {
+      "url": "http://127.0.0.1:4402/",
+      "tipo": "document",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/assets/index-CsBGvSSa.js",
+      "tipo": "script",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/assets/index-B4LdS78J.css",
+      "tipo": "stylesheet",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/manifest.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "tipo": "font",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/periods.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/layers.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/events.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/regions.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/sources.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/census/viewer-metadata.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/editorial/events.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/editorial/periods.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/editorial/sources.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/editorial/excluded.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/editorial/threads.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/narrative/story.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/narrative/camara.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/narrative/eventos.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/localizaciones/catalogo.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "tipo": "font",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/geo/referencia/limites-provinciales-actuales.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/geo/base/base-fisica-sudamerica.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/geo/censos/2010.geojson",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    },
+    {
+      "url": "http://127.0.0.1:4402/data/territorios/historicos.json",
+      "tipo": "fetch",
+      "autorizadaPorPaquete": true
+    }
+  ],
+  "respuestasJSON": [
+    {
+      "ruta": "/data/manifest.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "a645e07a5b5d01084918f067e4ff9814c1ebd610c6fc86037b8e27d6f813f824"
+    },
+    {
+      "ruta": "/data/periods.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "a7bbaaceeda04acc1477195c650c6ae6a03019a0ae0c6ea24bbdc4c4e2252ae8"
+    },
+    {
+      "ruta": "/data/layers.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "9c8e97b0668df9ef2a0f2974c53de37ff672b59cc293bbe6e92646e8fdebace7"
+    },
+    {
+      "ruta": "/data/events.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/regions.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/sources.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "aa5c0b93c0e8bf4e2f0e6dbaa36ff5a07f052f2f2900278da8a8daf819720de9"
+    },
+    {
+      "ruta": "/data/census/viewer-metadata.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "177ef0092e5997c159951f7288a4e63cc19b9d0e1fbe116c4942acc8cae2363b"
+    },
+    {
+      "ruta": "/data/editorial/events.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/editorial/periods.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/editorial/sources.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/editorial/excluded.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "dc8135379c7f4437b3e34f5229b795d96a09b8e6ddc85f576a1090fa0abdb4ab"
+    },
+    {
+      "ruta": "/data/editorial/threads.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "ruta": "/data/narrative/story.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "86d40c8347b81df07268c46d023ee10fd37214c839edeccd7214f13510959442"
+    },
+    {
+      "ruta": "/data/narrative/camara.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "2b4ca2e73a7869104fa39f9b407ac08c44a6cebcbdd0603d596c0ae1472ae1a1"
+    },
+    {
+      "ruta": "/data/narrative/eventos.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "b97fd6e2f10771060e4fedf8f13bdc6c311c1642e29db4c11e3bee15de2f9770"
+    },
+    {
+      "ruta": "/data/localizaciones/catalogo.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "baf3f355bf31fd37f84e0f06eb88e9a206a3041b21e4bf7e2b873a642a22a97e"
+    },
+    {
+      "ruta": "/data/geo/referencia/limites-provinciales-actuales.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "e835e711982b989ddb7e7c450705e23fbb99c9f35d722d77d238df675d4b1e94"
+    },
+    {
+      "ruta": "/data/geo/base/base-fisica-sudamerica.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "90a2ba1770842cc468eaba7904f2485201dfd29849c535d617ae9aa1b7bf5d80"
+    },
+    {
+      "ruta": "/data/territorios/historicos.json",
+      "bytesContenidosRetenidos": [],
+      "sha256": "592470cc52f2c0846a1ecac9d22e68dcd6b63260e5b6db9ceebcbdd0a2d41a37"
+    }
+  ],
+  "erroresJS": [],
+  "fallosRed": [],
+  "errores": [],
+  "servidor": {
+    "url": "http://127.0.0.1:4402",
+    "carpeta": "/tmp/e19-v3/public-synthetic-cierre",
+    "soloLoopback": true,
+    "cerradoAlTerminar": true,
+    "solicitudes": [
+      {
+        "ruta": "/",
+        "estado": 200
+      },
+      {
+        "ruta": "/assets/index-B4LdS78J.css",
+        "estado": 200
+      },
+      {
+        "ruta": "/assets/index-CsBGvSSa.js",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/manifest.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/periods.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/layers.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/events.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/regions.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/sources.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/census/viewer-metadata.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/editorial/events.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/editorial/periods.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/editorial/sources.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/editorial/excluded.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/editorial/threads.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/narrative/story.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/narrative/camara.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/narrative/eventos.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/localizaciones/catalogo.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/geo/referencia/limites-provinciales-actuales.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/geo/base/base-fisica-sudamerica.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/geo/censos/2010.geojson",
+        "estado": 200
+      },
+      {
+        "ruta": "/data/territorios/historicos.json",
+        "estado": 200
+      },
+      {
+        "ruta": "/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+        "estado": 200
+      }
+    ]
+  },
+  "fechaFin": "2026-10-31T13:47:41.738Z",
+  "ok": true
+}

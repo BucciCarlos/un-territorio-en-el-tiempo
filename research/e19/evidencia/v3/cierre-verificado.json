@@ -1,0 +1,52 @@
+{
+  "fecha": "2026-10-31T14:00:13.200237+00:00",
+  "rama": "rescate/e19-interrumpido-20261030",
+  "HEAD": "6ee3c13bd58a9b90daaa9d82443d3bb0a7ad0b3b",
+  "E18": "601705a7e7a24a34ec0a49009b99a9c7c41a357b",
+  "checkpointE19": "40a2915fbff9a76e4cf393c0ba7ffc08745d0c81",
+  "estadoGit": {
+    " M": 8,
+    "??": 2094
+  },
+  "archivosSinSeguimientoPreviosVerificados": 751,
+  "archivosProtegidosVerificados": 367,
+  "capturasOriginalesVerificadas": 170,
+  "aprobacionesReales": 0,
+  "retenciones": [
+    {
+      "id": "event:6D:h32-conquista",
+      "aprobada": false
+    },
+    {
+      "id": "event:6E:p1983",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-14037-1951",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-23775-1990",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-947-1878",
+      "aprobada": false
+    },
+    {
+      "id": "scene:s13",
+      "aprobada": false
+    }
+  ],
+  "IDsOriginales": 303,
+  "IDsTotales": 304,
+  "pruebas": {
+    "success": true,
+    "numTotalTests": 2093,
+    "numPassedTests": 2082,
+    "numFailedTests": 0,
+    "numPendingTests": 11
+  },
+  "hashesFuentesVerificados": true,
+  "sinCommitPushDespliegue": true
+}

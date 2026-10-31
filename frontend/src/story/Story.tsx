@@ -49,6 +49,9 @@ import { TERRITORIOS_FILE, useTerritorios } from './mapa/useTerritorios';
 import { acontecimientosFuturos, contextoDeEscena, fechaDeConsulta } from './mapa/contexto';
 import { LeyendaHistorica } from './mapa/LeyendaHistorica';
 import { EsquemaDireccion, esquemaDeDireccion } from './mapa/EsquemaDireccion';
+import { narrativeProcesses, processFrame } from './mapa/narrativeProcesses';
+import { continuityReferences } from '../temporal/continuityReferences';
+import { earlyDiagram, EarlyProcessDiagram } from './mapa/EarlyProcessDiagram';
 import { capasEnConsulta, type RepresentacionEntidad } from '../domain/territorios';
 import { parseConsultaDirecta } from '../temporal/consulta';
 import { arcosDibujables } from '../map/attributionPaths';
@@ -326,6 +329,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const portadorDeclarado = (corte: number) => review || !!data.manifest.files.jurisdicciones?.[String(corte)];
   const estadoCrudo = champMode ? null : estadoQ.vista;
   const estado = estadoCrudo?.portador && !portadorDeclarado(estadoCrudo.portador.corte) ? sinGeometriaDisponible(estadoCrudo) : estadoCrudo;
+  const complementary = useMemo(() => continuityReferences(estado).flatMap(r => { const file = review ? `geo/jurisdicciones/${r.corte}.json` : data.manifest.files.jurisdicciones?.[String(r.corte)];return file?[{...r,file}]:[]; }), [estado, review, data.manifest.files.jurisdicciones]);
   const portador = estado?.portador ?? null;
   const legacyYear = selectedCut ? selectedCut.year : null;
   const legacyFile = legacyYear !== null && (ATTRIBUTION_CUTS as readonly number[]).includes(legacyYear) ? (data.manifest.files.jurisdicciones?.[String(legacyYear)] ?? (__BUILD_MODE__ !== 'public' && review ? attributionFile(legacyYear) : null)) : null;
@@ -336,13 +340,16 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const attribution = docRefId ? null : attributionDoc;
   const attributionUse = attribution && portador && estado?.fecha ? { uso: portador.uso, fecha: estado.fecha.texto } : null;
   // E19 · grupos dibujables del portador elegido (contrato parcial): rellenos y líneas compatibles; null = archivo completo (legado / público sin estados).
-  const attributionGroups = useMemo(() => {
+  const attributionGroupKey = useMemo(() => {
     if (!attribution || !estado?.parcial || !portador || attribution.corte !== portador.corte) return null;
     const conocidos = new Set(estado.parcial.gruposConocidos);
     // Un grupo del archivo sin estado en el catálogo (p. ej. Martín García en 1895, «no se atribuye») solo se dibuja en la observación exacta de su censo.
     const sinEstado = portador.uso === 'observacion_exacta' ? attribution.features.map((f) => f.properties.id).filter((id) => !conocidos.has(id)) : [];
-    return new Set([...estado.parcial.grupos, ...sinEstado]);
+    return JSON.stringify([...new Set([...estado.parcial.grupos, ...sinEstado])].sort());
   }, [attribution, estado?.parcial, portador]);
+  // F6C: el mismo conjunto dibujable conserva identidad entre consultas. La fecha sigue resolviéndose arriba;
+  // solo se evita invalidar los trazados y la comparación de límites actuales por un Set nuevo equivalente.
+  const attributionGroups = useMemo<ReadonlySet<string> | null>(() => attributionGroupKey === null ? null : new Set<string>(JSON.parse(attributionGroupKey)), [attributionGroupKey]);
   const estadoHud = estadoHudTexto(estado);
   /* E4-D: el piloto territorial local solo dibuja lo que se puede aplicar a la fecha consultada (vigencia documentada o año del propio documento). Una referencia anterior que
      simplemente «sigue en pie» (p. ej. 1852 durante 1869 o 1970) no se muestra: no hay respaldo para esa fecha. El resultado depende solo de la selección, no del orden de navegación. */
@@ -360,7 +367,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const territorios = useTerritorios(dataBase, fetchImpl, territoriosFile);
   const fechaMapa = useMemo(() => fechaDeConsulta(consulta), [consulta]);
   // E19 · acontecimientos de la escena posteriores a la fecha consultada: no se muestran como ocurridos (su escena los sigue contando en el texto).
-  const futuros = useMemo(() => acontecimientosFuturos(censusEntry || epilogue ? null : scene, fechaMapa, estadoQ.tiempos, focusKey), [censusEntry, epilogue, scene, fechaMapa, estadoQ.tiempos, focusKey]);
+  const futuros = useMemo(() => acontecimientosFuturos(censusEntry || epilogue ? null : scene, fechaMapa, estadoQ.tiempos, consulta.origen.tipo === 'consulta_directa' ? null : focusKey), [censusEntry, epilogue, scene, fechaMapa, estadoQ.tiempos, consulta.origen.tipo, focusKey]);
   const futurePoints = useMemo(() => {
     if (!scene || !futuros.size) return new Set<string>();
     const vivos = new Set(scene.events.filter((e) => !futuros.has(e.key) && e.frame?.kind === 'point').map((e) => (e.frame as { pointId: string }).pointId));
@@ -398,6 +405,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const mapSettlements = useMemo(() => settlements.filter((c) => c.kind === 'scene' && !futurePoints.has(c.pointId)).map((c) => visualPoints.has(c.pointId) ? { ...c, icon: visualPoints.get(c.pointId)! } : c), [settlements, futurePoints, visualPoints]);
   // E19 · FC: esquema de dirección general (sin ruta) de una expedición documentada con origen y región nombrados.
   const esquema = useMemo(() => (champMode || censusEntry || epilogue ? null : esquemaDeDireccion(scene, focusKey, futuros, territorios?.expediciones)), [champMode, censusEntry, epilogue, scene, focusKey, futuros, territorios]);
+  const processes = useMemo(() => narrativeProcesses({ scene: champMode || censusEntry || epilogue ? null : scene, focusKey, futuros, doc: territorios, historical, geoBase, fecha: fechaMapa }), [champMode, censusEntry, epilogue, scene, focusKey, futuros, territorios, historical, geoBase, fechaMapa]);
+  const diagram = useMemo(() => earlyDiagram(champMode || censusEntry || epilogue ? null : scene, focusKey, futuros, territorios, fechaMapa), [champMode, censusEntry, epilogue, scene, focusKey, futuros, territorios, fechaMapa]);
+  const visualFrame = useMemo(() => processFrame(processes, historical, !!focusKey), [processes, historical, focusKey]);
 
   /* ── Navegación ── */
   const goTo = useCallback((i: number) => navigate(i < 0 ? null : entries[Math.min(total - 1, i)] ?? null), [entries, total, navigate]);
@@ -414,7 +424,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const tabs = drawerTabs({ fichaOpen: !!ficha, symbols: !!scene?.symbols && !!evPkg, readings: !!scene && scene.readings.length > 0 && !!evPkg, resources: !!scene && scene.resources.length > 0 && !!data.resources, period: !scene || !!ed?.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover: cover || !!epilogue, census: !!censusEntry });
   const activeTab: DrawerTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]!.id;
   // La cámara sigue al acontecimiento en foco si tiene destino 6I; si no, se queda donde está la escena.
-  const eventFrame = focusEvent?.frame ?? null;
+  const eventFrame = focusEvent && !futuros.has(focusEvent.key) ? focusEvent.frame : null;
   // En pantallas angostas el chip solo aparece cuando la escena tiene un lugar con punto (o se está explorando): así las escenas sin lugares, como la secuencia del Barco, conservan su encuadre y sus fichas.
   const showSites = hasIndigenous && indAvailable && !!data.places;
   const sitesDock = showSites && data.places && !champMode ? (
@@ -438,8 +448,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       review={review}
     />
   ) : undefined;
-  const frame: FrameSpec = champMode ? { kind: 'overview' } : indFocus ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
-  const sceneKey = champMode ? 'campeones' : censusEntry ? censusEntry.id : epilogue ? 'epilogo' : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
+  const frame: FrameSpec = champMode ? { kind: 'overview' } : indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
+  const processFraming = !!visualFrame && !indFocus && !champMode;
+  const sceneKey = champMode ? 'campeones' : censusEntry ? censusEntry.id : epilogue ? 'epilogo' : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : visualFrame ? `${scene.id}:proceso:${visualFrame.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
 
   useEffect(() => {
@@ -564,6 +575,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     const panelW = Math.round(Math.min(330, Math.max(250, vw * 0.23)));
     const panelRight = Math.round(ins.right);
     const lgTop = legendRef.current?.getBoundingClientRect().top ?? vh;
+    // V3: el encuadre de un proceso no coloca sus extremos o sedes bajo la leyenda de escritorio.
+    if (wide && (processFraming || !!diagram) && (legendRef.current?.getBoundingClientRect().height ?? 0) > 0 && lgTop > ins.top + 120) ins.bottom = Math.max(ins.bottom, vh - lgTop + 18);
     if (champMode && wide) ins.right += panelW + 12;
     const panelTop = Math.round(ins.top + 40);
     setChampBox((cur) => {
@@ -573,11 +586,12 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     // Lo que la interfaz superpone al mapa (controles, evidencia y leyenda): ni marcadores ni rótulos se dibujan debajo
     const covers: Array<[number, number, number, number]> = [];
     // E17: en la composición apilada el texto de la escena (o la portada) también tapa el mapa: los rótulos del mapa no se dibujan debajo de él.
-    for (const id of ['story-controls', 'indigenous-dock', 'map-reference-note', ...(wide ? [] : ['hud', 'cover'])]) {
+    for (const id of ['story-controls', 'indigenous-dock', 'map-reference-note', 'early-process-diagram', ...(wide ? [] : ['hud', 'cover'])]) {
       const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect();
       if (r && r.width > 0 && r.height > 0) covers.push([Math.round(r.left) - 8, Math.round(r.top) - 8, Math.round(r.right) + 8, Math.round(r.bottom) + 8]);
     }
     setObstacles((cur) => (cur.length === covers.length && cur.every((c, i) => c.every((v, j) => v === covers[i]![j])) ? cur : covers));
+    if (wide && diagram) { const b = document.querySelector('[data-testid="early-process-diagram"]')?.getBoundingClientRect(); if(b && b.height>0) ins.top = Math.max(ins.top,b.bottom+18); }
     if (champH > 0) ins.top += champH + 6;
     const r: Insets = { top: Math.round(ins.top), right: Math.round(ins.right), bottom: Math.round(ins.bottom), left: Math.round(ins.left) };
     setInsets((cur) => (sameInsets(cur, r) ? cur : r));
@@ -590,7 +604,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       const extra = Math.max(0, Math.round(at.getBoundingClientRect().height - line));
       setAttrX((cur) => (cur === extra ? cur : extra));
     }
-  }, [wide, side, drawer, cover, guided, champMode]);
+  }, [wide, side, drawer, cover, guided, champMode, processFraming, diagram?.kind, diagram?.nodes.length]);
   useLayoutEffect(() => {
     measure();
   }, [measure, index, scene?.id, championsOn]);
@@ -603,7 +617,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
     window.addEventListener('resize', measure);
     if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const ro = new ResizeObserver(measure);
-    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, attrRef.current, champRef.current, champPanelRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]')]) if (el) ro.observe(el);
+    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, attrRef.current, champRef.current, champPanelRef.current, document.querySelector('[data-testid="story-controls"]'), document.querySelector('[data-testid="indigenous-dock"]'), document.querySelector('[data-testid="early-process-diagram"]')]) if (el) ro.observe(el);
     return () => {
       window.removeEventListener('resize', measure);
       ro.disconnect();
@@ -651,7 +665,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           frame={frame}
           insets={insets}
           reducedMotion={reduced}
-          description={description}
+          description={description + (processes.length ? ` Énfasis cartográfico: ${[...new Set(processes.map((p) => `${p.label}. ${p.precision}`))].join('; ')}.` : '')}
           highlightMalvinas={!champMode && !!scene && scene.chapterId === 'cap-7' && frame.kind !== 'overview'}
           compact={!wide}
           provinces={provinces}
@@ -666,12 +680,15 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           reviewControls={__BUILD_MODE__ !== 'public' && review && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
           settlements={champMode ? [] : mapSettlements}
           historical={historical}
+          processes={processes}
+          continuity={{items: complementary, dataBase, fetchImpl}}
           obstacles={obstacles}
           geoBase={geoBase}
           placeLayer={champMode ? undefined : placeLayer}
           sites={hasIndigenous && indAvailable && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
         />
-        {esquema && !cover && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10, maxHeight: wide ? undefined : `max(36px, calc(100dvh - ${insets.top + insets.bottom + 20}px))` }} />}
+        {esquema && !cover && !diagram && !processes.some((p) => p.maritimeDirection || p.landDirection || p.basis.startsWith('referencia-regional:')) && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10, maxHeight: wide ? undefined : `max(36px, calc(100dvh - ${insets.top + insets.bottom + 20}px))` }} />}
+        {diagram && !cover && wide && <EarlyProcessDiagram diagram={diagram} style={{ left: insets.left + 12, top: 86, maxWidth: `calc(100% - ${insets.left + insets.right + 24}px)` }} />}
         <div className="sx-vignette" aria-hidden="true" />
         <div className="sx-grain" aria-hidden="true" />
 
@@ -774,6 +791,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
             {territory.error && <p role="status">{territory.error}</p>}
             {epilogue && !champMode && <p className="sx-legend__row" data-mobile="true" data-testid="legend-epilogue"><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>{EPILOGUE_LEGEND.strong}</strong> <span className="sx-legend__brief">{EPILOGUE_LEGEND.short}</span><span className="sx-legend__desc"><span className="sx-long">{EPILOGUE_LEGEND.long}</span><span className="sx-short">{EPILOGUE_LEGEND.short}</span></span></span></p>}
             {(champMode || !drawnTerritory.length) && !epilogue && !selectedCut && !attribution && <p className="sx-legend__row" data-testid="legend-historical" data-mobile={areasOn || (showProvinces && provinces) || historical?.organizaciones.length ? undefined : 'true'}><i className="sx-sw sx-sw--hist" aria-hidden="true" /> <span><strong>Jurisdicciones de época:</strong> <span className="sx-legend__brief">{historical?.organizaciones.length ? 'límites no dibujados' : 'no dibujadas'}</span><span className="sx-legend__desc"><span className="sx-long"> sin geometría verificada; no se dibujan{historical?.organizaciones.length ? ' sus límites: solo se indica la sede documentada' : ''}</span><span className="sx-short"> sin geometría verificada</span></span></span></p>}
+            {complementary.length > 0 && <p className="sx-legend__row" data-testid="legend-continuity"><span><strong>Referencias complementarias tramadas:</strong> {complementary.map(r=>`${r.nombre} (${r.corte})`).join('; ')}. Observaciones independientes; no se ensamblan sus límites.</span></p>}
+            {processes.length > 0 && <p className="sx-legend__row" data-testid="legend-process" data-prioridad="P0" data-mobile="true"><i className="sx-sw sx-sw--process" aria-hidden="true" /> <span><strong>Acontecimientos del relato</strong><span className="sx-legend__desc">: signos de énfasis, sin áreas delimitadas{processes.some(p => p.sequenceSeat) ? '; vínculo de traslado esquemático, no ruta exacta; continuidad con Santiago discutida' : processes.some((p) => p.maritimeDirection) ? '; dirección ilustrativa, no itinerario documentado' : ''}</span></span></p>}
             {historical && !champMode && <LeyendaHistorica capas={historical} open={legendOpen} />}
             {selectedCut && <p className="sx-legend__row" data-mobile="true" data-testid="legend-census">{selectedCut.etiquetaCorta}</p>}
             {fechaDirecta && consulta.origen.tipo === 'consulta_directa' && <p className="sx-legend__row" data-mobile="true" data-prioridad="P0" data-testid="legend-consulta-directa"><i className="sx-sw sx-sw--hnone" aria-hidden="true" /> <span><strong>Consulta directa (revisión): {consulta.fecha?.etiqueta}</strong> <span className="sx-legend__desc">todas las capas se resuelven para esta fecha; la escena queda como énfasis</span></span></p>}

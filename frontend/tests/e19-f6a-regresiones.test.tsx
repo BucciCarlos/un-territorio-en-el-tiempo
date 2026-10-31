@@ -74,13 +74,18 @@ describe('1982: supresión común y controles fechados independientes de la cond
   ])('%s respeta las cotas inclusivas de la ventana documentada', (fecha, geometria) => {
     const v = consultar(fecha);
     expect(v.resultado.consulta.geometria).toBe(geometria);
-    if (geometria === 'suprimida') expect(v.parcial).toMatchObject({ grupos: [] });
+    if (geometria === 'suprimida') {
+      expect(v.resultado.marco.grupos).toEqual([]); // el marco legado sigue sin afirmar control uniforme
+      expect(v.resultado.parcial!.grupos.some(g => g.entidad === 'antartida-islas')).toBe(false);
+      expect(v.resultado.parcial!.grupos.some(g => g.entidad === 'cordoba')).toBe(true);
+    }
     else expect(v.portador).not.toBeNull();
   });
   it('el año conserva tres controles y sus extremos; no convierte toda la consulta en control argentino ni inventa transición en 1983', () => {
     const v = consultar('1982');
     expect(v.fecha?.incierta).toBe(false); // se consulta un período, no un día incierto
-    expect(v.naturaleza).toBe('sin_geometria');
+    expect(v.naturaleza).toBe('referencia_censal_condicionada');
+    expect(v.parcial!.entidades.find(e => e.entidad === 'antartida-islas')?.motivo).toBe('suprimida_por_la_entrada');
     expect(v.entidades.find((e) => e.entidad === 'antartida-islas')?.estados).not.toEqual([]);
     expect(v.control.map((c) => [c.control.agente, c.control.desde, c.control.hasta])).toEqual([
       ['Reino Unido', 'inicio_estado', { tipo: 'dia', valor: '1982-04-02', certeza: 'alta' }],
@@ -93,6 +98,6 @@ describe('1982: supresión común y controles fechados independientes de la cond
     expect(panel.textContent).toContain('2 de abril de 1982');
     expect(panel.textContent).toContain('14 de junio de 1982');
     expect(panel.textContent).not.toContain('fecha límite incierta');
-    expect(screen.getByTestId('estado-naturaleza').textContent).toMatch(/sin dibujar una situación uniforme/);
+    expect(screen.getByTestId('estado-naturaleza').textContent).toMatch(/referencia|condicionada/i);
   });
 });

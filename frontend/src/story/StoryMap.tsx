@@ -10,6 +10,9 @@ import { CensusLayer, type CensusMapView } from '../map/CensusLayer';
 import { TerritorialLayer, territorialLabelPoints, type TerritorialDrawing } from '../map/TerritorialLayer';
 import { outerRings, ringsToPath } from './outline';
 import { polylinesToPath, type Polyline } from '../map/provinces';
+import { ContinuityReferenceLayer } from '../map/ContinuityReferenceLayer';
+import type { ContinuityReference } from '../temporal/continuityReferences';
+import type { FetchLike } from '../data/loader';
 import { AttributionLayer } from '../map/AttributionLayer';
 import { buildAttributionPaths, linesToPath } from '../map/attributionPaths';
 import { shortName, type AttributionDoc } from '../domain/jurisdictions';
@@ -31,6 +34,8 @@ import { BLOB_STOPS, renderAreasImage } from './areasRaster';
 import { HistoricalLayers } from '../map/HistoricalLayers';
 import { layoutHistorical } from '../map/historicalLayout';
 import type { CapasHistoricas } from '../domain/territorios';
+import { ESTUARIO_REFERENCE, type NarrativeProcess } from './mapa/narrativeProcesses';
+import { layoutProcesses, NarrativeProcessLayer } from '../map/NarrativeProcessLayer';
 
 /** Límites provinciales ACTUALES de referencia (derivados de la base censal de 2010; ver scripts/build-provincial-reference.mjs). */
 export interface ProvinceReference {
@@ -107,6 +112,8 @@ export interface StoryMapProps {
   };
   /** E18: capas históricas de la fecha (organizaciones con sede, asentamientos persistentes y vínculos esquemáticos). `null`/ausente: no se dibujan. */
   historical?: CapasHistoricas | null;
+  processes?: readonly NarrativeProcess[];
+  continuity?: {items: Array<ContinuityReference & {file:string}>;dataBase:string;fetchImpl?:FetchLike};
 }
 
 const SEA_LABELS = [
@@ -114,7 +121,7 @@ const SEA_LABELS = [
   { text: 'Océano Atlántico Sur', at: [-48.5, -42] as [number, number], rot: 82 },
 ];
 /** Nomenclatura física actual para orientarse; no es dato histórico. */
-const GEO_LABELS = [{ text: 'Río de la Plata', at: [-57.2, -34.9] as [number, number], rot: -12, minK: 2.2 }];
+const GEO_LABELS = [{ text: 'Río de la Plata', at: ESTUARIO_REFERENCE, rot: -12, minK: 2.2 }];
 
 /** Tonos sobrios de las manchas: distinguen zonas entre sí; no codifican ningún dato (ni población, ni influencia, ni época). */
 const AREA_TINTS = ['#c2a56f', '#b58a74', '#88a68f', '#8199ad'];
@@ -584,10 +591,11 @@ export function StoryMap(props: StoryMapProps) {
     return { placed, labelled, boxes, malvinasLabel };
   })();
 
+  const sequenceActive = (props.processes ?? []).some(p => p.sequenceSeat);
   /* Localizaciones (7B-1): referencias de hoy, fichas de región y rótulo del cauce actual, sin pisar controles, ciudades ni rótulos. */
   const placeShown = !placeLayer || census ? null : layoutPlaces({
     glyphs: placeLayer.glyphs,
-    tags: placeLayer.tags,
+    tags: sequenceActive ? placeLayer.tags.filter(t => t.current) : placeLayer.tags,
     at,
     obstacles,
     boxes: layout.boxes,
@@ -608,11 +616,14 @@ export function StoryMap(props: StoryMapProps) {
   });
   /* E18 · capas 2, 3 y 5: después de las ciudades de la escena, las localizaciones y los lugares indígenas (que tienen prioridad de rótulo); sus
      marcadores se dibujan debajo de los de la escena. Con un corte censal, sin rótulos (las unidades y sus nombres ya ocupan el mapa). */
+  const processLayout = layoutProcesses(props.processes ?? [], at, obstacles, [insets.left, insets.top, width - insets.right, height - insets.bottom], compact, [...(siteShown?.boxes ?? placeShown?.boxes ?? layout.boxes), ...attrLabels.map((l) => labelRect(l, compact ? COMPACT_LABEL.charW : 4.2))]);
   const cityUnder = new Set((props.historical?.ciudades ?? []).filter((c) => c.bajoAcontecimiento && c.estado !== 'antecedente').map((c) => c.puntoId));
   const histLayout = props.historical ? layoutHistorical({
-    capas: props.historical,
+    // Estos asientos ya tienen signos regionales en el énfasis: solo el par actual.
+    // Se conserva intacta la consulta semántica y todas las demás ciudades vigentes.
+    capas: (props.processes ?? []).some(p => p.sequenceSeat) ? { ...props.historical, ciudades: props.historical.ciudades.filter(c => !['barco-i', 'barco-ii', 'barco-iii'].includes(c.asentamiento)) } : props.historical,
     at,
-    boxes: [...(siteShown?.boxes ?? placeShown?.boxes ?? layout.boxes), ...attrLabels.map((l) => labelRect(l, compact ? COMPACT_LABEL.charW : 4.2))],
+    boxes: [...(siteShown?.boxes ?? placeShown?.boxes ?? layout.boxes), ...attrLabels.map((l) => labelRect(l, compact ? COMPACT_LABEL.charW : 4.2)), ...processLayout.boxes],
     obstacles,
     view: { left: insets.left, top: insets.top, right: width - insets.right, bottom: height - insets.bottom },
     compact,
@@ -643,7 +654,7 @@ export function StoryMap(props: StoryMapProps) {
 
   const frameKind = focus ? 'focus' : 'overview';
   return (
-    <div className="sx-map" ref={rootRef} data-testid="story-map" data-camera={camera} data-frame={frameKind} data-zoom={t.k.toFixed(3)} data-scene={sceneKey} data-geobase={base ? 'ready' : 'absent'} data-insets={`${insets.top},${insets.right},${insets.bottom},${insets.left}`}>
+    <div className="sx-map" ref={rootRef} data-testid="story-map" data-camera={camera} data-frame={frameKind} data-zoom={t.k.toFixed(3)} data-scene={sceneKey} data-process-plan={(props.processes ?? []).map((p) => p.id).sort().join(' ')} data-geobase={base ? 'ready' : 'absent'} data-insets={`${insets.top},${insets.right},${insets.bottom},${insets.left}`}>
       <div className="sx-map__wrap" ref={wrapRef}>
         <svg
           ref={svgRef}
@@ -746,6 +757,7 @@ export function StoryMap(props: StoryMapProps) {
               )}
             </g>
             {attr && attrPaths && <AttributionLayer doc={attr} built={attrPaths} use={props.attributionUse ?? undefined} parcial={props.attributionContrato ?? null} />}
+            {props.continuity && [...new Set(props.continuity.items.map(r=>r.corte))].map(corte=><ContinuityReferenceLayer key={corte} corte={corte} file={props.continuity!.items.find(r=>r.corte===corte)!.file} items={props.continuity!.items.filter(r=>r.corte===corte)} projection={projection} dataBase={props.continuity!.dataBase} fetchImpl={props.continuity!.fetchImpl}/>)}
             {census?.fc && <CensusLayer key={census.layerId} view={census} projection={projection} />}
             {/* Jerarquía del corte censal: 1) contorno de referencia del país, 2) límites provinciales ACTUALES (opcionales), 3) unidades estadísticas
                 en trazo fino y tenue. Ninguna línea de este grupo es una frontera política de la época. */}
@@ -760,7 +772,11 @@ export function StoryMap(props: StoryMapProps) {
             {!compact &&
               SEA_LABELS.map((l) => {
                 const p = at(l.at);
-                return p ? <text key={l.text} x={p[0]} y={p[1]} transform={`rotate(${l.rot} ${p[0]} ${p[1]})`} textAnchor="middle">{l.text}</text> : null;
+                if (!p) return null;
+                const angle = l.rot * Math.PI / 180, w = l.text.length * 13, h = 26;
+                const dx = (Math.abs(w * Math.cos(angle)) + Math.abs(h * Math.sin(angle))) / 2, dy = (Math.abs(w * Math.sin(angle)) + Math.abs(h * Math.cos(angle))) / 2;
+                if (processLayout.boxes.some((o) => p[0] - dx < o[2] && p[0] + dx > o[0] && p[1] - dy < o[3] && p[1] + dy > o[1])) return null;
+                return <text key={l.text} x={p[0]} y={p[1]} transform={`rotate(${l.rot} ${p[0]} ${p[1]})`} textAnchor="middle">{l.text}</text>;
               })}
           </g>
           {baseLabels.length > 0 && (
@@ -787,6 +803,7 @@ export function StoryMap(props: StoryMapProps) {
 
           {/* E19 · capas 2 (relaciones) y 3 (ciudades y sedes) debajo de los acontecimientos; sus rótulos van arriba, en la capa 6. */}
           {histLayout && <HistoricalLayers layout={histLayout} part="marcas" />}
+          <NarrativeProcessLayer marks={processLayout.marks} existingGlyphs={new Set(settlements.filter((s) => s.icon).map((s) => s.pointId))} clip={[insets.left, insets.top, width - insets.right, height - insets.bottom]} obstacles={obstacles} />
 
           {settlements.length > 0 && (
             <g className="sx-settlements" data-testid="story-settlements" aria-hidden="true">

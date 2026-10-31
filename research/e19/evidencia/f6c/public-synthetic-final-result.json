@@ -1,0 +1,345 @@
+{
+  "adaptacionAsentamientoSoloFixture": {
+    "id": "san-miguel-de-tucuman",
+    "cambio": "ubicaciones[1].fin.segun pasa de propuesta a cita sintética aprobable; ambas ubicaciones, puntos, fechas y extremo de continuidad se conservan",
+    "datosRealesIntactos": true
+  },
+  "sintetico": true,
+  "noAutorizaPublicacion": true,
+  "comando": "node research/e19/evidencia/f6b/publicacion-sintetica.mjs --out <carpeta nueva en /tmp>",
+  "outDir": "/tmp/e19-f6c/public-synthetic-final",
+  "codigo": 0,
+  "scanLeaks": [],
+  "aprobacionesSoloFixture": [
+    {
+      "unidad": "component:censos",
+      "sha256": "4b4f396290931349f47b9c5239beba6d0b76a0c2bedbf225d403ae534a0afe11",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "component:base-geografica",
+      "sha256": "0ac0bf511542630a168a2ad1d21c058113cde022ae05578ab7b6509e2ec76d66",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "component:limites-actuales",
+      "sha256": "a831b70edca0e750a0c4678688f73109fadb277fcdbde3b462d2d1635c8fb461",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "component:territorios-historicos",
+      "sha256": "4fbc3ed0de75ae462a2644b10d5c01e9d458e2693702fe643795d185dc7e2d17",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "territorios:puntos-son-referencias-actuales",
+        "territorios:sedes-sin-limites",
+        "territorios:continuidad-sin-clasificar",
+        "territorios:proyeccion-filtrada-por-aprobacion"
+      ]
+    },
+    {
+      "unidad": "scene:qc-solis",
+      "sha256": "c48646d58e59aa6cb5735892ea1a4a9ae6750d58657d84f81987b978ebd5c60d",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada"
+      ]
+    },
+    {
+      "unidad": "scene:s03",
+      "sha256": "3557bb246decb5843a047fd7bfdce1a81caac098cafaf9802b0a65698a581725",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s03"
+      ]
+    },
+    {
+      "unidad": "scene:s06",
+      "sha256": "33a3386ba19ecdcaec6516ee8a5650badf72dab002427da06aeb2d5c09813327",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s06"
+      ]
+    },
+    {
+      "unidad": "scene:s07",
+      "sha256": "85c8edac18717d19a454140d89f25b55da26b01260d0b45b9b5aad319a78bf66",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "6I:REV-csv6c",
+        "6I:REV-licencias",
+        "6I:REV-gates",
+        "6I:REV-cartografia",
+        "6I:REV-fuentes6d",
+        "6I:REV-sinfuentecoordenada",
+        "6I:REV-s07"
+      ]
+    },
+    {
+      "unidad": "event:6R:solis-estuario-1516",
+      "sha256": "5cbf23160a39c38d21690ab0ffa4761198c604c177c521b18a94188f2f0a8a7d",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "event:6D:h04-mayo",
+      "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "estado:condicionado"
+      ]
+    },
+    {
+      "unidad": "event:6D:h08-tucuman",
+      "sha256": "fdcfd5cb040b4e6fe06c61284a325f9819eaaae9222a8e39f259eb6e3ba8b4a3",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "point:buenos-aires",
+      "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "point:tucuman",
+      "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "event:6C:tucuman-ibatín-1565",
+      "sha256": "4d544c5d3f4ceb93c2350cb665c393adb18175926da3fe7b3762f25cc5ec384a",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "event:6R:ibatín-to-la-toma-1685",
+      "sha256": "fee0a72678031b2361b59aea8ebde6e0d4446faa1976996e152568ef64fdd129",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "editorial": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": []
+    },
+    {
+      "unidad": "place:lugar-barco-i",
+      "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+      "aprobadoPor": "Persona de prueba sintética",
+      "fecha": "2026-10-30",
+      "alcance": {
+        "geografico": true,
+        "historico": true,
+        "derechos": true,
+        "publicacion": true
+      },
+      "reconoce": [
+        "estado:en_disputa",
+        "pendiente:revision"
+      ]
+    }
+  ],
+  "ledgerRealSha256Antes": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "ledgerRealSha256Despues": "d2d5317ffe9a410b5633a927996c0c5dd33604d5685f50451a4711876ccec591",
+  "casos": [
+    {
+      "hash": "#h=qc-solis",
+      "codigo": "FC",
+      "evento": "6R:solis-estuario-1516"
+    },
+    {
+      "hash": "#h=s06&e=6D%3Ah04-mayo",
+      "codigo": "IN",
+      "evento": "6D:h04-mayo"
+    },
+    {
+      "hash": "#h=s07&e=6D%3Ah08-tucuman",
+      "codigo": "BT",
+      "evento": "6D:h08-tucuman"
+    }
+  ],
+  "retenciones": [
+    {
+      "id": "scene:s13",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-947-1878",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-14037-1951",
+      "aprobada": false
+    },
+    {
+      "id": "event:ret:ley-23775-1990",
+      "aprobada": false
+    },
+    {
+      "id": "event:6D:h32-conquista",
+      "aprobada": false
+    },
+    {
+      "id": "event:6E:p1983",
+      "aprobada": false
+    }
+  ],
+  "archivos": [
+    "census/SYNC.json",
+    "census/integrity.json",
+    "census/viewer-metadata.json",
+    "editorial/events.json",
+    "editorial/excluded.json",
+    "editorial/periods.json",
+    "editorial/sources.json",
+    "editorial/threads.json",
+    "events.json",
+    "geo/README.md",
+    "geo/base/base-fisica-sudamerica.json",
+    "geo/censos/1869.geojson",
+    "geo/censos/1895.geojson",
+    "geo/censos/1914.geojson",
+    "geo/censos/1947.geojson",
+    "geo/censos/1960.geojson",
+    "geo/censos/1970.geojson",
+    "geo/censos/1980.geojson",
+    "geo/censos/1991.geojson",
+    "geo/censos/2001.geojson",
+    "geo/censos/2010.geojson",
+    "geo/referencia/limites-provinciales-actuales.json",
+    "layers.json",
+    "localizaciones/catalogo.json",
+    "manifest.json",
+    "narrative/camara.json",
+    "narrative/eventos.json",
+    "narrative/story.json",
+    "periods.json",
+    "publicacion.json",
+    "regions.json",
+    "sources.json",
+    "territorios/historicos.json"
+  ],
+  "archivosNuncaSolicitables": [
+    "narrative/areas-originarias.json",
+    "narrative/correcciones.json",
+    "editorial/README.json"
+  ]
+}

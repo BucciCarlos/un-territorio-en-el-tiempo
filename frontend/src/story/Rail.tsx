@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
+import { memo, forwardRef, useEffect, useMemo, useRef, useState, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import { shortYear, type Scene } from './scenes';
 import type { TimelineEntry } from '../temporal/model';
 import { RailMarker } from './RailMarker';
@@ -49,7 +49,7 @@ function useDragScroll(onDragStart: () => void) {
 }
 interface Props { scenes: Scene[]; entries?: TimelineEntry[]; activeIndex: number; onGo: (index: number) => void }
 /** Una sola secuencia temporal. Los intervalos de escena pueden superponerse; el espaciado no mide duración. */
-export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entries, activeIndex, onGo }, ref) {
+export const Rail = memo(forwardRef<HTMLElement, Props>(function Rail({ scenes, entries, activeIndex, onGo }, ref) {
   const glyphs = useMemo(() => {
     const themes = new Map<string, RailTheme>();
     for (const scene of scenes) {
@@ -164,4 +164,4 @@ export const Rail = forwardRef<HTMLElement, Props>(function Rail({ scenes, entri
       </li>;
     })}
   </ol></div></nav>;
-});
+}));

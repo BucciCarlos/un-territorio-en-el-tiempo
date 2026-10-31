@@ -177,8 +177,8 @@ describe('navegación: el mapa sigue a la selección y no hereda', () => {
     await open('#h=qc-antes-censo', net.fn);
     await waitFor(() => expect(net.calls).toContain('geo/jurisdicciones/1869.json'));
     expect(layer()).toBeNull();
-    go('#h=malvinas-07'); // E19 tanda 2: escena sin geometría (s14 ya usa el portador 1869)
-    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 'malvinas-07'));
+    go('#h=malvinas-10'); // V3B: 2026 no tiene portador; 1982 sí mantiene el continente
+    await waitFor(() => expect(screen.getByTestId('hud')).toHaveAttribute('data-scene-id', 'malvinas-10'));
     await act(async () => { net.release('geo/jurisdicciones/1869.json'); await new Promise((r) => setTimeout(r, 120)); });
     expect(layer()).toBeNull();
   });
@@ -187,7 +187,7 @@ describe('navegación: el mapa sigue a la selección y no hereda', () => {
     const net = controlledFetch();
     await open('#h=qc-antes-censo', net.fn);
     await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
-    go('#h=malvinas-07'); await waitFor(() => expect(layer()).toBeNull()); // E19 tanda 2: escena sin geometría
+    go('#h=malvinas-10'); await waitFor(() => expect(layer()).toBeNull()); // E19 tanda 2: escena sin geometría
     go('#h=qc-antes-censo'); await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
     expect(net.calls.filter((c) => c === 'geo/jurisdicciones/1869.json')).toHaveLength(1);
     expect(net.calls.filter((c) => c === 'estados/estados.json')).toHaveLength(1);
@@ -285,23 +285,24 @@ describe('límites actuales', () => {
     expect(document.body.textContent).not.toMatch(/ref\. 1[78]\d\d/); // ninguna referencia anterior de otra época
   });
   it('encendido en una escena sin geometría histórica: son solo referencia, no se presentan como límites de la época', async () => {
-    await open('#h=malvinas-07'); // E19: s14 ya tiene reconstrucción parcial; la guerra de 1982 conserva su supresión geométrica
+    await open('#h=malvinas-10'); // V3B: fuera del alcance documentado; 1982 conserva el continente
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
     fireEvent.click(toggle());
     const prov = await screen.findByTestId('story-provinces');
     expect(prov.getAttribute('class')).not.toMatch(/secondary/);
     expect(screen.getByTestId('legend-provinces').textContent).toMatch(/nunca las de la época/);
-    expect(screen.getByTestId('legend-estado').textContent).toMatch(/sin dibujarlos|no se dibuja una configuración|sin dibujar la reconstrucción/);
+    expect(screen.getByTestId('legend-estado').textContent).toMatch(/fuera del período|no se dibuja|no se infiere/);
   });
 });
 
 describe('Malvinas 1982', () => {
-  it('malvinas-07 (guerra): se informa el estado y la evidencia de control por separado, no se dibuja geometría y la leyenda lo explica', async () => {
+  it('malvinas-07 (guerra): se informa el estado y la evidencia de control por separado, la atribución continental persiste sin atribuir control uniforme a las islas', async () => {
     const user = userEvent.setup();
     await open('#h=malvinas-07');
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(layer()).toBeNull();
-    expect(screen.getByTestId('legend-estado').textContent).toMatch(/no distingue la administración efectiva|no se dibuja/);
+    await screen.findByTestId('attribution-layer');
+    expect(gruposDibujados()).toContain('1960-cordoba');
+    expect(gruposDibujados()).not.toContain('1960-antartida-islas');
     await user.click(screen.getByTestId('open-context'));
     await user.click(screen.getByRole('tab', { name: 'Mapa y límites' }));
     const p = await screen.findByTestId('estado-territorial');

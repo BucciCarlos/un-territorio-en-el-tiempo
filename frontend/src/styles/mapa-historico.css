@@ -110,3 +110,33 @@
 .sx-thread li::before { pointer-events: none; }
 /* La reserva inferior debe contener el botón de créditos de44px: no puede cubrir un hito del riel. */
 .sx[data-wide="true"] .sx-rail { padding-bottom: max(48px, calc(26px + var(--attr-x, 0px))); }
+
+/* V3: énfasis cartográfico de tamaño gráfico. Los corchetes son abiertos: no representan áreas.
+   Las anclas se reproyectan con cada cámara; ninguna señal queda fijada al viewport. */
+.sx-processes { color: var(--gold-hi, #ebd18b); }
+.sx-process__corners, .sx-process__glyph, .sx-process__direction { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sx-process__glyph { stroke-width: 2; paint-order: stroke; filter: drop-shadow(0 1px 2px #06101a); }
+.sx-process__corners { opacity: .85; }
+.sx-process__direction { stroke-width: 2.8; }
+.sx-process__label { fill: #f5e6bf; font: 600 15px var(--font-sans, sans-serif); paint-order: stroke; stroke: #091725; stroke-width: 4px; stroke-linejoin: round; }
+.sx-process__precision { fill: #d4dfdf; font-size: 12px; font-weight: 400; }
+.sx-legend .sx-sw--process { width: 14px; height: 12px; margin-inline: 4px; border: 1.5px solid #ebd18b; border-top-color: transparent; border-bottom-color: transparent; background: none; }
+.sx-fc__diagram { display: block; width: 150px; height: 23px; margin-bottom: 4px; fill: none; stroke: var(--gold-hi, #ebd18b); stroke-width: 1.8; }
+.sx[data-wide="false"] .sx-process__label { font-size: 13px; }
+.sx[data-wide="false"] .sx-process__precision { font-size: 11px; }
+
+/* V3B: relaciones documentales sin métrica geográfica; no comparten estilo con rutas. */
+.sx-early-diagram{position:absolute;z-index:4;width:460px;padding:9px 12px;background:rgba(7,18,28,.9);border-top:1px solid #cbb475;color:#e9d5a5;pointer-events:none;font:13px/1.4 system-ui}
+.sx-early-diagram>strong{font:500 17px Georgia,serif}.sx-early-diagram svg{display:block;width:100%;overflow:visible}
+.sx-early-diagram svg circle,.sx-early-diagram svg path,.sx-early-diagram svg line{stroke:#ceb778;stroke-width:1.4;fill:none}
+.sx-early-diagram svg text{fill:#e8dcc3;font:12px system-ui}.sx-early-diagram svg .sx-early-diagram__detail{font-size:10px;fill:#b9c4ca}
+.sx-early-diagram__link{stroke-dasharray:3 4}.sx-early-diagram [data-previous=true]{opacity:.55}.sx-early-diagram small{display:block;color:#b9c4ca;font-size:11px}
+/* La ficha documental de 1520 comparte altura con «Explorar»; conservar libre la columna de controles. */
+.sx[data-wide="true"][data-drawer="false"] .sx-dock:has(.sx-dock__cards) { right: calc(var(--pad) + 164px); max-width: min(28rem, 40vw); }
+
+/* Barco: relación entre referencias existentes, nunca itinerario reconstruido. */
+.sx-process-transfer__line { fill: none; stroke: #d9ac67; stroke-width: 2.3; stroke-dasharray: 7 5; }
+.sx-process-transfer__head { fill: #d9ac67; stroke: none; }
+.sx-process-transfer__label { font: 12px var(--font-ui, sans-serif); fill: #edc790; paint-order: stroke; stroke: #101f29; stroke-width: 4px; stroke-linejoin: round; }
+.sx-processes [data-asiento-previo="true"] .sx-process__corners { opacity: .65; stroke-dasharray: 4 3; }
+.sx-process__label-leader { fill: none; stroke: #c4bcaa; stroke-width: .8; opacity: .45; }

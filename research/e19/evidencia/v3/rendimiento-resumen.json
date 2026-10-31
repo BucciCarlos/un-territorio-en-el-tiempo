@@ -1,0 +1,1527 @@
+{
+  "version": "E19-V3-rendimiento",
+  "fechaInicio": "2026-10-31T13:51:16.126Z",
+  "fechaFin": "2026-10-31T13:54:18.365Z",
+  "navegador": "Chrome/156.0.8078.79",
+  "viewport": {
+    "width": 1366,
+    "height": 768,
+    "deviceScaleFactor": 1,
+    "isMobile": false,
+    "hasTouch": false
+  },
+  "metodologia": {
+    "repeticiones": 6,
+    "escenarios": [
+      {
+        "id": "ciudades",
+        "a": "s04",
+        "b": "qc-tucuman",
+        "comparabilidad": "Mismas escenas y datos temporales; V3 agrega énfasis cartográfico. Se registran cámara y DOM para distinguir composición de cobertura semántica."
+      },
+      {
+        "id": "atribuciones",
+        "a": "s14",
+        "b": "s15",
+        "comparabilidad": "Mismas selecciones y resolución parcial E19. Se conserva la optimización F6C de los grupos y trazados."
+      },
+      {
+        "id": "traslados",
+        "a": "qc-santa-fe-traslado",
+        "b": "qc-ibatin-traslado",
+        "comparabilidad": "Las nuevas composiciones V3 encuadran emplazamientos vinculados; la cámara puede diferir de F6C. La comparación mide el costo de la experiencia resultante, no una cámara idéntica."
+      },
+      {
+        "id": "exploraciones",
+        "a": "qc-solis",
+        "b": "qc-caboto",
+        "comparabilidad": "V3 incorpora signo regional y vector gráfico, y cambia el encuadre de Solís/Caboto. No es una comparación de un recurso idéntico ni de una derrota histórica."
+      }
+    ],
+    "versiones": {
+      "f6c": "http://127.0.0.1:4396/",
+      "v3": "http://127.0.0.1:4407/"
+    },
+    "viewport": {
+      "width": 1366,
+      "height": 768,
+      "deviceScaleFactor": 1,
+      "isMobile": false,
+      "hasTouch": false
+    },
+    "contextosNuevos": true,
+    "cacheHTTPDesactivada": true,
+    "movimientoReducido": true,
+    "transicionesMedidasPorContexto": 12,
+    "totalContextosPrevistos": 48,
+    "totalTransicionesPrevistas": 576,
+    "quietMs": 120,
+    "calentamientoDespuesDeCargaMs": 600,
+    "gcAntesYDespues": "HeapProfiler.collectGarbage dos veces",
+    "instrumento": "research/e19/evidencia/f6c/instrumento.mjs",
+    "instrumentoSha256": "0209ce2cb4325e9a7fc657f19e67830dce647167bea8653f63aaa0e6729131b6",
+    "orden": "F6C/V3 en repeticiones pares; V3/F6C en impares; versiones adyacentes por escenario",
+    "requisitoOperativo": "Ejecutar tras señal del integrador, sin pruebas/capturas concurrentes. El script no puede garantizar exclusividad de todo el sistema."
+  },
+  "builds": {
+    "f6c": {
+      "base": "http://127.0.0.1:4396/",
+      "htmlSha256": "ae5d04c4e88db04b855c580e10247b12448318984ed8f0252ccbe2fa9e1182fc",
+      "manifiestoSha256": "339a22050b3f30d5d5a3e1b710b2818fbba366455525db56ab28d7a8a85615a7",
+      "assets": [
+        {
+          "archivo": "/assets/index-DtqK-GWe.js",
+          "tipo": "javascript",
+          "bytes": 661332,
+          "sha256": "b44e98c48c408b0314b7cd96bf3996b0f3bee4e49ea9f8af0140f885683ee809"
+        },
+        {
+          "archivo": "/assets/index-BOHiMGRI.css",
+          "tipo": "css",
+          "bytes": 138062,
+          "sha256": "9033338168d82211fe6b3478ef8f8144427e1cf5c2ab6d43b5514103f34971ed"
+        }
+      ]
+    },
+    "v3": {
+      "base": "http://127.0.0.1:4407/",
+      "htmlSha256": "bb3f2db1878a2521334f9a86de39a2b2b944e947e76266f9d2480abbf7662a60",
+      "manifiestoSha256": "339a22050b3f30d5d5a3e1b710b2818fbba366455525db56ab28d7a8a85615a7",
+      "assets": [
+        {
+          "archivo": "/assets/index-DPbYBWH1.js",
+          "tipo": "javascript",
+          "bytes": 673827,
+          "sha256": "1e785c2f25fd7f305c5aa268fee4efc9a293e165afc08bf92aaca65adde43711"
+        },
+        {
+          "archivo": "/assets/index-B4LdS78J.css",
+          "tipo": "css",
+          "bytes": 139054,
+          "sha256": "40413572d75d74aaf783339af12db5b7da9b812152d8e8cf7672361417b41c70"
+        }
+      ]
+    }
+  },
+  "escenarios": [
+    {
+      "escenario": "ciudades",
+      "a": "s04",
+      "b": "qc-tucuman",
+      "comparabilidad": "Mismas escenas y datos temporales; V3 agrega énfasis cartográfico. Se registran cámara y DOM para distinguir composición de cobertura semántica.",
+      "versiones": {
+        "f6c": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.200000002980232,
+            "p50": 15.5,
+            "media": 15.779166668032607,
+            "p95": 20.5,
+            "max": 21.5
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.200000002980232,
+            "p50": 15.5,
+            "media": 15.779166668032607,
+            "p95": 20.5,
+            "max": 21.5
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.592357635498047,
+            "p50": 13.592979431152344,
+            "media": 13.595667521158854,
+            "p95": 13.606990814208984,
+            "max": 13.606990814208984
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.3602180480957031,
+            "p50": 1.3774642944335938,
+            "media": 1.3770135243733723,
+            "p95": 1.4039764404296875,
+            "max": 1.4039764404296875
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 97.30200000000002,
+            "p50": 98.94999999999999,
+            "media": 100.33266666666668,
+            "p95": 104.76200000000003,
+            "max": 104.76200000000003
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 39.53399999999999,
+            "p50": 44.592,
+            "media": 44.09833333333333,
+            "p95": 46.733999999999995,
+            "max": 46.733999999999995
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 20.5
+            },
+            {
+              "repeticion": 1,
+              "p95": 20.5
+            },
+            {
+              "repeticion": 2,
+              "p95": 19.200000002980232
+            },
+            {
+              "repeticion": 3,
+              "p95": 20.5
+            },
+            {
+              "repeticion": 4,
+              "p95": 19
+            },
+            {
+              "repeticion": 5,
+              "p95": 21.5
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        },
+        "v3": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.200000002980232,
+            "p50": 15.599999994039536,
+            "media": 16.05555555452075,
+            "p95": 20.899999991059303,
+            "max": 23.799999997019768
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 22.900000005960464,
+            "p50": 25.099999994039536,
+            "media": 25.9944444441547,
+            "p95": 33.70000000298023,
+            "max": 38.19999998807907
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.743865966796875,
+            "p50": 13.782905578613281,
+            "media": 13.780391057332357,
+            "p95": 13.792724609375,
+            "max": 13.792724609375
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.3501510620117188,
+            "p50": 1.3524284362792969,
+            "media": 1.3625685373942058,
+            "p95": 1.3793792724609375,
+            "max": 1.3793792724609375
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 120.68700000000001,
+            "p50": 125.28699999999998,
+            "media": 127.12333333333335,
+            "p95": 134.314,
+            "max": 134.314
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 43.854,
+            "p50": 44.867000000000004,
+            "media": 46.023,
+            "p95": 49.852000000000004,
+            "max": 49.852000000000004
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 33.19999998807907
+            },
+            {
+              "repeticion": 1,
+              "p95": 33.79999999701977
+            },
+            {
+              "repeticion": 2,
+              "p95": 38.19999998807907
+            },
+            {
+              "repeticion": 3,
+              "p95": 32.69999998807907
+            },
+            {
+              "repeticion": 4,
+              "p95": 33.70000000298023
+            },
+            {
+              "repeticion": 5,
+              "p95": 34.400000005960464
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        }
+      },
+      "cambioV3RespectoF6CPct": {
+        "p95CambioTemporal": 1.9512194685819662,
+        "p95AsentamientoDOM": 64.39024391697674,
+        "medianaHeapFinal": 1.3972370694953495,
+        "maximoHeapFinal": 1.3649880249207325,
+        "medianaScript": 26.61647296614451,
+        "medianaLayout": 0.6167025475421806
+      },
+      "paresPorRepeticion": [
+        {
+          "repeticion": 0,
+          "p95AsentamientoF6CMs": 20.5,
+          "p95AsentamientoV3Ms": 33.19999998807907,
+          "diferenciaAsentamientoPct": 61.95121945404425,
+          "diferenciaHeapFinalPct": 1.3552879724114897,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 1,
+          "p95AsentamientoF6CMs": 20.5,
+          "p95AsentamientoV3Ms": 33.79999999701977,
+          "diferenciaAsentamientoPct": 64.8780487659501,
+          "diferenciaHeapFinalPct": 1.110032840178743,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 2,
+          "p95AsentamientoF6CMs": 19.200000002980232,
+          "p95AsentamientoV3Ms": 38.19999998807907,
+          "diferenciaAsentamientoPct": 98.95833324036276,
+          "diferenciaHeapFinalPct": 1.387790607944095,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 3,
+          "p95AsentamientoF6CMs": 20.5,
+          "p95AsentamientoV3Ms": 32.69999998807907,
+          "diferenciaAsentamientoPct": 59.51219506380034,
+          "diferenciaHeapFinalPct": 1.38266071905091,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 4,
+          "p95AsentamientoF6CMs": 19,
+          "p95AsentamientoV3Ms": 33.70000000298023,
+          "diferenciaAsentamientoPct": 77.368421068317,
+          "diferenciaHeapFinalPct": 1.4716658233333124,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 5,
+          "p95AsentamientoF6CMs": 21.5,
+          "p95AsentamientoV3Ms": 34.400000005960464,
+          "diferenciaAsentamientoPct": 60.0000000277231,
+          "diferenciaHeapFinalPct": 1.4447308635184175,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.641",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        }
+      ],
+      "variabilidadDeCambiosPareadosPct": {
+        "asentamientoDOM": {
+          "n": 6,
+          "min": 59.51219506380034,
+          "p50": 61.95121945404425,
+          "media": 70.44470293669958,
+          "p95": 98.95833324036276,
+          "max": 98.95833324036276
+        },
+        "heapFinal": {
+          "n": 6,
+          "min": 1.110032840178743,
+          "p50": 1.38266071905091,
+          "media": 1.358694804406161,
+          "p95": 1.4716658233333124,
+          "max": 1.4716658233333124
+        }
+      }
+    },
+    {
+      "escenario": "atribuciones",
+      "a": "s14",
+      "b": "s15",
+      "comparabilidad": "Mismas selecciones y resolución parcial E19. Se conserva la optimización F6C de los grupos y trazados.",
+      "versiones": {
+        "f6c": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.099999994039536,
+            "p50": 15.899999991059303,
+            "media": 16.82361111148364,
+            "p95": 23.80000001192093,
+            "max": 24.700000002980232
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.099999994039536,
+            "p50": 15.899999991059303,
+            "media": 16.82361111148364,
+            "p95": 23.80000001192093,
+            "max": 24.700000002980232
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 14.826591491699219,
+            "p50": 14.888687133789062,
+            "media": 14.87718645731608,
+            "p95": 14.9130859375,
+            "max": 14.9130859375
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 0.8191032409667969,
+            "p50": 1.0758857727050781,
+            "media": 1.0126082102457683,
+            "p95": 1.0835723876953125,
+            "max": 1.0835723876953125
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 141.35899999999998,
+            "p50": 145.938,
+            "media": 147.94766666666666,
+            "p95": 157.29399999999998,
+            "max": 157.29399999999998
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 35.662000000000006,
+            "p50": 37.457,
+            "media": 39.224,
+            "p95": 43.513,
+            "max": 43.513
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 23.5
+            },
+            {
+              "repeticion": 1,
+              "p95": 23.600000008940697
+            },
+            {
+              "repeticion": 2,
+              "p95": 23.80000001192093
+            },
+            {
+              "repeticion": 3,
+              "p95": 24.19999998807907
+            },
+            {
+              "repeticion": 4,
+              "p95": 24.700000002980232
+            },
+            {
+              "repeticion": 5,
+              "p95": 24
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        },
+        "v3": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.299999997019768,
+            "p50": 17.200000002980232,
+            "media": 18.226388889468378,
+            "p95": 28.19999998807907,
+            "max": 30
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.299999997019768,
+            "p50": 17.200000002980232,
+            "media": 18.226388889468378,
+            "p95": 28.19999998807907,
+            "max": 30
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 14.96932601928711,
+            "p50": 14.978416442871094,
+            "media": 15.006918589274088,
+            "p95": 15.064933776855469,
+            "max": 15.064933776855469
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 0.844573974609375,
+            "p50": 0.8454780578613281,
+            "media": 0.9335931142171224,
+            "p95": 1.1093254089355469,
+            "max": 1.1093254089355469
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 156.79000000000002,
+            "p50": 163.59,
+            "media": 165.10233333333335,
+            "p95": 171.66200000000003,
+            "max": 171.66200000000003
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 38.027,
+            "p50": 41.396,
+            "media": 41.55733333333334,
+            "p95": 43.407999999999994,
+            "max": 43.407999999999994
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 27.400000005960464
+            },
+            {
+              "repeticion": 1,
+              "p95": 28.19999998807907
+            },
+            {
+              "repeticion": 2,
+              "p95": 28.200000002980232
+            },
+            {
+              "repeticion": 3,
+              "p95": 28.19999998807907
+            },
+            {
+              "repeticion": 4,
+              "p95": 30
+            },
+            {
+              "repeticion": 5,
+              "p95": 26.5
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        }
+      },
+      "cambioV3RespectoF6CPct": {
+        "p95CambioTemporal": 18.487394848547357,
+        "p95AsentamientoDOM": 18.487394848547357,
+        "medianaHeapFinal": 0.6026677051893747,
+        "maximoHeapFinal": 1.01821876432453,
+        "medianaScript": 12.095547424248675,
+        "medianaLayout": 10.516058413647645
+      },
+      "paresPorRepeticion": [
+        {
+          "repeticion": 0,
+          "p95AsentamientoF6CMs": 23.5,
+          "p95AsentamientoV3Ms": 27.400000005960464,
+          "diferenciaAsentamientoPct": 16.595744706214745,
+          "diferenciaHeapFinalPct": 1.0264146925248019,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 1,
+          "p95AsentamientoF6CMs": 23.600000008940697,
+          "p95AsentamientoV3Ms": 28.19999998807907,
+          "diferenciaAsentamientoPct": 19.49152532794787,
+          "diferenciaHeapFinalPct": 1.6075325558789988,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 2,
+          "p95AsentamientoF6CMs": 23.80000001192093,
+          "p95AsentamientoV3Ms": 28.200000002980232,
+          "diferenciaAsentamientoPct": 18.487394911157295,
+          "diferenciaHeapFinalPct": 0.4336241896405024,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 3,
+          "p95AsentamientoF6CMs": 24.19999998807907,
+          "p95AsentamientoV3Ms": 28.19999998807907,
+          "diferenciaAsentamientoPct": 16.528925627976875,
+          "diferenciaHeapFinalPct": 0.6059687770978872,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 4,
+          "p95AsentamientoF6CMs": 24.700000002980232,
+          "p95AsentamientoV3Ms": 30,
+          "diferenciaAsentamientoPct": 21.4574898638878,
+          "diferenciaHeapFinalPct": 0.9601991150556266,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 5,
+          "p95AsentamientoF6CMs": 24,
+          "p95AsentamientoV3Ms": 26.5,
+          "diferenciaAsentamientoPct": 10.416666666666675,
+          "diferenciaHeapFinalPct": 0.6026677051893747,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        }
+      ],
+      "variabilidadDeCambiosPareadosPct": {
+        "asentamientoDOM": {
+          "n": 6,
+          "min": 10.416666666666675,
+          "p50": 16.595744706214745,
+          "media": 17.162957850641877,
+          "p95": 21.4574898638878,
+          "max": 21.4574898638878
+        },
+        "heapFinal": {
+          "n": 6,
+          "min": 0.4336241896405024,
+          "p50": 0.6059687770978872,
+          "media": 0.8727345058978653,
+          "p95": 1.6075325558789988,
+          "max": 1.6075325558789988
+        }
+      }
+    },
+    {
+      "escenario": "traslados",
+      "a": "qc-santa-fe-traslado",
+      "b": "qc-ibatin-traslado",
+      "comparabilidad": "Las nuevas composiciones V3 encuadran emplazamientos vinculados; la cámara puede diferir de F6C. La comparación mide el costo de la experiencia resultante, no una cámara idéntica.",
+      "versiones": {
+        "f6c": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.400000005960464,
+            "media": 15.687500001241764,
+            "p95": 20.700000002980232,
+            "max": 22.299999997019768
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.400000005960464,
+            "media": 15.687500001241764,
+            "p95": 20.700000002980232,
+            "max": 22.299999997019768
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.664627075195312,
+            "p50": 13.671104431152344,
+            "media": 13.675397237141928,
+            "p95": 13.688018798828125,
+            "max": 13.688018798828125
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.3607902526855469,
+            "p50": 1.3672142028808594,
+            "media": 1.3785597483317058,
+            "p95": 1.4093399047851562,
+            "max": 1.4093399047851562
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 95.531,
+            "p50": 102.03500000000001,
+            "media": 102.35316666666667,
+            "p95": 108.22800000000002,
+            "max": 108.22800000000002
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 16.078000000000003,
+            "p50": 17.487,
+            "media": 17.793666666666663,
+            "p95": 19.756000000000004,
+            "max": 19.756000000000004
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 18.799999997019768
+            },
+            {
+              "repeticion": 1,
+              "p95": 20.600000008940697
+            },
+            {
+              "repeticion": 2,
+              "p95": 20.700000002980232
+            },
+            {
+              "repeticion": 3,
+              "p95": 20.900000005960464
+            },
+            {
+              "repeticion": 4,
+              "p95": 21.099999994039536
+            },
+            {
+              "repeticion": 5,
+              "p95": 22.299999997019768
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        },
+        "v3": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.5,
+            "media": 15.655555554976067,
+            "p95": 18.099999994039536,
+            "max": 20.700000002980232
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.5,
+            "media": 15.655555554976067,
+            "p95": 18.099999994039536,
+            "max": 20.700000002980232
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.76400375366211,
+            "p50": 13.772396087646484,
+            "media": 13.788239161173502,
+            "p95": 13.812103271484375,
+            "max": 13.812103271484375
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.2512168884277344,
+            "p50": 1.2962722778320312,
+            "media": 1.3016554514567058,
+            "p95": 1.3851737976074219,
+            "max": 1.3851737976074219
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 96.221,
+            "p50": 99.95200000000001,
+            "media": 100.35683333333334,
+            "p95": 104.185,
+            "max": 104.185
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 25.582,
+            "p50": 27.735999999999997,
+            "media": 28.270833333333332,
+            "p95": 30.446999999999996,
+            "max": 30.446999999999996
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 18.099999994039536
+            },
+            {
+              "repeticion": 1,
+              "p95": 17.899999991059303
+            },
+            {
+              "repeticion": 2,
+              "p95": 18.299999997019768
+            },
+            {
+              "repeticion": 3,
+              "p95": 20.700000002980232
+            },
+            {
+              "repeticion": 4,
+              "p95": 17.599999994039536
+            },
+            {
+              "repeticion": 5,
+              "p95": 19.099999994039536
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        }
+      },
+      "cambioV3RespectoF6CPct": {
+        "p95CambioTemporal": -12.56038651481337,
+        "p95AsentamientoDOM": -12.56038651481337,
+        "medianaHeapFinal": 0.7409178753936541,
+        "maximoHeapFinal": 0.906518865000927,
+        "medianaScript": -2.0414563630126947,
+        "medianaLayout": 58.60925258763652
+      },
+      "paresPorRepeticion": [
+        {
+          "repeticion": 0,
+          "p95AsentamientoF6CMs": 18.799999997019768,
+          "p95AsentamientoV3Ms": 18.099999994039536,
+          "diferenciaAsentamientoPct": -3.7234042717616878,
+          "diferenciaHeapFinalPct": 0.7254834578996006,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 1,
+          "p95AsentamientoF6CMs": 20.600000008940697,
+          "p95AsentamientoV3Ms": 17.899999991059303,
+          "diferenciaAsentamientoPct": -13.106796197619197,
+          "diferenciaHeapFinalPct": 0.675407751531587,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 2,
+          "p95AsentamientoF6CMs": 20.700000002980232,
+          "p95AsentamientoV3Ms": 18.299999997019768,
+          "diferenciaAsentamientoPct": -11.59420292567599,
+          "diferenciaHeapFinalPct": 0.8578598039368668,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 3,
+          "p95AsentamientoF6CMs": 20.900000005960464,
+          "p95AsentamientoV3Ms": 20.700000002980232,
+          "diferenciaAsentamientoPct": -0.9569378130296347,
+          "diferenciaHeapFinalPct": 0.7240642469246383,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 4,
+          "p95AsentamientoF6CMs": 21.099999994039536,
+          "p95AsentamientoV3Ms": 17.599999994039536,
+          "diferenciaAsentamientoPct": -16.587677729804273,
+          "diferenciaHeapFinalPct": 1.0301778286480046,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 5,
+          "p95AsentamientoF6CMs": 22.299999997019768,
+          "p95AsentamientoV3Ms": 19.099999994039536,
+          "diferenciaAsentamientoPct": -14.349775800035381,
+          "diferenciaHeapFinalPct": 0.9378841002398275,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.797",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "4.903",
+            "insets": "76,255,352,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        }
+      ],
+      "variabilidadDeCambiosPareadosPct": {
+        "asentamientoDOM": {
+          "n": 6,
+          "min": -16.587677729804273,
+          "p50": -13.106796197619197,
+          "media": -10.053132456321027,
+          "p95": -0.9569378130296347,
+          "max": -0.9569378130296347
+        },
+        "heapFinal": {
+          "n": 6,
+          "min": 0.675407751531587,
+          "p50": 0.7254834578996006,
+          "media": 0.8251461981967542,
+          "p95": 1.0301778286480046,
+          "max": 1.0301778286480046
+        }
+      }
+    },
+    {
+      "escenario": "exploraciones",
+      "a": "qc-solis",
+      "b": "qc-caboto",
+      "comparabilidad": "V3 incorpora signo regional y vector gráfico, y cambia el encuadre de Solís/Caboto. No es una comparación de un recurso idéntico ni de una derrota histórica.",
+      "versiones": {
+        "f6c": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14,
+            "p50": 15.400000005960464,
+            "media": 15.381944444444445,
+            "p95": 17.30000001192093,
+            "max": 21.5
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14,
+            "p50": 15.400000005960464,
+            "media": 15.381944444444445,
+            "p95": 17.30000001192093,
+            "max": 21.5
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.431034088134766,
+            "p50": 13.43179702758789,
+            "media": 13.433476130167643,
+            "p95": 13.440719604492188,
+            "max": 13.440719604492188
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.3297462463378906,
+            "p50": 1.3473243713378906,
+            "media": 1.3449948628743489,
+            "p95": 1.3491096496582031,
+            "max": 1.3491096496582031
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 83.65699999999998,
+            "p50": 87.15100000000001,
+            "media": 88.44200000000001,
+            "p95": 95.39899999999999,
+            "max": 95.39899999999999
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 12.673999999999998,
+            "p50": 12.927000000000001,
+            "media": 13.297333333333334,
+            "p95": 14.347999999999999,
+            "max": 14.347999999999999
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 17.30000001192093
+            },
+            {
+              "repeticion": 1,
+              "p95": 16
+            },
+            {
+              "repeticion": 2,
+              "p95": 17.599999994039536
+            },
+            {
+              "repeticion": 3,
+              "p95": 15.800000011920929
+            },
+            {
+              "repeticion": 4,
+              "p95": 17.399999991059303
+            },
+            {
+              "repeticion": 5,
+              "p95": 21.5
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        },
+        "v3": {
+          "contextos": 6,
+          "transiciones": 72,
+          "tIdMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.399999991059303,
+            "media": 15.373611110986936,
+            "p95": 17.099999994039536,
+            "max": 17.900000005960464
+          },
+          "asentamientoDOMMs": {
+            "n": 72,
+            "min": 14.199999988079071,
+            "p50": 15.399999991059303,
+            "media": 15.373611110986936,
+            "p95": 17.099999994039536,
+            "max": 17.900000005960464
+          },
+          "heapFinalMiB": {
+            "n": 6,
+            "min": 13.569293975830078,
+            "p50": 13.576087951660156,
+            "media": 13.57809321085612,
+            "p95": 13.584529876708984,
+            "max": 13.584529876708984
+          },
+          "crecimientoHeapMiB": {
+            "n": 6,
+            "min": 1.2902259826660156,
+            "p50": 1.2947425842285156,
+            "media": 1.2940483093261719,
+            "p95": 1.296783447265625,
+            "max": 1.296783447265625
+          },
+          "scriptMsPor12Transiciones": {
+            "n": 6,
+            "min": 89.39700000000003,
+            "p50": 91.40800000000002,
+            "media": 92.84383333333335,
+            "p95": 100.83499999999998,
+            "max": 100.83499999999998
+          },
+          "layoutMsPor12Transiciones": {
+            "n": 6,
+            "min": 12.184000000000001,
+            "p50": 13.343,
+            "media": 13.584166666666667,
+            "p95": 14.607000000000001,
+            "max": 14.607000000000001
+          },
+          "p95AsentamientoPorRepeticionMs": [
+            {
+              "repeticion": 0,
+              "p95": 17.099999994039536
+            },
+            {
+              "repeticion": 1,
+              "p95": 17
+            },
+            {
+              "repeticion": 2,
+              "p95": 17.299999997019768
+            },
+            {
+              "repeticion": 3,
+              "p95": 17.900000005960464
+            },
+            {
+              "repeticion": 4,
+              "p95": 16.799999997019768
+            },
+            {
+              "repeticion": 5,
+              "p95": 17.099999994039536
+            }
+          ],
+          "requestsPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "bytesPor12Transiciones": {
+            "n": 6,
+            "min": 0,
+            "p50": 0,
+            "media": 0,
+            "p95": 0,
+            "max": 0
+          },
+          "duplicadosGeometrias": []
+        }
+      },
+      "cambioV3RespectoF6CPct": {
+        "p95CambioTemporal": -1.1560694667258953,
+        "p95AsentamientoDOM": -1.1560694667258953,
+        "medianaHeapFinal": 1.0742488423246987,
+        "maximoHeapFinal": 1.0699596185961058,
+        "medianaScript": 4.884625534991005,
+        "medianaLayout": 3.218070704726528
+      },
+      "paresPorRepeticion": [
+        {
+          "repeticion": 0,
+          "p95AsentamientoF6CMs": 17.30000001192093,
+          "p95AsentamientoV3Ms": 17.099999994039536,
+          "diferenciaAsentamientoPct": -1.1560694667258953,
+          "diferenciaHeapFinalPct": 1.1026875470577124,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 1,
+          "p95AsentamientoF6CMs": 16,
+          "p95AsentamientoV3Ms": 17,
+          "diferenciaAsentamientoPct": 6.25,
+          "diferenciaHeapFinalPct": 1.059845894811695,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 2,
+          "p95AsentamientoF6CMs": 17.599999994039536,
+          "p95AsentamientoV3Ms": 17.299999997019768,
+          "diferenciaAsentamientoPct": -1.7045454381895864,
+          "diferenciaHeapFinalPct": 1.0142577099460315,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 3,
+          "p95AsentamientoF6CMs": 15.800000011920929,
+          "p95AsentamientoV3Ms": 17.900000005960464,
+          "diferenciaAsentamientoPct": 13.291139192753842,
+          "diferenciaHeapFinalPct": 1.0653901738205462,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 4,
+          "p95AsentamientoF6CMs": 17.399999991059303,
+          "p95AsentamientoV3Ms": 16.799999997019768,
+          "diferenciaAsentamientoPct": -3.4482758295852567,
+          "diferenciaHeapFinalPct": 1.1370991447190004,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        },
+        {
+          "repeticion": 5,
+          "p95AsentamientoF6CMs": 21.5,
+          "p95AsentamientoV3Ms": 17.099999994039536,
+          "diferenciaAsentamientoPct": -20.465116306792865,
+          "diferenciaHeapFinalPct": 1.0799902864778943,
+          "camaraInicialF6C": {
+            "estado": "framed",
+            "encuadre": "overview",
+            "zoom": "0.791",
+            "insets": "76,255,156,486"
+          },
+          "camaraInicialV3": {
+            "estado": "framed",
+            "encuadre": "focus",
+            "zoom": "1.293",
+            "insets": "76,255,319,486"
+          },
+          "consultaInicialCoincide": true,
+          "seleccionInicialCoincide": true
+        }
+      ],
+      "variabilidadDeCambiosPareadosPct": {
+        "asentamientoDOM": {
+          "n": 6,
+          "min": -20.465116306792865,
+          "p50": -1.7045454381895864,
+          "media": -1.2054779747566269,
+          "p95": 13.291139192753842,
+          "max": 13.291139192753842
+        },
+        "heapFinal": {
+          "n": 6,
+          "min": 1.0142577099460315,
+          "p50": 1.0653901738205462,
+          "media": 1.0765451261388133,
+          "p95": 1.1370991447190004,
+          "max": 1.1370991447190004
+        }
+      }
+    }
+  ],
+  "completos": true,
+  "errores": [],
+  "limitaciones": [
+    "Comparación F6C frente a V3, no una nueva certificación frente a E18.",
+    "Seis contextos por versión/escenario; el p95 de memoria de seis muestras es su máximo. No se infiere significación estadística de un único resultado.",
+    "Solís/Caboto y traslados cambian deliberadamente de composición/cámara; sus diferencias incluyen el costo de esa experiencia nueva.",
+    "JSHeapUsedSize tras doble GC no representa toda la RAM del navegador, GPU ni memoria SVG nativa.",
+    "tQuiet registra la última mutación tras la cual transcurren 120 ms de silencio, sin sumar artificialmente ese silencio al tiempo reportado.",
+    "Los recuentos DOM dependen de cámara y densidad y no sustituyen las pruebas de equivalencia histórica.",
+    "No se aplica un umbral de aceptación E18 a esta comparación; debe revisarse la variabilidad y el costo funcional observado."
+  ]
+}

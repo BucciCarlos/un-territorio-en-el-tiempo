@@ -209,7 +209,7 @@ function vacioParcial(motivo: MotivoParcial, entidades: EntidadEnFecha[] = []): 
  * sin geometría queda sin dibujar CON MOTIVO y no invalida a las otras. Se elige UN portador (el que dibuja más entidades con aplicabilidad
  * declarada; a igualdad, el más cercano y luego el de corte menor): no se forman mosaicos de portadores de fechas distintas.
  */
-function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFecha[], desde: string, hasta: string): DecisionParcial {
+function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFecha[], desde: string, hasta: string, suprimidas: ReadonlySet<string> = new Set()): DecisionParcial {
   const q1 = ordinal(desde), q2 = ordinal(hasta);
   const ciertos = new Map(entidades.filter((e) => e.vigencia === 'cierta').map((e) => [e.entidad, e.estados.find((s) => s.vigencia === 'cierta')!]));
   const porPortador = new Map<string, GrupoParcial[]>();
@@ -217,6 +217,7 @@ function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFe
   for (const [id] of Object.entries(doc.portadores).sort(([a], [b]) => comparar(a, b))) {
     const lista: GrupoParcial[] = [];
     for (const { estado, geometria: g } of indices.grupos.get(id) ?? []) {
+      if (suprimidas.has(estado.entidad)) continue;
       const r = indices.rangos.get(estado.id)!;
       const usos = usosDeGrupo(g, doc.portadores[id]!.fechaCorte.fechaVerificada);
       for (const u of usos) {
@@ -255,7 +256,8 @@ function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFe
     const g = grupos.find((x) => x.entidad === e.entidad);
     if (g) return { entidad: e.entidad, nombre: e.nombre, representacion: 'atribucion', grupo: g.grupo, uso: g.uso, tramos: t };
     let motivo: MotivoParcial;
-    if (e.vigencia !== 'cierta') motivo = 'estado_posible_no_cierto';
+    if (suprimidas.has(e.entidad)) motivo = 'suprimida_por_la_entrada';
+    else if (e.vigencia !== 'cierta') motivo = 'estado_posible_no_cierto';
     else if (!indices.estados.get(ciertos.get(e.entidad)!.estadoId)!.geometria.length) motivo = 'estado_sin_geometria';
     else if ([...porPortador.values()].some((l) => l.some((x) => x.entidad === e.entidad))) motivo = 'aplicable_en_otro_portador';
     else motivo = 'aplicabilidad_no_cubre_la_consulta';
@@ -316,7 +318,11 @@ export function resolverEstado(cat: CatalogoIndexado, consulta: ConsultaEstado):
     entidades = entidadesEnFecha(doc, indices, ordinal(desde), ordinal(hasta), avisos);
     marco = elegirMarco(doc, indices, entidades, desde, hasta);
     if (consulta.geometria === 'suprimida') marco = { ...marco, aplicable: false, portador: null, grupos: [], motivoSinDibujo: 'suprimida_por_la_entrada' };
-    if (parcial) parcial = consulta.geometria === 'suprimida' ? vacioParcial('suprimida_por_la_entrada', entidades) : elegirParcial(doc, indices, entidades, desde, hasta);
+    if (parcial) {
+      const local = consulta.geometria === 'suprimida' && !!consulta.opciones?.entidadesSuprimidas?.length;
+      parcial = consulta.geometria === 'suprimida' && !local ? vacioParcial('suprimida_por_la_entrada', entidades)
+        : elegirParcial(doc, indices, entidades, desde, hasta, new Set(local ? consulta.opciones!.entidadesSuprimidas : []));
+    }
     for (const e of entidades) {
       const grupo = marco.grupos.find(g => g.entidad === e.entidad);
       e.dibujo = grupo ? { dibujar: true, grupo: grupo.grupo } : { dibujar: false, motivoSinDibujo: marco.motivoSinDibujo ?? 'estado_sin_geometria_en_el_portador' };

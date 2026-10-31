@@ -1,0 +1,16 @@
+{
+  "label": "suite-final-dos-correcciones",
+  "command": [
+    "node",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--maxWorkers=4",
+    "--minWorkers=1",
+    "--reporter=json",
+    "--outputFile=/tmp/e19-f6c/vitest-final-dos-correcciones.json"
+  ],
+  "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend",
+  "started": "2026-10-31T07:03:30.530738+00:00",
+  "exit": 0,
+  "seconds": 249.5
+}

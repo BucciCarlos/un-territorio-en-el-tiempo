@@ -1,0 +1,14 @@
+import {buildInventory as buildE18,loadReview as loadE18} from '/tmp/e19-f6b/e18/frontend/scripts/lib/publication.mjs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {buildInventory,loadReview,defaultPaths,readLedgerFile,evaluate} from '../../../../frontend/scripts/lib/publication.mjs';
+const root=process.cwd(),sha=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+const paths=defaultPaths(root+'/frontend');const inv=buildInventory(loadReview(paths.data));const before=JSON.parse(readFileSync(root+'/research/e19/evidencia/f6b/inventario-actual.json'));const actual=inv.units.map(u=>({id:u.id,sha256:u.sha256,denied:u.denied??null}));
+const baseInventory=buildE18(loadE18('/tmp/e19-f6b/e18-dist/data'));if(baseInventory.units.length!==303||baseInventory.units.some(u=>!actual.some(v=>v.id===u.id)))throw Error('303 originales E18');
+const changed=before.filter(u=>!actual.some(v=>v.id===u.id&&v.sha256===u.sha256));if(changed.length||actual.length!==304)throw Error('Cambió inventario editorial');
+const ledger=readLedgerFile(paths.ledger);const ev=evaluate(inv,ledger.ledger);const denied=actual.filter(u=>u.denied).map(u=>({id:u.id,aprobada:ev.approved.has(u.id)}));if(denied.length!==6||denied.some(x=>x.aprobada)||ledger.ledger.aprobaciones.length)throw Error('Retención/aprobaciones');
+const old=JSON.parse(readFileSync('/tmp/e19-f6a/initial-untracked.json'));for(const [p,v] of Object.entries(old))if(sha(root+'/'+p)!==v)throw Error('Captura '+p);
+const initial=JSON.parse(readFileSync('/tmp/e19-f6c/initial.json'));for(const [p,v] of Object.entries(initial))if(p!=='frontend/src/story/Story.tsx'&&p!=='frontend/src/story/Rail.tsx'&&p!=='research/e19/INFORME-E19-I.md'&&sha(root+'/'+p)!==v.sha256)throw Error('Cambio fuera alcance '+p);
+const data={fecha:new Date().toISOString(),unidades:304,originales303Preservados:true,hashesEditorialesCambiados:changed,retenciones:denied,aprobaciones:0,capturasOriginales:Intl.NumberFormat('en').format(Object.keys(old).length),e18:execFileSync('git',['rev-parse','e18-estable-20261029^{}'],{encoding:'utf8'}).trim(),checkpoint:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()};
+writeFileSync(root+'/research/e19/evidencia/f6c/integridad.json',JSON.stringify(data,null,2)+'\n');console.log(JSON.stringify(data));

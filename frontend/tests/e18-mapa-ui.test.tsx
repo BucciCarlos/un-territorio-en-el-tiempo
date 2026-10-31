@@ -112,12 +112,15 @@ describe('E18 · capas 2, 3 y 5 por vigencia, consistentes al navegar', () => {
     expect(container.querySelector('.sx-hcity text')).toBeNull();
   });
 
-  it('la secuencia del Barco: sin trayectos ni rutas; los asientos anteriores solo como rótulos regionales atenuados', async () => {
+  it('la secuencia del Barco: solo el par actual, vínculo esquemático y ningún itinerario acreditado', async () => {
     const { container } = renderApp('#h=qc-barco-iii');
     await waitReady(container);
-    await waitFor(() => expect(container.querySelector('[data-asentamiento="barco-i"]')).not.toBeNull());
-    expect(container.querySelector('[data-asentamiento="barco-i"]')!.getAttribute('data-state')).toBe('antecedente');
-    expect(container.querySelector('[data-asentamiento="barco-i"] circle, [data-asentamiento="barco-i"] rect')).toBeNull();
+    // Cambio solicitado por el autor: en 1552 se compara II con III; I no se acumula.
+    await waitFor(() => expect(container.querySelectorAll('[data-asiento]')).toHaveLength(2));
+    expect([...container.querySelectorAll('[data-asiento]')].map(n => n.getAttribute('data-asiento'))).toEqual(['barco-ii', 'barco-iii']);
+    expect(container.querySelector('[data-asiento="barco-ii"]')!.getAttribute('data-asiento-previo')).toBe('true');
+    expect(container.querySelector('[data-asentamiento="barco-i"]')).toBeNull();
+    expect(container.querySelector('[data-testid="schematic-transfer"]')!.getAttribute('data-link')).toBe('barco-ii-iii');
     expect(container.querySelector('[data-testid^="hlink-"]')).toBeNull();
     go('#h=s04');
     await waitFor(() => expect(container.querySelector('[data-asentamiento="mendoza"]')).not.toBeNull());

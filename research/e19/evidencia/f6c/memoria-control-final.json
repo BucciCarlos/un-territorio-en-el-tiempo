@@ -1,0 +1,378 @@
+{
+  "nota": "control de automatización (un evaluate) y acumulación de historial; no reemplaza cifras p95 originales",
+  "fecha": "2026-10-31T07:29:21.920Z",
+  "rows": [
+    {
+      "ver": "e18",
+      "modo": "append",
+      "warmup": 48,
+      "transicionesMedidas": 144,
+      "samples": [
+        {
+          "cambiosTrasCalentamiento": 0,
+          "heap": 14149092,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 24,
+          "heap": 14236752,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 48,
+          "heap": 14326092,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 72,
+          "heap": 14354828,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 96,
+          "heap": 14450352,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 120,
+          "heap": 14542484,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 144,
+          "heap": 14826868,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 50,
+          "elementos": 875,
+          "grupos": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "modo": "replace",
+      "warmup": 48,
+      "transicionesMedidas": 144,
+      "samples": [
+        {
+          "cambiosTrasCalentamiento": 0,
+          "heap": 14129164,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 24,
+          "heap": 14202600,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 48,
+          "heap": 14224744,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 72,
+          "heap": 14252880,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 96,
+          "heap": 14332800,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 120,
+          "heap": 14425584,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        },
+        {
+          "cambiosTrasCalentamiento": 144,
+          "heap": 14475712,
+          "nodes": 1398,
+          "documents": 2,
+          "listeners": 249,
+          "historyLength": 2,
+          "elementos": 875,
+          "grupos": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "modo": "append",
+      "warmup": 48,
+      "transicionesMedidas": 144,
+      "samples": [
+        {
+          "cambiosTrasCalentamiento": 0,
+          "heap": 15884688,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 24,
+          "heap": 15962620,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 48,
+          "heap": 16020420,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 72,
+          "heap": 16137176,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 96,
+          "heap": 16160860,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 120,
+          "heap": 16364776,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 144,
+          "heap": 16546760,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 50,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "modo": "replace",
+      "warmup": 48,
+      "transicionesMedidas": 144,
+      "samples": [
+        {
+          "cambiosTrasCalentamiento": 0,
+          "heap": 15718760,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 24,
+          "heap": 15844460,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 48,
+          "heap": 15874132,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 72,
+          "heap": 15920700,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 96,
+          "heap": 15961856,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 120,
+          "heap": 16059180,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        },
+        {
+          "cambiosTrasCalentamiento": 144,
+          "heap": 16119760,
+          "nodes": 1564,
+          "documents": 2,
+          "listeners": 251,
+          "historyLength": 2,
+          "elementos": 1010,
+          "grupos": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ]
+        }
+      ],
+      "errors": []
+    }
+  ]
+}

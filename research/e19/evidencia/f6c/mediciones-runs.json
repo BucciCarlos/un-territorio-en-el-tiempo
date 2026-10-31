@@ -1,0 +1,85 @@
+[
+  {
+    "name": "desktop",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/comparar.mjs",
+      "10",
+      "/tmp/e19-f6c/comparacion-final-desktop.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {},
+    "exit": 0,
+    "seconds": 498.55
+  },
+  {
+    "name": "mob360",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/comparar.mjs",
+      "6",
+      "/tmp/e19-f6c/comparacion-final-mob360.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {
+      "PERF_WIDTH": "360",
+      "PERF_HEIGHT": "640",
+      "PERF_SCENARIOS": "atribucion,traslados"
+    },
+    "exit": 0,
+    "seconds": 137.52
+  },
+  {
+    "name": "mob390",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/comparar.mjs",
+      "6",
+      "/tmp/e19-f6c/comparacion-final-mob390.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {
+      "PERF_WIDTH": "390",
+      "PERF_HEIGHT": "844",
+      "PERF_SCENARIOS": "atribucion,traslados"
+    },
+    "exit": 0,
+    "seconds": 138.9
+  },
+  {
+    "name": "ciclos",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/ciclos.mjs",
+      "/tmp/e19-f6c/ciclos-final.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {},
+    "exit": 0,
+    "seconds": 117.26
+  },
+  {
+    "name": "carga",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/memoria-carga.mjs",
+      "/tmp/e19-f6c/memoria-carga-final.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {},
+    "exit": 0,
+    "seconds": 38.07
+  },
+  {
+    "name": "diagnosticos",
+    "command": [
+      "node",
+      "research/e19/evidencia/f6c/diagnosticos.mjs",
+      "/tmp/e19-f6c/diagnosticos-final.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05",
+    "env": {},
+    "exit": 0,
+    "seconds": 102.44
+  }
+]

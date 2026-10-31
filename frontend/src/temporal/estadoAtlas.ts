@@ -162,7 +162,7 @@ export function vistaDeResultado(r: ResultadoEstado, extra: { motivoSuprimida?: 
   // Las fuentes retenidas o restringidas no se muestran nunca; el resto, sin repetir.
   const fuentes = [...new Map(r.entidades.flatMap((e) => e.estados.flatMap((s) => s.fuentes)).filter((x) => !x.restringida).map((x) => [x.ref, { ref: x.ref, titulo: x.titulo, url: x.url, lecturaOficial: x.lecturaOficial }])).values()];
   const motivoMarco: string | null = p ? (p.grupos.length ? null : p.motivoSinDibujo === 'aplicabilidad_no_cubre_la_consulta' ? 'sin_portador_para_el_estado' : p.motivoSinDibujo) : r.marco.motivoSinDibujo;
-  const sinDibujo = situacion === 'con_estado' && r.consulta.geometria === 'suprimida' && motivoSuprimida
+  const sinDibujo = situacion === 'con_estado' && !portador && r.consulta.geometria === 'suprimida' && motivoSuprimida
     ? motivoSuprimida
     : situacion === 'sin_estado' || portador || !motivoMarco ? null : SIN_DIBUJO[motivoMarco] ?? null;
   const parcial: VistaParcial | null = p ? {
@@ -224,7 +224,7 @@ export function consultarEntrada(entradaId: string, padre: string | undefined, d
   if (!Object.hasOwn(t, entradaId) && !(padre && Object.hasOwn(t, padre))) return null;
   // Una proyección pública ya no contiene nada que el resolutor deba ocultar; un documento SIN proyectar en una compilación pública conserva la respuesta vacía.
   const base: ConsultaEstado = consultaDeEntrada(entradaId, docs.tiempos, { compilacion: docs.proyectada ? 'revision' : compilacion, ...(padre ? { entradaPadre: padre } : {}) });
-  const consulta: ConsultaEstado = politica === 'parcial-v1' ? { ...base, opciones: { contrato: 'parcial-v1' } } : base;
+  const consulta: ConsultaEstado = politica === 'parcial-v1' ? { ...base, opciones: { contrato: 'parcial-v1', ...supresionLocal(base, docs.tiempos) } } : base;
   const entrada = (Object.hasOwn(t, entradaId) ? t[entradaId] : t[padre!]) as { motivoSuprimida?: string; incertidumbre?: { causa?: string } } | undefined;
   return vistaDeResultado(resolverEstado(docs.catalogo, consulta), { motivoSuprimida: entrada?.motivoSuprimida, causaIncertidumbre: entrada?.incertidumbre?.causa });
 }
@@ -232,6 +232,14 @@ export function consultarEntrada(entradaId: string, padre: string | undefined, d
 export function consultarSeleccion(sel: TimelineEntry | null, docs: Documentos | null, compilacion: Compilacion, politica: PoliticaEstado = 'marco_completo'): VistaEstado | null {
   const e = entradaDeSeleccion(sel);
   return e && docs ? consultarEntrada(e.id, e.padre, docs, compilacion, politica) : null;
+}
+
+/** La restricción documental de 1982 concierne al control insular, no a las provincias continentales.
+ * El contrato legado conserva su marco suprimido; parcial-v1 mantiene el contexto aplicable por entidad. */
+function supresionLocal(c: Pick<ConsultaEstado, 'fecha' | 'geometria'>, tiempos: TiemposDoc) {
+  const g = tiempos.guerra1982;
+  return c.geometria === 'suprimida' && c.fecha && g && c.fecha.desde <= g.hasta && g.desde <= c.fecha.hasta
+    ? { entidadesSuprimidas: ['antartida-islas'] } : {};
 }
 
 /**
@@ -248,7 +256,8 @@ export function consultarTemporal(c: ConsultaTemporal, sel: TimelineEntry | null
   const consulta: ConsultaEstado = {
     entradaId: `consulta:${c.fecha.desde}..${c.fecha.hasta}`, tipo: 'escena', hilo: 'principal',
     fecha: { desde: c.fecha.desde, hasta: c.fecha.hasta, etiqueta: c.fecha.etiqueta }, modo: 'estado', geometria: tocaGuerra ? 'suprimida' : c.geometria,
-    compilacion: docs.proyectada ? 'revision' : compilacion, ...(politica === 'parcial-v1' ? { opciones: { contrato: 'parcial-v1' as const } } : {}),
+    compilacion: docs.proyectada ? 'revision' : compilacion, ...(politica === 'parcial-v1' ? { opciones: { contrato: 'parcial-v1' as const,
+      ...supresionLocal({ fecha: c.fecha, geometria: tocaGuerra ? 'suprimida' : c.geometria }, docs.tiempos) } } : {}),
   };
   const v = vistaDeResultado(resolverEstado(docs.catalogo, consulta), tocaGuerra ? {
     motivoSuprimida: `La consulta incluye la guerra (${fechaLegible(guerra!.desde, guerra!.hasta).texto}). El marco censal no distingue la administración efectiva de las islas: se informan por separado los controles fechados, sin dibujar una situación uniforme para todo el período.`,

@@ -1,0 +1,22 @@
+{
+  "inicial": {
+    "numTotalTests": 2068,
+    "numPassedTests": 2045,
+    "numFailedTests": 12,
+    "numPendingTests": 11
+  },
+  "antesGuardiaLeyenda": {
+    "numTotalTests": 2093,
+    "numPassedTests": 2076,
+    "numFailedTests": 6,
+    "numPendingTests": 11
+  },
+  "final": {
+    "success": true,
+    "numTotalTests": 2093,
+    "numPassedTests": 2082,
+    "numFailedTests": 0,
+    "numPendingTests": 11
+  },
+  "nota": "La ejecución inicial encontró EPERM en subprocesos, expectativas de diseño anteriores y posteriormente reservas de cámara sin dimensiones. Se corrigieron causas y se ejecutó la suite completa; no se convierten defectos en omisiones."
+}

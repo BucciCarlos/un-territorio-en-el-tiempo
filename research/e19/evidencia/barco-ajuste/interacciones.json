@@ -1,0 +1,121 @@
+{
+  "ok": true,
+  "rows": [
+    {
+      "id": "s03",
+      "expected": [
+        "barco-i"
+      ],
+      "markers": [
+        {
+          "id": "barco-i",
+          "label": true,
+          "point": [
+            798.5,
+            253.5
+          ]
+        }
+      ],
+      "links": [],
+      "anclajeZoom": true
+    },
+    {
+      "id": "qc-barco-ii",
+      "expected": [
+        "barco-i",
+        "barco-ii"
+      ],
+      "markers": [
+        {
+          "id": "barco-i",
+          "label": true,
+          "point": [
+            838.2272338867188,
+            337.7029724121094
+          ]
+        },
+        {
+          "id": "barco-ii",
+          "label": true,
+          "point": [
+            758.2117309570312,
+            168.2186737060547
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "barco-i",
+          "to": "barco-ii"
+        }
+      ],
+      "anclajeZoom": true
+    },
+    {
+      "id": "qc-barco-iii",
+      "expected": [
+        "barco-ii",
+        "barco-iii"
+      ],
+      "markers": [
+        {
+          "id": "barco-ii",
+          "label": true,
+          "point": [
+            719.8372802734375,
+            163.193115234375
+          ]
+        },
+        {
+          "id": "barco-iii",
+          "label": true,
+          "point": [
+            875.4353637695312,
+            343.2115478515625
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "barco-ii",
+          "to": "barco-iii"
+        }
+      ],
+      "anclajeZoom": true
+    },
+    {
+      "id": "qc-santiago",
+      "expected": [
+        "barco-iii",
+        "santiago-del-estero"
+      ],
+      "markers": [
+        {
+          "id": "barco-iii",
+          "label": true,
+          "point": [
+            770.9525756835938,
+            233.73394775390625
+          ]
+        },
+        {
+          "id": "santiago-del-estero",
+          "label": true,
+          "point": [
+            826.01513671875,
+            272.28546142578125
+          ]
+        }
+      ],
+      "links": [
+        {
+          "from": "barco-iii",
+          "to": "santiago-del-estero"
+        }
+      ],
+      "anclajeZoom": true
+    }
+  ],
+  "navegacion": "avance y retroceso 1550–1553: pares idénticos al acceso directo",
+  "errors": []
+}

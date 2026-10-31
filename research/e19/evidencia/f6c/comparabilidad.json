@@ -1,0 +1,5823 @@
+{
+  "nota": "control de c\u00e1mara/estado despu\u00e9s de las mediciones, sin alterar escenarios ni tiempos principales",
+  "rows": [
+    {
+      "ver": "e18",
+      "scenario": "atribucion",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "overview",
+          "transform": "translate(185.46853020307242,40.20055986633628) scale(0.852936744472096)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "focus",
+          "transform": "translate(-613.2291788221271,-829.395754799745) scale(2.2673463772904103)",
+          "groups": [],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "overview",
+          "transform": "translate(185.46853020307242,40.20055986633628) scale(0.852936744472096)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "atribucion",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "overview",
+          "transform": "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-597.4178120193194,-828.648922345988) scale(2.241952097864758)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "overview",
+          "transform": "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "atribucion",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "overview",
+          "transform": "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-597.4178120193194,-828.648922345988) scale(2.241952097864758)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "overview",
+          "transform": "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "formosa",
+              "formosa",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "oran",
+              "oran",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "resistencia",
+              "resistencia",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "scenario": "traslados",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "focus",
+          "transform": "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "focus",
+          "transform": "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": [
+            "hlink-traslado-san-miguel"
+          ]
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "76,255,130,486",
+          "frame": "focus",
+          "transform": "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "traslados",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-san-miguel"
+          ]
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "traslados",
+      "viewport": [
+        1366,
+        850
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-san-miguel"
+          ]
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "76,255,156,486",
+          "frame": "focus",
+          "transform": "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)",
+          "groups": [],
+          "cities": [
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": [
+            "hlink-traslado-santa-fe"
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "scenario": "atribucion",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,444,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,39.184673770236444) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,444,8",
+          "frame": "focus",
+          "transform": "translate(129.98151508773051,-9.018048909864774) scale(0.35)",
+          "groups": [],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,456,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,33.184673770236444) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "atribucion",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,508,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,7.184673770236444) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,508,8",
+          "frame": "focus",
+          "transform": "translate(129.98151508773051,-32.518048909864774) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,520,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,1.1846737702364436) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "atribucion",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,508,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,7.184673770236444) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,508,8",
+          "frame": "focus",
+          "transform": "translate(129.98151508773051,-32.518048909864774) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "104,8,520,8",
+          "frame": "overview",
+          "transform": "translate(109.3161910367852,1.1846737702364436) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "scenario": "traslados",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,396,8",
+          "frame": "focus",
+          "transform": "translate(94.49542014337578,62.95774573467294) scale(0.4702082780180876)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,408,8",
+          "frame": "focus",
+          "transform": "translate(105.18349262545381,68.08802751783882) scale(0.41143224326582667)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "104,8,396,8",
+          "frame": "focus",
+          "transform": "translate(94.49542014337578,62.95774573467294) scale(0.4702082780180876)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "traslados",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "156,8,422,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,98.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "156,8,434,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,92.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "156,8,422,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,98.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "traslados",
+      "viewport": [
+        360,
+        640
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "156,8,422,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,98.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "156,8,434,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,92.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "156,8,422,8",
+          "frame": "focus",
+          "transform": "translate(116.35458083392722,98.72130936481376) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "scenario": "atribucion",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,561,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,76.09858470968226) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,561,8",
+          "frame": "focus",
+          "transform": "translate(130.9861891213364,-7.020853965026987) scale(0.4147487044754129)",
+          "groups": [],
+          "cities": [],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,70.09858470968226) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "atribucion",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,618,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,47.59858470968226) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,618,8",
+          "frame": "focus",
+          "transform": "translate(140.97973769232,-3.1236305358133336) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,630,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,41.59858470968226) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "atribucion",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,618,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,47.59858470968226) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s15",
+          "temporalId": "scene:s15",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,618,8",
+          "frame": "focus",
+          "transform": "translate(140.97973769232,-3.1236305358133336) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "colonia-galesa-chubut",
+              "colonia-galesa-chubut",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=s14",
+          "temporalId": "scene:s14",
+          "consulta": "1884-10-01..1884-10-16",
+          "camera": "framed",
+          "insets": "162,8,630,8",
+          "frame": "overview",
+          "transform": "translate(118.32736325186069,41.59858470968226) scale(0.35)",
+          "groups": [
+            "1869-antartida-islas",
+            "1869-buenos-aires",
+            "1869-salta"
+          ],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-plata",
+              "la-plata",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "e18",
+      "scenario": "traslados",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,545,8",
+          "frame": "focus",
+          "transform": "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,545,8",
+          "frame": "focus",
+          "transform": "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": null,
+          "camera": "framed",
+          "insets": "162,8,545,8",
+          "frame": "focus",
+          "transform": "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "cordoba",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "corrientes",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "jujuy",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "mendoza",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "salta",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-juan",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "san-miguel-de-tucuman",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "transicion",
+              null
+            ],
+            [
+              "santa-fe",
+              null,
+              "vigente",
+              null
+            ],
+            [
+              "santiago-del-estero",
+              null,
+              "vigente",
+              null
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "previo",
+      "scenario": "traslados",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    },
+    {
+      "ver": "optimizado",
+      "scenario": "traslados",
+      "viewport": [
+        390,
+        844
+      ],
+      "snapshots": [
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-ibatin-traslado",
+          "temporalId": "scene:qc-ibatin-traslado",
+          "consulta": "1685-01-01..1685-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "catamarca",
+              "catamarca",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "transicion",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        },
+        {
+          "hash": "#h=qc-santa-fe-traslado",
+          "temporalId": "scene:qc-santa-fe-traslado",
+          "consulta": "1651-01-01..1651-12-31",
+          "camera": "framed",
+          "insets": "162,8,573,8",
+          "frame": "focus",
+          "transform": "translate(126.0425212987279,96.91758911143046) scale(0.35)",
+          "groups": [],
+          "cities": [
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "buenos-aires",
+              "buenos-aires",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "cordoba",
+              "cordoba",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "corrientes",
+              "corrientes",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "jujuy",
+              "jujuy",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "la-rioja",
+              "la-rioja",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "mendoza",
+              "mendoza",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "salta",
+              "salta",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-juan",
+              "san-juan",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-luis",
+              "san-luis",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "san-miguel-de-tucuman",
+              "san-miguel-de-tucuman",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "transicion",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santa-fe",
+              "santa-fe",
+              "vigente",
+              "posible"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ],
+            [
+              "santiago-del-estero",
+              "santiago-del-estero",
+              "vigente",
+              "cierta"
+            ]
+          ],
+          "links": []
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "comparacionF6BOptimizado": {
+    "estados": 18,
+    "identicos": 18,
+    "diferencias": []
+  },
+  "camarasE18E19Distintas": [
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "atribucion",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(185.46853020307242,40.20055986633628) scale(0.852936744472096)",
+          "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)"
+        ]
+      }
+    },
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "atribucion",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(-613.2291788221271,-829.395754799745) scale(2.2673463772904103)",
+          "translate(-597.4178120193194,-828.648922345988) scale(2.241952097864758)"
+        ]
+      }
+    },
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "atribucion",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(185.46853020307242,40.20055986633628) scale(0.852936744472096)",
+          "translate(210.2182479277932,41.64587887794386) scale(0.818501410067943)"
+        ]
+      }
+    },
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "traslados",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)"
+        ]
+      }
+    },
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "traslados",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)"
+        ]
+      }
+    },
+    {
+      "v": [
+        1366,
+        850
+      ],
+      "sc": "traslados",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "76,255,130,486",
+          "76,255,156,486"
+        ],
+        "transform": [
+          "translate(-491.81572286991104,-1.4939951448434385) scale(1.8809232897473795)",
+          "translate(-477.3641867737681,-10.019662399221204) scale(1.859856948902209)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "atribucion",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "104,8,444,8",
+          "104,8,508,8"
+        ],
+        "transform": [
+          "translate(109.3161910367852,39.184673770236444) scale(0.35)",
+          "translate(109.3161910367852,7.184673770236444) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "atribucion",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "104,8,444,8",
+          "104,8,508,8"
+        ],
+        "transform": [
+          "translate(129.98151508773051,-9.018048909864774) scale(0.35)",
+          "translate(129.98151508773051,-32.518048909864774) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "atribucion",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "104,8,456,8",
+          "104,8,520,8"
+        ],
+        "transform": [
+          "translate(109.3161910367852,33.184673770236444) scale(0.35)",
+          "translate(109.3161910367852,1.1846737702364436) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "traslados",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "104,8,396,8",
+          "156,8,422,8"
+        ],
+        "transform": [
+          "translate(94.49542014337578,62.95774573467294) scale(0.4702082780180876)",
+          "translate(116.35458083392722,98.72130936481376) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "traslados",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "104,8,408,8",
+          "156,8,434,8"
+        ],
+        "transform": [
+          "translate(105.18349262545381,68.08802751783882) scale(0.41143224326582667)",
+          "translate(116.35458083392722,92.72130936481376) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        360,
+        640
+      ],
+      "sc": "traslados",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "104,8,396,8",
+          "156,8,422,8"
+        ],
+        "transform": [
+          "translate(94.49542014337578,62.95774573467294) scale(0.4702082780180876)",
+          "translate(116.35458083392722,98.72130936481376) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "atribucion",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "162,8,561,8",
+          "162,8,618,8"
+        ],
+        "transform": [
+          "translate(118.32736325186069,76.09858470968226) scale(0.35)",
+          "translate(118.32736325186069,47.59858470968226) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "atribucion",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "162,8,561,8",
+          "162,8,618,8"
+        ],
+        "transform": [
+          "translate(130.9861891213364,-7.020853965026987) scale(0.4147487044754129)",
+          "translate(140.97973769232,-3.1236305358133336) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "atribucion",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "162,8,573,8",
+          "162,8,630,8"
+        ],
+        "transform": [
+          "translate(118.32736325186069,70.09858470968226) scale(0.35)",
+          "translate(118.32736325186069,41.59858470968226) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "traslados",
+      "paso": 0,
+      "diferencias": {
+        "insets": [
+          "162,8,545,8",
+          "162,8,573,8"
+        ],
+        "transform": [
+          "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "translate(126.0425212987279,96.91758911143046) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "traslados",
+      "paso": 1,
+      "diferencias": {
+        "insets": [
+          "162,8,545,8",
+          "162,8,573,8"
+        ],
+        "transform": [
+          "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "translate(126.0425212987279,96.91758911143046) scale(0.35)"
+        ]
+      }
+    },
+    {
+      "v": [
+        390,
+        844
+      ],
+      "sc": "traslados",
+      "paso": 2,
+      "diferencias": {
+        "insets": [
+          "162,8,545,8",
+          "162,8,573,8"
+        ],
+        "transform": [
+          "translate(113.12641567301114,92.63988015242225) scale(0.41555687728352914)",
+          "translate(126.0425212987279,96.91758911143046) scale(0.35)"
+        ]
+      }
+    }
+  ]
+}

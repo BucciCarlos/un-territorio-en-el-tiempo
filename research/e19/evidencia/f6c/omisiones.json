@@ -1,0 +1,57 @@
+[
+  {
+    "file": "tests/e19-historia-1601-1775.test.ts",
+    "name": "H2 \u00b7 1601\u20131775: expectativas fechadas de la propuesta #8 1661-04-06 y 1662 \u2014 no verificable en el motor: Audiencia de Buenos Aires (AUD-BA-1661) qued\u00f3 \u00abpropuesto_no_integrado\u00bb y no se integra (DECISIONES \u00a72.2): sin ficha ni sede en el mapa.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1601-1775.test.ts",
+    "name": "H2 \u00b7 1601\u20131775: expectativas fechadas de la propuesta #9 1663-08-03 \u2192 1671 \u2014 no verificable en el motor: \u00cddem: la Audiencia de Buenos Aires 1663\u20131672 no se integra; solo se verifica que no aparece un pol\u00edgono jurisdiccional (ninguna atribuci\u00f3n antes de 1862).",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1601-1775.test.ts",
+    "name": "H2 \u00b7 1601\u20131775: expectativas fechadas de la propuesta #19 1724-1726 \u2014 no verificable en el motor: Montevideo (Wikidata, fuera del pa\u00eds actual) no se integra (DECISIONES \u00a72.1); no aparece como ciudad en ninguna fecha.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1776-1809.test.ts",
+    "name": "H3 \u00b7 1776\u20131809: expectativas fechadas de la propuesta #8 1779 (a\u00f1o completo) \u2014 no verificable en el motor: Fuerte del Carmen 1779 sin punto ni fuente primaria: no se integra (DECISIONES \u00a72.1); se verifica solo que no aparece un pin de Patagones antes de 1779.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1776-1809.test.ts",
+    "name": "H3 \u00b7 1776\u20131809: expectativas fechadas de la propuesta #17 1796 \u2014 no verificable en el motor: La separaci\u00f3n de Puno (1796) es contextual sin norma ni geometr\u00eda; no se integra como relaci\u00f3n cartogr\u00e1fica (DECISIONES \u00a72.3).",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1810-1861.test.ts",
+    "name": "H4 \u00b7 1810\u20131861: expectativas fechadas de la propuesta #20 1833-01-02 / 1833-01-03 \u2014 no verificable en el motor: Los tres planos de Malvinas 1833 son del cat\u00e1logo de control (fuera del alcance 1862\u20131994) y de la ficha 6E; el mapa solo pone el acontecimiento sobre Puerto Soledad, sin relleno.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1862-1913.test.ts",
+    "name": "H5 \u00b7 1862\u20131913: expectativas fechadas de la propuesta #28 1880-12-01 (sede nacional) \u2014 no verificable en el motor: La sede del gobierno nacional (Ley 19) y el episodio de Belgrano son fichas, no una organizaci\u00f3n cartogr\u00e1fica integrada; se verifica en #10 que no se dibuja la Capital con forma.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1914-2026.test.ts",
+    "name": "H6 \u00b7 1914\u20132026: expectativas fechadas de la propuesta #21 1982-04-25 \u2014 no verificable en el motor: Fin del control en Georgias del Sur (1982-04-25): ficha 6E sin geometr\u00eda integrada.",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1914-2026.test.ts",
+    "name": "H6 \u00b7 1914\u20132026: expectativas fechadas de la propuesta #22 1982-05-21..1982-06-14 \u2014 no verificable en el motor: \u00abControl en disputa\u00bb propuesto sin geometr\u00eda: no se integra un indicador nuevo en esta tanda (DECISIONES \u00a73.6).",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1914-2026.test.ts",
+    "name": "H6 \u00b7 1914\u20132026: expectativas fechadas de la propuesta #24 1983 \u2014 no verificable en el motor: Ausencia de 6E:p1983 en el paquete p\u00fablico: la verifican las pruebas de publicaci\u00f3n (e19-publico-*, publico-e7p3).",
+    "status": "skipped"
+  },
+  {
+    "file": "tests/e19-historia-1914-2026.test.ts",
+    "name": "H6 \u00b7 1914\u20132026: expectativas fechadas de la propuesta #36 Transversal retenciones \u2014 no verificable en el motor: Ausencia de las retenciones en el paquete p\u00fablico, \u00edndices, relaciones y red: pruebas de publicaci\u00f3n (e19-publico-*); el motor no publica nada.",
+    "status": "skipped"
+  }
+]

@@ -88,8 +88,8 @@ describe('F6-A · cobertura anual 511/511', () => {
       const dentro = y >= 1862 && y <= 1994;
       if (dentro) {
         expect(v!.situacion, String(y)).toBe('con_estado');
-        if (y === 1982) expect(v!.resultado.parcial).toMatchObject({ grupos: [], motivoSinDibujo: 'suprimida_por_la_entrada' });
-        else expect(v!.resultado.parcial!.grupos.length, `${y}: debe tener atribución parcial`).toBeGreaterThan(0);
+        if (y === 1982) expect(v!.resultado.parcial!.grupos.some(g => g.entidad === 'antartida-islas')).toBe(false);
+        expect(v!.resultado.parcial!.grupos.length, `${y}: debe tener atribución parcial`).toBeGreaterThan(0);
       }
       else { expect(v!.situacion, String(y)).toBe('fuera_del_alcance'); expect(v!.parcial?.grupos ?? [], String(y)).toEqual([]); expect(v!.naturaleza).toBe('sin_geometria'); }
     }
@@ -301,18 +301,12 @@ describe('F6-I · sedes de organizaciones dentro de su vigencia documentada', ()
       }
     }
   });
-  it('sedes documentadas: presentes o cedidas; Jujuy sin atribución en 1982 explica la sede no sustentada tras el cambio de 1943', () => {
+  it('sedes documentadas: presentes o cedidas, también en el continente durante 1982', () => {
     const faltan: string[] = [];
     for (const ent of ['6S:E-VRP', '6S:E-RP1617', '6S:E-I-CBA', '6S:E-JUJ', '6S:E-BA-EST']) {
       for (const [a, b] of SEDES[ent]!) for (let y = Number(a.slice(0, 4)) + 1; y <= Math.min(Number(b.slice(0, 4)) - 1, 1994); y++) {
         const { capas } = anio(y);
-        // El oráculo anterior confundía vigencia de Jujuy con vigencia de su sede después de la reorganización de Los Andes.
-        // No se inventa una fase de sede para suplir la atribución ahora suprimida (pendiente de F1).
-        if (ent === '6S:E-JUJ' && y === 1982) {
-          expect(TER.organizaciones.find((o) => o.entidad === ent)!.catalogo!.cambios).toContainEqual({ cambio: 'C-1943-decreto-9375', lo: '1943-09-21', hi: '1943-09-30' });
-          expect(capas.ausencias).toContainEqual(expect.objectContaining({ id: ent, motivo: 'sede_no_sustentada_en_la_fecha' }));
-          continue;
-        }
+        // V3B: en 1982 la atribución continental vuelve a sustituir a su sede, por entidad.
         if (!capas.organizaciones.some((o) => o.entidad === ent) && !capas.cedidas.includes(ent)) faltan.push(`${ent}@${y}`);
       }
     }
@@ -401,7 +395,7 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
     for (let y = 1862; y <= 1994; y++) {
       const g = drawn(y);
       const cortes = new Set(g.map((x) => x.grupo.slice(0, 4)));
-      expect(cortes.size, `${y}: portadores ${[...cortes]}`).toBe(y === 1982 ? 0 : 1); // ventana de supresión ya documentada por E3
+      expect(cortes.size, `${y}: portadores ${[...cortes]}`).toBe(1); // V3B: la supresión insular no vacía el continente
       for (const x of g) expect(x.grupo.slice(5), `${y}: ${x.grupo} pertenece a su entidad`).toBe(x.entidad);
     }
   });
@@ -417,7 +411,6 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
       const { v } = anio(y);
       // una consulta anual NUNCA es la observación exacta de un censo: todo lo dibujado es referencia condicionada
       for (const g of v!.resultado.parcial!.grupos) expect(g.uso, `${y}: ${g.grupo}`).toBe('referencia_condicionada');
-      if (y === 1982) { expect(v!.naturaleza).toBe('sin_geometria'); continue; }
       expect(v!.naturaleza).toBe('referencia_censal_condicionada');
       expect(v!.leyenda.geometria ?? '').toMatch(/no es una frontera acreditada/);
     }

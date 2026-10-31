@@ -240,11 +240,13 @@ describe('visor público: paridad funcional con la revisión', () => {
     expect(mem.calls.some((c) => c.startsWith('estados/'))).toBe(false);
     expect(screen.queryByTestId('hud-estado')).toBeNull();
   });
-  it('Malvinas 1982 mantiene la geometría suprimida en público, con el estado y el control por separado', async () => {
+  it('Malvinas 1982 mantiene la supresión insular y el contexto continental también en público', async () => {
     const { out } = compilar();
     await open('#h=malvinas-07', out.files);
     await waitFor(() => expect(screen.getByTestId('legend-estado')).toBeInTheDocument());
-    expect(screen.queryByTestId('attribution-layer')).toBeNull();
+    const continental=await screen.findByTestId('attribution-layer');
+    expect(continental.querySelector('[data-group="1960-cordoba"]')).not.toBeNull();
+    expect(continental.querySelector('[data-group="1960-antartida-islas"]')).toBeNull();
     await userEvent.setup().click(screen.getByTestId('open-context'));
     await userEvent.setup().click(screen.getByRole('tab', { name: 'Mapa y límites' }));
     const panel = await screen.findByTestId('estado-territorial');

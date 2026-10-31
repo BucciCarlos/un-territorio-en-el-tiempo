@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "results": [
+    {
+      "command": "node scripts/build-editorial.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 public/data/editorial coincide con 4C (10 acontecimientos s\u00f3lidos; 5 condicionados retenidos)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-narrative.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 public/data/narrative coincide con 6G y 6I (7 cap\u00edtulos, 44 escenas, 10 pasos de Malvinas; 36 puntos de c\u00e1mara; 36 decisiones humanas pendientes; nada aprobado)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-events.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 eventos.json coincide con 6C\u20136F (144 acontecimientos, 7 ampliaciones de batalla, 3 s\u00edmbolos, 3 hitos culturales; nada aprobado)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-resources.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 recursos coinciden con 6O (Colton 1855: 3.7 MiB, SHA-256 4bd6b7b7651e\u2026; Aguadita: ficha sin ubicaci\u00f3n; nada aprobado)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-provincial-reference.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 l\u00edmites provinciales de referencia coinciden con la base 2010 (23 tramos, 3467 v\u00e9rtices)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-places.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 localizaciones coinciden con su fuente (17 lugares, 26 hip\u00f3tesis, 21 referencias, 32 fuentes; nada aprobado)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-jurisdicciones.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 atribuci\u00f3n administrativa: 6 archivos coinciden con la tabla (1869, 1895, 1947, 1960, 1991)\n  1869: 291 unidades \u2192 22 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 9.5e-16\n  1895: 424 unidades \u2192 27 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 7.6e-16\n  1947: 482 unidades \u2192 26 grupos; huecos 0, cruces 1, anidados 0, solapes de lado 0, \u0394superficie m\u00e1x. 3.8e-16\n  1960: 508 unidades \u2192 25 grupos; huecos 0, cruces 1, anidados 1, solapes de lado 0, \u0394superficie m\u00e1x. 2.4e-16\n  1991: 524 unidades \u2192 25 grupos; huecos 0, cruces 1, anidados 1, solapes de lado 0, \u0394superficie m\u00e1x. 3.8e-16\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-estados.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 cat\u00e1logo de estados v\u00e1lido y coincide con lo publicado (53 estados, 19 cambios, 13 conflictos)\n",
+      "stderr": "! estado E-tierra-del-fuego-3b: no tiene un tramo cierto (las cotas de inicio y fin se tocan)\n"
+    },
+    {
+      "command": "node scripts/build-estados-tiempos.mjs --check",
+      "exit": 0,
+      "stdout": "\u2713 fechas de estado v\u00e1lidas y coinciden con lo publicado (54 escenas, 10 censos, 147 acontecimientos, 1 ep\u00edlogo; 5 lecturas representativas, 19 con geometr\u00eda suprimida)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/build-territorios-historicos.mjs --check",
+      "exit": 0,
+      "stdout": "territorios hist\u00f3ricos: OK (25 asentamientos, 39 organizaciones, 18 v\u00ednculos)\n",
+      "stderr": ""
+    },
+    {
+      "command": "ATLAS_DATA_DIR=../data/derived/fase5b/baseline-3b npm run sync:check",
+      "exit": 0,
+      "stdout": "\n> atlas-territorio-en-el-tiempo@0.9.0-fase6p sync:check\n> node scripts/sync-data.mjs --check\n\n\u2713 public/data coincide con /home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/data/derived/fase5b/baseline-3b (17 archivos verificados)\n",
+      "stderr": ""
+    },
+    {
+      "command": "node node_modules/vite-node/vite-node.mjs ../research/e19/evidencia/v3b/matriz-anual.ts -- --check",
+      "exit": 0,
+      "stdout": "\u2713 matriz anual coincide (511 a\u00f1os)\n",
+      "stderr": ""
+    }
+  ]
+}
