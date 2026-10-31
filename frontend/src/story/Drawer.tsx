@@ -474,11 +474,11 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
         {tab === 'ia' && !cover && (
           <section data-testid="credits-ia">
-            <h3>Uso de inteligencia artificial</h3>
-            <p>Para desarrollar este atlas utilicé herramientas de inteligencia artificial, entre ellas ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google).</p>
-            <p>Estas herramientas me asistieron en la investigación y organización de información, la elaboración de borradores, el desarrollo y revisión de código, la construcción de componentes cartográficos interactivos y las pruebas técnicas.</p>
-            <p>La idea, los objetivos educativos, la selección de contenidos y las decisiones sobre el diseño y la representación histórica fueron definidos y supervisados por mí.</p>
-            <p>La inteligencia artificial no se utiliza como fuente histórica: las afirmaciones y reconstrucciones se sustentan en la documentación citada, y las incertidumbres se identifican cuando corresponde.</p>
+            <h3>Desarrollo del proyecto y uso de inteligencia artificial</h3>
+            <p><em>Un territorio en el tiempo</em> nació de una idea personal: crear una herramienta interactiva que permita explorar y comprender cómo se fue formando el territorio argentino a lo largo de la historia.</p>
+            <p>Durante su desarrollo definí el enfoque educativo, seleccioné los acontecimientos y procesos que quería representar, establecí cómo debía funcionar la exploración cronológica y tomé las decisiones sobre el diseño y la representación cartográfica. También trabajé en la selección y revisión de fuentes, evalué los resultados y fui ajustando el proyecto hasta llegar a su versión actual.</p>
+            <p>Para convertir esta idea en una aplicación funcional, utilicé herramientas de inteligencia artificial como ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google). Me asistieron en la investigación y organización documental, la programación, la implementación de componentes, la revisión de código y las pruebas técnicas.</p>
+            <p>Estas herramientas formaron parte del proceso de desarrollo, bajo mi dirección y supervisión. Las afirmaciones históricas del atlas deben sustentarse en las fuentes documentales citadas, no en las respuestas de los modelos de IA.</p>
           </section>
         )}
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
