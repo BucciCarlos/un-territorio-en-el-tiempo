@@ -156,7 +156,7 @@
       "source": "periods.json",
       "sha256": "a6fa9a6e6397c1fd7293ab866c55c8d091b987e046697d7cb5db9c83b87539d8",
       "base": "content/periods.base.json",
-      "baseSha256": "758418b25de0d55dfb67d51fab930d8a56d8f5744e60bc18f2277c36ecd5d48e",
+      "baseSha256": "2a0938523735f57678f2eaebd9532f4c27bdae992a1ff099a7e4a61d64f1dd53",
       "summaries": {
         "path": "content/censos-resumenes.base.json",
         "sha256": "7cf82f28b33b3fb4c391bfc80e2c09f35db0c1af7026d015518720451105b787"
@@ -172,7 +172,7 @@
       "source": "sources.json",
       "sha256": "6ef54dc4a4a6ac154bef8239a534aadb978d5b7be89679b174e11cc5360635ef",
       "base": "content/sources.base.json",
-      "baseSha256": "129ff79b875b9ae02c7f3260a32f6f1aa7f8ca4b229d8c5d73761e7d173f4955",
+      "baseSha256": "7d6acad07236606f804f0430c518e4efdabe46e9051c349600bdd5203cc94779",
       "licenseDecision": {
         "source": "content/jurisdicciones.base.json",
         "sha256": "6d91f506647d6e2cb88fcd9211b46beecb18b153aebf1e01f9d56a324218d09e"
@@ -188,11 +188,11 @@
     "periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [census_division_reconstruction, …categorías de 3A]",
     "sources.json: se conserva la ficha conicet-deptos-censales del paquete; su licencia y atribución trasladan la decisión editorial expresa sobre el permiso del productor, con reserva de derechos de insumos previos",
     "periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad",
-    "periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva",
+    "periods.json: cinco textos auxiliares aprobados por el autor, con referencias institucionales, primarias y académicas diferenciadas; los estados de validación se toman de content/periods.base.json y la aprobación editorial no sustituye la evidencia documental. Se conservan fechas y reservas; no se incorpora ninguna imagen ni geometría nueva",
     "layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras",
     "Los GeoJSON no se reescriben: copia byte a byte verificada con sha256",
     "Las diez capas censales conservan validation / dataStatus del origen: in_review / pending_validation (no se elevan a validadas)",
-    "Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada ni se modifica la validación pendiente de los períodos"
+    "Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada; la validación de los textos de períodos es independiente"
   ],
   "excluded": [
     "data/original/**",

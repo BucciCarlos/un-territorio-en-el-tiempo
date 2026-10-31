@@ -65,7 +65,7 @@ describe('los diez cortes censales integrados', () => {
       expect(p.kind).toBe('span');
       expect(p.layerIds.map((l) => data.layers.find((x) => x.id === l)!).every((l) => l.geometry === null)).toBe(true);
       expect(p.summary?.trim().length).toBeGreaterThan(0);
-      expect(p.summaryStatus).toBe('drafted');
+      expect(p.summaryStatus).toBe(id === 'precolonial' ? 'validated' : 'drafted');
     }
     expect(data.periods.map((p) => p.id)).toEqual([
       'precolonial', 'colonizacion-temprana', 'virreinato', 'independencia',
@@ -95,7 +95,13 @@ describe('los diez cortes censales integrados', () => {
       expect(l.validation.status).toBe('in_review');
       expect(l.validation.reviewedBy).toMatch(/falta revisión histórica humana/i);
     }
-    for (const p of data.periods) expect(p.validation.status, p.id).not.toBe('validated');
+    for (const p of data.periods) {
+      if (['precolonial', 'actualidad'].includes(p.id)) {
+        expect(p.validation.status, p.id).toBe('validated');
+        expect(p.validation.reviewedBy).toBe('Autor del atlas');
+        expect(p.validation.reviewedOn).toBe('2026-10-31');
+      } else expect(p.validation.status, p.id).not.toBe('validated');
+    }
     expect(data.manifest.completeness).toBe('partial');
   });
 

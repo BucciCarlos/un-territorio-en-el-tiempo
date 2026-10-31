@@ -214,11 +214,11 @@ const sync = {
     `periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [${CENSUS_CATEGORY}, …categorías de 3A]`,
     'sources.json: se conserva la ficha conicet-deptos-censales del paquete; su licencia y atribución trasladan la decisión editorial expresa sobre el permiso del productor, con reserva de derechos de insumos previos',
     'periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad',
-    'periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva',
+    'periods.json: cinco textos auxiliares aprobados por el autor, con referencias institucionales, primarias y académicas diferenciadas; los estados de validación se toman de content/periods.base.json y la aprobación editorial no sustituye la evidencia documental. Se conservan fechas y reservas; no se incorpora ninguna imagen ni geometría nueva',
     'layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras',
     'Los GeoJSON no se reescriben: copia byte a byte verificada con sha256',
     'Las diez capas censales conservan validation / dataStatus del origen: in_review / pending_validation (no se elevan a validadas)',
-    'Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada ni se modifica la validación pendiente de los períodos',
+    'Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada; la validación de los textos de períodos es independiente',
   ],
   // E7-P2/C05: descripción pública de la misma exclusión; la ruta interna
   // research/cartografia-abierta/** se conserva aquí y en el expediente técnico.

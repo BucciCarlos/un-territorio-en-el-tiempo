@@ -14,8 +14,8 @@
       "precision": "century",
       "label": "Hasta el siglo XVI (aprox.)"
     },
-    "summary": "La Constitución Nacional reconoce la preexistencia étnica y cultural de los pueblos indígenas en su artículo 75, inciso 17. Ese reconocimiento no ofrece un mapa de sus ámbitos históricos. Esta franja conserva un inicio sin fecha establecida y una referencia aproximada al siglo XVI: son decisiones de organización del relato, no fronteras ni fechas de desaparición de los pueblos. El catálogo auxiliar no incorpora polígonos para este período; esa ausencia de representación no indica ausencia de población ni de historia.",
-    "summaryStatus": "drafted",
+    "summary": "Los pueblos indígenas preexisten a la formación del Estado argentino, como reconoce la Constitución Nacional en su artículo 75, inciso 17. No se fija un año de inicio para esta etapa ni se representan sus ámbitos como fronteras estatales. El rótulo «precolonial» organiza el relato y no implica que los pueblos desaparezcan al comenzar la colonización. La ausencia de polígonos no indica ausencia de población ni de historia.",
+    "summaryStatus": "validated",
     "coverageNote": "Este catálogo auxiliar no incorpora geometrías de presencia o ámbitos indígenas para este período. No se afirma que no existan fuentes o cartografías utilizables: su incorporación exige cotejo y derechos específicos.",
     "layerIds": [
       "presencia-areas-culturales",
@@ -49,7 +49,9 @@
       "note": "Inicio desconocido y referencia de siglo aproximada para organizar el relato; no delimitan presencia o continuidad de los pueblos."
     },
     "validation": {
-      "status": "pending"
+      "status": "validated",
+      "reviewedBy": "Autor del atlas",
+      "reviewedOn": "2026-10-31"
     }
   },
   {
@@ -67,7 +69,7 @@
       "precision": "century",
       "label": "Siglo XVIII (aprox.)"
     },
-    "summary": "La franja de los siglos XVI a XVIII reúne procesos de colonización sin reducirlos a un único límite territorial. Como referencia localizada, el Museo Casa Rosada documenta el comienzo de las obras del Fuerte de Buenos Aires en 1594 y transformaciones posteriores durante los siglos XVII y XVIII. Ese caso no representa por sí solo toda la región. El rango editorial se superpone con el del virreinato; no debe leerse como una sucesión de estados excluyentes ni convertir un lugar documentado en un área de control.",
+    "summary": "La colonización temprana se presenta como un conjunto de procesos, no como un territorio de límites uniformes. En Buenos Aires, las obras del Fuerte comenzaron a fines del siglo XVI y el edificio se transformó durante los siglos siguientes. Este caso localizado no representa por sí solo toda la región ni permite deducir áreas de control efectivo. La periodización se superpone con la etapa virreinal: no describe una sucesión de territorios excluyentes.",
     "summaryStatus": "drafted",
     "coverageNote": "Las ranuras de este catálogo auxiliar no incorporan geometrías coloniales. Un ejemplo localizado o una fecha de obra no permiten dibujar por sí solos un ámbito de control ni fijar coordenadas históricas.",
     "layerIds": [
@@ -86,7 +88,8 @@
       "point_event"
     ],
     "sourceIds": [
-      "museo-casa-rosada-fuerte"
+      "museo-casa-rosada-fuerte",
+      "museo-casa-rosada-historia-edilicia"
     ],
     "license": {
       "name": "CC BY 4.0 — texto propio del proyecto",
@@ -102,12 +105,19 @@
     "uncertainty": {
       "level": "high",
       "kinds": [
-        "imprecise_period"
+        "imprecise_period",
+        "conflicting_sources"
       ],
-      "note": "Rango editorial aproximado, superpuesto con el virreinato; no representa un estado territorial uniforme."
+      "note": "Rango editorial aproximado, superpuesto con el virreinato; no representa un estado territorial uniforme. Las fuentes institucionales difieren entre 1594 y 1595 para el comienzo del Fuerte; el texto conserva la referencia compartida a fines del siglo XVI.",
+      "conflictingSourceIds": [
+        "museo-casa-rosada-fuerte",
+        "museo-casa-rosada-historia-edilicia"
+      ]
     },
     "validation": {
-      "status": "pending"
+      "status": "pending",
+      "reviewedBy": "Autor del atlas",
+      "reviewedOn": "2026-10-31"
     }
   },
   {
@@ -125,7 +135,7 @@
       "precision": "year",
       "label": "1810"
     },
-    "summary": "El Museo Casa Rosada sitúa la creación del Virreinato del Río de la Plata en 1776. Una nota institucional de Argentina.gob.ar documenta la formación de la Primera Junta en Buenos Aires el 25 de mayo de 1810. El rótulo 1776–1810 usa esos hitos como referencias para ordenar el relato: no demuestra que toda la jurisdicción virreinal tuviera una forma constante ni que desapareciera simultáneamente en 1810. Este catálogo auxiliar no incorpora una geometría virreinal; las fuentes citadas tampoco autorizan a deducir de ellas un polígono.",
+    "summary": "En 1776 se creó el Virreinato del Río de la Plata. Esa creación institucional no implica que sus jurisdicciones conservaran límites invariables ni que existiera un control territorial homogéneo. La formación de la Primera Junta en Buenos Aires el 25 de mayo de 1810 constituye otro hito político, sin significar la desaparición simultánea de todas las jurisdicciones anteriores. Las fechas 1776–1810 organizan este tramo del relato; no definen por sí solas un polígono histórico.",
     "summaryStatus": "drafted",
     "coverageNote": "No se incorpora geometría virreinal en estas ranuras. Las fuentes textuales citadas respaldan los hitos indicados, no límites ni control efectivo; las imágenes enlazadas no se incorporan ni se licencian por inferencia.",
     "layerIds": [
@@ -166,7 +176,9 @@
       "note": "1776 y 1810 son referencias para el relato; no acreditan extensión constante ni extinción simultánea de toda la jurisdicción."
     },
     "validation": {
-      "status": "pending"
+      "status": "pending",
+      "reviewedBy": "Autor del atlas",
+      "reviewedOn": "2026-10-31"
     }
   },
   {
@@ -184,7 +196,7 @@
       "precision": "circa",
       "label": "c. 1860"
     },
-    "summary": "La formación de la Primera Junta en Buenos Aires en mayo de 1810 y la declaración de independencia del 9 de julio de 1816 en Tucumán son hitos diferentes. Las notas institucionales citadas respaldan esos acontecimientos, no una frontera constante durante todo el intervalo. El cierre hacia 1860 se conserva como una periodización editorial aproximada y pendiente de revisión, no como la fecha de la independencia ni como una transición territorial resuelta. Las jurisdicciones y sus cambios requieren sus propias normas, fechas y fuentes; estas ranuras no aportan polígonos para inferirlos.",
+    "summary": "La formación de la Primera Junta en Buenos Aires en mayo de 1810 y la declaración de independencia del 9 de julio de 1816 en Tucumán son hitos distintos. La referencia «c. 1860» es una convención editorial aproximada para organizar este tramo del relato, no una fecha exacta de culminación de la independencia ni de la organización territorial. Las jurisdicciones y el control efectivo requieren sus propias fechas y evidencias; no se deduce una frontera constante para todo el intervalo.",
     "summaryStatus": "drafted",
     "coverageNote": "Franja narrativa con cierre editorial aproximado. No se incorpora geometría en estas ranuras ni se igualan fecha del acto y aplicación efectiva. Las incertidumbres del intervalo se conservan.",
     "layerIds": [
@@ -222,10 +234,12 @@
       "kinds": [
         "imprecise_period"
       ],
-      "note": "El cierre circa 1860 es una periodización editorial provisional, no la fecha del acto de independencia ni de una transición territorial acreditada."
+      "note": "El cierre circa 1860 es una convención editorial aproximada, no la fecha del acto de independencia ni de una transición territorial acreditada."
     },
     "validation": {
-      "status": "pending"
+      "status": "pending",
+      "reviewedBy": "Autor del atlas",
+      "reviewedOn": "2026-10-31"
     }
   },
   {
@@ -883,8 +897,8 @@
       "precision": "unknown",
       "label": "Actualidad"
     },
-    "summary": "La Constitución Nacional establece una forma de gobierno federal, reserva a las provincias los poderes no delegados y prevé un régimen autónomo para la ciudad de Buenos Aires en sus artículos 1, 121 y 129. Es una referencia institucional, no una descripción de la forma de cada límite. En este catálogo auxiliar, la capa contemporánea del IGN sigue siendo candidata y no tiene geometría incorporada. El último corte censal de esta serie es 2010: su cartografía no debe presentarse como una actualización de todos los límites al presente ni proyectarse hacia períodos anteriores.",
-    "summaryStatus": "drafted",
+    "summary": "La Constitución Nacional establece una forma de gobierno federal, reserva a las provincias los poderes no delegados y reconoce un régimen autónomo para la ciudad de Buenos Aires en sus artículos 1, 121 y 129. Ese marco institucional no determina por sí solo la forma de cada límite. La referencia provincial aproximada del atlas deriva de unidades del corte censal de 2010: no es cartografía oficial del IGN actualizada a 2026 ni acredita por sí misma todos los límites vigentes.",
+    "summaryStatus": "validated",
     "coverageNote": "La ranura contemporánea de este catálogo tiene geometry=null y conserva al IGN como fuente candidata. Esto no describe las otras capas de referencia de la aplicación ni convierte el corte 2010 en un relevamiento del presente.",
     "layerIds": [
       "referencia-contemporanea",
@@ -895,7 +909,7 @@
     ],
     "sourceIds": [
       "constitucion-texto-oficial",
-      "ign-capas-sig"
+      "conicet-deptos-censales"
     ],
     "license": {
       "name": "CC BY 4.0 — texto propio del proyecto",
@@ -914,7 +928,9 @@
       "note": "Referencia institucional sin fecha territorial fijada en este período auxiliar; no se extrapola un estado del catálogo histórico."
     },
     "validation": {
-      "status": "pending"
+      "status": "validated",
+      "reviewedBy": "Autor del atlas",
+      "reviewedOn": "2026-10-31"
     }
   }
 ]
