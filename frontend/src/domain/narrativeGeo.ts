@@ -31,6 +31,8 @@ export interface SceneGeo {
   conjunto: string[];
   motivoSinAncla: string | null;
   eventosSinCoordenada: string[];
+  /** Encuadre propio de un acontecimiento sin coordenada (sin marcador): solo cámara, nunca cambia el encuadre general de la escena. */
+  encuadresEventos?: Record<string, { modo: string; radioGrados: number }>;
   instruccion: string;
 }
 

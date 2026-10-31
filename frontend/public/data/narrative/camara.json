@@ -976,7 +976,13 @@
       "eventosSinCoordenada": [
         "6E:p2009"
       ],
-      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión."
+      "instruccion": "Resolver destinos uno por vez; no conectar con líneas. fitBounds a puntos solo para encuadre, nunca polígono territorial. Mantener rótulo de precisión.",
+      "encuadresEventos": {
+        "6E:p2009": {
+          "modo": "encuadre_regional",
+          "radioGrados": 12
+        }
+      }
     },
     "malvinas-02": {
       "clase": "referencia_contextual",

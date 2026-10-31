@@ -207,6 +207,17 @@ export const pointFrame = (p: GeoPoint, radiusDeg: number): Extract<FrameSpec, {
   basis: `${CLASS_NOTE[p.clase](shortName(p.name))} Precisión: ${p.precision.replace(/_/g, ' ')}; método: ${p.metodo.replace(/_/g, ' ')}; confianza ${p.confianza}. ${p.justificacion}`,
 });
 
+/** Encuadres propios de acontecimientos sin coordenada (camara.json, `encuadresEventos`): vista regional centrada en el punto principal de la escena, sin marcador. */
+export function encuadresRegionales(geo: NarrativeGeoPackage | undefined, sceneId: string): Record<string, FrameSpec> {
+  const g = geo?.scenes[sceneId];
+  const main = g?.principal ? geo?.points[g.principal] : undefined;
+  if (!g || !main || !g.encuadresEventos) return {};
+  return Object.fromEntries(Object.entries(g.encuadresEventos).filter(([, v]) => v.modo === 'encuadre_regional').map(([k, v]) => [k, {
+    ...pointFrame(main, v.radioGrados), ring: false, placeLabel: 'Atlántico Sur', sub: 'vista regional',
+    basis: `Vista regional del Atlántico Sur centrada en ${shortName(main.name)}: encuadre de navegación. No marca el acontecimiento ni implica límites ni soberanía.`,
+  }]));
+}
+
 /** Síntesis corta: primera(s) oración(es) hasta ~`max` caracteres (sin cortar una oración a la mitad si puede evitarse). */
 export function shortSynthesis(text: string | undefined, max = 230): string {
   const t = (text ?? '').trim();
@@ -216,7 +227,7 @@ export function shortSynthesis(text: string | undefined, max = 230): string {
   return end > max * 0.4 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' ')).trim()}…`;
 }
 
-function sceneEvent(rec: EventRecord, ed: EditorialData, geo: NarrativeGeoPackage | undefined, cor?: ChipCorrection): SceneEvent {
+function sceneEvent(rec: EventRecord, ed: EditorialData, geo: NarrativeGeoPackage | undefined, cor?: ChipCorrection, encuadre?: FrameSpec): SceneEvent {
   const edEvent = rec.editorialId ? ed.events.find((e) => e.id === rec.editorialId) : undefined;
   const cob = rec.cobertura ?? null;
   const pid = cob?.localizaciones[0];
@@ -235,6 +246,7 @@ function sceneEvent(rec: EventRecord, ed: EditorialData, geo: NarrativeGeoPackag
   } else {
     place = { label: null, note: 'Sin localización asignada: la cámara se queda en la escena.', noteShort: 'Sin localización asignada.', clase: 'sin_destino' };
   }
+  if (!frame && encuadre && !rec.retained) frame = encuadre;
   return {
     key: rec.key,
     id: rec.id,
@@ -378,7 +390,8 @@ function buildBaseScenes(ed: EditorialData, narrative: NarrativePackage, geoPkg?
     const excluded = sc?.grupo === 'C';
     // 6L: los chips del grupo C (y los de una escena excluida) quedan fuera; el resto lleva su corrección propuesta.
     const keys = excluded ? [] : (evPkg?.sceneEvents[s.id] ?? []).filter((k) => !corr?.chips[k]?.excluded);
-    const events = keys.map((k) => evPkg!.events[k]).filter((e): e is EventRecord => !!e).map((rec) => sceneEvent(rec, ed, geoPkg, corr?.chips[rec.key]));
+    const encuadres = encuadresRegionales(geoPkg, s.id);
+    const events = keys.map((k) => evPkg!.events[k]).filter((e): e is EventRecord => !!e).map((rec) => sceneEvent(rec, ed, geoPkg, corr?.chips[rec.key], encuadres[rec.key]));
     const text = sc?.propuesto ?? null;
     const correction: SceneCorrectionInfo | null = sc ? { grupo: sc.grupo, status: sc.status, label: CORRECTION_LABEL[sc.grupo], pending: sc.grupo === 'A' ? null : sc.problema } : null;
     const chapterCount = narrative.chapters.filter((c) => c.id !== 'cap-7').length;

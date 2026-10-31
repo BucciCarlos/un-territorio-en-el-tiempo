@@ -208,6 +208,8 @@ if (camara.decisiones.some((d) => d.estado !== 'pendiente')) fail('6I: una decis
 
 integrateHistoryStory(story);
 camara.scenes.s03 = { ...camara.scenes.s03, clase: 'sin_respaldo', modo: 'pausa_documental', center: null, principal: null, candidatos: [], conjunto: [], motivoSinAncla: 'Barco I no tiene sitio puntual verificado; no se hereda el ancla de Santa Fe.', instruccion: 'Secuencia documental, sin pines ni trayectorias.' };
+// E20 (2009): encuadre regional propio del acontecimiento 6E:p2009 dentro de malvinas-01. No cambia el encuadre general de la escena ni el de s17.
+camara.scenes['malvinas-01'].encuadresEventos = { '6E:p2009': { modo: 'encuadre_regional', radioGrados: 12 } };
 camara.counts.scenesByClass = Object.fromEntries([...new Set(Object.values(camara.scenes).map(s=>s.clase))].map(c=>[c,Object.values(camara.scenes).filter(s=>s.clase===c).length]));
 
 if (CHECK) {
