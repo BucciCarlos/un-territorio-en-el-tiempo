@@ -8,14 +8,24 @@ export interface TemporalState {
   lastSceneId: string | null;
   selectedUnitId: string | null;
   camera: { transform: Transform; mode: 'guided' | 'free' };
-  currentReferenceEnabled: boolean;
+  /** `null`: sin decisión de la persona (manda la regla automática). `true`/`false`: decisión manual, que se conserva al navegar. */
+  currentReferenceEnabled: boolean | null;
   champions: { enabled: boolean; readingIndex: number };
 }
 export const initialTemporalState = (): TemporalState => ({
   selection: null, revision: 0, lastSceneId: null, selectedUnitId: null,
   camera: { transform: { k: 1, x: 0, y: 0 }, mode: 'guided' },
-  currentReferenceEnabled: false, champions: { enabled: false, readingIndex: -1 },
+  currentReferenceEnabled: null, champions: { enabled: false, readingIndex: -1 },
 });
+
+/** Referencia contemporánea por defecto (sin decisión manual): solo sin atribución histórica, y en el epílogo o con fecha de consulta posterior a 1994. */
+export function referenciaPorDefecto(o: { atribucion: boolean; epilogo: boolean; desde: string | null }): boolean {
+  if (o.atribucion) return false;
+  if (o.epilogo) return true;
+  return o.desde !== null && Number(o.desde.slice(0, 4)) >= 1995;
+}
+/** La decisión manual de la persona siempre tiene prioridad sobre la regla automática. */
+export const referenciaVisible = (manual: boolean | null, porDefecto: boolean): boolean => manual ?? porDefecto;
 export type TemporalAction =
   | { type: 'select'; entry: TimelineEntry }
   | { type: 'inspect-excluded-scene'; entry: Extract<TimelineEntry, { kind: 'scene' }> }

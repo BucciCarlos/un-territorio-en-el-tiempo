@@ -4,7 +4,7 @@ import { omittedGeometryIds } from '../domain/census';
 import type { FetchLike } from '../data/loader';
 import { REFERENCE_LAYER_ID, CURRENT_REFERENCE_LAYER_ID } from '../history/model';
 import { buildUnifiedTimeline, entryHash, focusEntry, resolveTemporalHash } from '../temporal/navigation';
-import { initialTemporalState, temporalReducer } from '../temporal/state';
+import { initialTemporalState, referenciaPorDefecto, referenciaVisible, temporalReducer } from '../temporal/state';
 import type { TimelineEntry } from '../temporal/model';
 import { CensusHud, CensusPanel } from './CensusView';
 import type { CensusIndicator } from '../map/censusStyle';
@@ -227,8 +227,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // Base física: en la vista de revisión se pide siempre; en la compilación pública solo si el autor aprobó el componente (el manifiesto la declara).
   const geoBase = useGeoBase(dataBase, fetchImpl, data.manifest.files.geoBase ?? (review ? GEOBASE_FILE : null));
   // Los límites actuales y la presencia indígena son capas INDEPENDIENTES: cada interruptor solo gobierna la suya, y la elección
-  // de la persona se conserva al pasar de una escena a otra. Las líneas actuales comienzan apagadas.
-  const showProvinces = temporal.currentReferenceEnabled;
+  // de la persona se conserva al pasar de una escena a otra. Sin decisión de la persona, las líneas actuales siguen la regla de fecha (ver abajo).
   // El esquema provisional de manchas es solo de la vista local de revisión: la compilación pública no lo incluye (ni los datos ni este camino).
   // En esa vista aparece solo en la escena que tiene régimen documentado (la anterior a la colonización) y se retira al salir de ella;
   // no se enciende a mano ni se reactiva sobre escenas posteriores.
@@ -339,6 +338,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const attributionDoc = useAttribution(dataBase, fetchImpl, attrYear, attrFile).doc;
   /* E5-A: mientras se consulta a pedido un documento de referencia, la reconstrucción censal no se superpone (una capa histórica a la vez); el estado resuelto sigue informado en el HUD y el panel. */
   const attribution = docRefId ? null : attributionDoc;
+  /* Continuidad 1991–2026: sin atribución histórica, la referencia contemporánea aparece por fecha de consulta posterior a 1994 y en el epílogo; la decisión de la persona prevalece. Es aproximada y contemporánea, no de época. */
+  const showProvinces = referenciaVisible(temporal.currentReferenceEnabled, referenciaPorDefecto({ atribucion: !!attribution, epilogo: !!epilogue, desde: fechaDeConsulta(consulta)?.desde ?? null }));
   const attributionUse = attribution && portador && estado?.fecha ? { uso: portador.uso, fecha: estado.fecha.texto } : null;
   // E19 · grupos dibujables del portador elegido (contrato parcial): rellenos y líneas compatibles; null = archivo completo (legado / público sin estados).
   const attributionGroupKey = useMemo(() => {
