@@ -1,3 +1,5 @@
+import { isEmptyLayerSlot } from './empty-layer-slot.mjs';
+
 /** Dependencias efectivas de archivos redistribuidos. No interpreta rutas de archivos originales
  * (integrity/SYNC) como recursos públicos: solo sourceIds, layerIds, periodIds, geometry.href
  * y URL de fichas bibliográficas. La aprobación sigue perteneciendo a la unidad propietaria. */
@@ -43,6 +45,10 @@ export function componentDependencies(review, unit, units, markers) {
   const visit = (v, where) => {
     if (!v || typeof v !== 'object') return;
     if (Array.isArray(v)) { v.forEach((x, n) => visit(x, `${where}[${n}]`)); return; }
+    if (v.validation?.status === 'not_applicable'
+      && (!/^layers\.json\[\d+\]$/.test(where) || !isEmptyLayerSlot(v))) {
+      problem(where, '«not_applicable» solo admite ranuras sin geometría, sin derivación y con dataStatus «no_data»');
+    }
     // La licencia de una obra meramente citada no es permiso para redistribuir esa obra.
     // NC/ND bloquea datos derivados, sin declarar ilícita una referencia bibliográfica.
     const citationOnly = where.startsWith('sources.json[') && ['bibliographic', 'official_document'].includes(v.kind) && !dataSources.has(v.id);

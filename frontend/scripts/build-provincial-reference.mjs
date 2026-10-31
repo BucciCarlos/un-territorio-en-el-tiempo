@@ -2,7 +2,7 @@
 /**
  * Límites provinciales ACTUALES de referencia (Fase 6H) → public/data/geo/referencia/limites-provinciales-actuales.json
  *
- * Se derivan de la base censal de 2010 ya incorporada (public/data/geo/censos/2010.geojson, licencia declarada CC BY 2.5 AR; correspondencia remota pendiente): un lado compartido por
+ * Se derivan de la base censal de 2010 ya incorporada (public/data/geo/censos/2010.geojson, CC BY 2.5 AR del productor, aceptada con reserva sobre insumos previos): un lado compartido por
  * dos unidades de provincias ACTUALES distintas es un tramo del límite provincial actual (ver src/map/provinces.ts, la misma
  * función que usa el modo censal). No hay fuente nueva ni geometría nueva. NO son fronteras de ninguna época.
  * Determinista. `--check` verifica que lo publicado coincide con lo que se generaría.
@@ -13,11 +13,17 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
 import { geoArea, geoBounds, geoCentroid, geoContains } from 'd3-geo';
+import { validateTable } from './lib/jurisdicciones.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const IN = join(ROOT, 'public/data/geo/censos/2010.geojson');
 const OUT = join(ROOT, 'public/data/geo/referencia/limites-provinciales-actuales.json');
 const CHECK = process.argv.includes('--check');
+// Fuente única de la decisión editorial de licencia; no modifica los cálculos geográficos.
+const cartographicTable = JSON.parse(readFileSync(join(ROOT, 'content/jurisdicciones.base.json'), 'utf8'));
+const metadataErrors = validateTable(cartographicTable).errors;
+if (metadataErrors.length) throw new Error('Metadatos cartográficos inválidos: ' + metadataErrors.join('; '));
+const source = cartographicTable.geometria.fuente;
 const fail = (m) => { console.error('✗ ' + m); process.exit(1); };
 
 const bundle = buildSync({
@@ -74,8 +80,8 @@ const doc = {
   inputSha256: createHash('sha256').update(raw).digest('hex'),
   clippedTo: null,
   method: 'todos los lados compartidos por unidades 2010 de provincias distintas (prov_cod), sin recorte temporal; coordenadas redondeadas a cuatro decimales; sin geometría nueva',
-  attribution: 'Rodríguez, G. M. Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET, http://hdl.handle.net/11336/149867. Archivo 2010 del procesamiento local 3B; versión remota no verificada. Derivado de lados interprovinciales, redondeo y anclas de rótulo (cambios declarados). Licencia declarada en el registro: CC BY 2.5 AR; cobertura de los archivos 3B pendiente de aclaración.',
-  license: { name: 'CC BY 2.5 AR declarada en el registro; correspondencia de archivos 3B y versión remota pendiente', status: 'pending', url: 'https://creativecommons.org/licenses/by/2.5/ar/' },
+  attribution: source.cita + ' Esta referencia usa únicamente el corte 2010: lados interprovinciales, redondeo y anclas de rótulo. No es cartografía oficial IGN actualizada a 2026.',
+  license: source.license,
   labels,
   counts: { lines: lines.length, labels: labels.length, vertices: lines.reduce((n, l) => n + l.length, 0) },
   lines,

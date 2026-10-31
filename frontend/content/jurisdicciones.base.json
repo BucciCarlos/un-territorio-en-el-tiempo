@@ -74,11 +74,24 @@
   "controlEfectivo": false,
   "fuente": {
    "id": "censos-rodriguez",
-   "cita": "Rodríguez, G. M. Base cartográfica de departamentos para los censos nacionales de la República Argentina. CEUR-CONICET, http://hdl.handle.net/11336/149867. Archivos del procesamiento local 3B; versión remota no verificada. Unidades agrupadas por el proyecto con una tabla de equivalencias (cambio declarado); sin geometría nueva.",
+   "cita": "Gonzalo Martín Rodríguez (2022; versión 2026 v2, según respuesta oficial archivada). Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2022. CONICET / CEUR; colaboración de Pablo Ernesto De Grande. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Se utilizan los diez cortes departamentales 1869–2010 del ZIP identificado por el proyecto. Adaptaciones: procesamiento 3B, simplificación, reparaciones, redondeo, identificadores derivados, corrección focal E11-F y agrupaciones administrativas por tabla de equivalencias; sin geometría nueva. Reconstrucción retrospectiva no oficial: no acredita control efectivo ni implica aval del productor.",
    "license": {
-    "name": "CC BY 2.5 AR declarada en el registro; correspondencia con los archivos 3B y cadena de derechos de los insumos pendientes de decisión del autor",
-    "status": "pending",
-    "url": "https://creativecommons.org/licenses/by/2.5/ar/"
+    "name": "CC BY 2.5 Argentina (CC BY 2.5 AR)",
+    "status": "verified",
+    "url": "https://creativecommons.org/licenses/by/2.5/ar/",
+    "attribution": "Gonzalo Martín Rodríguez (2022; versión 2026 v2, según respuesta oficial archivada). Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2022. CONICET / CEUR; colaboración de Pablo Ernesto De Grande. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Se utilizan los diez cortes departamentales 1869–2010 del ZIP identificado por el proyecto. Adaptaciones: procesamiento 3B, simplificación, reparaciones, redondeo, identificadores derivados, corrección focal E11-F y agrupaciones administrativas por tabla de equivalencias; sin geometría nueva. Reconstrucción retrospectiva no oficial: no acredita control efectivo ni implica aval del productor.",
+    "conditions": [
+     "Aceptación editorial del permiso publicado por el productor para los datos identificados del conjunto 11336/149867; conservar autoría, enlace a la licencia e indicación de modificaciones.",
+     "Trasladar el aviso de no oficialidad del productor y no sugerir su aval ni el de CONICET.",
+     "Reserva expresa: no se acredita individualmente toda la cadena de derechos de los insumos previos ni se extiende esta licencia a materiales externos citados por el productor.",
+     "La versión 2026 v2 consta en evidencia oficial archivada; no se atribuye esa confirmación a metadatos web actuales que muestran versiones anteriores.",
+     "No es cartografía oficial ni una reconstrucción acreditada de todas las fronteras históricas. Esta decisión de licencia no es aprobación de publicación ni aprobación histórica."
+    ],
+    "decision": {
+     "por": "Autor del atlas",
+     "fecha": "2026-10-31",
+     "fundamento": "Autorización expresa en la instrucción E20 de implementación y confirmación de la identificación editorial por rol; se conserva la reserva sobre derechos de insumos anteriores."
+    }
    }
   }
  },

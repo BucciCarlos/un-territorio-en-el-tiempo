@@ -438,7 +438,7 @@ export function buildEstadosDoc(cat, ctx) {
       tipo: 'atribucion_censal', corte: Number(corte), archivo: `geo/jurisdicciones/${corte}.json`,
       fechaCorte: { desde: spec.censo.desde, hasta: spec.censo.hasta, fechaVerificada: spec.censo.verificada },
       naturaleza: 'retrospectiva_censal', fronterasHistoricasAcreditadas: false, controlEfectivo: false,
-      derechos: { publicable: false, bloqueos: ['licencia-insumo-censal-pendiente', 'aprobacion-humana-pendiente'] },
+      derechos: { publicable: false, bloqueos: [...(jur.geometria.fuente.license.status === 'verified' ? [] : ['licencia-insumo-censal-pendiente']), 'aprobacion-humana-pendiente'] },
       license: jur.geometria.fuente.license,
       attribution: jur.geometria.fuente.cita,
     };
@@ -489,7 +489,7 @@ export function buildEstadosDoc(cat, ctx) {
       });
     }
     const bloqueos = ['aprobacion-humana-pendiente'];
-    if (geometria.length) bloqueos.push('licencia-insumo-censal-pendiente');
+    if (geometria.length && jur.geometria.fuente.license.status !== 'verified') bloqueos.push('licencia-insumo-censal-pendiente');
     for (const c of [s.vigencia.desde?.cambio, s.vigencia.hasta?.cambio].filter(Boolean)) if ((info.cambios.get(c).restricciones ?? []).length) bloqueos.push('retencion-editorial');
     return {
       id: s.id, entidad: s.entidad, nombre: s.nombre, condicion: s.condicion, etiquetaCondicion: labelOf(voc, s.condicion),

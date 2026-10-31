@@ -8,6 +8,7 @@
  *  - datos sintéticos (solo permitidos en tests, con `allowSynthetic`).
  */
 import type { FeatureCollection } from 'geojson';
+import { isEmptyLayerSlot } from '../../scripts/lib/empty-layer-slot.mjs';
 import { EVIDENCE_META } from './visualContract';
 import { CENSUS_FLAGS, ESSENTIAL_WARNINGS } from './census';
 import {
@@ -108,7 +109,10 @@ export function validateAtlasData(data: AtlasData, opts: ValidateOptions = {}): 
   }
 
   /* Procedencia común */
-  const checkProvenance = (where: string, r: Provenance, requireSources: boolean) => {
+  const checkProvenance = (where: string, r: Provenance, requireSources: boolean, isLayer = false) => {
+    if (r.validation.status === 'not_applicable' && (!isLayer || !isEmptyLayerSlot(r))) {
+      err('validation-not-applicable', where, '«No aplicable» solo corresponde a una ranura sin geometría, sin derivación y con dataStatus «no_data».');
+    }
     if (r.periodIds.length === 0) err('no-period', where, 'Sin período.');
     for (const id of r.periodIds) {
       if (!periodIds.has(id)) err('unknown-period', where, `Período inexistente: ${id}`);
@@ -159,6 +163,9 @@ export function validateAtlasData(data: AtlasData, opts: ValidateOptions = {}): 
   let lastStart = -Infinity;
   for (const p of data.periods) {
     const where = `periods/${p.id}`;
+    if (p.validation.status === 'not_applicable') {
+      err('validation-not-applicable', where, 'Un período no es una ranura cartográfica vacía: su validación sí corresponde.');
+    }
     if (!p.title.trim()) err('period-title', where, 'Período sin título.');
     checkLicense(where, p.license);
     checkUncertainty(where, p.uncertainty);
@@ -198,7 +205,7 @@ export function validateAtlasData(data: AtlasData, opts: ValidateOptions = {}): 
   /* Capas */
   for (const l of data.layers) {
     const where = `layers/${l.id}`;
-    checkProvenance(where, l, l.dataStatus === 'validated' || l.geometry !== null);
+    checkProvenance(where, l, l.dataStatus === 'validated' || l.geometry !== null, true);
     if (!l.represents.trim() || !l.doesNotRepresent.trim()) {
       err('layer-scope', where, 'La capa debe declarar qué representa y qué no.');
     }

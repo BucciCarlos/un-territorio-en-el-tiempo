@@ -250,7 +250,7 @@ describe('ausencia de datos ficticios y de material restringido', () => {
 
   it('la atribución exigida por CC BY 2.5 AR está en la fuente, las capas y los cortes', () => {
     const src = data.sources.find((s) => s.id === 'conicet-deptos-censales')!;
-    expect(src.license.name).toBe('CC BY 2.5 AR');
+    expect(src.license.name).toBe('CC BY 2.5 Argentina (CC BY 2.5 AR)');
     expect(src.license.attribution).toMatch(/Rodríguez/);
     for (const c of data.census!.cortes) {
       expect(c.licencia.atribucion).toMatch(/CC BY 2\.5 AR/);

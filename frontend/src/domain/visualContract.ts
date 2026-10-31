@@ -182,6 +182,7 @@ export const EVIDENCE_META: Record<
 export const VALIDATION_LABEL: Record<ValidationStatus, string> = {
   pending: 'Pendiente de validación',
   in_review: 'En revisión',
+  not_applicable: 'No aplicable: sin datos incorporados',
   validated: 'Validado',
 };
 

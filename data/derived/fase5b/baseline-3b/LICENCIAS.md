@@ -1,6 +1,6 @@
 # Licencias de data/
 
-14/10/2026. **No es asesoramiento jurídico.** Se apoya en `research/licencias-complementarias/conicet.md` (Fase 2B) y en una revisión directa de la ficha y de los archivos en esta fase.
+14/10/2026; actualización documental E20: 31/10/2026. Se apoya en `research/licencias-complementarias/conicet.md` (Fase 2B), la evidencia oficial archivada y la decisión expresa del Autor del atlas. Describe el procesamiento servido **3B + corrección focal E11-F**, no el candidato 5B.1 completo.
 
 ## 1. Fuente publicada
 | Campo | Valor |
@@ -12,7 +12,9 @@
 | Paquete | `Base_deptos_1869-2022.zip`, 155.302.403 bytes, SHA-256 `5622a1a093664b571094566f4f6cfe0491835c9b98a426a46dbd5d24f00f1594` (verificado en cada descarga por `01_fetch_source.py`) |
 
 ## 2. Qué se usa
-Solo los **archivos propios del autor** de los diez cortes: `Departamentos_1869`, `_1895`, `_1914`, `_1947_2026v2`, `_1960_2026v2`, `_1970`, `_1980`, `_1991`, `_2001`, `_2010`; y las dos notas de versión (texto). Hashes en `original/MANIFEST.json`.
+Solo los **archivos departamentales publicados por el productor** de los diez cortes: `Departamentos_1869`, `_1895`, `_1914`, `_1947_2026v2`, `_1960_2026v2`, `_1970`, `_1980`, `_1991`, `_2001`, `_2010`; y las dos notas de versión (texto, conservadas en investigación). Hashes de originales en `data/original/MANIFEST.json`, y de los derivados servidos en el `integrity.json` de este baseline y en `frontend/public/data/census/SYNC.json`. No se usa el conjunto de radios censales del Handle 11336/149711. La referencia provincial aproximada deriva del corte 2010; no es cartografía oficial IGN actualizada a 2026.
+
+La versión **2026 v2** está respaldada por la respuesta oficial archivada en `research/auditoria-censal/evidencia/conicet-ficha-actual.html` y sus registros de consulta. Los metadatos web históricos pueden mostrar otra versión; no se les atribuye una confirmación que no contienen.
 
 ## 3. Qué NO se usa (no se extrae, no se procesa, no se distribuye)
 | Archivo del paquete | Motivo |
@@ -36,15 +38,16 @@ Tampoco se usó ninguna capa ANIDA/IGN restringida (CC BY-NC-ND 4.0).
 | Trasladar la advertencia del autor | Texto original (notas v1): «No es una cartografía oficial de departamentos, provincias y de su toponimia, ni contemporánea y mucho menos histórica. La utilización de esta cartografía para cualquier otro fin, o las respectivas interpretaciones a las que pudiera dar lugar, son de exclusiva responsabilidad del usuario.» |
 
 **Texto de atribución (versión del visor):**
-> Divisiones censales: Rodríguez, G. M. (2022; v. 2026v2). *Base cartográfica de departamentos para los censos nacionales de la República Argentina.* CEUR-CONICET. http://hdl.handle.net/11336/149867. CC BY 2.5 AR. Geometrías simplificadas y recortadas para la web; se indican los cambios en la documentación del proyecto. Reconstrucción retrospectiva del autor: no es cartografía oficial ni de época.
+> Gonzalo Martín Rodríguez (2022; versión 2026 v2, según respuesta oficial archivada). *Base cartográfica de departamentos para los censos nacionales de la República Argentina desde 1869 a 2022*. CONICET / CEUR; colaboración de Pablo Ernesto De Grande. http://hdl.handle.net/11336/149867. CC BY 2.5 Argentina. Se utilizan los diez cortes departamentales 1869–2010. Adaptaciones del atlas: procesamiento 3B, simplificación, reparaciones, redondeo, identificadores derivados, corrección focal E11-F y agrupaciones administrativas; sin geometría nueva. Reconstrucción retrospectiva no oficial: no acredita control efectivo ni implica aval del productor.
 
-## 5. Licencia de los derivados (propuesta, a decidir por quien edita)
-CC BY 2.5 AR no impone compartir igual, así que los derivados pueden publicarse bajo otra licencia siempre que se mantenga la atribución. **Propuesta:** publicar `data/layers/` y los JSON derivados bajo **CC BY 2.5 AR** (misma licencia), para no generar dudas ni obligar a la persona usuaria a distinguir. Los scripts son del proyecto: licencia por definir. Los textos de las advertencias son del proyecto.
-Si se presentan al concurso, la cesión del punto 13 de las bases es compatible con esta licencia: ceder derechos de «uso y reproducción» de la **visualización propia** no puede retirar la licencia que el autor de los datos ya otorgó al público.
+## 5. Decisión editorial sobre el permiso del productor
+El **Autor del atlas**, el **31/10/2026**, acepta expresamente utilizar CC BY 2.5 Argentina para los datos identificados del Handle 11336/149867, con atribución, enlace a la licencia e indicación de modificaciones. La decisión queda registrada en `frontend/content/jurisdicciones.base.json`, con la identificación por rol autorizada expresamente. Los generadores trasladan esa declaración a los derivados y a la ficha de fuente, sin cambiar geometrías.
+
+**Reserva expresa:** no se afirma que todos los derechos de terceros estén verificados. Las notas del productor mencionan insumos anteriores sin acreditar individualmente toda su cadena de derechos. La licencia del conjunto no se extiende automáticamente a esos materiales externos ni a obras meramente citadas. `license.status: verified` identifica el permiso publicado aceptado por el editor, no una autorización por SHP, aprobación histórica, aprobación por hash ni permiso para publicar todo el atlas. Los scripts y textos propios conservan sus condiciones separadas; no se declara aquí la conformidad con todas las condiciones del concurso.
 
 ## 6. Pendientes
 1. **INDEC 2022** (`Departamentos_2022_INDEC`): no se incorporó. Ya se sabía (Fase 1) que el sitio del INDEC declara CC BY-SA 4.0 para su material, lo que impondría compartir igual lo derivado. Esta fase **no confirmó** las condiciones específicas de la cartografía censal 2022 (una búsqueda no encontró la página oficial de descarga); además el archivo cita como fuente (`fdc`) direcciones provinciales de estadística, que podrían tener condiciones propias. Habría que verificarlas directamente en el INDEC antes de usarla.
 2. **IPUMS**: si se quisieran las muestras de 1970 y 1980, verificar las condiciones de IPUMS.
-3. Mapas históricos y fuentes usadas por el autor (INDEC, IGN, mapas disponibles en línea, «World Street Map», Google Earth): el autor no detalla sus condiciones. La reconstrucción es una obra derivada propia, pero esto es un **riesgo residual bajo** a mencionar.
+3. Mapas históricos y fuentes usadas por el productor (INDEC, IGN, mapas disponibles en línea, «World Street Map», Google Earth): no está individualmente acreditada toda su cadena de derechos. Se conserva esta reserva; no se califica el riesgo como «bajo» ni se presume una infracción.
 4. Los metadatos `.shp.xml` del autor registran rutas locales de su equipo; se conservan solo en `original/` (no se publican).
-5. Confirmar con quien edita que la propuesta de licencia de derivados (§5) es la deseada.
+5. La aceptación del permiso del productor (§5) ya fue expresamente confirmada. Las aprobaciones editoriales y los controles efectivos de publicación siguen siendo decisiones separadas y pendientes.

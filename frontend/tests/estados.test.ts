@@ -51,7 +51,7 @@ describe('catálogo real', () => {
       expect(s.control === undefined).toBe(false);
       expect(s.derechos.publicable).toBe(false);
       expect(s.derechos.bloqueos).toContain('aprobacion-humana-pendiente');
-      if (s.geometriaDisponible) expect(s.derechos.bloqueos).toContain('licencia-insumo-censal-pendiente');
+      expect(s.derechos.bloqueos).not.toContain('licencia-insumo-censal-pendiente'); // E20: permiso del productor aceptado expresamente
     }
   });
   it('las geometrías enlazadas son observaciones retrospectivas con referencia condicionada: nunca fronteras acreditadas', () => {
@@ -71,7 +71,9 @@ describe('catálogo real', () => {
     for (const p of Object.values<any>(DOC.portadores)) {
       expect(p.fronterasHistoricasAcreditadas).toBe(false);
       expect(p.controlEfectivo).toBe(false);
-      expect(p.license.status).toBe('pending');
+      expect(p.license).toEqual(JUR.geometria.fuente.license);
+      expect(p.derechos.publicable).toBe(false);
+      expect(p.derechos.bloqueos).toContain('aprobacion-humana-pendiente');
     }
     expect(DOC.portadores['atribucion-1914']).toBeUndefined();
   });
@@ -353,19 +355,23 @@ describe('compatibilidad con B1/B2 y compuerta de publicación', () => {
   it('no modifica la tabla de atribuciones ni sus salidas: las verificaciones de B1 siguen coincidiendo', () => {
     for (const [corte] of enabled) expect(JSON.parse(read(`public/data/geo/jurisdicciones/${corte}.json`)).corte).toBe(Number(corte));
     expect(DOC.portadores['atribucion-1947'].archivo).toBe('geo/jurisdicciones/1947.json');
-    expect(JUR.geometria.fuente.license.status).toBe('pending');
+    expect(JUR.geometria.fuente.license.status).toBe('verified');
   });
   it('las normas son las de la tabla de atribuciones (fuente única, sin segundo catálogo)', () => {
     for (const [k, n] of Object.entries<any>(DOC.normas)) expect(n.titulo, k).toBe(JUR.normas[k].titulo);
     expect(Object.keys(CAT)).not.toContain('normas');
   });
-  it('registra el componente nuevo, no obligatorio; queda BLOQUEADO (licencia pendiente y marcas de contenido de revisión) y no se aprueba ni con un registro sintético', () => {
-    const inv = buildInventory(loadReview(paths.data));
+  it('una licencia pendiente sigue bloqueando el componente de estados incluso con una aprobación sintética', () => {
+    const review = loadReview(paths.data);
+    const doc = review.json('estados/estados.json');
+    for (const p of Object.values<any>(doc.portadores)) p.license.status = 'pending';
+    review.bytes.set('estados/estados.json', Buffer.from(JSON.stringify(doc)));
+    const inv = buildInventory(review);
     const u = inv.byId.get('component:estados')!;
     expect(u.required).toBe(false);
     expect(u.componentFiles).toEqual(['estados/estados.json', 'estados/tiempos.json']);
     expect(u.problems.some((p: string) => /licencia pendiente/.test(p))).toBe(true);
-    // E7-P3: lo que viaja es la PROYECCIÓN pública (sin la marca interna `publicable:false`); el único bloqueo de derechos que queda es la licencia pendiente, que la proyección no esconde.
+    // El negativo modifica solo la proyección en memoria. La licencia pendiente no se oculta.
     expect(u.problems.some((p: string) => /"publicable"/.test(p))).toBe(false);
     expect(u.problems.filter((p: string) => !/licencia pendiente|"pending"/.test(p))).toEqual([]);
     const ledger = { declaracionPublica: 'PRUEBA SINTÉTICA.', aprobaciones: [{ unidad: 'component:estados', sha256: u.sha256, aprobadoPor: 'Persona ficticia', fecha: '2026-10-25', alcance: Object.fromEntries(REQUIRED_SCOPES[u.kind]!.map((s: string) => [s, true])), reconoce: [...u.acks] }] };
@@ -439,4 +445,3 @@ describe('H1-FIX · planos de la condición y cierre del alcance', () => {
     expect(CAT.cambios).toHaveLength(19);
   });
 });
-

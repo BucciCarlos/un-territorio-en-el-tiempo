@@ -166,13 +166,17 @@
       "source": "layers.json",
       "sha256": "2e33c93b4d1241681d1b4b519afc405e91fbc502378826921b2e7bec00f0533c",
       "base": "content/layers.base.json",
-      "baseSha256": "c16698f63cb0cd88a5d608cb86009185ad78fc36b276e288327166a29dad725e"
+      "baseSha256": "f3c77ce74c50b305e2cd4209717bedfd4d3aede09acf0c5604885a7626741329"
     },
     "sources.json": {
       "source": "sources.json",
       "sha256": "6ef54dc4a4a6ac154bef8239a534aadb978d5b7be89679b174e11cc5360635ef",
       "base": "content/sources.base.json",
-      "baseSha256": "129ff79b875b9ae02c7f3260a32f6f1aa7f8ca4b229d8c5d73761e7d173f4955"
+      "baseSha256": "129ff79b875b9ae02c7f3260a32f6f1aa7f8ca4b229d8c5d73761e7d173f4955",
+      "licenseDecision": {
+        "source": "content/jurisdicciones.base.json",
+        "sha256": "6d91f506647d6e2cb88fcd9211b46beecb18b153aebf1e01f9d56a324218d09e"
+      }
     }
   },
   "documentaryEvidence": {
@@ -182,12 +186,13 @@
   "transformations": [
     "layers.json: category «administrative_jurisdiction» → «census_division_reconstruction» en las 10 capas censales (el resto de los campos, sin cambios)",
     "periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [census_division_reconstruction, …categorías de 3A]",
-    "sources.json: la fuente conicet-deptos-censales (verbatim del paquete) pasa de candidata a incorporada; se retira de candidateSourceIds",
+    "sources.json: se conserva la ficha conicet-deptos-censales del paquete; su licencia y atribución trasladan la decisión editorial expresa sobre el permiso del productor, con reserva de derechos de insumos previos",
     "periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad",
     "periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva",
     "layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras",
     "Los GeoJSON no se reescriben: copia byte a byte verificada con sha256",
-    "validation / dataStatus se conservan como en el origen: in_review / pending_validation (no se eleva ninguno)"
+    "Las diez capas censales conservan validation / dataStatus del origen: in_review / pending_validation (no se elevan a validadas)",
+    "Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada ni se modifica la validación pendiente de los períodos"
   ],
   "excluded": [
     "data/original/**",

@@ -73,6 +73,7 @@ export function syntheticData(): AtlasData {
           title: 'CAPA SINTÉTICA DE PRUEBA',
           derivation: 'retrospective_reconstruction',
           dataStatus: 'pending_validation',
+          validation: { status: 'pending' }, // al incorporar datos deja de ser una ranura «no aplicable»
           geometry: { href: 'geo/test-layer.geojson', kind: 'polygon', dataDate: '2026-01-01' },
           sourceIds: ['test-source'],
           license: { name: 'CC0 (sintética)', status: 'verified' },

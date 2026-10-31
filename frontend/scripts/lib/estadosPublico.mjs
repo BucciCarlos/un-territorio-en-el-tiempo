@@ -5,7 +5,7 @@
  * normas de los hechos con retención editorial y los identificadores de investigación. La compilación pública NO los copia: copia esta proyección, calculada de
  * forma pura y determinista a partir de ellos (los mismos bytes dan siempre los mismos bytes) y verificada con una guarda que falla si queda cualquier rastro
  * de lo retenido. Lo que NO hace la proyección: no inventa datos, no reescribe fechas ni certezas, no levanta ninguna retención y no esconde un bloqueo de
- * derechos: la licencia pendiente de los portadores se conserva tal cual (`license.status`), de modo que el componente sigue sin poder aprobarse hasta que el
+ * derechos: la licencia de los portadores se conserva tal cual (`license.status`), de modo que una licencia pendiente sigue bloqueando el componente hasta que el
  * autor la resuelva en la fuente. La aprobación recae sobre el hash de los bytes proyectados.
  */
 export const PROYECCION_VERSION = 1;

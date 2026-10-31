@@ -4,7 +4,7 @@
  *
  * Entrada: content/estados.base.json (estados, cambios, entidades, conflictos) y content/jurisdicciones.base.json (normas, limitaciones,
  * observaciones por corte: fuente única de las normas). SOLO LECTURA de ambos y de los acontecimientos narrativos.
- * Los datos quedan BLOQUEADOS para publicación: no hay decisión humana ni licencia de la cadena censal (ver component:estados).
+ * Los datos conservan el bloqueo de aprobación humana; la licencia del insumo refleja la decisión editorial registrada en la tabla.
  * Determinista. `--check` valida el catálogo y verifica que lo publicado coincide con lo que se generaría; no escribe.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';

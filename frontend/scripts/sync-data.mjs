@@ -20,6 +20,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { indexCensusSummaries } from './lib/censusSummaries.mjs';
 import { OTHER_TERMS, hasRestricted } from './lib/restricted-terms.mjs';
+import { isEmptyLayerSlot } from './lib/empty-layer-slot.mjs';
+import { validateTable } from './lib/jurisdicciones.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = resolve(process.env.ATLAS_DATA_DIR ?? join(ROOT, '..', 'data'));
@@ -124,6 +126,13 @@ const rb = (f) => JSON.parse(readFileSync(join(ROOT, 'content', f), 'utf8'));
 const basePeriods = rb('periods.base.json');
 const baseLayers = rb('layers.base.json');
 const baseSources = rb('sources.base.json');
+const cartographicTable = rb('jurisdicciones.base.json');
+const cartographicSource = cartographicTable.geometria.fuente;
+const metadataErrors = validateTable(cartographicTable).errors;
+for (const l of baseLayers) if (l.validation?.status === 'not_applicable' && !isEmptyLayerSlot(l)) {
+  metadataErrors.push(`${l.id}: not_applicable exige geometry null, derivation none y dataStatus no_data`);
+}
+if (metadataErrors.length) throw new Error('Metadatos editoriales inválidos: ' + metadataErrors.join('; '));
 const manifest = rb('manifest.base.json');
 const summaries = rb('censos-resumenes.base.json');
 const documentaryEvidence = readFileSync(join(ROOT, 'content', 'censos-expediente-e7p2b.json'));
@@ -171,7 +180,11 @@ const layers = [
   ...censusLayers,
   ...baseLayers.map((l) => ({ ...l, periodIds: finalPeriods.filter((p) => p.layerIds.includes(l.id)).map((p) => p.id) })),
 ];
-const sources = [...baseSources, ...srcSources];
+// La decisión de licencia corresponde al autor, no a la sincronización. Se traslada
+// desde la misma fuente editorial usada por los derivados, conservando la ficha original.
+const sources = [...baseSources, ...srcSources.map((s) => s.id === 'conicet-deptos-censales'
+  ? { ...s, license: cartographicSource.license }
+  : s)];
 
 outputs.set('periods.json', Buffer.from(stable(finalPeriods)));
 outputs.set('layers.json', Buffer.from(stable(layers)));
@@ -193,18 +206,19 @@ const sync = {
   mergedFrom: {
     'periods.json': { source: 'periods.json', sha256: sha256(files.get('periods.json')), base: 'content/periods.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'periods.base.json'))), summaries: { path: 'content/censos-resumenes.base.json', sha256: sha256(readFileSync(join(ROOT, 'content', 'censos-resumenes.base.json'))) } },
     'layers.json': { source: 'layers.json', sha256: sha256(files.get('layers.json')), base: 'content/layers.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'layers.base.json'))) },
-    'sources.json': { source: 'sources.json', sha256: sha256(files.get('sources.json')), base: 'content/sources.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'sources.base.json'))) },
+    'sources.json': { source: 'sources.json', sha256: sha256(files.get('sources.json')), base: 'content/sources.base.json', baseSha256: sha256(readFileSync(join(ROOT, 'content', 'sources.base.json'))), licenseDecision: { source: 'content/jurisdicciones.base.json', sha256: sha256(readFileSync(join(ROOT, 'content/jurisdicciones.base.json'))) } },
   },
   documentaryEvidence: { path: 'content/censos-expediente-e7p2b.json', sha256: sha256(documentaryEvidence) },
   transformations: [
     `layers.json: category «administrative_jurisdiction» → «${CENSUS_CATEGORY}» en las 10 capas censales (el resto de los campos, sin cambios)`,
     `periods.json: se fusionan por id; layerIds = capa censal + ranuras 3A; categories = [${CENSUS_CATEGORY}, …categorías de 3A]`,
-    'sources.json: la fuente conicet-deptos-censales (verbatim del paquete) pasa de candidata a incorporada; se retira de candidateSourceIds',
+    'sources.json: se conserva la ficha conicet-deptos-censales del paquete; su licencia y atribución trasladan la decisión editorial expresa sobre el permiso del productor, con reserva de derechos de insumos previos',
     'periods.json: resúmenes específicos vinculados por hash a los diez GeoJSON examinados; textos drafted con derechos propios pendientes, sin elevar validación; los cortes conservan las fuentes del paquete, sin añadir informes internos de disponibilidad',
     'periods.json: cinco resúmenes auxiliares específicos, con fuentes públicas cotejadas; se conservan fechas, incertidumbres y revisiones pendientes. Sus fuentes sustituyen dos informes internos de disponibilidad en la bibliografía, preservados en el expediente interno; no se incorpora ninguna imagen ni geometría nueva',
     'layers.json: se identifica que los derechos pendientes de cinco ranuras vacías corresponden a sus textos del proyecto, sin atribuirlos a una cartografía de terceros inexistente en esas ranuras',
     'Los GeoJSON no se reescriben: copia byte a byte verificada con sha256',
-    'validation / dataStatus se conservan como en el origen: in_review / pending_validation (no se eleva ninguno)',
+    'Las diez capas censales conservan validation / dataStatus del origen: in_review / pending_validation (no se elevan a validadas)',
+    'Las seis ranuras auxiliares sin geometría ni derivación y con dataStatus no_data usan validation not_applicable: no se declara cartografía validada ni se modifica la validación pendiente de los períodos',
   ],
   // E7-P2/C05: descripción pública de la misma exclusión; la ruta interna
   // research/cartografia-abierta/** se conserva aquí y en el expediente técnico.

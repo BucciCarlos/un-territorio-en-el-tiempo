@@ -79,13 +79,13 @@ const COMPONENTS = {
     title: 'Paquete de cortes censales 1869–2010 (periodos, capas, fuentes, metadatos y 10 GeoJSON)',
     required: true,
     match: (rel) => ['periods.json', 'layers.json', 'events.json', 'regions.json', 'sources.json'].includes(rel) || rel.startsWith('census/') || rel.startsWith('geo/censos/') || rel === 'geo/README.md',
-    rights: 'Gonzalo M. Rodríguez (CEUR-CONICET), CC BY 2.5 AR; geometrías simplificadas, fundidas y derivadas para la web (cambios declarados).',
+    rights: 'Gonzalo Martín Rodríguez (CONICET / CEUR; colaboración de Pablo Ernesto De Grande), conjunto 11336/149867, CC BY 2.5 AR del productor aceptada por el Autor del atlas con reserva sobre derechos de insumos previos. Diez cortes departamentales 1869–2010; procesamiento 3B + corrección focal E11-F, con cambios declarados. No es cartografía oficial ni acredita control efectivo.',
   },
   'component:limites-actuales': {
     title: 'Límites provinciales actuales de referencia (derivados de la base censal 2010)',
     required: false,
     match: (rel) => rel === 'geo/referencia/limites-provinciales-actuales.json',
-    rights: 'Derivado de la base censal 2010 (CC BY 2.5 AR); no son fronteras de época.',
+    rights: 'Derivado de la base departamental 2010 de Rodríguez (CONICET / CEUR), conjunto 11336/149867, CC BY 2.5 AR del productor aceptada con reserva sobre insumos previos. Referencia provincial aproximada; no es IGN actualizado a 2026 ni frontera de época.',
   },
   // R2-B1: atribución administrativa por corte (grupos de unidades censales + arcos compartidos). Registro de dos componentes nuevos:
   // se aprueban enteros, por hash, con las mismas verificaciones de JSON, licencias y marcadores que el resto. No relaja ninguna.
@@ -93,7 +93,7 @@ const COMPONENTS = {
     title: 'Atribución administrativa por corte censal 1869–1991 (unidades censales agrupadas por jurisdicción, con norma, certeza y limitaciones; sin fronteras de época)',
     required: false,
     match: (rel) => rel.startsWith('geo/jurisdicciones/'),
-    rights: 'Derivado de las unidades censales de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada; cadena de derechos de los insumos y correspondencia con los archivos 3B pendientes de decisión del autor. Unidades agrupadas por unión, sin vértices nuevos (cambios declarados). Atribución administrativa sobre geometría censal retrospectiva, dentro del contorno actual: no es frontera política de la época ni control efectivo.',
+    rights: 'Derivado de las unidades departamentales de Rodríguez (CONICET / CEUR), conjunto 11336/149867, CC BY 2.5 AR del productor aceptada por el Autor del atlas con reserva sobre derechos de insumos previos. Procesamiento 3B + corrección focal E11-F; agrupación por unión, sin vértices nuevos (cambios declarados). Atribución administrativa sobre geometría censal retrospectiva, dentro del contorno actual: no es frontera política de la época ni control efectivo.',
   },
   'component:matriz-estatus': {
     title: 'Matriz de estatus administrativo por corte censal (sin geometría; norma, certeza y limitaciones por celda)',
@@ -102,12 +102,12 @@ const COMPONENTS = {
     rights: 'Elaboración del proyecto a partir de normas citadas con su URL oficial; no contiene geometría. El estatus es el atribuido al corte censal, no el del período entre censos ni el control efectivo.',
   },
   // R2-C/E1: catálogo de estados históricos (datos, sin geometría propia; referencia geometrías censales retrospectivas como observación o referencia
-  // condicionada). Queda bloqueado por la licencia pendiente del insumo censal que declara en `portadores` y por la falta de aprobaciones. No relaja nada.
+  // condicionada). Conserva la licencia declarada en `portadores` y requiere aprobaciones editoriales independientes. No relaja nada.
   'component:estados': {
     title: 'Catálogo de estados históricos 1862–1994 (entidades, cambios fechados con su norma, estados con certeza de existencia, condición y límites, conflictos de fechas y referencias condicionadas a geometrías censales retrospectivas)',
     required: false,
     match: (rel) => rel.startsWith('estados/'),
-    rights: 'Elaboración del proyecto a partir de normas citadas con su URL oficial. Referencia geometrías censales retrospectivas de Rodríguez (CEUR-CONICET), CC BY 2.5 AR declarada, con la cadena de derechos de los insumos pendiente de decisión del autor. Las geometrías no son fronteras de la época ni indican control efectivo.',
+    rights: 'Elaboración del proyecto a partir de normas citadas con su URL oficial. Referencia geometrías departamentales retrospectivas de Rodríguez (CONICET / CEUR), conjunto 11336/149867, CC BY 2.5 AR del productor aceptada por el Autor del atlas con reserva sobre derechos de insumos previos. Las geometrías no son fronteras de la época ni indican control efectivo; la aprobación de publicación sigue siendo independiente.',
   },
   'component:base-geografica': {
     title: 'Base geográfica física de Sudamérica (costa, islas, lagos, ríos y rótulos de regiones físicas actuales; Natural Earth 1:10m)',

@@ -132,6 +132,7 @@ export interface Uncertainty {
 export type ValidationStatus =
   | 'pending' // «Cartografía/dato pendiente de validación»
   | 'in_review' // en revisión por el equipo de investigación
+  | 'not_applicable' // solo ranuras sin geometría, sin derivación y con dataStatus «no_data»
   | 'validated'; // validado: exige fuentes publicables
 
 export interface ValidationState {

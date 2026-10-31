@@ -55,9 +55,10 @@ describe('tabla de equivalencias', () => {
       expect(JSON.stringify(n), id).not.toMatch(/anida/i);
     }
   });
-  it('la licencia del insumo sigue pendiente: el script no la decide', () => {
-    expect(TABLE.geometria.fuente.license.status).toBe('pending');
-    expect(TABLE.geometria.fuente.license.decision).toBeUndefined();
+  it('la licencia del productor fue aceptada por el autor con reserva expresa; el script no la decide', () => {
+    expect(TABLE.geometria.fuente.license.status).toBe('verified');
+    expect(TABLE.geometria.fuente.license.decision).toMatchObject({ por: 'Autor del atlas', fecha: '2026-10-31' });
+    expect(TABLE.geometria.fuente.license.conditions.join(' ')).toMatch(/no se acredita individualmente toda la cadena de derechos/i);
   });
 });
 
@@ -220,7 +221,7 @@ describe('validadores: cada falla histórica o de derechos se detecta', () => {
   it('celda de la Ciudad de Buenos Aires antes de 1880', () => has(mut((t) => { t.cortes['1869'].reglas.find((r: any) => r.fila === 'buenos-aires').fila = 'ciudad-de-buenos-aires'; }), /fila_sin_celdas_antes_de/));
   it('1991 sin la limitación del artículo 1 de la Ley 23.775', () => has(mut((t) => { t.cortes['1991'].reglas.find((r: any) => r.fila === 'tierra-del-fuego').limitaciones = []; }), /requiere_limitacion/));
   it('1914 habilitado sin validar Los Andes', () => has(mut((t) => { t.cortes['1914'].habilitado = true; }), /cortes_habilitados/));
-  it('licencia «verified» sin decisión del autor', () => has(mut((t) => { t.geometria.fuente.license.status = 'verified'; }), /exige decision/));
+  it('licencia «verified» sin decisión del autor', () => has(mut((t) => { delete t.geometria.fuente.license.decision; }), /exige decision/));
   it('frontera histórica acreditada o control efectivo', () => { has(mut((t) => { t.geometria.fronterasHistoricasAcreditadas = true; }), /fronterasHistoricasAcreditadas/); has(mut((t) => { t.geometria.controlEfectivo = true; }), /controlEfectivo/); });
   it('norma leída sin URL oficial', () => has(mut((t) => { t.normas['ley-1029-1880'].url_oficial = 'https://example.org/ley'; }), /sin URL de dominio oficial/));
   it('norma que cita ANIDA', () => has(mut((t) => { t.normas['ley-954-1878'].nota = 'Fascículo ANIDA'; }), /ANIDA/));
@@ -298,14 +299,14 @@ describe('script determinista y archivos publicados', () => {
     expect(readdirSync(resolve(ROOT, 'public/data/geo/jurisdicciones')).sort()).toEqual(ENABLED.map((y) => `${y}.json`));
     expect(readdirSync(resolve(ROOT, 'public/data/jurisdicciones'))).toEqual(['matriz-estatus.json']);
   });
-  it('cada corte publicado ata su insumo por SHA-256 y declara la leyenda de limitación, el crédito y la licencia pendiente', () => {
+  it('cada corte publicado ata su insumo por SHA-256 y declara la leyenda de limitación, el crédito y el permiso aceptado', () => {
     for (const y of ENABLED) {
       const doc = readJson(`public/data/geo/jurisdicciones/${y}.json`);
       expect(doc.inputSha256).toMatch(/^[0-9a-f]{64}$/);
       expect(doc.warning).toBe(TABLE.leyenda);
       expect(doc.attribution).toMatch(/Rodríguez/);
       expect(doc.attribution).toMatch(/sin geometría nueva/);
-      expect(doc.license.status).toBe('pending');
+      expect(doc.license).toEqual(TABLE.geometria.fuente.license);
       expect(doc.geometria.fronterasHistoricasAcreditadas).toBe(false);
       expect(doc.geometria.controlEfectivo).toBe(false);
       // cada grupo trae su norma, certeza y limitaciones
@@ -357,11 +358,16 @@ describe('compuerta de publicación', () => {
     expect(m.componentFiles).toEqual(['jurisdicciones/matriz-estatus.json']);
     expect(inv.units.filter((u) => u.kind !== 'epilogue' && u.kind !== 'symbolcard' && u.id !== 'component:territorios-historicos' /* E19: unidad nueva enumerada aparte */)).toHaveLength(298);
   });
-  it('el componente con geometría sigue BLOQUEADO por la licencia pendiente: la compuerta no se relaja', () => {
-    const j = inv.byId.get('component:jurisdicciones')!;
+  it('una licencia pendiente sigue BLOQUEANDO el componente con geometría: la compuerta no se relaja', () => {
+    const r = loadReview(DATA);
+    const doc = r.json('geo/jurisdicciones/1991.json');
+    doc.license.status = 'pending'; // negativo aislado: no cambia la decisión real del autor
+    r.bytes.set('geo/jurisdicciones/1991.json', Buffer.from(JSON.stringify(doc)));
+    const blocked = buildInventory(r);
+    const j = blocked.byId.get('component:jurisdicciones')!;
     expect(j.problems.some((p: string) => /licencia pendiente/.test(p))).toBe(true);
     expect(j.problems.every((p: string) => /"pending"|licencia pendiente/.test(p))).toBe(true);
-    const ev = evaluate(inv, ledgerFor(inv, ['component:jurisdicciones']));
+    const ev = evaluate(blocked, ledgerFor(blocked, ['component:jurisdicciones']));
     expect(ev.approved.has('component:jurisdicciones')).toBe(false);
     expect(ev.rejected.map((r: any) => r.id)).toContain('component:jurisdicciones');
   });

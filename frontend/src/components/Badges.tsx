@@ -17,7 +17,7 @@ export function StatusBadge({ status }: { status: LayerDataStatus }) {
 }
 
 export function ValidationBadge({ status }: { status: ValidationStatus }) {
-  const tone = status === 'validated' ? 'ok' : 'warn';
+  const tone = status === 'validated' ? 'ok' : status === 'not_applicable' ? 'neutral' : 'warn';
   return (
     <span className={`badge badge--${tone}`} data-validation={status}>
       {VALIDATION_LABEL[status]}

@@ -14,6 +14,12 @@ export function validateEditorial(ed: EditorialData, atlas?: Pick<AtlasData, 'la
   const periodIds = new Set(ed.periods.map((p) => p.id));
   const eventIds = new Set(ed.events.map((e) => e.id));
 
+  for (const [kind, records] of [['event', ed.events], ['period', ed.periods], ['thread', ed.threads]] as const) {
+    for (const r of records) if (r.validation.status === 'not_applicable') {
+      err('validation-not-applicable', `${kind}:${r.id}`, '«No aplicable» se reserva a ranuras cartográficas vacías, no a contenidos editoriales.');
+    }
+  }
+
   for (const s of ed.sources) {
     if (s.license.status === 'restricted') err('ed-license', `source:${s.id}`, 'Fuente con licencia restringida en el prototipo.');
     if (s.synthetic) err('ed-synthetic', `source:${s.id}`, 'Fuente sintética en datos publicables.');

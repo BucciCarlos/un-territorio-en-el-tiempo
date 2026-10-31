@@ -16,7 +16,7 @@ La auditoría 4B no encontró concesiones autónomas de licencia en los XML de l
 
 No usar los archivos separados `_IPUMS` no prueba que la reconstrucción principal del autor carezca de antecedentes de esa procedencia. Tampoco la mención de un atlas IGN prueba uso de vectores ANIDA. 5B no incorpora geometrías ANIDA ni intenta obtener una licencia alternativa copiándolas.
 
-La decisión editorial de apoyarse en el permiso publicado por el productor, conservando esta reserva, sigue **pendiente**. Si se exige acreditar toda la cadena de derechos, ese requisito todavía no está cumplido. La corrección geométrica no sanea permisos.
+**Decisión E20, 31/10/2026:** el Autor del atlas acepta apoyarse en el permiso CC BY 2.5 Argentina publicado por el productor para los datos identificados del Handle 11336/149867, conservando expresamente esta reserva. La identificación por rol y la fecha fueron confirmadas expresamente por el autor. No se afirma que todos los derechos de terceros estén verificados. Si se exige acreditar toda la cadena de derechos, ese requisito todavía no está cumplido. La corrección geométrica no sanea permisos. Esta decisión no autoriza a sustituir el procesamiento servido por el candidato 5B.1 ni constituye aprobación editorial de publicación.
 
 Evidencia leída, sin modificar: `research/auditoria-censal/licencias.md`, `evidencia/procedencia.json`, `evidencia/licencias-por-componente.json` y la captura HTTP oficial allí archivada.
 
