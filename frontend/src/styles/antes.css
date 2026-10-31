@@ -23,7 +23,6 @@
   .sx-antes-mark .sx-antes-mark__contexto { font-size: 9px; }
 }
 /* Solo ANTES: deja más superficie a la exploración sin retirar el relato del atlas. */
-.sx[data-antes-catalogo="true"][data-wide="true"] { --col: 260px; }
 .sx[data-antes-catalogo="true"] .sx-hud__display { font-size: 3.3rem; }
 .sx[data-antes-catalogo="true"] .sx-hud__title { font-size: 1.35rem; }
 .sx[data-antes-catalogo="true"] .sx-hud__synth { font-size: .85rem; line-height: 1.5; }
