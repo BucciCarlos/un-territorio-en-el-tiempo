@@ -339,7 +339,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   /* E5-A: mientras se consulta a pedido un documento de referencia, la reconstrucción censal no se superpone (una capa histórica a la vez); el estado resuelto sigue informado en el HUD y el panel. */
   const attribution = docRefId ? null : attributionDoc;
   /* Continuidad 1991–2026: sin atribución histórica, la referencia contemporánea aparece por fecha de consulta posterior a 1994 y en el epílogo; la decisión de la persona prevalece. Es aproximada y contemporánea, no de época. */
-  const showProvinces = referenciaVisible(temporal.currentReferenceEnabled, referenciaPorDefecto({ atribucion: !!attribution, epilogo: !!epilogue, desde: fechaDeConsulta(consulta)?.desde ?? null }));
+  const porDefecto = referenciaPorDefecto({ atribucion: !!attribution, epilogo: !!epilogue, desde: fechaDeConsulta(consulta)?.desde ?? null });
+  const showProvinces = referenciaVisible(temporal.currentReferenceEnabled, porDefecto);
   const attributionUse = attribution && portador && estado?.fecha ? { uso: portador.uso, fecha: estado.fecha.texto } : null;
   // E19 · grupos dibujables del portador elegido (contrato parcial): rellenos y líneas compatibles; null = archivo completo (legado / público sin estados).
   const attributionGroupKey = useMemo(() => {
@@ -645,7 +646,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} data-consulta={consulta.fecha ? `${consulta.fecha.desde}..${consulta.fecha.hasta}` : 'sin-fecha'} data-consulta-origen={consulta.origen.tipo} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-provincias-era={showProvinces && porDefecto ? 'contemporary' : undefined} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} data-consulta={consulta.fecha ? `${consulta.fecha.desde}..${consulta.fecha.hasta}` : 'sin-fecha'} data-consulta-origen={consulta.origen.tipo} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap

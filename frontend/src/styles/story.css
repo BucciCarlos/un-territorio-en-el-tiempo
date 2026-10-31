@@ -1006,6 +1006,12 @@ a.refs__title { text-decoration: underline; text-underline-offset: 2px; }
 /* El contorno actual con el interruptor encendido es solo una referencia: punteado fino y tenue. */
 .sx:not([data-champions="true"]) .sx-ref[data-emphasis="requested"][data-attribution="true"] .sx-ref__land { stroke: rgb(167 193 207 / 0.3); stroke-width: 1; stroke-dasharray: 1 5; }
 .sx-sw--prov-secondary { border-top: 2px dotted rgb(244 196 96 / 0.95); }
+/* Continuidad 1991–2026 (solo estética): sin atribución histórica, la referencia actual toma el lenguaje visual de 1991 (relleno azul acero y líneas claras y firmes).
+   Sigue siendo referencia actual y aproximada: la leyenda y el cajón lo declaran; no cambia la geometría ni la semántica. Solo aplica con data-provincias-era. */
+.sx:not([data-champions="true"])[data-provincias-era="contemporary"] .sx-ref .sx-silueta { fill: rgb(120 178 212 / 0.4); }
+.sx[data-provincias-era="contemporary"] .sx-prov,
+.sx[data-provincias-era="contemporary"] .sx-prov--census { stroke: rgb(214 230 238 / 0.8); stroke-width: 1.1; stroke-opacity: 1; stroke-dasharray: none; }
+.sx[data-provincias-era="contemporary"] .sx-sw--prov { border-top-color: rgb(214 230 238 / 0.8); }
 .sx-attrlabels { pointer-events: none; }
 .sx-attrlabels text { font: 600 10.5px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; fill: rgb(246 238 214 / 0.94); paint-order: stroke; stroke: #0a1a26; stroke-width: 3.6px; stroke-linejoin: round; }
 .sx-attrlabels text:not([data-cat="provincia"]) { font-style: italic; }
