@@ -249,10 +249,12 @@
       "nombre": "La Rioja",
       "naturaleza": "ciudad",
       "prioridad": 2,
+      "lugarCatalogo": "lugar-la-rioja",
       "origen": { "evento": "6R:la-rioja-1591", "tipo": "fundacion" },
-      "ubicaciones": [],
-      "sinPunto": "No hay punto registrado para La Rioja en camara.json ni en el catálogo de localizaciones; no se inventa uno.",
-      "advertencia": "No se dibuja; consta en la leyenda completa."
+      "ubicaciones": [
+        { "rotulo": "La Rioja", "desde": { "anio": 1591, "segun": { "evento": "6R:la-rioja-1591", "campo": "start" } }, "hasta": null, "punto": { "fuente": "catalogo", "lugar": "lugar-la-rioja", "referencia": "ref-la-rioja" } }
+      ],
+      "advertencia": "Centroide oficial actual de La Rioja (Georef); referencia contemporánea del catálogo, no es el solar fundacional de 1591."
     },
     {
       "id": "jujuy",
@@ -605,141 +607,70 @@
     "ajustesAsentamientos": {
       "santiago-del-estero": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "santiago-del-estero",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         },
         "identidad": "santiago-del-estero",
         "continuidadIdentidad": "debatida"
       },
       "mendoza": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "mendoza",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "san-juan": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "san-juan",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "san-miguel-de-tucuman": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "san-miguel-de-tucuman",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "cordoba": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "cordoba",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "santa-fe": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "santa-fe",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "buenos-aires": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "buenos-aires",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "salta": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "salta",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "corrientes": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "corrientes",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "jujuy": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "jujuy",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "la-rioja": {
         "finUltima": {
-          "tipo": "continuidad_documentada",
-          "constatacion": "2026-10-29",
-          "segun": {
-            "propuesta": "1516-1600",
-            "registro": "la-rioja",
-            "campo": "finEstado"
-          },
-          "nota": "Continuidad de la identidad urbana declarada por la propuesta; la constatación es la consulta de la localidad actual (Georef). No acredita el sitio ni una continuidad material."
-        },
-        "agregarUbicacion": {
-          "rotulo": "La Rioja",
-          "punto": "la-rioja",
-          "desdeDeVigencia": true
+          "tipo": "desconocido",
+          "motivo": "continuidad_temporal_no_acreditada_en_inventario"
         }
       },
       "barco-i": {

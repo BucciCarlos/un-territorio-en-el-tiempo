@@ -1211,6 +1211,144 @@
       ]
     },
     {
+      "id": "lugar-la-rioja",
+      "name": "Todos los Santos de la Nueva Rioja",
+      "title": "La Rioja — Referencia contemporánea y emplazamiento fundacional",
+      "interval": {
+        "label": "1591",
+        "startYear": 1591,
+        "endYear": 1591,
+        "precision": "anual"
+      },
+      "sceneIds": [
+        "s04"
+      ],
+      "editorialState": "en_revision_local",
+      "view": {
+        "center": [
+          -66.8558,
+          -29.4129
+        ],
+        "radiusDeg": 0.8,
+        "title": "La Rioja y su entorno",
+        "sub": "referencia contemporánea · sin límites medidos",
+        "note": "Encuadre regional de la actual ciudad de La Rioja. Es una ayuda de navegación: no es un perímetro histórico medido ni indica el solar fundacional de 1591.",
+        "navigationAid": true
+      },
+      "hypotheses": [
+        {
+          "id": "region-valle-yacampis",
+          "name": "Valle de Yacampis",
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "interval": {
+            "label": "1591",
+            "startYear": 1591,
+            "endYear": 1591,
+            "precision": "anual"
+          },
+          "regionDescription": "Valle de Yacampis y piedemonte de la sierra de Velasco, ámbito regional de la fundación de 1591.",
+          "reasoning": "En mayo de 1591, Juan Ramírez de Velasco fundó la ciudad de Todos los Santos de la Nueva Rioja en el valle de Yacampis. El sitio puntual del acto fundacional y el trazado original están pendientes de verificación arqueológica.",
+          "evidence": "Acontecimientos del Tucumán colonial (6R:la-rioja-1591). La fundación se sitúa regionalmente en el valle de Yacampis; el solar exacto no está individualizado.",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual ni límites medidos.",
+          "warning": "Localización aproximada regional: no es un punto de coordenada ni un solar fundacional verificado.",
+          "licencia": "Fuentes citadas, no reproducidas; texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "contraste con la toponimia y centroide contemporáneos"
+            }
+          ],
+          "review": "sin_revisar"
+        },
+        {
+          "id": "solar-fundacional-la-rioja-desconocido",
+          "name": "Solar fundacional de 1591",
+          "kind": "emplazamiento_desconocido",
+          "status": "propuesta",
+          "interval": {
+            "label": "1591",
+            "startYear": 1591,
+            "endYear": 1591,
+            "precision": "anual"
+          },
+          "unknownReason": "La ubicación exacta del solar fundacional de 1591 está pendiente de identificación arqueológica y documental; no se adopta una coordenada sin respaldo.",
+          "reasoning": "Se declara expresamente el desconocimiento del solar puntual de 1591. La referencia urbana actual orienta sobre la ciudad consolidada contemporánea, no sobre el asiento fundacional.",
+          "evidence": "Acontecimientos del Tucumán colonial (6R:la-rioja-1591). Sin emplazamiento puntual verificado.",
+          "precision": "Ninguna: emplazamiento desconocido.",
+          "licencia": "Texto propio del atlas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "contraste de referencia geográfica actual"
+            }
+          ],
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-la-rioja",
+          "name": "La Rioja — referencia actual",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -66.8558279775847,
+            -29.412884219358
+          ],
+          "refersTo": "la ciudad actual de La Rioja",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «La Rioja» en Georef (INDEC, id 46014010), consultado el 2026-10-29.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional de 1591 ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada y contraste oficial"
+            }
+          ]
+        },
+        {
+          "id": "ref-sanagasta",
+          "name": "Villa Sanagasta",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -67.0264,
+            -29.3086
+          ],
+          "refersTo": "el valle próximo al noroeste de La Rioja",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide oficial de la localidad «Villa Sanagasta» en Georef (INDEC, id 46084010), consultado el 2026-10-29.",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "warning": "Localidad actual del valle próximo; referencia de orientación territorial contemporánea, no es un asiento colonial de 1591.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "coordenada y contraste oficial"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Identificar el sitio puntual del acto fundacional y contrastar con documentación colonial del Tucumán."
+      ]
+    },
+    {
       "id": "lugar-ind-tastil",
       "name": "Santa Rosa de Tastil",
       "title": "Santa Rosa de Tastil",

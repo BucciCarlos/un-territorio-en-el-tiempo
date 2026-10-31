@@ -32,7 +32,7 @@ describe('E20: recuperación focalizada de 30 registros territoriales', () => {
     }
     // Hash previo a esta intervención; únicamente se retira la procedencia de los 28 registros adaptados.
     expect(createHash('sha256').update(JSON.stringify(semantic)).digest('hex'))
-      .toBe('44504da0ab91b9892ac0ff39a2fe2f97cecb41866bf867866b018b70e676f1cc');
+      .toBe('e0000b07ace145508eb08df755b37874d390dd8a4d08a8465a2c87dc67f49eef');
   });
 
   it('vincula los 21 símbolos con su acontecimiento y ancla, separando la elección gráfica del respaldo histórico', () => {
@@ -86,12 +86,12 @@ describe('E20: recuperación focalizada de 30 registros territoriales', () => {
     const component = inv.byId.get('component:territorios-historicos')!;
     expect(component.problems).toEqual([]);
     const { proyeccion, dependencias, sinVersionAprobable } = component.content;
-    expect(sinVersionAprobable.registros).toHaveLength(51);
+    expect(sinVersionAprobable.registros).toHaveLength(32);
     expect(proyeccion.acontecimientosVisuales).toHaveLength(21);
     expect(proyeccion.expediciones).toHaveLength(5);
     for (const id of orgs) expect(proyeccion.organizaciones.some((o: any) => o.entidad === id)).toBe(true);
     for (const id of enlaces) expect(proyeccion.conexiones.some((c: any) => c.id === id)).toBe(true);
-    expect(sinVersionAprobable.cantidades).toMatchObject({ asentamientos: 20, organizaciones: 22, conexiones: 9 });
+    expect(sinVersionAprobable.cantidades).toMatchObject({ asentamientos: 9, organizaciones: 22, conexiones: 1 });
     for (const a of proyeccion.acontecimientosVisuales) {
       expect(dependencias[`visual:${a.evento}`].todas).toEqual([`event:${a.evento}`, `point:${a.ancla}`].sort());
     }
@@ -107,5 +107,99 @@ describe('E20: recuperación focalizada de 30 registros territoriales', () => {
     }
     const approvals = JSON.parse(readFileSync(resolve(root, 'content/aprobaciones.json'), 'utf8'));
     expect(approvals.aprobaciones).toEqual([]);
+  });
+});
+
+
+describe('E20 Tanda 2: recuperación de las 11 ciudades y conexiones dependientes', () => {
+  const inv = buildInventory(loadReview(resolve(root, 'public/data')));
+  const component = inv.byId.get('component:territorios-historicos')!;
+  const { proyeccion, dependencias, sinVersionAprobable } = component.content;
+
+  const ONCE_CIUDADES = [
+    'santiago-del-estero', 'mendoza', 'san-juan', 'san-miguel-de-tucuman',
+    'cordoba', 'santa-fe', 'buenos-aires', 'salta', 'corrientes', 'la-rioja', 'jujuy'
+  ];
+
+  const OCHO_CONEXIONES = [
+    'red-tucuman-ibatin', 'red-tucuman-cordoba', 'red-tucuman-salta',
+    'red-tucuman-la-rioja', 'red-tucuman-jujuy', 'traslado-santa-fe',
+    'traslado-san-miguel', 'barco-iii-santiago'
+  ];
+
+  it('las once ciudades están en la versión aprobable y declaran fin desconocido por continuidad no acreditada', () => {
+    for (const id of ONCE_CIUDADES) {
+      const a = proyeccion.asentamientos.find((x: any) => x.id === id);
+      expect(a, `Asentamiento ${id} no encontrado en proyección`).toBeDefined();
+      expect(dependencias[`asentamiento:${id}`].noAprobable).toEqual([]);
+      const lastUbic = a.ubicaciones[a.ubicaciones.length - 1];
+      expect(lastUbic.fin).toMatchObject({
+        tipo: 'desconocido',
+        motivo: expect.stringContaining('continuidad_temporal_no_acreditada')
+      });
+      // El origen histórico sigue vinculado a su acontecimiento
+      expect(a.origen.evento).toBeTruthy();
+    }
+  });
+
+  it('La Rioja adopta el punto contemporáneo del catálogo con advertencia actualizada y red habilitada', () => {
+    const lr = proyeccion.asentamientos.find((x: any) => x.id === 'la-rioja');
+    expect(lr).toBeDefined();
+    expect(lr.sinPunto).toBeUndefined();
+    expect(lr.advertencia).not.toMatch(/no se dibuja/i);
+    expect(lr.advertencia).toContain('Georef');
+    const u = lr.ubicaciones[0];
+    expect(u.punto.procedencia).toEqual({
+      archivo: 'localizaciones/catalogo.json',
+      id: 'lugar-la-rioja/ref-la-rioja'
+    });
+    expect(u.punto.lon).toBeCloseTo(-66.8558, 3);
+    expect(u.punto.lat).toBeCloseTo(-29.4129, 3);
+  });
+
+  it('las 8 conexiones dependientes se recuperan como aprobables y red-tucuman no queda omitida', () => {
+    for (const id of OCHO_CONEXIONES) {
+      const c = proyeccion.conexiones.find((x: any) => x.id === id);
+      expect(c, `Conexión ${id} no recuperada`).toBeDefined();
+      expect(dependencias[`conexion:${id}`].noAprobable).toEqual([]);
+    }
+    expect(sinVersionAprobable.cantidades.redes).toBe(0);
+    expect(proyeccion.redes.some((r: any) => r.id === 'red-tucuman')).toBe(true);
+    // Solo dependencia-cuyo-1776 queda excluida entre las conexiones
+    expect(sinVersionAprobable.registros.filter((r: any) => r.registro.startsWith('conexion:')).map((r: any) => r.registro))
+      .toEqual(['conexion:dependencia-cuyo-1776']);
+  });
+
+  it('los traslados de Santa Fe e Ibatín y la secuencia de Barco preservan sus emplazamientos y relaciones', () => {
+    const sf = proyeccion.asentamientos.find((x: any) => x.id === 'santa-fe');
+    expect(sf.ubicaciones).toHaveLength(2);
+    expect(sf.ubicaciones[0].rotulo).toBe('Santa Fe la Vieja');
+    expect(sf.ubicaciones[0].punto.clase).toBe('emplazamiento_comprobado');
+    expect(sf.ubicaciones[1].rotulo).toBe('Santa Fe');
+
+    const sm = proyeccion.asentamientos.find((x: any) => x.id === 'san-miguel-de-tucuman');
+    expect(sm.ubicaciones).toHaveLength(2);
+    expect(sm.ubicaciones[0].rotulo).toBe('San Miguel (Ibatín)');
+    expect(sm.ubicaciones[1].rotulo).toBe('San Miguel de Tucumán');
+
+    const barco = proyeccion.asentamientos.filter((x: any) => x.id.startsWith('barco-'));
+    expect(barco).toHaveLength(3);
+    for (const b of barco) {
+      expect(b.secuencia).toBe('barco-santiago');
+    }
+  });
+
+  it('quedan exactamente 32 registros pendientes (9 asentamientos, 22 organizaciones, 1 conexión)', () => {
+    expect(sinVersionAprobable.registros).toHaveLength(32);
+    expect(sinVersionAprobable.cantidades).toEqual({
+      asentamientos: 9,
+      organizaciones: 22,
+      organizacionesSinUbicar: 0,
+      conexiones: 1,
+      redes: 0,
+      secuencias: 0,
+      acontecimientosVisuales: 0,
+      expediciones: 0
+    });
   });
 });

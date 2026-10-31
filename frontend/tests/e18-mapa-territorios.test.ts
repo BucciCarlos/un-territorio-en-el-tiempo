@@ -70,7 +70,7 @@ describe('E18 · generador y contrato', () => {
       } else expect(p.procedencia.archivo).toBe('localizaciones/catalogo.json');
     }
     // E19 tanda 2: La Rioja recibe el centroide Georef 46014010 como referencia contemporánea (decisión documentada).
-    expect(doc.asentamientos.find((a) => a.id === 'la-rioja')!.ubicaciones[0]!.punto!.procedencia.id).toBe('georef:46014010');
+    expect(doc.asentamientos.find((a) => a.id === 'la-rioja')!.ubicaciones[0]!.punto!.procedencia.id).toBe('lugar-la-rioja/ref-la-rioja');
   });
 
   it('el generador rechaza años que no coinciden con el dato citado, puntos inexistentes, sedes distintas y entidades sin decisión', () => {
