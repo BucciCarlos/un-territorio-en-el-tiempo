@@ -522,6 +522,15 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         )}
         {tab === 'mapa' && (
           <>
+            {!cover && (
+              <section data-testid="credits-ia">
+                <h3>Uso de inteligencia artificial</h3>
+                <p>Para desarrollar este atlas utilicé herramientas de inteligencia artificial, entre ellas ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google).</p>
+                <p>Estas herramientas me asistieron en la investigación y organización de información, la elaboración de borradores, el desarrollo y revisión de código, la construcción de componentes cartográficos interactivos y las pruebas técnicas.</p>
+                <p>La idea, los objetivos educativos, la selección de contenidos y las decisiones sobre el diseño y la representación histórica fueron definidos y supervisados por mí.</p>
+                <p>La inteligencia artificial no se utiliza como fuente histórica: las afirmaciones y reconstrucciones se sustentan en la documentación citada, y las incertidumbres se identifican cuando corresponde.</p>
+              </section>
+            )}
             <MapNotes data={data} scene={scene} cover={cover} showProvinces={showProvinces} geo={geo} geoBase={geoBase} estado={estado} />
             {!cover && <PlaceNotes data={data} scene={scene} />}
             {evPkg && (
