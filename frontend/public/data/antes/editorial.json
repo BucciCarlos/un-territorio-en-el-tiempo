@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "publicable": false,
+  "publicationApproved": false,
+  "conjuntos": [
+    {
+      "id": "andino-noa",
+      "nombre": "Andes del Noroeste",
+      "color": "#d68456",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual"
+    },
+    {
+      "id": "chaco-yungas",
+      "nombre": "Yungas y Gran Chaco",
+      "color": "#78a87c",
+      "ancla": "paraguay",
+      "coordenadas": [
+        -58,
+        -23.33333
+      ],
+      "referencia": "Paraguay actual — referencia parcial del teatro regional"
+    },
+    {
+      "id": "sierras-llanura-central",
+      "nombre": "Sierras y llanura central",
+      "color": "#cfb062",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual"
+    },
+    {
+      "id": "cuyo",
+      "nombre": "Cuyo",
+      "color": "#c47e78",
+      "ancla": "mendoza",
+      "coordenadas": [
+        -68.8444442314254,
+        -32.8897325533642
+      ],
+      "referencia": "Mendoza — referencia actual"
+    },
+    {
+      "id": "litoral-mesopotamia",
+      "nombre": "Litoral y Mesopotamia",
+      "color": "#58a6a0",
+      "ancla": "corrientes",
+      "coordenadas": [
+        -58.8394728460849,
+        -27.4633450136008
+      ],
+      "referencia": "Corrientes — referencia actual"
+    },
+    {
+      "id": "cordillera-norpatagonica",
+      "nombre": "Cordillera norpatagónica",
+      "color": "#88ad76",
+      "ancla": "mendoza",
+      "coordenadas": [
+        -68.8444442314254,
+        -32.8897325533642
+      ],
+      "referencia": "Mendoza — referencia actual"
+    },
+    {
+      "id": "pampa",
+      "nombre": "Pampa y Norpatagonia",
+      "color": "#bda872",
+      "ancla": "pampas",
+      "coordenadas": [
+        -63,
+        -35
+      ],
+      "referencia": "Pampas — referencia regional, sin límites históricos"
+    },
+    {
+      "id": "patagonia-tdf",
+      "nombre": "Patagonia y Tierra del Fuego",
+      "color": "#6892b8",
+      "ancla": "patagonia",
+      "coordenadas": [
+        -68,
+        -44
+      ],
+      "referencia": "Patagonia — referencia regional parcial, sin control histórico"
+    }
+  ],
+  "regiones": [
+    {
+      "id": "quebrada",
+      "nombre": "Quebrada de Humahuaca",
+      "rotulo": "Quebrada de Humahuaca",
+      "tipo": "contexto",
+      "grupo": "andino-noa",
+      "periodo": "Aproximadamente 700–1535 d. C.",
+      "ubicacion": "Quebrada de Humahuaca y su entorno. El punto orienta desde San Salvador de Jujuy; no señala un asentamiento.",
+      "texto": "El estudio arqueológico examina cambios en los asentamientos y en las relaciones sociales de la quebrada durante este período.",
+      "incertidumbre": "Las evidencias arqueológicas no trazan fronteras de pueblos ni asignan por sí solas una identidad étnica.",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "Axel E. Nielsen (1996), Demografía y cambio social en Quebrada de Humahuaca",
+          "url": "https://sedici.unlp.edu.ar/handle/10915/25024",
+          "derechos": "La edición citada declara CC BY-NC-SA 2.5 Argentina; no se reproduce el artículo."
+        }
+      ]
+    },
+    {
+      "id": "sierras",
+      "nombre": "Sierras Centrales",
+      "rotulo": "Sierras Centrales",
+      "tipo": "contexto",
+      "grupo": "sierras-llanura-central",
+      "periodo": "Tiempos prehispánicos",
+      "ubicacion": "Sierra de Comechingones y su entorno. El punto usa la ciudad de Córdoba como orientación amplia, no como sitio arqueológico.",
+      "texto": "Los trabajos arqueológicos registran ocupaciones prehispánicas en la sierra y analizan la interpretación de sus evidencias.",
+      "incertidumbre": "Un conjunto de hallazgos arqueológicos no identifica automáticamente a una comunidad ni define límites étnicos.",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "Ana Rocchietti y Flavio Ribero, Terrenos arqueológicos en la Sierra de Comechingones",
+          "url": "https://teoriaypracticaah.unr.edu.ar/index.php/tpahl/article/view/219",
+          "derechos": "Solo referencia y síntesis propia; no se reproducen imágenes ni el artículo."
+        }
+      ]
+    },
+    {
+      "id": "beagle",
+      "nombre": "Canal Beagle",
+      "rotulo": "Canal Beagle",
+      "tipo": "contexto",
+      "grupo": "patagonia-tdf",
+      "periodo": "Ocupaciones anteriores al contacto europeo; pueblo yagán documentado desde el contacto",
+      "ubicacion": "Canal Beagle y archipiélago austral. Ushuaia es una referencia actual de orientación, no la ubicación de una comunidad histórica.",
+      "texto": "La arqueología estudia antiguas ocupaciones costeras en el canal Beagle. El pueblo yagán está documentado en la región a partir del contacto europeo y continúa presente.",
+      "incertidumbre": "La evidencia arqueológica anterior al contacto no permite atribuir automáticamente una identidad étnica a cada ocupación; no se ha realizado consulta comunitaria para estas fichas.",
+      "ancla": "ushuaia",
+      "coordenadas": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "referencia": "Ushuaia — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "CONICET, arqueología de las costas del canal Beagle y pueblos originarios",
+          "url": "https://www.conicet.gov.ar/arqueologos-del-conicet-desarrollan-propuestas-de-turismo-cientifico-en-ushuaia-junto-a-national-geographic/",
+          "derechos": "Solo referencia y síntesis propia; no se incorporan fotografías, mapas ni ilustraciones."
+        },
+        {
+          "titulo": "CONICET, investigación sobre la historia de los yaganes",
+          "url": "https://www.conicet.gov.ar/dos-cientificas-del-conicet-reconstruyen-la-historia-de-los-yaganes-a-partir-de-sus-objetos/",
+          "derechos": "Solo referencia; no se incorporan materiales de la página."
+        }
+      ]
+    },
+    {
+      "id": "propuesta-01",
+      "nombre": "Atacamas (Lickanantay) y pueblos de la Puna (Casabindos y Cochinocas)",
+      "rotulo": "Atacamas y pueblos de la Puna",
+      "tipo": "pueblo",
+      "grupo": "andino-noa",
+      "periodo": " arqueología del Período de Desarrollos Regionales e Inca (ca. 1000–1536 d. C.) y documentación temprana del siglo XVI.",
+      "ubicacion": "Altiplano y cuencas endorreicas de la Puna salada y seca, salares y vegas de altura en continuidad con Atacama y Lípez [oeste de Jujuy, oeste de Salta y extremo norte de Catamarca].",
+      "texto": "Sociedades agropastoriles de alta montaña adaptadas a ambientes áridos por encima de los 3.000 metros, con aldeas estables junto a vegas y quebradas altas y una intensa historia de circulación caravanera transandina.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo a medio. La ocupación agropastoril puneña está sólidamente documentada por la arqueología; la incertidumbre reside en los límites lingüísticos exactos entre el kunza atacameño y las hablas de casabindos y cochinocas.",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (Almirón y López Calvo, 2020, págs. 8 y 10); Chiozza y Figueira (1982); Nielsen, A. E. (2007, CONICET); FILAC (Argentina).",
+      "actividades": "Pastoreo especializado de llamas, agricultura en andenes y vegas con riego (quinoa, papas y variedades altoandinas), extracción e intercambio de sal, obsidiana y metales, metalurgia y textilería. Mantenían caravanas de llamas hacia los valles bajos orientales, el desierto de Atacama y la costa del Pacífico; desde fines del siglo XV quedaron integrados a la red vial del Tawantinsuyu.",
+      "variantes": "Atacamas (autodenominación actual trasandina y puneña: Lickanantay; en el mapa de ANIDA pág. 10 figura también la variante colonial Apatama) junto con las parcialidades puneñas de Casabindos y Cochinocas (registradas en ANIDA pág. 8). Agruparlos en una entrada de la Puna evita fragmentar un espacio ecológico continuo de altiplano y salares."
+    },
+    {
+      "id": "propuesta-02",
+      "nombre": "Omaguacas",
+      "rotulo": "Omaguacas",
+      "tipo": "pueblo",
+      "grupo": "andino-noa",
+      "periodo": " ca. 1100–1536 d. C. (arqueología) y crónicas del siglo XVI.",
+      "ubicacion": "Quebrada de Humahuaca (cuenca alta y media del río Grande de Jujuy) y quebradas tributarias que conectan la Puna con los valles templados y las yungas [centro de Jujuy y áreas vecinas del norte salteño].",
+      "texto": "Comunidades agroalfareras organizadas en señoríos o jefaturas quebradeñas que controlaban uno de los corredores naturales más dinámicos entre el altiplano andino, los valles bajos y el borde selvático oriental.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo para su núcleo quebradeño (respaldado por decenas de sitios excavados); medio en sus bordes orientales de transición hacia grupos ocloyas y del pedemonte.",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Nielsen, A. E. (2001, 2007, CONICET); catálogo 7B-2 del proyecto (lugar-ind-pucara-tilcara).",
+      "actividades": "Agricultura intensiva con riego (maíz, papas, porotos, zapallos, quinoa), pastoreo de camélidos, alfarería y metalurgia en bronce. Habitaron poblados conglomerados y estratégicos en altura (pucarás, como Tilcara, ocupado desde ca. 1100 d. C.) combinados con campos agrícolas en los fondos de valle. A fines del siglo XV fueron incorporados al Tawantinsuyu, que instaló centros artesanales, administrativos y mitmaqkuna.",
+      "variantes": "Omaguacas (o humahuacas). Incluye parcialidades quebradeñas estrechamente vinculadas en las fuentes tempranas como tilcaras, purmamarcas, uquías, tumbayas y, hacia los valles meridionales, los jujuyes y ocloyas (el mapa ANIDA pág. 10 rotula Omaguaca y Jujuyes)."
+    },
+    {
+      "id": "propuesta-03",
+      "nombre": "Pueblos Diaguitas (hablantes de kakán)",
+      "rotulo": "Diaguitas",
+      "tipo": "pueblo",
+      "grupo": "andino-noa",
+      "periodo": " ca. 1000–1536 d. C. y fuentes etnohistóricas de los siglos XVI–XVII.",
+      "ubicacion": "Valles y quebradas intermontanas del Noroeste y Sierras Pampeanas occidentales: valle de Lerma y quebrada del Toro, valles Calchaquíes y de Yocavil/Santa María, bolsones de Belén, Hualfín y Abaucán, valle de Catamarca y valles riojanos y sanjuaninos septentrionales [Salta, Tucumán occidental, Catamarca, La Rioja y norte de San Juan].",
+      "texto": "Constituyeron las sociedades agrícolas demográficamente más densas del actual territorio argentino antes de 1516, con poblados permanentes de piedra, sistemas hidráulicos complejos y una marcada autonomía política de cada valle o jefatura.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo en su área nuclear de valles y bolsones; medio en la transición meridional y oriental de capayanes y olongastas hacia los ámbitos huarpe, tonocoté y comechingón.",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "sintesis_acotada_proponible",
+        "nota": "La versión pública propuesta es más acotada que esta ficha editorial; requiere aprobación independiente."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 7–10); DGCyE Prov. de Buenos Aires — Continuemos Estudiando (Los pueblos diaguitas — fichas); Lorandi, A. M. (1988, 2000); Raffino, R. A. (1988, 2007); Educ.ar (71029).",
+      "actividades": "Agricultura en terrazas y andenes con canales de riego y represas (maíz, zapallo, porotos, quinoa), recolección y molienda de algarroba y chañar, crianza de llamas, metalurgia avanzada (cobre y bronce) y alfarería policroma (tradiciones Santa María, Belén, Sanagasta). Se organizaban en jefaturas o curacazgos autónomos que podían aliarse en confederaciones defensivas. Mantuvieron intensas relaciones (de negociación, tributo en trabajo y también tensión local) con el Tawantinsuyu desde ca. 1470, y más tarde protagonizaron más de un siglo de resistencia frente a la colonización española.",
+      "variantes": "Pueblos Diaguitas (denominación histórica generalizada para un mosaico de pueblos emparentados por la lengua kakán). No conformaban un Estado único, sino múltiples parcialidades autónomas que deben listarse en la ficha: Calchaquíes, Quilmes, Tolombones, Pulares, Yokaviles, Andalgalás, Abaucanes, Hualfines, Famatinas, Capayanes y Olongastas (ANIDA pág. 10 destaca Calchaquí, Quilmes, Capayán y Olongasta; DGCyE Continuemos Estudiando detalla su diversidad política)."
+    },
+    {
+      "id": "propuesta-04",
+      "nombre": "Chané y Ava Guaraní",
+      "rotulo": "Chané y Ava Guaraní",
+      "tipo": "pueblo",
+      "grupo": "chaco-yungas",
+      "periodo": " siglos XV–XVI (migraciones precoloniales tardías y registros tempranos del siglo XVI).",
+      "ubicacion": "Selva pedemontana de las Yungas, valles subandinos y borde occidental del Chaco en las cuencas altas del Bermejo y del Pilcomayo [noreste de Salta y oriente de Jujuy, en continuidad directa con el sur de Bolivia].",
+      "texto": "Sociedades hortícolas y aldeanas del corredor subandino surgidas del encuentro precolonial entre poblaciones chané (arawak) de antigua radicación pedemontana y migraciones guaraníes llegadas desde el este antes del arribo europeo.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. La presencia precolonial en el corredor subandino tarijeño-salteño está bien documentada; la cronología exacta de cada oleada migratoria ava-guaraní entre los siglos XV y XVI sigue precisándose.",
+      "ancla": "paraguay",
+      "coordenadas": [
+        -58,
+        -23.33333
+      ],
+      "referencia": "Paraguay actual — referencia parcial del teatro regional",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Combès, I. y Saignes, T. (1991/2005); Educ.ar (71029); FILAC (Argentina).",
+      "actividades": "Agricultura tropical y subtropical muy productiva (maíz como cultivo central, mandioca, batata, porotos, zapallo), pesca, caza, cestería y destacada cerámica y confección de máscaras rituales (particularmente entre los chané). Sus aldeas permanentes articularon intercambios y también disputas fronterizas tanto con el borde oriental del Tawantinsuyu como con pueblos cazadores-recolectores del Chaco.",
+      "variantes": "Chané (pueblo de filiación lingüística arawak) y Ava Guaraní (pueblo de lengua tupí-guaraní). En el mapa y texto de ANIDA (págs. 8 y 10) aparece el término colonial chiriguanos: la propia ANIDA aclara que fue un exónimo quechua despectivo aplicado a grupos de origen guaraní establecidos en el pedemonte andino, donde interactuaron estrechamente con comunidades chané."
+    },
+    {
+      "id": "propuesta-05",
+      "nombre": "Pueblos Mataguayos: Wichí, Chorote y Nivaclé",
+      "rotulo": "Wichí, Chorote y Nivaclé",
+      "tipo": "pueblo",
+      "grupo": "chaco-yungas",
+      "periodo": " reconstrucción etnohistórica temprana (siglos XVI–XVII) y continuidad lingüístico-territorial chaqueña.",
+      "ubicacion": "Cursos medios e interfluvios de los ríos Pilcomayo y Bermejo y monte chaqueño semiárido [este de Salta, oeste y centro de Formosa, noroeste de Chaco, en continuidad con el Chaco boliviano y paraguayo].",
+      "texto": "Pueblos del monte y las riberas chaqueñas con un profundo manejo estacional de los ciclos fluviales y forestales, que mantuvieron su autonomía territorial durante siglos después de 1516.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. Su pertenencia a las cuencas del Pilcomayo y Bermejo es segura, pero su movilidad estacional impide —y desaconseja— trazar límites fijos entre parcialidades vecinas.",
+      "ancla": "paraguay",
+      "coordenadas": [
+        -58,
+        -23.33333
+      ],
+      "referencia": "Paraguay actual — referencia parcial del teatro regional",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Vidal, A. (2015, CONICET); Braunstein, J. (1983, CONICET); Educ.ar (71029); FILAC.",
+      "actividades": "Pesca intensiva estacional con redes y represas en el Pilcomayo y el Bermejo, recolección de frutos del monte (algarroba, chañar, mistol, miel silvestre), caza, horticultura estacional en claros o bañados y tejido con fibra vegetal de chaguar. Organización en bandas locales y redes de parentesco extensas con circuitos anuales entre río y monte interior, e intercambios con grupos subandinos y guaycurúes.",
+      "variantes": "Wichí, Chorote (Yofwaja / Manjuy) y Nivaclé (agrupados lingüísticamente en la familia Mataguaya). Se reemplazan los exónimos coloniales peyorativos «mataco» y «chulupí» (aún impresos en el texto de ANIDA pág. 8, aunque el mapa de pág. 10 ya utiliza Mataguayo-Wichí), explicando la equivalencia documental solo como nota histórica."
+    },
+    {
+      "id": "propuesta-06",
+      "nombre": "Lules y Vilelas",
+      "rotulo": "Lules y Vilelas",
+      "tipo": "pueblo",
+      "grupo": "chaco-yungas",
+      "periodo": " registros etnohistóricos del siglo XVI y XVII.",
+      "ubicacion": "Franja de transición entre el pedemonte oriental tucumano-salteño, el río Salado del Norte y el Chaco occidental [este de Tucumán, sureste de Salta, norte de Santiago del Estero y oeste del Chaco].",
+      "texto": "Grupos de alta movilidad que ocupaban el ecotono entre los montes chaqueños occidentales y las llanuras fluviales del Tucumán y Santiago del Estero en vísperas de la conquista.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio a alto. Las primeras crónicas del siglo XVI confundieron a menudo bajo el rótulo «juríes» a distintos grupos del Chaco occidental y la llanura santiagueña, y sus desplazamientos fueron intensos.",
+      "ancla": "paraguay",
+      "coordenadas": [
+        -58,
+        -23.33333
+      ],
+      "referencia": "Paraguay actual — referencia parcial del teatro regional",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Lorandi, A. M. (1980, 2000); Vitar, B. (1997); FILAC (Pueblo Lule y Pueblo Vilela).",
+      "actividades": "Caza, recolección de algarroba y miel silvestre, pesca y, en determinadas parcialidades vilelas, horticultura complementaria. Mantuvieron relaciones ambivalentes —de intercambio y también de incursiones estacionales documentadas en el siglo XVI— con las aldeas agrícolas tonocotés y con los pueblos del borde andino.",
+      "variantes": "Lules y Vilelas (familia lingüística Lule-Vilela). En crónicas coloniales tempranas del Tucumán aparece con frecuencia el exónimo quechua juríes (del quechua suri, ñandú), que los españoles aplicaron indistintamente a grupos móviles lules y a poblaciones vecinas sedentarias tonocotés."
+    },
+    {
+      "id": "propuesta-07",
+      "nombre": "Pueblos Guaycurúes: Qom, Moqoit, Pilagá y Abipones (y canoeros Payaguás)",
+      "rotulo": "Qom, Moqoit, Pilagá y Abipones",
+      "tipo": "pueblo",
+      "grupo": "chaco-yungas",
+      "periodo": " estado preecuestre reconstruido por fuentes del siglo XVI y etnografía histórica de los siglos XVI–XVII.",
+      "ubicacion": "Chaco central, austral y oriental, desde los esteros y bañados del Pilcomayo inferior y Bermejo hasta los bajos submeridionales y la margen derecha del eje Paraguay–Paraná [Formosa, Chaco, norte de Santa Fe y noreste de Santiago del Estero].",
+      "texto": "Sociedades cazadoras-recolectoras y pescadoras organizadas en bandas extensas de gran movilidad territorial que mantuvieron el Chaco fuera del dominio efectivo colonial y estatal hasta fines del siglo XIX.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. La presencia guaycurú en el Chaco oriental y central está firmemente documentada desde el siglo XVI, aunque la distribución interna exacta de cada parcialidad varió con la posterior adopción del caballo.",
+      "ancla": "paraguay",
+      "coordenadas": [
+        -58,
+        -23.33333
+      ],
+      "referencia": "Paraguay actual — referencia parcial del teatro regional",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8–10); Chiozza y Figueira (1982); Citro, S. (2009, CONICET); Nacuzzi, L. y Lucaioli, C. (2017, CONICET); Educ.ar (71029).",
+      "actividades": "Antes de incorporar el caballo (que transformaría su movilidad desde el siglo XVII), practicaban la caza pedestre (venados, pecaríes, ñandúes), la pesca fluvial, la recolección de algarroba, chañar, palma y miel, y desplazamientos estacionales articulados por jefaturas basadas en prestigio y alianzas parentales. Sobre el río Paraguay, los payaguás desarrollaron una especialización canoera fluvial de larga distancia.",
+      "variantes": "Familia lingüística Guaycurú, integrada por los pueblos Qom (históricamente llamados tobas, autodenominación Qom'lek ya registrada en ANIDA pág. 10), Moqoit (mocovíes), Pilagá y Abipones (junto con los canoeros Payaguás sobre el eje fluvial del río Paraguay)."
+    },
+    {
+      "id": "propuesta-08",
+      "nombre": "Tonocotés",
+      "rotulo": "Tonocotés",
+      "tipo": "pueblo",
+      "grupo": "sierras-llanura-central",
+      "periodo": " arqueología agroalfarera tardía (ca. 1200–1550 d. C.) y crónicas tempranas del Tucumán (siglo XVI).",
+      "ubicacion": "Llanura mesopotámica santiagueña: bañados de inundación anual e interfluvio de los ríos Dulce (Mishqui Mayu) y Salado (Cachi Mayu) [centro de Santiago del Estero].",
+      "texto": "Comunidades aldeanas sedentarias que desarrollaron una original agricultura de bañados aprovechando las crecientes estacionales de los grandes ríos de la llanura santiagueña.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo en el eje de los bañados de los ríos Dulce y Salado; medio en la filiación lingüística exacta de su idioma originario respecto de familias vecinas.",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 7–8 y 10); Lorandi, A. M. (1978, 2015); Taboada, C. (2017, CONICET); Educ.ar (71029).",
+      "actividades": "Cultivo de maíz, zapallo, porotos y quinoa en las tierras húmedas dejadas por las bajantes del Dulce y el Salado, complementado con recolección de algarroba, pesca abundante, caza, textilería e hilado, y alfarería decorada (asociada arqueológicamente con tradiciones tardías de la llanura santiagueña). Sus aldeas contaban con empalizadas o montículos para resguardarse tanto de las inundaciones como de incursiones de grupos móviles vecinos, y mantenían intercambios con los valles del Noroeste.",
+      "variantes": "Tonocotés (autodenominación histórica conservada; en textos del siglo XVI a veces englobados parcialmente dentro de la categoría geográfica juríes)."
+    },
+    {
+      "id": "propuesta-09",
+      "nombre": "Sanavirones",
+      "rotulo": "Sanavirones",
+      "tipo": "pueblo",
+      "grupo": "sierras-llanura-central",
+      "periodo": " siglos XIV–XVI (expansión tardía hacia el noreste cordobés y registros del siglo XVI).",
+      "ubicacion": "Llanuras del sur santiagueño, sierra de Sumampa y Ambargasta, cuenca baja del río Dulce y entorno de la gran laguna de Mar Chiquita (Ansenuza) [sur de Santiago del Estero y noreste de Córdoba].",
+      "texto": "Sociedades agroalfareras establecidas entre el curso inferior del río Dulce, los humedales de Mar Chiquita y las primeras estribaciones serranas del norte cordobés en los siglos previos a la llegada española.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. Su ubicación en torno al bajo río Dulce y Mar Chiquita está bien documentada en el siglo XVI, aunque la diferenciación arqueológica fina de su cerámica frente a tradiciones vecinas sigue siendo tema de estudio.",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 7 y 10); Chiozza y Figueira (1982); Laguens, A. y Bonnin, M. (2009, UNC/CONICET); FILAC.",
+      "actividades": "Agricultura de maíz y cucurbitáceas, recolección de frutos del monte (algarroba y chañar), cría o aprovechamiento de camélidos, caza y pesca lagunar. Vivían en aldeas de viviendas colectivas grandes de ramas y barro, y actuaron como nexo cultural y comercial entre la llanura santiagueña, las sierras de Córdoba y el río Paraná (adonde llegaron noticias suyas en las primeras expediciones del siglo XVI).",
+      "variantes": "Sanavirones (etnónimo histórico documentado desde mediados del siglo XVI; parcialidades como los indamas)."
+    },
+    {
+      "id": "propuesta-10",
+      "nombre": "Comechingones (Henia y Camiare)",
+      "rotulo": "Comechingones",
+      "tipo": "pueblo",
+      "grupo": "sierras-llanura-central",
+      "periodo": " Período Tardío serrano (ca. 1000–1550 d. C.) y documentación colonial del siglo XVI.",
+      "ubicacion": "Valles, pampas de altura y faldeos de las Sierras de Córdoba y de San Luis [centro-oeste de Córdoba y noreste de San Luis].",
+      "texto": "Comunidades aldeanas serranas caracterizadas por sus particulares viviendas semisubterráneas (casas-pozo), su arte rupestre y una economía mixta adaptada a los distintos pisos ecológicos de las sierras.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo para su presencia y modo de vida en las Sierras de Córdoba y San Luis; medio respecto de su vínculo lingüístico con otras familias y sus bordes orientales hacia la llanura.",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 7 y 10); Laguens, A. y Bonnin, M. (2009, Sociedades indígenas de las Sierras Centrales, UNC); Berberián, E. (1999, CONICET); Educ.ar (71029).",
+      "actividades": "Agricultura a secano y con pequeño riego (maíz, porotos, zapallos, quinoa), recolección intensiva y almacenamiento de algarroba, chañar y mistol, caza de guanacos y cérvidos, y alfarería. Se organizaban en aldeas autónomas de base parental integradas por varias casas-pozo colectivas que conservaban el calor en invierno; sitios rupestres como Cerro Colorado registran tanto su cosmovisión prehispánica como los primeros avistamientos de jinetes europeos en el siglo XVI.",
+      "variantes": "Comechingones (denominación colonial generalizada), integrados históricamente por dos grandes conjuntos regionales y dialectales propios: Henia (al norte) y Camiare (al sur), tal como consigna el mapa de ANIDA (pág. 10)."
+    },
+    {
+      "id": "propuesta-11",
+      "nombre": "Huarpes (Allentiac, Milcayac y comunidades de Guanacache)",
+      "rotulo": "Huarpes",
+      "tipo": "pueblo",
+      "grupo": "cuyo",
+      "periodo": " siglos XIV–XVI (arqueología tardía/incaica y gramáticas/registros del siglo XVI–XVII).",
+      "ubicacion": "Oasis piedemontanos de los ríos Jáchal, San Juan, Mendoza y Tunuyán, sistema lagunar de Guanacache/Desaguadero y planicies vecinas hacia San Luis [San Juan, norte y centro de Mendoza y oeste de San Luis].",
+      "texto": "Sociedades sedentarias de oasis y humedales áridos que desarrollaron canales de irrigación, navegación en balsas de totora y cestería impermeable antes de la llegada europea.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo en los valles de Tulúm, Güentota/Mendoza, Uspallata y Guanacache; medio en el límite meridional (río Diamante) con grupos cazadores puelches/pehuenches y en la extensión oriental hacia San Luis.",
+      "ancla": "mendoza",
+      "coordenadas": [
+        -68.8444442314254,
+        -32.8897325533642
+      ],
+      "referencia": "Mendoza — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Michieli, C. T. (1983, UNSJ); Bárcena, J. R. (2001, CONICET); catálogo 7B-2 (lugar-ind-ranchillos); Educ.ar (71029).",
+      "actividades": "Agricultura bajo riego canalizado en los valles piedemontanos (maíz, quinoa, zapallo, porotos), recolección de vainas de algarrobo, caza de guanacos y aves, y pesca con balsas de totora en las lagunas de Guanacache, célebres también por su cestería de trama tan cerrada que permitía transportar agua. Hacia ca. 1470–1480 el norte y centro de Cuyo quedó articulado al extremo suroriental del Tawantinsuyu (camino incaico de Uspallata y tambos como Ranchillos), manteniendo además intercambios transandinos.",
+      "variantes": "Huarpes, diferenciados en las fuentes tempranas por sus variedades lingüísticas y ámbitos geográficos: Allentiac (valles de San Juan), Milcayac (oasis del norte y centro mendocino), Huarpes puntanos (hacia San Luis, consignados en ANIDA pág. 10) y comunidades pescadoras/balsistas de las lagunas de Guanacache (ANIDA pág. 8)."
+    },
+    {
+      "id": "propuesta-12",
+      "nombre": "Guaraníes (del Alto Paraná-Uruguay y Guaraníes de las islas) — con referencia diferenciada a Kaingang",
+      "rotulo": "Guaraníes y referencia Kaingang",
+      "tipo": "pueblo",
+      "grupo": "litoral-mesopotamia",
+      "periodo": " fechados arqueológicos ca. 1200–1536 d. C. y crónicas del viaje de Caboto, Mendoza y Schmidl (siglo XVI).",
+      "ubicacion": "Dos núcleos conectados por la navegación fluvial: (a) selva paranaense y riberas de los ríos Alto Paraná y Alto Uruguay [Misiones y norte/este de Corrientes, en continuidad con Paraguay y sur de Brasil], con comunidades Kaingang en los pinares de Araucaria angustifolia del interior alto misionero; y (b) islas del Delta del Paraná y ribera norte del Río de la Plata [sur de Entre Ríos y noreste bonaerense].",
+      "texto": "Sociedades navegantes y horticultoras de selva y riberas que, a través de los grandes ríos de la cuenca del Plata, habían establecido aldeas desde el Alto Paraná y el Uruguay hasta las islas del Delta siglos antes de 1516.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo para ambos núcleos (Alto Paraná/Uruguay y Delta del Paraná); medio para la extensión exacta de los grupos Kaingang (Jê) en el interior misionero hacia el año 1500.",
+      "ancla": "corrientes",
+      "coordenadas": [
+        -58.8394728460849,
+        -27.4633450136008
+      ],
+      "referencia": "Corrientes — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6, 8–10); Bonomo, M. et al. (2011, 2012, CONICET/UNLP, arqueología guaraní en el Delta); Educ.ar (71029); FILAC.",
+      "actividades": "Horticultura de roza (mandioca, maíz, batata, zapallo, maní, porotos, algodón y aprovechamiento de yerba mate), pesca, caza, navegación en grandes canoas monóxilas y alfarería corrugada y policroma de gran porte. Se agrupaban en aldeas (tekoha) de grandes casas comunales (malocas) dirigidas por jefes políticos y líderes espirituales (karaí). Su presencia en el Delta desde al menos el siglo XIII–XIV d. C. está confirmada por sitios arqueológicos como Arroyo Fredes y explica por qué tantos topónimos tempranos del Río de la Plata (incluido querandí) provienen de intérpretes guaraníes.",
+      "variantes": "Guaraníes (familia lingüística Tupí-Guaraní; parcialidades registradas en ANIDA pág. 10 y fuentes históricas: Mbyá, Cario en el eje fluvial norte, y Guaraníes de las islas o Chandules en el Delta del Paraná). En la misma ficha —y como nota subregional expresa en el interior selvático misionero— se distingue a los Kaingang (familia lingüística Jê, no guaraní, consignados en ANIDA pág. 10 sobre la meseta central misionera)."
+    },
+    {
+      "id": "propuesta-13",
+      "nombre": "Pueblos Chaná-Timbú (Chaná, Mbeguá, Timbú, Coronda, Caracara, Mocoretá)",
+      "rotulo": "Chaná-Timbú",
+      "tipo": "pueblo",
+      "grupo": "litoral-mesopotamia",
+      "periodo": " arqueología fluvial tardía (ca. 1000–1550 d. C.) y crónicas tempranas del Paraná (1527–1545).",
+      "ubicacion": "Llanura aluvial, islas, albardones y barrancas del Paraná medio e inferior y tramo inferior del río Carcarañá [ribera santafesina, oeste y sur de Entre Ríos y sector norte bonaerense del Delta].",
+      "texto": "Pueblos canoeros, pescadores y alfareros especializados en la vida anfibia de las islas y costas inundables del río Paraná, descritos en detalle por los primeros expedicionarios europeos de las décadas de 1520 y 1530.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo respecto de su modo de vida ribereño y localización sobre el eje del Paraná; medio respecto de la adscripción lingüística individual de cada parcialidad histórica (mbeguá, caracara, mocoretá).",
+      "ancla": "corrientes",
+      "coordenadas": [
+        -58.8394728460849,
+        -27.4633450136008
+      ],
+      "referencia": "Corrientes — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, pág. 10); Politis, G. y Bonomo, M. (2012, CONICET, entidad arqueológica Goya-Malabrigo); Ceruti, C. (2000); Viegas Barros, J. P. (2013, CONICET, lengua chaná).",
+      "actividades": "Pesca fluvial abundantísima (sábalos y dorados conservados mediante secado, ahumado y harina de pescado), caza de nutrias/coipos y ciervos de los pantanos, recolección, horticultura complementaria en albardones (maíz y calabazas) y una alfarería muy característica con apéndices zoomorfos modelados (loros y aves ribereñas, tradición arqueológica Goya-Malabrigo). Habitaban poblados semisedentarios sobre elevaciones o túmulos artificiales (cerritos) a salvo de las crecientes y navegaban en grandes canoas.",
+      "variantes": "Conjunto ribereño Chaná-Timbú (hoy vinculado lingüísticamente a la familia Charrúa o Macro-Charrúa, aunque en ANIDA pág. 10 varios de estos grupos ribereños aparecen prudentemente listados como «sin filiación definida»: Chaná, Mbeguá, Timbú, Coronda, Caracara, Quiloazá, Mocoretá y Guayquiraró)."
+    },
+    {
+      "id": "propuesta-14",
+      "nombre": "Charrúas (y parcialidades Minuanes, Guenoas, Bohanes y Yaró)",
+      "rotulo": "Charrúas y parcialidades",
+      "tipo": "pueblo",
+      "grupo": "litoral-mesopotamia",
+      "periodo": " registros del siglo XVI (desde las primeras expediciones al Río de la Plata en 1516–1536) y arqueología regional tardía.",
+      "ubicacion": "Lomadas, cuchillas y praderas entre el río Paraná y la cuenca del río Uruguay, extendiéndose ampliamente por la banda oriental del Uruguay y el Río de la Plata [centro y este de Entre Ríos y sur de Corrientes, en continuidad directa con la actual República Oriental del Uruguay y Río Grande del Sur].",
+      "texto": "Sociedades cazadoras-recolectoras y pescadoras de gran movilidad en las praderas onduladas y riberas de la cuenca del Uruguay y la Mesopotamia entrerriana.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo a medio. La presencia de parcialidades minuanes/charrúas a ambas márgenes del río Uruguay está bien documentada; la distinción precisa entre charrúas, guenoas, minuanes y yaró en el siglo XVI presenta solapamientos en las crónicas.",
+      "ancla": "corrientes",
+      "coordenadas": [
+        -58.8394728460849,
+        -27.4633450136008
+      ],
+      "referencia": "Corrientes — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 8 y 10); Bracco, D. (2004); Ceruti, C. (2003); Educ.ar (71029); FILAC (Pueblo Nación Charrúa).",
+      "actividades": "Caza pedestre de venados de las pampas y ñandúes mediante boleadoras, hondas, arcos y lanzas, pesca en ríos y arroyos, recolección y navegación costera/fluvial en canoas. Se organizaban en bandas familiares móviles con viviendas transportables de esteras de junco, articuladas en alianzas mayores ante conflictos; mantenían vínculos e intercambios con los pueblos ribereños chaná-timbú y con aldeas guaraníes.",
+      "variantes": "Charrúas y pueblos emparentados del interfluvio mesopotámico-oriental: Minuanes (Guenoa-Minuanes), Bohanes y Yaró (todos consignados en el mapa de ANIDA pág. 10 dentro de la familia Charrúas)."
+    },
+    {
+      "id": "propuesta-15",
+      "nombre": "Pehuenches y grupos Mapuches cordilleranos",
+      "rotulo": "Pehuenches y grupos mapuches",
+      "tipo": "pueblo",
+      "grupo": "cordillera-norpatagonica",
+      "periodo": " arqueología tardía cordillerana (siglos XIII–XVI) y crónicas tempranas del siglo XVI.",
+      "ubicacion": "Bosques de pehuén (Araucaria araucana), pasos bajos y valles cordilleranos y lacustres de ambas vertientes de los Andes norpatagónicos [cordillera del sur de Mendoza, Neuquén y franja lacustre occidental de Río Negro, en continuidad con el centro-sur del actual Chile].",
+      "texto": "Hacia fines del siglo XV y comienzos del XVI, los Andes norpatagónicos no eran una barrera sino un espacio habitado y transitado por grupos cordilleranos recolectores del piñón de araucaria y comunidades mapuches de los valles occidentales y lacustres.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. La ocupación precolonial de los bosques de pehuén y la circulación transandina de cerámica y bienes mapuches están arqueológicamente probadas; hacia ca. 1500 los pehuenches históricos mantenían rasgos propios que luego confluyeron lingüística y culturalmente con el mundo mapuche.",
+      "ancla": "mendoza",
+      "coordenadas": [
+        -68.8444442314254,
+        -32.8897325533642
+      ],
+      "referencia": "Mendoza — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6–7 y 10); Nacuzzi, L. (1998, UBA/CONICET); Villar, D. y Jiménez, J. F. (2011); Hajduk, A. y Albornoz, A. M. (CONICET); Educ.ar (71029).",
+      "actividades": "Recolección estacional, molienda y conservación en silos subterráneos del piñón de pehuén, caza de guanacos y huemules, horticultura, textilería y alfarería en los valles occidentales y lacustres, e intenso intercambio transandino (piñones, tejidos, cerámica, obsidiana, cueros y sal) con grupos gününa-küna y tehuelches de las estepas orientales. Nota cronológica clave en la ficha: su presencia amplia en el centro y este de la llanura pampeana se produciría más adelante, entre los siglos XVIII y XIX, a través de redes comerciales, alianzas y migraciones posteriores a la introducción del caballo.",
+      "variantes": "Pehuenches («gente del pehuén», recolectores de los bosques cordilleranos de araucaria) y comunidades Mapuches tempranas de los valles andinos y lacustres (Huilliches, Furiloches / Poyas en crónicas tempranas, rotulados en ANIDA págs. 6–7 y 10 como Mapuche [Araucanos] y pehuenches). La ficha explica que «araucano» fue un exónimo hispánico y que Mapuche (gente de la tierra) es su autodenominación."
+    },
+    {
+      "id": "propuesta-16",
+      "nombre": "Querandíes y Pampas antiguos",
+      "rotulo": "Querandíes y pampas antiguos",
+      "tipo": "pueblo",
+      "grupo": "pampa",
+      "periodo": " arqueología del Holoceno tardío pampeano y registros directos de 1527–1580.",
+      "ubicacion": "Ribera meridional del Río de la Plata y del Paraná inferior, pastizales de la Pampa húmeda y ondulada hasta el río Salado bonaerense, las sierras de Tandilia y Ventania y el sur de Córdoba/Santa Fe [provincia de Buenos Aires, sur de Santa Fe y sur de Córdoba].",
+      "texto": "Sociedades cazadoras-recolectoras y pescadoras de alta movilidad estacional que habitaban los pastizales pampeanos y las costas del Paraná inferior y el Río de la Plata al momento de las expediciones de 1516–1536.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. Su presencia y economía en el siglo XVI están directamente documentadas por arqueología y crónicas; su clasificación lingüística exacta respecto de los gününa-küna sigue debatiéndose por la escasez de vocabularios tempranos.",
+      "ancla": "pampas",
+      "coordenadas": [
+        -63,
+        -35
+      ],
+      "referencia": "Pampas — referencia regional, sin límites históricos",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, pág. 6); Politis, G. y Madrid, P. (2001, CONICET/UNCPBA); Martínez, G. (2017, CONICET); crónicas de Luis Ramírez (1528) y Ulrico Schmidl (1536).",
+      "actividades": "Caza pedestre de venados de las pampas, guanacos y ñandúes con boleadoras, arco y flecha, pesca abundante con redes en ríos y lagunas durante el verano, fabricación de cerámica pampeana incisa, preparación de cueros con paravientos transportables (toldos) y molienda de semillas y frutos del espinal. Mantenían circuitos de intercambio que conectaban la costa atlántica y las canteras de cuarcita de Tandilia/Ventania con el Paraná y las Sierras Centrales.",
+      "variantes": "Querandíes (exónimo de origen guaraní —«hombres o gente con grasa», por su dieta rica en carne y grasa animal— registrado por los primeros europeos en el Río de la Plata y citado en ANIDA pág. 6) y Pampas antiguos (denominación colonial posterior para los cazadores pedestres de la llanura húmeda, estrechamente vinculados al tronco Het / Tehuelche septentrional)."
+    },
+    {
+      "id": "propuesta-17",
+      "nombre": "Gününa-küna (Tehuelches septentrionales / Puelches)",
+      "rotulo": "Gününa-küna",
+      "tipo": "pueblo",
+      "grupo": "pampa",
+      "periodo": " arqueología tardía norpatagónica y fuentes de los siglos XVI–XVIII.",
+      "ubicacion": "Pampa seca, sierras australes bonaerenses y gran ecotono norpatagónico en torno a las cuencas de los ríos Colorado y Negro, hasta la meseta de Somuncurá y el norte del Chubut [La Pampa, sur y suroeste de Buenos Aires, Río Negro y norte del Chubut].",
+      "texto": "Cazadores-recolectores pedestres que articulaban las llanuras pampeanas secas con los grandes valles fluviales norpatagónicos, la costa atlántica y los pasos cordilleranos.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Medio. Su ámbito entre los ríos Colorado, Negro y el norte del Chubut está bien establecido, con fronteras permeables y compartidas estacionalmente con grupos pampeanos al norte, cordilleranos al oeste y teushen/aónik'enk al sur.",
+      "ancla": "pampas",
+      "coordenadas": [
+        -63,
+        -35
+      ],
+      "referencia": "Pampas — referencia regional, sin límites históricos",
+      "fuentes": [],
+      "editorial": {
+        "estado": "pendiente",
+        "nota": "Datos de la propuesta todavía por cotejar. No forma parte de la versión pública."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6–7 y 10); Nacuzzi, L. (1998, Identidades impuestas, UBA/CONICET); Casamiquela, R. (1965, 1983); Viegas Barros, J. P. (2005, CONICET); FILAC.",
+      "actividades": "Caza de guanacos y choiques (ñandú petiso), recolección de frutos del monte (algarrobo, piquillín, molle) y raíces, confección de mantos de piel pintados (quillangos) y viviendas transportables de cuero (toldos). Se desplazaban siguiendo aguadas, valles fluviales y paraderos estacionales establecidos durante generaciones, sosteniendo redes de intercambio de larga distancia entre los Andes y el Atlántico.",
+      "variantes": "Gününa-küna (o Gününa-këna, autodenominación en lengua gününa yajüch, consignada en el mapa de ANIDA pág. 10), conocidos en la bibliografía histórica como Tehuelches septentrionales o Puelches (voz mapudungun que significa «gente del este» y que las fuentes coloniales aplicaron a diversos grupos al oriente de los Andes)."
+    },
+    {
+      "id": "propuesta-18",
+      "nombre": "Tehuelches centrales y meridionales (Teushen y Aónik'enk)",
+      "rotulo": "Tehuelches y Aónikenk",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": " contacto temprano directo (1520, bahía San Julián) y arqueología del Holoceno tardío patagónico.",
+      "ubicacion": "Mesetas, cañadones, valles fluviales y litoral atlántico de la Patagonia central y austral, desde la cuenca del río Chubut hasta el estrecho de Magallanes [Chubut, Santa Cruz y estepa magallánica meridional].",
+      "texto": "Sociedades cazadoras-recolectoras pedestres adaptadas a las extensas estepas y valles patagónicos, herederas de una tradición milenaria de ocupación del extremo sur continental y registradas directamente por navegantes europeos desde 1520.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo para la presencia aónik'enk y teushen en las mesetas y costas patagónicas hacia 1500–1520; medio en la transición gradual entre parcialidades centrales (teushen) y meridionales (aónik'enk) a la altura de los ríos Deseado y Senguer.",
+      "ancla": "patagonia",
+      "coordenadas": [
+        -68,
+        -44
+      ],
+      "referencia": "Patagonia — referencia regional parcial, sin control histórico",
+      "fuentes": [],
+      "editorial": {
+        "estado": "sintesis_acotada_proponible",
+        "nota": "La versión pública propuesta es más acotada que esta ficha editorial; requiere aprobación independiente."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6–7 y 10); Pigafetta, A. (1520); Nacuzzi, L. (1998); Gradin, C. J., Aschero, C. A. y Aguerre, A. M. (CONICET/INAPL, secuencia del río Pinturas); Educ.ar (71029).",
+      "actividades": "Caza especializada del guanaco y del choique con arco, flecha y boleadoras, aprovechamiento complementario de recursos marinos en la costa atlántica, confección de quillangos y calzado de cuero, y organización en bandas familiares con territorios estacionales conocidos (paraderos de invierno en valles bajos protegidos y de verano hacia mesetas altas y precordillera).",
+      "variantes": "Tehuelches (familia lingüística Chon o Tsonk en ANIDA pág. 10), integrados en la Patagonia continental por los Teushen (o Chehuache-kenk / tehuelches centrales boreales) y los Aónik'enk (tehuelches meridionales, los «patagones» descritos por la expedición de Magallanes-Pigafetta en 1520)."
+    },
+    {
+      "id": "propuesta-19",
+      "nombre": "Selk'nam (Onas) y Manek'enk (Haush)",
+      "rotulo": "Selk’nam y Manek’enk",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": " arqueología fueguina precontacto (sitios del Holoceno medio y tardío) y avistamientos desde 1520 / etnografía histórica.",
+      "ubicacion": "Estepas septentrionales, bosques centrales de lenga/ñire y costas atlánticas de la Isla Grande de Tierra del Fuego (Selk'nam en el norte y centro; Manek'enk concentrados hacia el extremo suroriental, península Mitre) [Tierra del Fuego, a ambos lados del actual límite argentino-chileno en la isla].",
+      "texto": "Cazadores-recolectores terrestres que poblaron Tierra del Fuego miles de años atrás (antes de la apertura definitiva o estabilización holocénica del estrecho y por cruces tempranos) y desarrollaron una rica vida social y ceremonial adaptada al ambiente subantártico.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo. Su distribución insular (estepa y bosque para Selk'nam, extremo suroriental para Manek'enk) está confirmada tanto por la arqueología costera e interior como por los registros históricos.",
+      "ancla": "ushuaia",
+      "coordenadas": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "referencia": "Ushuaia — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "sintesis_acotada_proponible",
+        "nota": "La versión pública propuesta es más acotada que esta ficha editorial; requiere aprobación independiente."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6–7 y 10); Chapman, A. (1986); Borrero, L. A. (2001, CONICET, El poblamiento de la Patagonia); Educ.ar (71029); FILAC (Pueblo Selk'nam).",
+      "actividades": "Caza pedestre del guanaco con grandes arcos de madera de lenga y flechas con puntas líticas talladas, caza de aves y cururos, recolección de hongos y bayas, y aprovechamiento costero de lobos marinos, mariscos y ballenas varadas (especialmente central entre los Manek'enk de península Mitre). Se organizaban en linajes con territorios de caza definidos (haruwen), paravientos o chozas cónicas de troncos y pieles, y grandes encuentros ceremoniales como el Hain (a menudo convocados cuando varaba una ballena que permitía alimentar a numerosas familias).",
+      "variantes": "Selk'nam (llamados Onas por sus vecinos canoeros del sur) y Manek'enk (conocidos como Haush), ambos pertenecientes al tronco lingüístico Chon e identificados en el mapa de ANIDA (pág. 10) en la Isla Grande de Tierra del Fuego."
+    },
+    {
+      "id": "propuesta-20",
+      "nombre": "Yámana (Yagán) y pueblos canoeros australes",
+      "rotulo": "Yámana / Yagán y canoeros",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": " continuidad arqueológica documentada en el canal Beagle desde hace >6.000 años hasta los registros etnohistóricos modernos.",
+      "ubicacion": "Costas septentrionales y meridionales del canal Beagle, isla Navarino, isla de los Estados ocasional/adyacente y laberinto de islas y canales fueguinos hasta el cabo de Hornos [costa sur de Tierra del Fuego e islas australes].",
+      "texto": "Pueblos nómades del mar cuya tradición de navegación en canoas de corteza y aprovechamiento de recursos marinos en el canal Beagle tiene más de 6.000 años de antigüedad comprobada arqueológicamente.",
+      "incertidumbre": "Síntesis de la propuesta original todavía por cotejar: no acredita por sí sola identidad, continuidad ni extensión territorial. Bajo. La secuencia arqueológica del CADIC-CONICET en la costa norte del canal Beagle (Túnel I, Imiwaia I, Shamakush) es una de las más sólidas y continuas de Sudamérica.",
+      "ancla": "ushuaia",
+      "coordenadas": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "referencia": "Ushuaia — referencia actual",
+      "fuentes": [],
+      "editorial": {
+        "estado": "sintesis_acotada_proponible",
+        "nota": "La versión pública propuesta es más acotada que esta ficha editorial; requiere aprobación independiente."
+      },
+      "bibliografia": "IGN — ANIDA (2020, págs. 6–7 y 10); Orquera, L. A. y Piana, E. L. (1999, 2009, CONICET/CADIC, La vida material y social de los Yámana y arqueología del canal Beagle desde ~6400 AP); Educ.ar (71029).",
+      "actividades": "Navegación familiar permanente en canoas de corteza de haya austral (donde mantenían encendido un pequeño fuego sobre tierra y piedras en el centro de la embarcación), caza de lobos marinos con arpones de hueso desprendibles, recolección por buceo de mejillones, cholgas, centollas y erizos, pesca y captura de aves marinas. Sus campamentos costeros repetidos a lo largo de milenios formaron los característicos concheros anulares visibles aún hoy en las riberas del canal Beagle; intercambiaban materias primas (como pirita para encender fuego o cueros) con los Manek'enk y Selk'nam.",
+      "variantes": "Yámana ( o Yagán, ambas denominaciones reconocidas hoy por sus comunidades; ANIDA pág. 10 los rotula dentro del conjunto CANOEROS: Yámana [Yagán]). La ficha menciona también a sus vecinos canoeros de los canales occidentales del Pacífico, Kawésqar (Halakwulup), para que el estudiante comprenda el sistema cultural marítimo completo del extremo austral."
+    }
+  ]
+}

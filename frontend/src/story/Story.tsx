@@ -260,10 +260,13 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   // E19: el período propio de la evidencia decide la admisibilidad, también en consultas censales/directas.
   // «Antes» conserva su índice de exploración BP; salir de ese contexto retira la exploración, no la evidencia CE vigente.
   const inAntes = !censusEntry && scene?.chapterId === 'cap-1' && !consulta.fecha;
-  const antesFile = data.manifest.files.antes ?? (review ? 'antes/regiones.json' : null);
-  const antesRegiones = useAntes(inAntes, dataBase, antesFile, fetchImpl);
+  const antesFile = __BUILD_MODE__ !== 'public' && review ? 'antes/editorial.json' : data.manifest.files.antes ?? null;
+  const antesCatalogo = useAntes(inAntes, dataBase, antesFile, fetchImpl);
+  const antesRegiones = antesCatalogo.regiones;
   const [antesSelected, setAntesSelected] = useState<string | null>(null);
-  useEffect(() => { if (!inAntes) setAntesSelected(null); }, [inAntes]);
+  const [antesOpen, setAntesOpen] = useState(false);
+  const selectAntes = useCallback((id: string) => { setAntesSelected(id); setAntesOpen(true); }, []);
+  useEffect(() => { if (!inAntes) { setAntesSelected(null); setAntesOpen(false); } }, [inAntes]);
   const [indLayerSel, setIndLayer] = useState(false);
   const [indExploreSel, setIndExplore] = useState(false);
   const [indBadgesSel, setIndBadges] = useState(false);
@@ -457,9 +460,8 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
       review={reviewUI}
     />
   ) : undefined;
-  const antesRegion = inAntes ? antesRegiones.find(r => r.id === antesSelected) : undefined;
-  const antesFrame: FrameSpec | null = antesRegion ? { kind: 'point', pointId: antesRegion.ancla, center: antesRegion.coordenadas, radiusDeg: 6, ring: false, placeLabel: antesRegion.nombre, sub: 'referencia regional orientativa', basis: antesRegion.referencia, clase: 'referencia_contextual' } : null;
-  const frame: FrameSpec = champMode ? { kind: 'overview' } : antesFrame ?? indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
+  // Seleccionar una ficha no amplía una referencia imprecisa ni retira a las demás del encuadre.
+  const frame: FrameSpec = champMode ? { kind: 'overview' } : indFocus ?? visualFrame ?? eventFrame ?? scene?.frame ?? { kind: 'overview' };
   const processFraming = !!visualFrame && !indFocus && !champMode;
   const sceneKey = champMode ? 'campeones' : censusEntry ? censusEntry.id : epilogue ? 'epilogo' : scene ? (indFocus ? `${scene.id}:sitio:${indFocus.pointId}` : visualFrame ? `${scene.id}:proceso:${visualFrame.pointId}` : eventFrame ? `${scene.id}:${focusEvent!.key}` : scene.id) : 'portada';
   const usesPoints = frame.kind === 'point';
@@ -654,7 +656,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   return (
     <BibliographyProvider data={data} geoBase={geoBase} dataBase={dataBase}>
     <BuildKindContext.Provider value={buildKind}>
-    <div className="sx on-night" data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-provincias-era={showProvinces && porDefecto ? 'contemporary' : undefined} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} data-consulta={consulta.fecha ? `${consulta.fecha.desde}..${consulta.fecha.hasta}` : 'sin-fecha'} data-consulta-origen={consulta.origen.tipo} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
+    <div className="sx on-night" data-antes-catalogo={inAntes && antesRegiones.length > 0} data-wide={wide} data-side={side} data-tone={tone} data-cover={cover} data-exploring={!guided} data-drawer={drawer} data-mode={censusEntry ? 'censos' : epilogue ? 'epilogo' : 'historia'} data-period={selectedCut?.periodId} data-guided={guided} data-champions={champMode} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-provincias-era={showProvinces && porDefecto ? 'contemporary' : undefined} data-testid="story" data-temporal-id={selection?.id ?? 'cover'} data-consulta={consulta.fecha ? `${consulta.fecha.desde}..${consulta.fecha.hasta}` : 'sin-fecha'} data-consulta-origen={consulta.origen.tipo} style={railH || legendH || attrX ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}), ...(attrX ? { '--attr-x': `${attrX}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
       <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
@@ -691,15 +693,15 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           reviewControls={__BUILD_MODE__ !== 'public' && reviewUI && !champMode && territory.documents.length ? <DocRefControl docs={territory.documents} selected={docRefId} onSelect={(id) => { setDocRef(id ? { id, at: selection?.id } : null); if (id) setOverviewReq((n) => n + 1); }} /> : undefined}
           settlements={champMode ? [] : mapSettlements}
           historical={historical}
-          processes={processes}
+          processes={inAntes && antesRegiones.length ? [] : processes}
           continuity={{items: complementary, dataBase, fetchImpl}}
           obstacles={obstacles}
           geoBase={geoBase}
           placeLayer={champMode ? undefined : placeLayer}
           sites={hasIndigenous && indAvailable && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
-          antes={inAntes && !champMode ? { regiones: antesRegiones, selected: antesSelected, onSelect: setAntesSelected } : undefined}
+          antes={inAntes && !champMode ? { regiones: antesRegiones, conjuntos: antesCatalogo.conjuntos, selected: antesSelected, onSelect: selectAntes, open: antesOpen } : undefined}
         />
-        {inAntes && !champMode && <AntesPanel regiones={antesRegiones} selected={antesSelected} onSelect={setAntesSelected} />}
+        {inAntes && !champMode && <AntesPanel regiones={antesRegiones} conjuntos={antesCatalogo.conjuntos} editorial={antesCatalogo.editorial} selected={antesSelected} onSelect={selectAntes} open={antesOpen} onOpenChange={setAntesOpen} />}
         {esquema && !cover && !diagram && !processes.some((p) => p.maritimeDirection || p.landDirection || p.basis.startsWith('referencia-regional:')) && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10, maxHeight: wide ? undefined : `max(36px, calc(100dvh - ${insets.top + insets.bottom + 20}px))` }} />}
         {diagram && !cover && wide && <EarlyProcessDiagram diagram={diagram} style={{ left: insets.left + 12, top: 86, maxWidth: `calc(100% - ${insets.left + insets.right + 24}px)` }} />}
         <div className="sx-vignette" aria-hidden="true" />

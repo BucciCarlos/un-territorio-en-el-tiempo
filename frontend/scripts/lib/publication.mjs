@@ -69,6 +69,7 @@ export const requiredScopesOf = (u) => u.requiredScopes ?? REQUIRED_SCOPES[u.kin
 
 /** Archivos de la vista de revisión que JAMÁS viajan a la compilación pública, aprobados o no. */
 export const NEVER_PUBLIC_FILES = [
+  'antes/editorial.json', // propuestas locales pendientes: nunca se aprueba ni se publica
   'narrative/areas-originarias.json', // prototipo interno de diseño, sin respaldo documental
   'narrative/correcciones.json', // las correcciones 6L se funden en el texto de cada escena aprobada; el paquete de revisión no viaja
   'editorial/README.json',
@@ -434,7 +435,7 @@ export function buildInventory(review) {
         const proyectado = proyectarAntes(base, review.camera);
         if (files.length !== 1 || JSON.stringify(review.json('antes/regiones.json')) !== JSON.stringify(proyectado)) u.problems.push('ANTES: la proyección no coincide con las fichas admisibles y puntos de cámara');
         if (!proyectado.regiones.length) u.problems.push('ANTES: no hay fichas regionales admisibles');
-        u.deps.push('scene:s01', ...proyectado.regiones.map((r) => `point:${r.ancla}`));
+        u.deps.push('scene:s01', ...new Set([...proyectado.regiones, ...proyectado.conjuntos].map((r) => `point:${r.ancla}`)));
         u.acks.push('antes:referencias-no-son-territorios', 'antes:sin-consulta-comunitaria');
       } catch (error) { u.problems.push(`ANTES: proyección no verificable: ${error.message}`); }
     }

@@ -3,8 +3,8 @@ import { resolve } from 'node:path';
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { AntesPanel, useAntes, type AntesRegion } from '../src/story/Antes';
-import { proyectarAntes } from '../scripts/lib/antes.mjs';
+import { AntesMapReferences, AntesPanel, useAntes, type AntesRegion } from '../src/story/Antes';
+import { proyectarAntes, proyectarAntesEditorial } from '../scripts/lib/antes.mjs';
 import { buildInventory, compose, defaultPaths, evaluate, REQUIRED_SCOPES, scanLeaks, type Inventory } from '../scripts/lib/publication.mjs';
 import { syntheticReview } from './publicationFixture';
 import { loadRealData } from './helpers';
@@ -16,6 +16,7 @@ const read = (p: string) => JSON.parse(readFileSync(resolve(root, p), 'utf8'));
 const base = read('content/antes.base.json');
 const camera = read('public/data/narrative/camara.json');
 const generated = read('public/data/antes/regiones.json');
+const editorial = read('public/data/antes/editorial.json');
 const FILE = 'antes/regiones.json', COMP = 'component:antes-regiones';
 
 function ledger(inv: Inventory, ids: string[]) {
@@ -25,41 +26,106 @@ function ledger(inv: Inventory, ids: string[]) {
   }) };
 }
 
+function InteractiveAntes() {
+  const [id, setId] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  const select = (value: string) => { setId(value); setOpen(true); };
+  return <>
+    <button type="button">Fuera del panel</button>
+    <svg><AntesMapReferences regiones={editorial.regiones} conjuntos={editorial.conjuntos} selected={id} onSelect={select} at={([lon, lat]) => [lon, lat]} /></svg>
+    <AntesPanel regiones={editorial.regiones} conjuntos={editorial.conjuntos} editorial selected={id} onSelect={select} open={open} onOpenChange={setOpen} />
+  </>;
+}
+
 describe('E20: ANTES', () => {
-  it('proyecta solo tres fichas regionales sustentadas y conserva veinte propuestas privadas', () => {
+  it('integra veinte fichas editoriales en ocho conjuntos y solo prepara cuatro síntesis nominales y tres contextos para revisión pública', () => {
     expect(base.propuestas).toHaveLength(20);
     expect(base.propuestas.every((p: any) => p.revision === 'pendiente')).toBe(true);
     expect(proyectarAntes(base, camera)).toEqual(generated);
-    expect(generated.regiones.map((r: AntesRegion) => r.id)).toEqual(['quebrada', 'sierras', 'beagle']);
+    expect(proyectarAntesEditorial(base, camera)).toEqual(editorial);
+    expect(editorial.conjuntos).toHaveLength(8);
+    expect(editorial.regiones.filter((r: AntesRegion) => r.tipo === 'pueblo')).toHaveLength(20);
+    expect(generated.regiones.map((r: AntesRegion) => r.id)).toEqual(['quebrada', 'sierras', 'beagle', 'propuesta-03', 'propuesta-18', 'propuesta-19', 'propuesta-20']);
+    expect(generated).not.toHaveProperty('publicable');
+    expect(editorial.publicable).toBe(false);
     for (const r of generated.regiones) {
       expect(r.coordenadas).toEqual([camera.points[r.ancla].lon, camera.points[r.ancla].lat]);
       expect(r.fuentes[0].url).toMatch(/^https:\/\//);
     }
-    for (const p of base.propuestas) expect(JSON.stringify(generated)).not.toContain(p.id);
+    for (const p of base.propuestas.filter((p: any) => !p.publica)) expect(JSON.stringify(generated)).not.toContain(p.id);
+    expect(JSON.stringify(generated)).not.toMatch(/bibliografia|actividades|editorial|pendiente/);
     const altered = structuredClone(base);
     altered.regiones[0].estado = 'pendiente';
     altered.regiones[1].geografia = 'sin_verificar';
-    expect(proyectarAntes(altered, camera).regiones.map(r => r.id)).toEqual(['beagle']);
+    expect(proyectarAntes(altered, camera).regiones.map(r => r.id)).toEqual(['beagle', 'propuesta-03', 'propuesta-18', 'propuesta-19', 'propuesta-20']);
+    altered.propuestas[2].publica.estado = 'pendiente';
+    expect(proyectarAntes(altered, camera).regiones.some(r => r.id === 'propuesta-03')).toBe(false);
   });
 
   it('permite elegir regiones y leer una ficha, fuentes y reservas', () => {
-    function Panel() { const [id, setId] = useState<string | null>(null); return <AntesPanel regiones={generated.regiones} selected={id} onSelect={setId} />; }
-    render(<Panel />);
-    fireEvent.click(screen.getByRole('button', { name: 'Quebrada de Humahuaca' }));
+    render(<InteractiveAntes />);
+    expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Explorar regiones' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Referencia' }), { target: { value: 'quebrada' } });
     expect(screen.getByTestId('antes-ficha')).toHaveTextContent('700–1535');
     expect(screen.getByRole('link', { name: /Nielsen/ })).toHaveAttribute('href', 'https://sedici.unlp.edu.ar/handle/10915/25024');
-    fireEvent.click(screen.getByRole('button', { name: 'Canal Beagle' }));
+    fireEvent.change(screen.getByRole('combobox', { name: 'Referencia' }), { target: { value: 'beagle' } });
     expect(screen.getByTestId('antes-ficha')).toHaveTextContent('no permite atribuir automáticamente');
     expect(screen.getByText(/No se realizó una consulta comunitaria/)).toBeInTheDocument();
   });
 
+  it('cierra con el mismo control, X, clic afuera y ESC, y reabre desde el mapa conservando la ficha', () => {
+    render(<InteractiveAntes />);
+    const toggle = screen.getByRole('button', { name: 'Explorar regiones' });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(toggle);
+    expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    fireEvent.keyDown(screen.getByTestId('antes-mapa-propuesta-10'), { key: 'Enter' });
+    expect(screen.getByTestId('antes-ficha')).toHaveTextContent('Comechingones');
+    fireEvent.click(screen.getByRole('button', { name: 'Cerrar Explorar regiones' }));
+    expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+    fireEvent.click(toggle);
+    fireEvent.pointerDown(screen.getByRole('combobox', { name: 'Referencia' }));
+    expect(screen.getByTestId('antes-panel')).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByTestId('antes-mapa-propuesta-20'));
+    expect(screen.getByTestId('antes-panel')).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Fuera del panel' }));
+    expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('antes-mapa-propuesta-20'));
+    expect(screen.getByTestId('antes-ficha')).toHaveTextContent('Yámana');
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    expect(toggle).toHaveFocus();
+  });
+
+  it('mantiene los resplandores como énfasis visual sin geometría territorial y acompaña el desplazamiento del mapa', () => {
+    const onSelect = vi.fn();
+    const props = { regiones: editorial.regiones, conjuntos: editorial.conjuntos, selected: null, onSelect };
+    const view = render(<svg><AntesMapReferences {...props} at={() => [100, 200]} /></svg>);
+    const glows = screen.getByTestId('antes-resplandores');
+    expect(glows).toHaveAttribute('pointer-events', 'none');
+    expect(glows).toHaveAttribute('data-representacion', 'enfasis-visual-sin-extension-territorial');
+    const first = glows.querySelector('ellipse')!;
+    const radius = first.getAttribute('rx');
+    expect(glows.querySelectorAll('ellipse')).toHaveLength(9);
+    expect(glows.querySelector('polygon, path')).toBeNull();
+    expect(first).not.toHaveAttribute('stroke');
+    view.rerender(<svg><AntesMapReferences {...props} at={() => [320, 250]} /></svg>);
+    expect(screen.getByTestId('antes-conjunto-andino-noa').querySelector('line')).toHaveAttribute('x1', '320');
+    expect(first).toHaveAttribute('rx', radius);
+    expect(screen.getByTestId('antes-mapa-propuesta-02')).toHaveTextContent('Omaguacas');
+    expect(screen.getByTestId('antes-mapa-propuesta-20')).toHaveTextContent('Yámana');
+  });
+
   it('no solicita ni muestra datos si el manifiesto público no declara el componente', async () => {
     const fetcher = vi.fn(async () => ({ ok: true, status: 200, json: async () => generated }));
-    function Probe({ file }: { file: string | null }) { return <span data-testid="count">{useAntes(true, '/data/', file, fetcher).length}</span>; }
+    function Probe({ file }: { file: string | null }) { return <span data-testid="count">{useAntes(true, '/data/', file, fetcher).regiones.length}</span>; }
     const view = render(<Probe file={null} />);
     expect(fetcher).not.toHaveBeenCalled();
     view.rerender(<Probe file={FILE} />);
-    await waitFor(() => expect(screen.getByTestId('count')).toHaveTextContent('3'));
+    await waitFor(() => expect(screen.getByTestId('count')).toHaveTextContent(String(generated.regiones.length)));
     expect(fetcher).toHaveBeenCalledWith('/data/antes/regiones.json', expect.anything());
     view.rerender(<Probe file={null} />);
     await waitFor(() => expect(screen.getByTestId('count')).toHaveTextContent('0'));
@@ -78,7 +144,7 @@ describe('E20: ANTES', () => {
     const inv = buildInventory(review), unit = inv.byId.get(COMP)!;
     expect(unit.problems).toEqual([]);
     expect(unit.deps).toEqual(expect.arrayContaining(['scene:s01', 'point:jujuy', 'point:cordoba', 'point:ushuaia']));
-    const ids = ['component:censos', 'scene:s01', 'point:jujuy', 'point:cordoba', 'point:ushuaia'];
+    const ids = [...new Set(['component:censos', ...unit.deps])];
     const no = ledger(inv, ids), noEv = evaluate(inv, no);
     expect(noEv.ok, noEv.blockers.join(' | ')).toBe(true);
     expect(compose(review, inv, noEv, no).files.has(FILE)).toBe(false);
@@ -89,6 +155,9 @@ describe('E20: ANTES', () => {
     const out = compose(review, inv, ev, yes);
     expect(JSON.parse(out.files.get('manifest.json')!.toString()).files.antes).toBe(FILE);
     expect(JSON.parse(out.files.get(FILE)!.toString())).toEqual(generated);
+    expect(out.files.has('antes/editorial.json')).toBe(false);
+    const injected = new Map(out.files); injected.set('antes/editorial.json', review.bytes.get('antes/editorial.json')!);
+    expect(scanLeaks(injected, inv, ev, review).join(' ')).toMatch(/nunca viaja/);
     expect(scanLeaks(out.files, inv, ev, review)).toEqual([]);
     const badManifest = new Map(out.files);
     const manifest = JSON.parse(badManifest.get('manifest.json')!.toString());

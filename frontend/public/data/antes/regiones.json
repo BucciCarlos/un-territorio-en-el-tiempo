@@ -1,9 +1,47 @@
 {
   "schemaVersion": 1,
+  "conjuntos": [
+    {
+      "id": "andino-noa",
+      "nombre": "Andes del Noroeste",
+      "color": "#d68456",
+      "ancla": "jujuy",
+      "coordenadas": [
+        -65.2994830799205,
+        -24.1858286711634
+      ],
+      "referencia": "San Salvador de Jujuy — referencia actual"
+    },
+    {
+      "id": "sierras-llanura-central",
+      "nombre": "Sierras y llanura central",
+      "color": "#cfb062",
+      "ancla": "cordoba",
+      "coordenadas": [
+        -64.1836065316143,
+        -31.416804474519
+      ],
+      "referencia": "Córdoba — referencia actual"
+    },
+    {
+      "id": "patagonia-tdf",
+      "nombre": "Patagonia y Tierra del Fuego",
+      "color": "#6892b8",
+      "ancla": "patagonia",
+      "coordenadas": [
+        -68,
+        -44
+      ],
+      "referencia": "Patagonia — referencia regional parcial, sin control histórico"
+    }
+  ],
   "regiones": [
     {
       "id": "quebrada",
       "nombre": "Quebrada de Humahuaca",
+      "rotulo": "Quebrada de Humahuaca",
+      "tipo": "contexto",
+      "grupo": "andino-noa",
       "periodo": "Aproximadamente 700–1535 d. C.",
       "ubicacion": "Quebrada de Humahuaca y su entorno. El punto orienta desde San Salvador de Jujuy; no señala un asentamiento.",
       "texto": "El estudio arqueológico examina cambios en los asentamientos y en las relaciones sociales de la quebrada durante este período.",
@@ -25,6 +63,9 @@
     {
       "id": "sierras",
       "nombre": "Sierras Centrales",
+      "rotulo": "Sierras Centrales",
+      "tipo": "contexto",
+      "grupo": "sierras-llanura-central",
       "periodo": "Tiempos prehispánicos",
       "ubicacion": "Sierra de Comechingones y su entorno. El punto usa la ciudad de Córdoba como orientación amplia, no como sitio arqueológico.",
       "texto": "Los trabajos arqueológicos registran ocupaciones prehispánicas en la sierra y analizan la interpretación de sus evidencias.",
@@ -46,6 +87,9 @@
     {
       "id": "beagle",
       "nombre": "Canal Beagle",
+      "rotulo": "Canal Beagle",
+      "tipo": "contexto",
+      "grupo": "patagonia-tdf",
       "periodo": "Ocupaciones anteriores al contacto europeo; pueblo yagán documentado desde el contacto",
       "ubicacion": "Canal Beagle y archipiélago austral. Ushuaia es una referencia actual de orientación, no la ubicación de una comunidad histórica.",
       "texto": "La arqueología estudia antiguas ocupaciones costeras en el canal Beagle. El pueblo yagán está documentado en la región a partir del contacto europeo y continúa presente.",
@@ -66,6 +110,102 @@
           "titulo": "CONICET, investigación sobre la historia de los yaganes",
           "url": "https://www.conicet.gov.ar/dos-cientificas-del-conicet-reconstruyen-la-historia-de-los-yaganes-a-partir-de-sus-objetos/",
           "derechos": "Solo referencia; no se incorporan materiales de la página."
+        }
+      ]
+    },
+    {
+      "id": "propuesta-03",
+      "nombre": "Diaguitas",
+      "rotulo": "Diaguitas",
+      "tipo": "pueblo",
+      "grupo": "andino-noa",
+      "periodo": "Referencia didáctica en torno al año 1000 y etapa anterior a la conquista",
+      "ubicacion": "Valles y quebradas del Noroeste. Salta es una referencia actual de orientación, no la ubicación de una aldea.",
+      "texto": "La denominación reúne pueblos con aldeas y autoridades propias que compartían el kakán. La fuente describe agricultura de montaña y redes de intercambio; no una organización política única.",
+      "incertidumbre": "Síntesis educativa, sin fijar límites ni extender el nombre a toda evidencia arqueológica del Noroeste. No acredita consulta comunitaria.",
+      "ancla": "salta",
+      "coordenadas": [
+        -65.4102860355135,
+        -24.7892720320797
+      ],
+      "referencia": "Salta — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "DGCyE, Los pueblos diaguitas. Fichas, secciones 2–4",
+          "url": "https://continuemosestudiando.abc.gob.ar/contenido/los-pueblos-diaguitas-fichas/",
+          "derechos": "Solo cita bibliográfica y paráfrasis propia; no se redistribuyen texto extenso, mapas, fotografías ni ilustraciones."
+        }
+      ]
+    },
+    {
+      "id": "propuesta-18",
+      "nombre": "Aónikenk · contacto de 1520",
+      "rotulo": "Aónikenk · contacto de 1520",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": "1520: testimonio de contacto, no inicio de la presencia",
+      "ubicacion": "Bahía de San Julián en la Patagonia austral. El rótulo usa una referencia regional amplia, no el sitio exacto del encuentro.",
+      "texto": "La síntesis institucional vincula la estancia de Magallanes en San Julián con un encuentro con los Aónikenk. Se conserva como referencia de contacto; no define dónde vivían todas las comunidades.",
+      "incertidumbre": "Relato institucional mediado; no verifica un punto del encuentro ni justifica atribuir la misma denominación a toda la arqueología patagónica.",
+      "ancla": "patagonia",
+      "coordenadas": [
+        -68,
+        -44
+      ],
+      "referencia": "Patagonia — referencia regional parcial, sin control histórico",
+      "fuentes": [
+        {
+          "titulo": "Argentina.gob.ar, Panorámica de San Julián, apartado «Donde nació la Patagonia»",
+          "url": "https://www.argentina.gob.ar/node/306639",
+          "derechos": "Solo cita bibliográfica y paráfrasis propia; no se redistribuyen texto extenso, mapas, fotografías ni ilustraciones."
+        }
+      ]
+    },
+    {
+      "id": "propuesta-19",
+      "nombre": "Selk’nam · referencia fueguina",
+      "rotulo": "Selk’nam · referencia fueguina",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": "Nombre documentado desde el contacto europeo; referencias coloniales posteriores",
+      "ubicacion": "Tierra del Fuego. Ushuaia orienta hacia la región insular, sin ubicar comunidades ni representar su distribución.",
+      "texto": "La fuente del CONICET nombra a los Selk’nam entre los pueblos fueguinos y distingue la profundidad arqueológica regional de las historias del contacto y de la colonización.",
+      "incertidumbre": "Referencia etnohistórica acotada: no permite asignar automáticamente una identidad a las ocupaciones arqueológicas antiguas ni deducir su extensión territorial.",
+      "ancla": "ushuaia",
+      "coordenadas": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "referencia": "Ushuaia — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "Facundo Sota / CONICET (12/10/2023), historia de los yaganes a partir de sus objetos",
+          "url": "https://www.conicet.gov.ar/dos-cientificas-del-conicet-reconstruyen-la-historia-de-los-yaganes-a-partir-de-sus-objetos/",
+          "derechos": "Solo cita bibliográfica y paráfrasis propia; no se redistribuyen texto extenso, mapas, fotografías ni ilustraciones."
+        }
+      ]
+    },
+    {
+      "id": "propuesta-20",
+      "nombre": "Yagán / Yámana",
+      "rotulo": "Yagán / Yámana",
+      "tipo": "pueblo",
+      "grupo": "patagonia-tdf",
+      "periodo": "Referencia etnohistórica desde el contacto europeo, diferenciada de la arqueología anterior",
+      "ubicacion": "Canal Beagle y archipiélago austral. Ushuaia es una referencia actual de orientación, no un asentamiento histórico.",
+      "texto": "Las investigaciones citadas por el CONICET estudian la vida canoera y el aprovechamiento de recursos marinos del pueblo yagán. Los registros de contacto se distinguen de los restos arqueológicos mucho más antiguos.",
+      "incertidumbre": "No se extiende automáticamente el nombre yagán a todas las ocupaciones costeras milenarias. No hay consulta comunitaria realizada ni límites reconstruidos.",
+      "ancla": "ushuaia",
+      "coordenadas": [
+        -68.3037571781958,
+        -54.8074039816905
+      ],
+      "referencia": "Ushuaia — referencia actual",
+      "fuentes": [
+        {
+          "titulo": "Facundo Sota / CONICET (12/10/2023), historia de los yaganes a partir de sus objetos",
+          "url": "https://www.conicet.gov.ar/dos-cientificas-del-conicet-reconstruyen-la-historia-de-los-yaganes-a-partir-de-sus-objetos/",
+          "derechos": "Solo cita bibliográfica y paráfrasis propia; no se redistribuyen texto extenso, mapas, fotografías ni ilustraciones."
         }
       ]
     }
