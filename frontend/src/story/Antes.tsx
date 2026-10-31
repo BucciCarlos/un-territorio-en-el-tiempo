@@ -65,11 +65,11 @@ export function AntesMapReferences({ regiones, conjuntos = [], selected, hovered
   const activar = (id: string) => onSelect(id);
   return <g data-testid="antes-referencias">
     <defs>{halos.map(({ g }) => <radialGradient id={`${gradient}-${g.id}`} key={g.id}>
-      <stop offset="0%" stopColor={g.color} stopOpacity=".30" /><stop offset="60%" stopColor={g.color} stopOpacity=".12" /><stop offset="100%" stopColor={g.color} stopOpacity="0" />
+      <stop offset="0%" stopColor={g.color} stopOpacity=".44" /><stop offset="55%" stopColor={g.color} stopOpacity=".22" /><stop offset="100%" stopColor={g.color} stopOpacity="0" />
     </radialGradient>)}</defs>
     {/* Halos de orientación visual anclados al punto del conjunto. No son áreas ni límites de pueblos. */}
     <g pointerEvents="none" aria-hidden="true" data-testid="antes-resplandores" data-representacion="enfasis-visual-sin-extension-territorial">
-      {halos.map(({ g, p }) => <ellipse key={g.id} data-conjunto={g.id} cx={p[0]} cy={p[1]} rx={70 * k} ry={52 * k} fill={`url(#${gradient}-${g.id})`} opacity={g.id === grupoSeleccionado ? 1 : .75} />)}
+      {halos.map(({ g, p }) => <ellipse key={g.id} data-conjunto={g.id} cx={p[0]} cy={p[1]} rx={82 * k} ry={62 * k} fill={`url(#${gradient}-${g.id})`} opacity={g.id === grupoSeleccionado ? 1 : .92} />)}
     </g>
     {contextos.map(({ r, p }) => <g key={r.id} className="sx-antes-context" data-testid={`antes-contexto-${r.id}`} role="button" tabIndex={0} aria-label={`${r.rotulo ?? r.nombre}. Contexto regional`}
       transform={`translate(${p[0]} ${p[1]})`} onClick={() => activar(r.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activar(r.id); } }}>
