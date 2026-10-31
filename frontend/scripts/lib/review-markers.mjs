@@ -4,7 +4,8 @@
  * no oculta marcadores en relatos, URLs, assets, geometrías ni otros campos.
  */
 export function reviewMarkerText(rel, raw, layerSourceIds) {
-  let text = raw.replace(/no se usan los archivos IPUMS ni la capa INDEC 2022 del paquete/i, '');
+  // Aclaración negativa («no se usan… IPUMS… INDEC 2022»): no es un recurso incorporado.
+  let text = raw.replace(/no se usan los archivos (?:separados )?IPUMS ni la capa INDEC 2022 del paquete/i, '');
   if (rel === 'sources.json' && layerSourceIds instanceof Set) return citedSourcesText(text, layerSourceIds);
   if (rel !== 'narrative/eventos.json') return text;
   const doc = JSON.parse(text);

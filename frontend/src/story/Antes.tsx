@@ -92,7 +92,7 @@ export function AntesMapReferences({ regiones, conjuntos = [], selected, hovered
   </g>;
 }
 
-export function AntesPanel({ regiones, conjuntos = [], editorial = false, selected, hovered = null, onSelect, onHover, open, onOpenChange }: {
+export function AntesPanel({ regiones, conjuntos = [], selected, hovered = null, onSelect, onHover, open, onOpenChange }: {
   regiones: AntesRegion[]; selected: string | null; onSelect: (id: string) => void;
   hovered?: string | null; onHover?: (id: string | null) => void;
   open: boolean; onOpenChange: (open: boolean) => void;
@@ -121,7 +121,7 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
   const numero = numerarPueblos(regiones);
   return <div ref={root} className="sx-antes-wrap">
     <button ref={trigger} type="button" className="sx-antes-toggle" aria-expanded={open} aria-controls={id} onClick={() => onOpenChange(!open)}>Explorar regiones</button>
-    <p className="sx-antes-key">Colores: conjuntos de lectura, no territorios{editorial ? ' · ◌ en revisión local' : ''}</p>
+    <p className="sx-antes-key">Colores: conjuntos de lectura, no territorios</p>
     {open && <aside id={id} className="sx-antes" aria-label="Explorar regiones" data-testid="antes-panel">
     <div className="sx-antes__header"><p className="sx-antes__eyebrow">ANTES · SOCIEDADES Y CONTEXTOS</p>
       <button type="button" className="sx-antes__close" aria-label="Cerrar Explorar regiones" onClick={() => { onOpenChange(false); trigger.current?.focus(); }}>×</button>
@@ -134,7 +134,7 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
           <h3 style={{ color: g.color }}>{g.nombre}</h3>
           <ol>{items.map(r => <li key={r.id}><button type="button" className="sx-antes__item" aria-pressed={selected === r.id} data-hover={hovered === r.id ? 'true' : undefined}
             onClick={() => onSelect(r.id)} onMouseEnter={() => onHover?.(r.id)} onMouseLeave={() => onHover?.(null)} onFocus={() => onHover?.(r.id)} onBlur={() => onHover?.(null)}>
-            <span className="sx-antes__num" style={{ borderColor: g.color }}>{numero.get(r.id)}</span>{r.rotulo ?? r.nombre}{r.editorial?.estado === 'pendiente' ? ' ◌' : ''}
+            <span className="sx-antes__num" style={{ borderColor: g.color }}>{numero.get(r.id)}</span>{r.rotulo ?? r.nombre}
           </button></li>)}</ol>
         </section>;
       })}
@@ -143,17 +143,16 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
     <label className="sx-antes__selector">Referencia
       <select value={ficha?.id ?? ''} onChange={e => onSelect(e.target.value)}>
         <option value="" disabled>Elegí una referencia</option>
-        {regiones.filter(r => filtro === 'todos' || r.grupo === filtro || r.id === selected).map(r => <option key={r.id} value={r.id}>{r.rotulo ?? r.nombre}{r.editorial?.estado === 'pendiente' ? ' · en revisión' : ''}</option>)}
+        {regiones.filter(r => filtro === 'todos' || r.grupo === filtro || r.id === selected).map(r => <option key={r.id} value={r.id}>{r.rotulo ?? r.nombre}</option>)}
       </select>
     </label>
     {ficha ? <section data-testid="antes-ficha" aria-live="polite">
       <h2>{ficha.nombre}</h2>
-      {ficha.editorial && <p className="sx-antes__editorial">{ficha.editorial.nota}</p>}
       <p><strong>Período:</strong> {ficha.periodo}</p><p>{ficha.texto}</p><p>{ficha.ubicacion}</p>
       {ficha.actividades && <details><summary>Formas de vida y relaciones · propuesta</summary><p>{ficha.actividades}</p><p>{ficha.variantes}</p></details>}
       <p className="sx-antes__note">{ficha.incertidumbre}</p>
       {ficha.fuentes.length > 0 && <p>Fuentes: {ficha.fuentes.map((f, i) => <span key={f.url}>{i > 0 ? ' · ' : ''}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}</p>}
-      {ficha.bibliografia && <p className="sx-antes__note">Bibliografía citada en la propuesta (cotejo pendiente): {ficha.bibliografia}</p>}
+      {ficha.bibliografia && <p className="sx-antes__note">Bibliografía de referencia: {ficha.bibliografia}</p>}
     </section> : <p>Explorá {regiones.filter(r => r.tipo === 'pueblo').length} pueblos y agrupaciones y sus contextos regionales. Cada ficha distingue período, fuente y grado de revisión.</p>}
     <p className="sx-antes__note">Halos de orientación visual: no representan extensión ni límites de pueblos. No se realizó una consulta comunitaria para estas fichas.</p>
     </aside>}

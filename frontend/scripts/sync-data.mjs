@@ -20,6 +20,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { indexCensusSummaries } from './lib/censusSummaries.mjs';
 import { OTHER_TERMS, hasRestricted } from './lib/restricted-terms.mjs';
+import { reviewMarkerText } from './lib/review-markers.mjs';
 import { isEmptyLayerSlot } from './lib/empty-layer-slot.mjs';
 import { validateTable } from './lib/jurisdicciones.mjs';
 
@@ -68,8 +69,12 @@ for (const rel of AUTHORIZED.filter((r) => r !== 'integrity.json')) {
   if (e.sha256 !== sha256(buf)) fail(`${rel}: sha256 no coincide con integrity.json`);
   if (rel.endsWith('.geojson') && RESTRICTED.test(buf.toString('utf8'))) fail(`${rel}: contiene un marcador de material restringido`);
 }
+// Las fuentes solo citadas no son recursos incorporados (misma regla que la vista de revisión: review-markers.mjs).
+const idsDeCapas = new Set(json('layers.json').flatMap((l) => [...(l.sourceIds ?? []), ...(l.candidateSourceIds ?? [])]));
 for (const rel of ['layers.json', 'periods.json', 'sources.json', 'viewer-metadata.json']) {
-  if (RESTRICTED.test(files.get(rel).toString('utf8').replace(/no se usan los archivos IPUMS ni la capa INDEC 2022 del paquete/i, ''))) {
+  const texto = rel === 'sources.json' ? reviewMarkerText(rel, files.get(rel).toString('utf8'), idsDeCapas)
+    : files.get(rel).toString('utf8').replace(/no se usan los archivos (?:separados )?IPUMS ni la capa INDEC 2022 del paquete/i, '');
+  if (RESTRICTED.test(texto)) {
     fail(`${rel}: contiene un marcador de material restringido`);
   }
 }
