@@ -22,7 +22,7 @@ import { SobreEsteAtlasButton } from './SobreEsteAtlas';
 import { cleanRights, isPublicView } from './publicText';
 import type { VistaEstado } from '../temporal/estadoAtlas';
 
-export type DrawerTab = 'censo' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
+export type DrawerTab = 'censo' | 'ia' | 'escena' | 'ficha' | 'simbolos' | 'lectura' | 'periodo' | 'fuentes' | 'documentos' | 'campeones' | 'mapa';
 
 interface Props {
   censusMode?: boolean;
@@ -57,6 +57,7 @@ export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: 
   o.census ? [{ id: 'censo', label: 'Censo' }] : o.cover
     ? [{ id: 'mapa', label: 'Mapa y límites' }]
     : [
+        { id: 'ia', label: 'Uso de IA' },
         { id: 'escena', label: 'Escena' },
         ...(o.fichaOpen ? [{ id: 'ficha' as const, label: 'Ficha' }] : []),
         ...(o.symbols ? [{ id: 'simbolos' as const, label: 'Símbolos' }] : []),
@@ -471,6 +472,15 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         ))}
       </div>
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
+        {tab === 'ia' && !cover && (
+          <section data-testid="credits-ia">
+            <h3>Uso de inteligencia artificial</h3>
+            <p>Para desarrollar este atlas utilicé herramientas de inteligencia artificial, entre ellas ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google).</p>
+            <p>Estas herramientas me asistieron en la investigación y organización de información, la elaboración de borradores, el desarrollo y revisión de código, la construcción de componentes cartográficos interactivos y las pruebas técnicas.</p>
+            <p>La idea, los objetivos educativos, la selección de contenidos y las decisiones sobre el diseño y la representación histórica fueron definidos y supervisados por mí.</p>
+            <p>La inteligencia artificial no se utiliza como fuente histórica: las afirmaciones y reconstrucciones se sustentan en la documentación citada, y las incertidumbres se identifican cuando corresponde.</p>
+          </section>
+        )}
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
         {tab === 'ficha' && activeEvent && (eventStop ? (<>{__BUILD_MODE__ !== 'public' && activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
         {tab === 'simbolos' && evPkg && <>
@@ -522,15 +532,6 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         )}
         {tab === 'mapa' && (
           <>
-            {!cover && (
-              <section data-testid="credits-ia">
-                <h3>Uso de inteligencia artificial</h3>
-                <p>Para desarrollar este atlas utilicé herramientas de inteligencia artificial, entre ellas ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google).</p>
-                <p>Estas herramientas me asistieron en la investigación y organización de información, la elaboración de borradores, el desarrollo y revisión de código, la construcción de componentes cartográficos interactivos y las pruebas técnicas.</p>
-                <p>La idea, los objetivos educativos, la selección de contenidos y las decisiones sobre el diseño y la representación histórica fueron definidos y supervisados por mí.</p>
-                <p>La inteligencia artificial no se utiliza como fuente histórica: las afirmaciones y reconstrucciones se sustentan en la documentación citada, y las incertidumbres se identifican cuando corresponde.</p>
-              </section>
-            )}
             <MapNotes data={data} scene={scene} cover={cover} showProvinces={showProvinces} geo={geo} geoBase={geoBase} estado={estado} />
             {!cover && <PlaceNotes data={data} scene={scene} />}
             {evPkg && (
