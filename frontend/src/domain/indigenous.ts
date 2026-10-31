@@ -1,9 +1,9 @@
 /**
- * Capa de LUGARES INDÍGENAS DOCUMENTADOS (fase 7B-2): qué lugares se ven en cada escena, cuáles solo al explorar y cuáles nunca llevan punto.
+ * Capa de LUGARES INDÍGENAS DOCUMENTADOS (7B-2 / E19): consulta de evidencia, exploración y registros sin punto.
  * Todo sale del catálogo de localizaciones (`layer: 'indigena'`); aquí no hay ninguna coordenada ni ningún dato histórico: solo reglas de presentación.
  *
  * Reglas (probadas):
- *  · un lugar con punto se activa por la cronología SOLO si su período está verificado en años d. C. y se solapa con los años de la escena;
+ *  · un lugar con punto se activa por evidencia SOLO si su período está verificado en años d. C. y se solapa con la consulta temporal;
  *  · uno sin período verificado se ve únicamente al explorar (el registro dice por qué);
  *  · los registros «sin punto» (coordenada retenida, sin coordenada verificada, comunidad de hoy) se listan, nunca se dibujan;
  *  · las escalas BP nunca se mezclan con años d. C.: un período BP solo ubica el registro en el tiempo anterior a la colonización;
@@ -11,6 +11,7 @@
  */
 import { declaredSceneTime } from '../temporal/navigation';
 import type { FrameSpec } from '../story/frames';
+import type { ConsultaTemporal } from '../temporal/consulta';
 import type { HistoricalPlace, IndigenousCategory, PlaceReference, PlacesPackage } from './places';
 
 export const CATEGORY_LABEL: Record<IndigenousCategory, string> = {
@@ -29,6 +30,8 @@ export const indigenousPlaces = (pkg: PlacesPackage | undefined): HistoricalPlac
 
 /** El punto de referencia del lugar (patrimonial), si lo tiene. Los registros sin punto devuelven `null`. */
 export function sitePoint(pl: HistoricalPlace): PlaceReference | null {
+  // Defensa adicional: el contrato sin punto nunca se vuelve localizable por una referencia accidental.
+  if (pl.indigenous && (pl.indigenous.activation.mode === 'sin_punto' || pl.indigenous.protection.policy === 'retener_coordenada' || ['comunidad_actual', 'resumen_comunidades_actuales'].includes(pl.indigenous.category))) return null;
   return pl.references.find((r) => r.kind === 'referencia_patrimonial') ?? null;
 }
 
@@ -80,6 +83,7 @@ export interface SceneSites {
   summary: HistoricalPlace | null;
 }
 
+/** Adaptador legado para contrastar la presentación 7B-2. La aplicación E19 usa `sitesForConsulta`. */
 export function sitesForScene(pkg: PlacesPackage | undefined, scene: { id: string; dateLine: string; chapterId: string } | null): SceneSites {
   const all = indigenousPlaces(pkg);
   const withPoint = all.filter((p) => sitePoint(p));
@@ -92,6 +96,44 @@ export function sitesForScene(pkg: PlacesPackage | undefined, scene: { id: strin
     noPoint: scene ? sinPunto.filter((p) => activeInScene(p, scene)) : [],
     contemporary: all.filter((p) => p.indigenous!.category === 'comunidad_actual'),
     summary: all.find((p) => p.indigenous!.category === 'resumen_comunidades_actuales') ?? null,
+  };
+}
+
+/**
+ * E19 · evidencia indígena para la misma consulta estructurada que las otras capas.
+ * Se consulta la cobertura de la EVIDENCIA, nunca una duración de pueblos ni del asentamiento.
+ * Solo CE verificadas: no se convierten edades BP ni se interpreta el texto del período.
+ * La escena y su cámara no intervienen. Sin fecha no se activa evidencia por inferencia.
+ */
+export function evidenciaEnConsulta(pl: HistoricalPlace, consulta: ConsultaTemporal): boolean {
+  if (!consulta.fecha) return false;
+  // El agregado sí declara una fecha de observación estructurada: no se extiende a todo2024.
+  const observacion = pl.indigenous?.aggregate?.datasetDate;
+  if (observacion && /^\d{4}-\d{2}-\d{2}$/.test(observacion)) return consulta.fecha.desde <= observacion && observacion <= consulta.fecha.hasta;
+  const a = Number(consulta.fecha.desde.slice(0, 4)), b = Number(consulta.fecha.hasta.slice(0, 4));
+  return (pl.indigenous?.periods ?? []).some((p) => p.verified && p.scale === 'CE' && p.start !== null && p.end !== null && Math.min(p.start, p.end) <= b && Math.max(p.start, p.end) >= a);
+}
+
+/**
+ * «Antes» conserva un índice documental precolonial (incluidas escalas BP) y exploración de referencias de otras épocas.
+ * Es un contexto de lectura explícito cuando NO hay fecha consultable, no una consulta CE de duración ilimitada.
+ * Las comunidades/INAI se ofrecen allí como referencia fechada, sin acreditar presencia precolonial ni continuidad a 2026.
+ */
+export function sitesForConsulta(pkg: PlacesPackage | undefined, consulta: ConsultaTemporal, contextoPrecolonial = false): SceneSites {
+  const all = indigenousPlaces(pkg);
+  const withPoint = all.filter((p) => sitePoint(p));
+  const contexto = contextoPrecolonial && !consulta.fecha;
+  const admisible = (p: HistoricalPlace) => contexto
+    ? (p.indigenous?.periods ?? []).some((v) => v.verified && v.start !== null && v.end !== null && (v.scale !== 'CE' || Math.min(v.start, v.end) <= PRECOLONIAL_END))
+    : evidenciaEnConsulta(p, consulta);
+  const active = withPoint.filter((p) => p.indigenous!.activation.mode === 'periodo_verificado' && admisible(p));
+  const ids = new Set(active.map((p) => p.id));
+  return {
+    active,
+    explorable: withPoint.filter((p) => !ids.has(p.id)),
+    noPoint: all.filter((p) => !sitePoint(p) && !['comunidad_actual', 'resumen_comunidades_actuales'].includes(p.indigenous!.category) && admisible(p)),
+    contemporary: all.filter((p) => p.indigenous!.category === 'comunidad_actual' && (contexto || admisible(p))),
+    summary: all.find((p) => p.indigenous!.category === 'resumen_comunidades_actuales' && (contexto || admisible(p))) ?? null,
   };
 }
 

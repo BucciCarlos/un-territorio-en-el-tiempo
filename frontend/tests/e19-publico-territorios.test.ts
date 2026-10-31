@@ -121,7 +121,7 @@ describe('inventario: un componente nuevo, enumerado aparte; los 303 originales 
     const raw = JSON.parse(review.bytes.get(FILE)!.toString());
     const conGeoref = raw.asentamientos.filter((a: any) => JSON.stringify(a).includes('georef:INDEC')).map((a: any) => `asentamiento:${a.id}`);
     for (const k of conGeoref) expect(fuera.map((f) => f.registro), k).toContain(k);
-    for (const k of Object.keys(raw)) if (!['schemaVersion', 'role', 'label', 'warning', 'traspasoAEstados', 'asentamientos', 'organizaciones', 'organizacionesSinUbicar', 'redes', 'conexiones', 'secuencias', 'status', 'publicable', 'publicationApproved', 'generadoDe', 'principios', 'recursosExistentes', 'counts'].includes(k)) expect(u.content.sinProyeccion, k).toContain(k);
+    for (const k of Object.keys(raw)) if (!['schemaVersion', 'role', 'label', 'warning', 'traspasoAEstados', 'asentamientos', 'organizaciones', 'organizacionesSinUbicar', 'redes', 'conexiones', 'secuencias', 'acontecimientosVisuales', 'expediciones', 'status', 'publicable', 'publicationApproved', 'generadoDe', 'principios', 'recursosExistentes', 'counts'].includes(k)) expect(u.content.sinProyeccion, k).toContain(k);
     if (fuera.length) expect(u.warnings.join(' ')).toMatch(/sin versión aprobable, FUERA del contenido aprobable/);
   });
   it('el contenido aprobable no conserva marcas ni rutas de revisión, ni rastro de las seis retenciones', () => {

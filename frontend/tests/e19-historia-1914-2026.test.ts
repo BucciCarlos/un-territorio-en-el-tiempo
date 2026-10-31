@@ -3,10 +3,16 @@
  * El portador 1914 sigue DESHABILITADO por decisión del autor (invariante «cortes_habilitados»): Los Andes queda sin geometría validada, con motivo.
  */
 import { describe, expect, it } from 'vitest';
-import { EST, en, propuesta, type Cobertura } from './e19-historia-comun';
+import { EST, TIE, en, propuesta, type Cobertura } from './e19-historia-comun';
+
+import { consultaDirecta } from '../src/temporal/consulta';
+import { consultarTemporal, prepararDocumentos } from '../src/temporal/estadoAtlas';
 
 const P = propuesta('1914-2026');
 const X = P.expectativasPrueba;
+// TX se verifica en sus registros documentales, sin exigir geometría al motor.
+const FICHAS = require('../public/data/narrative/eventos.json').events;
+const LUGARES = require('../public/data/localizaciones/catalogo.json').places;
 const TERR = ['chaco', 'formosa', 'misiones', 'la-pampa', 'neuquen', 'rio-negro', 'chubut', 'santa-cruz', 'tierra-del-fuego'];
 
 const COBERTURA: Cobertura[] = [
@@ -30,20 +36,61 @@ const COBERTURA: Cobertura[] = [
   { i: 17, verifica: () => { const r = en('1957-03-25'); expect(r.condicion('tierra-del-fuego')).toEqual(['territorio_nacional']); expect(r.condicion('antartida-islas')).toEqual(['espacio_atribuido_por_norma']); } },
   { i: 18, verifica: () => { const r = en('1960'); expect(r.portador?.corte).toBe(1960); expect(r.condicion('zona-militar-comodoro-rivadavia')).toEqual([]); expect(r.grupos).not.toContain('1947-chubut'); } },
   { i: 19, verifica: () => { for (const f of ['1970', '1980']) expect(en(f).portador, f).toMatchObject({ corte: 1960, uso: 'referencia_condicionada' }); } },
-  { i: 20, noVerificable: 'Planos de control de 1982 (administración de facto, reclamación, atribución): están en el catálogo como control con fuentes y en las fichas 6E; la consulta directa no reemplaza la supresión de las entradas de la guerra, que se prueba en e4-atlas (malvinas-07).' },
+  { i: 20, verifica: () => {
+    // F6A unificó la supresión directa; esta omisión técnica ya no corresponde.
+    const r = consultarTemporal(consultaDirecta('1982'), null, prepararDocumentos(EST, TIE), 'revision', 'parcial-v1')!;
+    expect(r.resultado.consulta.geometria).toBe('suprimida');
+    expect(r.parcial!.grupos).toEqual([]);
+    expect(r.control.map((c) => c.control.agente)).toEqual(['Reino Unido', 'Argentina', 'Reino Unido']);
+    expect(r.control[1]!.control).toMatchObject({ desde: { tipo: 'dia', valor: '1982-04-02' }, hasta: { tipo: 'dia', valor: '1982-06-14' } });
+    expect(r.entidades.find((e) => e.entidad === 'antartida-islas')!.estados.length).toBeGreaterThan(0);
+  } },
   { i: 21, noVerificable: 'Fin del control en Georgias del Sur (1982-04-25): ficha 6E sin geometría integrada.' },
   { i: 22, noVerificable: '«Control en disputa» propuesto sin geometría: no se integra un indicador nuevo en esta tanda (DECISIONES §3.6).' },
   { i: 23, verifica: () => { const supr = Object.values<any>(require('../public/data/estados/tiempos.json').entradas).filter((t) => t.geometria === 'suprimida'); expect(supr).toHaveLength(19); } },
   { i: 24, noVerificable: 'Ausencia de 6E:p1983 en el paquete público: la verifican las pruebas de publicación (e19-publico-*, publico-e7p3).' },
-  { i: 25, noVerificable: 'Acontecimientos diplomáticos TX: fichas sin geometría (sin cambio de estado en el catálogo, comprobado en #26–#27).' },
+  { i: 25, verifica: () => {
+    for (const [key, fecha, anterior] of [['6E:p1989', '1989-10-19', '1989-10-18'], ['6E:p1990', '1990-02-15', '1990-02-14']]) {
+      const e = FICHAS[key!];
+      expect(e.date).toBe(fecha);
+      expect(e.kind).toBe('acuerdo_diplomatico');
+      expect(e.sources.length).toBeGreaterThan(0);
+      expect(e.cobertura).toMatchObject({ clase: 'sin_respaldo', localizaciones: [] });
+      const condicion = en(fecha!).condicion('antartida-islas');
+      expect(condicion.length).toBeGreaterThan(0);
+      expect(condicion).toEqual(en(anterior!).condicion('antartida-islas'));
+    }
+  } },
   { i: 26, verifica: () => { expect(en('1990-05-12').estadoEntidad('tierra-del-fuego')).toBe('posible'); } },
   { i: 27, verifica: () => { const r = en('1991-05-15'); expect(r.portador).toMatchObject({ corte: 1991, uso: 'observacion_exacta' }); expect(r.grupos).toHaveLength(25); expect(r.condicion('tierra-del-fuego')).toEqual(['provincia']); } },
   { i: 28, verifica: () => { expect(en('1994-08-30').estadoEntidad('ciudad-de-buenos-aires')).toBe('posible'); } },
   { i: 29, verifica: () => { const r = en('1995-01-01'); expect(r.portador).toBeNull(); expect(r.grupos).toEqual([]); expect(r.sedes.size).toBe(0); } },
   { i: 30, verifica: () => { for (const f of ['2001', '2010']) { const r = en(f); expect(r.portador, f).toBeNull(); expect(r.sedes.size).toBe(0); } } },
   { i: 31, verifica: () => { expect(EST.estados.some((s: any) => s.id === 'E-antartida-islas-4')).toBe(false); } },
-  { i: 32, noVerificable: 'Consulta isleña de 2013: ficha TX sin geometría.' },
-  { i: 33, noVerificable: 'Agenda bilateral 2024 y observación INAI fechada: fichas TX y tabla provincial (capa propia), sin territorio.' },
+  { i: 32, verifica: () => {
+    const e = FICHAS['6E:p2013'];
+    expect(e.date).toBe('2013-03-10 – 2013-03-11');
+    expect(e.kind).toBe('hecho_y_posiciones');
+    expect(e.sources.map((s: { ref: string }) => s.ref)).toEqual(expect.arrayContaining(['6E:UK-2013', '6E:AR-2013']));
+    expect(e.consequence).toMatch(/no cerraron la disputa/);
+    expect(e.cobertura).toBeNull();
+    expect(en('2013-03-10..2013-03-11').grupos).toEqual([]);
+  } },
+  { i: 33, verifica: () => {
+    const e = FICHAS['6E:p2024'];
+    expect(e.date).toBe('2024-09-24');
+    expect(e.kind).toBe('acuerdo_diplomatico');
+    expect(e.cobertura.localizaciones).toEqual([]);
+    expect(e.context).toMatch(/fórmula de soberanía de 1989/);
+    const p = LUGARES.find((x: { id: string }) => x.id === 'lugar-ind-inai-resumen');
+    expect(p.references).toEqual([]);
+    expect(p.indigenous.aggregate.datasetDate).toBe('2024-02-23');
+    expect(p.indigenous.protection.policy).toBe('resumen_provincial_sin_centroides');
+    expect(p.indigenous.periods[0]).toMatchObject({ start: 2024, end: 2024, scale: 'CE', verified: true });
+    expect(p.indigenous.periods[0].meaning).toMatch(/no es la fecha de origen/);
+    expect(p.indigenous.periods[0].meaning).toMatch(/ni expresa su situación actual/);
+    expect(en('2024-09-24').grupos).toEqual([]);
+  } },
   { i: 34, verifica: () => { const r = en('2026'); expect(r.portador).toBeNull(); expect(r.grupos).toEqual([]); expect(r.sedes.size).toBe(0); expect(r.ciudades.size).toBeGreaterThan(10); } },
   { i: 35, verifica: () => { for (const f of ['1914', '1930', '1946', '1952', '1957', '1975', '1990', '1994']) { const r = en(f); const sinForma = [...new Set(EST.estados.map((s: any) => s.entidad))].filter((e) => r.estadoEntidad(e as string) && !r.atribucion.has(e as string)); for (const e of sinForma) expect(r.motivo(e as string), `${f} ${e}`).toBeTruthy(); } } },
   { i: 36, noVerificable: 'Ausencia de las retenciones en el paquete público, índices, relaciones y red: pruebas de publicación (e19-publico-*); el motor no publica nada.' },

@@ -1,0 +1,5180 @@
+{
+  "version": "E19-F6B",
+  "comando": "node research/e19/evidencia/f6b/publicacion-inventario.mjs --check",
+  "fuente": {
+    "archivo": "frontend/public/data/territorios/historicos.json",
+    "sha256": "57275bd80c90e78bafc00e99343590e050050c99107280014390701eea100e1b"
+  },
+  "unidades": 304,
+  "aprobacionesReales": 0,
+  "publicacionRealHabilitada": false,
+  "retenciones": [
+    {
+      "id": "scene:s13",
+      "sha256": "41d5a61af827ebcb10313c806bade27a01178fa2086459c93b3203cb81739590"
+    },
+    {
+      "id": "event:ret:ley-947-1878",
+      "sha256": "2130d91dfac1d3cd22cdee66210e9dd643007966034f8d9427a049cbb37722b3"
+    },
+    {
+      "id": "event:ret:ley-14037-1951",
+      "sha256": "1032aef9f20fc16469bad70c9534189cbbbbcda630d9239020ca1607e03de03d"
+    },
+    {
+      "id": "event:ret:ley-23775-1990",
+      "sha256": "542b4e0bc25669cbfd95c35f7624325aae546364d1b5d180733f510afeeea738"
+    },
+    {
+      "id": "event:6D:h32-conquista",
+      "sha256": "20d6d70ecafff3b316f37bb7e68cf4d1b850fdfbf2dd15efd802428724ffc317"
+    },
+    {
+      "id": "event:6E:p1983",
+      "sha256": "0a30eac8788fa85b468de47f5315f91db71d0bb16642abfd5abe7ded2adbd2c4"
+    }
+  ],
+  "componente": {
+    "id": "component:territorios-historicos",
+    "sha256": "00d5a496a0018af9bdf11134dfde6805f6df1140912ad44555adf8452380a609",
+    "problemas": [],
+    "alcances": [
+      "editorial",
+      "historico",
+      "geografico",
+      "derechos",
+      "publicacion"
+    ],
+    "reconocimientos": [
+      "territorios:puntos-son-referencias-actuales",
+      "territorios:sedes-sin-limites",
+      "territorios:continuidad-sin-clasificar",
+      "territorios:proyeccion-filtrada-por-aprobacion"
+    ]
+  },
+  "discrepanciaInformeF5": {
+    "informeAnterior": 49,
+    "arbolRecuperadoReproducido": 55,
+    "desglose": {
+      "asentamientos": 20,
+      "organizaciones": 24,
+      "organizacionesSinUbicar": 0,
+      "conexiones": 11,
+      "redes": 1,
+      "secuencias": 0,
+      "acontecimientosVisuales": 0,
+      "expediciones": 0
+    },
+    "nota": "55 registros con clave individual; la red omitida es derivada, no un registro editorial adicional. El 49 del informe describía un árbol anterior."
+  },
+  "proyeccionF6B": {
+    "camposSinProyeccion": [],
+    "registrosExcluidos": 81,
+    "omitidosPorLista": {
+      "asentamientos": 20,
+      "organizaciones": 24,
+      "organizacionesSinUbicar": 0,
+      "conexiones": 11,
+      "redes": 1,
+      "secuencias": 0,
+      "acontecimientosVisuales": 21,
+      "expediciones": 5
+    },
+    "diferencia": "Se declaran técnicamente acontecimientosVisuales y expediciones; sus 26 registros reales aún citan propuestas sin unidad editorial aprobable. No se sustituyen ni se autorizan sus procedencias."
+  },
+  "excluidosIntencionalmente": [
+    "status",
+    "publicable",
+    "publicationApproved",
+    "generadoDe",
+    "principios",
+    "recursosExistentes",
+    "datos de registros con dependencias no aprobables o no aprobadas"
+  ],
+  "restriccionesHistoricas": [
+    "No publicar la referencia de ciudad como campo de batalla.",
+    "Esquemas de expedición sin trayectorias, coordenadas ni rutas inventadas.",
+    "No truncar fines ni eliminar citas temporales para hacer un registro publicable.",
+    "Se preservan las seis retenciones."
+  ],
+  "registros": [
+    {
+      "id": "visual:6D:h04-mayo",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h04-mayo.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h04-mayo",
+          "point:buenos-aires"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h04-mayo",
+          "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6F:bandera-belgrano-rosario-1812",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6F:bandera-belgrano-rosario-1812.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6F:bandera-belgrano-rosario-1812",
+          "point:rosario"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6F:bandera-belgrano-rosario-1812",
+          "sha256": "e3433dbe5c50c630da715fcc303fa122110a5e002af82f0f8b609335b51e55e3",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:rosario",
+          "sha256": "d6cc511cba9afc1a73dc07d7e1e20a2662fbfc908a2359a1c47299cb2730e85f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h07-exodo",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h07-exodo.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h07-exodo",
+          "point:jujuy"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h07-exodo",
+          "sha256": "27f2b7ec4ca31b54bc01bf679295cad59a276c5ee3cf67bf1219fe4d87c421a2",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:jujuy",
+          "sha256": "5f1815c42ced99d29c3276176c4625f606d6cc7148d6eb311fdfff4f23fc9d5a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h08-tucuman",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h08-tucuman.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h08-tucuman",
+          "point:tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h08-tucuman",
+          "sha256": "fdcfd5cb040b4e6fe06c61284a325f9819eaaae9222a8e39f259eb6e3ba8b4a3",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h10-san-lorenzo",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h10-san-lorenzo.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h10-san-lorenzo",
+          "point:san-lorenzo"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h10-san-lorenzo",
+          "sha256": "7b1f738e4f2521695b334c3e752aa5909afd3e30ea7a894443978c08ff89bfb8",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:san-lorenzo",
+          "sha256": "5005d64407d9939b007b2477ad92bcbbf13e5c168a3a841a5db17335024c8893",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h11-salta",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h11-salta.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h11-salta",
+          "point:salta"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h11-salta",
+          "sha256": "173c4417e1dbb5a2ac84fa43781236956dbb0245ab79e6dac444f4ddc9ad313f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h12-reveses",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h12-reveses.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h12-reveses",
+          "point:bolivia"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h12-reveses",
+          "sha256": "97d9091c3c4db5f444324548fd937b729306dca29d553bcc4143a1f218c4f52d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:bolivia",
+          "sha256": "9114c1d702093b4e586580b0b07fdcfbee41ad2b7ad937e4722b6651978dc139",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h16-congreso",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h16-congreso.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h16-congreso",
+          "point:casa-tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h16-congreso",
+          "sha256": "90fa0ee645cce5a4cddc12439a23c8c6888a6cc7c914f123968b6eca73348176",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:casa-tucuman",
+          "sha256": "c909010f8ba3017379db5ef69dc912201358d6b311a8cf559a02dbeb547c1fbc",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h17-independencia",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h17-independencia.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h17-independencia",
+          "point:casa-tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h17-independencia",
+          "sha256": "b066ff43659a4e4a20c2260a83298ab33162948e2c765b2823c7fac7f94fec9b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:casa-tucuman",
+          "sha256": "c909010f8ba3017379db5ef69dc912201358d6b311a8cf559a02dbeb547c1fbc",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h19-andes",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h19-andes.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h19-andes",
+          "point:mendoza"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h19-andes",
+          "sha256": "34038ebfc13562874dfab8615c20c15a16af402c83115f3d2661b37a747febf8",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h20-maipu",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h20-maipu.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h20-maipu",
+          "point:maipu-chile"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h20-maipu",
+          "sha256": "318feb13f70449d69a214ab1ffc51499c5c5de6acca8008b5e3f51389fe89640",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:maipu-chile",
+          "sha256": "ed61d500db0870f5ef56bf1180d99deb7e0af96a12b6f269d259da4cc9e61b1a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:5D:pacto-pilar-1820",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:5D:pacto-pilar-1820.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:5D:pacto-pilar-1820",
+          "point:pilar"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:pacto-pilar-1820",
+          "sha256": "e9f0bca9828a1a358cc4f599991e0bf93713d5f8aa21019f9a25741d534a531d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:pilar",
+          "sha256": "38ae486835a2cd7eeaa76e90d0d1ba8cf6afe45fe56ab076d215c5dcab6a2262",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h22-autonomias",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h22-autonomias.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h22-autonomias",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h22-autonomias",
+          "sha256": "9c2fd53e2a05bf25e1cd900f848bab1e54e97c0f7f8b2b41ef20ecbcdd1abd61",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h25-pacto-federal",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h25-pacto-federal.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h25-pacto-federal",
+          "point:santa-fe"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:5D:acuerdo-san-nicolas-1852",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:5D:acuerdo-san-nicolas-1852.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:5D:acuerdo-san-nicolas-1852",
+          "point:san-nicolas"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:acuerdo-san-nicolas-1852",
+          "sha256": "7d4f365564f75f1b36d07d5b7a625e5462d8c9a21a059c233909bea4bdf5657c",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:san-nicolas",
+          "sha256": "ef47136aec3af7f15734137af3f37358d5ebd2f33a54d08919da2da8dee26b43",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h28-dos-organizaciones",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h28-dos-organizaciones.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h28-dos-organizaciones",
+          "point:buenos-aires"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h28-dos-organizaciones",
+          "sha256": "0a7e3805ab3c9a9564194f4f70f6b8783a93494bfcd94c2f7e043b56da43174a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:5D:constitucion-1853",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:5D:constitucion-1853.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:5D:constitucion-1853",
+          "point:santa-fe"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:constitucion-1853",
+          "sha256": "44af90805fa0051847db5e3553ab29cfab45189a467df7da95704eb2aaddc692",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6S:T31",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6S:T31.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6S:T31",
+          "point:buenos-aires"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T31",
+          "sha256": "1b8354378ca3d4d5ea5e1a6412f398e7d6c6b3f6e4e98dac44f075c9b7fe5e1d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:5D:pacto-flores-1859",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:5D:pacto-flores-1859.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:5D:pacto-flores-1859",
+          "point:flores"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:pacto-flores-1859",
+          "sha256": "bced8c9bf336b26536c1f4e7335a8ba86a33c36d2e2db8c737d6567cb8dab438",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:flores",
+          "sha256": "cab0e0cc9bf105a36dfed1f669e9839103bba2f6c3455ba9b67365bed74b1cd1",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6D:h30-pavon-mitre",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6D:h30-pavon-mitre.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6D:h30-pavon-mitre",
+          "point:rueda"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6D:h30-pavon-mitre",
+          "sha256": "88beab171dfe966c5326114280849e57313649965e66f5d4b8dd8883b09d0c91",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:rueda",
+          "sha256": "d39e9c25bf1c992139e663aab78c33895ff612c503d93498727c2a3169977471",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "visual:6E:g0528",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "visual:6E:g0528.segun: fecha o dato citado de una fuente que no es una unidad aprobable («E19-VR»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6E:g0528",
+          "point:goose-green"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6E:g0528",
+          "sha256": "07f4354a4a6c2ef57bbd7c92c5a80cb12645b2e1cdf17bed53131e2cc05e795e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:goose-green",
+          "sha256": "eead27ca7832b3a85ab785e244894109615b54ca87ff5144c2e2d43042757f29",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "expedicion:solis-1516",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "expedicion:solis-1516.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:solis-estuario-1516"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:solis-estuario-1516",
+          "sha256": "5cbf23160a39c38d21690ab0ffa4761198c604c177c521b18a94188f2f0a8a7d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "expedicion:magallanes-1520",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "expedicion:magallanes-1520.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:magallanes-san-julian-1520"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:magallanes-san-julian-1520",
+          "sha256": "cffb61849833582fa36b5070c5209fb5bcc43516f15bd49545be45460a7cc49b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "expedicion:caboto-garcia-1526-1530",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "expedicion:caboto-garcia-1526-1530.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:sancti-spiritu-1527",
+          "event:6R:caboto-garcia-1526-1530"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:sancti-spiritu-1527",
+          "sha256": "032acc472a9071ef579f365063a4104301a5ab3f4f0a4850d1ed2c13a7ac114c",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:caboto-garcia-1526-1530",
+          "sha256": "a61a188bc3b92b87d50aaa3348efe6580db4c2573ccba72f0776e1bf51a8d32b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "expedicion:almagro-1535-1536",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "expedicion:almagro-1535-1536.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:almagro-noa-1535-1536"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:almagro-noa-1535-1536",
+          "sha256": "9eafbbf734d1fdcbd60c1663a06b14e90db9921412f376fdab2657813fe3590b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "expedicion:rojas-1543-1546",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "expedicion:rojas-1543-1546.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:rojas-entrada-1543-1546"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:rojas-entrada-1543-1546",
+          "sha256": "ed537ff8ee0dc76b1aeaee1d8b2d42fc9b3f404f83de5aaf16900e68fe9a0bb6",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:sancti-spiritu",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6C:sancti-spiritu-1527",
+          "point:gaboto"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:sancti-spiritu-1527",
+          "sha256": "032acc472a9071ef579f365063a4104301a5ab3f4f0a4850d1ed2c13a7ac114c",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:gaboto",
+          "sha256": "9206834b66070873e7c382652d52eba6ed34dfced61faba8eacfd41c3f5a17d4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:buenos-aires-1536",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6C:buenos-aires-1536"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:buenos-aires-1536",
+          "sha256": "99a71e71436c971128bad9d0d1583bc2197d0c7bec53fe53ae8c10d578e0f3a2",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:barco-i",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6C:el-barco-1550",
+          "place:lugar-barco-i"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:el-barco-1550",
+          "sha256": "cb2d02359ef38a050e7ac54bb9c2623677275455de049fdcd5b36ad1fe2e394d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:barco-ii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6R:barco-ii-1551",
+          "place:lugar-barco-ii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:barco-ii-1551",
+          "sha256": "072cc08fa81b45a15a3d93a058d3c6958e9b994cdcfcf43160bec1e2149c0540",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-ii",
+          "sha256": "c4d05ce2cc45f3e59d68f5eda2ef499c5c097fccb8e7e50f28eb4386c229f501",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:barco-iii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6R:barco-iii-1552",
+          "place:lugar-barco-iii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:barco-iii-1552",
+          "sha256": "fa924fe0fcfb26b6cf3a1d837f8260a3bc25a577cd6864c4d5a7df932d3f6d0b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-iii",
+          "sha256": "5f9dabb33ea56048e71a6d9d83dbeab4765259cdcaa3e78dc90b274c9a8b2d0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:santiago-del-estero",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:santiago-del-estero.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:santiago-del-estero-1553",
+          "place:lugar-santiago-1553",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:santiago-del-estero-1553",
+          "sha256": "3f98cab4e883c71be4864ddee640b09253934adbb63a9d80c5f130e33747139e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-santiago-1553",
+          "sha256": "a42d9962ed61aa9560515b3e4080fe106d867c1d83a640681312ba34d3ef50f4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:mendoza",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:mendoza.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:mendoza-1561",
+          "point:mendoza"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:mendoza-1561",
+          "sha256": "a4a0cdfbedb98c123d37a3ecfd4676bedc45b4034c7b9b111831d14edbb6e675",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:san-juan",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:san-juan.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:san-juan-1562",
+          "point:san-juan"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:san-juan-1562",
+          "sha256": "7505388734641b17937969e1a54a6f1a4bbec0a591a17d3aed6cf8bbb17d0737",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:san-juan",
+          "sha256": "e008862254bc921852e69777bd26ab65c03bbba042d9521750d61b75cd003a68",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:san-miguel-de-tucuman",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:san-miguel-de-tucuman.ubicaciones[1].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:tucuman-ibatín-1565",
+          "event:6R:ibatín-to-la-toma-1685",
+          "place:lugar-barco-i",
+          "point:tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:tucuman-ibatín-1565",
+          "sha256": "4d544c5d3f4ceb93c2350cb665c393adb18175926da3fe7b3762f25cc5ec384a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:ibatín-to-la-toma-1685",
+          "sha256": "fee0a72678031b2361b59aea8ebde6e0d4446faa1976996e152568ef64fdd129",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:cordoba",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:cordoba.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:cordoba-1573",
+          "point:cordoba"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:cordoba-1573",
+          "sha256": "ac305b08251060bb04766f135d69cdbe43d755fcc26eaa26653c87efa0841530",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:cordoba",
+          "sha256": "4f2808203407191f73e58227d5585aa00cfcbe4eaae0f5036d9b6349d9d55dc7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:santa-fe",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:santa-fe.ubicaciones[1].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:santa-fe-1573",
+          "event:6R:santa-fe-old-to-current",
+          "point:santa-fe",
+          "point:santa-fe-vieja"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:santa-fe-1573",
+          "sha256": "cce383fc45453b651d5951aca641d3009dec1b7d1ee0d770dc4fb5ec26ad7300",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:santa-fe-old-to-current",
+          "sha256": "ee86be9e0ffd985a5afbd4bd1242e0884cb33d8ae083989402fb583f37e8d2fe",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe-vieja",
+          "sha256": "be5e064eae889ef2db1043806e9c7cd6972f0394dd84e342633d3cd4b3401206",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:buenos-aires",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:buenos-aires.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:buenos-aires-1580",
+          "point:buenos-aires"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:buenos-aires-1580",
+          "sha256": "a8ae165017feab9ac560b75d4952e98092e347798d03e178c43772a24a3ea089",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:salta",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:salta.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:salta-1582",
+          "point:salta"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:salta-1582",
+          "sha256": "a80292f30cf47737bdc04649234c6bd62a9e5d9d0b4cb052fa13ee5f321ab37d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:corrientes",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:corrientes.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:corrientes-1588",
+          "point:corrientes"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:corrientes-1588",
+          "sha256": "b184c975c5c01c932ae6df4bd69ed07671063d7988c5f8390158bd1229d6fbdd",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:corrientes",
+          "sha256": "01fcee038c6f041ffff0815d924670f3299245c44a369c8f5abfd48ee77d646a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:la-rioja",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:la-rioja.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:la-rioja.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:la-rioja-1591"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:la-rioja-1591",
+          "sha256": "cfd022fdd793da15cbddf3f233bc96117d0a967464e6a393ad3813559c0c3ad5",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:jujuy",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:jujuy.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:jujuy-1593",
+          "point:jujuy"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:jujuy-1593",
+          "sha256": "35647edc54759fa31ecb7e1eac8b2550652d73e2efa7b4273178ee78a5926c19",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:jujuy",
+          "sha256": "5f1815c42ced99d29c3276176c4625f606d6cc7148d6eb311fdfff4f23fc9d5a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:san-luis",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:san-luis.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)",
+        "asentamiento:san-luis.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)",
+        "asentamiento:san-luis.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:san-luis.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:catamarca",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:catamarca.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+        "asentamiento:catamarca.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+        "asentamiento:catamarca.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:catamarca.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:esteco",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:esteco.vigenciaSinPunto.desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+        "asentamiento:esteco.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:oran",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:oran.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)",
+        "asentamiento:oran.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)",
+        "asentamiento:oran.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:oran.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:la-plata",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:la-plata.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:la-plata.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:la-plata.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:la-plata.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:resistencia",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:resistencia.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:resistencia.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:resistencia.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:resistencia.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:formosa",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:formosa.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:formosa.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:formosa.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:formosa.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:santa-rosa-de-toay",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:santa-rosa-de-toay.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:santa-rosa-de-toay.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:santa-rosa-de-toay.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "asentamiento:santa-rosa-de-toay.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "asentamiento:colonia-galesa-chubut",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "asentamiento:colonia-galesa-chubut.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:colonia-galesa-chubut.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "asentamiento:colonia-galesa-chubut.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (geo/jurisdicciones/1869.json)",
+        "asentamiento:colonia-galesa-chubut.origen: sin acontecimiento del inventario (propuesta_e19)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": []
+      },
+      "unidades": [],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-TUC-COL",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-TUC-COL.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+        "organizacion:6S:E-TUC-COL.fasesSede[1].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («H3: sede desconocida en 1776–1783; no extender Santiago ni S»)",
+        "organizacion:6S:E-TUC-COL.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:salta",
+          "point:santiago"
+        ],
+        "alguna": [
+          "event:6R:gobernacion-tucuman-1563",
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:gobernacion-tucuman-1563",
+          "sha256": "e194636ea0688206002eef44f0ecf27ce27936c9ebcaf0d1d2043f0cb9d34be8",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-RP1617",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-RP1617.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:buenos-aires"
+        ],
+        "alguna": [
+          "event:6S:T07"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T07",
+          "sha256": "4141d4bb19bb7209dd4e94a91917645e1015b1cc987be4f66733b78c60eb17e0",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-CUYO-COL",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:mendoza"
+        ],
+        "alguna": [
+          "event:6C:virreinato-1776"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:virreinato-1776",
+          "sha256": "08a73df3b96c4a620a8379e49a08748601ffa9be9264239ef83bee47bede9a3d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-VRP",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-VRP.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:buenos-aires"
+        ],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782",
+          "event:6C:virreinato-1776",
+          "event:6D:h04-mayo"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6C:virreinato-1776",
+          "sha256": "08a73df3b96c4a620a8379e49a08748601ffa9be9264239ef83bee47bede9a3d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h04-mayo",
+          "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-I-BA",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:buenos-aires"
+        ],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782",
+          "event:6D:h04-mayo",
+          "event:6S:T14",
+          "event:6S:T16",
+          "event:6S:T17"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h04-mayo",
+          "sha256": "dd93decd2f06db1c73d3cf37465a1e43b685048d3e2dfe44c97ade3dfc3ce415",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T14",
+          "sha256": "7eb62da44eecd32929d0bdafe6dab8dd1d054c1455417e45c0fc856a7ea7cf7e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T16",
+          "sha256": "f0c280419f4b1ee1dec205e8a8d83dfd15094e9dfce740a6afe1191459ded5b6",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T17",
+          "sha256": "04a1936300b96bcc8c1b59cec539c175d1d7d9f00803f71cf4b5961bb24a587b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-PLAN-MZA",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-PLAN-MZA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:mendoza"
+        ],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782",
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-PLAN-TUC",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-PLAN-TUC.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:tucuman"
+        ],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782",
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-I-CBA",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-I-CBA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:cordoba"
+        ],
+        "alguna": [
+          "event:6S:T10",
+          "event:6S:T13",
+          "event:6S:T21",
+          "event:6S:T22"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T13",
+          "sha256": "4557e120eb050af44b48798136e49a6610b427a5b956ce035b2d4ec048913404",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T21",
+          "sha256": "cb2677fee3cde544ecdb512ec7bf086940b6037e969f41819cb6fb0f5c61b2d7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T22",
+          "sha256": "8d5c9009dd77215676c79649f0c8a7035707587be73e5e91da2051f478525069",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:cordoba",
+          "sha256": "4f2808203407191f73e58227d5585aa00cfcbe4eaae0f5036d9b6349d9d55dc7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-I-SALTA",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-I-SALTA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "point:salta"
+        ],
+        "alguna": [
+          "event:6S:T10",
+          "event:6S:T15"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T15",
+          "sha256": "e4298b682cf4445110a6694c1364ec412720121590f7a31fa5a809c0f3d036e4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-CUYO1813",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:mendoza"
+        ],
+        "alguna": [
+          "event:6S:T13",
+          "event:6S:T18",
+          "event:6S:T19",
+          "event:6S:T20"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T13",
+          "sha256": "4557e120eb050af44b48798136e49a6610b427a5b956ce035b2d4ec048913404",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T18",
+          "sha256": "1ccce57f81b9646bf49c5154c60826b19abe6bb8d10e97867f730e34b302653a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T19",
+          "sha256": "39ddf0fbd361e892f8ac80914a0441c946343cf21d66dc81c97030bc3c70ad11",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T20",
+          "sha256": "aa3b2247b100c09ba89d9f478d9bfc0c008c6e031ad3962caf38cf9ec8154ebc",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-CORR",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:corrientes"
+        ],
+        "alguna": [
+          "event:6D:h25-pacto-federal",
+          "event:6S:T14"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T14",
+          "sha256": "7eb62da44eecd32929d0bdafe6dab8dd1d054c1455417e45c0fc856a7ea7cf7e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:corrientes",
+          "sha256": "01fcee038c6f041ffff0815d924670f3299245c44a369c8f5abfd48ee77d646a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-SALTA1814",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:salta"
+        ],
+        "alguna": [
+          "event:6S:T15",
+          "event:6S:T27"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T15",
+          "sha256": "e4298b682cf4445110a6694c1364ec412720121590f7a31fa5a809c0f3d036e4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T27",
+          "sha256": "5d645e7fc89ed35d89f6e45b983b432d102d45d401236f31bb9f9b56336a4876",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-TUC1814",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:tucuman"
+        ],
+        "alguna": [
+          "event:6S:T15",
+          "event:6S:T23",
+          "event:6S:T25"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T15",
+          "sha256": "e4298b682cf4445110a6694c1364ec412720121590f7a31fa5a809c0f3d036e4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T23",
+          "sha256": "34829585dbf55be710625a200f8e1e2d4d46feb5f2639780135590aab2b42d28",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T25",
+          "sha256": "d54aff29ed271eb7017462521ceb4a77e681781cf5795a545f90bbc4b6679328",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-SF",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:santa-fe"
+        ],
+        "alguna": [
+          "event:6D:h25-pacto-federal",
+          "event:6S:T16"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T16",
+          "sha256": "f0c280419f4b1ee1dec205e8a8d83dfd15094e9dfce740a6afe1191459ded5b6",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-BA",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-BA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:6S:E-BA.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-BA.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:buenos-aires"
+        ],
+        "alguna": [
+          "event:5D:pacto-flores-1859",
+          "event:6D:h25-pacto-federal",
+          "event:6D:h28-dos-organizaciones",
+          "event:6S:T17",
+          "event:6S:T34",
+          "event:6S:T37"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:5D:pacto-flores-1859",
+          "sha256": "bced8c9bf336b26536c1f4e7335a8ba86a33c36d2e2db8c737d6567cb8dab438",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h28-dos-organizaciones",
+          "sha256": "0a7e3805ab3c9a9564194f4f70f6b8783a93494bfcd94c2f7e043b56da43174a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T17",
+          "sha256": "04a1936300b96bcc8c1b59cec539c175d1d7d9f00803f71cf4b5961bb24a587b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T34",
+          "sha256": "580de2d46edbdd7105d8f7d9340153ee3998e1d390e5294de637a93c2b69b28d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T37",
+          "sha256": "e4df3e4b292adec288f46aadeefad1e846a2d02ab6974264083db6155b2d7405",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-CBA",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:cordoba"
+        ],
+        "alguna": [
+          "event:6S:T22",
+          "event:6S:T37"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T22",
+          "sha256": "8d5c9009dd77215676c79649f0c8a7035707587be73e5e91da2051f478525069",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T37",
+          "sha256": "e4df3e4b292adec288f46aadeefad1e846a2d02ab6974264083db6155b2d7405",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:cordoba",
+          "sha256": "4f2808203407191f73e58227d5585aa00cfcbe4eaae0f5036d9b6349d9d55dc7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-TUC-REP",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:tucuman"
+        ],
+        "alguna": [
+          "event:6S:T24"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T24",
+          "sha256": "2e2815fe8c808506e048a62b61595df68a6bb4fc788a183b4a60fdb658abfd0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-MZA",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:mendoza"
+        ],
+        "alguna": [
+          "event:6S:T20"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T20",
+          "sha256": "aa3b2247b100c09ba89d9f478d9bfc0c008c6e031ad3962caf38cf9ec8154ebc",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-SJ",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:san-juan"
+        ],
+        "alguna": [
+          "event:6S:T19"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T19",
+          "sha256": "39ddf0fbd361e892f8ac80914a0441c946343cf21d66dc81c97030bc3c70ad11",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:san-juan",
+          "sha256": "e008862254bc921852e69777bd26ab65c03bbba042d9521750d61b75cd003a68",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-SDE",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:santiago"
+        ],
+        "alguna": [
+          "event:6S:T23"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T23",
+          "sha256": "34829585dbf55be710625a200f8e1e2d4d46feb5f2639780135590aab2b42d28",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-TUC",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:tucuman"
+        ],
+        "alguna": [
+          "event:6S:T25"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T25",
+          "sha256": "d54aff29ed271eb7017462521ceb4a77e681781cf5795a545f90bbc4b6679328",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-JUJ",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "component:estados",
+          "point:jujuy"
+        ],
+        "alguna": [
+          "event:6S:T27"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T27",
+          "sha256": "5d645e7fc89ed35d89f6e45b983b432d102d45d401236f31bb9f9b56336a4876",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:jujuy",
+          "sha256": "5f1815c42ced99d29c3276176c4625f606d6cc7148d6eb311fdfff4f23fc9d5a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-BA-EST",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "point:buenos-aires"
+        ],
+        "alguna": [
+          "event:5D:pacto-flores-1859",
+          "event:6D:h28-dos-organizaciones",
+          "event:6S:T31",
+          "event:6S:T34"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:pacto-flores-1859",
+          "sha256": "bced8c9bf336b26536c1f4e7335a8ba86a33c36d2e2db8c737d6567cb8dab438",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h28-dos-organizaciones",
+          "sha256": "0a7e3805ab3c9a9564194f4f70f6b8783a93494bfcd94c2f7e043b56da43174a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T31",
+          "sha256": "1b8354378ca3d4d5ea5e1a6412f398e7d6c6b3f6e4e98dac44f075c9b7fe5e1d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T34",
+          "sha256": "580de2d46edbdd7105d8f7d9340153ee3998e1d390e5294de637a93c2b69b28d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-SL",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-SL.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-SL.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-SL.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [
+          "event:6S:T18"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T18",
+          "sha256": "1ccce57f81b9646bf49c5154c60826b19abe6bb8d10e97867f730e34b302653a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-LR",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-LR.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-LR.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-LR.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [
+          "event:6S:T21"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T21",
+          "sha256": "cb2677fee3cde544ecdb512ec7bf086940b6037e969f41819cb6fb0f5c61b2d7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-CAT",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-CAT.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-CAT.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-CAT.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [
+          "event:6S:T25"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T25",
+          "sha256": "d54aff29ed271eb7017462521ceb4a77e681781cf5795a545f90bbc4b6679328",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-ER",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-ER.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)",
+        "organizacion:6S:E-ER.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:6S:E-ER.fasesSede[2].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER.fasesSede[2].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [
+          "event:6D:h25-pacto-federal",
+          "event:6S:T14",
+          "event:6S:T30",
+          "event:6S:T32",
+          "event:6S:T37"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T14",
+          "sha256": "7eb62da44eecd32929d0bdafe6dab8dd1d054c1455417e45c0fc856a7ea7cf7e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T30",
+          "sha256": "5c455e09d123f0bb604dc19ce4087d407bd58f8c81b6aca6e96606b3855256ce",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T32",
+          "sha256": "07e29d8efe071643838eab258415a260989227587f74e39f041e50ae92f665ef",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T37",
+          "sha256": "e4df3e4b292adec288f46aadeefad1e846a2d02ab6974264083db6155b2d7405",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:6S:E-ER-FED",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-ER-FED.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER-FED.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-ER-FED.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T30",
+          "event:6S:T32"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T30",
+          "sha256": "5c455e09d123f0bb604dc19ce4087d407bd58f8c81b6aca6e96606b3855256ce",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T32",
+          "sha256": "07e29d8efe071643838eab258415a260989227587f74e39f041e50ae92f665ef",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:6S:E-CONF",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:6S:E-CONF.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-CONF.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:6S:E-CONF.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+      ],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:constitucion-1853",
+          "event:5D:pacto-flores-1859",
+          "event:6D:h25-pacto-federal",
+          "event:6D:h28-dos-organizaciones",
+          "event:6S:T30",
+          "event:6S:T34",
+          "event:6S:T37"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:constitucion-1853",
+          "sha256": "44af90805fa0051847db5e3553ab29cfab45189a467df7da95704eb2aaddc692",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:5D:pacto-flores-1859",
+          "sha256": "bced8c9bf336b26536c1f4e7335a8ba86a33c36d2e2db8c737d6567cb8dab438",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h25-pacto-federal",
+          "sha256": "fe269e36a0c0c971810b93406662c10a1159b8f2472257bcce1e4eacc01e6b07",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6D:h28-dos-organizaciones",
+          "sha256": "0a7e3805ab3c9a9564194f4f70f6b8783a93494bfcd94c2f7e043b56da43174a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T30",
+          "sha256": "5c455e09d123f0bb604dc19ce4087d407bd58f8c81b6aca6e96606b3855256ce",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T34",
+          "sha256": "580de2d46edbdd7105d8f7d9340153ee3998e1d390e5294de637a93c2b69b28d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T37",
+          "sha256": "e4df3e4b292adec288f46aadeefad1e846a2d02ab6974264083db6155b2d7405",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "organizacion:E19:sede-patagonia",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-patagonia.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-patagonia.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-patagonia.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-patagonia: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-chaco",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-chaco.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-chaco.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-chaco.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-chaco.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-chaco.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-chaco: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-formosa",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-formosa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-formosa.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-formosa.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-formosa.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-formosa.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-formosa: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-misiones",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-misiones.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-misiones.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-misiones.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-misiones: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-la-pampa",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-la-pampa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-la-pampa.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-la-pampa.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-la-pampa.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-la-pampa.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+        "organizacion:E19:sede-la-pampa: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-neuquen",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-neuquen.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-neuquen.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-neuquen.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-neuquen: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-rio-negro",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-rio-negro.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-rio-negro.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-rio-negro.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-rio-negro: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-chubut",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-chubut.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-chubut.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-chubut.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-chubut: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-santa-cruz",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-santa-cruz.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-santa-cruz.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-santa-cruz.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-santa-cruz: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "organizacion:E19:sede-zona-militar",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "organizacion:E19:sede-zona-militar.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-zona-militar.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+        "organizacion:E19:sede-zona-militar.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+        "organizacion:E19:sede-zona-militar: ningún acontecimiento del inventario respalda sus datos"
+      ],
+      "dependencias": {
+        "todas": [
+          "component:estados"
+        ],
+        "alguna": [],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "component:estados",
+          "sha256": "34b98fc793867629be3398bd505c55d79842d300f09053086c6cf8f98ac67134",
+          "existe": true,
+          "retenida": false,
+          "problemas": [
+            "estados/estados.json: marcador de contenido de revisión /\"pending\"/",
+            "estados/estados.json.portadores.atribucion-1869.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1895.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1947.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1960.license: licencia pendiente o incompleta",
+            "estados/estados.json.portadores.atribucion-1991.license: licencia pendiente o incompleta"
+          ],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": [
+        "component:estados"
+      ]
+    },
+    {
+      "id": "sinUbicar:6S:E-PERU",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6C:virreinato-1776",
+          "event:6R:gobernacion-tucuman-1563",
+          "event:6S:T04"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6C:virreinato-1776",
+          "sha256": "08a73df3b96c4a620a8379e49a08748601ffa9be9264239ef83bee47bede9a3d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:gobernacion-tucuman-1563",
+          "sha256": "e194636ea0688206002eef44f0ecf27ce27936c9ebcaf0d1d2043f0cb9d34be8",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T04",
+          "sha256": "556e38f53b19ed4859a78824896b26f3a42f06619203ed500f22ce6a7731ac80",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-CHILE",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6R:gobernacion-tucuman-1563",
+          "event:6S:T03",
+          "event:6S:T05"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6R:gobernacion-tucuman-1563",
+          "sha256": "e194636ea0688206002eef44f0ecf27ce27936c9ebcaf0d1d2043f0cb9d34be8",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T03",
+          "sha256": "6d09324a82e1944cb96a9d0d94bc92bf90dd8189fc89317a54765d751e249d48",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T05",
+          "sha256": "3a9539729a755de4f9691010dcba6b4b537d8c5d6af8573ac7bd7ef08f6d9a18",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-NLEON",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T02"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T02",
+          "sha256": "b6c3e1f48a493c9482476894ad066f63564cb0285258e430081d3c86c47fef76",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-NAND",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T01"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T01",
+          "sha256": "e383b1d5a38602dab47b83e5c4ed548052f615e5cbc3eb7569e48ba39625eeaf",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-RP-PY",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T07"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T07",
+          "sha256": "4141d4bb19bb7209dd4e94a91917645e1015b1cc987be4f66733b78c60eb17e0",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-PY1617",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T07"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T07",
+          "sha256": "4141d4bb19bb7209dd4e94a91917645e1015b1cc987be4f66733b78c60eb17e0",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-I-ASU",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-I-POT",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-I-PAZ",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-I-CHA",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-I-COCHA",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-PLAN-SCZ",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ordenanza-intendentes-1782",
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ordenanza-intendentes-1782",
+          "sha256": "70875b51b8c53669be65b147edf4a449e71924e3aa0e3ca8a130a1983d07ec0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-G-MON",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-G-MIS",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-G-MOX",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-G-CHI",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T10"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T10",
+          "sha256": "96d0e1a5d71fc1901760560215a5238c16c9dcd07fe7cfb3b074146112368881",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-ER-REP",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:6S:T24"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T24",
+          "sha256": "2e2815fe8c808506e048a62b61595df68a6bb4fc788a183b4a60fdb658abfd0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "sinUbicar:6S:E-NAC1862",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [],
+        "alguna": [
+          "event:5D:ley-28-1862",
+          "event:6S:T36"
+        ],
+        "requiereAlguna": true,
+        "referencias": []
+      },
+      "unidades": [
+        {
+          "id": "event:5D:ley-28-1862",
+          "sha256": "390d69757c5611d508a76ae79f60d01c9b67f2b82d54ee1445e4c6e8e22425c5",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6S:T36",
+          "sha256": "40b1cf7e071c130fcdbb9cc4dd2f7d7dc55086e498520ecd5d38ba9de27bc76b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:red-tucuman-ibatin",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:tucuman-ibatín-1565",
+          "place:lugar-barco-i",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:tucuman-ibatín-1565"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:tucuman-ibatín-1565",
+          "sha256": "4d544c5d3f4ceb93c2350cb665c393adb18175926da3fe7b3762f25cc5ec384a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:red-tucuman-cordoba",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:cordoba-1573",
+          "point:cordoba",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:cordoba-1573"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:cordoba-1573",
+          "sha256": "ac305b08251060bb04766f135d69cdbe43d755fcc26eaa26653c87efa0841530",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:cordoba",
+          "sha256": "4f2808203407191f73e58227d5585aa00cfcbe4eaae0f5036d9b6349d9d55dc7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:red-tucuman-salta",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:salta-1582",
+          "point:salta",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:salta-1582"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:salta-1582",
+          "sha256": "a80292f30cf47737bdc04649234c6bd62a9e5d9d0b4cb052fa13ee5f321ab37d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:red-tucuman-la-rioja",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "conexion:red-tucuman-la-rioja.destino.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:la-rioja-1591",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6R:la-rioja-1591"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6R:la-rioja-1591",
+          "sha256": "cfd022fdd793da15cbddf3f233bc96117d0a967464e6a393ad3813559c0c3ad5",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:red-tucuman-jujuy",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:jujuy-1593",
+          "point:jujuy",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:jujuy-1593"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:jujuy-1593",
+          "sha256": "35647edc54759fa31ecb7e1eac8b2550652d73e2efa7b4273178ee78a5926c19",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:jujuy",
+          "sha256": "5f1815c42ced99d29c3276176c4625f606d6cc7148d6eb311fdfff4f23fc9d5a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:traslado-santa-fe",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:santa-fe-old-to-current",
+          "point:santa-fe",
+          "point:santa-fe-vieja"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:santa-fe-1573",
+          "event:6R:santa-fe-old-to-current"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:santa-fe-1573",
+          "sha256": "cce383fc45453b651d5951aca641d3009dec1b7d1ee0d770dc4fb5ec26ad7300",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:santa-fe-old-to-current",
+          "sha256": "ee86be9e0ffd985a5afbd4bd1242e0884cb33d8ae083989402fb583f37e8d2fe",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe-vieja",
+          "sha256": "be5e064eae889ef2db1043806e9c7cd6972f0394dd84e342633d3cd4b3401206",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:traslado-san-miguel",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:ibatín-to-la-toma-1685",
+          "place:lugar-barco-i",
+          "point:tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:tucuman-ibatín-1565",
+          "event:6R:ibatín-to-la-toma-1685"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:tucuman-ibatín-1565",
+          "sha256": "4d544c5d3f4ceb93c2350cb665c393adb18175926da3fe7b3762f25cc5ec384a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:ibatín-to-la-toma-1685",
+          "sha256": "fee0a72678031b2361b59aea8ebde6e0d4446faa1976996e152568ef64fdd129",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:barco-i-ii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6C:el-barco-1550",
+          "place:lugar-barco-i",
+          "place:lugar-barco-ii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:el-barco-1550",
+          "event:6R:barco-ii-1551"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:el-barco-1550",
+          "sha256": "cb2d02359ef38a050e7ac54bb9c2623677275455de049fdcd5b36ad1fe2e394d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:barco-ii-1551",
+          "sha256": "072cc08fa81b45a15a3d93a058d3c6958e9b994cdcfcf43160bec1e2149c0540",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-ii",
+          "sha256": "c4d05ce2cc45f3e59d68f5eda2ef499c5c097fccb8e7e50f28eb4386c229f501",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:barco-ii-iii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6R:barco-ii-1551",
+          "place:lugar-barco-ii",
+          "place:lugar-barco-iii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6R:barco-ii-1551",
+          "event:6R:barco-iii-1552"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6R:barco-ii-1551",
+          "sha256": "072cc08fa81b45a15a3d93a058d3c6958e9b994cdcfcf43160bec1e2149c0540",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:barco-iii-1552",
+          "sha256": "fa924fe0fcfb26b6cf3a1d837f8260a3bc25a577cd6864c4d5a7df932d3f6d0b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-ii",
+          "sha256": "c4d05ce2cc45f3e59d68f5eda2ef499c5c097fccb8e7e50f28eb4386c229f501",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-iii",
+          "sha256": "5f9dabb33ea56048e71a6d9d83dbeab4765259cdcaa3e78dc90b274c9a8b2d0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:barco-iii-santiago",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6R:barco-iii-1552",
+          "place:lugar-barco-iii",
+          "point:santiago"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:santiago-del-estero-1553",
+          "event:6R:barco-iii-1552"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:santiago-del-estero-1553",
+          "sha256": "3f98cab4e883c71be4864ddee640b09253934adbb63a9d80c5f130e33747139e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "event:6R:barco-iii-1552",
+          "sha256": "fa924fe0fcfb26b6cf3a1d837f8260a3bc25a577cd6864c4d5a7df932d3f6d0b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "place:lugar-barco-iii",
+          "sha256": "5f9dabb33ea56048e71a6d9d83dbeab4765259cdcaa3e78dc90b274c9a8b2d0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:dependencia-cuyo-1776",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6C:virreinato-1776",
+          "point:buenos-aires",
+          "point:mendoza"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6C:virreinato-1776"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6C:virreinato-1776",
+          "sha256": "08a73df3b96c4a620a8379e49a08748601ffa9be9264239ef83bee47bede9a3d",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:separacion-cuyo-1813",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6S:T13",
+          "point:cordoba",
+          "point:mendoza"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T13"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T13",
+          "sha256": "4557e120eb050af44b48798136e49a6610b427a5b956ce035b2d4ec048913404",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:cordoba",
+          "sha256": "4f2808203407191f73e58227d5585aa00cfcbe4eaae0f5036d9b6349d9d55dc7",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:separacion-corrientes-1814",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6S:T14",
+          "point:buenos-aires",
+          "point:corrientes"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T14"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T14",
+          "sha256": "7eb62da44eecd32929d0bdafe6dab8dd1d054c1455417e45c0fc856a7ea7cf7e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:corrientes",
+          "sha256": "01fcee038c6f041ffff0815d924670f3299245c44a369c8f5abfd48ee77d646a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:division-tucuman-1814",
+      "estado": "excluido_hasta_integrar_procedencia_o_dependencias",
+      "motivos": [
+        "un extremo del vínculo no tiene versión aprobable"
+      ],
+      "dependencias": {
+        "todas": [
+          "event:6S:T15",
+          "point:salta",
+          "point:tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T15"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T15",
+          "sha256": "e4298b682cf4445110a6694c1364ec412720121590f7a31fa5a809c0f3d036e4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:autonomia-santa-fe-1815",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6S:T16",
+          "point:buenos-aires",
+          "point:santa-fe"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T16"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T16",
+          "sha256": "f0c280419f4b1ee1dec205e8a8d83dfd15094e9dfce740a6afe1191459ded5b6",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:buenos-aires",
+          "sha256": "47d4b63d6bbc7c1a70f21cae3df8b87edcfd4aad4a76ae24a62a13e2c3ed872f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santa-fe",
+          "sha256": "97ef245335c4906488704e6ebc1514c33062a52d7f0038d1b9a4efbde39ad214",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:autonomia-san-juan-1820",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6S:T19",
+          "point:mendoza",
+          "point:san-juan"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T19"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T19",
+          "sha256": "39ddf0fbd361e892f8ac80914a0441c946343cf21d66dc81c97030bc3c70ad11",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:mendoza",
+          "sha256": "6ca1dc48a871428bb6dcd125127c5de133b3bc844d885e5acf8479679e776745",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:san-juan",
+          "sha256": "e008862254bc921852e69777bd26ab65c03bbba042d9521750d61b75cd003a68",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:autonomia-santiago-1820",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6S:T23",
+          "point:santiago",
+          "point:tucuman"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T23"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T23",
+          "sha256": "34829585dbf55be710625a200f8e1e2d4d46feb5f2639780135590aab2b42d28",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:santiago",
+          "sha256": "4b5c4a0f822e8422ffb88dc9bfe5db4972a488a1627d362d4dabcfee75b48250",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:tucuman",
+          "sha256": "3821064340f8c4bed43561ddf1fdb742142ee1efe83080895c5052c3d23ee49f",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "conexion:separacion-jujuy-1834",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "event:6S:T27",
+          "point:jujuy",
+          "point:salta"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "event:6S:T27"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "event:6S:T27",
+          "sha256": "5d645e7fc89ed35d89f6e45b983b432d102d45d401236f31bb9f9b56336a4876",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:jujuy",
+          "sha256": "5f1815c42ced99d29c3276176c4625f606d6cc7148d6eb311fdfff4f23fc9d5a",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "point:salta",
+          "sha256": "265b4e6fe0c752ddd922faf07c9a28bb0d73717eedf8c1cdaa590366051d1a41",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "secuencia:barco-santiago:lugar-barco-i",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "place:lugar-barco-i"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "scene:s03"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "place:lugar-barco-i",
+          "sha256": "662dec4ca52139956619a765185519f06333cc8ce5bf38044835f0b122f5dc3b",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "scene:s03",
+          "sha256": "3557bb246decb5843a047fd7bfdce1a81caac098cafaf9802b0a65698a581725",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "secuencia:barco-santiago:lugar-barco-ii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "place:lugar-barco-ii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "scene:qc-barco-ii"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "place:lugar-barco-ii",
+          "sha256": "c4d05ce2cc45f3e59d68f5eda2ef499c5c097fccb8e7e50f28eb4386c229f501",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "scene:qc-barco-ii",
+          "sha256": "05b23e1c464dbd29732d594f38c6bc363e4c6666197580e823609f84f1078da2",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "secuencia:barco-santiago:lugar-barco-iii",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "place:lugar-barco-iii"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "scene:qc-barco-iii"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "place:lugar-barco-iii",
+          "sha256": "5f9dabb33ea56048e71a6d9d83dbeab4765259cdcaa3e78dc90b274c9a8b2d0e",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "scene:qc-barco-iii",
+          "sha256": "77e8bc888188129d0d3d4f216a3f20540f4c243c19a10c6dce58a1fa7a5c9b21",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    },
+    {
+      "id": "secuencia:barco-santiago:lugar-santiago-1553",
+      "estado": "tecnicamente_preparado_pendiente_aprobacion",
+      "motivos": [],
+      "dependencias": {
+        "todas": [
+          "place:lugar-santiago-1553"
+        ],
+        "alguna": [],
+        "requiereAlguna": false,
+        "referencias": [
+          "scene:qc-santiago"
+        ]
+      },
+      "unidades": [
+        {
+          "id": "place:lugar-santiago-1553",
+          "sha256": "a42d9962ed61aa9560515b3e4080fe106d867c1d83a640681312ba34d3ef50f4",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        },
+        {
+          "id": "scene:qc-santiago",
+          "sha256": "ab289895be32e4a35d3359e261e0508a1f08de78eb83ded28993e2d1dda65d76",
+          "existe": true,
+          "retenida": false,
+          "problemas": [],
+          "aprobada": false
+        }
+      ],
+      "derechosPendientesEnDependencias": []
+    }
+  ]
+}

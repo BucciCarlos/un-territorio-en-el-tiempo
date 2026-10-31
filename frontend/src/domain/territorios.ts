@@ -323,7 +323,7 @@ function sedesPorFases(o: OrganizacionT, fecha: FechaMapa, ctx: ContextoEscena, 
     if (vf.estado === 'posible' && vf.motivo === 'fin_desconocido' && f.estado === 'documentada') continue; // sede sin fin documentado: no se extiende
     out.push({
       entidad: o.entidad, rotulo: o.rotulo, nombre: o.nombre, nivel: o.nivel, prioridad: o.prioridad, lon: f.punto.lon, lat: f.punto.lat, sede: f.punto.procedencia.id,
-      estado: vf.estado === 'posible' && vf.motivo === 'fin_en_la_consulta' ? 'transicion' : 'vigente', plan: o.nivel === 'plan', nota: f.nota ?? o.sede.nota,
+      estado: vf.estado === 'posible' && (vf.fase === 'inicio' || vf.fase === 'ambos' || vf.motivo === 'fin_en_la_consulta') ? 'transicion' : 'vigente', plan: o.nivel === 'plan', nota: f.nota ?? o.sede.nota,
       sedeEstado: f.estado,
     });
   }

@@ -165,11 +165,11 @@ export const TERRITORIOS_PUBLICOS_VERSION = 1;
 export const TERRITORIOS_ARCHIVO = 'territorios/historicos.json';
 /** Campos del documento de revisión que nunca viajan (marcas de revisión, rutas internas del generador, principios de trabajo, inventario de otros componentes). */
 export const TERRITORIOS_CAMPOS_DE_REVISION = ['status', 'publicable', 'publicationApproved', 'generadoDe', 'principios', 'recursosExistentes', 'counts'];
-const TERRITORIOS_LISTAS = ['asentamientos', 'organizaciones', 'organizacionesSinUbicar', 'conexiones', 'redes', 'secuencias'];
+const TERRITORIOS_LISTAS = ['asentamientos', 'organizaciones', 'organizacionesSinUbicar', 'conexiones', 'redes', 'secuencias', 'acontecimientosVisuales', 'expediciones'];
 /** Únicos campos de primer nivel con proyección declarada. Cualquier otro (p. ej. una lista nueva del generador) NO viaja hasta que se declare aquí
  *  con sus dependencias: no se publica nada cuya dependencia no se pueda filtrar. */
 export const TERRITORIOS_CAMPOS_PROYECTADOS = ['schemaVersion', 'role', 'label', 'warning', 'traspasoAEstados', ...TERRITORIOS_LISTAS];
-const CLAVE_DE_REGISTRO = { asentamientos: (r) => `asentamiento:${r.id}`, organizaciones: (r) => `organizacion:${r.entidad}`, organizacionesSinUbicar: (r) => `sinUbicar:${r.entidad}`, conexiones: (r) => `conexion:${r.id}` };
+const CLAVE_DE_REGISTRO = { asentamientos: (r) => `asentamiento:${r.id}`, organizaciones: (r) => `organizacion:${r.entidad}`, organizacionesSinUbicar: (r) => `sinUbicar:${r.entidad}`, conexiones: (r) => `conexion:${r.id}`, acontecimientosVisuales: (r) => `visual:${r.evento}`, expediciones: (r) => `expedicion:${r.id}` };
 
 /** Claves y textos (no números: las coordenadas no se comparan con el patrón de normas) que nombran lo retenido. */
 export function rastroEnTextos(value, pat, path = '$') {
@@ -232,6 +232,9 @@ export function filtrarTerritorios(universo, registros, ok) {
   const quedan = (lista, key) => (doc[lista] ?? []).filter((r) => (pasa(key(r)) ? true : (omitidos[lista]++, false)));
   const evento = (k) => ok(`event:${k}`);
   doc.asentamientos = quedan('asentamientos', (a) => `asentamiento:${a.id}`);
+  // Los metadatos visuales y esquemas se conservan enteros: todas sus citas y anclas requieren aprobación.
+  doc.acontecimientosVisuales = quedan('acontecimientosVisuales', (a) => `visual:${a.evento}`);
+  doc.expediciones = quedan('expediciones', (e) => `expedicion:${e.id}`);
   doc.organizaciones = quedan('organizaciones', (o) => `organizacion:${o.entidad}`).map((o) => ({ ...o, eventos: o.eventos.filter(evento) }));
   const orgs = new Set(doc.organizaciones.map((o) => o.entidad));
   for (const o of doc.organizaciones) if (o.sustituye && !orgs.has(o.sustituye)) delete o.sustituye;
@@ -260,11 +263,12 @@ const stableT = (o) => JSON.stringify(o, null, 2) + '\n';
 /** Documento público final (o `null` si no queda ningún registro: entonces no viaja ningún archivo ni declaración). */
 export function documentoPublicoTerritorios(universo, registros, ok) {
   const { doc, omitidos } = filtrarTerritorios(universo, registros, ok);
-  if (!doc.asentamientos.length && !doc.organizaciones.length && !doc.organizacionesSinUbicar.length && !doc.conexiones.length) return null;
+  if (!doc.asentamientos.length && !doc.organizaciones.length && !doc.organizacionesSinUbicar.length && !doc.conexiones.length && !doc.acontecimientosVisuales.length && !doc.expediciones.length) return null;
   doc.counts = {
     asentamientos: doc.asentamientos.length, asentamientosDibujables: doc.asentamientos.filter((a) => a.ubicaciones.some((u) => u.punto)).length,
     organizaciones: doc.organizaciones.length, organizacionesSinUbicar: doc.organizacionesSinUbicar.length,
     conexiones: doc.conexiones.length, conexionesDibujables: doc.conexiones.filter((c) => c.dibujable).length,
+    acontecimientosVisuales: doc.acontecimientosVisuales.length, expediciones: doc.expediciones.length,
   };
   doc.proyeccionPublica = {
     version: TERRITORIOS_PUBLICOS_VERSION,

@@ -1,0 +1,341 @@
+{
+  "total": 15,
+  "categorias": {
+    "historica": 9,
+    "obsoleta": 4,
+    "editorial": 2
+  },
+  "estadoFinal": {
+    "pendiente_legitima": 11,
+    "resuelta": 4
+  },
+  "nota": "Clasificación focal previa a cambiosF6B. Ninguna omisión técnica habilita inventar evidencia; obsoleta indica ensayo situado en subsistema equivocado o reparaciónF6A que ya cubre el comportamiento.",
+  "omisiones": [
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1601-1775.test.ts",
+      "linea": 20,
+      "indice": 8,
+      "expectativa": {
+        "consulta": "1661-04-06 y 1662",
+        "debe": [
+          "Orden de crear la Audiencia de Buenos Aires (ficha); sin instalación"
+        ],
+        "noDebe": [
+          "Audiencia operando en 1662"
+        ],
+        "fuente": "W:audiencia-ba"
+      },
+      "motivoActual": "Audiencia de Buenos Aires (AUD-BA-1661) quedó «propuesto_no_integrado» y no se integra (DECISIONES §2.2): sin ficha ni sede en el mapa.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1601-1775.test.ts",
+      "linea": 21,
+      "indice": 9,
+      "expectativa": {
+        "consulta": "1663-08-03 → 1671",
+        "debe": [
+          "Audiencia de Buenos Aires instalada con sede en Buenos Aires; Tucumán dependiente nominal"
+        ],
+        "noDebe": [
+          "Polígono jurisdiccional",
+          "Audiencia de Charcas rigiendo Tucumán en ese lapso"
+        ],
+        "fuente": "W:audiencia-ba"
+      },
+      "motivoActual": "Ídem: la Audiencia de Buenos Aires 1663–1672 no se integra; solo se verifica que no aparece un polígono jurisdiccional (ninguna atribución antes de 1862).",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1601-1775.test.ts",
+      "linea": 31,
+      "indice": 19,
+      "expectativa": {
+        "consulta": "1724-1726",
+        "debe": [
+          "Montevideo (opcional): 1724 inicio del establecimiento; ciudad desde 1726-12-24"
+        ],
+        "noDebe": [
+          "Montevideo antes de 1724",
+          "Montevideo como territorio argentino"
+        ],
+        "fuente": "W:montevideo"
+      },
+      "motivoActual": "Montevideo (Wikidata, fuera del país actual) no se integra (DECISIONES §2.1); no aparece como ciudad en ninguna fecha.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1776-1809.test.ts",
+      "linea": 25,
+      "indice": 8,
+      "expectativa": {
+        "consulta": "1779 (año completo)",
+        "debe": [
+          "Fuerte del Carmen (Río Negro) como aparición, si el integrador lo acepta: inicio 1779-04-22 reportado (fuentes secundarias), TX/RG sin pin",
+          "resto igual a 1778"
+        ],
+        "noDebe": [
+          "Carmen de Patagones antes de 1779",
+          "pin con precisión de sitio",
+          "dos fundaciones (Viedma y Patagones) duplicadas"
+        ],
+        "fuente": "web-carmen-1779 (indirecta)"
+      },
+      "motivoActual": "Fuerte del Carmen 1779 sin punto ni fuente primaria: no se integra (DECISIONES §2.1); se verifica solo que no aparece un pin de Patagones antes de 1779.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1776-1809.test.ts",
+      "linea": 34,
+      "indice": 17,
+      "expectativa": {
+        "consulta": "1796",
+        "debe": [
+          "relación contextual 'separación de Puno' (certeza baja, sin día, sin geometría)"
+        ],
+        "noDebe": [
+          "cambio del VRP por la fecha 1796",
+          "uso del esquema AGN como mapa de época"
+        ],
+        "fuente": "6S T11/R10; 6S:S06; G04"
+      },
+      "motivoActual": "La separación de Puno (1796) es contextual sin norma ni geometría; no se integra como relación cartográfica (DECISIONES §2.3).",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1810-1861.test.ts",
+      "linea": 38,
+      "indice": 20,
+      "expectativa": {
+        "consulta": "1833-01-02 / 1833-01-03",
+        "debe": [
+          "Intimación y desplazamiento de la autoridad argentina en Puerto Soledad",
+          "Tres planos separados de Malvinas"
+        ],
+        "noDebe": [
+          "Soberanía marcada con color",
+          "Administración efectiva argentina después del 01-03"
+        ],
+        "fuente": "eventos 6E; H6"
+      },
+      "motivoActual": "Los tres planos de Malvinas 1833 son del catálogo de control (fuera del alcance 1862–1994) y de la ficha 6E; el mapa solo pone el acontecimiento sobre Puerto Soledad, sin relleno.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1862-1913.test.ts",
+      "linea": 45,
+      "indice": 28,
+      "expectativa": {
+        "id": "S6",
+        "consulta": "1880-12-01 (sede nacional)",
+        "debeEstar": [
+          "Buenos Aires como sede nacional; Belgrano solo como episodio de 1880 (secundaria)"
+        ],
+        "noDebeEstar": [
+          "Capital Federal con límites actuales"
+        ],
+        "fundamento": "ley-19, ley-1029",
+        "certeza": "baja"
+      },
+      "motivoActual": "La sede del gobierno nacional (Ley 19) y el episodio de Belgrano son fichas, no una organización cartográfica integrada; se verifica en #10 que no se dibuja la Capital con forma.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "resuelta",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 33,
+      "indice": 20,
+      "expectativa": {
+        "consulta": "1982-04-02",
+        "debe": [
+          "Administración efectiva: Argentina de facto desde esta fecha (ámbito Malvinas)",
+          "Reclamación y atribución normativa por separado",
+          "Geometría suprimida; referencia contextual Stanley"
+        ],
+        "noDebe": [
+          "Relleno de soberanía",
+          "Pin de desembarco"
+        ],
+        "fuente": "6E:g0402; estados.base.json control"
+      },
+      "motivoActual": "Planos de control de 1982 (administración de facto, reclamación, atribución): están en el catálogo como control con fuentes y en las fichas 6E; la consulta directa no reemplaza la supresión de las entradas de la guerra, que se prueba en e4-atlas (malvinas-07).",
+      "categoria": "obsoleta",
+      "accionRecomendada": "Resolver: convertir en prueba ordinaria de los controles documentados/supresión y tramos1982 implementados en F6A.",
+      "coberturaAlternativa": [
+        "frontend/tests/e19-f6a-regresiones.test.tsx",
+        "frontend/tests/e19-f6-anual.test.ts"
+      ]
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 34,
+      "indice": 21,
+      "expectativa": {
+        "consulta": "1982-04-25",
+        "debe": [
+          "Fin del control argentino en Georgias del Sur (efectos del instrumento; firma 04-26)"
+        ],
+        "noDebe": [
+          "Extender a Malvinas"
+        ],
+        "fuente": "6E:g0425"
+      },
+      "motivoActual": "Fin del control en Georgias del Sur (1982-04-25): ficha 6E sin geometría integrada.",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 35,
+      "indice": 22,
+      "expectativa": {
+        "consulta": "1982-05-21..1982-06-14",
+        "debe": [
+          "Control en disputa (propuesta), foco militar temporal sin líneas"
+        ],
+        "noDebe": [
+          "Control argentino uniforme en las islas",
+          "Líneas de avance"
+        ],
+        "fuente": "6E:g0521, g0528, g0611"
+      },
+      "motivoActual": "«Control en disputa» propuesto sin geometría: no se integra un indicador nuevo en esta tanda (DECISIONES §3.6).",
+      "categoria": "historica",
+      "accionRecomendada": "Conservar omisión en el ensayo del motor y limitación explícita; no inventar punto, geometría o entidad.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 37,
+      "indice": 24,
+      "expectativa": {
+        "consulta": "1983",
+        "debe": [
+          "6E:p1983 ausente del paquete público; permanece retenido"
+        ],
+        "noDebe": [
+          "Promoverlo o usarlo como relato"
+        ],
+        "fuente": "E16-D4; correcciones.json"
+      },
+      "motivoActual": "Ausencia de 6E:p1983 en el paquete público: la verifican las pruebas de publicación (e19-publico-*, publico-e7p3).",
+      "categoria": "editorial",
+      "accionRecomendada": "No esperar resultado cartográfico: cobertura en ensayos de composición/filtración pública. Puede eliminarse skip cambiando a aserción real de publicación o referenciar cobertura separada.",
+      "coberturaAlternativa": [
+        "frontend/tests/e19-publico-territorios.test.ts",
+        "frontend/tests/e19-publico-visor.test.tsx",
+        "frontend/tests/publico-e7p3.test.tsx"
+      ]
+    },
+    {
+      "estadoFinal": "resuelta",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 38,
+      "indice": 25,
+      "expectativa": {
+        "consulta": "1989-10-19 y 1990-02-15",
+        "debe": [
+          "Acontecimientos TX diplomáticos sin geometría"
+        ],
+        "noDebe": [
+          "Cambio de condición territorial"
+        ],
+        "fuente": "6E:p1989, p1990"
+      },
+      "motivoActual": "Acontecimientos diplomáticos TX: fichas sin geometría (sin cambio de estado en el catálogo, comprobado en #26–#27).",
+      "categoria": "obsoleta",
+      "accionRecomendada": "La representación requerida es TX/ficha o tabla, no geometría. Se puede convertir a prueba ordinaria de existencia y precisión documental en su subsistema, manteniendo prohibición de objeto espacial.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "resuelta",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 45,
+      "indice": 32,
+      "expectativa": {
+        "consulta": "2013-03-10..03-11",
+        "debe": [
+          "Consulta isleña con posiciones contrapuestas, TX"
+        ],
+        "noDebe": [
+          "Dar por resuelta la controversia"
+        ],
+        "fuente": "6E:p2013"
+      },
+      "motivoActual": "Consulta isleña de 2013: ficha TX sin geometría.",
+      "categoria": "obsoleta",
+      "accionRecomendada": "La representación requerida es TX/ficha o tabla, no geometría. Se puede convertir a prueba ordinaria de existencia y precisión documental en su subsistema, manteniendo prohibición de objeto espacial.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "resuelta",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 46,
+      "indice": 33,
+      "expectativa": {
+        "consulta": "2024-09-24 y 2024-02-23",
+        "debe": [
+          "Agenda bilateral TX; observación INAI fechada"
+        ],
+        "noDebe": [
+          "Origen o continuidad indígena por INAI",
+          "Cambio territorial"
+        ],
+        "fuente": "6E:p2024; localizaciones-indigenas"
+      },
+      "motivoActual": "Agenda bilateral 2024 y observación INAI fechada: fichas TX y tabla provincial (capa propia), sin territorio.",
+      "categoria": "obsoleta",
+      "accionRecomendada": "La representación requerida es TX/ficha o tabla, no geometría. Se puede convertir a prueba ordinaria de existencia y precisión documental en su subsistema, manteniendo prohibición de objeto espacial.",
+      "coberturaAlternativa": []
+    },
+    {
+      "estadoFinal": "pendiente_legitima",
+      "archivo": "frontend/tests/e19-historia-1914-2026.test.ts",
+      "linea": 49,
+      "indice": 36,
+      "expectativa": {
+        "consulta": "Transversal retenciones",
+        "debe": [
+          "ret:ley-14037-1951, ret:ley-23775-1990 y 6E:p1983 ausentes del paquete público, de sus índices, relaciones y red"
+        ],
+        "noDebe": [
+          "Fuga por las transiciones C-1951 y C-1990"
+        ],
+        "fuente": "fichas-retenidas.review.json"
+      },
+      "motivoActual": "Ausencia de las retenciones en el paquete público, índices, relaciones y red: pruebas de publicación (e19-publico-*); el motor no publica nada.",
+      "categoria": "editorial",
+      "accionRecomendada": "No esperar resultado cartográfico: cobertura en ensayos de composición/filtración pública. Puede eliminarse skip cambiando a aserción real de publicación o referenciar cobertura separada.",
+      "coberturaAlternativa": [
+        "frontend/tests/e19-publico-territorios.test.ts",
+        "frontend/tests/e19-publico-visor.test.tsx",
+        "frontend/tests/publico-e7p3.test.tsx"
+      ]
+    }
+  ]
+}

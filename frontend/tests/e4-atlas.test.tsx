@@ -219,11 +219,11 @@ describe('acontecimientos: su fecha propia prevalece sobre la de la escena', () 
     await waitFor(() => expect(gruposDibujados().length).toBe(enEscena));
     expect(screen.getByTestId('hud-estado').textContent).toMatch(/13 de octubre de 1862/);
   });
-  it('malvinas-05: la escena y su acontecimiento de 1960 usan el censo de 1960 como observación en la fecha del hecho', async () => {
+  it('malvinas-05: la escena y su acontecimiento de 1960 usan 1960 como referencia sin inventar la fecha del operativo', async () => {
     await open('#h=malvinas-05&e=6E%3Ad1960');
     const l = await screen.findByTestId('attribution-layer', {}, { timeout: 8000 });
     expect(l.dataset.corte).toBe('1960');
-    expect(l.dataset.uso).toBe('observacion_exacta');
+    expect(l.dataset.uso).toBe('referencia_condicionada');
     expect(screen.getByTestId('hud-estado').textContent).toMatch(/14 de diciembre de 1960/);
   });
 });

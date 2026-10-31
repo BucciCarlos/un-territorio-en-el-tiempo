@@ -113,6 +113,8 @@ export type TiempoDeEntrada =
     };
 export interface TiemposDoc {
   schemaVersion: 1; role: 'state_dates';
+  /** Ventana documentada que ya suprime la geometría de las entradas de la guerra; también rige las consultas directas. */
+  guerra1982?: { desde: Iso; hasta: Iso } | null;
   /** Claves = ids de TimelineEntry: 'scene:s14', 'event:6E:g0402', 'census:corte-1895', 'epilogo:malvinas-2026', 'cultural:…'. */
   entradas: Record<string, TiempoDeEntrada>;
   counts: Record<string, number>;

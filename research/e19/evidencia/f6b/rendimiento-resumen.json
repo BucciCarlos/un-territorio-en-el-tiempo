@@ -1,0 +1,148 @@
+{
+  "browser": "Chrome/156.0.8078.79",
+  "repeticiones": 10,
+  "viewport": "1366x850",
+  "escenarios": [
+    {
+      "escenario": "ciudades",
+      "muestrasPorVersion": {
+        "e18": 10,
+        "e19": 10
+      },
+      "e18": {
+        "p95IdMs": 26.80000000447035,
+        "p95RenderMs": 26.80000000447035,
+        "p95HeapBytes": 13800968,
+        "renderCPUmedioMs": 31.929875,
+        "layoutCPUmedioMs": 5.303066666666666,
+        "cargaInicialMediaMs": 1813.9,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "e19": {
+        "p95IdMs": 26.100000001490116,
+        "p95RenderMs": 26.100000001490116,
+        "p95HeapBytes": 14311052,
+        "renderCPUmedioMs": 25.36645833333333,
+        "layoutCPUmedioMs": 4.9520333333333335,
+        "cargaInicialMediaMs": 1820.1,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "regresionRenderPct": -2.6119403091920512,
+      "regresionHeapPct": 3.6960016137998375,
+      "cumple10": true
+    },
+    {
+      "escenario": "atribucion",
+      "muestrasPorVersion": {
+        "e18": 10,
+        "e19": 10
+      },
+      "e18": {
+        "p95IdMs": 26.899999998509884,
+        "p95RenderMs": 26.899999998509884,
+        "p95HeapBytes": 14021924,
+        "renderCPUmedioMs": 24.716716666666667,
+        "layoutCPUmedioMs": 4.535891666666666,
+        "cargaInicialMediaMs": 1815.9,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "e19": {
+        "p95IdMs": 31.69999999552965,
+        "p95RenderMs": 34.69999999552965,
+        "p95HeapBytes": 15589636,
+        "renderCPUmedioMs": 31.785891666666664,
+        "layoutCPUmedioMs": 4.983983333333334,
+        "cargaInicialMediaMs": 1819.3,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "regresionRenderPct": 28.996282518408357,
+      "regresionHeapPct": 11.180434297033703,
+      "cumple10": false
+    },
+    {
+      "escenario": "censo",
+      "muestrasPorVersion": {
+        "e18": 10,
+        "e19": 10
+      },
+      "e18": {
+        "p95IdMs": 68.80000000447035,
+        "p95RenderMs": 190.59999999403954,
+        "p95HeapBytes": 24975840,
+        "renderCPUmedioMs": 126.32163333333334,
+        "layoutCPUmedioMs": 5.826366666666667,
+        "cargaInicialMediaMs": 2614.2,
+        "solicitudesJSONPostCarga": 10,
+        "errores": []
+      },
+      "e19": {
+        "p95IdMs": 69.70000000298023,
+        "p95RenderMs": 190.5,
+        "p95HeapBytes": 25665576,
+        "renderCPUmedioMs": 128.87070833333334,
+        "layoutCPUmedioMs": 5.986525,
+        "cargaInicialMediaMs": 2615,
+        "solicitudesJSONPostCarga": 10,
+        "errores": []
+      },
+      "regresionRenderPct": -0.052465894041275885,
+      "regresionHeapPct": 2.761612822631787,
+      "cumple10": true
+    },
+    {
+      "escenario": "traslados",
+      "muestrasPorVersion": {
+        "e18": 10,
+        "e19": 10
+      },
+      "e18": {
+        "p95IdMs": 22.899999998509884,
+        "p95RenderMs": 22.899999998509884,
+        "p95HeapBytes": 13838900,
+        "renderCPUmedioMs": 20.135291666666667,
+        "layoutCPUmedioMs": 2.0653333333333332,
+        "cargaInicialMediaMs": 1810.4,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "e19": {
+        "p95IdMs": 25.80000000447035,
+        "p95RenderMs": 25.80000000447035,
+        "p95HeapBytes": 14412348,
+        "renderCPUmedioMs": 22.566808333333334,
+        "layoutCPUmedioMs": 2.8214833333333336,
+        "cargaInicialMediaMs": 1822,
+        "solicitudesJSONPostCarga": 0,
+        "errores": []
+      },
+      "regresionRenderPct": 12.663755485367556,
+      "regresionHeapPct": 4.1437397481013605,
+      "cumple10": false
+    }
+  ],
+  "cumpleObjetivoTodos": false,
+  "anual": {
+    "estados": 511,
+    "p95IdMs": 15.899999998509884,
+    "p95RenderMs": 19,
+    "heapInicial": 13138912,
+    "heapFinal": 20597284,
+    "geometriasSolicitadas": [
+      "data/geo/referencia/limites-provinciales-actuales.json",
+      "data/geo/base/base-fisica-sudamerica.json",
+      "data/geo/censos/2010.geojson",
+      "data/geo/jurisdicciones/1869.json",
+      "data/geo/jurisdicciones/1895.json",
+      "data/geo/jurisdicciones/1947.json",
+      "data/geo/jurisdicciones/1960.json",
+      "data/geo/jurisdicciones/1991.json"
+    ],
+    "geometriasDuplicadas": {},
+    "errores": []
+  },
+  "nota": "tQuiet es último cambio DOM antes de120ms de quietud (no suma espera); tId es primer frame con ID. Memoria JSHeapUsedSize post dobleGC. Render CPU es TaskDuration; layout CPU separado. Objetivo10% evaluado por escenario, no promedio que oculte casos."
+}

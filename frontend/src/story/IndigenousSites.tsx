@@ -98,6 +98,8 @@ export function SitesLayer({ singles, clusters, selectedId, onSelect, onCluster,
 export interface SitesDockProps {
   pkg: PlacesPackage;
   sites: SceneSites;
+  /** La exploración de otras épocas se conserva en el índice precolonial. */
+  explorationAvailable?: boolean;
   layerOn: boolean;
   onLayer: (on: boolean) => void;
   explore: boolean;
@@ -181,12 +183,12 @@ export function SitesDock(p: SitesDockProps) {
           <p>Cada marcador es el punto de referencia de un lugar documentado por una fuente. <strong>No representa el territorio de un pueblo ni un área de influencia.</strong> El período de cada lugar es el intervalo de su evidencia, no el fin de una presencia: la presencia indígena continúa hasta hoy.</p>
           <div className="sx-sites__switches">
             <label className="sx-switch"><input type="checkbox" role="switch" checked={p.layerOn} onChange={(e) => p.onLayer(e.target.checked)} data-testid="sites-layer-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Mostrar los lugares en el mapa</span></label>
-            <label className="sx-switch"><input type="checkbox" role="switch" checked={p.explore} onChange={(e) => p.onExplore(e.target.checked)} data-testid="sites-explore-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Explorar todos ({total}), también los de otras épocas</span></label>
+            {p.explorationAvailable !== false && <label className="sx-switch"><input type="checkbox" role="switch" checked={p.explore} onChange={(e) => p.onExplore(e.target.checked)} data-testid="sites-explore-switch" /><span className="sx-switch__track" aria-hidden="true" /><span className="sx-switch__label">Explorar todos ({total}), también los de otras épocas</span></label>}
           </div>
 
-          <h3 className="sx-sites__h">En esta escena</h3>
+          <h3 className="sx-sites__h">{p.explorationAvailable === false ? 'Evidencia en esta consulta' : 'En este contexto documental'}</h3>
           {p.sites.active.length + p.sites.noPoint.length === 0 ? (
-            <p className="sx-sites__empty" data-testid="sites-empty">Ningún lugar documentado tiene un período verificado que coincida con esta escena. Eso no significa que no hubiera presencia indígena: significa que aún no hay un lugar documentado para esta época. {total > 0 && 'Se pueden explorar los demás.'}</p>
+            <p className="sx-sites__empty" data-testid="sites-empty">Ningún lugar documentado tiene un período verificado que coincida con esta consulta. Eso no significa que no hubiera presencia indígena: significa que aún no hay un lugar documentado para esta época. {total > 0 && 'Se pueden explorar los demás.'}</p>
           ) : (
             <ul className="sx-sites__list" data-testid="sites-scene-list">
               {p.sites.active.map((x) => <PlaceItem key={x.id} pl={x} onSelect={p.onSelect} />)}
@@ -194,7 +196,7 @@ export function SitesDock(p: SitesDockProps) {
             </ul>
           )}
 
-          {!p.explore && p.sites.explorable.length > 0 && (
+          {p.explorationAvailable !== false && !p.explore && p.sites.explorable.length > 0 && (
             <p className="sx-sites__more" data-testid="sites-more">{p.sites.explorable.length} lugares más, de otras épocas o con período sin verificar, se ven al explorar. <button type="button" className="sx-link" onClick={() => { p.onLayer(true); p.onExplore(true); }}>Explorar todos</button></p>
           )}
           {p.explore && (
@@ -205,7 +207,7 @@ export function SitesDock(p: SitesDockProps) {
 
           <h3 className="sx-sites__h">Registros sin punto en el mapa</h3>
           <ul className="sx-sites__list" data-testid="sites-nopoint-list">
-            {pointless.filter((x) => !p.sites.noPoint.some((n) => n.id === x.id)).map((x) => <PlaceItem key={x.id} pl={x} onSelect={p.onSelect} note={x.indigenous!.activation.mode === 'sin_punto' ? 'sin punto' : undefined} />)}
+            {pointless.filter((x) => (p.explorationAvailable !== false || p.sites.contemporary.some((n) => n.id === x.id)) && !p.sites.noPoint.some((n) => n.id === x.id)).map((x) => <PlaceItem key={x.id} pl={x} onSelect={p.onSelect} note={x.indigenous!.activation.mode === 'sin_punto' ? 'sin punto' : undefined} />)}
           </ul>
 
           {p.sites.summary?.indigenous?.aggregate && (

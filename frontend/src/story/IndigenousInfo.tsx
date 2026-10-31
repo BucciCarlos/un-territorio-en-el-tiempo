@@ -101,6 +101,7 @@ export function EvidenceCardView({ card, headingLevel = 3 }: { card: EvidenceCar
         <dt>Período</dt><dd>{card.period}</dd>
         <dt>Precisión</dt><dd>{card.precision}</dd>
       </dl>
+      <p data-testid="evidence-narrative-context">Contexto documental del relato. El período citado es el de la evidencia; seleccionar esta ficha no acredita la vigencia de un pueblo durante toda la fecha consultada.</p>
       <p>{card.description}</p>
       <p className="sx-card__warn"><strong>Reserva metodológica.</strong> {card.warning}</p>
       <p className="sx-card__source">Fuente: {bibliography && card.source.aliases?.length ? card.source.aliases.map(alias => <Citation key={alias} alias={alias} />) : card.source.url ? <a href={card.source.url} target="_blank" rel="noreferrer">{card.source.label}</a> : card.source.label}</p>
@@ -142,7 +143,7 @@ function InfoButton({ label, card, testId, className }: { label: ReactNode; card
 export function IndigenousDock({ provisional, cards, sites }: { provisional: boolean; cards: EvidenceCard[]; sites?: ReactNode }) {
   if (!provisional && cards.length === 0 && !sites) return null;
   return (
-    <aside className="sx-dock" data-testid="indigenous-dock" aria-label="Pueblos originarios: esquema provisional y evidencia documentada">
+    <aside className={!provisional && cards.length === 0 ? "sx-dock sx-dock--sites" : "sx-dock"} data-testid="indigenous-dock" aria-label="Pueblos originarios: esquema provisional y evidencia documentada">
       {provisional && (
         <InfoButton
           testId="provisional-badge"

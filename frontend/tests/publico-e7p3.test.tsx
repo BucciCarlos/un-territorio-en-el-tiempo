@@ -216,7 +216,7 @@ describe('visor público: paridad funcional con la revisión', () => {
   it('los diez cortes censales: los cinco con portador propio lo dibujan, 1970 y 1980 usan la referencia condicionada de 1960 y 1914/2001/2010 informan sin dibujar', { timeout: 90000 }, async () => {
     const { out } = compilar();
     await open('#p=corte-1869', out.files);
-    const esperado: Record<number, [string | null, string | null]> = { 1895: ['1895', 'observacion_exacta'], 1947: ['1947', 'observacion_exacta'], 1960: ['1960', 'observacion_exacta'], 1970: ['1960', 'referencia_condicionada'], 1980: ['1960', 'referencia_condicionada'], 1991: ['1991', 'observacion_exacta'], 1914: ['1895', 'referencia_condicionada'] /* E19: parcial, Los Andes sin geometría */, 2001: [null, null], 2010: [null, null] };
+    const esperado: Record<number, [string | null, string | null]> = { 1895: ['1895', 'observacion_exacta'], 1947: ['1947', 'observacion_exacta'], 1960: ['1960', 'referencia_condicionada'] /* operativo sin fecha verificada */, 1970: ['1960', 'referencia_condicionada'], 1980: ['1960', 'referencia_condicionada'], 1991: ['1991', 'observacion_exacta'], 1914: ['1895', 'referencia_condicionada'] /* E19: parcial, Los Andes sin geometría */, 2001: [null, null], 2010: [null, null] };
     for (const [y, [corte, uso]] of Object.entries(esperado)) {
       go(`#p=corte-${y}`);
       if (corte) await waitFor(() => { const c = screen.getByTestId('attribution-layer'); expect(c.dataset.corte).toBe(corte); expect(c.dataset.uso).toBe(uso); }, { timeout: 8000 });

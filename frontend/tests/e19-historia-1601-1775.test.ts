@@ -10,7 +10,8 @@ const H1 = ['santiago-del-estero', 'mendoza', 'san-juan', 'san-miguel-de-tucuman
 
 const COBERTURA: Cobertura[] = [
   { i: 0, verifica: () => { const r = en('1601-01-01'); for (const c of H1) expect(r.ciudades.has(c), c).toBe(true); for (const c of ['sancti-spiritu', 'catamarca']) expect(r.ciudades.has(c)).toBe(false); expect(r.ciudad('santiago-del-estero')).toEqual(['Santiago del Estero:vigente']); expect(r.sedes.has('6S:E-RP1617')).toBe(false); expect(r.sedes.has('6S:E-I-BA')).toBe(false); } },
-  { i: 1, verifica: () => { const r = en('1617'); for (const c of ['buenos-aires', 'santa-fe', 'corrientes']) expect(r.ciudades.has(c), c).toBe(true); expect(r.sedes.get('6S:E-RP1617')).toEqual(['documentada']); expect(en('1617-12-15').sedes.has('6S:E-RP1617')).toBe(false); } },
+  // H2 #1 exige transición desde el 16-XII dentro del año completo; no vigencia uniforme.
+  { i: 1, verifica: () => { const r = en('1617'); for (const c of ['buenos-aires', 'santa-fe', 'corrientes']) expect(r.ciudades.has(c), c).toBe(true); expect(r.sedes.get('6S:E-RP1617')).toEqual(['documentada:transicion']); expect(en('1617-12-15').sedes.has('6S:E-RP1617')).toBe(false); } },
   { i: 2, verifica: () => { const r = en('1618..1650'); expect(r.ciudad('santa-fe')).toEqual(['Santa Fe la Vieja:vigente']); expect(r.sedes.get('6S:E-RP1617')).toEqual(['documentada']); expect(r.ciudad('san-miguel-de-tucuman')).toEqual(['San Miguel (Ibatín):vigente']); expect(r.sedes.get('6S:E-TUC-COL')).toEqual(['posible']); } },
   { i: 3, verifica: () => { expect(en('1650-12-31').ciudad('santa-fe')).toEqual(['Santa Fe la Vieja:vigente']); } },
   { i: 4, verifica: () => { const r = en('1651'); expect(r.ciudad('santa-fe')).toEqual(['Santa Fe la Vieja:transicion', 'Santa Fe:vigente']); expect(r.ciudades.size).toBe(ids('1650').length); } },

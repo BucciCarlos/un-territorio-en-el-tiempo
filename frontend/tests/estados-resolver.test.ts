@@ -30,7 +30,7 @@ describe('H0 — ventanas y transiciones del catálogo real', () => {
     ['1869-09-14', 'referencia_condicionada'], ['1869-09-15', 'observacion_exacta'], ['1869-09-17', 'observacion_exacta'], ['1869-09-18', 'referencia_condicionada'],
     ['1895-05-09', null], ['1895-05-10', 'observacion_exacta'], ['1895-05-11', 'referencia_condicionada'],
     ['1947-04-18', 'referencia_condicionada'], ['1947-04-19', 'observacion_exacta'], ['1947-05-12', 'observacion_exacta'], ['1947-05-13', null],
-    ['1959-12-31', null], ['1960-01-01', 'observacion_exacta'], ['1960-12-31', 'observacion_exacta'], ['1961-01-01', 'referencia_condicionada'],
+    ['1959-12-31', null], ['1960-01-01', 'referencia_condicionada'], ['1960-12-31', 'referencia_condicionada'], ['1961-01-01', 'referencia_condicionada'],
     ['1991-05-14', 'referencia_condicionada'], ['1991-05-15', 'observacion_exacta'], ['1991-05-16', 'referencia_condicionada'],
   ])('observación frente a referencia condicionada alrededor del corte: %s', (dia, uso) => {
     expect(run(dia).marco.portador?.uso ?? null).toBe(uso);

@@ -242,12 +242,17 @@ export function consultarTemporal(c: ConsultaTemporal, sel: TimelineEntry | null
   if (!docs) return null;
   if (c.origen.tipo === 'fecha_de_estado' || (c.origen.tipo === 'sin_fecha' && c.origen.entradaId)) return consultarSeleccion(sel, docs, compilacion, politica);
   if (c.origen.tipo !== 'consulta_directa' || !c.fecha) return null;
+  // Misma restricción documentada que las escenas: un período que toca la guerra no puede mostrar un marco uniforme.
+  const guerra = docs.tiempos.guerra1982;
+  const tocaGuerra = !!guerra && c.fecha.desde <= guerra.hasta && guerra.desde <= c.fecha.hasta;
   const consulta: ConsultaEstado = {
     entradaId: `consulta:${c.fecha.desde}..${c.fecha.hasta}`, tipo: 'escena', hilo: 'principal',
-    fecha: { desde: c.fecha.desde, hasta: c.fecha.hasta, etiqueta: c.fecha.etiqueta }, modo: 'estado', geometria: c.geometria,
+    fecha: { desde: c.fecha.desde, hasta: c.fecha.hasta, etiqueta: c.fecha.etiqueta }, modo: 'estado', geometria: tocaGuerra ? 'suprimida' : c.geometria,
     compilacion: docs.proyectada ? 'revision' : compilacion, ...(politica === 'parcial-v1' ? { opciones: { contrato: 'parcial-v1' as const } } : {}),
   };
-  const v = vistaDeResultado(resolverEstado(docs.catalogo, consulta));
+  const v = vistaDeResultado(resolverEstado(docs.catalogo, consulta), tocaGuerra ? {
+    motivoSuprimida: `La consulta incluye la guerra (${fechaLegible(guerra!.desde, guerra!.hasta).texto}). El marco censal no distingue la administración efectiva de las islas: se informan por separado los controles fechados, sin dibujar una situación uniforme para todo el período.`,
+  } : {});
   // Un período (año, mes) no es incertidumbre: se pregunta por todo el intervalo y el resultado informa sus tramos.
   return v.fecha && c.fecha.semantica === 'periodo' ? { ...v, fecha: { ...v.fecha, incierta: false } } : v;
 }

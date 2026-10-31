@@ -36,17 +36,26 @@ for (let y = RECORRIDO.desde; y <= RECORRIDO.hasta; y++) {
   const cambios = EST.cambios.filter((x: any) => { const k = fechaCatACotas(x.fecha); return (k.lo ?? '0000') <= f.hasta && (k.hi ?? '9999') >= f.desde; })
     .map((x: any) => { const k = fechaCatACotas(x.fecha); return { cambio: x.id, desde: k.lo, hasta: k.hi, afecta: x.afecta }; });
   const ciudadesTrans = capas.ciudades.filter((x) => x.vigencia.estado === 'posible' && x.vigencia.motivo !== 'fin_desconocido').map((x) => ({ asentamiento: x.asentamiento, ubicacion: x.rotulo, fase: x.vigencia.fase, motivo: x.vigencia.motivo }));
+  const sedesTrans = capas.organizaciones.filter((o) => o.estado === 'transicion').map((o) => ({ entidad: o.entidad, sede: o.sede, sedeEstado: o.sedeEstado }));
+  // Extremos documentados del control: no se confunden con cambios de condición nominal ni se convierten en polígonos.
+  const controlesTrans = (v?.control ?? []).flatMap(({ entidad, control }) =>
+    ([['desde', control.desde], ['hasta', control.hasta]] as const).flatMap(([extremo, fecha]) => {
+      if (typeof fecha === 'string') return [];
+      const cotas = fechaCatACotas(fecha);
+      if ((!cotas.lo && !cotas.hi) || (cotas.lo ?? '0000') > f.hasta || (cotas.hi ?? '9999') < f.desde) return [];
+      return [{ entidad, agente: control.agente, tipo: control.tipo, ambito: control.ambito, extremo, fecha, cotas }];
+    }));
   const fila = {
     anio: y,
     consulta: { desde: f.desde, hasta: f.hasta, semantica: c.fecha!.semantica },
     administrativo: v ? {
-      catalogo: v.resultado.catalogo, portador: v.portador ? { corte: v.portador.corte, uso: v.portador.uso } : null,
+      catalogo: v.resultado.catalogo, geometria: v.resultado.consulta.geometria, portador: v.portador ? { corte: v.portador.corte, uso: v.portador.uso } : null,
       atribucion: p?.entidades.filter((e) => e.representacion === 'atribucion').map((e) => ({ entidad: e.entidad, grupo: e.grupo, uso: e.uso })) ?? [],
       sinAtribucion: p?.entidades.filter((e) => e.representacion !== 'atribucion').map((e) => ({ entidad: e.entidad, motivo: e.motivo, ...(e.tramos.length ? { tramos: e.tramos.map((t) => ({ desde: t.desde, hasta: t.hasta, corte: Number(t.portador.slice(-4)), uso: t.uso })) } : {}) })) ?? [],
       entidades: v.entidades.map((e) => ({ entidad: e.entidad, vigencia: e.vigencia, estados: e.estados.map((s) => `${s.condicion}${s.vigencia === 'posible' ? '?' : ''}`) })),
       motivoSinDibujo: p?.motivoSinDibujo ?? null,
     } : { catalogo: 'sin_resultado' },
-    transiciones: { cambiosDelCatalogo: cambios, ubicaciones: ciudadesTrans },
+    transiciones: { cambiosDelCatalogo: cambios, ubicaciones: ciudadesTrans, sedes: sedesTrans, controles: controlesTrans },
     ciudades: capas.ciudades.map((x) => ({ asentamiento: x.asentamiento, identidad: x.identidad, ubicacion: x.rotulo, estado: x.estado, vigencia: x.vigencia.estado, continuidad: x.continuidad, clase: x.clase })),
     sedes: capas.organizaciones.map((o) => ({ entidad: o.entidad, sede: o.sede, estado: o.estado, sedeEstado: o.sedeEstado, ...(o.sedeEnTransicion ? { sedeEnTransicion: o.sedeEnTransicion } : {}) })),
     conexiones: capas.conexiones.map((x) => ({ id: x.id, tipo: x.tipo })),
@@ -56,7 +65,7 @@ for (let y = RECORRIDO.desde; y <= RECORRIDO.hasta; y++) {
   if (fila.administrativo && 'portador' in fila.administrativo && fila.administrativo.portador) resumen.conAtribucion++;
   else if (v?.resultado.catalogo === 'dentro_del_alcance') resumen.sinAtribucionDentroDelCatalogo++;
   else resumen.fueraDelCatalogo++;
-  if (cambios.length || ciudadesTrans.length) resumen.conTransicionesInternas++;
+  if (cambios.length || ciudadesTrans.length || sedesTrans.length || controlesTrans.length) resumen.conTransicionesInternas++;
   if (capas.ciudades.length) resumen.conCiudades++;
   if (!capas.ciudades.length && !capas.organizaciones.length && !(fila.administrativo as { portador?: unknown }).portador) resumen.sinNingunaRepresentacionEspacial++;
   anios.push(fila);

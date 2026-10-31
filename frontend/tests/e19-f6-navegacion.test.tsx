@@ -4,11 +4,20 @@
  * escena, insignias, esquema, foco) se separa como «énfasis» y se compara aparte.
  * Además: una respuesta asíncrona antigua nunca sustituye la selección vigente (cambio de fecha dentro de la misma escena, orden de llegada invertido).
  *
- * Se renderiza la aplicación real (jsdom) con los datos reales; no se modifica ningún archivo. Los defectos hallados van como `it.fails`.
+ * Se renderiza la aplicación real (jsdom) con los datos reales; no se modifica ningún archivo. Se compara el plan previo al recorte de cámara; las marcas SVG visibles no son un inventario de entidades.
  */
 import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../src/App';
+import type { StoryMapProps } from '../src/story/StoryMap';
+
+// Observación previa al layout: el componente real sigue renderizando. Ninguna instrumentación se distribuye en la aplicación.
+const observado = vi.hoisted(() => ({ mapa: null as StoryMapProps | null }));
+vi.mock('../src/story/StoryMap', async (importOriginal) => {
+  const real = await importOriginal<typeof import('../src/story/StoryMap')>();
+  const MapaObservado = (props: StoryMapProps) => { observado.mapa = props; return <real.StoryMap {...props} />; };
+  return { ...real, StoryMap: MapaObservado, MemoStoryMap: MapaObservado };
+});
 import { controlledFetch, diskFetch } from './helpers';
 
 const BASE = 'http://test.local/data/';
@@ -28,21 +37,24 @@ afterEach(async () => {
 
 const ESCENAS = 's01 qc-solis qc-san-julian qc-caboto s02 qc-concesiones qc-peru qc-entradas s03 qc-barco-ii qc-barco-iii qc-santiago s04 qc-tucuman qc-ibatin qc-cordoba qc-red-norte qc-gobernaciones qc-santa-fe-traslado qc-ibatin-traslado s05 qc-intendencias qc-reforma-intendencias s06 s07 qc-provincias-revolucion s08 s09 s10 qc-autonomias s11 qc-jujuy s12 qc-estados qc-reforma-1860 qc-antes-censo s13 s14 s15 s16 s17 malvinas-01 s18 malvinas-02 malvinas-03 s19 malvinas-04 s20 malvinas-05 malvinas-06 malvinas-07 malvinas-08 malvinas-09 malvinas-10'.split(' ');
 const CORTES = ['corte-1869', 'corte-1895', 'corte-1914', 'corte-1947', 'corte-1960', 'corte-1970', 'corte-1980', 'corte-1991', 'corte-2001', 'corte-2010'];
-const hashDe = (id: string) => (id.startsWith('corte-') ? `#p=${id}` : `#h=${id}`);
+const ENTRADAS = [...ESCENAS, ...CORTES, 'epilogo'];
+const hashDe = (id: string) => id === 'epilogo' ? '#epilogo' : id.startsWith('corte-') ? `#p=${id}` : `#h=${id}`;
 const q = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
 
-interface Plan { entrada: string | null; consulta: string | null; origen: string | null; atribucion: unknown; ciudades: string[]; sedes: string[]; vinculos: string[]; leyenda: string[]; enfasis: { marcadores: string[]; esquema: string | null } }
+interface Plan { entrada: string | null; consulta: string | null; origen: string | null; planHistorico: StoryMapProps['historical']; atribucion: unknown; ciudades: string[]; sedes: string[]; vinculos: string[]; leyenda: string[]; enfasis: { marcadores: string[]; esquema: string | null } }
 function snap(): Plan {
   const st = document.querySelector<HTMLElement>('[data-testid="story"]');
-  const l = document.querySelector<HTMLElement>('[data-testid="attribution-layer"]');
+  const mapa = observado.mapa;
   return {
     entrada: st?.dataset.temporalId ?? null, consulta: st?.dataset.consulta ?? null, origen: st?.dataset.consultaOrigen ?? null,
-    atribucion: l ? { corte: l.dataset.corte, uso: l.dataset.uso, contrato: l.dataset.contrato, grupos: q('[data-testid="attribution-layer"] [data-group]').map((e) => e.dataset.group).sort() } : null,
-    ciudades: q('[data-testid^="hcity-"]').map((e) => `${e.dataset.asentamiento}:${e.dataset.state}`).sort(),
-    sedes: q('[data-testid^="horg-"]').map((e) => `${e.dataset.entidades}:${e.dataset.sede ?? ''}`).sort(),
-    vinculos: q('[data-testid^="hlink-"]').map((e) => e.getAttribute('data-testid')!).sort(),
+    planHistorico: mapa?.historical ? JSON.parse(JSON.stringify(mapa.historical)) : null,
+    atribucion: mapa?.attribution ? { corte: mapa.attribution.corte, uso: mapa.attributionUse?.uso, contrato: mapa.attributionContrato,
+      grupos: [...(mapa.attributionGroups ?? mapa.attribution.features.map((f) => f.properties.id))].sort() } : null,
+    ciudades: (mapa?.historical?.ciudades ?? []).map((c) => `${c.asentamiento}:${c.estado}`).sort(),
+    sedes: (mapa?.historical?.organizaciones ?? []).map((o) => `${o.entidad}:${o.sede}:${o.estado}`).sort(),
+    vinculos: (mapa?.historical?.conexiones ?? []).map((c) => c.id).sort(),
     leyenda: q('.sx-legend__row').map((e) => e.getAttribute('data-testid') ?? '').filter(Boolean).sort(),
-    enfasis: { marcadores: q('[data-testid^="settlement-"]').map((e) => `${e.getAttribute('data-testid')}${e.getAttribute('data-insignia') ?? ''}`).sort(), esquema: document.querySelector('[data-testid="esquema-direccion"]')?.textContent ?? null },
+    enfasis: { marcadores: (mapa?.settlements ?? []).map((c) => `${c.pointId}:${c.icon ?? ''}`).sort(), esquema: document.querySelector('[data-testid="esquema-direccion"]')?.textContent ?? null },
   };
 }
 const semantico = (p: Plan) => ({ ...p, enfasis: undefined });
@@ -54,16 +66,16 @@ async function estable(id: string, tope = 9000): Promise<Plan> {
   while (Date.now() - t0 < tope) {
     last = snap();
     const s = JSON.stringify(last);
-    if (last.entrada === id && s === prev) { if (++n >= 3) return last; } else n = 0;
+    if (last.entrada === id && observado.mapa?.historical != null && s === prev) { if (++n >= 3) return last; } else n = 0;
     prev = s;
     await act(async () => { await sleep(35); });
   }
   throw new Error(`no se estabilizó ${id}: ${JSON.stringify(last).slice(0, 300)}`);
 }
-const idEntrada = (x: string) => (x.startsWith('corte-') ? `census:${x}` : `scene:${x}`);
+const idEntrada = (x: string) => x === 'epilogo' ? 'epilogo:malvinas-2026' : x.startsWith('corte-') ? `census:${x}` : `scene:${x}`;
 const go = (hash: string) => act(() => { window.history.replaceState(null, '', hash); window.dispatchEvent(new HashChangeEvent('hashchange')); });
 const tecla = (key: string) => act(() => { document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); });
-function montar(hash: string, fetchImpl: any = diskFetch()) { window.history.replaceState(null, '', hash); return render(<App dataBase={BASE} fetchImpl={fetchImpl} />); }
+function montar(hash: string, fetchImpl: any = diskFetch()) { observado.mapa = null; window.history.replaceState(null, '', hash); return render(<App dataBase={BASE} fetchImpl={fetchImpl} />); }
 
 // ENTRADAS en el orden unificado de la cronología (escenas + cortes censales intercalados): se descubre navegando, no se asume.
 const T = 240_000;
@@ -71,7 +83,7 @@ const T = 240_000;
 const DIRECTO: Record<string, Plan> = {};
 async function cargarDirecto() {
   if (Object.keys(DIRECTO).length) return DIRECTO;
-  for (const id of [...ESCENAS, ...CORTES]) { montar(hashDe(id)); DIRECTO[id] = await estable(idEntrada(id)); cleanup(); }
+  for (const id of ENTRADAS) { montar(hashDe(id)); DIRECTO[id] = await estable(idEntrada(id)); cleanup(); }
   return DIRECTO;
 }
 describe('F6-N · el plan semántico no depende de la ruta de navegación', () => {
@@ -84,14 +96,21 @@ describe('F6-N · el plan semántico no depende de la ruta de navegación', () =
       expect(semantico(await estable(idEntrada(id))), `segunda carga de ${id}`).toEqual(semantico(directo[id]!));
       cleanup();
     }
-    expect(Object.keys(directo).length).toBe(64);
+    expect(Object.keys(directo).length).toBe(65);
+    // Anclas independientes: no basta con que dos recorridos devuelvan el mismo plan vacío o equivocado.
+    expect(directo.s02!.ciudades).toContain('sancti-spiritu:vigente');
+    expect(directo.s05!.ciudades).toContain('santa-fe:vigente');
+    expect(directo.s05!.ciudades.some((c) => c.startsWith('sancti-spiritu:'))).toBe(false);
+    expect(directo.s05!.planHistorico?.ciudades.some((c) => c.rotulo === 'Santa Fe la Vieja')).toBe(false);
+    expect(directo.epilogo!.consulta).toBe('sin-fecha');
+    expect(directo.epilogo!.ciudades).toEqual([]);
     // toda entrada con consulta tiene fecha estructurada o el motivo 'sin-fecha'
     for (const [id, p] of Object.entries(directo)) expect(p.consulta, id).toMatch(/^(\d{4}-\d{2}-\d{2}\.\.\d{4}-\d{2}-\d{2}|sin-fecha)$/);
   }, T);
 
-  it('avance (→) y retroceso (←) con el teclado reproducen el plan del acceso directo en las 64 entradas; el orden recorrido es el mismo hacia adelante y hacia atrás', async () => {
+  it('avance (→) y retroceso (←) con el teclado reproducen el plan del acceso directo en las 65 entradas; el orden recorrido es el mismo hacia adelante y hacia atrás', async () => {
     const directo = DIRECTO;
-    const porEntrada = new Map(Object.entries(directo).map(([id, p]) => [p.entrada!, p] as const));
+    const porEntrada = new Map(Object.values(directo).map((p) => [p.entrada!, p] as const));
     montar('#h=s01');
     let p = await estable('scene:s01');
     const orden: string[] = [p.entrada!];
@@ -109,7 +128,7 @@ describe('F6-N · el plan semántico no depende de la ruta de navegación', () =
       expect(semantico(p), `avance → ${ahora}`).toEqual(semantico(ref!));
       expect(p.enfasis, `avance → ${ahora} (énfasis)`).toEqual(ref!.enfasis);
     }
-    expect(orden.length).toBe(64);
+    expect(orden.length).toBe(65);
     const atras: string[] = [orden.at(-1)!];
     for (let i = 0; i < 80; i++) {
       await tecla('ArrowLeft');
@@ -217,7 +236,7 @@ describe('F6-A · respuestas asíncronas: una carga antigua nunca sustituye la s
     await act(async () => { for (const a of [...archivos].reverse()) net.release(a); await sleep(250); });
     await waitFor(() => expect(screen.getByTestId('story').dataset.consulta).toBe('1975-01-01..1975-12-31'));
     const final = await estable('scene:s16');
-    expect(final.atribucion).toMatchObject({ corte: '1960' });
+    expect(final.atribucion).toMatchObject({ corte: 1960 });
     cleanup();
     montar('#h=s16&fecha=1975');
     expect(semantico(await estable('scene:s16'))).toEqual(semantico(final));

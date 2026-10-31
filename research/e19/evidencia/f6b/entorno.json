@@ -1,0 +1,15 @@
+{
+  "plataforma": "Linux-7.0.0-42-generic-x86_64-with-glibc2.39",
+  "node": "v18.19.1",
+  "baseE18": "601705a7e7a24a34ec0a49009b99a9c7c41a357b",
+  "rama": "rescate/e19-interrumpido-20261030",
+  "head": "40a2915fbff9a76e4cf393c0ba7ffc08745d0c81",
+  "nota": "Builds review optimizados separados; mismos escenarios y motor Chrome, caches de red desactivados por contexto. Datos versionados E18/E19; no se simula igualdad de contratos temporales.",
+  "geometriasComparadas": 18,
+  "geometriasDiferentes": [],
+  "fuentesFrontendSHA256Principal": "9070ecb4fc21e063275f97d4475f854f9e7cdd4f9b32e5e265d0c5107f9b5d20",
+  "fuentesFrontendSHA256AnualCorregido": "9e9541917edb1acd1c0e1b14b24c92216335335c55a643cebd0c62aa65055186",
+  "fases": "Comparativa principal80corridas completada antes de correcciónhash (sinfecha= en4escenarios); diagnóstico anual reanudado después, sin reutilizar sus fallos como resultados. Cambio limitado a preservarfecha externa con dobleevento. Ver ambosJSONcrudos.",
+  "fuentesFrontendSHA256Entrega": "6722acfc0c794a366b0aa048006f90e2d04b76d7d0e3de0034ee7befacad521d",
+  "comparacionDefinitiva": "perf-e18-e19-entrega.json;80corridas nuevas, tras suite/capturas terminadas; diagnósticos previos explícitamente identificados."
+}

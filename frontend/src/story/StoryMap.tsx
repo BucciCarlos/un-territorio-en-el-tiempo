@@ -523,11 +523,13 @@ export function StoryMap(props: StoryMapProps) {
   const ringTwoLines = !ringAt || !compact || (ringSide === 'below' ? roomBelow : roomAbove) >= 40;
   const ringText = ringText0 && ringSide ? { label: ringText0.label, sub: ringTwoLines ? ringText0.sub : '' } : null;
   const ringBelow = ringSide !== 'above';
+  const ringLabelY = ringBelow ? RING_R + 24 : ringTwoLines ? -(RING_R + 44) : -(RING_R + 26);
+  const ringSubY = ringBelow ? RING_R + 40 : -(RING_R + 26);
   const ringLabelBox: [number, number, number, number] | null = ringAt && ringText
     ? (() => {
         const w = Math.min(width - 8, Math.max(ringText.label.length * 9.6, ringText.sub.length * 7.4) + 12);
-        const h = ringTwoLines ? 40 : 22;
-        return ringBelow ? [ringAt[0] - w / 2, ringAt[1] + RING_GAP, ringAt[0] + w / 2, ringAt[1] + RING_GAP + h] : [ringAt[0] - w / 2, ringAt[1] - RING_GAP - h, ringAt[0] + w / 2, ringAt[1] - RING_GAP];
+        // SVG y marca la línea base: reservar también el ascenso, no empezar la caja debajo del texto.
+        return [ringAt[0] - w / 2, ringAt[1] + ringLabelY - 20, ringAt[0] + w / 2, ringAt[1] + (ringText.sub ? ringSubY : ringLabelY) + 6];
       })()
     : null;
 
@@ -829,8 +831,8 @@ export function StoryMap(props: StoryMapProps) {
             <g className="sx-ring" transform={`translate(${ringAt[0]} ${ringAt[1]})`} data-testid="story-ring" aria-hidden="true">
               <circle r={RING_R} className="sx-ring__pulse" />
               <circle r={RING_R} className="sx-ring__line" data-radio-px={RING_R} />
-              {ringText && <text x={0} y={ringBelow ? RING_R + 24 : ringTwoLines ? -(RING_R + 44) : -(RING_R + 26)} textAnchor="middle" className="sx-ring__label" data-testid="ring-label" data-side={ringBelow ? 'below' : 'above'}>{ringText.label}</text>}
-              {ringText && ringText.sub && <text x={0} y={ringBelow ? RING_R + 40 : -(RING_R + 26)} textAnchor="middle" className="sx-ring__sub">{ringText.sub}</text>}
+              {ringText && <text x={0} y={ringLabelY} textAnchor="middle" className="sx-ring__label" data-testid="ring-label" data-side={ringBelow ? 'below' : 'above'}>{ringText.label}</text>}
+              {ringText && ringText.sub && <text x={0} y={ringSubY} textAnchor="middle" className="sx-ring__sub">{ringText.sub}</text>}
             </g>
           )}
         </svg>

@@ -1,0 +1,1430 @@
+[
+ {
+  "vista": "desk",
+  "tipo": "punto",
+  "nombre": "1516",
+  "hash": "#h=qc-solis",
+  "archivo": "puntos/1516-desk.jpg",
+  "vw": 1366,
+  "vh": 850,
+  "rotulos": {
+   "total": 3,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 50,
+   "tapados": [
+    [
+     "rail-malvinas-03",
+     "attr-more"
+    ]
+   ],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 1366,
+   "scrollH": 850,
+   "vh": 850
+  },
+  "leyenda": {
+   "filas": 5,
+   "rect": {
+    "left": 775.5625,
+    "top": 591.6875,
+    "right": 1319.5625,
+    "bottom": 710,
+    "width": 544,
+    "height": 118.3125
+   },
+   "alturaRel": 0.14,
+   "dentro": true,
+   "tipografiaChica": [],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1516-01-01..1516-12-31",
+   "origen": "fecha_de_estado",
+   "escena": "qc-solis",
+   "ciudades": 0,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": true,
+   "hud": "Explorar no es fundar"
+  }
+ },
+ {
+  "vista": "desk",
+  "tipo": "punto",
+  "nombre": "1776",
+  "hash": "#h=s05",
+  "archivo": "puntos/1776-desk.jpg",
+  "vw": 1366,
+  "vh": 850,
+  "rotulos": {
+   "total": 14,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 53,
+   "tapados": [
+    [
+     "rail-qc-jujuy",
+     "attr-more"
+    ]
+   ],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 1366,
+   "scrollH": 850,
+   "vh": 850
+  },
+  "leyenda": {
+   "filas": 9,
+   "rect": {
+    "left": 775.5625,
+    "top": 559.375,
+    "right": 1319.5625,
+    "bottom": 710,
+    "width": 544,
+    "height": 150.625
+   },
+   "alturaRel": 0.18,
+   "dentro": true,
+   "tipografiaChica": [],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1776-08-01..1776-08-01",
+   "origen": "fecha_de_estado",
+   "escena": "s05",
+   "ciudades": 13,
+   "sedes": 2,
+   "sedesPosibles": 0,
+   "vinculos": 1,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ },
+ {
+  "vista": "desk",
+  "tipo": "punto",
+  "nombre": "1812-batalla",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "archivo": "puntos/1812-batalla-desk.jpg",
+  "vw": 1366,
+  "vh": 850,
+  "rotulos": {
+   "total": 6,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 54,
+   "tapados": [
+    [
+     "rail-qc-antes-censo",
+     "attr-more"
+    ]
+   ],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 1366,
+   "scrollH": 850,
+   "vh": 850
+  },
+  "leyenda": {
+   "filas": 8,
+   "rect": {
+    "left": 775.5625,
+    "top": 575.53125,
+    "right": 1319.5625,
+    "bottom": 710,
+    "width": 544,
+    "height": 134.46875
+   },
+   "alturaRel": 0.16,
+   "dentro": true,
+   "tipografiaChica": [],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1812-09-24..1812-09-24",
+   "origen": "fecha_de_estado",
+   "escena": "s07",
+   "ciudades": 4,
+   "sedes": 1,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 1,
+   "esquema": false,
+   "hud": "La revolución se defiende y se representa"
+  }
+ },
+ {
+  "vista": "desk",
+  "tipo": "punto",
+  "nombre": "2026",
+  "hash": "#h=malvinas-10&fecha=2026",
+  "archivo": "puntos/2026-desk.jpg",
+  "vw": 1366,
+  "vh": 850,
+  "rotulos": {
+   "total": 3,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 58,
+   "tapados": [
+    [
+     "Paso 1: Panorama geográfico; referencia ",
+     "LI"
+    ],
+    [
+     "Paso 2: 1764–1774. Asentamientos distint",
+     "LI"
+    ],
+    [
+     "Paso 3: 1811–1829. Revolución y nueva au",
+     "LI"
+    ],
+    [
+     "Paso 4: 2–22 de enero de 1833. Enero de ",
+     "LI"
+    ],
+    [
+     "Paso 5: 1960–1976. La cuestión en Nacion",
+     "LI"
+    ],
+    [
+     "Paso 6: 2–3 de abril de 1982. 1982: entr",
+     "LI"
+    ],
+    [
+     "Paso 7: 3 de abril–14 de junio de 1982. ",
+     "LI"
+    ],
+    [
+     "Paso 8: 14 de junio de 1982–2021. La ren",
+     "LI"
+    ],
+    [
+     "Paso 9: 1989–2024. Volver a hablar",
+     "LI"
+    ]
+   ],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 1366,
+   "scrollH": 850,
+   "vh": 850
+  },
+  "leyenda": {
+   "filas": 8,
+   "rect": {
+    "left": 775.5625,
+    "top": 557.375,
+    "right": 1319.5625,
+    "bottom": 710,
+    "width": 544,
+    "height": 152.625
+   },
+   "alturaRel": 0.18,
+   "dentro": true,
+   "tipografiaChica": [],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "2026-01-01..2026-12-31",
+   "origen": "consulta_directa",
+   "escena": "malvinas-10",
+   "ciudades": 1,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Una controversia que continúa"
+  }
+ },
+ {
+  "vista": "desk",
+  "tipo": "punto",
+  "nombre": "indigenas-1700",
+  "hash": "#h=s05&fecha=1700",
+  "archivo": "puntos/indigenas-1700-desk.jpg",
+  "vw": 1366,
+  "vh": 850,
+  "rotulos": {
+   "total": 13,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 53,
+   "tapados": [
+    [
+     "rail-qc-jujuy",
+     "attr-more"
+    ]
+   ],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 1366,
+   "scrollH": 850,
+   "vh": 850
+  },
+  "leyenda": {
+   "filas": 10,
+   "rect": {
+    "left": 775.5625,
+    "top": 559.375,
+    "right": 1319.5625,
+    "bottom": 710,
+    "width": 544,
+    "height": 150.625
+   },
+   "alturaRel": 0.18,
+   "dentro": true,
+   "tipografiaChica": [],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1700-01-01..1700-12-31",
+   "origen": "consulta_directa",
+   "escena": "s05",
+   "ciudades": 13,
+   "sedes": 3,
+   "sedesPosibles": 4,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ },
+ {
+  "vista": "mob390",
+  "tipo": "punto",
+  "nombre": "1516",
+  "hash": "#h=qc-solis",
+  "archivo": "puntos/1516-mob390.jpg",
+  "vw": 390,
+  "vh": 844,
+  "rotulos": {
+   "total": 0,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     4132
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 24,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "rail-qc-entradas",
+     21,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 390,
+   "scrollH": 844,
+   "vh": 844
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 671.25,
+    "right": 378,
+    "bottom": 720,
+    "width": 366,
+    "height": 48.75
+   },
+   "alturaRel": 0.06,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     10.88
+    ],
+    [
+     "legend-historical",
+     10.88
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1516-01-01..1516-12-31",
+   "origen": "fecha_de_estado",
+   "escena": "qc-solis",
+   "ciudades": 0,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": true,
+   "hud": "Explorar no es fundar"
+  }
+ },
+ {
+  "vista": "mob390",
+  "tipo": "punto",
+  "nombre": "1776",
+  "hash": "#h=s05",
+  "archivo": "puntos/1776-mob390.jpg",
+  "vw": 390,
+  "vh": 844,
+  "rotulos": {
+   "total": 4,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     4132
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 25,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 390,
+   "scrollH": 844,
+   "vh": 844
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 671.25,
+    "right": 378,
+    "bottom": 720,
+    "width": 366,
+    "height": 48.75
+   },
+   "alturaRel": 0.06,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     10.88
+    ],
+    [
+     "legend-h-organizacion",
+     10.88
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1776-08-01..1776-08-01",
+   "origen": "fecha_de_estado",
+   "escena": "s05",
+   "ciudades": 13,
+   "sedes": 2,
+   "sedesPosibles": 0,
+   "vinculos": 1,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ },
+ {
+  "vista": "mob390",
+  "tipo": "punto",
+  "nombre": "1812-batalla",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "archivo": "puntos/1812-batalla-mob390.jpg",
+  "vw": 390,
+  "vh": 844,
+  "rotulos": {
+   "total": 3,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 26,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "rail-s09",
+     16,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 390,
+   "scrollH": 844,
+   "vh": 844
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 659.25,
+    "right": 378,
+    "bottom": 708,
+    "width": 366,
+    "height": 48.75
+   },
+   "alturaRel": 0.06,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     10.88
+    ],
+    [
+     "legend-h-organizacion",
+     10.88
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1812-09-24..1812-09-24",
+   "origen": "fecha_de_estado",
+   "escena": "s07",
+   "ciudades": 5,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 1,
+   "esquema": false,
+   "hud": "La revolución se defiende y se representa"
+  }
+ },
+ {
+  "vista": "mob390",
+  "tipo": "punto",
+  "nombre": "2026",
+  "hash": "#h=malvinas-10&fecha=2026",
+  "archivo": "puntos/2026-mob390.jpg",
+  "vw": 390,
+  "vh": 844,
+  "rotulos": {
+   "total": 1,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 31,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "Paso 1: Panorama geográfico; referencia ",
+     44,
+     8
+    ],
+    [
+     "Paso 2: 1764–1774. Asentamientos distint",
+     44,
+     8
+    ],
+    [
+     "Paso 3: 1811–1829. Revolución y nueva au",
+     44,
+     8
+    ],
+    [
+     "Paso 4: 2–22 de enero de 1833. Enero de ",
+     44,
+     8
+    ],
+    [
+     "Paso 5: 1960–1976. La cuestión en Nacion",
+     44,
+     8
+    ],
+    [
+     "Paso 6: 2–3 de abril de 1982. 1982: entr",
+     44,
+     8
+    ],
+    [
+     "Paso 7: 3 de abril–14 de junio de 1982. ",
+     44,
+     8
+    ],
+    [
+     "Paso 8: 14 de junio de 1982–2021. La ren",
+     44,
+     8
+    ],
+    [
+     "Paso 9: 1989–2024. Volver a hablar",
+     6,
+     8
+    ],
+    [
+     "rail-s17",
+     3,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 390,
+   "scrollH": 844,
+   "vh": 844
+  },
+  "leyenda": {
+   "filas": 3,
+   "rect": {
+    "left": 12,
+    "top": 645.125,
+    "right": 378,
+    "bottom": 708,
+    "width": 366,
+    "height": 62.875
+   },
+   "alturaRel": 0.07,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     10.88
+    ],
+    [
+     "legend-historical",
+     10.88
+    ],
+    [
+     "legend-consulta-directa",
+     10.88
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "2026-01-01..2026-12-31",
+   "origen": "consulta_directa",
+   "escena": "malvinas-10",
+   "ciudades": 0,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Una controversia que continúa"
+  }
+ },
+ {
+  "vista": "mob390",
+  "tipo": "punto",
+  "nombre": "indigenas-1700",
+  "hash": "#h=s05&fecha=1700",
+  "archivo": "puntos/indigenas-1700-mob390.jpg",
+  "vw": 390,
+  "vh": 844,
+  "rotulos": {
+   "total": 3,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     4132
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 25,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 390,
+   "scrollH": 844,
+   "vh": 844
+  },
+  "leyenda": {
+   "filas": 4,
+   "rect": {
+    "left": 12,
+    "top": 643,
+    "right": 378,
+    "bottom": 720,
+    "width": 366,
+    "height": 77
+   },
+   "alturaRel": 0.09,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     10.88
+    ],
+    [
+     "legend-h-organizacion",
+     10.88
+    ],
+    [
+     "legend-h-sede_posible",
+     10.88
+    ],
+    [
+     "legend-consulta-directa",
+     10.88
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1700-01-01..1700-12-31",
+   "origen": "consulta_directa",
+   "escena": "s05",
+   "ciudades": 11,
+   "sedes": 2,
+   "sedesPosibles": 2,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ },
+ {
+  "vista": "mob360",
+  "tipo": "punto",
+  "nombre": "1516",
+  "hash": "#h=qc-solis",
+  "archivo": "puntos/1516-mob360.jpg",
+  "vw": 360,
+  "vh": 640,
+  "rotulos": {
+   "total": 0,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     157
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 23,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": []
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 360,
+   "scrollH": 640,
+   "vh": 640
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 470.953125,
+    "right": 348,
+    "bottom": 516,
+    "width": 336,
+    "height": 45.046875
+   },
+   "alturaRel": 0.07,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     9.92
+    ],
+    [
+     "legend-historical",
+     9.92
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1516-01-01..1516-12-31",
+   "origen": "fecha_de_estado",
+   "escena": "qc-solis",
+   "ciudades": 0,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": true,
+   "hud": "Explorar no es fundar"
+  }
+ },
+ {
+  "vista": "mob360",
+  "tipo": "punto",
+  "nombre": "1776",
+  "hash": "#h=s05",
+  "archivo": "puntos/1776-mob360.jpg",
+  "vw": 360,
+  "vh": 640,
+  "rotulos": {
+   "total": 2,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     157
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 26,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "rail-s07",
+     20,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 360,
+   "scrollH": 640,
+   "vh": 640
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 470.953125,
+    "right": 348,
+    "bottom": 516,
+    "width": 336,
+    "height": 45.046875
+   },
+   "alturaRel": 0.07,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     9.92
+    ],
+    [
+     "legend-h-organizacion",
+     9.92
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1776-08-01..1776-08-01",
+   "origen": "fecha_de_estado",
+   "escena": "s05",
+   "ciudades": 7,
+   "sedes": 2,
+   "sedesPosibles": 0,
+   "vinculos": 1,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ },
+ {
+  "vista": "mob360",
+  "tipo": "punto",
+  "nombre": "1812-batalla",
+  "hash": "#h=s07&e=6D%3Ah08-tucuman",
+  "archivo": "puntos/1812-batalla-mob360.jpg",
+  "vw": 360,
+  "vh": 640,
+  "rotulos": {
+   "total": 2,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 26,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "rail-s05",
+     20,
+     44
+    ],
+    [
+     "rail-s09",
+     1,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 360,
+   "scrollH": 640,
+   "vh": 640
+  },
+  "leyenda": {
+   "filas": 2,
+   "rect": {
+    "left": 12,
+    "top": 458.953125,
+    "right": 348,
+    "bottom": 504,
+    "width": 336,
+    "height": 45.046875
+   },
+   "alturaRel": 0.07,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     9.92
+    ],
+    [
+     "legend-h-organizacion",
+     9.92
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1812-09-24..1812-09-24",
+   "origen": "fecha_de_estado",
+   "escena": "s07",
+   "ciudades": 8,
+   "sedes": 1,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 1,
+   "esquema": false,
+   "hud": "La revolución se defiende y se representa"
+  }
+ },
+ {
+  "vista": "mob360",
+  "tipo": "punto",
+  "nombre": "2026",
+  "hash": "#h=malvinas-10&fecha=2026",
+  "archivo": "puntos/2026-mob360.jpg",
+  "vw": 360,
+  "vh": 640,
+  "rotulos": {
+   "total": 1,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 30,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "Paso 1: Panorama geográfico; referencia ",
+     44,
+     6
+    ],
+    [
+     "Paso 2: 1764–1774. Asentamientos distint",
+     44,
+     6
+    ],
+    [
+     "Paso 3: 1811–1829. Revolución y nueva au",
+     44,
+     6
+    ],
+    [
+     "Paso 4: 2–22 de enero de 1833. Enero de ",
+     44,
+     6
+    ],
+    [
+     "Paso 5: 1960–1976. La cuestión en Nacion",
+     44,
+     6
+    ],
+    [
+     "Paso 6: 2–3 de abril de 1982. 1982: entr",
+     44,
+     6
+    ],
+    [
+     "Paso 7: 3 de abril–14 de junio de 1982. ",
+     44,
+     6
+    ],
+    [
+     "Paso 8: 14 de junio de 1982–2021. La ren",
+     20,
+     6
+    ],
+    [
+     "rail-corte-1991",
+     17,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 360,
+   "scrollH": 640,
+   "vh": 640
+  },
+  "leyenda": {
+   "filas": 3,
+   "rect": {
+    "left": 12,
+    "top": 446.0625,
+    "right": 348,
+    "bottom": 504,
+    "width": 336,
+    "height": 57.9375
+   },
+   "alturaRel": 0.09,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     9.92
+    ],
+    [
+     "legend-historical",
+     9.92
+    ],
+    [
+     "legend-consulta-directa",
+     9.92
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "2026-01-01..2026-12-31",
+   "origen": "consulta_directa",
+   "escena": "malvinas-10",
+   "ciudades": 0,
+   "sedes": 0,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Una controversia que continúa"
+  }
+ },
+ {
+  "vista": "mob360",
+  "tipo": "punto",
+  "nombre": "indigenas-1700",
+  "hash": "#h=s05&fecha=1700",
+  "archivo": "puntos/indigenas-1700-mob360.jpg",
+  "vw": 360,
+  "vh": 640,
+  "rotulos": {
+   "total": 1,
+   "superpuestos": 0,
+   "pares": []
+  },
+  "paneles": {
+   "visibles": [
+    "hud",
+    "leyenda",
+    "controles",
+    "dock",
+    "atribucion",
+    "riel"
+   ],
+   "pisados": [
+    [
+     "controles",
+     "dock",
+     157
+    ]
+   ],
+   "fueraDelViewport": []
+  },
+  "controles": {
+   "total": 26,
+   "tapados": [],
+   "fueraDelViewport": [],
+   "chicos": [
+    [
+     "rail-s07",
+     20,
+     44
+    ]
+   ]
+  },
+  "desborde": {
+   "pagina": false,
+   "scrollW": 360,
+   "scrollH": 640,
+   "vh": 640
+  },
+  "leyenda": {
+   "filas": 4,
+   "rect": {
+    "left": 12,
+    "top": 445.171875,
+    "right": 348,
+    "bottom": 516,
+    "width": 336,
+    "height": 70.828125
+   },
+   "alturaRel": 0.11,
+   "dentro": true,
+   "tipografiaChica": [
+    [
+     "legend-silueta",
+     9.92
+    ],
+    [
+     "legend-h-organizacion",
+     9.92
+    ],
+    [
+     "legend-h-sede_posible",
+     9.92
+    ],
+    [
+     "legend-consulta-directa",
+     9.92
+    ]
+   ],
+   "contrastePeor": {
+    "contraste": 17.32,
+    "fila": "legend-silueta"
+   },
+   "recortadasHoriz": [],
+   "desplazable": false,
+   "textoCorto": true
+  },
+  "estado": {
+   "consulta": "1700-01-01..1700-12-31",
+   "origen": "consulta_directa",
+   "escena": "s05",
+   "ciudades": 3,
+   "sedes": 1,
+   "sedesPosibles": 0,
+   "vinculos": 0,
+   "atribucionGrupos": 0,
+   "corte": null,
+   "marcadores": 0,
+   "esquema": false,
+   "hud": "Gobernar desde una nueva capital virreinal"
+  }
+ }
+]

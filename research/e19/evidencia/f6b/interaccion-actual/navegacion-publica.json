@@ -1,0 +1,344 @@
+[
+  {
+    "name": "desk",
+    "width": 1366,
+    "height": 850,
+    "direct": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "next": {
+      "consulta": "1782-01-01..1782-12-31",
+      "id": "scene:qc-intendencias",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 8
+    },
+    "back": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "on": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "true",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "off": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "census": {
+      "consulta": "1869-09-15..1869-09-17",
+      "id": "census:corte-1869",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 15
+    },
+    "pasoInicial": {
+      "consulta": "sin-fecha",
+      "id": "scene:malvinas-01",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 0
+    },
+    "publicRows": [
+      {
+        "id": "scene:qc-solis",
+        "hash": "#h=qc-solis",
+        "consulta": "1516-01-01..1516-12-31",
+        "limites": "false",
+        "esquema": "Atlántico → estuario del Platadirección general, no itinerario. No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h04-mayo",
+        "hash": "#h=s06&e=6D%3Ah04-mayo",
+        "consulta": "1810-05-25..1810-05-25",
+        "limites": "false",
+        "icono": "politico",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h08-tucuman",
+        "hash": "#h=s07&e=6D%3Ah08-tucuman",
+        "consulta": "1812-09-24..1812-09-24",
+        "limites": "false",
+        "insignia": "desplazada",
+        "ciudadTucuman": true,
+        "hist": 1
+      }
+    ],
+    "publicRequests": [
+      "http://127.0.0.1:4382/",
+      "http://127.0.0.1:4382/assets/index-m01Awjoj.js",
+      "http://127.0.0.1:4382/assets/index-BOHiMGRI.css",
+      "http://127.0.0.1:4382/data/manifest.json",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "http://127.0.0.1:4382/data/periods.json",
+      "http://127.0.0.1:4382/data/layers.json",
+      "http://127.0.0.1:4382/data/events.json",
+      "http://127.0.0.1:4382/data/regions.json",
+      "http://127.0.0.1:4382/data/sources.json",
+      "http://127.0.0.1:4382/data/census/viewer-metadata.json",
+      "http://127.0.0.1:4382/data/editorial/events.json",
+      "http://127.0.0.1:4382/data/editorial/periods.json",
+      "http://127.0.0.1:4382/data/editorial/sources.json",
+      "http://127.0.0.1:4382/data/editorial/excluded.json",
+      "http://127.0.0.1:4382/data/editorial/threads.json",
+      "http://127.0.0.1:4382/data/narrative/story.json",
+      "http://127.0.0.1:4382/data/narrative/camara.json",
+      "http://127.0.0.1:4382/data/narrative/eventos.json",
+      "http://127.0.0.1:4382/data/localizaciones/catalogo.json",
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "http://127.0.0.1:4382/data/geo/referencia/limites-provinciales-actuales.json",
+      "http://127.0.0.1:4382/data/geo/base/base-fisica-sudamerica.json",
+      "http://127.0.0.1:4382/data/geo/censos/2010.geojson",
+      "http://127.0.0.1:4382/data/territorios/historicos.json"
+    ],
+    "leaks": [],
+    "errors": [],
+    "httpFailures": []
+  },
+  {
+    "name": "mob360",
+    "width": 360,
+    "height": 640,
+    "direct": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 6
+    },
+    "next": {
+      "consulta": "1782-01-01..1782-12-31",
+      "id": "scene:qc-intendencias",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 7
+    },
+    "back": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 5
+    },
+    "on": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "true",
+      "ciudadTucuman": false,
+      "hist": 6
+    },
+    "off": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 5
+    },
+    "census": {
+      "consulta": "1869-09-15..1869-09-17",
+      "id": "census:corte-1869",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 14
+    },
+    "pasoInicial": {
+      "consulta": "sin-fecha",
+      "id": "scene:malvinas-01",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 0
+    },
+    "publicRows": [
+      {
+        "id": "scene:qc-solis",
+        "hash": "#h=qc-solis",
+        "consulta": "1516-01-01..1516-12-31",
+        "limites": "false",
+        "esquema": "Atlántico → estuario del Platadirección general, no itinerario. No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h04-mayo",
+        "hash": "#h=s06&e=6D%3Ah04-mayo",
+        "consulta": "1810-05-25..1810-05-25",
+        "limites": "false",
+        "icono": "politico",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h08-tucuman",
+        "hash": "#h=s07&e=6D%3Ah08-tucuman",
+        "consulta": "1812-09-24..1812-09-24",
+        "limites": "false",
+        "insignia": "desplazada",
+        "ciudadTucuman": true,
+        "hist": 1
+      }
+    ],
+    "publicRequests": [
+      "http://127.0.0.1:4382/",
+      "http://127.0.0.1:4382/assets/index-m01Awjoj.js",
+      "http://127.0.0.1:4382/assets/index-BOHiMGRI.css",
+      "http://127.0.0.1:4382/data/manifest.json",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "http://127.0.0.1:4382/data/periods.json",
+      "http://127.0.0.1:4382/data/layers.json",
+      "http://127.0.0.1:4382/data/events.json",
+      "http://127.0.0.1:4382/data/regions.json",
+      "http://127.0.0.1:4382/data/sources.json",
+      "http://127.0.0.1:4382/data/census/viewer-metadata.json",
+      "http://127.0.0.1:4382/data/editorial/events.json",
+      "http://127.0.0.1:4382/data/editorial/periods.json",
+      "http://127.0.0.1:4382/data/editorial/sources.json",
+      "http://127.0.0.1:4382/data/editorial/excluded.json",
+      "http://127.0.0.1:4382/data/editorial/threads.json",
+      "http://127.0.0.1:4382/data/narrative/story.json",
+      "http://127.0.0.1:4382/data/narrative/camara.json",
+      "http://127.0.0.1:4382/data/narrative/eventos.json",
+      "http://127.0.0.1:4382/data/localizaciones/catalogo.json",
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "http://127.0.0.1:4382/data/geo/referencia/limites-provinciales-actuales.json",
+      "http://127.0.0.1:4382/data/geo/base/base-fisica-sudamerica.json",
+      "http://127.0.0.1:4382/data/geo/censos/2010.geojson",
+      "http://127.0.0.1:4382/data/territorios/historicos.json"
+    ],
+    "leaks": [],
+    "errors": [],
+    "httpFailures": []
+  },
+  {
+    "name": "mob390",
+    "width": 390,
+    "height": 844,
+    "direct": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "next": {
+      "consulta": "1782-01-01..1782-12-31",
+      "id": "scene:qc-intendencias",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "back": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 11
+    },
+    "on": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "true",
+      "ciudadTucuman": true,
+      "hist": 13
+    },
+    "off": {
+      "consulta": "1776-08-01..1776-08-01",
+      "id": "scene:s05",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 11
+    },
+    "census": {
+      "consulta": "1869-09-15..1869-09-17",
+      "id": "census:corte-1869",
+      "limites": "false",
+      "ciudadTucuman": true,
+      "hist": 12
+    },
+    "pasoInicial": {
+      "consulta": "sin-fecha",
+      "id": "scene:malvinas-01",
+      "limites": "false",
+      "ciudadTucuman": false,
+      "hist": 0
+    },
+    "publicRows": [
+      {
+        "id": "scene:qc-solis",
+        "hash": "#h=qc-solis",
+        "consulta": "1516-01-01..1516-12-31",
+        "limites": "false",
+        "esquema": "Atlántico → estuario del Platadirección general, no itinerario. No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h04-mayo",
+        "hash": "#h=s06&e=6D%3Ah04-mayo",
+        "consulta": "1810-05-25..1810-05-25",
+        "limites": "false",
+        "icono": "politico",
+        "ciudadTucuman": false,
+        "hist": 0
+      },
+      {
+        "id": "event:6D:h08-tucuman",
+        "hash": "#h=s07&e=6D%3Ah08-tucuman",
+        "consulta": "1812-09-24..1812-09-24",
+        "limites": "false",
+        "insignia": "desplazada",
+        "ciudadTucuman": true,
+        "hist": 1
+      }
+    ],
+    "publicRequests": [
+      "http://127.0.0.1:4382/",
+      "http://127.0.0.1:4382/assets/index-m01Awjoj.js",
+      "http://127.0.0.1:4382/assets/index-BOHiMGRI.css",
+      "http://127.0.0.1:4382/data/manifest.json",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2",
+      "http://127.0.0.1:4382/data/periods.json",
+      "http://127.0.0.1:4382/data/layers.json",
+      "http://127.0.0.1:4382/data/events.json",
+      "http://127.0.0.1:4382/data/regions.json",
+      "http://127.0.0.1:4382/data/sources.json",
+      "http://127.0.0.1:4382/data/census/viewer-metadata.json",
+      "http://127.0.0.1:4382/data/editorial/events.json",
+      "http://127.0.0.1:4382/data/editorial/periods.json",
+      "http://127.0.0.1:4382/data/editorial/sources.json",
+      "http://127.0.0.1:4382/data/editorial/excluded.json",
+      "http://127.0.0.1:4382/data/editorial/threads.json",
+      "http://127.0.0.1:4382/data/narrative/story.json",
+      "http://127.0.0.1:4382/data/narrative/camara.json",
+      "http://127.0.0.1:4382/data/narrative/eventos.json",
+      "http://127.0.0.1:4382/data/localizaciones/catalogo.json",
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E",
+      "http://127.0.0.1:4382/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2",
+      "http://127.0.0.1:4382/data/geo/referencia/limites-provinciales-actuales.json",
+      "http://127.0.0.1:4382/data/geo/base/base-fisica-sudamerica.json",
+      "http://127.0.0.1:4382/data/geo/censos/2010.geojson",
+      "http://127.0.0.1:4382/data/territorios/historicos.json"
+    ],
+    "leaks": [],
+    "errors": [],
+    "httpFailures": []
+  }
+]

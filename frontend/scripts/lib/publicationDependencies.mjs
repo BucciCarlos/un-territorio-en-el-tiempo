@@ -141,6 +141,15 @@ export function dependenciasTerritoriales(doc, review) {
     walk(rec, key);
     if (conOrigen) { if (typeof rec.origen?.evento === 'string') evento(rec.origen.evento, `${key}.origen`); else no.push(`${key}.origen: sin acontecimiento del inventario (${rec.origen?.tipo ?? 'sin origen'})`); }
     if (typeof rec.evento === 'string') evento(rec.evento, `${key}.evento`);
+    if (key.startsWith('visual:')) {
+      if (typeof rec.evento !== 'string' || !rec.evento) no.push(`${key}: sin acontecimiento de respaldo`);
+      if (typeof rec.ancla !== 'string' || !rec.ancla) no.push(`${key}: sin ancla de cámara`);
+      else punto({ procedencia: { archivo: 'narrative/camara.json', id: rec.ancla } }, `${key}.ancla`);
+    }
+    if (key.startsWith('expedicion:')) {
+      if (!Array.isArray(rec.eventos) || !rec.eventos.length) no.push(`${key}: sin acontecimientos de respaldo`);
+      else for (const k of rec.eventos) evento(k, `${key}.eventos`);
+    }
     if (rec.relacion?.id && events[rec.relacion.id]) todas.push(`event:${rec.relacion.id}`);
     for (const f of rec.fuentes ?? []) if (events[f]) todas.push(`event:${f}`); // una fuente con clave de acontecimiento lo nombra
     if (rec.lugarCatalogo) punto({ procedencia: { archivo: 'localizaciones/catalogo.json', id: rec.lugarCatalogo } }, `${key}.lugarCatalogo`);
@@ -150,6 +159,8 @@ export function dependenciasTerritoriales(doc, review) {
     if (requiereAlguna && !alg.length) no.push(`${key}: ningún acontecimiento del inventario respalda sus datos`);
     registros[key] = { todas: uniq(todas), alguna: uniq(alg), requiereAlguna, referencias: uniq(referencias), noAprobable: [...new Set(no)] };
   };
+  for (const a of doc.acontecimientosVisuales ?? []) registro(`visual:${a.evento}`, a);
+  for (const e of doc.expediciones ?? []) registro(`expedicion:${e.id}`, e);
   for (const a of doc.asentamientos ?? []) registro(`asentamiento:${a.id}`, a, { conOrigen: true });
   for (const o of doc.organizaciones ?? []) registro(`organizacion:${o.entidad}`, o, { requiereAlguna: true, alguna: o.eventos ?? [] });
   for (const o of doc.organizacionesSinUbicar ?? []) registro(`sinUbicar:${o.entidad}`, o, { requiereAlguna: true, alguna: o.eventos ?? [] });

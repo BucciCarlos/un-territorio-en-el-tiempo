@@ -5,8 +5,7 @@
  * y el catálogo de normas `estados.json › cambios`, que son insumos) y de tablas fechadas de esta prueba. El motor se consulta solo por su API
  * pública (`temporal/consulta.ts`, `temporal/estadoAtlas.ts`, `domain/territorios.ts`).
  *
- * Los defectos hallados se escriben como `it.fails` (la prueba pasa MIENTRAS el defecto exista y empezará a fallar cuando el integrador lo
- * corrija: entonces hay que pasarla a `it`). Cada uno lleva su identificador (D-F6-n) del informe `research/e19/AGENTE-F6.md`.
+ * F6A: D-F6-2/3/4 se verifican con pruebas ordinarias; las expectativas documentales no se invierten para tolerar defectos.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -87,7 +86,11 @@ describe('F6-A · cobertura anual 511/511', () => {
     for (const y of AÑOS) {
       const { v } = anio(y);
       const dentro = y >= 1862 && y <= 1994;
-      if (dentro) { expect(v!.situacion, String(y)).toBe('con_estado'); expect(v!.resultado.parcial!.grupos.length, `${y}: debe tener atribución parcial`).toBeGreaterThan(0); }
+      if (dentro) {
+        expect(v!.situacion, String(y)).toBe('con_estado');
+        if (y === 1982) expect(v!.resultado.parcial).toMatchObject({ grupos: [], motivoSinDibujo: 'suprimida_por_la_entrada' });
+        else expect(v!.resultado.parcial!.grupos.length, `${y}: debe tener atribución parcial`).toBeGreaterThan(0);
+      }
       else { expect(v!.situacion, String(y)).toBe('fuera_del_alcance'); expect(v!.parcial?.grupos ?? [], String(y)).toEqual([]); expect(v!.naturaleza).toBe('sin_geometria'); }
     }
   });
@@ -298,11 +301,18 @@ describe('F6-I · sedes de organizaciones dentro de su vigencia documentada', ()
       }
     }
   });
-  it('sedes documentadas (no «posibles»): presentes en los años completos de su ventana, salvo cesión a la atribución de su propia entidad', () => {
+  it('sedes documentadas: presentes o cedidas; Jujuy sin atribución en 1982 explica la sede no sustentada tras el cambio de 1943', () => {
     const faltan: string[] = [];
     for (const ent of ['6S:E-VRP', '6S:E-RP1617', '6S:E-I-CBA', '6S:E-JUJ', '6S:E-BA-EST']) {
       for (const [a, b] of SEDES[ent]!) for (let y = Number(a.slice(0, 4)) + 1; y <= Math.min(Number(b.slice(0, 4)) - 1, 1994); y++) {
         const { capas } = anio(y);
+        // El oráculo anterior confundía vigencia de Jujuy con vigencia de su sede después de la reorganización de Los Andes.
+        // No se inventa una fase de sede para suplir la atribución ahora suprimida (pendiente de F1).
+        if (ent === '6S:E-JUJ' && y === 1982) {
+          expect(TER.organizaciones.find((o) => o.entidad === ent)!.catalogo!.cambios).toContainEqual({ cambio: 'C-1943-decreto-9375', lo: '1943-09-21', hi: '1943-09-30' });
+          expect(capas.ausencias).toContainEqual(expect.objectContaining({ id: ent, motivo: 'sede_no_sustentada_en_la_fecha' }));
+          continue;
+        }
         if (!capas.organizaciones.some((o) => o.entidad === ent) && !capas.cedidas.includes(ent)) faltan.push(`${ent}@${y}`);
       }
     }
@@ -323,9 +333,9 @@ describe('F6-I · sedes de organizaciones dentro de su vigencia documentada', ()
     }
     expect(anio(1870).capas.organizaciones.length + anio(1870).capas.cedidas.length).toBeGreaterThan(0);
   });
-  it.fails('DEFECTO D-F6-3: una organización que NACE dentro del año consultado (Virreinato 1776-VIII-1, Jujuy 1834-XI-18, Cuyo 1813, Estado de Buenos Aires 1852) se muestra «vigente» sin marca de transición, a diferencia de las ciudades', () => {
+  it('D-F6-3: las sedes que nacen dentro del año se muestran en transición (Virreinato, Jujuy, Cuyo, Estado de Buenos Aires)', () => {
     const marca = (y: number, ent: string) => anio(y).capas.organizaciones.find((o) => o.entidad === ent);
-    // lo esperable: estado 'transicion' o `sedeEnTransicion` (nace dentro del año). Hoy el motor solo marca el FIN.
+    // Inicio registrado dentro del intervalo: no se presenta una sede vigente durante todo el año.
     const nacenEnElAnio = [[1776, '6S:E-VRP'], [1834, '6S:E-JUJ'], [1813, '6S:E-CUYO1813'], [1852, '6S:E-BA-EST']] as const;
     for (const [y, ent] of nacenEnElAnio) expect(marca(y, ent)?.estado === 'transicion' || !!marca(y, ent)?.sedeEnTransicion, `${ent} ${y}`).toBe(true);
   });
@@ -346,7 +356,6 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
   it('si una norma documentada que afecta a la entidad cae dentro del año, la entidad NO se dibuja con certeza, salvo extensión declarada y trazable (propuesta H5/H6 con fundamento)', () => {
     const excepciones: string[] = [];
     for (let y = 1862; y <= 1994; y++) for (const g of drawn(y)) {
-      if (y === 1960) continue; // D-F6-2: el portador 1960 tiene una fecha de corte SIN verificar = todo el año; se trata aparte
       const cambios = (EST.cambios as any[]).filter((c) => c.afecta.includes(g.entidad) && !(c.geometria?.continuidad ?? []).includes?.(g.entidad)).filter((c) => { const [lo, hi] = cot(c.fecha); return (lo ?? '0000') <= `${pad(y)}-12-31` && (hi ?? '9999') >= `${pad(y)}-01-01` && c.fecha.tipo !== 'sin_dato' && c.fecha.tipo !== 'anterior_a' && c.fecha.tipo !== 'posterior_a'; });
       if (!cambios.length) continue;
       // trazabilidad: la aplicabilidad del grupo es declarada, con fundamento de propuesta; o es una reutilización homóloga del mismo portador
@@ -382,7 +391,7 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
       expect(listadas.has('patagonia'), `${y}: Patagonia`).toBe(y <= 1884);
     }
   });
-  it.fails('DEFECTO D-F6-2: la consulta anual de 1960 se rotula «observación exacta del censo» porque el portador 1960 declara su fecha de corte como TODO el año 1960 (fechaVerificada:false); el operativo real no está verificado', () => {
+  it('D-F6-2: 1960 conserva precisión anual no verificada y nunca se presenta como observación exacta', () => {
     const p = EST.portadores['atribucion-1960'];
     const anual = anio(1960).v!.resultado.parcial!.grupos;
     // lo esperable: sin fecha de corte verificada, ninguna consulta se presenta como observación exacta
@@ -392,7 +401,7 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
     for (let y = 1862; y <= 1994; y++) {
       const g = drawn(y);
       const cortes = new Set(g.map((x) => x.grupo.slice(0, 4)));
-      expect(cortes.size, `${y}: portadores ${[...cortes]}`).toBe(1);
+      expect(cortes.size, `${y}: portadores ${[...cortes]}`).toBe(y === 1982 ? 0 : 1); // ventana de supresión ya documentada por E3
       for (const x of g) expect(x.grupo.slice(5), `${y}: ${x.grupo} pertenece a su entidad`).toBe(x.entidad);
     }
   });
@@ -407,8 +416,8 @@ describe('F6-F · jurisdicciones administrativas por año (1862–1994)', () => 
     for (let y = 1862; y <= 1994; y++) {
       const { v } = anio(y);
       // una consulta anual NUNCA es la observación exacta de un censo: todo lo dibujado es referencia condicionada
-      if (y === 1960) continue; // D-F6-2 (abajo)
       for (const g of v!.resultado.parcial!.grupos) expect(g.uso, `${y}: ${g.grupo}`).toBe('referencia_condicionada');
+      if (y === 1982) { expect(v!.naturaleza).toBe('sin_geometria'); continue; }
       expect(v!.naturaleza).toBe('referencia_censal_condicionada');
       expect(v!.leyenda.geometria ?? '').toMatch(/no es una frontera acreditada/);
     }
@@ -497,10 +506,12 @@ describe('F6-H · transiciones dentro del año', () => {
     expect(sinEvidenciaConActo.filter((y) => !HALLAZGOS_CONOCIDOS.includes(y)), 'años con acto documentado y sin transición reportada').toEqual([]);
     expect(Object.keys(tabla).length).toBe(VENTANAS.reduce((s, [a, b]) => s + b - a + 1, 0));
   });
-  it.fails('DEFECTO D-F6-4: 1982 y 1983 no informan ninguna transición administrativa/de control dentro del año en la capa de mapa (el control de abril–junio de 1982 existe en `control` pero el grupo «antártida-islas» se dibuja entero como atribución el año completo)', () => {
+  it('D-F6-4: la consulta anual de 1982 conserva los controles fechados y suprime el marco uniforme durante la guerra', () => {
     const g1982 = anio(1982).v!.resultado.parcial!.grupos.find((g) => g.entidad === 'antartida-islas');
     // lo esperable: el año con cambio de control efectivo (2-IV y 14-VI-1982) no dibuja la atribución nominal de Malvinas como si fuera cierta todo el año
     expect(g1982, 'antártida-islas dibujada en 1982').toBeUndefined();
+    expect(anio(1982).v!.control.map((c) => c.control.agente)).toEqual(['Reino Unido', 'Argentina', 'Reino Unido']);
+    expect(anio(1983).v!.control.map((c) => c.control.agente)).toEqual(['Reino Unido']); // sin inventar una transición ni usar p1983 retenido
   });
   it('2026: ninguna ciudad se declara terminada; todas posibles tras la constatación (2026-10-29), dentro del año', () => {
     const c = anio(2026).capas.ciudades;

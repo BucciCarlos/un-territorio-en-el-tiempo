@@ -1,0 +1,36 @@
+{
+  "archivos": 83,
+  "total": 2052,
+  "aprobadas": 2041,
+  "fallidas": 0,
+  "omitidas": 11,
+  "omisiones": [
+    "H2 · 1601–1775: expectativas fechadas de la propuesta #8 1661-04-06 y 1662 — no verificable en el motor: Audiencia de Buenos Aires (AUD-BA-1661) quedó «propuesto_no_integrado» y no se integra (DECISIONES §2.2): sin ficha ni sede en el mapa.",
+    "H2 · 1601–1775: expectativas fechadas de la propuesta #9 1663-08-03 → 1671 — no verificable en el motor: Ídem: la Audiencia de Buenos Aires 1663–1672 no se integra; solo se verifica que no aparece un polígono jurisdiccional (ninguna atribución antes de 1862).",
+    "H2 · 1601–1775: expectativas fechadas de la propuesta #19 1724-1726 — no verificable en el motor: Montevideo (Wikidata, fuera del país actual) no se integra (DECISIONES §2.1); no aparece como ciudad en ninguna fecha.",
+    "H3 · 1776–1809: expectativas fechadas de la propuesta #8 1779 (año completo) — no verificable en el motor: Fuerte del Carmen 1779 sin punto ni fuente primaria: no se integra (DECISIONES §2.1); se verifica solo que no aparece un pin de Patagones antes de 1779.",
+    "H3 · 1776–1809: expectativas fechadas de la propuesta #17 1796 — no verificable en el motor: La separación de Puno (1796) es contextual sin norma ni geometría; no se integra como relación cartográfica (DECISIONES §2.3).",
+    "H4 · 1810–1861: expectativas fechadas de la propuesta #20 1833-01-02 / 1833-01-03 — no verificable en el motor: Los tres planos de Malvinas 1833 son del catálogo de control (fuera del alcance 1862–1994) y de la ficha 6E; el mapa solo pone el acontecimiento sobre Puerto Soledad, sin relleno.",
+    "H5 · 1862–1913: expectativas fechadas de la propuesta #28 1880-12-01 (sede nacional) — no verificable en el motor: La sede del gobierno nacional (Ley 19) y el episodio de Belgrano son fichas, no una organización cartográfica integrada; se verifica en #10 que no se dibuja la Capital con forma.",
+    "H6 · 1914–2026: expectativas fechadas de la propuesta #21 1982-04-25 — no verificable en el motor: Fin del control en Georgias del Sur (1982-04-25): ficha 6E sin geometría integrada.",
+    "H6 · 1914–2026: expectativas fechadas de la propuesta #22 1982-05-21..1982-06-14 — no verificable en el motor: «Control en disputa» propuesto sin geometría: no se integra un indicador nuevo en esta tanda (DECISIONES §3.6).",
+    "H6 · 1914–2026: expectativas fechadas de la propuesta #24 1983 — no verificable en el motor: Ausencia de 6E:p1983 en el paquete público: la verifican las pruebas de publicación (e19-publico-*, publico-e7p3).",
+    "H6 · 1914–2026: expectativas fechadas de la propuesta #36 Transversal retenciones — no verificable en el motor: Ausencia de las retenciones en el paquete público, índices, relaciones y red: pruebas de publicación (e19-publico-*); el motor no publica nada."
+  ],
+  "comando": {
+    "label": "suite-definitiva",
+    "command": [
+      "node",
+      "node_modules/vitest/vitest.mjs",
+      "run",
+      "--maxWorkers=4",
+      "--minWorkers=1",
+      "--reporter=json",
+      "--outputFile=/tmp/e19-f6b/suite-definitiva.json"
+    ],
+    "cwd": "/home/bucci/Proyectos/un-territorio-en-el-tiempo-escritorio-05/frontend",
+    "started": "2026-10-31T01:54:19.616237+00:00",
+    "exit": 0,
+    "seconds": 267.17
+  }
+}

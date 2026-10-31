@@ -66,6 +66,18 @@ describe('consulta directa de revisión dentro de la misma escena', () => {
     expect(grupos().every((g) => g.startsWith('1895-'))).toBe(true);
   });
 
+  it.each([['popstate', 'hashchange'], ['hashchange', 'popstate']])('el cambio anual real conserva fecha con los dos eventos del navegador (%s, %s)', async (primero, segundo) => {
+    renderApp('#h=s14&fecha=1874');
+    await waitFor(() => expect(screen.getByTestId('story').dataset.consulta).toBe('1874-01-01..1874-12-31'));
+    act(() => {
+      window.history.replaceState(null, '', '#h=s14&fecha=1880');
+      window.dispatchEvent(primero === 'popstate' ? new PopStateEvent('popstate') : new HashChangeEvent('hashchange'));
+    });
+    act(() => { window.dispatchEvent(segundo === 'popstate' ? new PopStateEvent('popstate') : new HashChangeEvent('hashchange')); });
+    await waitFor(() => expect(screen.getByTestId('story').dataset.consulta).toBe('1880-01-01..1880-12-31'));
+    expect(new URLSearchParams(window.location.hash.slice(1)).get('fecha')).toBe('1880');
+  });
+
   it('una fecha no estructurada se ignora (no se extrae un año de un texto)', async () => {
     renderApp('#h=s14&fecha=hacia%201874');
     await waitFor(() => expect(screen.getByTestId('story').dataset.consulta).toBe('1884-10-01..1884-10-16'), { timeout: 8000 });
@@ -89,6 +101,11 @@ describe('orden de capas y sedes', () => {
     await waitFor(() => expect(container.querySelector('[data-testid="settlement-tucuman"]')!.getAttribute('data-insignia')).toBe('desplazada'));
     expect(container.querySelector('[data-testid="settlement-tucuman"]')!.getAttribute('data-icon')).toBe('batalla');
     expect(container.querySelector('[data-asentamiento="san-miguel-de-tucuman"][data-under-event="true"]')).not.toBeNull();
+  });
+  it('1810: la clasificación IN integrada usa el glifo institucional y conserva la ciudad', async () => {
+    const { container } = renderApp('#h=s06&e=6D%3Ah04-mayo');
+    await waitFor(() => expect(container.querySelector('[data-testid="settlement-buenos-aires"]')?.getAttribute('data-icon')).toBe('politico'), { timeout: 8000 });
+    expect(container.querySelector('[data-asentamiento="buenos-aires"]')).not.toBeNull();
   });
   it('1516 (Solís): esquema de dirección general fuera del mapa, sin ruta y sin ciudades coloniales', async () => {
     const { container } = renderApp('#h=qc-solis');

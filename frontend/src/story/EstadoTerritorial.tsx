@@ -1,5 +1,6 @@
 import type { ControlVista, EntidadVista, VistaEstado } from '../temporal/estadoAtlas';
 import { fechaLegible } from '../temporal/estadoAtlas';
+import { fechaCatACotas } from '../temporal/estados';
 
 const CONTROL_TIPO: Record<string, string> = { administracion_efectiva: 'administración efectiva', administracion_de_facto: 'administración de hecho' };
 const LECTURA: Record<string, string> = { texto: 'texto oficial leído', ficha: 'solo la ficha oficial', ninguna: 'sin comprobar en fuente oficial' };
@@ -20,7 +21,14 @@ const nombres = (es: EntidadVista[]) => es.map((e) => {
   const posibles = e.estados.filter((s) => s.vigencia === 'posible');
   return e.vigencia === 'posible' && posibles.length ? `${e.nombre} (condición discutida o en transición: ${posibles.map((s) => s.etiqueta.toLowerCase()).join(' / ')})` : `${e.nombre} (${e.estados[0]?.etiqueta.toLowerCase() ?? ''})`;
 });
-const controlTexto = (c: ControlVista) => `${c.control.agente}: ${CONTROL_TIPO[c.control.tipo] ?? c.control.tipo.replace(/_/g, ' ')} en ${c.control.ambito}${c.control.vigencia === 'posible' ? ' (fecha límite incierta)' : ''}`;
+function extremoControl(f: ControlVista['control']['desde'] | ControlVista['control']['hasta']) {
+  if (typeof f === 'string') return f === 'inicio_estado' ? 'inicio del estado' : 'fin del estado';
+  if (f.tipo === 'sin_dato') return 'fecha no registrada';
+  if (f.tipo === 'anterior_a' || f.tipo === 'posterior_a') return `${f.tipo === 'anterior_a' ? 'antes' : 'después'} del ${fechaLegible(f.valor, f.valor).texto}`;
+  const c = fechaCatACotas(f);
+  return c.lo && c.hi ? fechaLegible(c.lo, c.hi).texto : 'extremo no documentado';
+}
+const controlTexto = (c: ControlVista) => `${c.control.agente}: ${CONTROL_TIPO[c.control.tipo] ?? c.control.tipo.replace(/_/g, ' ')} en ${c.control.ambito} · ${extremoControl(c.control.desde)} → ${extremoControl(c.control.hasta)}${c.control.vigencia === 'posible' ? ' (aplicación parcial o incierta en la consulta)' : ''}`;
 
 /** Sección del cajón «Mapa y límites»: qué estado político-administrativo corresponde a la fecha consultada y con qué evidencia. No es un panel permanente nuevo. */
 export function EstadoTerritorial({ vista }: { vista: VistaEstado }) {

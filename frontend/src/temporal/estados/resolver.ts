@@ -6,13 +6,16 @@ import { ContratoParcialDesconocido, ProxyParcialNoHabilitado } from './types';
 import type {
   Aviso, CatalogoIndexado, CambioCat, CambioResumen, CondicionParcial, ConsultaEstado, ControlEnFecha, DecisionMarco, DecisionParcial,
   EntidadEnFecha, EntidadParcial, EstadoCat, EstadoEnFecha, EstadosDoc, FuenteEnFecha, GeometriaCat, GrupoParcial, Impedimento,
-  MotivoParcial, MotivoSinDibujo, ResultadoEstado, TiemposDoc, TramoAplicable,
+  MotivoParcial, MotivoSinDibujo, PortadorCat, ResultadoEstado, TiemposDoc, TramoAplicable,
 } from './types';
 
 const intersecta = (a: number, b: number, c: number, d: number) => a <= d && c <= b;
 const contiene = (a: number | null, b: number | null, q1: number, q2: number) => a !== null && b !== null && a <= q1 && q2 <= b;
 const vacio = (motivo: MotivoSinDibujo): DecisionMarco => ({ politica: 'marco_completo', aplicable: false, portador: null, grupos: [], motivoSinDibujo: motivo, impedimentos: [], candidatos: [] });
 const exento = (s: EstadoCat | EstadoEnFecha) => s.condicion === 'parte_de_otra_entidad' || s.condicion === 'sin_atribucion';
+/** Las cotas de un año sin operativo verificado no acreditan observación en cada uno de sus días. */
+const observacionVerificada = (p: PortadorCat, desde: string, hasta: string) =>
+  p.fechaCorte.fechaVerificada && p.fechaCorte.desde <= desde && hasta <= p.fechaCorte.hasta;
 
 function fuente(doc: EstadosDoc, indices: Indices, f: EstadoCat['fuentes'][number]): FuenteEnFecha {
   const n = doc.normas[f.ref]!;
@@ -162,7 +165,7 @@ function elegirMarco(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFech
     })).sort((a, b) => comparar(a.grupo, b.grupo));
   return {
     politica: 'marco_completo', aplicable: true, motivoSinDibujo: null, impedimentos: [], candidatos, grupos,
-    portador: { id: elegido.portador, archivo: p.archivo, corte: p.corte, fechaCorte: p.fechaCorte, uso: desde >= p.fechaCorte.desde && hasta <= p.fechaCorte.hasta ? 'observacion_exacta' : 'referencia_condicionada', naturaleza: 'retrospectiva_censal', fronteraAcreditada: false },
+    portador: { id: elegido.portador, archivo: p.archivo, corte: p.corte, fechaCorte: p.fechaCorte, uso: observacionVerificada(p, desde, hasta) ? 'observacion_exacta' : 'referencia_condicionada', naturaleza: 'retrospectiva_censal', fronteraAcreditada: false },
   };
 }
 
@@ -184,13 +187,13 @@ const DIA = (n: number) => { // ordinal → ISO (inverso de `ordinal`)
 };
 
 /** Ventanas de uso de un grupo: su observación más la referencia condicionada calculada o, si la hay, los tramos DECLARADOS (nunca la ventana del estado). */
-function usosDeGrupo(g: GeometriaCat): Array<GrupoParcial['aplicabilidad']> {
+function usosDeGrupo(g: GeometriaCat, verificada: boolean): Array<GrupoParcial['aplicabilidad']> {
   const obs = { desde: g.observadaEn.desde, hasta: g.observadaEn.hasta, cotaInferior: null, cotaSuperior: null };
   const a = g.aplicabilidad;
-  if (a?.declarada) return [...(g.reutilizacion ? [] : [obs]), ...(a.tramos ?? []).map((t) => ({ desde: t.desde, hasta: t.hasta, cotaInferior: null, cotaSuperior: t.continuaPorRegla ?? null, declarada: true, certezaEspacial: t.certezaEspacial, fundamento: t.fundamento }))];
+  if (a?.declarada) return [...(!verificada || g.reutilizacion ? [] : [obs]), ...(a.tramos ?? []).map((t) => ({ desde: t.desde, hasta: t.hasta, cotaInferior: null, cotaSuperior: t.continuaPorRegla ?? null, declarada: true, certezaEspacial: t.certezaEspacial, fundamento: t.fundamento }))];
   const ref = a?.referencia;
   return ref ? [{ desde: ref.desde, hasta: ref.hasta, cotaInferior: ref.cotaInferior, cotaSuperior: ref.cotaSuperior }]
-    : [{ ...obs, cotaInferior: a?.motivoSinReferencia?.cotaInferior ?? null, cotaSuperior: a?.motivoSinReferencia?.cotaSuperior ?? null }];
+    : verificada ? [{ ...obs, cotaInferior: a?.motivoSinReferencia?.cotaInferior ?? null, cotaSuperior: a?.motivoSinReferencia?.cotaSuperior ?? null }] : [];
 }
 
 function vacioParcial(motivo: MotivoParcial, entidades: EntidadEnFecha[] = []): DecisionParcial {
@@ -215,12 +218,12 @@ function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFe
     const lista: GrupoParcial[] = [];
     for (const { estado, geometria: g } of indices.grupos.get(id) ?? []) {
       const r = indices.rangos.get(estado.id)!;
-      const usos = usosDeGrupo(g);
+      const usos = usosDeGrupo(g, doc.portadores[id]!.fechaCorte.fechaVerificada);
       for (const u of usos) {
         // Tramos parciales: intersección de la consulta, de cada uso del grupo y del tramo CIERTO de su estado.
         const lo = Math.max(q1, ordinal(u.desde), r.ciertoDesde ?? Infinity), hi = Math.min(q2, ordinal(u.hasta), r.ciertoHasta ?? -Infinity);
         if (lo > hi) continue;
-        const obs = ordinal(g.observadaEn.desde) <= lo && hi <= ordinal(g.observadaEn.hasta);
+        const obs = observacionVerificada(doc.portadores[id]!, DIA(lo), DIA(hi));
         const t = tramos.get(estado.entidad) ?? [];
         if (!t.some((x) => x.desde === DIA(lo) && x.hasta === DIA(hi) && x.portador === id && x.grupo === g.grupo)) t.push({ desde: DIA(lo), hasta: DIA(hi), portador: id, grupo: g.grupo, uso: obs ? 'observacion' : 'referencia_condicionada' });
         tramos.set(estado.entidad, t);
@@ -229,7 +232,7 @@ function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFe
       const u = usos.find((x) => ordinal(x.desde) <= q1 && q2 <= ordinal(x.hasta));
       if (!u) continue;                                                          // aplicabilidad_declarada_cubre_la_consulta
       if (lista.some((x) => x.entidad === estado.entidad)) continue;              // una forma por entidad
-      const obs = ordinal(g.observadaEn.desde) <= q1 && q2 <= ordinal(g.observadaEn.hasta);
+      const obs = observacionVerificada(doc.portadores[id]!, desde, hasta);
       const control = entidades.find((e) => e.entidad === estado.entidad)!.planos.controlEfectivo;
       lista.push({
         grupo: g.grupo, entidad: estado.entidad, estadoId: estado.id, regla: g.regla, certezaLimites: g.certezaLimites, limitaciones: g.limitaciones,
@@ -263,7 +266,7 @@ function elegirParcial(doc: EstadosDoc, indices: Indices, entidades: EntidadEnFe
     gruposConocidos: elegido ? [...new Set((indices.grupos.get(elegido.portador) ?? []).map((x) => x.geometria.grupo))].sort(comparar) : [],
     candidatos: candidatos.sort((a, b) => comparar(a.portador, b.portador)),
     motivoSinDibujo: grupos.length ? null : entidades.some((e) => e.vigencia !== 'cierta') && !entidades.some((e) => e.vigencia === 'cierta') ? 'estado_posible_no_cierto' : 'aplicabilidad_no_cubre_la_consulta',
-    portador: p && elegido ? { id: elegido.portador, archivo: p.archivo, corte: p.corte, fechaCorte: p.fechaCorte, uso: desde >= p.fechaCorte.desde && hasta <= p.fechaCorte.hasta ? 'observacion_exacta' : 'referencia_condicionada', naturaleza: 'retrospectiva_censal', fronteraAcreditada: false } : null,
+    portador: p && elegido ? { id: elegido.portador, archivo: p.archivo, corte: p.corte, fechaCorte: p.fechaCorte, uso: observacionVerificada(p, desde, hasta) ? 'observacion_exacta' : 'referencia_condicionada', naturaleza: 'retrospectiva_censal', fronteraAcreditada: false } : null,
   };
 }
 

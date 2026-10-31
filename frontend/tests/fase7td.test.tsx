@@ -1,6 +1,6 @@
 /**
  * Fase 7T-D — refinamiento cartográfico y experiencia histórica.
- * Cubre: la malla censal no se dibuja, el ciclo de vida de los controles de «Antes», el panel de lugares solo en «Antes», la ficha de las zonas ilustradas sin
+ * Cubre: la malla censal no se dibuja, el ciclo de vida de la exploración de «Antes» y la evidencia temporal fuera de ese contexto (E19), la ficha de las zonas ilustradas sin
  * atribuir pueblos, los mensajes de revisión y la iconografía piloto. Las medidas en navegador están en research/fase-7t-d/INFORME-7T-D.md.
  */
 import { readFileSync } from 'node:fs';
@@ -58,7 +58,7 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
     expect(explore).not.toBeChecked();
   });
 
-  it('al salir de «Antes» (botón Siguiente) se apagan las dos opciones, desaparecen panel y marcadores, y al volver comienzan apagadas', async () => {
+  it('E19: al salir de Antes termina la exploración; el interruptor y la evidencia de Tilcara continúan en1516', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await ready(container);
@@ -67,17 +67,20 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
     expect(container.querySelectorAll('.sx-site').length).toBeGreaterThan(1);
     await user.click(screen.getByTestId('nav-next'));
     await waitFor(() => expect(window.location.hash).not.toBe('#h=s01'));
-    expect(screen.queryByTestId('sites-dock')).toBeNull();
-    expect(container.querySelectorAll('.sx-site, .sx-sitecluster')).toHaveLength(0);
+    // E19: Solís consulta1516, dentro de la evidencia1430–1536 de Tilcara. La escena no la extingue.
+    expect(screen.getByTestId('sites-dock')).toBeInTheDocument();
+    expect(screen.queryByTestId('sites-explore-switch')).toBeNull();
+    expect(screen.getByTestId('sites-scene-list')).toHaveTextContent(/Tilcara/);
+    expect(container.querySelectorAll('[data-site-id][data-explore]')).toHaveLength(0);
     await user.click(screen.getByTestId('nav-prev'));
     await waitFor(() => expect(window.location.hash).toBe('#h=s01'));
     await user.click(await screen.findByTestId('sites-toggle'));
-    expect(screen.getByTestId('sites-layer-switch')).not.toBeChecked();
+    expect(screen.getByTestId('sites-layer-switch')).toBeChecked();
     expect(screen.getByTestId('sites-explore-switch')).not.toBeChecked();
-    expect(container.querySelectorAll('.sx-site')).toHaveLength(0);
+    expect(container.querySelectorAll('.sx-site')).toHaveLength(1);
   });
 
-  it('salir por la cronología, por un enlace directo o por el historial reinicia igual; el historial vuelve a «Antes» con todo apagado', async () => {
+  it('E19: cronología, enlace e historial retiran evidencia fuera del período y conservan la opción de capa, sin arrastrar exploración', async () => {
     const user = userEvent.setup();
     const { container } = renderApp('#h=s01');
     await ready(container);
@@ -90,7 +93,7 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
     window.history.back(); // historial «Atrás»
     await waitFor(() => expect(window.location.hash).toBe('#h=s01'));
     await user.click(await screen.findByTestId('sites-toggle'));
-    expect(screen.getByTestId('sites-layer-switch')).not.toBeChecked();
+    expect(screen.getByTestId('sites-layer-switch')).toBeChecked();
     window.location.hash = '#p=corte-1914'; // enlace directo a un corte censal
     await waitFor(() => expect(screen.getByTestId('census-hud')).toBeInTheDocument());
     expect(screen.queryByTestId('sites-dock')).toBeNull();
@@ -100,7 +103,7 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
     expect(screen.getByTestId('sites-explore-switch')).not.toBeChecked();
   }, 20000); // varios montajes completos con datos reales; falló en 5,19 s con la suite completa en paralelo y pasa sola (E11-F, E13-TC)
 
-  it('un enlace directo a otra época nunca trae la herramienta, ni siquiera en pantallas angostas', async () => {
+  it('un enlace directo sin evidencia en su fecha no trae la herramienta, tampoco en pantalla angosta', async () => {
     mockMedia({ wide: false });
     const { container } = renderApp('#h=s10');
     await ready(container);
@@ -109,8 +112,8 @@ describe('7T-D · «Antes»: ciclo de vida de «Mostrar lugares en el mapa» y �
   });
 });
 
-describe('7T-D · el panel de lugares es solo de «Antes»; la historia indígena de otros capítulos sigue', () => {
-  it('«Antes» tiene el panel (también en móvil) sin dejar la franja vacía en los demás capítulos', async () => {
+describe('7T-D / E19 · el contexto Antes y la evidencia fechada de otros capítulos', () => {
+  it('Antes tiene el panel móvil y los períodos sin evidencia no dejan una franja vacía', async () => {
     mockMedia({ wide: false });
     const { container } = renderApp('#h=s01');
     await ready(container);
@@ -126,7 +129,8 @@ describe('7T-D · el panel de lugares es solo de «Antes»; la historia indígen
     const { container } = renderApp('#h=qc-san-julian');
     await ready(container);
     expect(await screen.findByTestId('indigenous-dock')).toHaveTextContent(/Aónikenk/);
-    expect(screen.queryByTestId('sites-dock')).toBeNull();
+    //1520 también está dentro del período de evidencia de Tilcara; el encuadre patagónico no decide la cobertura.
+    expect(screen.getByTestId('sites-dock')).toHaveTextContent(/Lugares indígenas/);
   });
 });
 
@@ -236,14 +240,15 @@ describe('7T-D · iconografía piloto de acontecimientos', () => {
     expect(icons.some(({ c }) => c.icon === 'sitio')).toBe(true);
   });
 
-  it('en el mapa: bandera en el Pacto Federal (Santa Fe), monumento en la Casa Histórica; tienen título (descripción) y el grupo sigue oculto a los lectores de pantalla', async () => {
+  it('en el mapa: banderín institucional en el Pacto Federal y en el Congreso de la Casa Histórica; tienen título (descripción) y el grupo sigue oculto a los lectores de pantalla', async () => {
     const { container } = renderApp('#h=s11');
     await ready(container);
     const flag = await waitFor(() => { const el = container.querySelector('.sx-evicon[data-icon="politico"]'); expect(el).toBeTruthy(); return el!; });
     expect(flag.querySelector('title')!.textContent).toBe(EVENT_ICON_LABEL.politico);
     expect(container.querySelector('[data-testid=story-settlements]')).toHaveAttribute('aria-hidden', 'true');
     window.location.hash = '#h=s08';
-    await waitFor(() => expect(container.querySelector('.sx-evicon[data-icon="sitio"]')).toBeTruthy());
+    // E19: el metadato IN explícito clasifica el hecho; la clase patrimonial del ancla no lo convierte en visita al monumento.
+    await waitFor(() => expect(container.querySelector('[data-testid="settlement-casa-tucuman"]')?.getAttribute('data-icon')).toBe('politico'));
   });
 
   it('el símbolo es discreto: sin animación propia y con halo oscuro para legibilidad sobre el mapa azul', () => {
