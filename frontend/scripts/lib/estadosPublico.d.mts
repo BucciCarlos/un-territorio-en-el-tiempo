@@ -6,3 +6,5 @@ export function proyectarEstados(estados: any, ret: any, pat: RegExp): any;
 export function proyectarTiempos(tiempos: any, ret: any, pat: RegExp): any;
 export function proyectarBytes(estadosBytes: Buffer, tiemposBytes: Buffer): { estados: Buffer; tiempos: Buffer; retenciones: { cambios: string[]; normas: string[]; eventos: string[] } };
 export function verificarProyeccion(estadosBytes: Buffer, tiemposBytes: Buffer): string[];
+/** Filtra registros y conexiones por las aprobaciones de sus dependencias. */
+export function filtrarTerritorios(universo: any, registros: any, ok: (id: string) => boolean): { doc: any; omitidos: Record<string, number> };

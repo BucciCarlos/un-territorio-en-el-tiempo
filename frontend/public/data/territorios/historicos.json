@@ -10,6 +10,7 @@
     "base": "content/territorios-historicos.base.json",
     "insumos": [
       "narrative/eventos.json",
+      "editorial/events.json",
       "narrative/camara.json",
       "localizaciones/catalogo.json",
       "estados/estados.json"
@@ -2256,7 +2257,22 @@
             "precision": "anio"
           },
           "estado": "documentada",
-          "segun": "1776-1809 › 6S:E-I-CBA › sede"
+          "segun": "6S:T10 › entidad:6S:E-I-CBA › sede_inicio_fin",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T10",
+              "entidad": "6S:E-I-CBA",
+              "campo": "sede_inicio_fin"
+            },
+            "sede": "Córdoba",
+            "inicio": "1783-08-05",
+            "fin": "1820",
+            "fuentes": [
+              "6S:S20",
+              "6S:S21"
+            ],
+            "limitaciones": "Fecha de disposición; instalación y posteriores cambios no cerrados. Sin polígono."
+          }
         }
       ]
     },
@@ -2349,7 +2365,22 @@
             "precision": "dia"
           },
           "estado": "documentada",
-          "segun": "1776-1809 › 6S:E-I-SALTA › sede"
+          "segun": "6S:T10 › entidad:6S:E-I-SALTA › sede_inicio_fin",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T10",
+              "entidad": "6S:E-I-SALTA",
+              "campo": "sede_inicio_fin"
+            },
+            "sede": "Salta",
+            "inicio": "1783-08-05",
+            "fin": "1814-10-08",
+            "fuentes": [
+              "6S:S20",
+              "6S:S21"
+            ],
+            "limitaciones": "Fecha de disposición; instalación y posteriores cambios no cerrados. Sin polígono."
+          }
         }
       ]
     },
@@ -6529,7 +6560,31 @@
       "ancla": "buenos-aires",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h04-mayo › acontecimientos"
+      "segun": "6D:h04-mayo › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h04-mayo",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1810-05-25",
+        "fuentes": [
+          "6D:mayo-miembros",
+          "6D:agn-nacional",
+          "6D:acta-25-mayo-1810",
+          "6D:circular-27-mayo-1810",
+          "6D:mhn-catalogo",
+          "6C:S08",
+          "6S:S62",
+          "6S:S19",
+          "6S:S20",
+          "6S:S21"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6F:bandera-belgrano-rosario-1812",
@@ -6538,7 +6593,23 @@
       "ancla": "rosario",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6F:bandera-belgrano-rosario-1812 › acontecimientos"
+      "segun": "6F:bandera-belgrano-rosario-1812 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6F:bandera-belgrano-rosario-1812",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1812-02-27",
+        "fuentes": [
+          "6F:S01",
+          "6F:S02"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h07-exodo",
@@ -6547,7 +6618,23 @@
       "ancla": "jujuy",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h07-exodo › acontecimientos"
+      "segun": "6D:h07-exodo › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h07-exodo",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1812-08-23",
+        "fuentes": [
+          "6D:exodo",
+          "6D:mata-salta"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h08-tucuman",
@@ -6556,7 +6643,22 @@
       "ancla": "tucuman",
       "esCampoDeBatalla": false,
       "advertencia": "El centro de Tucumán no es el campo de batalla (E19-VR §4, 1812). Campo de las Carreras = sudoeste de la plaza, fuera de la traza de 1812.",
-      "segun": "1810-1861 › 6D:h08-tucuman › acontecimientos"
+      "segun": "6D:h08-tucuman › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h08-tucuman",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1812-09-24",
+        "fuentes": [
+          "6D:tucuman"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h10-san-lorenzo",
@@ -6565,7 +6667,22 @@
       "ancla": "san-lorenzo",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h10-san-lorenzo › acontecimientos"
+      "segun": "6D:h10-san-lorenzo › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h10-san-lorenzo",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1813-02-03",
+        "fuentes": [
+          "6D:san-lorenzo"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h11-salta",
@@ -6574,7 +6691,23 @@
       "ancla": "salta",
       "esCampoDeBatalla": false,
       "advertencia": "Salta ≠ campo de batalla: el campo está a ~5 km de la ciudad actual.",
-      "segun": "1810-1861 › 6D:h11-salta › acontecimientos"
+      "segun": "6D:h11-salta › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h11-salta",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1813-02-20",
+        "fuentes": [
+          "6D:salta",
+          "6D:mhn-catalogo"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h12-reveses",
@@ -6583,7 +6716,22 @@
       "ancla": "bolivia",
       "esCampoDeBatalla": false,
       "advertencia": "Referencia regional (Bolivia actual), no límites históricos ni campo.",
-      "segun": "1810-1861 › 6D:h12-reveses › acontecimientos"
+      "segun": "6D:h12-reveses › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h12-reveses",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1813",
+        "fuentes": [
+          "6D:belgrano-campanas"
+        ],
+        "claseAncla": "region_aproximada"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h16-congreso",
@@ -6592,7 +6740,23 @@
       "ancla": "casa-tucuman",
       "esCampoDeBatalla": false,
       "advertencia": "Punto con precisión «escala de sitio».",
-      "segun": "1810-1861 › 6D:h16-congreso › acontecimientos"
+      "segun": "6D:h16-congreso › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h16-congreso",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1816-03-24",
+        "fuentes": [
+          "6D:bcn-actas",
+          "6D:agn-nacional"
+        ],
+        "claseAncla": "emplazamiento_comprobado"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h17-independencia",
@@ -6601,7 +6765,22 @@
       "ancla": "casa-tucuman",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h17-independencia › acontecimientos"
+      "segun": "6D:h17-independencia › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h17-independencia",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1816-07-09",
+        "fuentes": [
+          "6D:bcn-actas"
+        ],
+        "claseAncla": "emplazamiento_comprobado"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h19-andes",
@@ -6610,7 +6789,23 @@
       "ancla": "mendoza",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h19-andes › acontecimientos"
+      "segun": "6D:h19-andes › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h19-andes",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1817",
+        "fuentes": [
+          "6D:mhn-catalogo",
+          "6D:chile-batallas"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h20-maipu",
@@ -6619,7 +6814,22 @@
       "ancla": "maipu-chile",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h20-maipu › acontecimientos"
+      "segun": "6D:h20-maipu › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h20-maipu",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1818-04-05",
+        "fuentes": [
+          "6D:chile-batallas"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "5D:pacto-pilar-1820",
@@ -6628,7 +6838,20 @@
       "ancla": "pilar",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 5D:pacto-pilar-1820 › acontecimientos"
+      "segun": "5D:pacto-pilar-1820 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "5D:pacto-pilar-1820",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "23 de febrero de 1820",
+        "fichaEditorial": "pacto-pilar-1820",
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h22-autonomias",
@@ -6637,7 +6860,23 @@
       "ancla": "santiago",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h22-autonomias › acontecimientos"
+      "segun": "6D:h22-autonomias › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h22-autonomias",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1820",
+        "fuentes": [
+          "6D:autonomia-santiago",
+          "6D:mhn-catalogo"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h25-pacto-federal",
@@ -6646,7 +6885,36 @@
       "ancla": "santa-fe",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h25-pacto-federal › acontecimientos"
+      "segun": "6D:h25-pacto-federal › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h25-pacto-federal",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1831-01-04",
+        "fuentes": [
+          "6D:pacto-federal",
+          "6D:mhn-catalogo",
+          "6S:S58",
+          "6S:S56",
+          "6S:S55",
+          "6S:S61",
+          "6S:S63",
+          "6S:S41",
+          "6S:S24",
+          "6S:S25",
+          "6S:S26",
+          "6S:S03",
+          "6S:S42",
+          "6S:S27",
+          "6S:S28"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "5D:acuerdo-san-nicolas-1852",
@@ -6655,7 +6923,20 @@
       "ancla": "san-nicolas",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 5D:acuerdo-san-nicolas-1852 › acontecimientos"
+      "segun": "5D:acuerdo-san-nicolas-1852 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "5D:acuerdo-san-nicolas-1852",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "31 de mayo de 1852",
+        "fichaEditorial": "acuerdo-san-nicolas-1852",
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h28-dos-organizaciones",
@@ -6664,7 +6945,29 @@
       "ancla": "buenos-aires",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6D:h28-dos-organizaciones › acontecimientos"
+      "segun": "6D:h28-dos-organizaciones › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h28-dos-organizaciones",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1852-09",
+        "fuentes": [
+          "6D:agn-ba",
+          "6S:S55",
+          "6S:S56",
+          "6S:S41",
+          "6S:S04",
+          "6S:S61",
+          "6S:S63",
+          "6S:S58"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "5D:constitucion-1853",
@@ -6673,7 +6976,20 @@
       "ancla": "santa-fe",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 5D:constitucion-1853 › acontecimientos"
+      "segun": "5D:constitucion-1853 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "5D:constitucion-1853",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1 de mayo de 1853",
+        "fichaEditorial": "constitucion-1853",
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6S:T31",
@@ -6682,7 +6998,25 @@
       "ancla": "buenos-aires",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 6S:T31 › acontecimientos"
+      "segun": "6S:T31 › history.entities.seat",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6S:T31",
+          "campo": "history.entities.seat"
+        },
+        "fechaRegistrada": "1854",
+        "fuentes": [
+          "6S:S41",
+          "6S:S64",
+          "6S:S66",
+          "6S:S04"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "5D:pacto-flores-1859",
@@ -6691,7 +7025,20 @@
       "ancla": "flores",
       "esCampoDeBatalla": false,
       "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
-      "segun": "1810-1861 › 5D:pacto-flores-1859 › acontecimientos"
+      "segun": "5D:pacto-flores-1859 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "5D:pacto-flores-1859",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "10 de noviembre de 1859 (el pacto se cita habitualmente como del 11)",
+        "fichaEditorial": "pacto-flores-1859",
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6D:h30-pavon-mitre",
@@ -6700,7 +7047,25 @@
       "ancla": "rueda",
       "esCampoDeBatalla": false,
       "advertencia": "Rueda es la localidad actual de referencia; el campo está entre Rueda y Godoy.",
-      "segun": "1810-1861 › 6D:h30-pavon-mitre › acontecimientos"
+      "segun": "6D:h30-pavon-mitre › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6D:h30-pavon-mitre",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1861-09-17",
+        "fuentes": [
+          "6D:agn-ba",
+          "6D:pavon",
+          "6D:presidentes",
+          "6D:derqui"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     },
     {
       "evento": "6E:g0528",
@@ -6709,7 +7074,22 @@
       "ancla": "goose-green",
       "esCampoDeBatalla": false,
       "advertencia": "Referencia de la localidad; un episodio; el campo de combate no está localizado.",
-      "segun": "E19-VR › event:6E:g0528 › §6.2"
+      "segun": "6E:g0528 › cobertura.localizaciones",
+      "respaldoHistorico": {
+        "segun": {
+          "evento": "6E:g0528",
+          "campo": "cobertura.localizaciones"
+        },
+        "fechaRegistrada": "1982-05-28 – 1982-05-29",
+        "fuentes": [
+          "6E:NAM"
+        ],
+        "claseAncla": "referencia_contextual"
+      },
+      "decisionVisual": {
+        "naturaleza": "simbolo_y_ancla_contextual",
+        "noReconstruyeUbicacionExacta": true
+      }
     }
   ],
   "expediciones": [
@@ -6721,7 +7101,27 @@
       "texto": "Atlántico → estuario del Plata · dirección general, no itinerario",
       "advertencia": "No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
       "tipo": "recuadro_o_llamada_fuera_de_la_metrica_del_mapa",
-      "segun": "1516-1600 › solis-1516 › esquemaDireccion"
+      "segun": "6R:solis-estuario-1516 › expedicion:solis-1516",
+      "respaldoHistorico": [
+        {
+          "segun": {
+            "evento": "6R:solis-estuario-1516",
+            "campo": "expedicion:solis-1516:origin,region,period,route"
+          },
+          "origin": "Atlántico; salida por verificar",
+          "region": "Estuario del Río de Solís/Plata",
+          "period": "1516",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R14"
+          ],
+          "limitaciones": "Fuente contextual; detalles precisan fuente directa"
+        }
+      ],
+      "decisionVisual": {
+        "naturaleza": "direccion_esquematica_sin_itinerario",
+        "noReconstruyeRuta": true
+      }
     },
     {
       "id": "magallanes-1520",
@@ -6731,7 +7131,27 @@
       "texto": "procedencia marítima: Atlántico sur → bahía de San Julián",
       "advertencia": "Escala de fondeo no verificada; sin track.",
       "tipo": "llamada",
-      "segun": "1516-1600 › magallanes-1520 › esquemaDireccion"
+      "segun": "6R:magallanes-san-julian-1520 › expedicion:magallanes-1520",
+      "respaldoHistorico": [
+        {
+          "segun": {
+            "evento": "6R:magallanes-san-julian-1520",
+            "campo": "expedicion:magallanes-1520:origin,region,period,route"
+          },
+          "origin": "Atlántico sur",
+          "region": "Bahía de San Julián",
+          "period": "1520-03/1520-10",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R13"
+          ],
+          "limitaciones": "Síntesis oficial"
+        }
+      ],
+      "decisionVisual": {
+        "naturaleza": "direccion_esquematica_sin_itinerario",
+        "noReconstruyeRuta": true
+      }
     },
     {
       "id": "caboto-garcia-1526-1530",
@@ -6742,7 +7162,43 @@
       "texto": "espacios nombrados: Atlántico → Río de Solís → Paraná → Paraguay (general)",
       "advertencia": "Mandatos distintos; conocer un río no es controlarlo; sin derrotero fluvial.",
       "tipo": "recuadro",
-      "segun": "1516-1600 › caboto-garcia-1526-1530 › esquemaDireccion"
+      "segun": "6C:sancti-spiritu-1527 › expedicion:caboto-garcia-1526-1530",
+      "respaldoHistorico": [
+        {
+          "segun": {
+            "evento": "6C:sancti-spiritu-1527",
+            "campo": "expedicion:caboto-garcia-1526-1530:origin,region,period,route"
+          },
+          "origin": "Atlántico/Brasil",
+          "region": "Río de Solís, Paraná, Paraguay",
+          "period": "1526-1530",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R12",
+            "6R:R4"
+          ],
+          "limitaciones": "Mandatos diferentes; topónimos históricos"
+        },
+        {
+          "segun": {
+            "evento": "6R:caboto-garcia-1526-1530",
+            "campo": "expedicion:caboto-garcia-1526-1530:origin,region,period,route"
+          },
+          "origin": "Atlántico/Brasil",
+          "region": "Río de Solís, Paraná, Paraguay",
+          "period": "1526-1530",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R12",
+            "6R:R4"
+          ],
+          "limitaciones": "Mandatos diferentes; topónimos históricos"
+        }
+      ],
+      "decisionVisual": {
+        "naturaleza": "direccion_esquematica_sin_itinerario",
+        "noReconstruyeRuta": true
+      }
     },
     {
       "id": "almagro-1535-1536",
@@ -6752,7 +7208,28 @@
       "texto": "Perú → sectores del Noroeste → Chile (general)",
       "advertencia": "Sin pasos ni itinerario; no extrapolar al Tucumán entero.",
       "tipo": "recuadro",
-      "segun": "1516-1600 › almagro-1535-1536 › esquemaDireccion"
+      "segun": "6R:almagro-noa-1535-1536 › expedicion:almagro-1535-1536",
+      "respaldoHistorico": [
+        {
+          "segun": {
+            "evento": "6R:almagro-noa-1535-1536",
+            "campo": "expedicion:almagro-1535-1536:origin,region,period,route"
+          },
+          "origin": "Perú",
+          "region": "sectores actuales de Jujuy, Salta, Catamarca",
+          "period": "1535-1536",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R3",
+            "6R:R1"
+          ],
+          "limitaciones": "No generalizar al Tucumán entero"
+        }
+      ],
+      "decisionVisual": {
+        "naturaleza": "direccion_esquematica_sin_itinerario",
+        "noReconstruyeRuta": true
+      }
     },
     {
       "id": "rojas-1543-1546",
@@ -6762,7 +7239,28 @@
       "texto": "Cuzco → región del Tucumán (general; retorno narrado)",
       "advertencia": "Sin métrica ni track; cronología adoptada de Levillier, relatos mediados.",
       "tipo": "recuadro",
-      "segun": "1516-1600 › rojas-1543-1546 › esquemaDireccion"
+      "segun": "6R:rojas-entrada-1543-1546 › expedicion:rojas-1543-1546",
+      "respaldoHistorico": [
+        {
+          "segun": {
+            "evento": "6R:rojas-entrada-1543-1546",
+            "campo": "expedicion:rojas-1543-1546:origin,region,period,route"
+          },
+          "origin": "Cuzco",
+          "region": "Puna/valles de Tucumán; relatos hasta Paraná",
+          "period": "1543-1546",
+          "itinerarioRegistrado": "none",
+          "fuentes": [
+            "6R:R3",
+            "6R:R1"
+          ],
+          "limitaciones": "Cronología de Levillier; fuentes mediadas"
+        }
+      ],
+      "decisionVisual": {
+        "naturaleza": "direccion_esquematica_sin_itinerario",
+        "noReconstruyeRuta": true
+      }
     }
   ],
   "counts": {

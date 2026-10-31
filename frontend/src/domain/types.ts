@@ -83,6 +83,7 @@ export interface LicenseInfo {
 /* ───────────────────────── Fuentes ───────────────────────── */
 
 export type SourceKind =
+  | 'bibliographic' // obra solo citada; no es un insumo de datos de una capa
   | 'norm' // ley, decreto, tratado
   | 'academic' // artículo, libro, tesis
   | 'cartographic' // mapa o conjunto de datos geográficos

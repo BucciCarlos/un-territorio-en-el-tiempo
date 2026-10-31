@@ -30,7 +30,7 @@ const OUT = join(DATA, 'territorios/historicos.json');
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
 
 /** Construye el documento a partir de la base y los insumos (función pura; devuelve también los errores de contrato). */
-export function build({ base, eventos, camara, catalogo, estados, propuestas = null }) {
+export function build({ base, eventos, camara, catalogo, estados, propuestas = null, editorial = null }) {
   const errors = [];
   const fail = (msg) => errors.push(msg);
   const e19 = base.e19 ?? null;
@@ -44,7 +44,9 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
     if (segun.registro && !t.includes(`"${segun.registro}"`) && !t.includes(segun.registro)) fail(`${ctx}: la propuesta ${segun.propuesta} no contiene el registro ${segun.registro}`);
     if (valor !== undefined && valor !== null && !t.includes(String(valor))) fail(`${ctx}: la propuesta ${segun.propuesta} no menciona «${valor}»`);
   }
-  const textoSegun = (g) => `${g.propuesta} › ${g.registro ?? ''}${g.campo ? ` › ${g.campo}` : ''}`;
+  const textoSegun = (g) => g.evento
+    ? `${g.evento} › ${g.entidad ? `entidad:${g.entidad} › ` : ''}${g.campo}`
+    : `${g.propuesta} › ${g.registro ?? ''}${g.campo ? ` › ${g.campo}` : ''}`;
   const fechaE19 = (f, ctx) => {
     if (!f) return null;
     citar(f.segun, f.fecha ?? f.anio, ctx);
@@ -60,6 +62,7 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
     return { tipo: 'documentado', anio: x.anio, ...(x.fecha ? { fecha: x.fecha } : {}), ...(x.hastaFecha ? { hastaFecha: x.hastaFecha } : {}), precision: x.precision ?? 'anio', ...(x.motivo ? { motivo: x.motivo } : {}), ...(x.nota ? { nota: x.nota } : {}) };
   };
   const events = eventos.events;
+  const nombreSede = (nombre) => nombre?.split(' — ')[0].replace(/^Ciudad de /, '');
   const ev = (key) => {
     const e = events[key];
     if (!e) fail(`acontecimiento inexistente: ${key}`);
@@ -298,9 +301,20 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
   /* ── E19 · sedes por fases (y organizaciones nuevas) ── */
   const fasesDe = (o, ctx) => (o.fasesSede ?? []).map((f, i) => {
     const p = punto(f.punto, `${ctx}.fasesSede[${i}]`);
-    citar(f.segun, null, `${ctx}.fasesSede[${i}]`);
+    let respaldoHistorico;
+    if (f.segun?.evento) {
+      const entidad = events[f.segun.evento]?.history?.entities?.find((e) => e.id === f.segun.entidad);
+      const nombre = nombreSede(camara.points[f.punto.id]?.name);
+      if (!entidad || f.segun.entidad !== o.entidad || f.segun.campo !== 'sede_inicio_fin'
+        || f.punto.fuente !== 'camara' || nombre !== entidad.seat
+        || (f.desde.fecha ?? String(f.desde.anio)) !== entidad.start
+        || f.fin?.tipo !== 'documentado' || (f.fin.fecha ?? String(f.fin.anio)) !== entidad.end
+        || f.desde.anio !== Number(entidad.start.slice(0, 4)) || f.fin.anio !== Number(entidad.end.slice(0, 4))) {
+        fail(`${ctx}: la fase no coincide con sede, inicio y fin de la entidad citada`);
+      } else respaldoHistorico = { segun: f.segun, sede: entidad.seat, inicio: entidad.start, fin: entidad.end, fuentes: entidad.sourceIds, limitaciones: entidad.limitations };
+    } else citar(f.segun, null, `${ctx}.fasesSede[${i}]`);
     if (!['documentada', 'posible', 'proyectada'].includes(f.estado)) fail(`${ctx}: estado de sede inválido ${f.estado}`);
-    return { punto: p, inicio: { anio: f.desde.anio, ...(f.desde.fecha ? { fecha: f.desde.fecha } : {}), precision: f.desde.precision }, fin: extremoE19(f.fin, `${ctx}.fasesSede[${i}].fin`), estado: f.estado, segun: textoSegun(f.segun), ...(f.nota ? { nota: f.nota } : {}) };
+    return { punto: p, inicio: { anio: f.desde.anio, ...(f.desde.fecha ? { fecha: f.desde.fecha } : {}), precision: f.desde.precision }, fin: extremoE19(f.fin, `${ctx}.fasesSede[${i}].fin`), estado: f.estado, segun: textoSegun(f.segun), ...(respaldoHistorico ? { respaldoHistorico } : {}), ...(f.nota ? { nota: f.nota } : {}) };
   });
   const vigE19 = (v) => v && ({ ...(v.inicio ? { inicio: { anio: v.inicio.anio, ...(v.inicio.fecha ? { fecha: v.inicio.fecha } : {}), precision: v.inicio.precision } } : {}), ...(v.fin ? { fin: extremoE19(v.fin, 'vigencia') } : {}) });
   for (const x of e19Orgs) {
@@ -412,15 +426,33 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
     if (!events[a.evento]) fail(`${ctx}: acontecimiento inexistente`);
     if (!camara.points[a.ancla]) fail(`${ctx}: ancla inexistente en camara.json (${a.ancla})`);
     if (a.esCampoDeBatalla !== false) fail(`${ctx}: el punto de referencia no puede declararse campo de batalla`);
-    citar(a.segun, null, ctx);
-    return { evento: a.evento, codigo: a.codigo, tipo: a.tipo, ancla: a.ancla, esCampoDeBatalla: false, advertencia: a.advertencia, segun: textoSegun(a.segun) };
+    const e = events[a.evento];
+    const referencia = a.segun?.campo === 'cobertura.localizaciones'
+      ? e?.cobertura?.localizaciones?.includes(a.ancla)
+      : a.segun?.campo === 'history.entities.seat' && e?.history?.entities?.some((x) => x.seat === nombreSede(camara.points[a.ancla]?.name));
+    const fichaEditorial = e?.pkg === '5D' && e.editorialId === e.id ? e.editorialId : null;
+    if (fichaEditorial && !editorial?.find((f) => f.id === fichaEditorial && f.sourceIds?.length)) fail(`${ctx}: ficha editorial inexistente o sin fuentes`);
+    if (a.segun?.evento !== a.evento || !referencia || !e?.date || (!e?.sources?.length && !fichaEditorial)
+      || a.decisionVisual?.naturaleza !== 'simbolo_y_ancla_contextual' || a.decisionVisual?.noReconstruyeUbicacionExacta !== true) {
+      fail(`${ctx}: falta respaldo del acontecimiento/ancla o separación de la decisión visual`);
+    }
+    return { evento: a.evento, codigo: a.codigo, tipo: a.tipo, ancla: a.ancla, esCampoDeBatalla: false, advertencia: a.advertencia, segun: textoSegun(a.segun),
+      respaldoHistorico: { segun: a.segun, fechaRegistrada: e?.date, ...(fichaEditorial ? { fichaEditorial } : { fuentes: e?.sources?.map((s) => s.ref) }), claseAncla: e?.cobertura?.clase ?? 'referencia_contextual' }, decisionVisual: a.decisionVisual };
   });
   const expediciones = (e19?.expediciones ?? []).map((x) => {
     const evs = Object.entries(events).filter(([, e]) => (e.history?.expeditions ?? []).some((y) => y.id === x.id)).map(([k]) => k);
     if (!evs.length) fail(`esquema ${x.id}: ninguna expedición registrada con ese id`);
     if (evs.some((k) => (events[k].history.expeditions.find((y) => y.id === x.id)?.route ?? 'none') !== 'none')) fail(`esquema ${x.id}: la expedición declara ruta; un esquema de dirección exige route: none`);
-    citar(x.segun, null, `esquema ${x.id}`);
-    return { id: x.id, eventos: evs, texto: x.texto, advertencia: x.advertencia, tipo: x.tipo, segun: textoSegun(x.segun) };
+    if (x.segun?.evento !== evs[0] || x.segun?.campo !== `expedicion:${x.id}`
+      || JSON.stringify(x.respaldoHistorico?.eventos) !== JSON.stringify(evs)
+      || JSON.stringify(x.respaldoHistorico?.campos) !== JSON.stringify(['origin', 'region', 'period', 'route'])
+      || x.decisionVisual?.naturaleza !== 'direccion_esquematica_sin_itinerario' || x.decisionVisual?.noReconstruyeRuta !== true) fail(`esquema ${x.id}: respaldo documental o decisión esquemática incompletos`);
+    const respaldoHistorico = evs.map((k) => {
+      const dato = events[k].history.expeditions.find((y) => y.id === x.id);
+      if (['origin', 'region', 'period'].some((f) => !String(dato[f] ?? '').trim()) || !dato.sourceIds?.length) fail(`esquema ${x.id}: falta origen, región, período o fuentes en ${k}`);
+      return { segun: { evento: k, campo: `expedicion:${x.id}:origin,region,period,route` }, origin: dato.origin, region: dato.region, period: dato.period, itinerarioRegistrado: dato.route, fuentes: dato.sourceIds, limitaciones: dato.limitations };
+    });
+    return { id: x.id, eventos: evs, texto: x.texto, advertencia: x.advertencia, tipo: x.tipo, segun: textoSegun(x.segun), respaldoHistorico, decisionVisual: x.decisionVisual };
   });
 
   const doc = {
@@ -431,7 +463,7 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
     publicationApproved: false,
     label: base.label,
     warning: base.warning,
-    generadoDe: { base: 'content/territorios-historicos.base.json', insumos: ['narrative/eventos.json', 'narrative/camara.json', 'localizaciones/catalogo.json', 'estados/estados.json'], generador: 'scripts/build-territorios-historicos.mjs' },
+    generadoDe: { base: 'content/territorios-historicos.base.json', insumos: ['narrative/eventos.json', 'editorial/events.json', 'narrative/camara.json', 'localizaciones/catalogo.json', 'estados/estados.json'], generador: 'scripts/build-territorios-historicos.mjs' },
     principios: base.principios,
     traspasoAEstados: base.traspasoAEstados,
     recursosExistentes: base.recursosExistentes,
@@ -450,6 +482,7 @@ export function readInputs() {
   return {
     base: read(BASE),
     eventos: read(join(DATA, 'narrative/eventos.json')),
+    editorial: read(join(DATA, 'editorial/events.json')),
     camara: read(join(DATA, 'narrative/camara.json')),
     catalogo: read(join(DATA, 'localizaciones/catalogo.json')),
     estados: read(join(DATA, 'estados/estados.json')),

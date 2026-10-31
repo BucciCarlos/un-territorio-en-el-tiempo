@@ -1423,9 +1423,9 @@
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1776-1809",
-              "registro": "6S:E-I-CBA",
-              "campo": "sede"
+              "evento": "6S:T10",
+              "entidad": "6S:E-I-CBA",
+              "campo": "sede_inicio_fin"
             }
           }
         ]
@@ -1468,9 +1468,9 @@
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1776-1809",
-              "registro": "6S:E-I-SALTA",
-              "campo": "sede"
+              "evento": "6S:T10",
+              "entidad": "6S:E-I-SALTA",
+              "campo": "sede_inicio_fin"
             }
           }
         ]
@@ -2260,9 +2260,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h04-mayo",
-          "campo": "acontecimientos"
+          "evento": "6D:h04-mayo",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2274,9 +2277,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6F:bandera-belgrano-rosario-1812",
-          "campo": "acontecimientos"
+          "evento": "6F:bandera-belgrano-rosario-1812",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2288,9 +2294,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h07-exodo",
-          "campo": "acontecimientos"
+          "evento": "6D:h07-exodo",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2302,9 +2311,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El centro de Tucumán no es el campo de batalla (E19-VR §4, 1812). Campo de las Carreras = sudoeste de la plaza, fuera de la traza de 1812.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h08-tucuman",
-          "campo": "acontecimientos"
+          "evento": "6D:h08-tucuman",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2316,9 +2328,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h10-san-lorenzo",
-          "campo": "acontecimientos"
+          "evento": "6D:h10-san-lorenzo",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2330,9 +2345,12 @@
         "clase": "referencia_contextual",
         "advertencia": "Salta ≠ campo de batalla: el campo está a ~5 km de la ciudad actual.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h11-salta",
-          "campo": "acontecimientos"
+          "evento": "6D:h11-salta",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2344,9 +2362,12 @@
         "clase": "region_aproximada",
         "advertencia": "Referencia regional (Bolivia actual), no límites históricos ni campo.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h12-reveses",
-          "campo": "acontecimientos"
+          "evento": "6D:h12-reveses",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2358,9 +2379,12 @@
         "clase": "emplazamiento_comprobado",
         "advertencia": "Punto con precisión «escala de sitio».",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h16-congreso",
-          "campo": "acontecimientos"
+          "evento": "6D:h16-congreso",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2372,9 +2396,12 @@
         "clase": "emplazamiento_comprobado",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h17-independencia",
-          "campo": "acontecimientos"
+          "evento": "6D:h17-independencia",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2386,9 +2413,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h19-andes",
-          "campo": "acontecimientos"
+          "evento": "6D:h19-andes",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2400,9 +2430,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h20-maipu",
-          "campo": "acontecimientos"
+          "evento": "6D:h20-maipu",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2414,9 +2447,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "5D:pacto-pilar-1820",
-          "campo": "acontecimientos"
+          "evento": "5D:pacto-pilar-1820",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2428,9 +2464,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h22-autonomias",
-          "campo": "acontecimientos"
+          "evento": "6D:h22-autonomias",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2442,9 +2481,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h25-pacto-federal",
-          "campo": "acontecimientos"
+          "evento": "6D:h25-pacto-federal",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2456,9 +2498,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "5D:acuerdo-san-nicolas-1852",
-          "campo": "acontecimientos"
+          "evento": "5D:acuerdo-san-nicolas-1852",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2470,9 +2515,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h28-dos-organizaciones",
-          "campo": "acontecimientos"
+          "evento": "6D:h28-dos-organizaciones",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2484,9 +2532,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "5D:constitucion-1853",
-          "campo": "acontecimientos"
+          "evento": "5D:constitucion-1853",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2498,9 +2549,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6S:T31",
-          "campo": "acontecimientos"
+          "evento": "6S:T31",
+          "campo": "history.entities.seat"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2512,9 +2566,12 @@
         "clase": "referencia_contextual",
         "advertencia": "El punto es la localidad/ciudad actual de referencia; no el lugar exacto del hecho.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "5D:pacto-flores-1859",
-          "campo": "acontecimientos"
+          "evento": "5D:pacto-flores-1859",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2526,9 +2583,12 @@
         "clase": "referencia_contextual",
         "advertencia": "Rueda es la localidad actual de referencia; el campo está entre Rueda y Godoy.",
         "segun": {
-          "propuesta": "1810-1861",
-          "registro": "6D:h30-pavon-mitre",
-          "campo": "acontecimientos"
+          "evento": "6D:h30-pavon-mitre",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       },
       {
@@ -2540,9 +2600,12 @@
         "clase": "referencia_contextual",
         "advertencia": "Referencia de la localidad; un episodio; el campo de combate no está localizado.",
         "segun": {
-          "propuesta": "E19-VR",
-          "registro": "event:6E:g0528",
-          "campo": "§6.2"
+          "evento": "6E:g0528",
+          "campo": "cobertura.localizaciones"
+        },
+        "decisionVisual": {
+          "naturaleza": "simbolo_y_ancla_contextual",
+          "noReconstruyeUbicacionExacta": true
         }
       }
     ],
@@ -2553,9 +2616,23 @@
         "advertencia": "No fija desembarco, costa seguida, salida concreta ni lugar de muerte; sin coordenadas; el origen está «por verificar».",
         "tipo": "recuadro_o_llamada_fuera_de_la_metrica_del_mapa",
         "segun": {
-          "propuesta": "1516-1600",
-          "registro": "solis-1516",
-          "campo": "esquemaDireccion"
+          "evento": "6R:solis-estuario-1516",
+          "campo": "expedicion:solis-1516"
+        },
+        "respaldoHistorico": {
+          "eventos": [
+            "6R:solis-estuario-1516"
+          ],
+          "campos": [
+            "origin",
+            "region",
+            "period",
+            "route"
+          ]
+        },
+        "decisionVisual": {
+          "naturaleza": "direccion_esquematica_sin_itinerario",
+          "noReconstruyeRuta": true
         }
       },
       {
@@ -2564,9 +2641,23 @@
         "advertencia": "Escala de fondeo no verificada; sin track.",
         "tipo": "llamada",
         "segun": {
-          "propuesta": "1516-1600",
-          "registro": "magallanes-1520",
-          "campo": "esquemaDireccion"
+          "evento": "6R:magallanes-san-julian-1520",
+          "campo": "expedicion:magallanes-1520"
+        },
+        "respaldoHistorico": {
+          "eventos": [
+            "6R:magallanes-san-julian-1520"
+          ],
+          "campos": [
+            "origin",
+            "region",
+            "period",
+            "route"
+          ]
+        },
+        "decisionVisual": {
+          "naturaleza": "direccion_esquematica_sin_itinerario",
+          "noReconstruyeRuta": true
         }
       },
       {
@@ -2575,9 +2666,24 @@
         "advertencia": "Mandatos distintos; conocer un río no es controlarlo; sin derrotero fluvial.",
         "tipo": "recuadro",
         "segun": {
-          "propuesta": "1516-1600",
-          "registro": "caboto-garcia-1526-1530",
-          "campo": "esquemaDireccion"
+          "evento": "6C:sancti-spiritu-1527",
+          "campo": "expedicion:caboto-garcia-1526-1530"
+        },
+        "respaldoHistorico": {
+          "eventos": [
+            "6C:sancti-spiritu-1527",
+            "6R:caboto-garcia-1526-1530"
+          ],
+          "campos": [
+            "origin",
+            "region",
+            "period",
+            "route"
+          ]
+        },
+        "decisionVisual": {
+          "naturaleza": "direccion_esquematica_sin_itinerario",
+          "noReconstruyeRuta": true
         }
       },
       {
@@ -2586,9 +2692,23 @@
         "advertencia": "Sin pasos ni itinerario; no extrapolar al Tucumán entero.",
         "tipo": "recuadro",
         "segun": {
-          "propuesta": "1516-1600",
-          "registro": "almagro-1535-1536",
-          "campo": "esquemaDireccion"
+          "evento": "6R:almagro-noa-1535-1536",
+          "campo": "expedicion:almagro-1535-1536"
+        },
+        "respaldoHistorico": {
+          "eventos": [
+            "6R:almagro-noa-1535-1536"
+          ],
+          "campos": [
+            "origin",
+            "region",
+            "period",
+            "route"
+          ]
+        },
+        "decisionVisual": {
+          "naturaleza": "direccion_esquematica_sin_itinerario",
+          "noReconstruyeRuta": true
         }
       },
       {
@@ -2597,9 +2717,23 @@
         "advertencia": "Sin métrica ni track; cronología adoptada de Levillier, relatos mediados.",
         "tipo": "recuadro",
         "segun": {
-          "propuesta": "1516-1600",
-          "registro": "rojas-1543-1546",
-          "campo": "esquemaDireccion"
+          "evento": "6R:rojas-entrada-1543-1546",
+          "campo": "expedicion:rojas-1543-1546"
+        },
+        "respaldoHistorico": {
+          "eventos": [
+            "6R:rojas-entrada-1543-1546"
+          ],
+          "campos": [
+            "origin",
+            "region",
+            "period",
+            "route"
+          ]
+        },
+        "decisionVisual": {
+          "naturaleza": "direccion_esquematica_sin_itinerario",
+          "noReconstruyeRuta": true
         }
       }
     ]

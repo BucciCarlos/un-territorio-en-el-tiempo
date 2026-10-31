@@ -111,7 +111,7 @@ describe('E20: no aplicable es ausencia de datos, no cartografía validada', () 
     }
     for (const id of PERIOD_IDS) {
       const p = data.periods.find((p) => p.id === id)!;
-      const documented = ['precolonial', 'actualidad'].includes(id);
+      const documented = ['precolonial', 'colonizacion-temprana', 'actualidad'].includes(id);
       expect(p.validation.status).toBe(documented ? 'validated' : 'pending');
       expect(p.summaryStatus).toBe(documented ? 'validated' : 'drafted');
       expect(p.validation.reviewedBy).toBe('Autor del atlas');

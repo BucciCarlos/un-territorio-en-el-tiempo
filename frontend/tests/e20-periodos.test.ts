@@ -6,12 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { isPublishableEvidence, validateAtlasData } from '../src/domain/validate';
 import { loadRealData } from './helpers';
 import type { HistoricalPeriod } from '../src/domain/types';
+import { componentDependencies } from '../scripts/lib/publicationDependencies.mjs';
 
 const ROOT = resolve(__dirname, '..');
 const read = (path: string) => readFileSync(resolve(ROOT, path), 'utf8');
 const json = (path: string) => JSON.parse(read(path));
 const IDS = ['precolonial', 'colonizacion-temprana', 'virreinato', 'independencia', 'actualidad'];
-const COMPLETE = ['precolonial', 'actualidad'];
+const COMPLETE = ['precolonial', 'colonizacion-temprana', 'actualidad'];
 const original = json('content/periods.base.json') as HistoricalPeriod[];
 const proposed = read('../research/e20/E20-CARTOGRAFIA-VALIDACIONES.md');
 
@@ -27,7 +28,7 @@ describe('E20: cinco textos aprobados, cierre documental diferenciado', () => {
     expect(base.summaryStatus).toBe(COMPLETE.includes(id) ? 'validated' : 'drafted');
   });
 
-  it('solo cierra los dos períodos con evidencia primaria/académica pertinente y licencia verificada', () => {
+  it('solo cierra los períodos con evidencia primaria/académica pertinente y licencia verificada', () => {
     const data = loadRealData();
     const completed = data.periods.filter((p) => p.validation.status === 'validated');
     expect(completed.map((p) => p.id)).toEqual(COMPLETE);
@@ -46,13 +47,14 @@ describe('E20: cinco textos aprobados, cierre documental diferenciado', () => {
     }
   });
 
-  it('el contraste 1594/1595 sigue siendo institucional y conserva explícitamente la discrepancia', () => {
+  it('el contraste académico de 1594/1595 conserva la discrepancia institucional y la precisión aprobada', () => {
     const data = loadRealData();
     const p = data.periods.find((p) => p.id === 'colonizacion-temprana')!;
-    expect(p.sourceIds).toEqual(['museo-casa-rosada-fuerte', 'museo-casa-rosada-historia-edilicia']);
+    expect(p.sourceIds).toEqual(['museo-casa-rosada-fuerte', 'museo-casa-rosada-historia-edilicia', 'trujillo-habsburgo-2017']);
     expect(p.summary).toContain('a fines del siglo XVI');
     expect(p.summary).not.toMatch(/1594|1595/);
-    expect(p.uncertainty.conflictingSourceIds).toEqual(p.sourceIds);
+    expect(p.uncertainty.conflictingSourceIds).toEqual(['museo-casa-rosada-fuerte', 'museo-casa-rosada-historia-edilicia']);
+    expect(data.sources.find((s) => s.id === 'trujillo-habsburgo-2017')).toMatchObject({ kind: 'bibliographic', evidence: 'academic', license: { status: 'verified' } });
     const comparison = data.sources.find((s) => s.id === 'museo-casa-rosada-historia-edilicia')!;
     expect(comparison).toMatchObject({ kind: 'institutional', evidence: 'institutional', url: 'https://www.argentina.gob.ar/node/445255' });
     expect(comparison.note).toContain('1595');
@@ -69,6 +71,24 @@ describe('E20: cinco textos aprobados, cierre documental diferenciado', () => {
     expect(get('independencia').end).toEqual({ year: 1860, precision: 'circa', label: 'c. 1860' });
     expect(get('independencia').summary).toMatch(/1810.*1816.*hitos distintos/);
     expect(get('independencia').summary).toContain('convención editorial aproximada');
+  });
+
+  it('permite citar Trujillo sin redistribuirlo, mantiene NC-SA y sigue bloqueando períodos pendientes y datos derivados incompatibles', () => {
+    const sources = json('public/data/sources.json');
+    const trujillo = sources.find((s: any) => s.id === 'trujillo-habsburgo-2017');
+    expect(trujillo.license.name).toContain('CC BY-NC-SA 4.0');
+    const catalogs: Record<string, any> = { 'sources.json': sources, 'layers.json': [], 'periods.json': original };
+    const review = { json: (p: string) => catalogs[p], bytes: new Map(Object.entries(catalogs).map(([p, v]) => [p, Buffer.from(JSON.stringify(v))])) };
+    const unit = { id: 'component:censos', componentFiles: Object.keys(catalogs) };
+    const problems = () => componentDependencies(review, unit, [], [/"pending"/]).problems;
+    expect(problems().some((p: string) => p.includes('periods.json') && p.includes('marcador'))).toBe(true);
+    expect(problems().some((p: string) => p.includes('licencia incompatible'))).toBe(false);
+    catalogs['layers.json'] = [{ id: 'no-publicar', sourceIds: [trujillo.id] }];
+    expect(problems().some((p: string) => p.includes('licencia incompatible'))).toBe(true);
+    // El catálogo del AGN y la síntesis de 1816 conservan su grado D; la copia no cotejada no se incorpora como fuente primaria.
+    for (const id of ['agn-catalogo-colonia-2011', 'sigen-independencia-1816']) {
+      expect(sources.find((s: any) => s.id === id).evidence).toBe('institutional');
+    }
   });
 
   it('actualidad cita la Constitución y la procedencia efectiva de 2010 sin atribuirle oficialidad IGN 2026', () => {
