@@ -48,7 +48,7 @@ export interface ProvinceReference {
 export type CameraState = 'idle' | 'flying' | 'framed' | 'free';
 
 export interface StoryMapProps {
-  antes?: { regiones: AntesRegion[]; conjuntos: AntesConjunto[]; selected: string | null; onSelect: (id: string) => void; open: boolean };
+  antes?: { regiones: AntesRegion[]; conjuntos: AntesConjunto[]; selected: string | null; hovered: string | null; onSelect: (id: string) => void; onHover: (id: string | null) => void; open: boolean };
   territory?: TerritorialDrawing[];
   census?: CensusMapView;
   freeExploration?: boolean;
@@ -829,7 +829,7 @@ export function StoryMap(props: StoryMapProps) {
           )}
 
           {histLayout && <HistoricalLayers layout={histLayout} part="rotulos" />}
-          {props.antes && <AntesMapReferences {...props.antes} at={at} compact={compact} obstacles={obstacles} clip={[insets.left + 8, insets.top + 5, width - insets.right - (props.antes.open && !compact ? 350 : 0), height - insets.bottom - 14]} />}
+          {props.antes && <AntesMapReferences regiones={props.antes.regiones} conjuntos={props.antes.conjuntos} selected={props.antes.selected} hovered={props.antes.hovered} onSelect={props.antes.onSelect} onHover={props.antes.onHover} at={at} scale={t.k} compact={compact} />}
 
           {placeShown?.river && riverHL && (
             <text className="sx-place-river__label" x={placeShown.river.x} y={placeShown.river.y} textAnchor={placeShown.river.anchor} aria-hidden="true" data-testid="place-river-label">{riverHL.label}</text>

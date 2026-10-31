@@ -12,12 +12,11 @@ export interface AntesRegion {
 export interface AntesConjunto { id: string; nombre: string; color: string; ancla: string; coordenadas: [number, number]; referencia: string }
 export interface AntesCatalogo { regiones: AntesRegion[]; conjuntos: AntesConjunto[]; editorial: boolean }
 const VACIO: AntesCatalogo = { regiones: [], conjuntos: [], editorial: false };
-const ROTULOS_COMPACTOS: Record<string, string> = {
-  'andino-noa': 'Andes NOA', 'chaco-yungas': 'Chaco y Yungas',
-  'sierras-llanura-central': 'Sierras centrales', 'cuyo': 'Cuyo',
-  'litoral-mesopotamia': 'Litoral', 'cordillera-norpatagonica': 'Cordillera norte',
-  'pampa': 'Pampa', 'patagonia-tdf': 'Patagonia',
-};
+
+/** Numeración estable de las fichas de pueblos: sigue el orden del catálogo, no el zoom ni los filtros. */
+export function numerarPueblos(regiones: AntesRegion[]): Map<string, number> {
+  return new Map(regiones.filter(r => r.tipo === 'pueblo').map((r, i) => [r.id, i + 1]));
+}
 
 /** En una compilación pública solo se solicita el archivo declarado por su manifiesto. */
 export function useAntes(enabled: boolean, dataBase: string, file: string | null, fetchImpl?: FetchLike) {
@@ -37,64 +36,65 @@ export function useAntes(enabled: boolean, dataBase: string, file: string | null
   return catalogo;
 }
 
-export function AntesMapReferences({ regiones, conjuntos = [], selected, onSelect, at, clip = [0, 0, 1440, 900], compact = false, obstacles = [] }: {
+/** Capa cartográfica de ANTES: halos anclados a los puntos de cada conjunto, marcadores numerados y contextos sin número.
+ *  Vive en el mapa (se proyecta con `at` en cada render), así que sigue al desplazamiento y al zoom; no sigue a ningún texto. */
+export function AntesMapReferences({ regiones, conjuntos = [], selected, hovered = null, onSelect, onHover, at, scale = 1, compact = false }: {
   regiones: AntesRegion[]; selected: string | null; onSelect: (id: string) => void;
+  hovered?: string | null; onHover?: (id: string | null) => void;
   at: (coordenadas: [number, number]) => [number, number] | null;
-  conjuntos?: AntesConjunto[]; clip?: [number, number, number, number]; compact?: boolean;
-  obstacles?: Array<[number, number, number, number]>;
+  conjuntos?: AntesConjunto[]; scale?: number; compact?: boolean;
 }) {
   const gradient = useId().replace(/:/g, '');
-  const groups = (conjuntos.length ? conjuntos : regiones.map(r => ({ id: r.id, nombre: r.nombre, color: '#bda872', ancla: r.ancla, coordenadas: r.coordenadas, referencia: r.referencia }))).flatMap(g => {
-    const todos = regiones.filter(r => conjuntos.length ? r.grupo === g.id : r.id === g.id);
-    const fichas = todos.some(r => r.tipo === 'pueblo') ? todos.filter(r => r.tipo === 'pueblo') : todos;
-    const anclas = [...new Set(fichas.map(r => r.ancla))];
-    return anclas.map((ancla, i) => {
-      const miembros = fichas.filter(r => r.ancla === ancla);
-      return { ...g, visualId: i === 0 ? g.id : `${g.id}-${ancla}`, coordenadas: miembros[0]!.coordenadas, miembros };
-    });
+  const numero = numerarPueblos(regiones);
+  const colorDe = (grupo?: string) => conjuntos.find(g => g.id === grupo)?.color ?? '#cfb062';
+  const k = Math.max(.6, Math.min(scale, 2.6));
+  const halos = conjuntos.flatMap(g => { const p = at(g.coordenadas); return p ? [{ g, p }] : []; });
+  const grupoSeleccionado = regiones.find(r => r.id === selected)?.grupo ?? null;
+  const contar = new Map<string, number>();
+  const pueblos = regiones.filter(r => r.tipo === 'pueblo').flatMap(r => {
+    const p = at(r.coordenadas);
+    if (!p) return [];
+    // Fichas con el mismo punto de referencia se separan visualmente unos píxeles; no cambian su ubicación.
+    const clave = r.coordenadas.join(',');
+    const i = contar.get(clave) ?? 0;
+    contar.set(clave, i + 1);
+    const a = i * 2.4, d = i === 0 ? 0 : 13 + i * 2;
+    return [{ r, n: numero.get(r.id) ?? 0, x: p[0] + Math.cos(a) * d, y: p[1] + Math.sin(a) * d }];
   });
-  const taken: Array<[number, number, number, number]> = [...obstacles];
-  const layout = groups.flatMap(g => {
-    const fichas = g.miembros;
-    const p = at(g.coordenadas);
-    if (!p || !fichas.length) return [];
-    const w = compact ? 122 : 196, h = compact ? 36 : 25 + fichas.length * 20;
-    const candidates = [[12, -h / 2], [-w - 12, -h / 2], [15, -h - 20], [-w - 15, 20], [25, 45], [-w - 25, -h - 50], [80, -h / 2], [-w - 80, -h / 2], [0, 110], [-w, -h - 110]];
-    // Reubica solo rótulos cuando la cámara o los controles estrechan el espacio; las anclas no se mueven.
-    for (let y = clip[1]; y + h <= clip[3]; y += h + 10) for (let x = clip[0]; x + w <= clip[2]; x += w + 12) candidates.push([x - p[0], y - p[1]]);
-    const positions = candidates.map(([dx, dy]) => {
-      const x = Math.max(clip[0], Math.min(clip[2] - w, p[0] + dx!));
-      const y = Math.max(clip[1], Math.min(clip[3] - h, p[1] + dy!));
-      const overlap = taken.reduce((n, b) => n + Math.max(0, Math.min(x + w + 6, b[2]) - Math.max(x - 6, b[0])) * Math.max(0, Math.min(y + h + 5, b[3]) - Math.max(y - 5, b[1])), 0);
-      return { x, y, score: overlap * 100 + Math.hypot(x + w / 2 - p[0], y + h / 2 - p[1]) };
-    }).sort((a, b) => a.score - b.score);
-    const chosen = positions[0]!;
-    taken.push([chosen.x, chosen.y, chosen.x + w, chosen.y + h]);
-    return [{ g, fichas, p, w, h, ...chosen }];
-  });
+  const contextos = regiones.filter(r => r.tipo !== 'pueblo').flatMap(r => { const p = at(r.coordenadas); return p ? [{ r, p }] : []; });
+  const activar = (id: string) => onSelect(id);
   return <g data-testid="antes-referencias">
-    <defs>{groups.map(g => <radialGradient id={`${gradient}-${g.visualId}`} key={g.visualId}>
-      <stop offset="0%" stopColor={g.color} stopOpacity=".35" /><stop offset="50%" stopColor={g.color} stopOpacity=".20" /><stop offset="100%" stopColor={g.color} stopOpacity="0" />
+    <defs>{halos.map(({ g }) => <radialGradient id={`${gradient}-${g.id}`} key={g.id}>
+      <stop offset="0%" stopColor={g.color} stopOpacity=".30" /><stop offset="60%" stopColor={g.color} stopOpacity=".12" /><stop offset="100%" stopColor={g.color} stopOpacity="0" />
     </radialGradient>)}</defs>
-    {/* Fondos de rótulos en pantalla, NO áreas geográficas. No se derivan de mapas de distribución. */}
+    {/* Halos de orientación visual anclados al punto del conjunto. No son áreas ni límites de pueblos. */}
     <g pointerEvents="none" aria-hidden="true" data-testid="antes-resplandores" data-representacion="enfasis-visual-sin-extension-territorial">
-      {layout.map(l => <ellipse key={l.g.visualId} cx={l.x + l.w / 2} cy={l.y + l.h / 2} rx={l.w * .8} ry={l.h * .85 + 12} fill={`url(#${gradient}-${l.g.visualId})`} opacity={l.fichas.some(r => r.id === selected) ? 1 : .8} />)}
+      {halos.map(({ g, p }) => <ellipse key={g.id} data-conjunto={g.id} cx={p[0]} cy={p[1]} rx={70 * k} ry={52 * k} fill={`url(#${gradient}-${g.id})`} opacity={g.id === grupoSeleccionado ? 1 : .75} />)}
     </g>
-    {layout.map(l => <g key={l.g.visualId} data-conjunto={l.g.id} data-testid={`antes-conjunto-${l.g.visualId}`}>
-      <g pointerEvents="none" aria-hidden="true"><line x1={l.p[0]} y1={l.p[1]} x2={l.x + l.w / 2} y2={l.y + l.h / 2} stroke={l.g.color} strokeOpacity=".38" strokeDasharray="2 4" /><circle cx={l.p[0]} cy={l.p[1]} r={3} fill={l.g.color} /></g>
-      <g transform={`translate(${l.x} ${l.y})`}>
-        <text className="sx-antes-group-name" x={0} y={12} fill={l.g.color}>{compact ? '' : l.g.nombre}</text>
-        {(compact ? [l.fichas.find(r => r.id === selected) ?? l.fichas[0]!] : l.fichas).map((r, i) => <g key={r.id} className="sx-antes-mark" transform={`translate(0 ${compact ? 0 : 30 + i * 20})`} role="button" tabIndex={0} aria-label={`${compact ? `${l.g.nombre}, ${l.fichas.length} fichas` : r.rotulo ?? r.nombre}. Referencia orientativa`} aria-pressed={selected === r.id} data-testid={`antes-mapa-${r.id}`} onClick={() => onSelect(r.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); onSelect(r.id); } }}>
-          <rect x={-5} y={-11} width={l.w} height={20} fill="transparent" />
-          <circle r={selected === r.id ? 5 : 3} fill={l.g.color} /><text x={9} y={4}>{compact ? `${r.ancla === 'ushuaia' ? 'Tierra del Fuego' : ROTULOS_COMPACTOS[l.g.id] ?? l.g.nombre} (${l.fichas.length})` : r.rotulo ?? r.nombre}{r.editorial?.estado === 'pendiente' && !compact ? ' ◌' : ''}</text>
-        </g>)}
-      </g>
+    {contextos.map(({ r, p }) => <g key={r.id} className="sx-antes-context" data-testid={`antes-contexto-${r.id}`} role="button" tabIndex={0} aria-label={`${r.rotulo ?? r.nombre}. Contexto regional`}
+      transform={`translate(${p[0]} ${p[1]})`} onClick={() => activar(r.id)} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activar(r.id); } }}>
+      <title>{r.rotulo ?? r.nombre}</title>
+      <rect x={-4.5} y={-4.5} width={9} height={9} transform="rotate(45)" fill={selected === r.id ? '#e2c582' : 'none'} stroke="#e2c582" strokeWidth={1.2} />
     </g>)}
+    {pueblos.map(({ r, n, x, y }) => {
+      const color = colorDe(r.grupo);
+      const sel = selected === r.id, hov = hovered === r.id;
+      return <g key={r.id} className="sx-antes-mark" data-testid={`antes-mapa-${r.id}`} data-numero={n} role="button" tabIndex={0}
+        aria-label={`${n}. ${r.rotulo ?? r.nombre}. Referencia orientativa`} aria-pressed={sel} transform={`translate(${x} ${y})`}
+        onClick={() => activar(r.id)}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); activar(r.id); } }}
+        onPointerEnter={() => onHover?.(r.id)} onPointerLeave={() => onHover?.(null)} onFocus={() => onHover?.(r.id)} onBlur={() => onHover?.(null)}>
+        <title>{r.rotulo ?? r.nombre}</title>
+        <circle r={(sel || hov ? 10 : 8.5) * (compact ? .85 : 1)} fill={sel ? color : '#10272a'} stroke={color} strokeWidth={1.5} />
+        <text textAnchor="middle" x={0} y={3.5} fontSize={10} fontWeight={600} fill={sel ? '#10272a' : '#f2e2b5'}>{n}</text>
+      </g>;
+    })}
   </g>;
 }
 
-export function AntesPanel({ regiones, conjuntos = [], editorial = false, selected, onSelect, open, onOpenChange }: {
+export function AntesPanel({ regiones, conjuntos = [], editorial = false, selected, hovered = null, onSelect, onHover, open, onOpenChange }: {
   regiones: AntesRegion[]; selected: string | null; onSelect: (id: string) => void;
+  hovered?: string | null; onHover?: (id: string | null) => void;
   open: boolean; onOpenChange: (open: boolean) => void;
   conjuntos?: AntesConjunto[]; editorial?: boolean;
 }) {
@@ -105,8 +105,8 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
-      // Una referencia abre/cambia la ficha: cerrarla en pointerdown movería el rótulo antes del click.
-      if (e.target instanceof Element && e.target.closest('[data-testid^="antes-mapa-"]')) return;
+      // Una referencia abre/cambia la ficha: cerrarla en pointerdown movería el marcador antes del click.
+      if (e.target instanceof Element && e.target.closest('[data-testid^="antes-mapa-"], [data-testid^="antes-contexto-"]')) return;
       if (e.target instanceof Node && !root.current?.contains(e.target)) onOpenChange(false);
     };
     const escape = (e: KeyboardEvent) => {
@@ -118,6 +118,7 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
   }, [open, onOpenChange]);
   if (!regiones.length) return null;
   const ficha = regiones.find(r => r.id === selected);
+  const numero = numerarPueblos(regiones);
   return <div ref={root} className="sx-antes-wrap">
     <button ref={trigger} type="button" className="sx-antes-toggle" aria-expanded={open} aria-controls={id} onClick={() => onOpenChange(!open)}>Explorar regiones</button>
     <p className="sx-antes-key">Colores: conjuntos de lectura, no territorios{editorial ? ' · ◌ en revisión local' : ''}</p>
@@ -125,6 +126,19 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
     <div className="sx-antes__header"><p className="sx-antes__eyebrow">ANTES · SOCIEDADES Y CONTEXTOS</p>
       <button type="button" className="sx-antes__close" aria-label="Cerrar Explorar regiones" onClick={() => { onOpenChange(false); trigger.current?.focus(); }}>×</button>
     </div>
+    <nav aria-label="Lista numerada de referencias" className="sx-antes__lista" data-testid="antes-lista">
+      {conjuntos.filter(g => filtro === 'todos' || g.id === filtro).map(g => {
+        const items = regiones.filter(r => r.tipo === 'pueblo' && r.grupo === g.id);
+        if (!items.length) return null;
+        return <section key={g.id} className="sx-antes__grupo" data-conjunto={g.id}>
+          <h3 style={{ color: g.color }}>{g.nombre}</h3>
+          <ol>{items.map(r => <li key={r.id}><button type="button" className="sx-antes__item" aria-pressed={selected === r.id} data-hover={hovered === r.id ? 'true' : undefined}
+            onClick={() => onSelect(r.id)} onMouseEnter={() => onHover?.(r.id)} onMouseLeave={() => onHover?.(null)} onFocus={() => onHover?.(r.id)} onBlur={() => onHover?.(null)}>
+            <span className="sx-antes__num" style={{ borderColor: g.color }}>{numero.get(r.id)}</span>{r.rotulo ?? r.nombre}{r.editorial?.estado === 'pendiente' ? ' ◌' : ''}
+          </button></li>)}</ol>
+        </section>;
+      })}
+    </nav>
     {conjuntos.length > 0 && <label className="sx-antes__selector">Conjunto<select value={filtro} onChange={e => setFiltro(e.target.value)}><option value="todos">Todos los conjuntos</option>{conjuntos.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}</select></label>}
     <label className="sx-antes__selector">Referencia
       <select value={ficha?.id ?? ''} onChange={e => onSelect(e.target.value)}>
@@ -141,7 +155,7 @@ export function AntesPanel({ regiones, conjuntos = [], editorial = false, select
       {ficha.fuentes.length > 0 && <p>Fuentes: {ficha.fuentes.map((f, i) => <span key={f.url}>{i > 0 ? ' · ' : ''}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}</p>}
       {ficha.bibliografia && <p className="sx-antes__note">Bibliografía citada en la propuesta (cotejo pendiente): {ficha.bibliografia}</p>}
     </section> : <p>Explorá {regiones.filter(r => r.tipo === 'pueblo').length} pueblos y agrupaciones y sus contextos regionales. Cada ficha distingue período, fuente y grado de revisión.</p>}
-    <p className="sx-antes__note">Resplandores de orientación visual: no representan extensión ni límites de pueblos. No se realizó una consulta comunitaria para estas fichas.</p>
+    <p className="sx-antes__note">Halos de orientación visual: no representan extensión ni límites de pueblos. No se realizó una consulta comunitaria para estas fichas.</p>
     </aside>}
   </div>;
 }

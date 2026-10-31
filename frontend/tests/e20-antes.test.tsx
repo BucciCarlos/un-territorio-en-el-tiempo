@@ -109,11 +109,12 @@ describe('E20: ANTES', () => {
     expect(glows).toHaveAttribute('data-representacion', 'enfasis-visual-sin-extension-territorial');
     const first = glows.querySelector('ellipse')!;
     const radius = first.getAttribute('rx');
-    expect(glows.querySelectorAll('ellipse')).toHaveLength(9);
+    expect(glows.querySelectorAll('ellipse')).toHaveLength(8);
     expect(glows.querySelector('polygon, path')).toBeNull();
     expect(first).not.toHaveAttribute('stroke');
     view.rerender(<svg><AntesMapReferences {...props} at={() => [320, 250]} /></svg>);
-    expect(screen.getByTestId('antes-conjunto-andino-noa').querySelector('line')).toHaveAttribute('x1', '320');
+    // El halo sigue al punto geográfico proyectado, no a una etiqueta: su centro se mueve con el mapa.
+    expect(first).toHaveAttribute('cx', '320');
     expect(first).toHaveAttribute('rx', radius);
     expect(screen.getByTestId('antes-mapa-propuesta-02')).toHaveTextContent('Omaguacas');
     expect(screen.getByTestId('antes-mapa-propuesta-20')).toHaveTextContent('Yámana');

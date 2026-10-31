@@ -265,6 +265,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const antesRegiones = antesCatalogo.regiones;
   const [antesSelected, setAntesSelected] = useState<string | null>(null);
   const [antesOpen, setAntesOpen] = useState(false);
+  const [antesHover, setAntesHover] = useState<string | null>(null);
   const selectAntes = useCallback((id: string) => { setAntesSelected(id); setAntesOpen(true); }, []);
   useEffect(() => { if (!inAntes) { setAntesSelected(null); setAntesOpen(false); } }, [inAntes]);
   const [indLayerSel, setIndLayer] = useState(false);
@@ -699,9 +700,9 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
           geoBase={geoBase}
           placeLayer={champMode ? undefined : placeLayer}
           sites={hasIndigenous && indAvailable && !champMode ? { markers: siteMarkers, selectedId: indSelected, onSelect: selectSite, onCluster: focusCluster, badges: badgeData } : undefined}
-          antes={inAntes && !champMode ? { regiones: antesRegiones, conjuntos: antesCatalogo.conjuntos, selected: antesSelected, onSelect: selectAntes, open: antesOpen } : undefined}
+          antes={inAntes && !champMode ? { regiones: antesRegiones, conjuntos: antesCatalogo.conjuntos, selected: antesSelected, hovered: antesHover, onSelect: selectAntes, onHover: setAntesHover, open: antesOpen } : undefined}
         />
-        {inAntes && !champMode && <AntesPanel regiones={antesRegiones} conjuntos={antesCatalogo.conjuntos} editorial={antesCatalogo.editorial} selected={antesSelected} onSelect={selectAntes} open={antesOpen} onOpenChange={setAntesOpen} />}
+        {inAntes && !champMode && <AntesPanel regiones={antesRegiones} conjuntos={antesCatalogo.conjuntos} editorial={antesCatalogo.editorial} selected={antesSelected} hovered={antesHover} onHover={setAntesHover} onSelect={selectAntes} open={antesOpen} onOpenChange={setAntesOpen} />}
         {esquema && !cover && !diagram && !processes.some((p) => p.maritimeDirection || p.landDirection || p.basis.startsWith('referencia-regional:')) && <EsquemaDireccion esquema={esquema} style={{ left: insets.left + 12, top: insets.top + 10, maxHeight: wide ? undefined : `max(36px, calc(100dvh - ${insets.top + insets.bottom + 20}px))` }} />}
         {diagram && !cover && wide && <EarlyProcessDiagram diagram={diagram} style={{ left: insets.left + 12, top: 86, maxWidth: `calc(100% - ${insets.left + insets.right + 24}px)` }} />}
         <div className="sx-vignette" aria-hidden="true" />
