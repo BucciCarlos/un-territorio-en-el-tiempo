@@ -1,0 +1,964 @@
+{
+  "estado": "propuesta_sin_aprobaciones",
+  "base": "064e21a2a774c033b637b99d2a6dc5abbb7fd83a",
+  "rama": "e20-antes-recuperacion",
+  "nota": "El contrato vigente aprueba ANTES como componente agregado. Los hashes individuales siguientes identifican el contenido exacto de cada ficha y NO crean unidades aprobables independientes ni autorizaciones. Las fichas extensas originales siguen siendo material editorial local.",
+  "decision": {
+    "unidad": "component:antes-regiones",
+    "sha256": "d5a2442e3eb9363d4b270da695deff3822aaedae473d9812b22129e4ad2bb4d9",
+    "aprobadoPor": "",
+    "fecha": "",
+    "alcance": {
+      "editorial": false,
+      "historico": false,
+      "geografico": false,
+      "derechos": false,
+      "publicacion": false
+    },
+    "reconoce": [],
+    "reconocimientosExigidos": [
+      "antes:referencias-no-son-territorios",
+      "antes:sin-consulta-comunitaria"
+    ],
+    "dependencias": [
+      "scene:s01",
+      "point:jujuy",
+      "point:cordoba",
+      "point:ushuaia",
+      "point:salta",
+      "point:paraguay",
+      "point:santiago",
+      "point:mendoza",
+      "point:corrientes",
+      "point:pampas",
+      "point:patagonia"
+    ],
+    "problemasTecnicos": []
+  },
+  "cantidades": {
+    "fichasNominales": 20,
+    "contextos": 3,
+    "conjuntos": 8,
+    "coordenadasDistintasDeConjuntos": 7,
+    "geometriasHistoricasNuevas": 0
+  },
+  "fichas": [
+    {
+      "id": "propuesta-01",
+      "numero": 1,
+      "nombre": "Atacamas y pueblos de la Puna",
+      "sha256Contenido": "455984fda723f3cc73ec64c7d27a56423512296cd00795618bbb4a9c66cc8736",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-01",
+        "nombre": "Atacamas y pueblos de la Puna",
+        "rotulo": "Atacamas y pueblos de la Puna",
+        "tipo": "pueblo",
+        "grupo": "andino-noa",
+        "periodo": "Tiempo inca y documentación de los siglos XVI–XVII",
+        "ubicacion": "Puna y conexiones con valles vecinos. Jujuy orienta hacia una región amplia; no señala un asentamiento ni un territorio común.",
+        "texto": "La investigación distingue a casabindos y cochinocas de pueblos vecinos como los atacamas. Reconstruye relaciones entre estas sociedades y el Tawantinsuyu, sin convertir sus vínculos en una identidad única.",
+        "incertidumbre": "Los nombres documentados no se asignan automáticamente a toda ocupación arqueológica puneña. Compartir ambientes y redes de movilidad no demuestra que fueran un solo pueblo ni permite fijar sus límites.",
+        "ancla": "jujuy",
+        "coordenadas": [
+          -65.2994830799205,
+          -24.1858286711634
+        ],
+        "referencia": "San Salvador de Jujuy — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Silvia Palomeque (2015), Crecimiento de la población tributaria originaria de Cochinoca y Casabindo, introducción y «Sociedades prehispánicas», pp. 10–11",
+            "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/58025/CONICET_Digital_Nro.809bc7bb-2265-47dc-a36b-ec820e047dd2_A.pdf?isAllowed=y&sequence=2",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/58025/CONICET_Digital_Nro.809bc7bb-2265-47dc-a36b-ec820e047dd2_A.pdf?isAllowed=y&sequence=2",
+          "autor": "Silvia Palomeque",
+          "institucion": "IDH-CONICET / Universidad Nacional de Córdoba; Estudios del ISHiR 12",
+          "fecha": "2015",
+          "localizador": "pp. 10–11; PDF páginas 2–3; introducción y «Sociedades prehispánicas»",
+          "pasajeLeidoResumen": "Distingue casabindos y cochinocas, sus relaciones con atacamas, chichas, lipes, omaguacas y tilcaras, y su integración al Tawantinsuyu. Examina movimientos y presiones coloniales, no una población puneña homogénea.",
+          "alcance": "Estudio histórico con documentos coloniales y diálogo con arqueología. Respalda relaciones y distinciones, no un mapa de identidad común.",
+          "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+        }
+      ],
+      "reservas": [
+        "No se cotejaron las afirmaciones de la propuesta sobre límites del kunza ni una identidad Lickanantay equivalente a casabindos/cochinocas; no se trasladan a la síntesis.",
+        "No se cotejaron todos los cultivos, caravanas, materiales o fechas arqueológicas del borrador. Se retiran de la versión acotada.",
+        "Apta solo como referencia histórica amplia, sin reconstrucción territorial. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-02",
+      "numero": 2,
+      "nombre": "Omaguacas",
+      "sha256Contenido": "b062e084604cdd5649887802035b7caf56841d2f646fad0bb22e5f3b660cb5c7",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-02",
+        "nombre": "Omaguacas",
+        "rotulo": "Omaguacas",
+        "tipo": "pueblo",
+        "grupo": "andino-noa",
+        "periodo": "Documentación de los siglos XVI–XVII, con revisión de interpretaciones arqueológicas",
+        "ubicacion": "Quebrada de Humahuaca y relaciones con espacios vecinos. Jujuy es una referencia actual amplia, no la ubicación del conjunto omaguaca.",
+        "texto": "El nombre omaguaca aparece en la historia colonial de la quebrada. Los estudios distinguen varias comunidades y autoridades, y revisan el uso posterior del nombre para reunir a todos sus habitantes.",
+        "incertidumbre": "La extensión del nombre y las relaciones con tilcaras y ocloyas han recibido interpretaciones diferentes. Un poblado arqueológico o una semejanza material no acredita por sí solo una identidad omaguaca.",
+        "ancla": "jujuy",
+        "coordenadas": [
+          -65.2994830799205,
+          -24.1858286711634
+        ],
+        "referencia": "San Salvador de Jujuy — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Carlos E. Zanolli (2005), Tierra, encomienda e identidad: Omaguaca (1540–1638), discusión historiográfica, pp. 35–40",
+            "url": "https://www.saantropologia.com.ar/wp-content/uploads/2014/11/Tierra-encomienda-e-identidad-Zanolli-2005.pdf",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.saantropologia.com.ar/wp-content/uploads/2014/11/Tierra-encomienda-e-identidad-Zanolli-2005.pdf",
+          "autor": "Carlos E. Zanolli",
+          "institucion": "Sociedad Argentina de Antropología; investigación doctoral UBA",
+          "fecha": "2005",
+          "localizador": "Capítulo de revisión historiográfica; pp. 35–40; PDF páginas 34–39",
+          "pasajeLeidoResumen": "Expone diferencias entre autores sobre el alcance del nombre omaguaca; distingue jefaturas tilcaras y humahuacas y discute relaciones con ocloyas y usos generalizadores de la denominación.",
+          "alcance": "Sirve para tratar críticamente nombres e identidades coloniales. No ofrece certeza uniforme sobre un territorio omaguaca para 1100–1536.",
+          "derechos": "El PDF declara todos los derechos reservados. Se propone solo cita y paráfrasis propia; ninguna reproducción de páginas, mapas o imágenes."
+        }
+      ],
+      "reservas": [
+        "No presentar tilcaras, purmamarcas, uquías, tumbayas, jujuyes y ocloyas como una lista indiscutida de subdivisiones de un único pueblo.",
+        "Se excluyen la atribución automática de todos los pucarás y las fechas de integración inca del borrador, no cotejadas aquí.",
+        "La identidad de pueblos actuales no se evalúa ni se niega con esta revisión documental. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-04",
+      "numero": 4,
+      "nombre": "Chané y grupos de habla guaraní",
+      "sha256Contenido": "bb176eac61ffaf0643348c50dab9658594a8db7843583b1e6eddc43c902beced",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-04",
+        "nombre": "Chané y grupos de habla guaraní",
+        "rotulo": "Chané y grupos de habla guaraní",
+        "tipo": "pueblo",
+        "grupo": "chaco-yungas",
+        "periodo": "Presencia chané anterior a la conquista y procesos documentados de los siglos XVI–XVII",
+        "ubicacion": "Borde occidental del Gran Chaco y laderas orientales andinas. La referencia Paraguay orienta hacia el conjunto regional, sin localizar comunidades.",
+        "texto": "La investigación distingue poblaciones chané de origen arawak y grupos de habla guaraní. Estudia sus relaciones, conflictos y transformaciones, de las que surgieron sociedades llamadas chiriguanas en la literatura histórica.",
+        "incertidumbre": "La síntesis no fecha una única migración ni proyecta las comunidades Ava Guaraní actuales sobre 1500. «Chiriguano» es una denominación histórica que no debe reemplazar automáticamente los nombres comunitarios.",
+        "ancla": "paraguay",
+        "coordenadas": [
+          -58,
+          -23.33333
+        ],
+        "referencia": "Paraguay actual — referencia parcial del teatro regional",
+        "fuentes": [
+          {
+            "titulo": "Diego Villar (2007), Religiones omnívoras: el chamanismo chané y las relaciones interétnicas, «Trayectorias de la sociedad chané»",
+            "url": "https://www.scielo.org.pe/scielo.php?pid=S0254-92122007000100007&script=sci_arttext",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.scielo.org.pe/scielo.php?pid=S0254-92122007000100007&script=sci_arttext",
+          "autor": "Diego Villar",
+          "institucion": "Anthropologica, Pontificia Universidad Católica del Perú, 25(25)",
+          "fecha": "2007",
+          "localizador": "Resumen y apartado «Trayectorias de la sociedad chané»; texto HTML, párrafos iniciales",
+          "pasajeLeidoResumen": "Sitúa a los chané en el Chaco occidental y laderas andinas antes de la conquista. Describe relaciones de sometimiento y mestizaje con grupos tupí-guaraní desde XVI–XVII y advierte intercambios culturales en ambos sentidos.",
+          "alcance": "Reconstrucción etnohistórica y etnográfica; no prueba la ubicación de cada población en una fecha única de 1500.",
+          "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+        }
+      ],
+      "reservas": [
+        "El rótulo público se acota a grupos de habla guaraní porque el pasaje leído no establece una equivalencia simple entre cada uso colonial de chiriguano y la denominación actual Ava Guaraní. El título editorial original permanece conservado.",
+        "No se atribuyen sin cotejo las máscaras, cultivos y aldeas actuales a un corte precolonial preciso.",
+        "No se usa la etimología despectiva propuesta de chiriguano, no comprobada aquí. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-05",
+      "numero": 5,
+      "nombre": "Wichí, Chorote y Nivaclé",
+      "sha256Contenido": "e939a20b36018859e8f0968f83d7672547dfd51223b6e28fdd799970403d438f",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-05",
+        "nombre": "Wichí, Chorote y Nivaclé",
+        "rotulo": "Wichí, Chorote y Nivaclé",
+        "tipo": "pueblo",
+        "grupo": "chaco-yungas",
+        "periodo": "Fuentes lingüísticas de los siglos XIX–XX y estudios contemporáneos; no distribución de 1500",
+        "ubicacion": "Gran Chaco, con referencias a las cuencas del Pilcomayo y Bermejo. Paraguay orienta hacia la región; no representa la distribución histórica de los tres pueblos.",
+        "texto": "Wichí, chorote y nivaclé son lenguas de la familia mataguaya, que también incluye al maká. Ese parentesco lingüístico no convierte a sus hablantes en un solo pueblo ni fija una distribución precolonial.",
+        "incertidumbre": "Las fuentes escritas tienen fechas y nombres diferentes. La documentación lingüística nivaclé citada comienza en el siglo XX; esto no fecha el origen del pueblo. Las clasificaciones actuales no se trasladan automáticamente a 1500.",
+        "ancla": "paraguay",
+        "coordenadas": [
+          -58,
+          -23.33333
+        ],
+        "referencia": "Paraguay actual — referencia parcial del teatro regional",
+        "fuentes": [
+          {
+            "titulo": "Verónica Nercesian (2020), Lengua y territorio: variación histórica y dialectal del wichí/weenhayek, pp. 477–478",
+            "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.16496/pr.16496.pdf",
+            "derechos": "El repositorio declara CC BY-NC-SA 4.0. Se utiliza solo referencia y paráfrasis propia; no se incorporan mapas ni imágenes."
+          },
+          {
+            "titulo": "Alain Fabre (2016), Gramática de la lengua nivacle, p. 84",
+            "url": "https://www.ling.fi/GRAMATICA%20NIVACLE.pdf",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.memoria.fahce.unlp.edu.ar/art_revistas/pr.16496/pr.16496.pdf",
+          "autor": "Verónica Nercesian",
+          "institucion": "CONICET / Universidad de Buenos Aires; Revista del Museo de Antropología, UNC",
+          "fecha": "2020",
+          "localizador": "pp. 477–478 y discusión de fuentes p. 481; PDF páginas 2–3 y 6",
+          "pasajeLeidoResumen": "Describe variación wichí/weenhayek en las cuencas del Pilcomayo y Bermejo; reconoce registros desde el XIX. La sección 2 incluye wichí, chorote, nivaclé y maká en la familia mataguaya y presenta incertidumbres de su historia interna.",
+          "alcance": "Estudio lingüístico histórico y contemporáneo. No verifica posiciones de los tres pueblos en 1500.",
+          "derechos": "CC BY-NC-SA 4.0 declarada en portada del repositorio. Solo referencia y paráfrasis; no adaptación de figuras."
+        },
+        {
+          "url": "https://www.ling.fi/GRAMATICA%20NIVACLE.pdf",
+          "autor": "Alain Fabre",
+          "institucion": "Edición del autor, Kangasala, Finlandia",
+          "fecha": "2016",
+          "localizador": "p. 84; PDF página 87; sección sobre ortografía y primeros registros escritos",
+          "pasajeLeidoResumen": "Sitúa las primeras muestras escritas nivaclé en las primeras décadas del XX y señala denominaciones ajenas como ashluslay, chulupí y suhin.",
+          "alcance": "Historia de la documentación de una lengua; no fecha de origen ni evidencia de ausencia previa.",
+          "derechos": "© Alain Fabre 2016. No se ha identificado licencia de reutilización. Solo referencia y paráfrasis propia breve."
+        }
+      ],
+      "reservas": [
+        "No llamar coloniales a todos los nombres externos: la fuente nivaclé leída documenta algunos en el siglo XX.",
+        "No equiparar automáticamente Manjuy o Yofwaja a todas las personas chorote. No se investigó aquí toda la diversidad de autodenominaciones.",
+        "La ficha es apta como contexto lingüístico explícitamente fechado; no respalda el período XVI–XVII ni la distribución original del borrador. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-06",
+      "numero": 6,
+      "nombre": "Lules y Vilelas",
+      "sha256Contenido": "52438af3d5755ec45b73b83ae512be50bad0e1bc7c3e3b2252b04c0992430625",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-06",
+        "nombre": "Lules y Vilelas",
+        "rotulo": "Lules y Vilelas",
+        "tipo": "pueblo",
+        "grupo": "chaco-yungas",
+        "periodo": "Historia colonial, con estudios focalizados en la primera mitad del siglo XVIII",
+        "ubicacion": "Chaco occidental y borde oriental del antiguo Tucumán. Paraguay es una referencia del conjunto regional; no ubica a ambos pueblos en el mismo lugar.",
+        "texto": "La investigación distingue las trayectorias históricas de los lules y los vilelas. Una posible relación entre sus lenguas no demuestra una historia común ni un territorio único; su clasificación ha sido objeto de discusión.",
+        "incertidumbre": "Los rótulos de documentos misioneros y coloniales deben leerse en su contexto. Esta síntesis no reconstruye la distribución de 1500 ni convierte «juríes» o «lule-tonocoté» en equivalencias étnicas seguras.",
+        "ancla": "paraguay",
+        "coordenadas": [
+          -58,
+          -23.33333
+        ],
+        "referencia": "Paraguay actual — referencia parcial del teatro regional",
+        "fuentes": [
+          {
+            "titulo": "María Inés Huespe Tomá, Estrategias de interacción en un espacio de frontera, resumen de tesis publicado por FFyL-UBA",
+            "url": "https://antropologia.filo.uba.ar/novedades/defensa-tesis-mar%C3%AD-in%C3%A9s-huespe-tom%C3%A1",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          },
+          {
+            "titulo": "Pedro Viegas Barros, Evidencias de la Relación Genética Lule-Vilela, LIAMES 1(1), resumen",
+            "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/liames/article/view/1400",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://antropologia.filo.uba.ar/novedades/defensa-tesis-mar%C3%AD-in%C3%A9s-huespe-tom%C3%A1",
+          "autor": "María Inés Huespe Tomá",
+          "institucion": "Departamento de Ciencias Antropológicas, Facultad de Filosofía y Letras, Universidad de Buenos Aires",
+          "fecha": "Sin año visible en el pasaje consultado; tesis centrada en primera mitad del siglo XVIII",
+          "localizador": "Apartado RESUMEN, párrafos 2–6; HTML líneas 280–284",
+          "pasajeLeidoResumen": "Cuestiona la presentación de una trayectoria homogénea lule-vilela y estudia clasificaciones impuestas, movilidad y estrategias lules en la frontera occidental del Chaco de comienzos del XVIII.",
+          "alcance": "Se leyó el resumen de autor publicado por la universidad, no la tesis completa. Sustenta la distinción de trayectorias y el recorte temporal.",
+          "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+        },
+        {
+          "url": "https://periodicos.sbu.unicamp.br/ojs/index.php/liames/article/view/1400",
+          "autor": "Pedro Viegas Barros",
+          "institucion": "Universidad de Buenos Aires; LIAMES, Universidade Estadual de Campinas",
+          "fecha": "Volumen 1(1), 2001; portal indica publicación digital 15/03/2012",
+          "localizador": "Resumen del artículo; HTML líneas 50–51",
+          "pasajeLeidoResumen": "El resumen presenta evidencia comparativa de parentesco lule-vilela y afirma que su clasificación no tiene consenso; separa comparación fonológica, gramatical y léxica de una reconstrucción integral.",
+          "alcance": "Se leyó el resumen del artículo, no su cuerpo PDF. Se conserva la discrepancia de fechas de volumen y carga digital; no se trata la hipótesis lingüística como identidad étnica.",
+          "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+        },
+        {
+          "url": "https://www.scielo.cl/scielo.php?pid=S0719-26812021000100083&script=sci_arttext&tlng=pt",
+          "autor": "Mabel Mamani",
+          "institucion": "ICSOH, Universidad Nacional de Salta / CONICET; Diálogo Andino 64",
+          "fecha": "2021",
+          "localizador": "Resumen e introducción; párrafos iniciales, HTML líneas 56–69",
+          "pasajeLeidoResumen": "Analiza el vocabulario lule-tonocoté de Machoni de 1732 y familias incorporadas a reducciones sobre el Salado en el XVIII, con atención al trabajo de fibras y ambiente.",
+          "alcance": "Apoyo adicional para fechar documentos misioneros; no acredita equivalencia entre todas las etiquetas ni usos precoloniales.",
+          "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+        }
+      ],
+      "reservas": [
+        "No conservar como hecho indiscutido «familia Lule-Vilela» ni derivar de ella un único pueblo.",
+        "La cronología concreta de los pasajes leídos se concentra en XVIII. No autoriza extender sus actividades ni su geografía al siglo XVI o a 1500.",
+        "Juríes y lule-tonocoté solo se mencionan como problemas de identificación; la equivalencia concreta no quedó investigada. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-07",
+      "numero": 7,
+      "nombre": "Qom, Moqoit, Pilagá y Abipones",
+      "sha256Contenido": "06a6198f0ddd516d4de1cca0b29f5b9562a17f7a6c5688caa90853974254ebdf",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-07",
+        "nombre": "Qom, Moqoit, Pilagá y Abipones",
+        "rotulo": "Qom, Moqoit, Pilagá y Abipones",
+        "tipo": "pueblo",
+        "grupo": "chaco-yungas",
+        "periodo": "Nombres y clasificaciones de fuentes coloniales y estudios lingüísticos posteriores",
+        "ubicacion": "Gran Chaco. Paraguay es una referencia actual de orientación; no señala un territorio común de estos pueblos ni una distribución precolonial.",
+        "texto": "La clasificación guaycurú relaciona las lenguas de pueblos distintos. Las fuentes históricas emplearon nombres como toba y mocoví, y sus categorías cambiaron con las relaciones coloniales y los movimientos de población.",
+        "incertidumbre": "Una familia lingüística no equivale a un pueblo o Estado único. La pertenencia payaguá es discutida y se omite de esta síntesis. Las descripciones posteriores al caballo no se proyectan sobre el mundo anterior al contacto.",
+        "ancla": "paraguay",
+        "coordenadas": [
+          -58,
+          -23.33333
+        ],
+        "referencia": "Paraguay actual — referencia parcial del teatro regional",
+        "fuentes": [
+          {
+            "titulo": "Alain Fabre (2006; actualización 12/03/2021), Los pueblos del Gran Chaco y sus lenguas: Los guaykurú, pp. 1–2",
+            "url": "https://www.ling.fi/Entradas%20diccionario/Dic=Guaykuru.pdf",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          },
+          {
+            "titulo": "Carina P. Lucaioli (2005), Los grupos abipones hacia mediados del siglo XVIII, cap. 3",
+            "url": "https://saantropologia.com.ar/wp-content/uploads/2014/10/Lucaioli-2005-Abipones.pdf",
+            "derechos": "Solo referencia bibliográfica y paráfrasis propia breve; no se reproducen ni adaptan mapas, fotografías, ilustraciones o pasajes extensos. El acceso abierto no acredita autorización editorial ni consulta comunitaria."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.ling.fi/Entradas%20diccionario/Dic=Guaykuru.pdf",
+          "autor": "Alain Fabre",
+          "institucion": "Suplemento Antropológico, Universidad Católica Nuestra Señora de la Asunción; actualización del autor",
+          "fecha": "2006; versión actualizada 12/03/2021",
+          "localizador": "PDF pp. 1–2, nota 1, cuadro y nota 2",
+          "pasajeLeidoResumen": "Distingue el antiguo uso genérico de guaycurú de la clasificación lingüística. Trata toba, mocoví, pilagá y abipón en entradas diferenciadas; cuestiona una concentración territorial simple y señala controversia sobre payaguá.",
+          "alcance": "Referencia lingüística y crítica geográfica. No prueba límites de cada pueblo en 1500.",
+          "derechos": "Acceso en sitio del autor; no se identifica licencia abierta de adaptación. Solo cita y paráfrasis propia, sin cuadros, mapas ni imágenes."
+        },
+        {
+          "url": "https://saantropologia.com.ar/wp-content/uploads/2014/10/Lucaioli-2005-Abipones.pdf",
+          "autor": "Carina Paula Lucaioli",
+          "institucion": "Sociedad Argentina de Antropología; tesis de licenciatura UBA",
+          "fecha": "2005",
+          "localizador": "Cap. 3, pp. 59–60 y 81–83; PDF páginas 55–56 y 76–78",
+          "pasajeLeidoResumen": "Revisa variaciones de la clasificación guaycurú y distingue recortes analíticos de identidades. Examina cómo una asociación hipotética entre mepenes del XVI y abipones posteriores llegó a tratarse como equivalencia fija.",
+          "alcance": "El foco del libro es el XVIII. La comparación con noticias del XVI se usa críticamente, no como identidad retroactiva demostrada.",
+          "derechos": "El PDF declara todos los derechos reservados. Solo referencia y paráfrasis propia; no reproducción de cuadros, páginas o mapas."
+        }
+      ],
+      "reservas": [
+        "No incluir automáticamente canoeros payaguás en el grupo guaycurú ni en el título público.",
+        "La referencia Qom/Moqoit preserva nombres del expediente; las fuentes leídas usan también toba/mocoví. No se atribuyen esas etiquetas a toda evidencia arqueológica.",
+        "No trasladar máxima expansión documentada, vida ecuestre o presunta autonomía uniforme hasta XIX a una fecha anterior al contacto. Consulta comunitaria no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-08",
+      "numero": 8,
+      "nombre": "Tonocotés",
+      "sha256Contenido": "e908ebccaa6397f9211be4837ef670cade47fbb95d3b5637c9b46ba9960551a9",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-08",
+        "nombre": "Tonocotés",
+        "rotulo": "Tonocotés",
+        "tipo": "pueblo",
+        "grupo": "sierras-llanura-central",
+        "periodo": "Fines del siglo XVI: denominación colonial.",
+        "ubicacion": "Pueblos del Salado y algunos del Dulce. Santiago del Estero es orientación actual, no emplazamiento indígena.",
+        "texto": "El estudio reconoce el nombre tonocoté en fuentes coloniales. Advierte problemas al relacionar las clasificaciones históricas con la arqueología.",
+        "incertidumbre": "No equivale automáticamente a jurí ni identifica toda la arqueología santiagueña.",
+        "ancla": "santiago",
+        "coordenadas": [
+          -64.259668066644,
+          -27.787684474002
+        ],
+        "referencia": "Santiago del Estero — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Taboada, Constanza y Farberman, Judith (2014). Asentamientos prehispánicos y pueblos de indios coloniales sobre el río Salado (Santiago del Estero, Argentina). Miradas dialogadas entre la arqueología y la historia. Revista de Arqueología Histórica Argentina y Latinoamericana 8(1), 7–44.",
+            "url": "https://www.researchgate.net/publication/281454674_ASENTAMIENTOS_PREHISPANICOS_Y_PUEBLOS_DE_INDIOS_COLONIALES_SOBRE_EL_RIO_SALADO_SANTIAGO_DEL_ESTERO_ARGENTINAMIRADAS_DIALOGADAS_ENTRE_LA_ARQUEOLOGIA_Y_LA_HISTORIA",
+            "derechos": "Referencia bibliográfica y paráfrasis factual propia. No se reutilizan mapas, fotografías, tablas ni texto extenso. La revista declara CC BY-NC-SA 4.0; la copia de ResearchGate muestra metadatos distintos, por lo que no se presupone permiso de redistribución de esa copia."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.researchgate.net/publication/281454674_ASENTAMIENTOS_PREHISPANICOS_Y_PUEBLOS_DE_INDIOS_COLONIALES_SOBRE_EL_RIO_SALADO_SANTIAGO_DEL_ESTERO_ARGENTINAMIRADAS_DIALOGADAS_ENTRE_LA_ARQUEOLOGIA_Y_LA_HISTORIA",
+          "autor": "Constanza Taboada y Judith Farberman",
+          "institucion": "IAM-UNT/ISES-CONICET; CeHCMe-UNQ/CONICET; Sociedad Argentina de Antropología",
+          "fecha": "2014",
+          "localizador": "pp. 24–26, Las «provincias» del Salado; copia pública subida por Constanza Taboada el 03/09/2015, líneas web 1221–1342.",
+          "pasajeLeidoResumen": "El pasaje asocia tonocoté con pueblos del Salado y algunos del Dulce desde fines del XVI.",
+          "alcance": "Identificación documental acotada; no asignación étnica de cerámica.",
+          "derechos": "Referencia bibliográfica y paráfrasis factual propia. No se reutilizan mapas, fotografías, tablas ni texto extenso. La revista declara CC BY-NC-SA 4.0; la copia de ResearchGate muestra metadatos distintos, por lo que no se presupone permiso de redistribución de esa copia."
+        }
+      ],
+      "reservas": [
+        "Apta significa candidata a revisión para esta síntesis breve, no aprobación de la ficha editorial completa.",
+        "No se retienen cronología 1200–1550, lista de cultivos, empalizadas, sedentarismo universal ni carácter de autodenominación: no quedaron acreditados individualmente.",
+        "Ancla santiago verificada como referencia_contextual en frontend/public/data/narrative/camara.json; reemplazar cordoba aquí evita una orientación regional equívoca y no crea coordenadas.",
+        "La consulta comunitaria permanece no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-09",
+      "numero": 9,
+      "nombre": "Sanavirones",
+      "sha256Contenido": "8c53b05e8884b5f8cb7c6ec97000c6b407f299bf1778661ebfd82637a8b178dc",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-09",
+        "nombre": "Sanavirones",
+        "rotulo": "Sanavirones",
+        "tipo": "pueblo",
+        "grupo": "sierras-llanura-central",
+        "periodo": "Siglo XVI: fuentes coloniales.",
+        "ubicacion": "Referencia entre el sur santiagueño y el norte cordobés. Córdoba orienta actualmente, sin señalar una aldea.",
+        "texto": "Las fuentes estudiadas mencionan sanavirones y una lengua propia. El trabajo no los asocia con un pueblo de indios particular.",
+        "incertidumbre": "La localización es amplia; las semejanzas arqueológicas no demuestran identidad.",
+        "ancla": "cordoba",
+        "coordenadas": [
+          -64.1836065316143,
+          -31.416804474519
+        ],
+        "referencia": "Córdoba — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Taboada, Constanza y Farberman, Judith (2014). Asentamientos prehispánicos y pueblos de indios coloniales sobre el río Salado (Santiago del Estero, Argentina). Miradas dialogadas entre la arqueología y la historia. Revista de Arqueología Histórica Argentina y Latinoamericana 8(1), 7–44.",
+            "url": "https://www.researchgate.net/publication/281454674_ASENTAMIENTOS_PREHISPANICOS_Y_PUEBLOS_DE_INDIOS_COLONIALES_SOBRE_EL_RIO_SALADO_SANTIAGO_DEL_ESTERO_ARGENTINAMIRADAS_DIALOGADAS_ENTRE_LA_ARQUEOLOGIA_Y_LA_HISTORIA",
+            "derechos": "Referencia bibliográfica y paráfrasis factual propia. No se reutilizan mapas, fotografías, tablas ni texto extenso. La revista declara CC BY-NC-SA 4.0; la copia de ResearchGate muestra metadatos distintos, por lo que no se presupone permiso de redistribución de esa copia."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.researchgate.net/publication/281454674_ASENTAMIENTOS_PREHISPANICOS_Y_PUEBLOS_DE_INDIOS_COLONIALES_SOBRE_EL_RIO_SALADO_SANTIAGO_DEL_ESTERO_ARGENTINAMIRADAS_DIALOGADAS_ENTRE_LA_ARQUEOLOGIA_Y_LA_HISTORIA",
+          "autor": "Constanza Taboada y Judith Farberman",
+          "institucion": "IAM-UNT/ISES-CONICET; CeHCMe-UNQ/CONICET; Sociedad Argentina de Antropología",
+          "fecha": "2014",
+          "localizador": "pp. 24–26, Las «provincias» del Salado; líneas web 1240–1264 y 1344–1380.",
+          "pasajeLeidoResumen": "Analiza probanzas de 1584–1585 y Barzana de 1583; vincula sanavirones con sur de Santiago y norte de Córdoba.",
+          "alcance": "Nombre y ubicación documental general; correlación arqueológica discutida.",
+          "derechos": "Referencia bibliográfica y paráfrasis factual propia. No se reutilizan mapas, fotografías, tablas ni texto extenso. La revista declara CC BY-NC-SA 4.0; la copia de ResearchGate muestra metadatos distintos, por lo que no se presupone permiso de redistribución de esa copia."
+        }
+      ],
+      "reservas": [
+        "Apta únicamente para la síntesis acotada; no aprueba la ficha original.",
+        "No se retienen expansión de siglos XIV–XVI, indamas, lista de actividades, camélidos ni tipología doméstica: falta cotejo específico.",
+        "No se convierte la atribución colonial de una provincia en delimitación territorial ni la escasez documental en desaparición del pueblo.",
+        "Ancla cordoba existente en frontend/public/data/narrative/camara.json, clase referencia_contextual. No se añaden coordenadas.",
+        "La consulta comunitaria permanece no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-10",
+      "numero": 10,
+      "nombre": "Comechingones",
+      "sha256Contenido": "e0a8c8faa562d2e73738d36dffc373eab440a431cd2e6b1d0e3620c57bab64c8",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-10",
+        "nombre": "Comechingones",
+        "rotulo": "Comechingones",
+        "tipo": "pueblo",
+        "grupo": "sierras-llanura-central",
+        "periodo": "Siglo XVI: denominación del período de conquista.",
+        "ubicacion": "Sierras de Córdoba. La ciudad actual de Córdoba sirve de orientación amplia, no como sitio arqueológico.",
+        "texto": "El estudio describe diversos grupos horticultores serranos. Los conquistadores extendieron el nombre comechingones a pueblos que no constituían una unidad étnica supragrupal.",
+        "incertidumbre": "Esta denominación colonial no identifica por sí sola ocupaciones arqueológicas anteriores. Las identidades comunitarias actuales requieren su propio contexto.",
+        "ancla": "cordoba",
+        "coordenadas": [
+          -64.1836065316143,
+          -31.416804474519
+        ],
+        "referencia": "Córdoba — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Sosnowski, Daniela (2021). Los comechingones en Córdoba. Una mirada histórica sobre los procesos de invisibilización indígena (siglos XVI–XXI). Memoria Americana. Cuadernos de Etnohistoria 29(2), 111–128. DOI:10.34096/mace.v29i2.10361.",
+            "url": "https://revistascientificas.filo.uba.ar/index.php/MA/article/view/10361",
+            "derechos": "Solo referencia y paráfrasis propia; sin reutilizar imágenes o texto extenso. La página editorial UBA declara CC BY-NC-SA 3.0; el registro CONICET declara 2.5 Argentina. No se resuelve esa discrepancia ni se redistribuye la publicación."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://paperity.org/p/284922038/los-comechingones-en-cordoba-una-mirada-historica-sobre-los-procesos-de-invisibilizacion",
+          "autor": "Daniela Sosnowski",
+          "institucion": "CIS-CONICET/IDES; Memoria Americana, FFyL-UBA",
+          "fecha": "2021",
+          "localizador": "pp. 112–113, Introducción y comienzo de Etnogénesis y etnificación comechingona durante la conquista española; vista textual de Paperity, líneas 37–46.",
+          "pasajeLeidoResumen": "Distingue diversidad de grupos serranos, extensión colonial del etnónimo y procesos contemporáneos de reemergencia. Menciona documentos de la expedición de Rojas de 1543–1546.",
+          "alcance": "Pasaje del cuerpo del artículo leído en vista pública parcial; no es lectura integral de las 18 páginas.",
+          "derechos": "Solo referencia y paráfrasis propia; sin reutilizar imágenes o texto extenso. La página editorial UBA declara CC BY-NC-SA 3.0; el registro CONICET declara 2.5 Argentina. No se resuelve esa discrepancia ni se redistribuye la publicación."
+        },
+        {
+          "url": "https://revistascientificas.filo.uba.ar/index.php/MA/article/view/10361",
+          "autor": "Daniela Sosnowski",
+          "institucion": "Memoria Americana, FFyL-UBA",
+          "fecha": "2021-11-01",
+          "localizador": "Resumen y sección Licencia de la ficha editorial, líneas web 43–46 y 162–164.",
+          "pasajeLeidoResumen": "El resumen presenta la imposición del rótulo y cuestiona narrativas de extinción. La licencia editorial visible es CC BY-NC-SA 3.0.",
+          "alcance": "Contraste editorial del pasaje y comprobación de condiciones, no lectura de la bibliografía como prueba.",
+          "derechos": "Solo referencia y paráfrasis propia; sin reutilizar imágenes o texto extenso. La página editorial UBA declara CC BY-NC-SA 3.0; el registro CONICET declara 2.5 Argentina. No se resuelve esa discrepancia ni se redistribuye la publicación."
+        }
+      ],
+      "reservas": [
+        "Apta solo para este recorte documental e historiográfico, sin aprobación editorial.",
+        "Se omiten Henia/Camiare como división exhaustiva, cronología 1000–1550 y extensión a San Luis: no se cotejaron aquí sus fundamentos específicos.",
+        "No se atribuyen casas-pozo, arte rupestre ni cultivos concretos a un único pueblo mediante deducción.",
+        "La lectura del cuerpo se realizó en una vista pública parcial del propio artículo; PDF UBA y SciELO no pudieron abrirse con esta herramienta.",
+        "Ancla cordoba existente y contextual en frontend/public/data/narrative/camara.json; sin coordenadas nuevas.",
+        "La consulta comunitaria permanece no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-11",
+      "numero": 11,
+      "nombre": "Huarpes · documentación lingüística",
+      "sha256Contenido": "800a7d7625433e48a3fd52a37d7c1e0843b62ee5001106540bf41f2bf1dbe93f",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-11",
+        "nombre": "Huarpes · documentación lingüística",
+        "rotulo": "Huarpes · documentación lingüística",
+        "tipo": "pueblo",
+        "grupo": "cuyo",
+        "periodo": "Fines del siglo XVI y comienzos del XVII; tratados publicados en 1607.",
+        "ubicacion": "Cuyo: referencias al allentiac en el sur de San Juan y al millcayac en el norte de Mendoza. Mendoza orienta actualmente, sin trazar un límite.",
+        "texto": "Los tratados de Luis de Valdivia documentan dos lenguas huarpes con fines de evangelización. El estudio examina cómo ese contexto colonial condicionó su registro.",
+        "incertidumbre": "La distribución lingüística no coincide estrictamente con límites actuales ni permite atribuir identidad a toda la arqueología de Cuyo.",
+        "ancla": "mendoza",
+        "coordenadas": [
+          -68.8444442314254,
+          -32.8897325533642
+        ],
+        "referencia": "Mendoza — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Mendoza, Camila (2025). La fuerza de las circunstancias: límites y enigmas en la misión del padre Valdivia con las lenguas huarpes. Revista argentina de historiografía lingüística XVII(2), 191–206.",
+            "url": "https://dialnet.unirioja.es/descarga/articulo/10523669.pdf",
+            "derechos": "Referencia bibliográfica y paráfrasis factual propia; no se reutilizan fotografías, mapas ni texto extenso. No se verificó licencia específica del PDF; acceso abierto no se trata como autorización de reproducción."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://dialnet.unirioja.es/descarga/articulo/10523669.pdf",
+          "autor": "Camila Mendoza",
+          "institucion": "CONICET/Universidad Nacional de San Juan; Revista argentina de historiografía lingüística",
+          "fecha": "2025",
+          "localizador": "pp. 193–195, secciones 2 Las lenguas huarpes y 3 El trabajo misionero del padre Valdivia; PDF pp. 3–5, líneas web 100–142 y 164–210.",
+          "pasajeLeidoResumen": "Distingue allentiac/millcayac y localización aproximada. Explica la finalidad misionera de la publicación de 1607 y las condiciones del contacto de Valdivia con hablantes en Chile.",
+          "alcance": "Estudio lingüístico y del discurso colonial; no reconstrucción de un territorio huarpe completo ni lectura directa de Valdivia.",
+          "derechos": "Referencia bibliográfica y paráfrasis factual propia; no se reutilizan fotografías, mapas ni texto extenso. No se verificó licencia específica del PDF; acceso abierto no se trata como autorización de reproducción."
+        }
+      ],
+      "reservas": [
+        "Apta para una síntesis lingüística acotada, no aprobación de la ficha amplia.",
+        "El huarpe puntano figura como hipótesis no documentada en p. 193; no se lo incorpora como tercera división comprobada.",
+        "No se retienen cronología XIV–XVI, irrigación precolonial, balsas, cestería impermeable, incorporación incaica de 1470–1480 ni extensión completa por oasis: requerirían otro cotejo.",
+        "El estado de las lenguas no equivale a desaparición del pueblo ni se usa para negar identidades actuales.",
+        "Ancla mendoza comprobada en frontend/public/data/narrative/camara.json como referencia_contextual. No se crean coordenadas ni geometrías.",
+        "La consulta comunitaria permanece no realizada."
+      ]
+    },
+    {
+      "id": "propuesta-12",
+      "numero": 12,
+      "nombre": "Guaraníes y Kaingang: pueblos diferentes",
+      "sha256Contenido": "71a6b54204bc0144c11ef724afb8651416e2e46121fb451a14ab2c2753aca87b",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-12",
+        "nombre": "Guaraníes y Kaingang: pueblos diferentes",
+        "rotulo": "Guaraníes y Kaingang: pueblos diferentes",
+        "tipo": "pueblo",
+        "grupo": "litoral-mesopotamia",
+        "periodo": "Contextos de los siglos XVI–XVIII; no reconstruye la distribución de 1500",
+        "ubicacion": "Cuencas del Paraná y Uruguay, y campos y bosques del sur de Brasil. Corrientes es una referencia actual para orientar la vista, no una aldea ni un límite histórico.",
+        "texto": "La arqueología y las fuentes históricas describen poblaciones guaraníes de la cuenca del Plata con aldeas, cultivos y aprovechamiento de los ríos. Los Kaingang corresponden a otro pueblo. Los registros sobre sus antepasados son desiguales y no permiten situarlos con precisión en Misiones hacia 1500.",
+        "incertidumbre": "Esta agrupación de lectura no afirma una identidad compartida. No traslada las distribuciones actuales al pasado ni equipara automáticamente nombres coloniales y pueblos actuales. No acredita consulta comunitaria.",
+        "ancla": "corrientes",
+        "coordenadas": [
+          -58.8394728460849,
+          -27.4633450136008
+        ],
+        "referencia": "Corrientes — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Bonomo y colaboradores (2019), Las poblaciones indígenas prehispánicas del río Paraná Inferior y Medio, sección La expansión guaraní",
+            "url": "https://publicaciones.fcnym.unlp.edu.ar/rmlp/article/view/2349",
+            "derechos": "Solo referencia y paráfrasis propia; sin redistribuir el artículo, fotografías, mapas ni dibujos. La consulta no equivale a aprobación de publicación."
+          },
+          {
+            "titulo": "Tommasino y Fernandes, Kaingang, Povos Indígenas no Brasil/Instituto Socioambiental, secciones Nome, Língua e Histórico do contato",
+            "url": "https://pib.socioambiental.org/pt/Povo:Kaingang",
+            "derechos": "Solo referencia y paráfrasis propia; no se reproducen materiales del portal. Derechos de imágenes y reutilización íntegra no autorizados por esta lectura."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://portal.amelica.org/ameli/journal/128/128817015/movil/",
+          "autor": "Mariano Bonomo, Violeta Di Prado, Carolina Silva, Clara Scabuzzo, María Agustina Ramos van Raap, Carola Castiñeira, María de los Milagros Colobig y Gustavo Politis",
+          "institucion": "Universidad Nacional de La Plata/CONICET; Revista del Museo de La Plata, 4(2), 585–620",
+          "fecha": "2019-07-01",
+          "localizador": "Sección La expansión guaraní: párrafos sobre distribución al contacto, cuencas fluviales, aldeas y horticultura; versión HTML, líneas consultadas 397–417; DOI 10.24215/25456377e089.",
+          "pasajeLeidoResumen": "Reconoce ocupaciones guaraníes en las cuencas del Paraguay, Paraná y Uruguay durante el contacto, asentamientos aldeanos, horticultura y recursos fluviales. Distingue evidencia arqueológica y fuentes históricas.",
+          "alcance": "Respalda el contexto guaraní regional; no acredita una superficie continua ni fechas idénticas para todos los sitios.",
+          "derechos": "Lectura de texto completo académico; se usa paráfrasis breve, sin reproducir figuras. No se verificó aquí una licencia para redistribución del artículo."
+        },
+        {
+          "url": "https://pib.socioambiental.org/pt/Povo:Kaingang",
+          "autor": "Kimiye Tommasino y Ricardo Cid Fernandes",
+          "institucion": "Instituto Socioambiental, Enciclopédia Povos Indígenas no Brasil; autorías vinculadas a UEL/UEM y UFPR",
+          "fecha": "Publicación original 2001-01; página indica modificación 2021-01-23; consulta 2026-10-31",
+          "localizador": "Nome y Língua, párrafos sobre denominaciones coloniales y familia Jê; Histórico do contato, párrafos iniciales y Os Kaingang no século XVIII, inicio; líneas consultadas 63–76 y 88–102.",
+          "pasajeLeidoResumen": "Diferencia Kaingang y Guaraní; advierte identificaciones inseguras en registros del XVI. Documenta antecedentes en Guairá y alto Uruguay y contextos posteriores de campos y bosques del sur brasileño.",
+          "alcance": "No confirma la extensión Kaingang en la meseta misionera hacia 1500.",
+          "derechos": "Consulta pública de texto antropológico firmado; solo cita bibliográfica y paráfrasis. No se trasladan fotografías ni mapas."
+        }
+      ],
+      "reservas": [
+        "Conservar propuesta-12 como agrupación editorial; Guaraníes y Kaingang no constituyen un pueblo único.",
+        "No adoptar la afirmación original de presencia Kaingang precisa en el interior de Misiones hacia 1500.",
+        "No deducir aldeas, rutas, fronteras ni continuidad territorial de la distribución actual.",
+        "Ancla corrientes existente en camara.json: centroide actual de orientación, sin coordenadas nuevas."
+      ]
+    },
+    {
+      "id": "propuesta-13",
+      "numero": 13,
+      "nombre": "Chaná-Timbú: diversidad de pueblos ribereños",
+      "sha256Contenido": "2aae6967eba3aee5cf5be55b64cc19a0391c4692707c7df30089bfbb17d7e559",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-13",
+        "nombre": "Chaná-Timbú: diversidad de pueblos ribereños",
+        "rotulo": "Chaná-Timbú: diversidad de pueblos ribereños",
+        "tipo": "pueblo",
+        "grupo": "litoral-mesopotamia",
+        "periodo": "Referencias de los siglos XVI–XVII y antecedentes arqueológicos; no delimita una población única",
+        "ubicacion": "Riberas e islas del Paraná medio e inferior y referencias al bajo Uruguay. Corrientes orienta la vista actual; no localiza una comunidad histórica.",
+        "texto": "Chaná-Timbú es un nombre de agrupación para diversos grupos mencionados en las fuentes del Paraná. La arqueología regional registra alfarería, pesca y cultivos a pequeña escala. Sus diferencias internas y localizaciones no se conocen con precisión suficiente para dibujar límites propios.",
+        "incertidumbre": "No identifica toda la evidencia Goya-Malabrigo con una sola etnia ni da por resuelta una filiación lingüística común. La ficha no acredita consulta comunitaria.",
+        "ancla": "corrientes",
+        "coordenadas": [
+          -58.8394728460849,
+          -27.4633450136008
+        ],
+        "referencia": "Corrientes — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Gustavo G. Politis y Mariano Bonomo (2012), La entidad arqueológica Goya-Malabrigo (ríos Paraná y Uruguay) y su filiación Arawak, pp. 13–14, 22 y 31–33",
+            "url": "https://revista.sabnet.org/ojs/index.php/sab/article/view/338",
+            "derechos": "La ficha de SAB declara CC BY-NC-SA 4.0; aquí solo se cita y parafrasea, sin reproducir texto extenso, tablas, imágenes o mapas. No se autoriza reutilización comercial del artículo."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://eva.fhce.udelar.edu.uy/pluginfile.php/18661/mod_folder/content/0/ArqueologiaNEA/Politis_Bonomo_ArqNEA_RArq_25_1_2012.pdf?forcedownload=1",
+          "autor": "Gustavo G. Politis y Mariano Bonomo",
+          "institucion": "UNLP/CONICET; Revista de Arqueologia de la Sociedade de Arqueologia Brasileira; copia docente FHCE, Universidad de la República, Uruguay",
+          "fecha": "2012; ficha editorial 2012-06-30",
+          "localizador": "Páginas impresas 13–14, agrupación y diferencias internas; p. 22, horticultura; pp. 31–33, discusión lingüística. PDF consultado, páginas de archivo 12–13, 21 y 30–32.",
+          "pasajeLeidoResumen": "Usa chaná-timbú como rótulo genérico; reconoce incertidumbre territorial y étnica. Documenta horticultura reducida y cuestiona deducir las lenguas del XVI desde registros chaná posteriores.",
+          "alcance": "Respalda una ficha ribereña prudente, no una frontera étnica ni una equivalencia automática entre clasificación arqueológica y lengua.",
+          "derechos": "Ficha editorial SAB verificada: CC BY-NC-SA 4.0. Solo paráfrasis breve y referencia; no se copia el PDF ni sus figuras."
+        }
+      ],
+      "reservas": [
+        "No tratar Chaná, Timbú, Mbeguá y los demás nombres como una sola organización o identidad demostrada.",
+        "No adoptar una clasificación Macro-Charrúa para toda la agrupación a partir de la lengua chaná documentada posteriormente.",
+        "Las localizaciones referidas a siglos posteriores pueden reflejar desplazamientos coloniales.",
+        "Ancla corrientes existente: referencia contemporánea de navegación, sin señalar sitio, territorio ni comunidad."
+      ]
+    },
+    {
+      "id": "propuesta-14",
+      "numero": 14,
+      "nombre": "Charrúas y guenoa-minuanos: trayectorias diferentes",
+      "sha256Contenido": "622a6687fc602f33551dcb3aff2c4ff050796f6e9531ecd0afc2d6c4eed583a6",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-14",
+        "nombre": "Charrúas y guenoa-minuanos: trayectorias diferentes",
+        "rotulo": "Charrúas y guenoa-minuanos: trayectorias diferentes",
+        "tipo": "pueblo",
+        "grupo": "litoral-mesopotamia",
+        "periodo": "Fuentes coloniales de los siglos XVI–XVIII; no reconstruye la distribución precolonial",
+        "ubicacion": "Cuenca del Uruguay y llanuras vecinas del espacio platense. Corrientes es una referencia actual de orientación, no el centro de un territorio indígena.",
+        "texto": "Las fuentes coloniales registran charrúas y guenoa-minuanos como grupos que no deben fundirse. La información depende de las expediciones, las misiones y la expansión colonial. No permite convertir a todos los pueblos de la Banda Oriental en charrúas ni dibujar para 1500 una distribución fija.",
+        "incertidumbre": "Los registros del interior durante el siglo XVI son escasos. Descripciones posteriores no prueban una distribución anterior idéntica. La agrupación no afirma unidad lingüística ni desaparición de sus descendientes y no acredita consulta comunitaria.",
+        "ancla": "corrientes",
+        "coordenadas": [
+          -58.8394728460849,
+          -27.4633450136008
+        ],
+        "referencia": "Corrientes — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Diego Bracco (2004), Los errores Charrúa y Guenoa-Minuán, Jahrbuch für Geschichte Lateinamerikas 41, pp. 117–119 y 125–126",
+            "url": "https://www.mna.gub.uy/innovaportal/file/20809/1/bracco_d._2004._los_errores_charrua_y_guenoa-minuan.pdf",
+            "derechos": "PDF alojado por el Museo Nacional de Antropología de Uruguay; copyright editorial indicado en el texto. Solo referencia y paráfrasis propia, sin redistribuir el artículo ni imágenes."
+          },
+          {
+            "titulo": "Diego Bracco (2020), Charrúas, guenoa minuanos y rapto, História Unisinos 24(3), 379–389, introducción",
+            "url": "https://revistas.unisinos.br/index.php/historia/article/view/hist.2020.243.04",
+            "derechos": "El PDF declara CC BY 4.0. Solo referencia y paráfrasis breve, sin reproducción de imágenes ni citas extensas. La lectura no sustituye aprobación editorial."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://www.mna.gub.uy/innovaportal/file/20809/1/bracco_d._2004._los_errores_charrua_y_guenoa-minuan.pdf",
+          "autor": "Diego Bracco",
+          "institucion": "Jahrbuch für Geschichte Lateinamerikas/Böhlau; copia del Museo Nacional de Antropología, Uruguay",
+          "fecha": "2004",
+          "localizador": "Páginas impresas 117–119 y 125–126; PDF, páginas de archivo 0–2 y 8–9.",
+          "pasajeLeidoResumen": "Critica sobredimensionar el rótulo charrúa y subordinar guenoa-minuanos. Advierte escasez documental del interior en el XVI y rechaza proyectar retrospectivamente descripciones posteriores.",
+          "alcance": "Justifica separar nombres y explicitar lagunas; no permite delimitar 1500.",
+          "derechos": "Copyright editorial presente; no se constató licencia abierta. Se usa paráfrasis y referencia."
+        },
+        {
+          "url": "https://revistas.unisinos.br/index.php/historia/article/download/hist.2020.243.04/60747972/0",
+          "autor": "Diego Bracco",
+          "institucion": "Universidad de la República, CENUR Nordeste; História Unisinos, Universidade do Vale do Rio dos Sinos, Brasil",
+          "fecha": "2020-09-28; número septiembre–diciembre de 2020",
+          "localizador": "Página 379, licencia y filiación; p. 380, Introducción, primeros párrafos; PDF, páginas de archivo 0–1.",
+          "pasajeLeidoResumen": "Analiza un espacio de interacción y expansión colonial, con actores y relaciones cambiantes. Su escala colonial no constituye una cartografía de sociedades precoloniales.",
+          "alcance": "Complementa el contexto temporal; no se adopta su vocabulario de desaparición política como extinción biológica o de identidades actuales.",
+          "derechos": "CC BY 4.0 declarada en p. 379; se conserva autoría y referencia, sin redistribuir materiales gráficos."
+        }
+      ],
+      "reservas": [
+        "La enumeración original de Minuanes, Guenoas, Bohanes y Yaró como parcialidades charrúas no se adopta.",
+        "No atribuir a un pueblo concreto la muerte de Solís mediante esta ficha.",
+        "No deducir límites del Uruguay actual ni de distribuciones descritas dos siglos después.",
+        "Ancla corrientes existente: ayuda contemporánea de orientación, sin nuevas coordenadas ni extensión territorial."
+      ]
+    },
+    {
+      "id": "propuesta-15",
+      "numero": 15,
+      "nombre": "Pehuenches y grupos mapuches cordilleranos",
+      "sha256Contenido": "bab8244e2940d630c0ff42f5234ad1491671731a9069490babac91a65d205adb",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-15",
+        "nombre": "Pehuenches y grupos mapuches cordilleranos",
+        "rotulo": "Pehuenches y grupos mapuches cordilleranos",
+        "tipo": "pueblo",
+        "grupo": "cordillera-norpatagonica",
+        "periodo": "Contextos etnohistóricos y prácticas estudiadas en el presente; no distribución uniforme hacia 1500.",
+        "ubicacion": "Bosques de pehuén y valles de la cordillera del centro-sur de Chile y sus relaciones transandinas. Mendoza orienta desde el norte de este corredor; no señala un asentamiento ni un territorio pehuenche.",
+        "texto": "La síntesis museográfica distingue comunidades cordilleranas y grupos mapuches. La investigación sobre Pehuenco, en Lonquimay, estudia la movilidad estacional y los conocimientos ecológicos de una comunidad pehuenche. Son historias relacionadas, sin formar una unidad territorial homogénea.",
+        "incertidumbre": "El estudio contemporáneo no demuestra por sí solo la distribución de estas comunidades antes de la conquista. Las identidades y relaciones cambiaron a lo largo del tiempo; no se realizó consulta comunitaria para estas fichas.",
+        "ancla": "mendoza",
+        "coordenadas": [
+          -68.8444442314254,
+          -32.8897325533642
+        ],
+        "referencia": "Mendoza — referencia actual",
+        "fuentes": [
+          {
+            "titulo": "Museo Chileno de Arte Precolombino, Mapuche, apartados Ambiente, Economía e Historia (s. f.)",
+            "url": "https://museo.precolombino.cl/aprende/pueblos-culturas/pueblos-originarios/mapuche/",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas."
+          },
+          {
+            "titulo": "Carla Marchant (2019), La práctica trashumante pehuenche en la Araucanía andina, Revista de Geografía Norte Grande 74",
+            "url": "https://www.scielo.cl/scielo.php?pid=S0718-34022019000300187&script=sci_arttext",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas. El portal declara acceso abierto Creative Commons; no se presume una modalidad no individualizada."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://museo.precolombino.cl/aprende/pueblos-culturas/pueblos-originarios/mapuche/",
+          "autor": "Museo Chileno de Arte Precolombino (autoría institucional)",
+          "institucion": "Museo Chileno de Arte Precolombino, Chile",
+          "fecha": "s. f.; consulta 2026-10-31",
+          "localizador": "Ambiente y Localización; Economía; Historia",
+          "pasajeLeidoResumen": "Diferencia pehuenches cordilleranos, otros grupos y diversidad de ambientes e historias; en siglo XVI describe caza, recolección y horticultura. La expansión e intercambios posteriores se tratan por separado. No se usa su mapa ni se copia su cronología en bloque.",
+          "alcance": "Contexto histórico regional museográfico; no geometría étnica ni identidad arqueológica automática.",
+          "derechos": "No se identificó licencia individual para adaptación de mapas o imágenes; se citan y parafrasean hechos."
+        },
+        {
+          "url": "https://www.scielo.cl/scielo.php?pid=S0718-34022019000300187&script=sci_arttext",
+          "autor": "Carla Marchant",
+          "institucion": "Universidad Austral de Chile; Revista de Geografía Norte Grande 74",
+          "fecha": "2019",
+          "localizador": "Resumen; introducción y antecedentes históricos antes de «La práctica de la trashumancia en contexto mapuche-pehuenche»",
+          "pasajeLeidoResumen": "Estudio de la comunidad Pedro Currilem, Pehuenco/Lonquimay, mediante entrevistas, observación y mapeo colectivo. Describe circulación, conocimiento ecológico y antecedentes de ambas vertientes; diferencia ganadería posterior a llegada europea de etapas anteriores.",
+          "alcance": "Estudio contemporáneo y contexto histórico; no permite fijar ocupación de 1500 ni ubicar el conjunto en la ciudad de Mendoza.",
+          "derechos": "Portal declara Creative Commons sin modalidad localizada en el pasaje; solo cita y síntesis propia, sin reproducir el mapa comunitario."
+        }
+      ],
+      "reservas": [
+        "El estudio contemporáneo no demuestra por sí solo la distribución de estas comunidades antes de la conquista. Las identidades y relaciones cambiaron a lo largo del tiempo; no se realizó consulta comunitaria para estas fichas."
+      ]
+    },
+    {
+      "id": "propuesta-16",
+      "numero": 16,
+      "nombre": "Querandíes y denominaciones pampas",
+      "sha256Contenido": "c839040b2907e233fa01a3dc4ffc369d2ee2b76c06c2374874cbf8c702c38426",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-16",
+        "nombre": "Querandíes y denominaciones pampas",
+        "rotulo": "Querandíes y denominaciones pampas",
+        "tipo": "pueblo",
+        "grupo": "pampa",
+        "periodo": "Testimonios de los siglos XVI–XVII y perspectivas comunitarias actuales.",
+        "ubicacion": "Litoral rioplatense y áreas pampeanas mencionadas por las fuentes; Pampas es una referencia regional de orientación, sin límites ni sitio de contacto exacto.",
+        "texto": "Las expediciones del siglo XVI registraron el nombre querandí. Un trabajo coescrito por integrantes del Pueblo Nación Querandí y lingüistas relaciona esos registros con la memoria comunitaria y la recuperación de la lengua en el presente. Las denominaciones pampas de otras fuentes no se consideran equivalencias automáticas.",
+        "incertidumbre": "Las categorías de los cronistas son imprecisas y cambiantes. No se atribuye toda la arqueología pampeana a un solo pueblo ni se presenta una clasificación lingüística discutida como consenso. Citar este trabajo no acredita consulta comunitaria realizada por el atlas.",
+        "ancla": "pampas",
+        "coordenadas": [
+          -63,
+          -35
+        ],
+        "referencia": "Pampas — referencia regional, sin límites históricos",
+        "fuentes": [
+          {
+            "titulo": "Gómez, Gorbalán, Viegas Barros, Domínguez, De Mauro y Malvestitti (2023), Ejhu Taluhet Bajiná, Cuadernos de Literatura 21, e2108",
+            "url": "https://portal.amelica.org/ameli/journal/785/7854257004/html/",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas. Artículo CC BY-NC 4.0; no se reutilizan sus tablas ni imágenes."
+          },
+          {
+            "titulo": "María Magdalena Frère (ICA, UBA; s. f.), Testimonios escritos sobre el noreste de la provincia de Buenos Aires, NAyA",
+            "url": "https://etnohistoria.equiponaya.com.ar/htm/18_articulo.htm",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://portal.amelica.org/ameli/journal/785/7854257004/html/",
+          "autor": "Guillermo Luciano Gómez; Amarí Ug Atamá Carla Hebe Gorbalán; José Pedro Viegas Barros; Luisa Domínguez; Sofía De Mauro; Marisa Malvestitti",
+          "institucion": "Pueblo Nación Querandí; UBA-CONICET; UNC; UNRN; revista UNNE",
+          "fecha": "2023",
+          "localizador": "Resumen y secciones 1, 3 y 4 (especialmente 4.1)",
+          "pasajeLeidoResumen": "Registros de Gaboto y Mendoza en XVI, padrón de encomiendas de Santa Fe en XVII; localización rioplatense/pampeana se presenta como reconstrucción. Autorías del pueblo explican autorreconocimiento, lengua y memoria; la filiación lingüística es controversial.",
+          "alcance": "Trabajo colaborativo publicado; no consulta al pueblo para este atlas ni equivalencia de todo rótulo pampa/het/querandí.",
+          "derechos": "CC BY-NC 4.0 declarada; solo cita y síntesis propia; no reproducción de imágenes, tablas o testimonios extensos."
+        },
+        {
+          "url": "https://etnohistoria.equiponaya.com.ar/htm/18_articulo.htm",
+          "autor": "María Magdalena Frère",
+          "institucion": "Instituto de Ciencias Antropológicas, FFyL-UBA; NAyA",
+          "fecha": "s. f.; consulta 2026-10-31",
+          "localizador": "Introducción; Fuentes etnohistóricas; pasajes sobre nombres y localización de grupos y fuentes de cronistas",
+          "pasajeLeidoResumen": "Advierte imprecisión de nombres y ubicaciones, tiempos e intereses diferentes de los escritos; no permite resolver automáticamente si los rótulos son parcialidades o entidades independientes.",
+          "alcance": "Sustenta cautela de clasificaciones, no una taxonomía unívoca de pampas antiguos.",
+          "derechos": "Licencia no identificada; solo referencia y síntesis propia."
+        }
+      ],
+      "reservas": [
+        "Las categorías de los cronistas son imprecisas y cambiantes. No se atribuye toda la arqueología pampeana a un solo pueblo ni se presenta una clasificación lingüística discutida como consenso. Citar este trabajo no acredita consulta comunitaria realizada por el atlas."
+      ]
+    },
+    {
+      "id": "propuesta-17",
+      "numero": 17,
+      "nombre": "Günün a küna / Gününa-küna",
+      "sha256Contenido": "b1cf8d83d9edf0c85acb43ec7cf7a78c92bfb66a5bef08cd5f122a15ad8e089e",
+      "estado": "candidata_a_revision_acotada",
+      "contenido": {
+        "id": "propuesta-17",
+        "nombre": "Günün a küna / Gününa-küna",
+        "rotulo": "Günün a küna / Gününa-küna",
+        "tipo": "pueblo",
+        "grupo": "pampa",
+        "periodo": "Documentación etnográfica del siglo XX y perspectivas comunitarias actuales; no fecha de inicio de ocupación.",
+        "ubicacion": "Pampa y Patagonia. La referencia Pampas orienta hacia un espacio amplio; no ubica una comunidad ni delimita su distribución histórica.",
+        "texto": "Norma Lucero y Daniel Huircapan, integrantes del pueblo, presentan la continuidad del Günün a küna y el fortalecimiento de su lengua, günün a yajüch. La documentación etnográfica anterior registra variantes del nombre; los relatos de desaparición no describen su presencia actual.",
+        "incertidumbre": "Las denominaciones puelche, pampa y tehuelche de distintas fuentes no se equiparan automáticamente. La fuente comunitaria no demuestra por sí sola la identidad de cada ocupación arqueológica antigua. Su lectura no acredita consulta comunitaria para este atlas.",
+        "ancla": "pampas",
+        "coordenadas": [
+          -63,
+          -35
+        ],
+        "referencia": "Pampas — referencia regional, sin límites históricos",
+        "fuentes": [
+          {
+            "titulo": "Norma E. Lucero y N. G. Daniel Huircapan (2021; actas publicadas 2023), Turismo rural comunitario: una propuesta experiencial de la cultura milenaria Günün a Küna, pp. 694–699",
+            "url": "https://sedici.unlp.edu.ar/handle/10915/152256",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas. Registro SEDICI: CC BY-NC-SA 4.0."
+          },
+          {
+            "titulo": "Tomás Harrington (1946), Contribución al estudio del indio Gününa Küne, registro y resumen SEDICI",
+            "url": "https://sedici.unlp.edu.ar/handle/10915/200649",
+            "derechos": "Solo cita bibliográfica y síntesis propia de los hechos consultados; no se redistribuyen textos extensos, figuras ni mapas. Se utiliza el resumen documental, sin reproducir el artículo."
+          }
+        ]
+      },
+      "fuentesConsultadas": [
+        {
+          "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/152256/Documento_completo.pdf-PDFA.pdf?isAllowed=y&sequence=1",
+          "autor": "Norma E. Lucero; N. G. Daniel Huircapan",
+          "institucion": "Comunidades Lucero Pichina:ü y Kawal a külü; actas de jornadas, Facultad de Ciencias Económicas, UNLP",
+          "fecha": "Exposición 2021; publicación 2023",
+          "localizador": "PDF pp. 694–696: semblanzas de autorías, Introducción y La visibilización; p. 697 comunidad y proyecto",
+          "pasajeLeidoResumen": "Autoridades y referentes indígenas describen presencia en Pampa y Patagonia, continuidad del pueblo y revitalización lingüística; ubicación de sus comunidades actuales se distingue de la arqueología. El texto contiene deslices de siglo al referir a d’Orbigny y Moreno en p.695; esos pasajes no se trasladan a la ficha.",
+          "alcance": "Perspectiva comunitaria y actualidad, no distribución étnica antigua; se evita la atribución de sitios y dataciones mencionados en el proyecto turístico.",
+          "derechos": "SEDICI CC BY-NC-SA 4.0; solo referencia y síntesis factual propia."
+        },
+        {
+          "url": "https://sedici.unlp.edu.ar/handle/10915/200649",
+          "autor": "Tomás Harrington",
+          "institucion": "Revista del Museo de La Plata; repositorio SEDICI-UNLP",
+          "fecha": "1946",
+          "localizador": "Resumen del registro SEDICI, pasajes sobre toma de apuntes y lengua yájich",
+          "pasajeLeidoResumen": "Documenta trabajo etnográfico de más de quince años en Patagonia y toma de apuntes lingüísticos. El discurso de extinción del resumen se trata como perspectiva de época, no como hecho actual. No se declara lectura integral del artículo.",
+          "alcance": "Existencia de registro etnográfico del siglo XX, no validación de sus categorías raciales ni prueba de distribución precolonial.",
+          "derechos": "Consulta del resumen y referencia bibliográfica, sin reproducir páginas ni artículo."
+        }
+      ],
+      "reservas": [
+        "Las denominaciones puelche, pampa y tehuelche de distintas fuentes no se equiparan automáticamente. La fuente comunitaria no demuestra por sí sola la identidad de cada ocupación arqueológica antigua. Su lectura no acredita consulta comunitaria para este atlas."
+      ]
+    }
+  ],
+  "bloqueoReal": [
+    "Aprobación rechazada — component:antes-regiones: la versión aprobada (fa6605dab676…) no es la actual (d5a2442e3eb9…): el contenido cambió y hay que revisarlo de nuevo."
+  ]
+}

@@ -13,9 +13,9 @@ export interface AntesConjunto { id: string; nombre: string; color: string; ancl
 export interface AntesCatalogo { regiones: AntesRegion[]; conjuntos: AntesConjunto[]; editorial: boolean }
 const VACIO: AntesCatalogo = { regiones: [], conjuntos: [], editorial: false };
 
-/** Numeración estable de las fichas de pueblos: sigue el orden del catálogo, no el zoom ni los filtros. */
+/** Conserva los veinte números originales incluso cuando la proyección omite fichas sin autorización. */
 export function numerarPueblos(regiones: AntesRegion[]): Map<string, number> {
-  return new Map(regiones.filter(r => r.tipo === 'pueblo').map((r, i) => [r.id, i + 1]));
+  return new Map(regiones.filter(r => r.tipo === 'pueblo').map((r, i) => [r.id, Number(/^propuesta-(\d{2})$/.exec(r.id)?.[1] ?? i + 1)]));
 }
 
 /** En una compilación pública solo se solicita el archivo declarado por su manifiesto. */
@@ -99,9 +99,13 @@ export function AntesPanel({ regiones, conjuntos = [], selected, hovered = null,
   conjuntos?: AntesConjunto[]; editorial?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const id = useId();
   const [filtro, setFiltro] = useState('todos');
+  useEffect(() => {
+    if (open && selected && panel.current) panel.current.scrollTop = 0;
+  }, [open, selected]);
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
@@ -122,23 +126,10 @@ export function AntesPanel({ regiones, conjuntos = [], selected, hovered = null,
   return <div ref={root} className="sx-antes-wrap">
     <button ref={trigger} type="button" className="sx-antes-toggle" aria-expanded={open} aria-controls={id} onClick={() => onOpenChange(!open)}>Explorar regiones</button>
     <p className="sx-antes-key">Colores: conjuntos de lectura, no territorios</p>
-    {open && <aside id={id} className="sx-antes" aria-label="Explorar regiones" data-testid="antes-panel">
+    {open && <aside ref={panel} id={id} className="sx-antes" aria-label="Explorar regiones" data-testid="antes-panel">
     <div className="sx-antes__header"><p className="sx-antes__eyebrow">ANTES · SOCIEDADES Y CONTEXTOS</p>
       <button type="button" className="sx-antes__close" aria-label="Cerrar Explorar regiones" onClick={() => { onOpenChange(false); trigger.current?.focus(); }}>×</button>
     </div>
-    <nav aria-label="Lista numerada de referencias" className="sx-antes__lista" data-testid="antes-lista">
-      {conjuntos.filter(g => filtro === 'todos' || g.id === filtro).map(g => {
-        const items = regiones.filter(r => r.tipo === 'pueblo' && r.grupo === g.id);
-        if (!items.length) return null;
-        return <section key={g.id} className="sx-antes__grupo" data-conjunto={g.id}>
-          <h3 style={{ color: g.color }}>{g.nombre}</h3>
-          <ol>{items.map(r => <li key={r.id}><button type="button" className="sx-antes__item" aria-pressed={selected === r.id} data-hover={hovered === r.id ? 'true' : undefined}
-            onClick={() => onSelect(r.id)} onMouseEnter={() => onHover?.(r.id)} onMouseLeave={() => onHover?.(null)} onFocus={() => onHover?.(r.id)} onBlur={() => onHover?.(null)}>
-            <span className="sx-antes__num" style={{ borderColor: g.color }}>{numero.get(r.id)}</span>{r.rotulo ?? r.nombre}
-          </button></li>)}</ol>
-        </section>;
-      })}
-    </nav>
     {conjuntos.length > 0 && <label className="sx-antes__selector">Conjunto<select value={filtro} onChange={e => setFiltro(e.target.value)}><option value="todos">Todos los conjuntos</option>{conjuntos.map(g => <option key={g.id} value={g.id}>{g.nombre}</option>)}</select></label>}
     <label className="sx-antes__selector">Referencia
       <select value={ficha?.id ?? ''} onChange={e => onSelect(e.target.value)}>
@@ -154,6 +145,19 @@ export function AntesPanel({ regiones, conjuntos = [], selected, hovered = null,
       {ficha.fuentes.length > 0 && <p>Fuentes: {ficha.fuentes.map((f, i) => <span key={f.url}>{i > 0 ? ' · ' : ''}<a href={f.url} target="_blank" rel="noreferrer">{f.titulo}</a></span>)}</p>}
       {ficha.bibliografia && <p className="sx-antes__note">Bibliografía de referencia: {ficha.bibliografia}</p>}
     </section> : <p>Explorá {regiones.filter(r => r.tipo === 'pueblo').length} pueblos y agrupaciones y sus contextos regionales. Cada ficha distingue período, fuente y grado de revisión.</p>}
+    <nav aria-label="Lista numerada de referencias" className="sx-antes__lista" data-testid="antes-lista">
+      {conjuntos.filter(g => filtro === 'todos' || g.id === filtro).map(g => {
+        const items = regiones.filter(r => r.tipo === 'pueblo' && r.grupo === g.id);
+        if (!items.length) return null;
+        return <section key={g.id} className="sx-antes__grupo" data-conjunto={g.id}>
+          <h3 style={{ color: g.color }}>{g.nombre}</h3>
+          <ol>{items.map(r => <li key={r.id}><button type="button" className="sx-antes__item" aria-pressed={selected === r.id} data-hover={hovered === r.id ? 'true' : undefined}
+            onClick={() => onSelect(r.id)} onMouseEnter={() => onHover?.(r.id)} onMouseLeave={() => onHover?.(null)} onFocus={() => onHover?.(r.id)} onBlur={() => onHover?.(null)}>
+            <span className="sx-antes__num" style={{ borderColor: g.color }}>{numero.get(r.id)}</span>{r.rotulo ?? r.nombre}
+          </button></li>)}</ol>
+        </section>;
+      })}
+    </nav>
     <p className="sx-antes__note">Halos de orientación visual: no representan extensión ni límites de pueblos. No se realizó una consulta comunitaria para estas fichas.</p>
     </aside>}
   </div>;

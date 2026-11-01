@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { useState } from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { AntesMapReferences, AntesPanel, useAntes, type AntesRegion } from '../src/story/Antes';
+import { AntesMapReferences, AntesPanel, useAntes, numerarPueblos, type AntesRegion } from '../src/story/Antes';
 import { proyectarAntes, proyectarAntesEditorial } from '../scripts/lib/antes.mjs';
 import { buildInventory, compose, defaultPaths, evaluate, REQUIRED_SCOPES, scanLeaks, type Inventory } from '../scripts/lib/publication.mjs';
 import { syntheticReview } from './publicationFixture';
@@ -38,14 +38,16 @@ function InteractiveAntes() {
 }
 
 describe('E20: ANTES', () => {
-  it('integra veinte fichas editoriales en ocho conjuntos y solo prepara cuatro síntesis nominales y tres contextos para revisión pública', () => {
+  it('prepara veinte síntesis nominales y tres contextos; conserva las veinte fichas extensas exclusivamente editoriales', () => {
     expect(base.propuestas).toHaveLength(20);
     expect(base.propuestas.every((p: any) => p.revision === 'pendiente')).toBe(true);
     expect(proyectarAntes(base, camera)).toEqual(generated);
     expect(proyectarAntesEditorial(base, camera)).toEqual(editorial);
     expect(editorial.conjuntos).toHaveLength(8);
     expect(editorial.regiones.filter((r: AntesRegion) => r.tipo === 'pueblo')).toHaveLength(20);
-    expect(generated.regiones.map((r: AntesRegion) => r.id)).toEqual(['quebrada', 'sierras', 'beagle', 'propuesta-03', 'propuesta-18', 'propuesta-19', 'propuesta-20']);
+    expect(generated.regiones.map((r: AntesRegion) => r.id)).toEqual(['quebrada', 'sierras', 'beagle', ...Array.from({ length: 20 }, (_, i) => `propuesta-${String(i + 1).padStart(2, '0')}`)]);
+    expect(generated.conjuntos).toHaveLength(8);
+    expect(generated.conjuntos.every((g: any) => g.fuentes.length > 0 && /no es una delimitación/.test(g.nota))).toBe(true);
     expect(generated).not.toHaveProperty('publicable');
     expect(editorial.publicable).toBe(false);
     for (const r of generated.regiones) {
@@ -53,13 +55,38 @@ describe('E20: ANTES', () => {
       expect(r.fuentes[0].url).toMatch(/^https:\/\//);
     }
     for (const p of base.propuestas.filter((p: any) => !p.publica)) expect(JSON.stringify(generated)).not.toContain(p.id);
-    expect(JSON.stringify(generated)).not.toMatch(/bibliografia|actividades|editorial|pendiente/);
+    // Una mención a la licencia editorial de una fuente no es una ficha editorial interna.
+    expect(JSON.stringify(generated)).not.toMatch(/"(?:bibliografia|actividades|editorial)"\s*:|"pendiente"/);
     const altered = structuredClone(base);
     altered.regiones[0].estado = 'pendiente';
     altered.regiones[1].geografia = 'sin_verificar';
-    expect(proyectarAntes(altered, camera).regiones.map(r => r.id)).toEqual(['beagle', 'propuesta-03', 'propuesta-18', 'propuesta-19', 'propuesta-20']);
+    expect(proyectarAntes(altered, camera).regiones).toHaveLength(21);
+    expect(proyectarAntes(altered, camera).regiones.some(r => ['quebrada', 'sierras'].includes(r.id))).toBe(false);
     altered.propuestas[2].publica.estado = 'pendiente';
     expect(proyectarAntes(altered, camera).regiones.some(r => r.id === 'propuesta-03')).toBe(false);
+  });
+
+  it('conserva los números originales aunque una proyección omita referencias y permite abrir las veinte candidatas', () => {
+    const parcial = generated.regiones.filter((r: AntesRegion) => ['propuesta-03', 'propuesta-18', 'propuesta-19', 'propuesta-20'].includes(r.id));
+    expect([...numerarPueblos(parcial).values()]).toEqual([3, 18, 19, 20]);
+    function Publicas() {
+      const [id, setId] = useState<string | null>(null), [open, setOpen] = useState(false);
+      const select = (v: string) => { setId(v); setOpen(true); };
+      return <><svg><AntesMapReferences regiones={generated.regiones} conjuntos={generated.conjuntos} selected={id} onSelect={select} at={([a,b]) => [a,b]} /></svg>
+        <AntesPanel regiones={generated.regiones} conjuntos={generated.conjuntos} selected={id} onSelect={select} open={open} onOpenChange={setOpen} /></>;
+    }
+    render(<Publicas />);
+    for (let n = 1; n <= 20; n++) {
+      const id = `propuesta-${String(n).padStart(2, '0')}`;
+      const marker = screen.getByTestId(`antes-mapa-${id}`);
+      expect(marker).toHaveAttribute('data-numero', String(n));
+      fireEvent.click(marker);
+      expect(screen.getByTestId('antes-ficha')).toHaveTextContent(generated.regiones.find((r: AntesRegion) => r.id === id).texto);
+      expect(screen.getByTestId('antes-ficha').compareDocumentPosition(screen.getByTestId('antes-lista')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(screen.getByTestId('antes-lista').querySelectorAll('li')).toHaveLength(20);
+      fireEvent.click(screen.getByRole('button', { name: 'Cerrar Explorar regiones' }));
+      expect(screen.queryByTestId('antes-panel')).not.toBeInTheDocument();
+    }
   });
 
   it('permite elegir regiones y leer una ficha, fuentes y reservas', () => {

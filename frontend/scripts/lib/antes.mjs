@@ -30,7 +30,8 @@ function construir(base, camera, editorial) {
   const usados = new Set(regiones.map(r => r.grupo));
   const conjuntos = (base.conjuntos ?? []).filter(g => usados.has(g.id)).map(g => {
     if (!/^#[0-9a-f]{6}$/i.test(g.color)) throw new Error(`Color de conjunto inválido: ${g.id}`);
-    return { id: g.id, nombre: g.nombre, color: g.color, ...punto(g.ancla) };
+    const fuentes = [...new Map(regiones.filter(r => r.grupo === g.id).flatMap(r => r.fuentes).map(f => [f.url, f])).values()];
+    return { id: g.id, nombre: g.nombre, color: g.color, ...punto(g.ancla), nota: g.nota, fuentes };
   });
   if (regiones.some(r => !conjuntos.some(g => g.id === r.grupo))) throw new Error('Ficha sin conjunto regional');
   return { schemaVersion: 1, ...(editorial ? { publicable: false, publicationApproved: false } : {}), conjuntos, regiones };

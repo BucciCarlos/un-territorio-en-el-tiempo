@@ -18,7 +18,7 @@
 .sx-antes-mark:focus-visible circle { stroke: white; stroke-width: 4; }
 @media (max-width: 700px) {
   .sx-antes-wrap { top: 105px; right: 8px; width: min(280px, 66vw); }
-  .sx-antes { max-height: 20dvh; padding: 9px; font-size: .76rem; }
+  .sx-antes { max-height: min(48dvh, 420px); padding: 9px; font-size: .76rem; }
   .sx-antes-mark text { font-size: 11px; }
   .sx-antes-mark .sx-antes-mark__contexto { font-size: 9px; }
 }
@@ -45,5 +45,5 @@
 .sx-antes__num { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 20px; height: 20px; font-size: .68rem; font-weight: 600; border: 1.5px solid; border-radius: 50%; }
 .sx-antes-context { cursor: pointer; }
 .sx-antes-context:focus-visible rect { stroke: white; stroke-width: 2; }
-@media (min-width: 701px) { .sx-antes-wrap { top: 176px; right: 110px; } .sx-antes { max-height: max(240px, calc(100dvh - 259px)); } }
+@media (min-width: 701px) { .sx-antes-wrap { top: 176px; right: 110px; } .sx-antes { max-height: max(240px, calc(100dvh - 420px)); } }
 @media (max-width: 700px) { .sx[data-antes-catalogo="true"] .sx-hud { max-height: 30dvh; } .sx-antes-key { font-size: .58rem; } .sx-antes-mark text { font-size: 9px; } }
