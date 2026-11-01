@@ -21,6 +21,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { componentDependencies, dependenciasTerritoriales } from './publicationDependencies.mjs';
 import { proyectarAntes } from './antes.mjs';
+import { publicPlaceProjection } from './publicPlaceProjection.mjs';
 import {
   TERRITORIOS_ARCHIVO, documentoPublicoTerritorios, proyectarBytes, retencionesDeBytes, universoTerritorios, verificarProyeccion, verificarTerritorios,
 } from './estadosPublico.mjs';
@@ -344,11 +345,14 @@ export function buildInventory(review) {
     add(u);
   }
 
-  /* ── Localizaciones históricas (7B-1): cada lugar es una unidad con todas sus hipótesis, referencias y fuentes; depende de sus escenas ── */
-  for (const pl of review.places?.places ?? []) {
+  /* ── Localizaciones históricas: unidad completa o selección regional explícita; su hash cubre las hipótesis, referencias y fuentes efectivamente propuestas. Depende de sus escenas. ── */
+  for (const original of review.places?.places ?? []) {
+    let pl = original, projectionError = null;
+    try { pl = publicPlaceProjection(original); } catch (error) { projectionError = error.message; }
     const used = new Set([...pl.hypotheses, ...pl.references].flatMap((r) => r.sources.map((x) => x.ref)));
     const sources = Object.fromEntries([...used].sort().map((k) => [k, review.places.sources[k]]));
     const u = unit(`place:${pl.id}`, 'place', pl.title, { place: pl, sources }, { placeId: pl.id });
+    if (projectionError) u.problems.push(`selección pública inválida: ${projectionError}`);
     for (const sid of pl.sceneIds) u.deps.push(`scene:${sid}`);
     for (const [k, src] of Object.entries(sources)) {
       if (!src) u.problems.push(`fuente sin ficha en el catálogo de localizaciones: ${k}`);

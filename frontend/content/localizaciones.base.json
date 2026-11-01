@@ -129,6 +129,42 @@
       "url": "https://www.unse.edu.ar/trabajoysociedad/30%20VEZZOSI%20y%20GOMEZ%20El%20IV%20Centenario%20de%20la%20fundacion.pdf",
       "licencia": "sin_licencia_declarada: se cita, no se reproduce",
       "nota": "Consultada en E16-D1 (pp. 74–75): documenta el debate entre posiciones aguirristas y pradistas y presenta las tesis de Gargaro y Palacio como interpretaciones enfrentadas; presenta a Di Lullo adhiriendo, en el prólogo de Palacio, a la identidad histórica y jurídica entre Barco y Santiago. Trata el debate sobre fundación e identidad, que no es idéntico al debate sobre la margen del río."
+    },
+    "evento-6R:R5": {
+      "cita": "Parque Provincial y Museo Arqueológico a Cielo Abierto Ibatín",
+      "url": "https://www.tucumanturismo.gob.ar/articulos/articulo/990/parque-provincial-y-museo-arqueologico-a-cielo-abierto-ibatin",
+      "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+      "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: Ibatín como sitio de San Miguel 1565; traslado a La Toma 1685. "
+    },
+    "evento-6R:R6": {
+      "cita": "Estudio arqueológico de San Miguel de Tucumán en Ibatín",
+      "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/224254/CONICET_Digital_Nro.edfb61b8-f035-4adf-9804-97aa88777e73_B.pdf?isAllowed=y&sequence=2",
+      "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+      "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: Yacimiento arqueológico extenso; visibilidad condicionada por cobertura vegetal. "
+    },
+    "evento-6S:S29": {
+      "cita": "Acta de autonomía de San Luis",
+      "url": "https://es.wikisource.org/wiki/Acta_de_autonom%C3%ADa_de_San_Luis_%2826_de_febrero_de_1820%29",
+      "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+      "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: extracto_indexado. "
+    },
+    "evento-6S:S39": {
+      "cita": "Senado Catamarca: sesión 26-08-2021",
+      "url": "https://sitiosenado.catamarca.gob.ar/media/legislativo/sesion/2021-08-26_ORDINARIA_15.pdf",
+      "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+      "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: extracto_indexado. "
+    },
+    "melo-provincias-1968": {
+      "cita": "Melo, Carlos R. (1968). Las provincias argentinas bajo la presidencia del general Justo José de Urquiza (1854–1860). Trabajos y Comunicaciones, n.º 18, pp. 175–210. Universidad Nacional de La Plata. Consulta de pp. 175–176.",
+      "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/11618/Documento_completo__.pdf?sequence=1",
+      "licencia": "CC BY-NC-ND 2.5 Argentina según registro SEDICI; solo referencia bibliográfica y síntesis propia, sin redistribuir el artículo ni sus imágenes",
+      "nota": "Páginas impresas 175–176 consultadas: ley provincial del 22 de marzo de 1854, decreto del 24 de marzo de 1854, ley del 29 de septiembre de 1858 y continuidad de Paraná como capital provisoria después de 1858. Fuente académica que reproduce pasajes normativos; no se consultó aquí el original archivístico."
+    },
+    "evento-6S:S42": {
+      "cita": "Ley 201: cese federalización Entre Ríos",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-201-280873",
+      "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+      "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: ficha_leida_no_texto_completo. Numeración histórica; cese provincial no resuelve por sí solo distrito Paraná."
     }
   },
   "places": [
@@ -254,7 +290,7 @@
             "endYear": 1550,
             "precision": "anual"
           },
-          "unknownReason": "Ninguna fuente ni excavación identifica el solar de El Barco I; las coordenadas que circulan son anónimas o estimaciones y fueron descartadas.",
+          "unknownReason": "Las fuentes consultadas no permiten identificar el solar de El Barco I; las coordenadas anónimas o estimativas examinadas fueron descartadas.",
           "reasoning": "Se declara expresamente el desconocimiento en lugar de rellenarlo con un punto.",
           "evidence": "Ausencia de identificación arqueológica o documental del sitio.",
           "precision": "Ninguna: emplazamiento desconocido.",
@@ -394,7 +430,19 @@
       "pending": [
         "Cotejar directamente la obra de Levillier y el trabajo de Doucet (identificadas hasta ahora de forma indirecta) y el extracto capitular de 1590 (archivo, signatura y pasajes), distinguiendo lo que dice el documento del siglo XVI de la interpretación de su descubridor. Igareta (2012) fue consultada en E16-D1 solo en las pp. 239–242.",
         "Hidrografía oficial del IGN (ríos Pueblo Viejo, Gastona y Marapa): no incorporada; falta confirmar licencia y disponibilidad. La base de 7A (Natural Earth) no dibuja esos ríos."
-      ]
+      ],
+      "publicationSelection": {
+        "hypotheses": [
+          "region-piedemonte",
+          "sitio-desconocido"
+        ],
+        "references": [
+          "ref-tucuman",
+          "ref-monteros",
+          "ref-concepcion"
+        ],
+        "scope": "Referencia regional aproximada y lugares actuales de orientación. No identifica el solar histórico ni resuelve las hipótesis sobre emplazamientos o márgenes de antiguos cauces."
+      }
     },
     {
       "id": "lugar-barco-ii",
@@ -673,7 +721,7 @@
             "precision": "anual"
           },
           "regionDescription": "Cuenca del río Dulce: entorno histórico de Santiago del Estero y La Banda.",
-          "reasoning": "En 1552 la ciudad del Barco fue trasladada desde el valle Calchaquí hacia la región del río Dulce (Mishqui Mayu), en la llanura de los juríes y tonocotés, cerca de la actual ciudad de Santiago del Estero. La ubicación exacta y la margen histórica siguen discutidas. Castiglione, en 2012, atribuyó a Christensen, Gargaro y Palacio una localización sobre la margen derecha; él propuso la izquierda del cauce que reconstruyó para 1552, basándose en cartografía posterior, interpretaciones históricas y consultas a especialistas. La hipótesis no fija un punto ni demuestra por sí sola el recorrido del río en ese año. La posición del cauce actual no permite resolver retrospectivamente la controversia. En 1553 Francisco de Aguirre dispuso desplazar el asiento a corta distancia y rebautizarlo como Santiago del Estero; la fecha de ese acto es discutida (véase Santiago del Estero, 1553). Las reseñas secundarias coinciden en que el tercer asiento estuvo junto al río Dulce y que nunca se hallaron sus restos.",
+          "reasoning": "En 1552 la ciudad del Barco fue trasladada desde el valle Calchaquí hacia la región del río Dulce (Mishqui Mayu), en la llanura de los juríes y tonocotés, cerca de la actual ciudad de Santiago del Estero. La ubicación exacta y la margen histórica siguen discutidas. Castiglione, en 2012, atribuyó a Christensen, Gargaro y Palacio una localización sobre la margen derecha; él propuso la izquierda del cauce que reconstruyó para 1552, basándose en cartografía posterior, interpretaciones históricas y consultas a especialistas. La hipótesis no fija un punto ni demuestra por sí sola el recorrido del río en ese año. La posición del cauce actual no permite resolver retrospectivamente la controversia. En 1553 Francisco de Aguirre dispuso desplazar el asiento a corta distancia y rebautizarlo como Santiago del Estero; la fecha de ese acto es discutida (véase Santiago del Estero, 1553). Las reseñas secundarias sitúan el tercer asiento junto al río Dulce. Los estudios consultados no identifican restos atribuibles a El Barco III; los cambios del cauce del río Dulce dificultan establecer su emplazamiento.",
           "evidence": "Tercer asiento de la ciudad del Barco junto al río Dulce (1552–1553), antecedente inmediato de la mudanza y redenominación dispuesta por Francisco de Aguirre en 1553. Se contrasta con dos reseñas secundarias.",
           "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
           "warning": "El río Dulce cambió de cauce: su posición actual no dice nada sobre su recorrido en 1552. Localización aproximada, sin punto ni radio medido. Según Ana Igareta (2012), las crecidas y los desplazamientos del cauce plantean problemas para identificar los primeros asientos y, al momento de su estudio, no se había identificado ninguna traza material; no se afirma que una crecida concreta destruyera la traza del asiento de 1552–1553. El debate entre la margen derecha (oeste) y la izquierda (este) sigue abierto.",
@@ -798,7 +846,7 @@
             "endYear": 1552,
             "precision": "anual"
           },
-          "unknownReason": "Nunca se identificaron los restos de El Barco III, y el cambio de cauce del río Dulce complica su búsqueda.",
+          "unknownReason": "Los estudios consultados no identifican restos atribuibles a El Barco III; los cambios del cauce del río Dulce dificultan establecer su emplazamiento.",
           "reasoning": "Se declara expresamente el desconocimiento en lugar de rellenarlo con un punto.",
           "evidence": "Ausencia de identificación arqueológica del sitio.",
           "precision": "Ninguna: emplazamiento desconocido.",
@@ -903,7 +951,19 @@
       "pending": [
         "Consultar directamente las obras de Gargaro, Palacio y Christensen (1918, Revista de la Universidad Nacional de Córdoba, año V, n.º 1, pp. 12–50): sus posiciones se conocen por la atribución de Castiglione (2012, consultado en E16-D1) y por estudios secundarios. Recuperar el resumen de Benigno T. Martínez (1919) sobre Christensen y cotejar su página impresa.",
         "Contrastar la margen y los cauces antiguos del Dulce con cartografía y estudios fluviales (la base de 7A solo trae el cauce actual)."
-      ]
+      ],
+      "publicationSelection": {
+        "hypotheses": [
+          "region-dulce",
+          "sitio-desconocido"
+        ],
+        "references": [
+          "ref-santiago",
+          "ref-la-banda",
+          "ref-termas-rio-hondo"
+        ],
+        "scope": "Referencia regional aproximada y lugares actuales de orientación. No identifica el solar histórico ni resuelve las hipótesis sobre emplazamientos o márgenes de antiguos cauces."
+      }
     },
     {
       "id": "lugar-santiago-1553",
@@ -1142,7 +1202,18 @@
       "pending": [
         "Consultar la edición de Doucet y el extracto capitular de 1590 (archivo, signatura y pasajes pertinentes), distinguiendo lo que dice el documento del siglo XVI de la interpretación de su descubridor, y confirmar qué se sabe arqueológicamente del casco histórico. Revisar la clasificación de Di Lullo entre las corrientes.",
         "Evaluar una fuente oficial del IGN para la hidrografía del Dulce y para el casco histórico, si su licencia lo permite."
-      ]
+      ],
+      "publicationSelection": {
+        "hypotheses": [
+          "region-santiago",
+          "solar-fundacional-desconocido"
+        ],
+        "references": [
+          "ref-plaza-libertad",
+          "ref-la-banda"
+        ],
+        "scope": "Referencia regional aproximada y lugares actuales de orientación. No identifica el solar histórico ni resuelve las hipótesis sobre emplazamientos o márgenes de antiguos cauces."
+      }
     },
     {
       "id": "lugar-la-rioja",
@@ -1280,6 +1351,327 @@
       ],
       "pending": [
         "Identificar el sitio puntual del acto fundacional y contrastar con documentación colonial del Tucumán."
+      ]
+    },
+    {
+      "id": "lugar-ibatin",
+      "name": "San Miguel de Tucumán en Ibatín",
+      "title": "Ibatín — asiento anterior de San Miguel de Tucumán",
+      "interval": {
+        "label": "1565–1685; asiento anterior al traslado",
+        "startYear": 1565,
+        "endYear": 1685,
+        "precision": "intervalo"
+      },
+      "sceneIds": [
+        "qc-ibatin",
+        "qc-ibatin-traslado"
+      ],
+      "editorialState": "en_revision_local",
+      "hypotheses": [
+        {
+          "id": "region-de-referencia",
+          "name": "San Miguel de Tucumán en Ibatín",
+          "interval": {
+            "label": "1565–1685; asiento anterior al traslado",
+            "startYear": 1565,
+            "endYear": 1685,
+            "precision": "intervalo"
+          },
+          "evidence": "Ibatín, en el sur de Tucumán: yacimiento del asiento de San Miguel de Tucumán anterior al traslado a La Toma. La referencia del parque actual no corresponde al Barco I ni representa una ruta de traslado.",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "warning": "La referencia actual no acredita el solar histórico ni una extensión territorial.",
+          "licencia": "Texto propio; fuentes citadas, no reproducidas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "evento-6R:R5",
+              "aporta": "sede o contexto histórico, dentro del alcance documentado"
+            },
+            {
+              "ref": "evento-6R:R6",
+              "aporta": "sede o contexto histórico, dentro del alcance documentado"
+            }
+          ],
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "regionDescription": "Ibatín, en el sur de Tucumán: yacimiento del asiento de San Miguel de Tucumán anterior al traslado a La Toma. La referencia del parque actual no corresponde al Barco I ni representa una ruta de traslado.",
+          "reasoning": "Ibatín, en el sur de Tucumán: yacimiento del asiento de San Miguel de Tucumán anterior al traslado a La Toma. La referencia del parque actual no corresponde al Barco I ni representa una ruta de traslado.",
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-ibatin",
+          "name": "Ibatín (yacimiento actual)",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.586944444444,
+            -27.220555555556
+          ],
+          "refersTo": "el yacimiento arqueológico de San Miguel de Tucumán (1565–1685), no el Barco I",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Coordenada del yacimiento «Parque provincial Ibatín» en Wikidata (Q23843980), contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap a 362 m.",
+          "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+          "warning": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+          "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "wikidata-ibatin",
+              "aporta": "coordenada"
+            },
+            {
+              "ref": "osm-ibatin-museo",
+              "aporta": "contraste de la coordenada"
+            }
+          ],
+          "crossCheck": {
+            "fuente": "OpenStreetMap, nodo 13078335754 (Museo Arqueológico a Cielo Abierto Ibatín)",
+            "coordinates": [
+              -65.583445,
+              -27.2215204
+            ],
+            "distanceMeters": 362.3
+          }
+        }
+      ],
+      "pending": [
+        "Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ]
+    },
+    {
+      "id": "lugar-sede-san-luis",
+      "name": "San Luis",
+      "title": "San Luis — referencia de sede administrativa",
+      "interval": {
+        "label": "1820; referencia de sede en el alcance del acontecimiento citado",
+        "startYear": 1820,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [
+        "s10"
+      ],
+      "editorialState": "en_revision_local",
+      "hypotheses": [
+        {
+          "id": "region-de-referencia",
+          "name": "San Luis",
+          "interval": {
+            "label": "1820; referencia de sede en el alcance del acontecimiento citado",
+            "startYear": 1820,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "La ciudad de San Luis como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "warning": "La referencia actual no acredita el solar histórico ni una extensión territorial.",
+          "licencia": "Texto propio; fuentes citadas, no reproducidas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "evento-6S:S29",
+              "aporta": "sede o contexto histórico, dentro del alcance documentado"
+            }
+          ],
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "regionDescription": "La ciudad de San Luis como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "reasoning": "La ciudad de San Luis como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-san-luis",
+          "name": "San Luis — referencia actual",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -66.336854573535,
+            -33.3020864829706
+          ],
+          "refersTo": "la localidad actual de San Luis como orientación de una sede, no una ubicación histórica exacta",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide Georef ya consultado en 2026-10-29, registro georef:74056150. No se realizó una nueva consulta ni una nueva medición.",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "warning": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "georef:74056150"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ]
+    },
+    {
+      "id": "lugar-sede-catamarca",
+      "name": "Catamarca",
+      "title": "Catamarca — referencia de sede administrativa",
+      "interval": {
+        "label": "1821; referencia de sede en el alcance del acontecimiento citado",
+        "startYear": 1821,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [
+        "s10"
+      ],
+      "editorialState": "en_revision_local",
+      "hypotheses": [
+        {
+          "id": "region-de-referencia",
+          "name": "Catamarca",
+          "interval": {
+            "label": "1821; referencia de sede en el alcance del acontecimiento citado",
+            "startYear": 1821,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "La ciudad de Catamarca como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "warning": "La referencia actual no acredita el solar histórico ni una extensión territorial.",
+          "licencia": "Texto propio; fuentes citadas, no reproducidas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "evento-6S:S39",
+              "aporta": "sede o contexto histórico, dentro del alcance documentado"
+            }
+          ],
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "regionDescription": "La ciudad de Catamarca como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "reasoning": "La ciudad de Catamarca como referencia de sede administrativa según el acontecimiento citado; no representa la extensión ni el control de su jurisdicción.",
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-catamarca",
+          "name": "Catamarca — referencia actual",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -65.7789173519908,
+            -28.4690132409229
+          ],
+          "refersTo": "la localidad actual de San Fernando del Valle de Catamarca como orientación de una sede, no una ubicación histórica exacta",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide Georef ya consultado en 2026-10-29, registro georef:10049030. No se realizó una nueva consulta ni una nueva medición.",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "warning": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "georef:10049030"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ]
+    },
+    {
+      "id": "lugar-sede-parana",
+      "name": "Paraná",
+      "title": "Paraná — referencia de sede administrativa",
+      "interval": {
+        "label": "1854; referencia de sede en el alcance del acontecimiento citado",
+        "startYear": 1854,
+        "endYear": null,
+        "precision": "intervalo"
+      },
+      "sceneIds": [
+        "s11"
+      ],
+      "editorialState": "en_revision_local",
+      "hypotheses": [
+        {
+          "id": "region-de-referencia",
+          "name": "Paraná",
+          "interval": {
+            "label": "1854; referencia de sede en el alcance del acontecimiento citado",
+            "startYear": 1854,
+            "endYear": null,
+            "precision": "intervalo"
+          },
+          "evidence": "Paraná fue designada capital provisoria en 1854 y conservó ese carácter después del fin de la federalización provincial en 1858. La referencia urbana no representa la extensión ni el control de la jurisdicción.",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "warning": "La referencia actual no acredita el solar histórico ni una extensión territorial.",
+          "licencia": "Texto propio; fuentes citadas, no reproducidas",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "evento-6S:S42",
+              "aporta": "ficha normativa de la ley de 1858; no el texto completo"
+            },
+            {
+              "ref": "melo-provincias-1968",
+              "aporta": "pp. 175–176: designación de Paraná en 1854, final de la federalización provincial en 1858 y continuidad de la capital provisoria"
+            }
+          ],
+          "kind": "region_aproximada",
+          "status": "documentada",
+          "regionDescription": "Paraná fue designada capital provisoria en 1854 y conservó ese carácter después del fin de la federalización provincial en 1858. La referencia urbana no representa la extensión ni el control de la jurisdicción.",
+          "reasoning": "Paraná fue designada capital provisoria en 1854 y conservó ese carácter después del fin de la federalización provincial en 1858. La referencia urbana no representa la extensión ni el control de la jurisdicción.",
+          "review": "sin_revisar"
+        }
+      ],
+      "references": [
+        {
+          "id": "ref-parana",
+          "name": "Paraná — referencia actual",
+          "kind": "referencia_contemporanea",
+          "coordinates": [
+            -60.5274260494443,
+            -31.7401601621031
+          ],
+          "refersTo": "la localidad actual de Paraná como orientación de una sede, no una ubicación histórica exacta",
+          "interval": {
+            "label": "actual",
+            "startYear": null,
+            "endYear": null,
+            "precision": "actual"
+          },
+          "evidence": "Centroide Georef ya consultado en 2026-10-29, registro georef:30084160. No se realizó una nueva consulta ni una nueva medición.",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "warning": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
+          "editorialState": "en_revision_local",
+          "sources": [
+            {
+              "ref": "georef-localidades",
+              "aporta": "georef:30084160"
+            }
+          ]
+        }
+      ],
+      "pending": [
+        "Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
       ]
     }
   ]

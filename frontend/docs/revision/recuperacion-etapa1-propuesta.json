@@ -1,0 +1,1049 @@
+{
+  "estado": "PROPUESTA SIN APROBACIONES; no copiar al registro sin revisión expresa del autor",
+  "rama": "e20-recuperacion",
+  "produccionPreservada": "5ea5de0f8b60fc011df4e97e372ac18231752d80",
+  "registroRealSHA256": "15de46ce33cbc74a2cc8738f7cf197e61f45f1c3989e0c6deb9b6d45dd6c61b5",
+  "nota": "Las cantidades siguientes son una composición de ensayo exclusivamente en memoria. El build público anterior sigue intacto. Ningún alcance, reconocimiento ni firma se completa por inferencia.",
+  "comparacion": {
+    "asentamientos": {
+      "antes": 12,
+      "preparadosConAutorizacionesDePrueba": 16,
+      "agregados": [
+        "barco-i",
+        "barco-iii",
+        "santiago-del-estero",
+        "san-miguel-de-tucuman"
+      ],
+      "retirados": []
+    },
+    "organizaciones": {
+      "antes": 17,
+      "preparadosConAutorizacionesDePrueba": 25,
+      "agregados": [
+        "6S:E-RP1617",
+        "6S:E-VRP",
+        "6S:E-PLAN-MZA",
+        "6S:E-PLAN-TUC",
+        "6S:E-SL",
+        "6S:E-LR",
+        "6S:E-CAT",
+        "6S:E-ER-FED"
+      ],
+      "retirados": []
+    },
+    "organizacionesSinUbicar": {
+      "antes": 18,
+      "preparadosConAutorizacionesDePrueba": 18,
+      "agregados": [],
+      "retirados": []
+    },
+    "conexiones": {
+      "antes": 8,
+      "preparadosConAutorizacionesDePrueba": 18,
+      "agregados": [
+        "red-tucuman-ibatin",
+        "red-tucuman-cordoba",
+        "red-tucuman-salta",
+        "red-tucuman-la-rioja",
+        "red-tucuman-jujuy",
+        "traslado-san-miguel",
+        "barco-i-ii",
+        "barco-ii-iii",
+        "barco-iii-santiago",
+        "dependencia-cuyo-1776"
+      ],
+      "retirados": []
+    },
+    "redes": {
+      "antes": 0,
+      "preparadosConAutorizacionesDePrueba": 1,
+      "agregados": [
+        "red-tucuman"
+      ],
+      "retirados": []
+    },
+    "acontecimientosVisuales": {
+      "antes": 21,
+      "preparadosConAutorizacionesDePrueba": 21,
+      "agregados": [],
+      "retirados": []
+    },
+    "expediciones": {
+      "antes": 5,
+      "preparadosConAutorizacionesDePrueba": 5,
+      "agregados": [],
+      "retirados": []
+    },
+    "lugares": {
+      "antes": 2,
+      "preparadosConAutorizacionesDePrueba": 9,
+      "agregados": [
+        "lugar-barco-i",
+        "lugar-barco-iii",
+        "lugar-santiago-1553",
+        "lugar-ibatin",
+        "lugar-sede-san-luis",
+        "lugar-sede-catamarca",
+        "lugar-sede-parana"
+      ],
+      "retirados": []
+    }
+  },
+  "precisiones": [
+    "Ibatín se independiza de las hipótesis sobre Barco I; mantiene exactamente su referencia arqueológica actual.",
+    "Barco I, III y Santiago: solo región aproximada, emplazamiento desconocido y referencias actuales; las hipótesis disputadas se conservan en revisión.",
+    "Río de la Plata 1617: inicio 1617 y fin 1782 con precisión anual, conforme a los campos de la entidad 6S:E-RP1617; no se imputa fecha diaria de instalación.",
+    "Mendoza y Tucumán 1782: sedes proyectadas, no instalaciones territoriales consumadas.",
+    "San Luis, Catamarca y Paraná: localidades actuales como referencias de sedes; no solares coloniales ni fronteras.",
+    "Cuyo se incluye solo si ambos extremos y las dependencias respectivas quedan aprobados.",
+    "Melo (1968), pp. 175–176, respalda la designación de Paraná en 1854, el fin de la federalización provincial en 1858 y la continuidad de la capital provisoria; la ficha de la Ley 201 es respaldo normativo complementario."
+  ],
+  "decisiones": [
+    {
+      "unidad": "component:territorios-historicos",
+      "titulo": "Capas territoriales históricas del mapa (asentamientos con vigencia, organizaciones de época en su sede y vínculos esquemáticos; proyección pública filtrada por las aprobaciones de sus dependencias)",
+      "sha256": "e40e5e106c27f063bc3cdeb24c22267b178f57dcd314322d1a1954d8f33ee5e9",
+      "sha256AprobadoAnterior": "56316fcd75c798b3ccc975c8a46a770a69c146cfab6f212808c0094b9d64dfc9",
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "editorial": false,
+        "historico": false,
+        "geografico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "territorios:puntos-son-referencias-actuales",
+        "territorios:sedes-sin-limites",
+        "territorios:continuidad-sin-clasificar",
+        "territorios:proyeccion-filtrada-por-aprobacion"
+      ],
+      "dependencias": [],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Derechos: Elaboración del proyecto: decisiones de representación (grados, reglas de vigencia, sedes, vínculos esquemáticos) sobre fechas y entidades citadas de acontecimientos del atlas. Sin coordenadas propias: cada punto es el de un punto de cámara o de un lugar del catálogo, con la licencia de ese registro (Georef CC BY 4.0, OpenStreetMap ODbL o Wikidata CC0 según el caso), que se aprueba en su propia unidad. Sin polígonos ni itinerarios: las sedes no indican límites ni control efectivo y los puntos son referencias actuales, no sitios históricos.",
+        "La compilación pública solo incluye los registros cuyas dependencias declaradas están aprobadas; un registro con una dependencia sin aprobar se omite entero (no se trunca su vigencia ni se deduce nada). Aprobar este componente no aprueba ninguna de sus dependencias.",
+        "Registros sin versión aprobable, FUERA del contenido aprobable (no viajan aunque se apruebe el componente): 23 — asentamiento:san-luis [asentamiento:san-luis.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)]; asentamiento:catamarca [asentamiento:catamarca.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)]; asentamiento:esteco [asentamiento:esteco.vigenciaSinPunto.desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)]; asentamiento:oran [asentamiento:oran.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)]; asentamiento:la-plata [asentamiento:la-plata.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; asentamiento:resistencia [asentamiento:resistencia.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; asentamiento:formosa [asentamiento:formosa.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; asentamiento:santa-rosa-de-toay [asentamiento:santa-rosa-de-toay.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; asentamiento:colonia-galesa-chubut [asentamiento:colonia-galesa-chubut.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; organizacion:6S:E-TUC-COL [organizacion:6S:E-TUC-COL.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)]; organizacion:6S:E-BA [organizacion:6S:E-BA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)]; organizacion:6S:E-ER [organizacion:6S:E-ER.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:6S:E-CONF [organizacion:6S:E-CONF.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-patagonia [organizacion:E19:sede-patagonia.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-chaco [organizacion:E19:sede-chaco.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-formosa [organizacion:E19:sede-formosa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-misiones [organizacion:E19:sede-misiones.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-la-pampa [organizacion:E19:sede-la-pampa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-neuquen [organizacion:E19:sede-neuquen.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-rio-negro [organizacion:E19:sede-rio-negro.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-chubut [organizacion:E19:sede-chubut.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-santa-cruz [organizacion:E19:sede-santa-cruz.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]; organizacion:E19:sede-zona-militar [organizacion:E19:sede-zona-militar.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)]."
+      ],
+      "fuenteOriginal": "frontend/content/territorios-historicos.base.json",
+      "registrosPreparados": {
+        "asentamientos": [
+          "barco-i",
+          "barco-iii",
+          "santiago-del-estero",
+          "san-miguel-de-tucuman"
+        ],
+        "organizaciones": [
+          "6S:E-RP1617",
+          "6S:E-VRP",
+          "6S:E-PLAN-MZA",
+          "6S:E-PLAN-TUC",
+          "6S:E-SL",
+          "6S:E-LR",
+          "6S:E-CAT",
+          "6S:E-ER-FED"
+        ],
+        "organizacionesSinUbicar": [],
+        "conexiones": [
+          "red-tucuman-ibatin",
+          "red-tucuman-cordoba",
+          "red-tucuman-salta",
+          "red-tucuman-la-rioja",
+          "red-tucuman-jujuy",
+          "traslado-san-miguel",
+          "barco-i-ii",
+          "barco-ii-iii",
+          "barco-iii-santiago",
+          "dependencia-cuyo-1776"
+        ],
+        "redes": [
+          "red-tucuman"
+        ],
+        "acontecimientosVisuales": [],
+        "expediciones": []
+      },
+      "exclusionesRestantes": {
+        "cantidades": {
+          "asentamientos": 9,
+          "organizaciones": 14,
+          "organizacionesSinUbicar": 0,
+          "conexiones": 0,
+          "redes": 0,
+          "secuencias": 0,
+          "acontecimientosVisuales": 0,
+          "expediciones": 0
+        },
+        "registros": [
+          {
+            "registro": "asentamiento:san-luis",
+            "motivos": [
+              "asentamiento:san-luis.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)",
+              "asentamiento:san-luis.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1516-1600»)",
+              "asentamiento:san-luis.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:san-luis.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:catamarca",
+            "motivos": [
+              "asentamiento:catamarca.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+              "asentamiento:catamarca.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+              "asentamiento:catamarca.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:catamarca.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:esteco",
+            "motivos": [
+              "asentamiento:esteco.vigenciaSinPunto.desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+              "asentamiento:esteco.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:oran",
+            "motivos": [
+              "asentamiento:oran.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)",
+              "asentamiento:oran.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1776-1809»)",
+              "asentamiento:oran.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:oran.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:la-plata",
+            "motivos": [
+              "asentamiento:la-plata.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:la-plata.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:la-plata.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:la-plata.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:resistencia",
+            "motivos": [
+              "asentamiento:resistencia.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:resistencia.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:resistencia.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:resistencia.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:formosa",
+            "motivos": [
+              "asentamiento:formosa.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:formosa.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:formosa.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:formosa.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:santa-rosa-de-toay",
+            "motivos": [
+              "asentamiento:santa-rosa-de-toay.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:santa-rosa-de-toay.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:santa-rosa-de-toay.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "asentamiento:santa-rosa-de-toay.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "asentamiento:colonia-galesa-chubut",
+            "motivos": [
+              "asentamiento:colonia-galesa-chubut.ubicaciones[0].desde.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:colonia-galesa-chubut.ubicaciones[0].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "asentamiento:colonia-galesa-chubut.ubicaciones[0].punto: punto de una procedencia que no es una unidad aprobable (geo/jurisdicciones/1869.json)",
+              "asentamiento:colonia-galesa-chubut.origen: sin acontecimiento del inventario (propuesta_e19)"
+            ]
+          },
+          {
+            "registro": "organizacion:6S:E-TUC-COL",
+            "motivos": [
+              "organizacion:6S:E-TUC-COL.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)",
+              "organizacion:6S:E-TUC-COL.fasesSede[1].fin.segun: fecha o dato citado de una fuente que no es una unidad aprobable («H3: sede desconocida en 1776–1783; no extender Santiago ni S»)",
+              "organizacion:6S:E-TUC-COL.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1601-1775»)"
+            ]
+          },
+          {
+            "registro": "organizacion:6S:E-BA",
+            "motivos": [
+              "organizacion:6S:E-BA.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:6S:E-BA.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-BA.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)"
+            ]
+          },
+          {
+            "registro": "organizacion:6S:E-ER",
+            "motivos": [
+              "organizacion:6S:E-ER.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-ER.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-ER.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)",
+              "organizacion:6S:E-ER.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-ER.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:6S:E-ER.fasesSede[2].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-ER.fasesSede[2].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)"
+            ]
+          },
+          {
+            "registro": "organizacion:6S:E-CONF",
+            "motivos": [
+              "organizacion:6S:E-CONF.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-CONF.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:6S:E-CONF.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1810-1861»)"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-patagonia",
+            "motivos": [
+              "organizacion:E19:sede-patagonia.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-patagonia.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-patagonia.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-patagonia: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-chaco",
+            "motivos": [
+              "organizacion:E19:sede-chaco.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-chaco.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-chaco.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-chaco.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-chaco.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-chaco: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-formosa",
+            "motivos": [
+              "organizacion:E19:sede-formosa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-formosa.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-formosa.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-formosa.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-formosa.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-formosa: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-misiones",
+            "motivos": [
+              "organizacion:E19:sede-misiones.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-misiones.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-misiones.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-misiones: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-la-pampa",
+            "motivos": [
+              "organizacion:E19:sede-la-pampa.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-la-pampa.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-la-pampa.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-la-pampa.fasesSede[1].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-la-pampa.fasesSede[1].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1862-1913»)",
+              "organizacion:E19:sede-la-pampa: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-neuquen",
+            "motivos": [
+              "organizacion:E19:sede-neuquen.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-neuquen.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-neuquen.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-neuquen: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-rio-negro",
+            "motivos": [
+              "organizacion:E19:sede-rio-negro.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-rio-negro.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-rio-negro.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-rio-negro: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-chubut",
+            "motivos": [
+              "organizacion:E19:sede-chubut.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-chubut.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-chubut.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-chubut: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-santa-cruz",
+            "motivos": [
+              "organizacion:E19:sede-santa-cruz.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-santa-cruz.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-santa-cruz.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-santa-cruz: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          },
+          {
+            "registro": "organizacion:E19:sede-zona-militar",
+            "motivos": [
+              "organizacion:E19:sede-zona-militar.sede.punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-zona-militar.fasesSede[0].punto: punto de una procedencia que no es una unidad aprobable (georef:INDEC)",
+              "organizacion:E19:sede-zona-militar.fasesSede[0].segun: fecha o dato citado de una fuente que no es una unidad aprobable («1914-2026»)",
+              "organizacion:E19:sede-zona-militar: ningún acontecimiento del inventario respalda sus datos"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "unidad": "place:lugar-barco-i",
+      "titulo": "El Barco I — Piedemonte tucumano",
+      "sha256": "9d4d7a3f7a33e133f1cfe535ae807dba027bad83d80a445bcf98b79312e36027",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:s03"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1550: 2 hipótesis (region_aproximada, emplazamiento_desconocido) y 3 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Cotejar directamente la obra de Levillier y el trabajo de Doucet (identificadas hasta ahora de forma indirecta) y el extracto capitular de 1590 (archivo, signatura y pasajes), distinguiendo lo que dice el documento del siglo XVI de la interpretación de su descubridor. Igareta (2012) fue consultada en E16-D1 solo en las pp. 239–242.",
+        "Pendiente: Hidrografía oficial del IGN (ríos Pueblo Viejo, Gastona y Marapa): no incorporada; falta confirmar licencia y disponibilidad. La base de 7A (Natural Earth) no dibuja esos ríos."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-piedemonte",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "advertencia": "Una región documentada no es un perímetro ni un punto: el solar de 1550 sigue sin identificar. Ibatín figura solo como referencia histórica y arqueológica independiente, sin pin de El Barco I. Según el estudio de Ana Igareta (2012), al momento de su investigación no se habían identificado restos materiales atribuibles a los primeros asientos; el resultado se limita al alcance de ese estudio."
+        },
+        {
+          "id": "sitio-desconocido",
+          "tipo": "emplazamiento_desconocido",
+          "estado": "propuesta",
+          "precision": "Ninguna: emplazamiento desconocido."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-tucuman",
+          "coordenadas": [
+            -65.2037797033494,
+            -26.8303887617109
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es un emplazamiento colonial: San Miguel de Tucumán es una ciudad actual que solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        },
+        {
+          "id": "ref-monteros",
+          "coordenadas": [
+            -65.4972182882035,
+            -27.1652871396868
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es el emplazamiento del Barco I: es una localidad actual que orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        },
+        {
+          "id": "ref-concepcion",
+          "coordenadas": [
+            -65.5927483028015,
+            -27.3459204394834
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es el emplazamiento del Barco I: es una localidad actual que orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        }
+      ],
+      "fuentes": {
+        "carmignani-2018": {
+          "cita": "Carmignani, Leticia Daniela (2018). «Exploración, invasión y enfrentamientos entre huestes. Lenta y conflictiva conformación de la Gobernación del Tucumán (1535-1563)». Andes, 29/2, Universidad Nacional de Salta / CONICET, pp. 24–27.",
+          "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/91483/CONICET_Digital_Nro.ccd24705-1c3a-4b58-9ef7-73a6a39a4e93_A.pdf?isAllowed=y&sequence=2",
+          "licencia": "Creative Commons Atribución, No Comercial, Compartir Igual 4.0, declarada en el PDF. Solo se cita y se parafrasean hechos; no se reproducen figuras ni mapas.",
+          "nota": "Consultada en E16-D1 (pp. 24–27). Interpretación académica sobre la secuencia Barco II–III; en la p. 27 sitúa la llegada y detención a fines de 1552 y el traslado o refundación en marzo de 1553, fecha que discrepa de otras versiones. La distancia que menciona no da puntos de partida y llegada. No localizó la orden peruana citada por la tradición."
+        },
+        "doucet-1984": {
+          "cita": "Doucet, Gastón Gabriel (1984). «Alguaciles mayores y oficiales reales en el cabildo de la ciudad de El Barco – Santiago del Estero (1550–1590): apuntes para un estudio». En VII Congreso del Instituto Internacional de Historia del Derecho Indiano (Buenos Aires, 1983). Actas y estudios. Buenos Aires: Pontificia Universidad Católica Argentina, pp. 271–298.",
+          "url": "https://dialnet.unirioja.es/servlet/autor?codigo=2459835",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es la ficha de catálogo de la persona autora (no verificada en la integración editorial). El extracto capitular de 1590 conservado en el Archivo Nacional de Bolivia (Sucre) y su hallazgo en 1981 se conocen por la investigación documental del proyecto, no por una lectura del expediente."
+        },
+        "edisalta-barco": {
+          "cita": "«Fundaciones de la Ciudad del Barco». edisalta.ar (consultada el 2026-10-16).",
+          "url": "https://www.edisalta.ar/barco.htm",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Reseña divulgativa sin aparato crítico; afirma ubicaciones que otras fuentes discuten."
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        },
+        "igareta-2012": {
+          "cita": "Igareta, Ana (2012). «Arqueología de Santiago del Estero colonial: Historia de varias ciudades». En Buján, Jorge (comp.), Ciudades y territorio en América del Sur: del siglo XV al XVII. Buenos Aires / La Plata: Nobuko – Universidad Nacional de La Plata, pp. 235–263.",
+          "url": "https://www.researchgate.net/publication/263463484_Arqueologia_de_Santiago_del_Estero_colonial_Historia_de_varias_ciudades",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Texto completo consultado en E16-D1; pasajes de las pp. 239–242: secuencia de traslados, controversia sobre el número y la ubicación de los asientos, ausencia de identificación material atribuible a las primeras poblaciones al momento del estudio y desconocimiento del solar fundacional de Santiago; el resumen describe desplazamientos posteriores asociados a desbordes. No permite afirmar que identificó el solar de cada Barco ni que una crecida concreta destruyó la traza del tercer asiento. Su cronología de Aguirre debe contrastarse con otras lecturas."
+        },
+        "levillier-1926": {
+          "cita": "Levillier, Roberto (1926). Nueva crónica de la conquista del Tucumán. Tomo I (1542–1563). Madrid / Buenos Aires: Sucesores de Rivadeneyra / Editorial Nosotros.",
+          "url": "https://www.sudoc.fr/090963806",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es un registro de catálogo (no verificado en la integración editorial), no el texto de la obra."
+        },
+        "unne-maeder": {
+          "cita": "Maeder, Ernesto J. A. (s. f.). Manual de Historia Argentina Colonial. IIGHI-CONICET / Universidad Nacional del Nordeste (UNNE).",
+          "url": "https://repositorio.unne.edu.ar/server/api/core/bitstreams/3c6f5426-7f15-4d17-966f-858a7105c71c/content",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Manual universitario; el cotejo previo del proyecto registra portada, aviso de derechos, índice y pp. 72–73 (no una lectura integral)."
+        },
+        "wikipedia-el-barco": {
+          "cita": "«Ciudad de El Barco». Wikipedia, la enciclopedia libre (consultada el 2026-10-16).",
+          "url": "https://es.wikipedia.org/wiki/Ciudad_de_El_Barco",
+          "licencia": "CC BY-SA 4.0 (texto de Wikipedia): se cita y se parafrasea, no se reproduce",
+          "nota": "Fuente secundaria y colaborativa. Sus coordenadas anónimas fueron descartadas y no se usan."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-barco-iii",
+      "titulo": "El Barco III — Entorno del río Dulce",
+      "sha256": "c76b9e29d1697536b94b1d16c9898906b9a5e94ec9d2a496db4a81c8ae65c614",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:qc-barco-iii"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1552: 2 hipótesis (region_aproximada, emplazamiento_desconocido) y 3 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Consultar directamente las obras de Gargaro, Palacio y Christensen (1918, Revista de la Universidad Nacional de Córdoba, año V, n.º 1, pp. 12–50): sus posiciones se conocen por la atribución de Castiglione (2012, consultado en E16-D1) y por estudios secundarios. Recuperar el resumen de Benigno T. Martínez (1919) sobre Christensen y cotejar su página impresa.",
+        "Pendiente: Contrastar la margen y los cauces antiguos del Dulce con cartografía y estudios fluviales (la base de 7A solo trae el cauce actual)."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-dulce",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "advertencia": "El río Dulce cambió de cauce: su posición actual no dice nada sobre su recorrido en 1552. Localización aproximada, sin punto ni radio medido. Según Ana Igareta (2012), las crecidas y los desplazamientos del cauce plantean problemas para identificar los primeros asientos y, al momento de su estudio, no se había identificado ninguna traza material; no se afirma que una crecida concreta destruyera la traza del asiento de 1552–1553. El debate entre la margen derecha (oeste) y la izquierda (este) sigue abierto."
+        },
+        {
+          "id": "sitio-desconocido",
+          "tipo": "emplazamiento_desconocido",
+          "estado": "propuesta",
+          "precision": "Ninguna: emplazamiento desconocido."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-santiago",
+          "coordenadas": [
+            -64.259668066644,
+            -27.787684474002
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es el emplazamiento del Barco III: es la ciudad actual y solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        },
+        {
+          "id": "ref-la-banda",
+          "coordenadas": [
+            -64.2433604451795,
+            -27.7306502519905
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es el emplazamiento del Barco III: es una ciudad actual que orienta sobre la orilla opuesta.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        },
+        {
+          "id": "ref-termas-rio-hondo",
+          "coordenadas": [
+            -64.8607132920034,
+            -27.4986349900512
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es un emplazamiento colonial: Termas de Río Hondo es una ciudad actual que solo orienta sobre la región.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        }
+      ],
+      "fuentes": {
+        "carmignani-2018": {
+          "cita": "Carmignani, Leticia Daniela (2018). «Exploración, invasión y enfrentamientos entre huestes. Lenta y conflictiva conformación de la Gobernación del Tucumán (1535-1563)». Andes, 29/2, Universidad Nacional de Salta / CONICET, pp. 24–27.",
+          "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/91483/CONICET_Digital_Nro.ccd24705-1c3a-4b58-9ef7-73a6a39a4e93_A.pdf?isAllowed=y&sequence=2",
+          "licencia": "Creative Commons Atribución, No Comercial, Compartir Igual 4.0, declarada en el PDF. Solo se cita y se parafrasean hechos; no se reproducen figuras ni mapas.",
+          "nota": "Consultada en E16-D1 (pp. 24–27). Interpretación académica sobre la secuencia Barco II–III; en la p. 27 sitúa la llegada y detención a fines de 1552 y el traslado o refundación en marzo de 1553, fecha que discrepa de otras versiones. La distancia que menciona no da puntos de partida y llegada. No localizó la orden peruana citada por la tradición."
+        },
+        "castiglione-2012": {
+          "cita": "Castiglione, Antonio Virgilio (2012). «Ubicación de la ciudad del Barco III», capítulo VII de Historia de Santiago del Estero, Muy Noble Ciudad (Siglos XVI, XVII y XVIII). Buenos Aires: Imp. Latingráfica, pp. 157–174.",
+          "url": "https://www.academia.edu/129031265/Ubicaci%C3%B3n_de_la_ciudad_del_Barco_III_Hidrograf%C3%ADa_de_Santiago_del_Estero_Ubicaci%C3%B3n_de_la_ciudad_del_Barco_III_del_lado_derecho_o_izquierdo_del_r%C3%ADo_del_Estero_1",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Capítulo consultado en E16-D1 (texto web sin paginación por párrafo). Sostiene la hipótesis de la margen izquierda u oriental del cauce que propone para 1552, apoyada en mapas de los siglos XVII y XVIII, opiniones históricas y consultas a especialistas, y atribuye a Christensen, Gargaro y Palacio la margen derecha. El propio texto reconoce que varios testimonios antiguos dicen «a la margen» sin especificar cuál. No demuestra por sí solo el cauce de 1552. El catálogo anterior citaba una edición de 2011 (y un volumen de 2010) que no quedó verificada."
+        },
+        "doucet-1984": {
+          "cita": "Doucet, Gastón Gabriel (1984). «Alguaciles mayores y oficiales reales en el cabildo de la ciudad de El Barco – Santiago del Estero (1550–1590): apuntes para un estudio». En VII Congreso del Instituto Internacional de Historia del Derecho Indiano (Buenos Aires, 1983). Actas y estudios. Buenos Aires: Pontificia Universidad Católica Argentina, pp. 271–298.",
+          "url": "https://dialnet.unirioja.es/servlet/autor?codigo=2459835",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es la ficha de catálogo de la persona autora (no verificada en la integración editorial). El extracto capitular de 1590 conservado en el Archivo Nacional de Bolivia (Sucre) y su hallazgo en 1981 se conocen por la investigación documental del proyecto, no por una lectura del expediente."
+        },
+        "edisalta-barco": {
+          "cita": "«Fundaciones de la Ciudad del Barco». edisalta.ar (consultada el 2026-10-16).",
+          "url": "https://www.edisalta.ar/barco.htm",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Reseña divulgativa sin aparato crítico; afirma ubicaciones que otras fuentes discuten."
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        },
+        "igareta-2012": {
+          "cita": "Igareta, Ana (2012). «Arqueología de Santiago del Estero colonial: Historia de varias ciudades». En Buján, Jorge (comp.), Ciudades y territorio en América del Sur: del siglo XV al XVII. Buenos Aires / La Plata: Nobuko – Universidad Nacional de La Plata, pp. 235–263.",
+          "url": "https://www.researchgate.net/publication/263463484_Arqueologia_de_Santiago_del_Estero_colonial_Historia_de_varias_ciudades",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Texto completo consultado en E16-D1; pasajes de las pp. 239–242: secuencia de traslados, controversia sobre el número y la ubicación de los asientos, ausencia de identificación material atribuible a las primeras poblaciones al momento del estudio y desconocimiento del solar fundacional de Santiago; el resumen describe desplazamientos posteriores asociados a desbordes. No permite afirmar que identificó el solar de cada Barco ni que una crecida concreta destruyó la traza del tercer asiento. Su cronología de Aguirre debe contrastarse con otras lecturas."
+        },
+        "medina-yocca-unse": {
+          "cita": "Medina, Adriana; Yocca, Alejandro (2020). «Proceso fundacional de Santiago del Estero, la \"muy noble y leal ciudad\"». Facultad de Humanidades, Ciencias Sociales y de la Salud, Universidad Nacional de Santiago del Estero.",
+          "url": "https://fhu.unse.edu.ar/index.php/noticiashumanidades/2638-proceso-fundacional-de-santiago-del-estero-la-muy-noble-y-leal-ciudad",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Estudio institucional con copia local de consulta. Lo que la copia sustenta: la secuencia general 1550–1553, la mudanza de 1553 un cuarto de legua hacia el noroeste, el debate fundacional entre «aguirristas» y «nuñezpradistas», la posición de Palacio (margen derecha del río del Estero, sin vestigios materiales), el dictamen de la Academia Nacional de la Historia (1952), el decreto provincial «A» N.º 2.532 del 10-XI-1952 y el extracto capitular de 1590 sobre la mudanza del 25-VII-1553. No menciona a Levillier, Fortuny, Doucet, Igareta, Castiglione ni Christensen; no acredita el 29 de junio de 1550 ni el hallazgo atribuido a Doucet, y su cita de Palacio no identifica por sí sola de forma inequívoca el tercer asiento."
+        },
+        "wikipedia-el-barco": {
+          "cita": "«Ciudad de El Barco». Wikipedia, la enciclopedia libre (consultada el 2026-10-16).",
+          "url": "https://es.wikipedia.org/wiki/Ciudad_de_El_Barco",
+          "licencia": "CC BY-SA 4.0 (texto de Wikipedia): se cita y se parafrasea, no se reproduce",
+          "nota": "Fuente secundaria y colaborativa. Sus coordenadas anónimas fueron descartadas y no se usan."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-santiago-1553",
+      "titulo": "Santiago del Estero — Continuidad histórica y desplazamientos del emplazamiento",
+      "sha256": "94d1de96588380ee231c2765fbb8cecc4c38c88fb157de140cacc6b710614ef3",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:qc-santiago"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1553: 2 hipótesis (region_aproximada, emplazamiento_desconocido) y 2 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Consultar la edición de Doucet y el extracto capitular de 1590 (archivo, signatura y pasajes pertinentes), distinguiendo lo que dice el documento del siglo XVI de la interpretación de su descubridor, y confirmar qué se sabe arqueológicamente del casco histórico. Revisar la clasificación de Di Lullo entre las corrientes.",
+        "Pendiente: Evaluar una fuente oficial del IGN para la hidrografía del Dulce y para el casco histórico, si su licencia lo permite."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-santiago",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Regional (decenas de kilómetros). Sin sitio puntual y sin límites.",
+          "advertencia": "La continuidad histórica con El Barco no se afirma como emplazamiento común. Localización aproximada, sin punto ni radio medido: se preservan la dualidad entre la fecha conmemorativa oficializada en 1952 (25 de julio de 1553) y las reconstrucciones que proponen una continuidad capitular desde 1550 (atribuida a un extracto de 1590 no consultado directamente), y la reserva arqueológica sobre el desplazamiento posterior de la traza urbana por las crecidas del río Dulce."
+        },
+        {
+          "id": "solar-fundacional-desconocido",
+          "tipo": "emplazamiento_desconocido",
+          "estado": "propuesta",
+          "precision": "Ninguna: emplazamiento desconocido."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-plaza-libertad",
+          "coordenadas": [
+            -64.2596519,
+            -27.7876607
+          ],
+          "precision": "Plaza de hoy (≈ decenas de metros).",
+          "advertencia": "No es el solar fundacional de 1553: es el centro urbano consolidado de hoy.",
+          "licencia": "ODbL 1.0 (OpenStreetMap); contraste CC BY 4.0 (Georef)"
+        },
+        {
+          "id": "ref-la-banda",
+          "coordenadas": [
+            -64.2433604451795,
+            -27.7306502519905
+          ],
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "advertencia": "No es un emplazamiento colonial: es una ciudad actual que orienta sobre la orilla opuesta.",
+          "licencia": "CC BY 4.0 (Servicio Georef)"
+        }
+      ],
+      "fuentes": {
+        "carmignani-2018": {
+          "cita": "Carmignani, Leticia Daniela (2018). «Exploración, invasión y enfrentamientos entre huestes. Lenta y conflictiva conformación de la Gobernación del Tucumán (1535-1563)». Andes, 29/2, Universidad Nacional de Salta / CONICET, pp. 24–27.",
+          "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/91483/CONICET_Digital_Nro.ccd24705-1c3a-4b58-9ef7-73a6a39a4e93_A.pdf?isAllowed=y&sequence=2",
+          "licencia": "Creative Commons Atribución, No Comercial, Compartir Igual 4.0, declarada en el PDF. Solo se cita y se parafrasean hechos; no se reproducen figuras ni mapas.",
+          "nota": "Consultada en E16-D1 (pp. 24–27). Interpretación académica sobre la secuencia Barco II–III; en la p. 27 sitúa la llegada y detención a fines de 1552 y el traslado o refundación en marzo de 1553, fecha que discrepa de otras versiones. La distancia que menciona no da puntos de partida y llegada. No localizó la orden peruana citada por la tradición."
+        },
+        "ccb-madre-de-ciudades": {
+          "cita": "Centro Cultural del Bicentenario de Santiago del Estero (s. f.). «Sala Madre de Ciudades».",
+          "url": "https://ccbsantiago.gob.ar/sala-madre-de-ciudades-2/",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Presentación museográfica institucional; recoge la fecha conmemorativa del 25 de julio de 1553."
+        },
+        "doucet-1984": {
+          "cita": "Doucet, Gastón Gabriel (1984). «Alguaciles mayores y oficiales reales en el cabildo de la ciudad de El Barco – Santiago del Estero (1550–1590): apuntes para un estudio». En VII Congreso del Instituto Internacional de Historia del Derecho Indiano (Buenos Aires, 1983). Actas y estudios. Buenos Aires: Pontificia Universidad Católica Argentina, pp. 271–298.",
+          "url": "https://dialnet.unirioja.es/servlet/autor?codigo=2459835",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es la ficha de catálogo de la persona autora (no verificada en la integración editorial). El extracto capitular de 1590 conservado en el Archivo Nacional de Bolivia (Sucre) y su hallazgo en 1981 se conocen por la investigación documental del proyecto, no por una lectura del expediente."
+        },
+        "gargaro-1950": {
+          "cita": "Gargaro, Alfredo (1950). El Barco y Santiago del Estero: estudio histórico y geográfico. Santiago del Estero: Imprenta Amoroso.",
+          "url": "https://fhu.unse.edu.ar/index.php/noticiashumanidades/2638-proceso-fundacional-de-santiago-del-estero-la-muy-noble-y-leal-ciudad",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es el estudio de la UNSE, que menciona su posición como «aguirrista» y su papel en la fecha de 1553; la ubicación del tercer asiento en la margen derecha se atribuye por estudios secundarios."
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        },
+        "igareta-2012": {
+          "cita": "Igareta, Ana (2012). «Arqueología de Santiago del Estero colonial: Historia de varias ciudades». En Buján, Jorge (comp.), Ciudades y territorio en América del Sur: del siglo XV al XVII. Buenos Aires / La Plata: Nobuko – Universidad Nacional de La Plata, pp. 235–263.",
+          "url": "https://www.researchgate.net/publication/263463484_Arqueologia_de_Santiago_del_Estero_colonial_Historia_de_varias_ciudades",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Texto completo consultado en E16-D1; pasajes de las pp. 239–242: secuencia de traslados, controversia sobre el número y la ubicación de los asientos, ausencia de identificación material atribuible a las primeras poblaciones al momento del estudio y desconocimiento del solar fundacional de Santiago; el resumen describe desplazamientos posteriores asociados a desbordes. No permite afirmar que identificó el solar de cada Barco ni que una crecida concreta destruyó la traza del tercer asiento. Su cronología de Aguirre debe contrastarse con otras lecturas."
+        },
+        "medina-yocca-unse": {
+          "cita": "Medina, Adriana; Yocca, Alejandro (2020). «Proceso fundacional de Santiago del Estero, la \"muy noble y leal ciudad\"». Facultad de Humanidades, Ciencias Sociales y de la Salud, Universidad Nacional de Santiago del Estero.",
+          "url": "https://fhu.unse.edu.ar/index.php/noticiashumanidades/2638-proceso-fundacional-de-santiago-del-estero-la-muy-noble-y-leal-ciudad",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Estudio institucional con copia local de consulta. Lo que la copia sustenta: la secuencia general 1550–1553, la mudanza de 1553 un cuarto de legua hacia el noroeste, el debate fundacional entre «aguirristas» y «nuñezpradistas», la posición de Palacio (margen derecha del río del Estero, sin vestigios materiales), el dictamen de la Academia Nacional de la Historia (1952), el decreto provincial «A» N.º 2.532 del 10-XI-1952 y el extracto capitular de 1590 sobre la mudanza del 25-VII-1553. No menciona a Levillier, Fortuny, Doucet, Igareta, Castiglione ni Christensen; no acredita el 29 de junio de 1550 ni el hallazgo atribuido a Doucet, y su cita de Palacio no identifica por sí sola de forma inequívoca el tercer asiento."
+        },
+        "osm-plaza-libertad": {
+          "cita": "© colaboradores de OpenStreetMap: Plaza Libertad, Santiago del Estero (way 87650908), consultada el 2026-10-16.",
+          "url": "https://www.openstreetmap.org/way/87650908",
+          "licencia": "ODbL 1.0",
+          "nota": "Fuente colaborativa; su coordenada coincide a 3 m con el centroide oficial de la localidad en Georef."
+        },
+        "palacio-1950": {
+          "cita": "Palacio, Eudoxio de Jesús (1950). Cuarto Centenario de Santiago del Estero, 1550–1950 (Orígenes de Santiago del Estero: la ciudad de Núñez de Prado); y A las orillas del Río Dulce (1953).",
+          "url": "https://fhu.unse.edu.ar/index.php/noticiashumanidades/2638-proceso-fundacional-de-santiago-del-estero-la-muy-noble-y-leal-ciudad",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Identificada indirectamente mediante registros de catálogo y estudios secundarios; no consta lectura directa de la obra ni de sus pasajes, por lo que no se citan páginas como verificadas. El enlace es el estudio de la UNSE, que cita a Palacio: la primitiva ciudad del Barco «estuvo ubicada en la margen derecha del Río del Estero» y no hay vestigios materiales de ella."
+        },
+        "unne-maeder": {
+          "cita": "Maeder, Ernesto J. A. (s. f.). Manual de Historia Argentina Colonial. IIGHI-CONICET / Universidad Nacional del Nordeste (UNNE).",
+          "url": "https://repositorio.unne.edu.ar/server/api/core/bitstreams/3c6f5426-7f15-4d17-966f-858a7105c71c/content",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Manual universitario; el cotejo previo del proyecto registra portada, aviso de derechos, índice y pp. 72–73 (no una lectura integral)."
+        },
+        "vezzosi-gomez-2018": {
+          "cita": "Vezzosi, José; Gómez, César Daniel (2018). Estudio sobre el IV Centenario de la fundación de Santiago del Estero [título completo por verificar]. Trabajo y Sociedad, n.º 30, pp. 74–75.",
+          "url": "https://www.unse.edu.ar/trabajoysociedad/30%20VEZZOSI%20y%20GOMEZ%20El%20IV%20Centenario%20de%20la%20fundacion.pdf",
+          "licencia": "sin_licencia_declarada: se cita, no se reproduce",
+          "nota": "Consultada en E16-D1 (pp. 74–75): documenta el debate entre posiciones aguirristas y pradistas y presenta las tesis de Gargaro y Palacio como interpretaciones enfrentadas; presenta a Di Lullo adhiriendo, en el prólogo de Palacio, a la identidad histórica y jurídica entre Barco y Santiago. Trata el debate sobre fundación e identidad, que no es idéntico al debate sobre la margen del río."
+        },
+        "wikipedia-el-barco": {
+          "cita": "«Ciudad de El Barco». Wikipedia, la enciclopedia libre (consultada el 2026-10-16).",
+          "url": "https://es.wikipedia.org/wiki/Ciudad_de_El_Barco",
+          "licencia": "CC BY-SA 4.0 (texto de Wikipedia): se cita y se parafrasea, no se reproduce",
+          "nota": "Fuente secundaria y colaborativa. Sus coordenadas anónimas fueron descartadas y no se usan."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-ibatin",
+      "titulo": "Ibatín — asiento anterior de San Miguel de Tucumán",
+      "sha256": "701a99eb5fab5d1671ba256cb83a187bfc26ff9303690182f5315460543796fe",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:qc-ibatin",
+        "scene:qc-ibatin-traslado"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1565–1685; asiento anterior al traslado: 1 hipótesis (region_aproximada) y 1 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-de-referencia",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "advertencia": "La referencia actual no acredita el solar histórico ni una extensión territorial."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-ibatin",
+          "coordenadas": [
+            -65.586944444444,
+            -27.220555555556
+          ],
+          "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
+          "advertencia": "No es el emplazamiento del Barco I: lo identificado arqueológicamente en Ibatín es San Miguel de Tucumán desde 1565.",
+          "licencia": "CC0 1.0 (Wikidata); contraste ODbL 1.0 (OpenStreetMap)"
+        }
+      ],
+      "fuentes": {
+        "evento-6R:R5": {
+          "cita": "Parque Provincial y Museo Arqueológico a Cielo Abierto Ibatín",
+          "url": "https://www.tucumanturismo.gob.ar/articulos/articulo/990/parque-provincial-y-museo-arqueologico-a-cielo-abierto-ibatin",
+          "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+          "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: Ibatín como sitio de San Miguel 1565; traslado a La Toma 1685. "
+        },
+        "evento-6R:R6": {
+          "cita": "Estudio arqueológico de San Miguel de Tucumán en Ibatín",
+          "url": "https://ri.conicet.gov.ar/bitstream/handle/11336/224254/CONICET_Digital_Nro.edfb61b8-f035-4adf-9804-97aa88777e73_B.pdf?isAllowed=y&sequence=2",
+          "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+          "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: Yacimiento arqueológico extenso; visibilidad condicionada por cobertura vegetal. "
+        },
+        "osm-ibatin-museo": {
+          "cita": "© colaboradores de OpenStreetMap: Museo Arqueológico a Cielo Abierto Ibatín (nodo 13078335754), consultado el 2026-10-16.",
+          "url": "https://www.openstreetmap.org/node/13078335754",
+          "licencia": "ODbL 1.0"
+        },
+        "wikidata-ibatin": {
+          "cita": "Wikidata Q23843980: Parque provincial Ibatín, yacimiento arqueológico (propiedad P625), consultada el 2026-10-16.",
+          "url": "https://www.wikidata.org/wiki/Q23843980",
+          "licencia": "CC0 1.0",
+          "nota": "Coordenada del yacimiento actual, contrastada con el Museo Arqueológico a Cielo Abierto Ibatín de OpenStreetMap (nodo 13078335754) a 362 m."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-sede-san-luis",
+      "titulo": "San Luis — referencia de sede administrativa",
+      "sha256": "59f7c64f00629468e5c18cc7462df78229dda632c278a3c52c0faf950d56cc7b",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:s10"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1820; referencia de sede en el alcance del acontecimiento citado: 1 hipótesis (region_aproximada) y 1 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-de-referencia",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "advertencia": "La referencia actual no acredita el solar histórico ni una extensión territorial."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-san-luis",
+          "coordenadas": [
+            -66.336854573535,
+            -33.3020864829706
+          ],
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "advertencia": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
+        }
+      ],
+      "fuentes": {
+        "evento-6S:S29": {
+          "cita": "Acta de autonomía de San Luis",
+          "url": "https://es.wikisource.org/wiki/Acta_de_autonom%C3%ADa_de_San_Luis_%2826_de_febrero_de_1820%29",
+          "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+          "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: extracto_indexado. "
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-sede-catamarca",
+      "titulo": "Catamarca — referencia de sede administrativa",
+      "sha256": "448925e6030e4c5e82124c83e8e45fc32036c6a6cf27f82dd7782835141e020c",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:s10"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1821; referencia de sede en el alcance del acontecimiento citado: 1 hipótesis (region_aproximada) y 1 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-de-referencia",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "advertencia": "La referencia actual no acredita el solar histórico ni una extensión territorial."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-catamarca",
+          "coordenadas": [
+            -65.7789173519908,
+            -28.4690132409229
+          ],
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "advertencia": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
+        }
+      ],
+      "fuentes": {
+        "evento-6S:S39": {
+          "cita": "Senado Catamarca: sesión 26-08-2021",
+          "url": "https://sitiosenado.catamarca.gob.ar/media/legislativo/sesion/2021-08-26_ORDINARIA_15.pdf",
+          "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+          "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: extracto_indexado. "
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        }
+      }
+    },
+    {
+      "unidad": "place:lugar-sede-parana",
+      "titulo": "Paraná — referencia de sede administrativa",
+      "sha256": "9694ca6ad72056fabddbad1bb2e8bed57d4cb7f36fee92ad3a5587b53cdb61da",
+      "sha256AprobadoAnterior": null,
+      "aprobadoPor": "",
+      "fecha": "",
+      "alcance": {
+        "geografico": false,
+        "historico": false,
+        "derechos": false,
+        "publicacion": false
+      },
+      "reconoce": [],
+      "reconocimientosExigidos": [
+        "pendiente:revision"
+      ],
+      "dependencias": [
+        "scene:s11"
+      ],
+      "problemasTecnicos": [],
+      "advertencias": [
+        "Localización de 1854; referencia de sede en el alcance del acontecimiento citado: 1 hipótesis (region_aproximada) y 1 referencias de hoy; ningún emplazamiento colonial verificado.",
+        "Pendiente: Aprobación específica del autor de esta referencia acotada; no es un emplazamiento histórico exacto."
+      ],
+      "fuenteOriginal": "frontend/content/localizaciones.base.json",
+      "hipotesis": [
+        {
+          "id": "region-de-referencia",
+          "tipo": "region_aproximada",
+          "estado": "documentada",
+          "precision": "Referencia regional; no ubicación exacta de un acto histórico ni límite territorial.",
+          "advertencia": "La referencia actual no acredita el solar histórico ni una extensión territorial."
+        }
+      ],
+      "referencias": [
+        {
+          "id": "ref-parana",
+          "coordenadas": [
+            -60.5274260494443,
+            -31.7401601621031
+          ],
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "advertencia": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
+        }
+      ],
+      "fuentes": {
+        "evento-6S:S42": {
+          "cita": "Ley 201: cese federalización Entre Ríos",
+          "url": "https://www.argentina.gob.ar/normativa/nacional/ley-201-280873",
+          "licencia": "sin_licencia_declarada: solo referencia bibliográfica y paráfrasis propia; no se reproducen textos, imágenes ni mapas",
+          "nota": "Fuente ya registrada en el atlas. Alcance de lectura conservado: ficha_leida_no_texto_completo. Numeración histórica; cese provincial no resuelve por sí solo distrito Paraná."
+        },
+        "georef-localidades": {
+          "cita": "Servicio Georef, Datos Argentina: API de localidades (centroides de las localidades del INDEC), consultada el 2026-10-16.",
+          "url": "https://apis.datos.gob.ar/georef/api/localidades",
+          "licencia": "CC BY 4.0",
+          "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        },
+        "melo-provincias-1968": {
+          "cita": "Melo, Carlos R. (1968). Las provincias argentinas bajo la presidencia del general Justo José de Urquiza (1854–1860). Trabajos y Comunicaciones, n.º 18, pp. 175–210. Universidad Nacional de La Plata. Consulta de pp. 175–176.",
+          "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/11618/Documento_completo__.pdf?sequence=1",
+          "licencia": "CC BY-NC-ND 2.5 Argentina según registro SEDICI; solo referencia bibliográfica y síntesis propia, sin redistribuir el artículo ni sus imágenes",
+          "nota": "Páginas impresas 175–176 consultadas: ley provincial del 22 de marzo de 1854, decreto del 24 de marzo de 1854, ley del 29 de septiembre de 1858 y continuidad de Paraná como capital provisoria después de 1858. Fuente académica que reproduce pasajes normativos; no se consultó aquí el original archivístico."
+        }
+      }
+    }
+  ]
+}
