@@ -562,6 +562,10 @@
 .sx-attr__label { font: 500 0.52rem/1 var(--font-ui); letter-spacing: 0.02em; }
 .sx-attr__more:hover { border-color: var(--gold-hi); color: #fff; }
 .sx-attr__more:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+/* Ajuste visual: en escritorio el distintivo de Netlify tapa la esquina inferior derecha. El botón se desplaza 200 px a la izquierda (solo horizontal) y se reserva ese espacio en la línea de atribución y en el epílogo. */
+.sx[data-wide="true"] .sx-attr__more { right: calc(6px - var(--attr-right) + 200px); }
+.sx[data-wide="true"] .sx-attr { padding-right: 256px; }
+.sx[data-wide="true"] .sx-seg[data-chapter="cierre"] { margin-right: 252px; }
 
 /* ── Cajón de contexto (pergamino) ── */
 .sx-drawer {
