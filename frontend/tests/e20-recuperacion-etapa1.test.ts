@@ -66,6 +66,26 @@ describe('E20 recuperación etapa 1: versiones acotadas y dependencias', () => {
     expect(doc.asentamientos.find((a: any) => a.id === 'san-miguel-de-tucuman').ubicaciones[0].punto.procedencia.id).toBe('lugar-ibatin/ref-ibatin');
   });
 
+  it('acota la ausencia de emplazamientos y documenta la sede Paraná sin confundirla con límites', () => {
+    const barcoI = raw.places.find((p: any) => p.id === 'lugar-barco-i');
+    const barcoIII = raw.places.find((p: any) => p.id === 'lugar-barco-iii');
+    expect(barcoI.hypotheses.find((h: any) => h.id === 'sitio-desconocido').unknownReason).toBe('Las fuentes consultadas no permiten identificar el solar de El Barco I; las coordenadas anónimas o estimativas examinadas fueron descartadas.');
+    for (const id of ['region-dulce', 'sitio-desconocido']) {
+      const h = barcoIII.hypotheses.find((x: any) => x.id === id);
+      expect(h.reasoning + (h.unknownReason ?? '')).toContain('Los estudios consultados no identifican restos atribuibles a El Barco III');
+    }
+    const { terr, places } = escenario();
+    const fase = terr.organizaciones.find((o: any) => o.entidad === '6S:E-ER-FED').fasesSede[0];
+    expect(fase.inicio.fecha).toBe('1854-03-24');
+    expect(fase.fin.fecha).toBe('1858-09-29');
+    expect(fase.nota).toMatch(/capital provisoria.*después.*1858/);
+    expect(fase.respaldoHistorico.fuentesComplementarias).toEqual(['melo-provincias-1968', 'evento-6S:S42']);
+    expect(places.sources['melo-provincias-1968'].nota).toMatch(/175–176/);
+    const inputs = readInputs();
+    delete inputs.catalogo.sources['melo-provincias-1968'];
+    expect(build(inputs).errors.join(' ')).toMatch(/fuente complementaria no citada/);
+  });
+
   it('prepara las ocho organizaciones y Cuyo; solo quedan los otros 23 registros sin versión aprobable', () => {
     const { doc, errors } = build(readInputs());
     expect(errors).toEqual([]);

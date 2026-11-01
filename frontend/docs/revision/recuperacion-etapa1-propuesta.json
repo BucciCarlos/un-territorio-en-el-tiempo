@@ -95,13 +95,14 @@
     "Río de la Plata 1617: inicio 1617 y fin 1782 con precisión anual, conforme a los campos de la entidad 6S:E-RP1617; no se imputa fecha diaria de instalación.",
     "Mendoza y Tucumán 1782: sedes proyectadas, no instalaciones territoriales consumadas.",
     "San Luis, Catamarca y Paraná: localidades actuales como referencias de sedes; no solares coloniales ni fronteras.",
-    "Cuyo se incluye solo si ambos extremos y las dependencias respectivas quedan aprobados."
+    "Cuyo se incluye solo si ambos extremos y las dependencias respectivas quedan aprobados.",
+    "Melo (1968), pp. 175–176, respalda la designación de Paraná en 1854, el fin de la federalización provincial en 1858 y la continuidad de la capital provisoria; la ficha de la Ley 201 es respaldo normativo complementario."
   ],
   "decisiones": [
     {
       "unidad": "component:territorios-historicos",
       "titulo": "Capas territoriales históricas del mapa (asentamientos con vigencia, organizaciones de época en su sede y vínculos esquemáticos; proyección pública filtrada por las aprobaciones de sus dependencias)",
-      "sha256": "379d50bf3708c14dca7ac485720e6481d483dbe2daa59b38785977126dc8f438",
+      "sha256": "e40e5e106c27f063bc3cdeb24c22267b178f57dcd314322d1a1954d8f33ee5e9",
       "sha256AprobadoAnterior": "56316fcd75c798b3ccc975c8a46a770a69c146cfab6f212808c0094b9d64dfc9",
       "aprobadoPor": "",
       "fecha": "",
@@ -392,7 +393,7 @@
     {
       "unidad": "place:lugar-barco-i",
       "titulo": "El Barco I — Piedemonte tucumano",
-      "sha256": "938db1258fd3d4d0a7500153e7bb583fa0110e97e4d193ca738ae207f4fa8af4",
+      "sha256": "9d4d7a3f7a33e133f1cfe535ae807dba027bad83d80a445bcf98b79312e36027",
       "sha256AprobadoAnterior": null,
       "aprobadoPor": "",
       "fecha": "",
@@ -517,7 +518,7 @@
     {
       "unidad": "place:lugar-barco-iii",
       "titulo": "El Barco III — Entorno del río Dulce",
-      "sha256": "eaf34826085fd85c5316ac53510ef6c630b9e0fdbfcfeea18846266402a59716",
+      "sha256": "c76b9e29d1697536b94b1d16c9898906b9a5e94ec9d2a496db4a81c8ae65c614",
       "sha256AprobadoAnterior": null,
       "aprobadoPor": "",
       "fecha": "",
@@ -979,7 +980,7 @@
     {
       "unidad": "place:lugar-sede-parana",
       "titulo": "Paraná — referencia de sede administrativa",
-      "sha256": "c12a289266acb494f7a8c1179ed097e3dbb83a388ba61a28860466721648b78e",
+      "sha256": "9694ca6ad72056fabddbad1bb2e8bed57d4cb7f36fee92ad3a5587b53cdb61da",
       "sha256AprobadoAnterior": null,
       "aprobadoPor": "",
       "fecha": "",
@@ -1035,6 +1036,12 @@
           "url": "https://apis.datos.gob.ar/georef/api/localidades",
           "licencia": "CC BY 4.0",
           "nota": "Centroide de la localidad de hoy: no es el emplazamiento colonial ni el casco histórico."
+        },
+        "melo-provincias-1968": {
+          "cita": "Melo, Carlos R. (1968). Las provincias argentinas bajo la presidencia del general Justo José de Urquiza (1854–1860). Trabajos y Comunicaciones, n.º 18, pp. 175–210. Universidad Nacional de La Plata. Consulta de pp. 175–176.",
+          "url": "https://sedici.unlp.edu.ar/bitstream/handle/10915/11618/Documento_completo__.pdf?sequence=1",
+          "licencia": "CC BY-NC-ND 2.5 Argentina según registro SEDICI; solo referencia bibliográfica y síntesis propia, sin redistribuir el artículo ni sus imágenes",
+          "nota": "Páginas impresas 175–176 consultadas: ley provincial del 22 de marzo de 1854, decreto del 24 de marzo de 1854, ley del 29 de septiembre de 1858 y continuidad de Paraná como capital provisoria después de 1858. Fuente académica que reproduce pasajes normativos; no se consultó aquí el original archivístico."
         }
       }
     }

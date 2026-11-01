@@ -335,7 +335,14 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
       else if (f.fin?.tipo === 'fuera_del_alcance_verificado' && f.fin.segun === 'alcance del catálogo de estados'
         && f.fin.limite === estados.alcance?.hasta && !entidad?.end) fin = { segun: f.fin.segun, limite: f.fin.limite };
       else fail(`${ctx}: fin sin respaldo documental o alcance explícito`);
-      respaldoHistorico = { segun: f.segun, sede: entidad?.seat, inicio, fin, fuentes: entidad?.sourceIds, limitaciones: entidad?.limitations };
+      const fuentesComplementarias = f.fuentesComplementarias ?? [];
+      if (fuentesComplementarias.length) {
+        const lugar = catalogo.places?.find(x => x.id === f.punto?.lugar);
+        const citadas = new Set((lugar?.hypotheses ?? []).flatMap(h => (h.sources ?? []).map(s => s.ref)));
+        for (const ref of fuentesComplementarias) if (!catalogo.sources?.[ref]?.url || !citadas.has(ref)) fail(`${ctx}: fuente complementaria no citada en el lugar de la sede: ${ref}`);
+      }
+      respaldoHistorico = { segun: f.segun, sede: entidad?.seat, inicio, fin, fuentes: entidad?.sourceIds, limitaciones: entidad?.limitations,
+        ...(fuentesComplementarias.length ? { fuentesComplementarias } : {}) };
     } else if (f.segun?.evento) {
       const entidad = events[f.segun.evento]?.history?.entities?.find((e) => e.id === f.segun.entidad);
       const nombre = nombreSede(camara.points[f.punto.id]?.name);
