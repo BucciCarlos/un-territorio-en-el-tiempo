@@ -10,6 +10,7 @@ import type { AttributionDoc } from '../domain/jurisdictions';
 import { AttributionPanel } from './AttributionPanel';
 import { EstadoTerritorial } from './EstadoTerritorial';
 import type { VistaEstado } from '../temporal/estadoAtlas';
+import { UsoIaPanel, type DrawerTab } from './Drawer';
 
 export const CensusHud = forwardRef<HTMLElement, { cut: CensusCutMeta; count: number; attribution?: AttributionDoc | null; estado?: { largo: string; corto: string } | null; onOpenEstado?: () => void; first?: boolean; last?: boolean; onPrev: () => void; onNext: () => void; onOpen: () => void; onViewAll: () => void }>(function CensusHud({ cut, count, attribution, estado, onOpenEstado, first, last, onPrev, onNext, onOpen, onViewAll }, ref) {
   return <section className="sx-hud" ref={ref} aria-labelledby="sx-scene-title" data-testid="census-hud">
@@ -24,12 +25,14 @@ export const CensusHud = forwardRef<HTMLElement, { cut: CensusCutMeta; count: nu
 });
 export const CensusPanel = forwardRef<HTMLElement, { open: boolean; data: AtlasData; cut: CensusCutMeta; view: CensusMapView; rows: CensusUnitRow[]; attribution?: AttributionDoc | null; estado?: VistaEstado | null;
   onSelect: (id: string | null, focus: boolean) => void; onClose: () => void;
-  onCultural?: () => void }>(function CensusPanel({ open, data, cut, view, rows, attribution, estado, onSelect, onClose, onCultural }, ref) {
+  onCultural?: () => void; tab?: DrawerTab; onTab?: (t: DrawerTab) => void }>(function CensusPanel({ open, data, cut, view, rows, attribution, estado, onSelect, onClose, onCultural, tab, onTab }, ref) {
   const source = data.sources.find((s) => s.id === cut.fuente.id);
+  const isIa = tab === 'ia';
   return <aside ref={ref} className="sx-drawer" id="sx-drawer" data-open={open} aria-hidden={!open} aria-label="Contexto ampliado" data-testid="drawer" tabIndex={-1}>
     <header className="sx-drawer__head"><p className="sx-drawer__eyebrow">Censo {cut.year}</p><button className="sx-drawer__close" type="button" onClick={onClose} data-testid="close-context">Cerrar</button></header>
-    <div className="sx-tabs" role="tablist" aria-label="Secciones del contexto"><button type="button" role="tab" aria-selected="true" id="sx-tab-censo" aria-controls="sx-tabpanel">Censo</button>{onCultural && <button type="button" role="tab" aria-selected="false" onClick={onCultural}>Campeones</button>}</div>
-    <div id="sx-tabpanel" className="sx-drawer__body" role="tabpanel" aria-labelledby="sx-tab-censo" tabIndex={0} data-testid="drawer-panel">
+    <div className="sx-tabs" role="tablist" aria-label="Secciones del contexto"><button type="button" role="tab" aria-selected={isIa} id="sx-tab-ia" aria-controls="sx-tabpanel" tabIndex={isIa ? 0 : -1} onClick={() => onTab?.('ia')}>Uso de IA</button><button type="button" role="tab" aria-selected={!isIa} id="sx-tab-censo" aria-controls="sx-tabpanel" tabIndex={isIa ? -1 : 0} onClick={() => onTab?.('censo')}>Censo</button>{onCultural && <button type="button" role="tab" aria-selected="false" onClick={onCultural}>Campeones</button>}</div>
+    <div id="sx-tabpanel" className="sx-drawer__body" role="tabpanel" aria-labelledby={isIa ? 'sx-tab-ia' : 'sx-tab-censo'} tabIndex={0} data-testid="drawer-panel">
+      {isIa ? <UsoIaPanel /> : <>
       <h2 className="panel__title">{cut.tituloVisible}</h2>
       <CensusWarnings cut={cut} catalog={data.census!.advertencias} />
       <p className="sx-census-note" data-testid="census-no-mesh">{attribution ? 'El mapa no dibuja las divisiones internas de cada corte: son unidades estadísticas, no fronteras políticas. Las agrupa en las atribuciones administrativas de abajo. Se consultan aquí; al elegir una, el mapa la resalta.' : 'El mapa no dibuja las divisiones internas de cada corte: son unidades estadísticas, no fronteras políticas. Se consultan aquí; al elegir una, el mapa la resalta.'}</p>
@@ -38,6 +41,7 @@ export const CensusPanel = forwardRef<HTMLElement, { open: boolean; data: AtlasD
       <UnitsPanel key={cut.layerId} status={view.status} errorMessage={view.error} onRetry={view.onRetry} rows={rows} cut={cut} catalog={data.census!.advertencias} source={source} selectedId={view.selectedId} onSelect={onSelect} />
       <h3>Fuentes y cobertura</h3><p>{cut.tipoDivision}</p><p>{cut.licencia.atribucion}</p>
       <SourceList sources={source ? [source] : []} empty="Consultar metadatos del corte." />
+      </>}
     </div>
   </aside>;
 });

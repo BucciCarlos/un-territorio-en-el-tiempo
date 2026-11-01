@@ -68,6 +68,10 @@ export const drawerTabs = (o: { fichaOpen: boolean; symbols: boolean; readings: 
         { id: 'mapa', label: 'Mapa y límites' },
       ];
 
+/** «Uso de IA» es una pestaña global y permanente: va primera en todos los modos (escenas, portada, epílogo y cortes censales). */
+export const IA_TAB: { id: DrawerTab; label: string } = { id: 'ia', label: 'Uso de IA' };
+export const withIaFirst = (list: Array<{ id: DrawerTab; label: string }>): Array<{ id: DrawerTab; label: string }> => [IA_TAB, ...list.filter((t) => t.id !== 'ia')];
+
 const GATE_LABEL: Record<string, string> = __BUILD_MODE__ === 'public' ? {} : {
   editorial: 'Revisión editorial',
   historical: 'Revisión histórica',
@@ -415,6 +419,19 @@ function PlaceNotes({ data, scene }: { data: AtlasData; scene: Scene }) {
   );
 }
 
+/** Contenido de la pestaña «Uso de IA» (texto sin cambios). Lo usan el cajón y el panel de censos. */
+export function UsoIaPanel() {
+  return (
+    <section data-testid="credits-ia">
+      <h3>Desarrollo del proyecto y uso de inteligencia artificial</h3>
+      <p><em>Un territorio en el tiempo</em> nació de una idea personal: crear una herramienta interactiva que permita explorar y comprender cómo se fue formando el territorio argentino a lo largo de la historia.</p>
+      <p>Durante su desarrollo definí el enfoque educativo, seleccioné los acontecimientos y procesos que quería representar, establecí cómo debía funcionar la exploración cronológica y tomé las decisiones sobre el diseño y la representación cartográfica. También trabajé en la selección y revisión de fuentes, evalué los resultados y fui ajustando el proyecto hasta llegar a su versión actual.</p>
+      <p>Para convertir esta idea en una aplicación funcional, utilicé herramientas de inteligencia artificial como ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google). Me asistieron en la investigación y organización documental, la programación, la implementación de componentes, la revisión de código y las pruebas técnicas.</p>
+      <p>Estas herramientas formaron parte del proceso de desarrollo, bajo mi dirección y supervisión. Las afirmaciones históricas del atlas deben sustentarse en las fuentes documentales citadas, no en las respuestas de los modelos de IA.</p>
+    </section>
+  );
+}
+
 export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
   { open, data, scene, activeEvent, tab, onTab, onClose, onOpenEvent, onFocusEvent, cover = false, showProvinces, geo, dataBase, championsOn, onToggleChampions, censusMode, geoBase, estado },
   ref,
@@ -423,7 +440,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
   const review = useReviewUI();
   const evPkg = data.narrativeEvents;
   const hasCards = symbolsForScene(data.symbols, scene.id).length > 0;
-  const tabs = drawerTabs({ fichaOpen: !!activeEvent, symbols: (scene.symbols || hasCards) && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode });
+  const tabs = withIaFirst(drawerTabs({ fichaOpen: !!activeEvent, symbols: (scene.symbols || hasCards) && !!evPkg, readings: scene.readings.length > 0 && !!evPkg, resources: scene.resources.length > 0 && !!data.resources, period: ed.periods.some((p) => p.id === scene.periodId), cultural: false, cover, census: censusMode }));
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const idx = Math.max(0, tabs.findIndex((t) => t.id === tab));
   const periodStop: HistoryStop = { id: scene.periodId, kind: 'period', grandId: scene.periodId, label: '', title: '', year: null };
@@ -472,15 +489,7 @@ export const Drawer = forwardRef<HTMLElement, Props>(function Drawer(
         ))}
       </div>
       <div id="sx-tabpanel" role="tabpanel" aria-labelledby={`sx-tab-${tab}`} className="sx-drawer__body" tabIndex={0} data-testid="drawer-panel">
-        {tab === 'ia' && !cover && (
-          <section data-testid="credits-ia">
-            <h3>Desarrollo del proyecto y uso de inteligencia artificial</h3>
-            <p><em>Un territorio en el tiempo</em> nació de una idea personal: crear una herramienta interactiva que permita explorar y comprender cómo se fue formando el territorio argentino a lo largo de la historia.</p>
-            <p>Durante su desarrollo definí el enfoque educativo, seleccioné los acontecimientos y procesos que quería representar, establecí cómo debía funcionar la exploración cronológica y tomé las decisiones sobre el diseño y la representación cartográfica. También trabajé en la selección y revisión de fuentes, evalué los resultados y fui ajustando el proyecto hasta llegar a su versión actual.</p>
-            <p>Para convertir esta idea en una aplicación funcional, utilicé herramientas de inteligencia artificial como ChatGPT y Codex (OpenAI), Claude (Anthropic) y Gemini (Google). Me asistieron en la investigación y organización documental, la programación, la implementación de componentes, la revisión de código y las pruebas técnicas.</p>
-            <p>Estas herramientas formaron parte del proceso de desarrollo, bajo mi dirección y supervisión. Las afirmaciones históricas del atlas deben sustentarse en las fuentes documentales citadas, no en las respuestas de los modelos de IA.</p>
-          </section>
-        )}
+        {tab === 'ia' && <UsoIaPanel />}
         {tab === 'escena' && !cover && <SceneTab scene={scene} data={data} onOpenEvent={onOpenEvent} onFocusEvent={onFocusEvent} />}
         {tab === 'ficha' && activeEvent && (eventStop ? (<>{__BUILD_MODE__ !== 'public' && activeEvent.correction && <CorrectionNote c={activeEvent.correction} />}{history('events', eventStop)}{evPkg && <HistoricalEvidence rec={activeEvent.record} pkg={evPkg} />}</>) : evPkg && <EventCard rec={activeEvent.record} pkg={evPkg} placeNote={activeEvent.place.note} correction={activeEvent.correction} />)}
         {tab === 'simbolos' && evPkg && <>

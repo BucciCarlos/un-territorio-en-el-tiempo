@@ -435,7 +435,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
   const ficha = scene && (focusKey ?? fichaKey) ? (scene.events.find((e) => e.key === (focusKey ?? fichaKey)) ?? null) : null;
   const evPkg = data.narrativeEvents;
   const tabs = drawerTabs({ fichaOpen: !!ficha, symbols: !!scene?.symbols && !!evPkg, readings: !!scene && scene.readings.length > 0 && !!evPkg, resources: !!scene && scene.resources.length > 0 && !!data.resources, period: !scene || !!ed?.periods.some((p) => p.id === scene.periodId), cultural: championsOn && !!evPkg && champions.length > 0, cover: cover || !!epilogue, census: !!censusEntry });
-  const activeTab: DrawerTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]!.id;
+  const activeTab: DrawerTab = tab === 'ia' || tabs.some((t) => t.id === tab) ? tab : tabs[0]!.id;
   // La cámara sigue al acontecimiento en foco si tiene destino 6I; si no, se queda donde está la escena.
   const eventFrame = focusEvent && !futuros.has(focusEvent.key) ? focusEvent.frame : null;
   // En pantallas angostas el chip solo aparece cuando la escena tiene un lugar con punto (o se está explorando): así las escenas sin lugares, como la secuencia del Barco, conservan su encuadre y sus fichas.
@@ -873,7 +873,7 @@ export function Story({ data, dataBase, fetchImpl, territorialProvider }: Props)
         </p>
 
         {selectedCut && activeTab !== 'campeones' ? <CensusPanel ref={drawerRef} open={drawer} data={data} cut={selectedCut} view={censusView!}
-          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} attribution={attribution} estado={estado} /> : drawerScene && <Drawer
+          rows={unitRows} onSelect={selectUnit} onClose={() => setDrawer(false)} attribution={attribution} estado={estado} tab={activeTab} onTab={setTab} /> : drawerScene && <Drawer
           ref={drawerRef}
           open={drawer}
           data={data}
