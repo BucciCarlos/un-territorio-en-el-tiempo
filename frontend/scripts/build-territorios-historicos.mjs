@@ -77,6 +77,13 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
     const h = e.history ?? {};
     if (spec === 'start') return { valor: h.start, estructurado: true };
     if (spec === 'end') return { valor: h.end, estructurado: true };
+    if (spec === 'date') return { valor: e.date, estructurado: true };
+    const entityField = /^entidad:(.+):(start|end)$/.exec(spec);
+    if (entityField) {
+      const entity = (h.entities ?? []).find(x => x.id === entityField[1]);
+      if (!entity) fail(`${evKey}: entidad citada inexistente ${entityField[1]}`);
+      return { valor: entity?.[entityField[2]], estructurado: true };
+    }
     if (spec === 'summary') return { valor: e.summary, estructurado: false };
     let m = /^relacion:(.+)$/.exec(spec);
     if (m) {
@@ -302,7 +309,34 @@ export function build({ base, eventos, camara, catalogo, estados, propuestas = n
   const fasesDe = (o, ctx) => (o.fasesSede ?? []).map((f, i) => {
     const p = punto(f.punto, `${ctx}.fasesSede[${i}]`);
     let respaldoHistorico;
-    if (f.segun?.evento) {
+    if (f.segun?.evento && f.segun.campo === 'sede_con_extremos_citados') {
+      const entidad = events[f.segun.evento]?.history?.entities?.find(e => e.id === f.segun.entidad);
+      const nombre = nombreSede(p?.nombreRegistro);
+      const validar = (extremo, etiqueta) => {
+        const ref = extremo?.segun;
+        if (!ref?.evento || !ref.campo) { fail(`${ctx}: ${etiqueta} sin cita de acontecimiento`); return null; }
+        const { valor } = campo(ref.evento, ref.campo);
+        const raw = String(valor ?? '').trim();
+        const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+        const literal = /^(\d{1,2}) de ([a-z]+) de (\d{4})$/i.exec(raw);
+        const iso = literal && meses.includes(literal[2].toLowerCase())
+          ? `${literal[3]}-${String(meses.indexOf(literal[2].toLowerCase()) + 1).padStart(2, '0')}-${literal[1].padStart(2, '0')}` : raw;
+        const esperado = extremo.fecha ?? String(extremo.anio);
+        if (!/^\d{4}(?:-\d{2}-\d{2})?$/.test(iso) || iso !== esperado || extremo.anio !== Number(iso.slice(0,4))
+          || extremo.precision !== (iso.length === 4 ? 'anio' : 'dia')) fail(`${ctx}: ${etiqueta} no coincide con la precisión y el valor del campo citado`);
+        return { segun: ref, valor: raw };
+      };
+      // Variante nominal de la misma ciudad en las fichas institucionales; no aproxima coordenadas.
+      const sede = nombreSede(entidad?.seat)?.replace('San Miguel del Tucumán', 'San Miguel de Tucumán');
+      if (!entidad || entidad.id !== o.entidad || nombre !== sede) fail(`${ctx}: sede o entidad no coincide con el acontecimiento citado`);
+      const inicio = validar(f.desde, 'inicio');
+      let fin;
+      if (f.fin?.tipo === 'documentado') fin = validar(f.fin, 'fin');
+      else if (f.fin?.tipo === 'fuera_del_alcance_verificado' && f.fin.segun === 'alcance del catálogo de estados'
+        && f.fin.limite === estados.alcance?.hasta && !entidad?.end) fin = { segun: f.fin.segun, limite: f.fin.limite };
+      else fail(`${ctx}: fin sin respaldo documental o alcance explícito`);
+      respaldoHistorico = { segun: f.segun, sede: entidad?.seat, inicio, fin, fuentes: entidad?.sourceIds, limitaciones: entidad?.limitations };
+    } else if (f.segun?.evento) {
       const entidad = events[f.segun.evento]?.history?.entities?.find((e) => e.id === f.segun.entidad);
       const nombre = nombreSede(camara.points[f.punto.id]?.name);
       if (!entidad || f.segun.entidad !== o.entidad || f.segun.campo !== 'sede_inicio_fin'

@@ -167,7 +167,7 @@
           "rotulo": "San Miguel (Ibatín)",
           "desde": { "anio": 1565, "segun": { "evento": "6C:tucuman-ibatín-1565", "campo": "start" } },
           "hasta": { "anio": 1685, "motivo": "traslado", "segun": { "evento": "6C:tucuman-ibatín-1565", "campo": "relacion:6R:ibatín-to-la-toma-1685" } },
-          "punto": { "fuente": "catalogo", "lugar": "lugar-barco-i", "referencia": "ref-ibatin" }
+          "punto": { "fuente": "catalogo", "lugar": "lugar-ibatin", "referencia": "ref-ibatin" }
         },
         {
           "rotulo": "San Miguel de Tucumán",
@@ -1110,19 +1110,27 @@
             "desde": {
               "fecha": "1776-08-01",
               "anio": 1776,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6C:virreinato-1776",
+                "campo": "start"
+              }
             },
             "fin": {
               "tipo": "documentado",
               "fecha": "1810-05-25",
               "anio": 1810,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6D:h04-mayo",
+                "campo": "start"
+              }
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1810-1861",
-              "registro": "6S:E-VRP",
-              "campo": "sede"
+              "evento": "6C:virreinato-1776",
+              "entidad": "6S:E-VRP",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1197,15 +1205,13 @@
         "vigencia": {
           "regla": "documentada",
           "inicio": {
-            "fecha": "1617-12-16",
             "anio": 1617,
-            "precision": "dia"
+            "precision": "anio"
           },
           "fin": {
             "tipo": "documentado",
-            "fecha": "1782-01-28",
             "anio": 1782,
-            "precision": "dia"
+            "precision": "anio"
           }
         },
         "fasesSede": [
@@ -1215,22 +1221,29 @@
               "id": "buenos-aires"
             },
             "desde": {
-              "fecha": "1617-12-16",
               "anio": 1617,
-              "precision": "dia"
+              "precision": "anio",
+              "segun": {
+                "evento": "6S:T07",
+                "campo": "entidad:6S:E-RP1617:start"
+              }
             },
             "fin": {
               "tipo": "documentado",
-              "fecha": "1782-01-28",
               "anio": 1782,
-              "precision": "dia"
+              "precision": "anio",
+              "segun": {
+                "evento": "6S:T07",
+                "campo": "entidad:6S:E-RP1617:end"
+              }
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1776-1809",
-              "registro": "6S:E-RP1617",
-              "campo": "sede"
-            }
+              "evento": "6S:T07",
+              "entidad": "6S:E-RP1617",
+              "campo": "sede_con_extremos_citados"
+            },
+            "nota": "Los acontecimientos citados registran 1617 y 1782 con precisión anual; no se fija aquí el día de instalación o transformación administrativa."
           }
         ]
       },
@@ -1260,19 +1273,27 @@
             "desde": {
               "fecha": "1782-01-28",
               "anio": 1782,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "5D:ordenanza-intendentes-1782",
+                "campo": "date"
+              }
             },
             "fin": {
               "tipo": "documentado",
               "fecha": "1783-08-05",
               "anio": 1783,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T10",
+                "campo": "start"
+              }
             },
             "estado": "proyectada",
             "segun": {
-              "propuesta": "1776-1809",
-              "registro": "6S:E-PLAN-MZA",
-              "campo": "sede"
+              "evento": "5D:ordenanza-intendentes-1782",
+              "entidad": "6S:E-PLAN-MZA",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1303,19 +1324,27 @@
             "desde": {
               "fecha": "1782-01-28",
               "anio": 1782,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "5D:ordenanza-intendentes-1782",
+                "campo": "date"
+              }
             },
             "fin": {
               "tipo": "documentado",
               "fecha": "1783-08-05",
               "anio": 1783,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T10",
+                "campo": "start"
+              }
             },
             "estado": "proyectada",
             "segun": {
-              "propuesta": "1776-1809",
-              "registro": "6S:E-PLAN-TUC",
-              "campo": "sede"
+              "evento": "5D:ordenanza-intendentes-1782",
+              "entidad": "6S:E-PLAN-TUC",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1477,13 +1506,18 @@
         "fasesSede": [
           {
             "punto": {
-              "fuente": "e19",
-              "id": "san-luis"
+              "fuente": "catalogo",
+              "lugar": "lugar-sede-san-luis",
+              "referencia": "ref-san-luis"
             },
             "desde": {
               "fecha": "1820-02-26",
               "anio": 1820,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T18",
+                "campo": "entidad:6S:E-SL:start"
+              }
             },
             "fin": {
               "tipo": "fuera_del_alcance_verificado",
@@ -1492,9 +1526,9 @@
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1810-1861",
-              "registro": "6S:E-SL",
-              "campo": "sede"
+              "evento": "6S:T18",
+              "entidad": "6S:E-SL",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1517,13 +1551,18 @@
         "fasesSede": [
           {
             "punto": {
-              "fuente": "e19",
-              "id": "la-rioja"
+              "fuente": "catalogo",
+              "lugar": "lugar-la-rioja",
+              "referencia": "ref-la-rioja"
             },
             "desde": {
               "fecha": "1820-03-01",
               "anio": 1820,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T21",
+                "campo": "entidad:6S:E-LR:start"
+              }
             },
             "fin": {
               "tipo": "fuera_del_alcance_verificado",
@@ -1532,9 +1571,9 @@
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1810-1861",
-              "registro": "6S:E-LR",
-              "campo": "sede"
+              "evento": "6S:T21",
+              "entidad": "6S:E-LR",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1557,13 +1596,18 @@
         "fasesSede": [
           {
             "punto": {
-              "fuente": "e19",
-              "id": "catamarca"
+              "fuente": "catalogo",
+              "lugar": "lugar-sede-catamarca",
+              "referencia": "ref-catamarca"
             },
             "desde": {
               "fecha": "1821-08-25",
               "anio": 1821,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T25",
+                "campo": "entidad:6S:E-CAT:start"
+              }
             },
             "fin": {
               "tipo": "fuera_del_alcance_verificado",
@@ -1572,9 +1616,9 @@
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1810-1861",
-              "registro": "6S:E-CAT",
-              "campo": "sede"
+              "evento": "6S:T25",
+              "entidad": "6S:E-CAT",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]
@@ -1688,25 +1732,34 @@
         "fasesSede": [
           {
             "punto": {
-              "fuente": "e19",
-              "id": "parana"
+              "fuente": "catalogo",
+              "lugar": "lugar-sede-parana",
+              "referencia": "ref-parana"
             },
             "desde": {
               "fecha": "1854-03-24",
               "anio": 1854,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T30",
+                "campo": "entidad:6S:E-ER-FED:start"
+              }
             },
             "fin": {
               "tipo": "documentado",
               "fecha": "1858-09-29",
               "anio": 1858,
-              "precision": "dia"
+              "precision": "dia",
+              "segun": {
+                "evento": "6S:T30",
+                "campo": "entidad:6S:E-ER-FED:end"
+              }
             },
             "estado": "documentada",
             "segun": {
-              "propuesta": "1810-1861",
-              "registro": "6S:E-ER-FED",
-              "campo": "sede"
+              "evento": "6S:T30",
+              "entidad": "6S:E-ER-FED",
+              "campo": "sede_con_extremos_citados"
             }
           }
         ]

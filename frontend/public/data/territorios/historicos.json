@@ -576,7 +576,7 @@
             "clase": "referencia_contemporanea",
             "procedencia": {
               "archivo": "localizaciones/catalogo.json",
-              "id": "lugar-barco-i/ref-ibatin"
+              "id": "lugar-ibatin/ref-ibatin"
             },
             "nombreRegistro": "Ibatín (yacimiento actual)",
             "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
@@ -1723,14 +1723,12 @@
         "finRegistrado": "1782",
         "inicio": {
           "anio": 1617,
-          "fecha": "1617-12-16",
-          "precision": "dia"
+          "precision": "anio"
         },
         "fin": {
           "tipo": "documentado",
           "anio": 1782,
-          "fecha": "1782-01-28",
-          "precision": "dia"
+          "precision": "anio"
         }
       },
       "reclamo": "dependencia administrativa nominal",
@@ -1763,17 +1761,43 @@
           },
           "inicio": {
             "anio": 1617,
-            "fecha": "1617-12-16",
-            "precision": "dia"
+            "precision": "anio"
           },
           "fin": {
             "tipo": "documentado",
             "anio": 1782,
-            "fecha": "1782-01-28",
-            "precision": "dia"
+            "precision": "anio"
           },
           "estado": "documentada",
-          "segun": "1776-1809 › 6S:E-RP1617 › sede"
+          "segun": "6S:T07 › entidad:6S:E-RP1617 › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T07",
+              "entidad": "6S:E-RP1617",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "Buenos Aires",
+            "inicio": {
+              "segun": {
+                "evento": "6S:T07",
+                "campo": "entidad:6S:E-RP1617:start"
+              },
+              "valor": "1617"
+            },
+            "fin": {
+              "segun": {
+                "evento": "6S:T07",
+                "campo": "entidad:6S:E-RP1617:end"
+              },
+              "valor": "1782"
+            },
+            "fuentes": [
+              "6S:S18",
+              "6S:S20"
+            ],
+            "limitaciones": "Fecha de instalación distinta del acto de separación; transformación en intendencia no instantánea."
+          },
+          "nota": "Los acontecimientos citados registran 1617 y 1782 con precisión anual; no se fija aquí el día de instalación o transformación administrativa."
         }
       ]
     },
@@ -1913,7 +1937,34 @@
             "precision": "dia"
           },
           "estado": "documentada",
-          "segun": "1810-1861 › 6S:E-VRP › sede"
+          "segun": "6C:virreinato-1776 › entidad:6S:E-VRP › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6C:virreinato-1776",
+              "entidad": "6S:E-VRP",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "Buenos Aires",
+            "inicio": {
+              "segun": {
+                "evento": "6C:virreinato-1776",
+                "campo": "start"
+              },
+              "valor": "1776-08-01"
+            },
+            "fin": {
+              "segun": {
+                "evento": "6D:h04-mayo",
+                "campo": "start"
+              },
+              "valor": "1810-05-25"
+            },
+            "fuentes": [
+              "6S:S19",
+              "6S:S20"
+            ],
+            "limitaciones": "Revolución 1810 no extingue simultáneamente todas las dependencias; perspectiva de autoridades concurrentes."
+          }
         }
       ]
     },
@@ -2055,7 +2106,34 @@
             "precision": "dia"
           },
           "estado": "proyectada",
-          "segun": "1776-1809 › 6S:E-PLAN-MZA › sede"
+          "segun": "5D:ordenanza-intendentes-1782 › entidad:6S:E-PLAN-MZA › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "5D:ordenanza-intendentes-1782",
+              "entidad": "6S:E-PLAN-MZA",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "Mendoza",
+            "inicio": {
+              "segun": {
+                "evento": "5D:ordenanza-intendentes-1782",
+                "campo": "date"
+              },
+              "valor": "28 de enero de 1782"
+            },
+            "fin": {
+              "segun": {
+                "evento": "6S:T10",
+                "campo": "start"
+              },
+              "valor": "1783-08-05"
+            },
+            "fuentes": [
+              "6S:S20",
+              "6S:S21"
+            ],
+            "limitaciones": "Plan modificado; no representar como administración plenamente instalada."
+          }
         }
       ]
     },
@@ -2146,7 +2224,34 @@
             "precision": "dia"
           },
           "estado": "proyectada",
-          "segun": "1776-1809 › 6S:E-PLAN-TUC › sede"
+          "segun": "5D:ordenanza-intendentes-1782 › entidad:6S:E-PLAN-TUC › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "5D:ordenanza-intendentes-1782",
+              "entidad": "6S:E-PLAN-TUC",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "San Miguel del Tucumán",
+            "inicio": {
+              "segun": {
+                "evento": "5D:ordenanza-intendentes-1782",
+                "campo": "date"
+              },
+              "valor": "28 de enero de 1782"
+            },
+            "fin": {
+              "segun": {
+                "evento": "6S:T10",
+                "campo": "start"
+              },
+              "valor": "1783-08-05"
+            },
+            "fuentes": [
+              "6S:S20",
+              "6S:S21"
+            ],
+            "limitaciones": "Plan modificado; no representar como administración plenamente instalada."
+          }
         }
       ]
     },
@@ -3228,19 +3333,20 @@
       "representacion": "etiqueta_en_sede",
       "exacta": false,
       "sede": {
-        "texto": "San Luis",
+        "texto": "San Luis — referencia actual",
         "punto": {
           "lon": -66.336854573535,
           "lat": -33.3020864829706,
           "clase": "referencia_contemporanea",
           "procedencia": {
-            "archivo": "georef:INDEC",
-            "id": "georef:74056150"
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-sede-san-luis/ref-san-luis"
           },
-          "nombreRegistro": "San Luis",
-          "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:74056150",
-          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-          "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          "nombreRegistro": "San Luis — referencia actual",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:74056150. No se realizó una nueva consulta ni una nueva medición.",
+          "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
         }
       },
       "vigencia": {
@@ -3269,13 +3375,14 @@
             "lat": -33.3020864829706,
             "clase": "referencia_contemporanea",
             "procedencia": {
-              "archivo": "georef:INDEC",
-              "id": "georef:74056150"
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-sede-san-luis/ref-san-luis"
             },
-            "nombreRegistro": "San Luis",
-            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:74056150",
-            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-            "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+            "nombreRegistro": "San Luis — referencia actual",
+            "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+            "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:74056150. No se realizó una nueva consulta ni una nueva medición.",
+            "advertenciaRegistro": "Centroide oficial actual de San Luis (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
           },
           "inicio": {
             "anio": 1820,
@@ -3288,7 +3395,32 @@
             "segun": "alcance del catálogo de estados"
           },
           "estado": "documentada",
-          "segun": "1810-1861 › 6S:E-SL › sede"
+          "segun": "6S:T18 › entidad:6S:E-SL › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T18",
+              "entidad": "6S:E-SL",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "San Luis",
+            "inicio": {
+              "segun": {
+                "evento": "6S:T18",
+                "campo": "entidad:6S:E-SL:start"
+              },
+              "valor": "1820-02-26"
+            },
+            "fin": {
+              "segun": "alcance del catálogo de estados",
+              "limite": "1994-12-31"
+            },
+            "fuentes": [
+              "6S:S29",
+              "6S:S30",
+              "6S:S31"
+            ],
+            "limitaciones": "Acta posterior al movimiento del 15; discrepancia sobre elección del gobernador."
+          }
         }
       ],
       "reclamo": "dependencia administrativa nominal",
@@ -3315,19 +3447,20 @@
       "representacion": "etiqueta_en_sede",
       "exacta": false,
       "sede": {
-        "texto": "La Rioja",
+        "texto": "La Rioja — referencia actual",
         "punto": {
           "lon": -66.8558279775847,
           "lat": -29.412884219358,
           "clase": "referencia_contemporanea",
           "procedencia": {
-            "archivo": "georef:INDEC",
-            "id": "georef:46014010"
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-la-rioja/ref-la-rioja"
           },
-          "nombreRegistro": "La Rioja",
-          "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
-          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-          "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          "nombreRegistro": "La Rioja — referencia actual",
+          "precision": "Centroide de localidad de hoy (≈ km).",
+          "evidencia": "Centroide oficial de la localidad «La Rioja» en Georef (INDEC, id 46014010), consultado el 2026-10-29.",
+          "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional de 1591 ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
         }
       },
       "vigencia": {
@@ -3356,13 +3489,14 @@
             "lat": -29.412884219358,
             "clase": "referencia_contemporanea",
             "procedencia": {
-              "archivo": "georef:INDEC",
-              "id": "georef:46014010"
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-la-rioja/ref-la-rioja"
             },
-            "nombreRegistro": "La Rioja",
-            "evidencia": "Consulta 2026-10-29; 1516-1600 › georef:46014010",
-            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-            "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+            "nombreRegistro": "La Rioja — referencia actual",
+            "precision": "Centroide de localidad de hoy (≈ km).",
+            "evidencia": "Centroide oficial de la localidad «La Rioja» en Georef (INDEC, id 46014010), consultado el 2026-10-29.",
+            "advertenciaRegistro": "Centroide oficial actual de La Rioja (Georef): referencia contemporánea; no es el solar fundacional de 1591 ni la ubicación exacta de una sede.",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
           },
           "inicio": {
             "anio": 1820,
@@ -3375,7 +3509,31 @@
             "segun": "alcance del catálogo de estados"
           },
           "estado": "documentada",
-          "segun": "1810-1861 › 6S:E-LR › sede"
+          "segun": "6S:T21 › entidad:6S:E-LR › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T21",
+              "entidad": "6S:E-LR",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "La Rioja",
+            "inicio": {
+              "segun": {
+                "evento": "6S:T21",
+                "campo": "entidad:6S:E-LR:start"
+              },
+              "valor": "1820-03-01"
+            },
+            "fin": {
+              "segun": "alcance del catálogo de estados",
+              "limite": "1994-12-31"
+            },
+            "fuentes": [
+              "6S:S34",
+              "6S:S35"
+            ],
+            "limitaciones": "Intentos previos 1815–1816 no equivalen a autonomía continuada."
+          }
         }
       ],
       "reclamo": "dependencia administrativa nominal",
@@ -3401,19 +3559,20 @@
       "representacion": "etiqueta_en_sede",
       "exacta": false,
       "sede": {
-        "texto": "San Fernando del Valle de Catamarca",
+        "texto": "Catamarca — referencia actual",
         "punto": {
           "lon": -65.7789173519908,
           "lat": -28.4690132409229,
           "clase": "referencia_contemporanea",
           "procedencia": {
-            "archivo": "georef:INDEC",
-            "id": "georef:10049030"
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-sede-catamarca/ref-catamarca"
           },
-          "nombreRegistro": "San Fernando del Valle de Catamarca",
-          "evidencia": "Consulta 2026-10-29; 1601-1775 › georef:10049030",
-          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-          "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          "nombreRegistro": "Catamarca — referencia actual",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:10049030. No se realizó una nueva consulta ni una nueva medición.",
+          "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
         }
       },
       "vigencia": {
@@ -3448,13 +3607,14 @@
             "lat": -28.4690132409229,
             "clase": "referencia_contemporanea",
             "procedencia": {
-              "archivo": "georef:INDEC",
-              "id": "georef:10049030"
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-sede-catamarca/ref-catamarca"
             },
-            "nombreRegistro": "San Fernando del Valle de Catamarca",
-            "evidencia": "Consulta 2026-10-29; 1601-1775 › georef:10049030",
-            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-            "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+            "nombreRegistro": "Catamarca — referencia actual",
+            "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+            "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:10049030. No se realizó una nueva consulta ni una nueva medición.",
+            "advertenciaRegistro": "Centroide oficial actual de San Fernando del Valle de Catamarca (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
           },
           "inicio": {
             "anio": 1821,
@@ -3467,7 +3627,30 @@
             "segun": "alcance del catálogo de estados"
           },
           "estado": "documentada",
-          "segun": "1810-1861 › 6S:E-CAT › sede"
+          "segun": "6S:T25 › entidad:6S:E-CAT › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T25",
+              "entidad": "6S:E-CAT",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "Catamarca",
+            "inicio": {
+              "segun": {
+                "evento": "6S:T25",
+                "campo": "entidad:6S:E-CAT:start"
+              },
+              "valor": "1821-08-25"
+            },
+            "fin": {
+              "segun": "alcance del catálogo de estados",
+              "limite": "1994-12-31"
+            },
+            "fuentes": [
+              "6S:S39"
+            ],
+            "limitaciones": "Norma original y límites pendientes."
+          }
         }
       ],
       "reclamo": "dependencia administrativa nominal",
@@ -3641,19 +3824,20 @@
       "representacion": "etiqueta_en_sede",
       "exacta": false,
       "sede": {
-        "texto": "Paraná",
+        "texto": "Paraná — referencia actual",
         "punto": {
           "lon": -60.5274260494443,
           "lat": -31.7401601621031,
           "clase": "referencia_contemporanea",
           "procedencia": {
-            "archivo": "georef:INDEC",
-            "id": "georef:30084160"
+            "archivo": "localizaciones/catalogo.json",
+            "id": "lugar-sede-parana/ref-parana"
           },
-          "nombreRegistro": "Paraná",
-          "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
-          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-          "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+          "nombreRegistro": "Paraná — referencia actual",
+          "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+          "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:30084160. No se realizó una nueva consulta ni una nueva medición.",
+          "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+          "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
         }
       },
       "vigencia": {
@@ -3679,13 +3863,14 @@
             "lat": -31.7401601621031,
             "clase": "referencia_contemporanea",
             "procedencia": {
-              "archivo": "georef:INDEC",
-              "id": "georef:30084160"
+              "archivo": "localizaciones/catalogo.json",
+              "id": "lugar-sede-parana/ref-parana"
             },
-            "nombreRegistro": "Paraná",
-            "evidencia": "Consulta 2026-10-29; 1810-1861 › georef:30084160",
-            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)",
-            "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede."
+            "nombreRegistro": "Paraná — referencia actual",
+            "precision": "Centroide oficial de localidad actual; no precisión del acto histórico.",
+            "evidencia": "Centroide Georef ya consultado en 2026-10-29, registro georef:30084160. No se realizó una nueva consulta ni una nueva medición.",
+            "advertenciaRegistro": "Centroide oficial actual de Paraná (Georef): referencia contemporánea; no es el solar fundacional ni la ubicación exacta de una sede.",
+            "licencia": "CC BY 4.0 (Servicio Georef, INDEC)"
           },
           "inicio": {
             "anio": 1854,
@@ -3699,7 +3884,33 @@
             "precision": "dia"
           },
           "estado": "documentada",
-          "segun": "1810-1861 › 6S:E-ER-FED › sede"
+          "segun": "6S:T30 › entidad:6S:E-ER-FED › sede_con_extremos_citados",
+          "respaldoHistorico": {
+            "segun": {
+              "evento": "6S:T30",
+              "entidad": "6S:E-ER-FED",
+              "campo": "sede_con_extremos_citados"
+            },
+            "sede": "Paraná",
+            "inicio": {
+              "segun": {
+                "evento": "6S:T30",
+                "campo": "entidad:6S:E-ER-FED:start"
+              },
+              "valor": "1854-03-24"
+            },
+            "fin": {
+              "segun": {
+                "evento": "6S:T30",
+                "campo": "entidad:6S:E-ER-FED:end"
+              },
+              "valor": "1858-09-29"
+            },
+            "fuentes": [
+              "6S:S42"
+            ],
+            "limitaciones": "Fechas según metadatos; provincia no desaparece. Distrito capital posterior requiere expediente."
+          }
         }
       ],
       "reclamo": "dependencia administrativa nominal",
@@ -5255,7 +5466,7 @@
           "clase": "referencia_contemporanea",
           "procedencia": {
             "archivo": "localizaciones/catalogo.json",
-            "id": "lugar-barco-i/ref-ibatin"
+            "id": "lugar-ibatin/ref-ibatin"
           },
           "nombreRegistro": "Ibatín (yacimiento actual)",
           "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
@@ -5667,7 +5878,7 @@
           "clase": "referencia_contemporanea",
           "procedencia": {
             "archivo": "localizaciones/catalogo.json",
-            "id": "lugar-barco-i/ref-ibatin"
+            "id": "lugar-ibatin/ref-ibatin"
           },
           "nombreRegistro": "Ibatín (yacimiento actual)",
           "precision": "Yacimiento y parque de hoy (≈ cientos de metros); identifica la ocupación de 1565, no la de 1550.",
