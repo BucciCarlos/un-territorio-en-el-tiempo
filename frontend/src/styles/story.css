@@ -565,7 +565,6 @@
 /* Ajuste visual: en escritorio el distintivo de Netlify tapa la esquina inferior derecha. El botón se desplaza 200 px a la izquierda (solo horizontal) y se reserva ese espacio en la línea de atribución y en el epílogo. */
 .sx[data-wide="true"] .sx-attr__more { right: calc(6px - var(--attr-right) + 200px); }
 .sx[data-wide="true"] .sx-attr { padding-right: 256px; }
-.sx[data-wide="true"] .sx-seg[data-chapter="cierre"] { margin-right: 252px; }
 
 /* ── Cajón de contexto (pergamino) ── */
 .sx-drawer {
