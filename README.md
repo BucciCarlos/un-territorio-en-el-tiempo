@@ -91,3 +91,7 @@ research/   investigaciones y fuentes documentales, organizadas por línea de tr
 ## Licencia
 
 Pendiente de definir para el código propio. Los datos de terceros conservan sus licencias de origen, indicadas en `data/LICENCIAS.md` y en los archivos de atribución de cada conjunto.
+
+## Autoría
+
+Carlos Matías Bucci · [LinkedIn](https://www.linkedin.com/in/carlosmatiasbucci/) · [GitHub](https://github.com/BucciCarlos)

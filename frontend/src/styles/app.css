@@ -165,3 +165,9 @@ summary { cursor: pointer; min-height: 32px; padding: 4px 0; font-size: 0.9rem; 
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
 }
+
+.author-credit {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px;
+  margin-top: 1rem; color: var(--parch); font-size: 0.8rem;
+}
+.author-credit a { color: inherit; text-underline-offset: 0.2em; }

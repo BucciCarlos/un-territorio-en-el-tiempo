@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { AuthorCredit } from '../components/AuthorCredit';
 import type { AtlasData } from '../domain/types';
 import type { FetchLike } from '../data/loader';
 import { REFERENCE_LAYER_ID } from '../history/model';
@@ -173,6 +174,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
   }, [scene]);
 
   /* ── Foco y teclado ── */
+  const stageRef = useRef<HTMLElement>(null);
   const hudRef = useRef<HTMLElement>(null);
   const coverRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLElement>(null);
@@ -246,7 +248,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
   const [champBox, setChampBox] = useState({ top: 56, left: 40, right: 72 });
   const measure = useCallback(() => {
     const vw = window.innerWidth;
-    const vh = window.innerHeight;
+    const vh = stageRef.current?.clientHeight || window.innerHeight;
     const top = topRef.current?.getBoundingClientRect().bottom ?? 0;
     const rail = railRef.current?.getBoundingClientRect();
     const railTop = rail && rail.height > 0 ? rail.top : vh - 110;
@@ -288,7 +290,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
     window.addEventListener('resize', measure);
     if (typeof ResizeObserver === 'undefined') return () => window.removeEventListener('resize', measure);
     const ro = new ResizeObserver(measure);
-    for (const el of [hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, champRef.current]) if (el) ro.observe(el);
+    for (const el of [stageRef.current, hudRef.current, coverRef.current, railRef.current, topRef.current, legendRef.current, champRef.current]) if (el) ro.observe(el);
     return () => {
       window.removeEventListener('resize', measure);
       ro.disconnect();
@@ -306,7 +308,7 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
     <BuildKindContext.Provider value={buildKind}>
     <div className="sx on-night" data-wide={wide} data-tone={tone} data-cover={cover} data-drawer={drawer} data-scene={scene?.id ?? 'portada'} data-reduced={reduced} data-provinces={showProvinces} data-testid="story" style={railH || legendH ? ({ ...(railH ? { '--rail-h': `${railH}px` } : {}), ...(legendH ? { '--legend-real-h': `${legendH}px` } : {}) } as CSSProperties) : undefined}>
       <div className="sx-bg" aria-hidden="true" />
-      <main id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
+      <main ref={stageRef} id="map-region" className="sx-stage" aria-label="Escena de la historia" tabIndex={-1}>
         <StoryMap
           features={features}
           loadState={loadState}
@@ -453,6 +455,9 @@ export function Story({ data, dataBase, fetchImpl, onOpenCensos }: Props) {
         />
         <div className="sr-only" role="status" aria-live="polite" data-testid="announcer">{announce}</div>
       </main>
+      <footer className="sx-footer">
+        <AuthorCredit />
+      </footer>
     </div>
     </BuildKindContext.Provider>
   );

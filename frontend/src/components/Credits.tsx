@@ -1,4 +1,5 @@
 import type { AtlasData } from '../domain/types';
+import { AuthorCredit } from './AuthorCredit';
 
 /** Cierre del recorrido: alcance, atribución y estado de revisión. Nada se declara validado. */
 export function Credits({ data, onTop, onSources }: { data: AtlasData; onTop: () => void; onSources: () => void }) {
@@ -20,6 +21,7 @@ export function Credits({ data, onTop, onSources }: { data: AtlasData; onTop: ()
           <strong>Tipografía:</strong> Cormorant Garamond (SIL Open Font License 1.1). Los mapas no se generaron con inteligencia
           artificial: son las geometrías del paquete de datos.
         </p>
+        <AuthorCredit />
         <p className="credits__actions">
           <button type="button" className="step__action" onClick={onSources}>Fuentes, licencias y cambios <span aria-hidden="true">→</span></button>
           <button type="button" className="step__action" onClick={onTop}>Volver al mapa <span aria-hidden="true">↑</span></button>
